@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb (Debian, Linux) for this project.
+# The macOS/iOS app itself builds on a Mac satellite with Xcode; this orb gets the
+# Linux Swift toolchain so platform-independent Swift packages build and test here.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+step() {
+  local name="$1"; shift
+  local start=$SECONDS
+  echo "==> $name"
+  "$@"
+  echo "<== $name ($((SECONDS - start))s)"
+}
+
+# System libraries the Swift toolchain needs on Debian (from `swiftly install`).
+apt_packages=(binutils-gold libedit-dev pkg-config zip)
+install_apt_packages() {
+  local missing=()
+  for pkg in "${apt_packages[@]}"; do
+    dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' || missing+=("$pkg")
+  done
+  if ((${#missing[@]})); then
+    sudo apt-get update -qq
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${missing[@]}"
+  else
+    echo "already installed"
+  fi
+}
+
+swiftly_bin="$HOME/.local/share/swiftly/bin/swiftly"
+install_swiftly() {
+  if [[ -x "$swiftly_bin" ]]; then
+    echo "already installed"
+    return
+  fi
+  local tmp
+  tmp="$(mktemp -d)"
+  curl -fsSL --compressed -o "$tmp/swiftly.tar.gz" \
+    "https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz"
+  tar -xzf "$tmp/swiftly.tar.gz" -C "$tmp"
+  # Adds ~/.local/share/swiftly/bin to PATH via the login profile.
+  "$tmp/swiftly" init --assume-yes --skip-install --quiet-shell-followup
+  rm -rf "$tmp"
+}
+
+# Installs the toolchain pinned in .swift-version; a no-op when already present.
+# The version is passed explicitly because `swiftly install --use` rewrites .swift-version.
+swift_version="$(tr -d '[:space:]' < .swift-version)"
+install_swift_toolchain() {
+  "$swiftly_bin" install --assume-yes "$swift_version"
+  "$swiftly_bin" use --global-default --assume-yes "$swift_version"
+  "$swiftly_bin" run swift --version
+}
+
+resolve_swift_packages() {
+  if [[ -f Package.swift ]]; then
+    "$swiftly_bin" run swift package resolve
+  else
+    echo "no Package.swift yet"
+  fi
+}
+
+step "apt packages" install_apt_packages
+step "swiftly" install_swiftly
+step "swift toolchain $swift_version" install_swift_toolchain
+step "swift package resolve" resolve_swift_packages
