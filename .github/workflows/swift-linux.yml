@@ -1,0 +1,20 @@
+name: Swift (Linux)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      # Runs in the official Swift image for the version pinned in .swift-version,
+      # the same toolchain .agents/setup installs on orbs.
+      - name: Build, test, and lint
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo \
+            "swift:$(tr -d '[:space:]' < .swift-version)" \
+            bash -c 'swift build && swift test && swift format lint --strict -r Package.swift Sources Tests'
