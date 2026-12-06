@@ -13,9 +13,15 @@ let package = Package(
     .library(name: "TaskPriorityStore", targets: ["TaskPriorityStore"]),
     // EventKit adapter; compiles to an empty module on Linux.
     .library(name: "TaskPriorityApple", targets: ["TaskPriorityApple"]),
+    // The app's local socket for tp-mcp (D3).
+    .library(name: "TaskPriorityIPC", targets: ["TaskPriorityIPC"]),
+    // Stdio MCP server bundled in the app; forwards every tool call to the app (R2-Q10).
+    .executable(name: "tp-mcp", targets: ["tp-mcp"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0")
+    .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0"),
+    // Official MCP Swift SDK (D4). Pre-1.0, so pinned exactly.
+    .package(url: "https://github.com/modelcontextprotocol/swift-sdk", exact: "0.12.1"),
   ],
   targets: [
     .target(name: "TaskPriorityCore"),
@@ -23,7 +29,14 @@ let package = Package(
       name: "TaskPriorityStore",
       dependencies: ["TaskPriorityCore", .product(name: "GRDB", package: "GRDB.swift")]),
     .target(name: "TaskPriorityApple", dependencies: ["TaskPriorityCore", "TaskPriorityStore"]),
+    .target(name: "TaskPriorityIPC", dependencies: ["TaskPriorityCore", "TaskPriorityStore"]),
+    .executableTarget(
+      name: "tp-mcp",
+      dependencies: [
+        "TaskPriorityCore", "TaskPriorityIPC", .product(name: "MCP", package: "swift-sdk"),
+      ]),
     .testTarget(name: "TaskPriorityCoreTests", dependencies: ["TaskPriorityCore"]),
     .testTarget(name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"]),
+    .testTarget(name: "TaskPriorityIPCTests", dependencies: ["TaskPriorityIPC"]),
   ]
 )

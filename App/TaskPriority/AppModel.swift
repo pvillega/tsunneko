@@ -60,6 +60,7 @@ final class AppModel {
     if !hasAccess {
       do { try await bridge.requestAccess() } catch { lastError = "\(error)" }
     }
+    MCPEndpoint.start(self)
     guard hasAccess, !started else { return }
     started = true
     sync.observeChanges()

@@ -10,6 +10,10 @@ options:
 packages:
   TaskPriority:
     path: ..
+  # Same pin as Package.swift; tp-mcp needs the MCP product directly.
+  MCP:
+    url: https://github.com/modelcontextprotocol/swift-sdk
+    exactVersion: 0.12.1
 targets:
   TaskPriority:
     type: application
@@ -22,6 +26,13 @@ targets:
         product: TaskPriorityStore
       - package: TaskPriority
         product: TaskPriorityApple
+      - package: TaskPriority
+        product: TaskPriorityIPC
+      # The MCP server ships inside the app, in Contents/MacOS/tp-mcp.
+      - target: tp-mcp
+        embed: true
+        copy:
+          destination: executables
     info:
       path: TaskPriority/Info.plist
       properties:
@@ -38,3 +49,20 @@ targets:
         SWIFT_VERSION: "6.0"
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
+  tp-mcp:
+    type: tool
+    platform: macOS
+    sources: [../Sources/tp-mcp]
+    dependencies:
+      - package: TaskPriority
+        product: TaskPriorityCore
+      - package: TaskPriority
+        product: TaskPriorityIPC
+      - package: MCP
+        product: MCP
+    settings:
+      base:
+        PRODUCT_NAME: tp-mcp
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: NO
+        SWIFT_VERSION: "6.0"

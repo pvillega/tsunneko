@@ -1,0 +1,226 @@
+import Foundation
+import TaskPriorityCore
+import TaskPriorityStore
+
+/// Answers IPC requests with the same `TaskService` the UI uses, so MCP calls follow the same
+/// rules (R2-Q10). The app passes its engine context and a closure to run after every change.
+public struct IPCHandler: Sendable {
+  public var service: TaskService
+  public var engineContext: @Sendable (Date) throws -> EngineContext
+  /// Runs after a change, so the app syncs and its views recompute.
+  public var changed: @Sendable () -> Void
+  public var calendar: Calendar
+  public var clock: @Sendable () -> Date
+
+  public init(
+    service: TaskService, engineContext: @escaping @Sendable (Date) throws -> EngineContext,
+    changed: @escaping @Sendable () -> Void = {}, calendar: Calendar = .current,
+    clock: @escaping @Sendable () -> Date = { Date() }
+  ) {
+    self.service = service
+    self.engineContext = engineContext
+    self.changed = changed
+    self.calendar = calendar
+    self.clock = clock
+  }
+
+  public func handle(_ request: IPCRequest) -> IPCResponse {
+    let now = clock()
+    do {
+      switch request {
+      case .capture(let text):
+        let created = try service.capture(text, calendar: calendar, now: now)
+        guard !created.isEmpty else { return .failure("Nothing to capture.") }
+        changed()
+        return .tasks(try created.map(summary))
+      case .now:
+        return .now(try nowResult(try engineContext(now).nowView()))
+      case .today:
+        return .today(try todayResult(try engineContext(now).todayView()))
+      case .complete(let id):
+        let record = try service.complete(id, now: now)
+        changed()
+        return .task(try summary(record))
+      case .snooze(let request):
+        let until: Date
+        if let date = request.until {
+          until = date
+        } else if let name = request.preset, let preset = SnoozePreset(rawValue: name) {
+          until = preset.until(from: now, calendar: calendar)
+        } else {
+          let presets = SnoozePreset.allCases.map(\.rawValue).joined(separator: ", ")
+          return .failure("Give `until` or a preset: \(presets).")
+        }
+        guard until > now else { return .failure("The snooze must end in the future.") }
+        let record = try service.snooze(
+          request.id, until: until, resumeNote: request.resumeNote, now: now)
+        changed()
+        return .task(try summary(record))
+      case .status(let id, let status):
+        let record = try service.setStatus(id, status, now: now)
+        changed()
+        return .task(try summary(record))
+      case .list(let request):
+        return .list(try list(request))
+      case .clarify(let request):
+        let record = try clarify(request, now: now)
+        changed()
+        return .task(try summary(record))
+      }
+    } catch {
+      return .failure("\(error)")
+    }
+  }
+
+  // MARK: Requests
+
+  private func list(_ request: ListRequest) throws -> ListResult {
+    let statuses = Set(request.statuses ?? [.inbox, .next])
+    var records = try service.store.tasks(statuses: statuses)
+    if let name = request.project {
+      let project = try resolveProject(name)
+      records = records.filter { $0.projectId == project.id }
+    }
+    let areas = try service.store.areas()
+    return ListResult(
+      tasks: try records.map(summary),
+      projects: try service.store.projects().map { project in
+        ProjectSummary(
+          name: project.name, area: areas.first { $0.id == project.areaId }?.name,
+          status: project.status)
+      },
+      areas: areas.map(\.name))
+  }
+
+  private func clarify(_ request: ClarifyRequest, now: Date) throws -> TaskRecord {
+    guard let record = try service.store.task(id: request.id), record.deletedAt == nil else {
+      throw TaskServiceError.notFound(request.id)
+    }
+    let outcome: Clarification.Outcome
+    switch request.outcome {
+    case .next: outcome = .next
+    case .someday: outcome = .someday
+    case .done: outcome = .done
+    case .drop: outcome = .drop
+    case .waiting:
+      guard let who = request.waitingFor, !who.isEmpty else {
+        throw IPCError.badMessage("The waiting outcome needs `waitingFor`.")
+      }
+      outcome = .waiting(who: who, followUp: request.followUp)
+    }
+    var estimate: EstimateRange?
+    if let value = request.estimate {
+      guard value.min >= 0, value.min <= value.likely, value.likely <= value.max else {
+        throw IPCError.badMessage("The estimate needs 0 ≤ min ≤ likely ≤ max minutes.")
+      }
+      estimate = EstimateRange(min: value.min, likely: value.likely, max: value.max)
+    }
+    let answer = Clarification(
+      title: request.title ?? record.title, outcome: outcome,
+      areaID: try request.area.map { try resolveArea($0).id } ?? record.areaId,
+      projectID: try request.project.map { try resolveProject($0).id } ?? record.projectId,
+      deferUntil: request.deferUntil ?? record.deferUntil,
+      deadline: request.deadline ?? record.deadline, time: request.time ?? record.time,
+      timedKind: request.timedKind ?? record.timedKind,
+      estimate: estimate ?? record.item?.estimate)
+    return try service.clarify(request.id, answer, now: now)
+  }
+
+  private func resolveProject(_ name: String) throws -> ProjectRecord {
+    let projects = try service.store.projects()
+    if let found = projects.first(where: { matches($0.id, $0.name, name) }) { return found }
+    throw IPCError.badMessage(
+      "No project named \(name). Projects: \(projects.map(\.name).joined(separator: ", ")).")
+  }
+
+  private func resolveArea(_ name: String) throws -> AreaRecord {
+    let areas = try service.store.areas()
+    if let found = areas.first(where: { matches($0.id, $0.name, name) }) { return found }
+    throw IPCError.badMessage(
+      "No area named \(name). Areas: \(areas.map(\.name).joined(separator: ", ")).")
+  }
+
+  private func matches(_ id: UUID, _ name: String, _ query: String) -> Bool {
+    let query = query.trimmingCharacters(in: .whitespaces).trimmingCharacters(
+      in: CharacterSet(charactersIn: "#@"))
+    return UUID(uuidString: query) == id
+      || name.compare(query, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+  }
+
+  // MARK: Results
+
+  private func summary(_ record: TaskRecord) throws -> TaskSummary {
+    let project = try record.projectId.flatMap { id in
+      try service.store.projects().first { $0.id == id }
+    }
+    let area = try record.areaId.flatMap { id in try service.store.areas().first { $0.id == id } }
+    var estimate: Estimate?
+    if let min = record.estimateMin, let likely = record.estimateLikely,
+      let max = record.estimateMax
+    {
+      estimate = Estimate(min: min, likely: likely, max: max)
+    }
+    return TaskSummary(
+      id: record.id, title: record.title, status: record.status, project: project?.name,
+      area: area?.name, deferUntil: record.deferUntil, snoozedUntil: record.snoozedUntil,
+      time: record.time, timedKind: record.time == nil ? nil : record.timedKind,
+      deadline: record.deadline, estimate: estimate, waitingFor: record.waitingFor,
+      followUp: record.followUp, resumeNote: record.resumeNote,
+      inReminders: record.reminderID != nil)
+  }
+
+  private func summary(_ task: TaskItem) throws -> TaskSummary {
+    guard let record = try service.store.task(id: task.id) else {
+      throw TaskServiceError.notFound(task.id)
+    }
+    return try summary(record)
+  }
+
+  private func commitment(_ commitment: Commitment) -> CommitmentSummary {
+    switch commitment {
+    case .event(let event):
+      CommitmentSummary(
+        title: event.title, start: event.start, end: event.end,
+        travelMinutes: event.travelMinutes, taskID: nil)
+    case .appointment(let task):
+      CommitmentSummary(
+        title: task.title, start: task.time ?? task.createdAt, end: nil, travelMinutes: nil,
+        taskID: task.id)
+    }
+  }
+
+  private func nowResult(_ view: NowView) throws -> NowResult {
+    var result = NowResult(
+      kind: .nothing, task: nil, why: nil, commitment: nil, allDay: view.allDay.map(\.title),
+      waiting: view.waiting.map(\.name), missed: try view.missed.map(summary))
+    switch view.decision {
+    case .nothing:
+      result.why = "Nothing is eligible right now."
+    case .commitment(let value):
+      result.kind = .commitment
+      result.commitment = commitment(value)
+      result.why = "A fixed commitment takes over the Now view."
+    case .task(let pick):
+      result.kind = .task
+      result.task = try summary(pick.task)
+      switch pick.reason {
+      case .cueDue: result.why = "Its cue time has come."
+      case .starving:
+        result.why = "Its project is below its share or has not been worked on for a while."
+      case .planOrder(let work):
+        result.why = "First in plan order for \(work ? "work hours" : "outside work hours")."
+      }
+    }
+    return result
+  }
+
+  private func todayResult(_ view: TodayView) throws -> TodayResult {
+    TodayResult(
+      commitments: view.commitments.map(commitment), allDay: view.allDay.map(\.title),
+      groups: try view.groups.map { group in
+        TodayResult.Group(
+          project: group.project?.name, area: group.area.name, starving: group.isStarving,
+          tasks: try group.tasks.map(summary))
+      })
+  }
+}
