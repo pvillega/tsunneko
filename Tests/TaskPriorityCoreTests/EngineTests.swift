@@ -1,0 +1,461 @@
+import Foundation
+import Testing
+
+@testable import TaskPriorityCore
+
+/// A fixed week: Monday 7 Dec 2026 to Sunday 13 Dec, UTC, weeks starting on Monday.
+struct Week {
+  static let calendar: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "UTC")!
+    calendar.firstWeekday = 2
+    return calendar
+  }()
+
+  /// `day` 0 is Monday 7 Dec.
+  static func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+    calendar.date(
+      from: DateComponents(year: 2026, month: 12, day: 7 + day, hour: hour, minute: minute))!
+  }
+
+  static let workHours: [AvailabilityWindow] = [
+    .weekly(weekdays: [2, 3, 4, 5, 6], startMinute: 9 * 60, endMinute: 17 * 60)
+  ]
+}
+
+struct Fixture {
+  let work = Area(name: "Work", kind: .work, weeklyHours: 40)
+  let home = Area(name: "Home", kind: .personal, weeklyHours: 10)
+  let fun = Area(name: "Free time", kind: .freeTime, weeklyHours: 8)
+  let alpha: Project
+  let beta: Project
+  let garden: Project
+
+  init() {
+    alpha = Project(name: "Alpha", areaID: work.id, share: 0.6)
+    beta = Project(name: "Beta", areaID: work.id, share: 0.2)
+    garden = Project(name: "Garden", areaID: home.id, share: 0.5)
+  }
+
+  func task(
+    _ title: String, _ project: Project? = nil, area: Area? = nil, rank: Int? = nil,
+    created: Date = Week.at(-7, 9)
+  ) -> TaskItem {
+    TaskItem(
+      title: title, areaID: area?.id ?? project!.areaID, projectID: project?.id,
+      createdAt: created, planRank: rank)
+  }
+
+  func context(
+    now: Date, tasks: [TaskItem], events: [CalendarEvent] = [], holidays: [Holiday] = [],
+    lastWorked: [UUID: Date] = [:], minutes: [UUID: Int] = [:],
+    projects: [Project]? = nil
+  ) -> EngineContext {
+    EngineContext(
+      now: now, calendar: Week.calendar, workHours: Week.workHours, holidays: holidays,
+      areas: [work, home, fun], projects: projects ?? [alpha, beta, garden], tasks: tasks,
+      events: events, lastWorked: lastWorked, minutesWorkedThisWeek: minutes)
+  }
+
+  /// Keeps both work projects recently worked and on share, so the starvation guard stays quiet.
+  func calm(_ now: Date) -> (lastWorked: [UUID: Date], minutes: [UUID: Int]) {
+    let all = [alpha, beta, garden]
+    return (
+      Dictionary(uniqueKeysWithValues: all.map { ($0.id, now) }),
+      Dictionary(uniqueKeysWithValues: all.map { ($0.id, 10_000) })
+    )
+  }
+}
+
+func event(
+  _ title: String, start: Date, minutes: Int = 60, travel: Int? = nil,
+  availability: CalendarEvent.Availability = .busy, declined: Bool = false,
+  allDay: Bool = false, id: String? = nil
+) -> CalendarEvent {
+  CalendarEvent(
+    key: OccurrenceKey(externalIdentifier: id ?? title, occurrenceDate: start), title: title,
+    calendarID: "cal", start: start, end: start.addingTimeInterval(Double(minutes) * 60),
+    isAllDay: allDay, availability: availability, isDeclined: declined, travelMinutes: travel)
+}
+
+func pickedTitle(_ view: NowView) -> String? {
+  switch view.decision {
+  case .task(let pick): pick.task.title
+  case .commitment(let commitment): "commitment: \(commitment.title)"
+  case .nothing: nil
+  }
+}
+
+@Suite struct NowViewScenarios {
+  let f = Fixture()
+
+  @Test func meetingWithTravelTakesOverTwentyFiveMinutesBefore() {
+    // Starts at 10:00 with 15 min travel and the 10 min buffer: takes over from 9:35.
+    let meeting = event("Client visit", start: Week.at(0, 10), travel: 15)
+    let tasks = [f.task("Write report", f.alpha)]
+    let calm = f.calm(Week.at(0, 9))
+    for (time, expected) in [
+      (Week.at(0, 9, 34), "Write report"),
+      (Week.at(0, 9, 35), "commitment: Client visit"),
+      (Week.at(0, 10, 59), "commitment: Client visit"),
+      (Week.at(0, 11), "Write report"),
+    ] {
+      let view = f.context(
+        now: time, tasks: tasks, events: [meeting], lastWorked: calm.lastWorked,
+        minutes: calm.minutes
+      ).nowView()
+      #expect(pickedTitle(view) == expected, "at \(time)")
+    }
+  }
+
+  @Test func freeDeclinedMarkedAndInfoEventsDoNotTakeOver() {
+    let now = Week.at(0, 10, 15)
+    let calm = f.calm(now)
+    let start = Week.at(0, 10)
+    let ignored = [
+      event("Focus block", start: start, availability: .free),
+      event("Declined sync", start: start, declined: true),
+      event("Done standup", start: start, id: "standup"),
+      event("Info", start: start, id: "info-series"),
+    ]
+    var context = f.context(
+      now: now, tasks: [f.task("Write report", f.alpha)], events: ignored,
+      lastWorked: calm.lastWorked, minutes: calm.minutes)
+    context.marks[OccurrenceKey(externalIdentifier: "standup", occurrenceDate: start)] = .done
+    context.classifications["info-series"] = .info
+    #expect(pickedTitle(context.nowView()) == "Write report")
+
+    // The same timed event, busy and not marked, does take over.
+    context.events.append(event("Real meeting", start: start))
+    #expect(pickedTitle(context.nowView()) == "commitment: Real meeting")
+  }
+
+  @Test func workRanksFirstInWorkHoursAndLastOutside() {
+    let tasks = [
+      f.task("Mow lawn", f.garden, rank: 1),
+      f.task("Write report", f.alpha, rank: 2),
+    ]
+    let calm = f.calm(Week.at(1, 0))
+    let morning = f.context(
+      now: Week.at(1, 10), tasks: tasks, lastWorked: calm.lastWorked, minutes: calm.minutes)
+    let evening = f.context(
+      now: Week.at(1, 19), tasks: tasks, lastWorked: calm.lastWorked, minutes: calm.minutes)
+    #expect(pickedTitle(morning.nowView()) == "Write report")
+    #expect(pickedTitle(evening.nowView()) == "Mow lawn")
+
+    // Outside work hours work is ranked lower, not hidden (C4).
+    let onlyWork = f.context(
+      now: Week.at(1, 19), tasks: [tasks[1]], lastWorked: calm.lastWorked,
+      minutes: calm.minutes)
+    #expect(pickedTitle(onlyWork.nowView()) == "Write report")
+  }
+
+  @Test func fullHolidayExcludesWorkButHalfHolidayDoesNot() {
+    let now = Week.at(2, 10)
+    let calm = f.calm(now)
+    let tasks = [f.task("Write report", f.alpha), f.task("Mow lawn", f.garden)]
+    let holiday = f.context(
+      now: now, tasks: tasks, holidays: [Holiday(day: Week.at(2, 0))],
+      lastWorked: calm.lastWorked, minutes: calm.minutes)
+    #expect(pickedTitle(holiday.nowView()) == "Mow lawn")
+    #expect(!holiday.todayView().groups.contains { $0.area.kind == .work })
+
+    let half = f.context(
+      now: now, tasks: tasks, holidays: [Holiday(day: Week.at(2, 0), isHalf: true)],
+      lastWorked: calm.lastWorked, minutes: calm.minutes)
+    #expect(pickedTitle(half.nowView()) == "Write report")
+
+    // An all-day event classified as time off is a holiday too (C27).
+    var classified = f.context(
+      now: now, tasks: tasks,
+      events: [event("Off", start: Week.at(2, 0), minutes: 24 * 60, allDay: true, id: "off")],
+      lastWorked: calm.lastWorked, minutes: calm.minutes)
+    classified.classifications["off"] = .timeOff
+    #expect(pickedTitle(classified.nowView()) == "Mow lawn")
+  }
+
+  @Test func projectUnseenForThreeWorkingDaysWins() {
+    let tasks = [f.task("Alpha task", f.alpha, rank: 1), f.task("Beta task", f.beta, rank: 2)]
+    var minutes = f.calm(Week.at(0, 0)).minutes
+    minutes[f.beta.id] = 10_000
+    // Beta was last worked on Friday 4 Dec. By Wednesday 9 Dec, Mon, Tue and Wed have passed.
+    let lastWorked = [f.alpha.id: Week.at(2, 9), f.beta.id: Week.at(-3, 16)]
+    let tuesday = f.context(
+      now: Week.at(1, 11), tasks: tasks, lastWorked: lastWorked, minutes: minutes)
+    #expect(pickedTitle(tuesday.nowView()) == "Alpha task")
+    #expect(tuesday.nowView().waiting.isEmpty)
+
+    let wednesday = f.context(
+      now: Week.at(2, 11), tasks: tasks, lastWorked: lastWorked, minutes: minutes)
+    let view = wednesday.nowView()
+    #expect(pickedTitle(view) == "Beta task")
+    #expect(
+      view.decision
+        == .task(Pick(task: tasks[1], reason: .starving(projectID: f.beta.id))))
+
+    // A holiday on Monday is not a working day, so Beta is not starving yet on Wednesday.
+    let withHoliday = f.context(
+      now: Week.at(2, 11), tasks: tasks, holidays: [Holiday(day: Week.at(0, 0))],
+      lastWorked: lastWorked, minutes: minutes)
+    #expect(pickedTitle(withHoliday.nowView()) == "Alpha task")
+  }
+
+  @Test func projectBelowItsShareWinsAndOthersShowAsWaiting() {
+    // Thursday noon: about 51% of the week has gone. Beta's share is 0.2 × 40 h, so ~245 min expected.
+    let now = Week.at(3, 12)
+    let tasks = [f.task("Alpha task", f.alpha, rank: 1), f.task("Beta task", f.beta, rank: 2)]
+    let recent = [f.alpha.id: now, f.beta.id: now, f.garden.id: now]
+    let underShare = f.context(
+      now: now, tasks: tasks + [f.task("Weed beds", f.garden)], lastWorked: recent,
+      minutes: [f.alpha.id: 900, f.beta.id: 60, f.garden.id: 0])
+    let view = underShare.nowView()
+    #expect(pickedTitle(view) == "Beta task")
+    // Garden is starving too but is personal; it shows as waiting rather than winning in work hours.
+    #expect(view.waiting.map(\.name) == ["Garden"])
+
+    let onShare = f.context(
+      now: now, tasks: tasks, lastWorked: recent,
+      minutes: [f.alpha.id: 900, f.beta.id: 200, f.garden.id: 600])
+    #expect(pickedTitle(onShare.nowView()) == "Alpha task")
+  }
+
+  @Test func cueStaysHiddenUntilItsTimeThenJumpsAhead() {
+    var cue = f.task("Call plumber", area: f.home)
+    cue.time = Week.at(0, 18)
+    let tasks = [f.task("Mow lawn", f.garden, rank: 1), cue]
+    let calm = f.calm(Week.at(0, 0))
+    func pick(_ time: Date) -> String? {
+      pickedTitle(
+        f.context(now: time, tasks: tasks, lastWorked: calm.lastWorked, minutes: calm.minutes)
+          .nowView())
+    }
+    #expect(pick(Week.at(0, 17, 59)) == "Mow lawn")
+    #expect(pick(Week.at(0, 18)) == "Call plumber")
+    // After the boost window it falls back into plan order (no rank, so after Mow lawn).
+    #expect(pick(Week.at(0, 19, 1)) == "Mow lawn")
+    // A cue never goes to Missed.
+    let nextDay = f.context(now: Week.at(1, 8), tasks: tasks)
+    #expect(nextDay.nowView().missed.isEmpty)
+  }
+
+  @Test func appointmentTakesOverThenGoesToMissedNextDay() {
+    var dentist = f.task("Dentist", area: f.home)
+    dentist.time = Week.at(0, 15)
+    dentist.timedKind = .appointment
+    let tasks = [f.task("Write report", f.alpha), dentist]
+    let calm = f.calm(Week.at(0, 0))
+    func view(_ time: Date) -> NowView {
+      f.context(now: time, tasks: tasks, lastWorked: calm.lastWorked, minutes: calm.minutes)
+        .nowView()
+    }
+    #expect(pickedTitle(view(Week.at(0, 14, 49))) == "Write report")
+    #expect(pickedTitle(view(Week.at(0, 14, 50))) == "commitment: Dentist")
+    #expect(pickedTitle(view(Week.at(0, 15, 30))) == "Write report")
+    #expect(view(Week.at(0, 23, 59)).missed.isEmpty)
+    #expect(view(Week.at(1, 9)).missed.map(\.title) == ["Dentist"])
+  }
+
+  @Test func closedWindowDeferAndSnoozeHideTasks() {
+    let evenings = Project(
+      name: "Course", areaID: f.home.id, share: 0.3,
+      windows: [.weekly(weekdays: [3, 5], startMinute: 19 * 60, endMinute: 21 * 60)])
+    var deferred = f.task("Deferred", area: f.home, rank: 1)
+    deferred.deferUntil = Week.at(1, 20)
+    var snoozed = f.task("Snoozed", area: f.home, rank: 2)
+    snoozed.snoozedUntil = Week.at(1, 21)
+    let course = f.task("Watch lecture", evenings, rank: 3)
+    let fallback = f.task("Fallback", area: f.home, rank: 4)
+    let tasks = [deferred, snoozed, course, fallback]
+    let projects = [f.alpha, f.beta, f.garden, evenings]
+    func pick(_ time: Date) -> String? {
+      pickedTitle(f.context(now: time, tasks: tasks, projects: projects).nowView())
+    }
+    #expect(pick(Week.at(1, 18)) == "Fallback")
+    #expect(pick(Week.at(1, 19)) == "Watch lecture")  // Tuesday 19:00, window open
+    #expect(pick(Week.at(1, 20)) == "Deferred")
+    #expect(pick(Week.at(2, 19, 30)) == "Deferred")  // Wednesday: window closed, defer passed
+    #expect(pick(Week.at(1, 21, 30)) == "Deferred")
+  }
+
+  @Test func allDayEventsShowAsStripNotTakeover() {
+    let now = Week.at(4, 10)
+    let calm = f.calm(now)
+    let birthday = event(
+      "Ana's birthday", start: Week.at(4, 0), minutes: 24 * 60, allDay: true, id: "bday")
+    var context = f.context(
+      now: now, tasks: [f.task("Write report", f.alpha)], events: [birthday],
+      lastWorked: calm.lastWorked, minutes: calm.minutes)
+    let view = context.nowView()
+    #expect(pickedTitle(view) == "Write report")
+    #expect(view.allDay.map(\.title) == ["Ana's birthday"])
+
+    context.marks[birthday.key] = .done
+    #expect(context.nowView().allDay.isEmpty)
+  }
+}
+
+@Suite struct TodayViewScenarios {
+  let f = Fixture()
+
+  @Test func groupsNextThreeTasksPerProjectInShareOrder() {
+    let now = Week.at(1, 10)
+    var lunch = f.task("Book lunch", area: f.home)
+    lunch.time = Week.at(1, 12)
+    var dentist = f.task("Dentist", area: f.home)
+    dentist.time = Week.at(1, 16)
+    dentist.timedKind = .appointment
+    var tomorrow = f.task("Beta later", f.beta, rank: 0)
+    tomorrow.deferUntil = Week.at(2, 9)
+    let tasks =
+      (1...4).map { (n: Int) in f.task("Alpha \(n)", f.alpha, rank: n) }
+      + [f.task("Beta 1", f.beta, rank: 1), tomorrow, f.task("Weed", f.garden), lunch, dentist]
+    let view = f.context(
+      now: now, tasks: tasks, events: [event("Standup", start: Week.at(1, 9, 30))]
+    ).todayView()
+
+    #expect(view.commitments.map(\.title) == ["Standup", "Dentist"])
+    #expect(
+      view.groups.map { $0.project?.name ?? "single: \($0.area.name)" } == [
+        "Alpha", "Beta", "Garden", "single: Home",
+      ])
+    #expect(view.groups[0].tasks.map(\.title) == ["Alpha 1", "Alpha 2", "Alpha 3"])
+    #expect(view.groups[1].tasks.map(\.title) == ["Beta 1"])
+    // A cue later today counts; its time is still to come.
+    #expect(view.groups[3].tasks.map(\.title) == ["Book lunch"])
+  }
+
+  @Test func projectWindowLaterTodayCountsButNotTomorrow() {
+    let evening = Project(
+      name: "Course", areaID: f.home.id, share: 0.3,
+      windows: [.weekly(weekdays: [3], startMinute: 19 * 60, endMinute: 21 * 60)])
+    let tasks = [f.task("Watch lecture", evening)]
+    let projects = [evening]
+    let tuesday = f.context(now: Week.at(1, 10), tasks: tasks, projects: projects).todayView()
+    let monday = f.context(now: Week.at(0, 10), tasks: tasks, projects: projects).todayView()
+    #expect(tuesday.groups.map { $0.project?.name } == ["Course"])
+    #expect(monday.groups.isEmpty)
+  }
+}
+
+@Suite struct PlanningScenarios {
+  let f = Fixture()
+
+  @Test func capacityIsConfiguredHoursMinusBusyTime() {
+    let week = Week.calendar.dateInterval(of: .weekOfYear, for: Week.at(0, 12))!
+    let meetings = [
+      event("Offsite", start: Week.at(1, 9), minutes: 8 * 60),
+      event("Optional", start: Week.at(2, 9), minutes: 60, availability: .free),
+    ]
+    func planned(_ minutes: Int) -> [TaskItem] {
+      var task = f.task("Big", f.alpha)
+      task.estimate = EstimateRange(min: minutes / 2, likely: minutes, max: minutes * 2)
+      return [task]
+    }
+    let context = f.context(now: Week.at(0, 12), tasks: [], events: meetings)
+    // 40 + 10 + 8 h = 58 h; minus the 8 h offsite = 50 h = 3000 min. The free event is not busy.
+    #expect(context.capacity(week: week, planned: []).availableMinutes == 3000)
+    #expect(context.capacity(week: week, planned: planned(2550)).level == .ok)  // 85%
+    #expect(context.capacity(week: week, planned: planned(2551)).level == .amber)
+    #expect(context.capacity(week: week, planned: planned(3001)).level == .red)
+
+    // A full and a half holiday take 1.5 of 5 work days from the 40 work hours: 28 h left.
+    let holidays = f.context(
+      now: Week.at(0, 12), tasks: [],
+      holidays: [Holiday(day: Week.at(3, 0)), Holiday(day: Week.at(4, 0), isHalf: true)])
+    #expect(holidays.capacity(week: week, planned: []).availableMinutes == (28 + 18) * 60)
+  }
+
+  @Test func limitsWarnOnlyAboveDefaults() {
+    let fiveWork = (1...5).map { Project(name: "W\($0)", areaID: f.work.id, share: 0.1) }
+    let fivePersonal = (1...5).map { Project(name: "P\($0)", areaID: f.home.id, share: 0.1) }
+    let someday = Project(name: "Later", areaID: f.work.id, share: 0, status: .someday)
+    let missions = (1...3).map { Mission(name: "M\($0)", areaID: f.home.id) }
+    let warnings = limitWarnings(
+      areas: [f.work, f.home], projects: fiveWork + [someday] + fivePersonal,
+      missions: missions, capacity: Capacity(availableMinutes: 100, plannedMinutes: 101),
+      dailyPlanCount: 5)
+    #expect(
+      warnings == [
+        .missions(areaID: f.home.id, count: 3, limit: 2),
+        .activeProjects(kind: .personal, count: 5, limit: 4),
+        .plannedHours(load: 1.01, limit: 1),
+      ])
+  }
+
+  @Test func snoozePresets() {
+    let calendar = Week.calendar
+    #expect(SnoozePreset.oneHour.until(from: Week.at(1, 10), calendar: calendar) == Week.at(1, 11))
+    #expect(
+      SnoozePreset.laterToday.until(from: Week.at(1, 10), calendar: calendar) == Week.at(1, 13))
+    #expect(
+      SnoozePreset.laterToday.until(from: Week.at(1, 22), calendar: calendar) == Week.at(2, 9))
+    #expect(SnoozePreset.tomorrow.until(from: Week.at(1, 10), calendar: calendar) == Week.at(2, 9))
+    #expect(SnoozePreset.nextWeek.until(from: Week.at(1, 10), calendar: calendar) == Week.at(7, 9))
+  }
+
+  @Test func fvpOrdersByRepeatedPreferenceChains() {
+    // Forster's worked example shape: the owner's true preference is the reverse alphabet,
+    // except "a" which they always want least. FVP must recover the full preference order.
+    let items = ["a", "b", "c", "d", "e"]
+    let preference = ["e", "d", "c", "b", "a"]
+    var session = FVPSession(items: items)
+    var questions = 0
+    while let question = session.question {
+      questions += 1
+      let prefer =
+        preference.firstIndex(of: question.candidate)! < preference.firstIndex(
+          of: question.benchmark)!
+      session.answer(preferCandidate: prefer)
+    }
+    #expect(session.ordered == preference)
+    #expect(questions < 15)
+
+    var empty = FVPSession<String>(items: [])
+    #expect(empty.question == nil)
+    empty.answer(preferCandidate: true)
+    #expect(empty.ordered.isEmpty)
+  }
+
+  @Test func fvpKeepsListOrderWhenNothingIsPreferred() {
+    var session = FVPSession(items: [1, 2, 3, 4])
+    while session.question != nil { session.answer(preferCandidate: false) }
+    #expect(session.ordered == [1, 2, 3, 4])
+  }
+}
+
+@Suite struct RitualScenarios {
+  let calendar = Week.calendar
+
+  @Test func dailyBannerShowsFromTriggerAndExpiresAfterFourHours() {
+    let planning = Ritual.dailyPlanning()
+    #expect(planning.dueTrigger(now: Week.at(1, 8, 59), lastActed: nil, calendar: calendar) == nil)
+    #expect(
+      planning.dueTrigger(now: Week.at(1, 9), lastActed: nil, calendar: calendar) == Week.at(1, 9))
+    #expect(planning.dueTrigger(now: Week.at(1, 12, 59), lastActed: nil, calendar: calendar) != nil)
+    #expect(planning.dueTrigger(now: Week.at(1, 13), lastActed: nil, calendar: calendar) == nil)
+    // Done or skipped after today's trigger hides it; acting yesterday does not.
+    #expect(
+      planning.dueTrigger(now: Week.at(1, 10), lastActed: Week.at(1, 9, 5), calendar: calendar)
+        == nil)
+    #expect(
+      planning.dueTrigger(now: Week.at(1, 10), lastActed: Week.at(0, 9, 5), calendar: calendar)
+        == Week.at(1, 9))
+    // Not on weekends.
+    #expect(planning.dueTrigger(now: Week.at(5, 10), lastActed: nil, calendar: calendar) == nil)
+  }
+
+  @Test func weeklyReviewStaysUpToTwoDays() {
+    let review = Ritual.weeklyReview()  // Friday 15:00
+    #expect(
+      review.dueTrigger(now: Week.at(4, 15), lastActed: nil, calendar: calendar) == Week.at(4, 15))
+    #expect(review.dueTrigger(now: Week.at(6, 14, 59), lastActed: nil, calendar: calendar) != nil)
+    #expect(review.dueTrigger(now: Week.at(6, 15), lastActed: nil, calendar: calendar) == nil)
+  }
+}
+
+@Test func occurrenceKeyStripsDetachedSuffix() {
+  let date = Week.at(0, 10)
+  #expect(
+    OccurrenceKey(externalIdentifier: "ABC/RID=123456", occurrenceDate: date)
+      == OccurrenceKey(externalIdentifier: "ABC", occurrenceDate: date))
+}
