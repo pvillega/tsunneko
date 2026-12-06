@@ -11,6 +11,8 @@ let package = Package(
   products: [
     .library(name: "TaskPriorityCore", targets: ["TaskPriorityCore"]),
     .library(name: "TaskPriorityStore", targets: ["TaskPriorityStore"]),
+    // EventKit adapter; compiles to an empty module on Linux.
+    .library(name: "TaskPriorityApple", targets: ["TaskPriorityApple"]),
   ],
   dependencies: [
     .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0")
@@ -20,6 +22,7 @@ let package = Package(
     .target(
       name: "TaskPriorityStore",
       dependencies: ["TaskPriorityCore", .product(name: "GRDB", package: "GRDB.swift")]),
+    .target(name: "TaskPriorityApple", dependencies: ["TaskPriorityCore", "TaskPriorityStore"]),
     .testTarget(name: "TaskPriorityCoreTests", dependencies: ["TaskPriorityCore"]),
     .testTarget(name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"]),
   ]

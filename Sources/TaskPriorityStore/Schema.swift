@@ -36,7 +36,8 @@ enum Schema {
         t.column("reminderID", .text).unique()
         t.column("title", .text).notNull()
         t.column("notes", .text).notNull().defaults(to: "")
-        t.belongsTo("area").notNull()
+        // nil for inbox items that are not clarified yet.
+        t.belongsTo("area")
         t.belongsTo("project")
         t.column("status", .text).notNull()
         t.column("deferUntil", .datetime)

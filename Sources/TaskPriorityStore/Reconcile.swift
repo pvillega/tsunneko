@@ -1,0 +1,143 @@
+import Foundation
+import TaskPriorityCore
+
+/// A reminder as read from Reminders, in plain values (the Apple layer fills it from EventKit).
+public struct ReminderEntry: Hashable, Sendable {
+  public var id: String
+  public var listID: String
+  public var title: String
+  public var notes: String
+  public var isCompleted: Bool
+  public var completionDate: Date?
+
+  public init(
+    id: String, listID: String, title: String, notes: String = "", isCompleted: Bool = false,
+    completionDate: Date? = nil
+  ) {
+    self.id = id
+    self.listID = listID
+    self.title = title
+    self.notes = notes
+    self.isCompleted = isCompleted
+    self.completionDate = completionDate
+  }
+}
+
+/// What a Reminders list stands for (C21). Lists without a role are left alone until onboarding maps them.
+public enum ListRole: Hashable, Sendable {
+  case area(UUID)
+  case project(UUID)
+  case someday
+  case somedayProjects
+  case waiting
+  case rituals
+}
+
+/// The store changes one reconcile pass makes. Reconcile never writes to Reminders: it only
+/// brings SQLite in line with what the owner did there (Q9).
+public struct ReconcileResult: Hashable, Sendable {
+  public var updated: [TaskRecord] = []
+  public var imported: [TaskRecord] = []
+  public var completed: [TaskRecord] = []
+  public var reopened: [TaskRecord] = []
+  public var orphaned: [TaskRecord] = []
+  public var history: [HistoryRecord] = []
+
+  public var isEmpty: Bool { updated.isEmpty && imported.isEmpty && history.isEmpty }
+}
+
+extension Store {
+  /// Compares SQLite with a full read of Reminders and returns the changes, without applying them.
+  ///
+  /// - Title, notes and list edits made in Reminders win; a move to a project or area list moves the task.
+  /// - Completed in Reminders: the task becomes done. Un-completed: it becomes a next action again.
+  ///   A completed occurrence of a recurring reminder arrives as a new completed reminder; it is not
+  ///   imported, because its series keeps the original identifier (M0 spike 2).
+  /// - Missing from Reminders: the row is flagged orphaned, never deleted. It clears if the reminder returns.
+  /// - An open reminder unknown to SQLite in a list with a role is imported: into the inbox,
+  ///   or as someday or waiting-for for those lists. The Rituals list is never imported.
+  public func reconcile(
+    reminders: [ReminderEntry], roles: [String: ListRole], projectAreas: [UUID: UUID],
+    now: Date
+  ) throws -> ReconcileResult {
+    var result = ReconcileResult()
+    let byID = Dictionary(reminders.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+    let known = try writer.read { try TaskRecord.fetchAll($0) }.filter { $0.deletedAt == nil }
+    var knownIDs = Set<String>()
+
+    for task in known {
+      guard let reminderID = task.reminderID else { continue }
+      knownIDs.insert(reminderID)
+      var next = task
+      guard let reminder = byID[reminderID] else {
+        if task.orphanedAt == nil && task.status != .done && task.status != .dropped {
+          next.orphanedAt = now
+          result.orphaned.append(next)
+          result.updated.append(next)
+        }
+        continue
+      }
+      next.orphanedAt = nil
+      next.title = reminder.title
+      next.notes = reminder.notes
+      switch roles[reminder.listID] {
+      case .project(let projectID):
+        next.projectId = projectID
+        next.areaId = projectAreas[projectID] ?? next.areaId
+      case .area(let areaID):
+        next.projectId = nil
+        next.areaId = areaID
+      case .someday where next.status == .next || next.status == .inbox:
+        next.status = .someday
+      case .waiting where next.status == .next || next.status == .inbox:
+        next.status = .waiting
+      default:
+        break
+      }
+      if reminder.isCompleted && next.status != .done && next.status != .dropped {
+        next.status = .done
+        result.completed.append(next)
+        result.history.append(
+          HistoryRecord(
+            taskId: next.id, projectId: next.projectId, kind: .done,
+            at: reminder.completionDate ?? now, detail: "completed in Reminders"))
+      } else if !reminder.isCompleted && next.status == .done {
+        next.status = next.areaId == nil ? .inbox : .next
+        result.reopened.append(next)
+      }
+      if next != task { result.updated.append(next) }
+    }
+
+    for reminder in reminders where !reminder.isCompleted && !knownIDs.contains(reminder.id) {
+      guard let role = roles[reminder.listID], role != .rituals else { continue }
+      var record = TaskRecord(
+        inbox: reminder.title, notes: reminder.notes, reminderID: reminder.id, at: now)
+      switch role {
+      case .area(let areaID):
+        record.areaId = areaID
+      case .project(let projectID):
+        record.projectId = projectID
+        record.areaId = projectAreas[projectID]
+      case .someday, .somedayProjects:
+        record.status = .someday
+      case .waiting:
+        record.status = .waiting
+      case .rituals:
+        break
+      }
+      result.imported.append(record)
+    }
+    return result
+  }
+
+  /// Applies a reconcile result in one transaction.
+  public func apply(_ result: ReconcileResult, at now: Date) throws {
+    try writer.write { db in
+      for var record in result.updated + result.imported {
+        record.updatedAt = now
+        try record.save(db)
+      }
+      for entry in result.history { try entry.insert(db) }
+    }
+  }
+}

@@ -87,7 +87,8 @@ public struct TaskRecord: Codable, Hashable, Sendable, FetchableRecord, Persista
   public var reminderID: String?
   public var title: String
   public var notes: String
-  public var areaId: UUID
+  /// nil for an inbox item that has not been clarified.
+  public var areaId: UUID?
   public var projectId: UUID?
   public var status: TaskItem.Status
   public var deferUntil: Date?
@@ -140,7 +141,21 @@ public struct TaskRecord: Codable, Hashable, Sendable, FetchableRecord, Persista
     planRank = item.planRank
   }
 
-  public var item: TaskItem {
+  /// Creates an unclarified inbox item (Q2).
+  public init(inbox title: String, notes: String = "", reminderID: String? = nil, at now: Date) {
+    id = UUID()
+    self.reminderID = reminderID
+    self.title = title
+    self.notes = notes
+    status = .inbox
+    timedKind = .cue
+    createdAt = now
+    updatedAt = now
+  }
+
+  /// The engine's view of this task; nil until it has an area.
+  public var item: TaskItem? {
+    guard let areaId else { return nil }
     var estimate: EstimateRange?
     if let min = estimateMin, let likely = estimateLikely, let max = estimateMax {
       estimate = EstimateRange(min: min, likely: likely, max: max)

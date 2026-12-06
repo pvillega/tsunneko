@@ -239,7 +239,7 @@ public final class Store: Sendable {
     return EngineContext(
       now: now, calendar: calendar, workHours: workHours, holidays: try holidays(),
       areas: try areas().map(\.area), projects: try projects().map(\.project),
-      tasks: try tasks().filter { $0.orphanedAt == nil }.map(\.item), events: events,
+      tasks: try tasks().filter { $0.orphanedAt == nil }.compactMap(\.item), events: events,
       commitmentCalendarIDs: commitmentCalendarIDs, marks: try marks(),
       classifications: try classifications(), lastWorked: try lastWorked(),
       minutesWorkedThisWeek: try minutesWorked(since: weekStart), settings: settings)

@@ -1,0 +1,119 @@
+import Foundation
+import TaskPriorityCore
+import Testing
+
+@testable import TaskPriorityStore
+
+@Suite struct ReconcileTests {
+  let now = Date(timeIntervalSince1970: 1_797_000_000)
+  let work = Area(name: "Work", kind: .work, weeklyHours: 40)
+  let home = Area(name: "Home", kind: .personal, weeklyHours: 10)
+  let alpha: Project
+
+  init() { alpha = Project(name: "Alpha", areaID: work.id, share: 0.5) }
+
+  var roles: [String: ListRole] {
+    [
+      "L-alpha": .project(alpha.id), "L-home": .area(home.id), "L-someday": .someday,
+      "L-waiting": .waiting, "L-rituals": .rituals,
+    ]
+  }
+
+  func seeded(_ tasks: [TaskRecord]) throws -> Store {
+    let store = try Store.inMemory()
+    try store.save(AreaRecord(work, at: now), at: now)
+    try store.save(AreaRecord(home, at: now), at: now)
+    try store.save(ProjectRecord(alpha, at: now), at: now)
+    for task in tasks { try store.save(task, at: now) }
+    return store
+  }
+
+  func record(_ title: String, _ reminderID: String, status: TaskItem.Status = .next) -> TaskRecord
+  {
+    TaskRecord(
+      TaskItem(title: title, areaID: work.id, projectID: alpha.id, status: status, createdAt: now),
+      reminderID: reminderID, at: now)
+  }
+
+  func sync(_ store: Store, _ reminders: [ReminderEntry]) throws -> ReconcileResult {
+    let result = try store.reconcile(
+      reminders: reminders, roles: roles, projectAreas: [alpha.id: work.id], now: now)
+    try store.apply(result, at: now)
+    return result
+  }
+
+  @Test func unchangedRemindersChangeNothing() throws {
+    let store = try seeded([record("Write report", "R1")])
+    let result = try sync(
+      store, [ReminderEntry(id: "R1", listID: "L-alpha", title: "Write report")])
+    #expect(result.isEmpty)
+  }
+
+  @Test func editsMovesAndCompletionInRemindersReachSQLite() throws {
+    let store = try seeded([
+      record("Write report", "R1"), record("Call Ana", "R2"), record("Old", "R3", status: .done),
+    ])
+    let completedAt = now.addingTimeInterval(-60)
+    _ = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Write Q4 report", notes: "draft"),
+        ReminderEntry(
+          id: "R2", listID: "L-home", title: "Call Ana", isCompleted: true,
+          completionDate: completedAt),
+        ReminderEntry(id: "R3", listID: "L-alpha", title: "Old"),
+      ])
+    let r1 = try #require(try store.task(reminderID: "R1"))
+    #expect(r1.title == "Write Q4 report" && r1.notes == "draft")
+    let r2 = try #require(try store.task(reminderID: "R2"))
+    #expect(r2.status == .done && r2.areaId == home.id && r2.projectId == nil)
+    #expect(try store.history(since: .distantPast).map(\.at) == [completedAt])
+    #expect(try store.task(reminderID: "R3")?.status == .next)  // un-completed in Reminders
+  }
+
+  @Test func missingReminderIsOrphanedNotDeletedAndRecovers() throws {
+    let store = try seeded([record("Write report", "R1")])
+    let first = try sync(store, [])
+    #expect(first.orphaned.map(\.reminderID) == ["R1"])
+    let row = try #require(try store.task(reminderID: "R1"))
+    #expect(row.orphanedAt == now && row.deletedAt == nil)
+    // Orphans stay out of the engine.
+    #expect(
+      try store.engineContext(now: now, calendar: .current, workHours: [], events: []).tasks
+        .isEmpty)
+    // A second pass does not re-flag it.
+    #expect(try sync(store, []).isEmpty)
+
+    _ = try sync(store, [ReminderEntry(id: "R1", listID: "L-alpha", title: "Write report")])
+    #expect(try store.task(reminderID: "R1")?.orphanedAt == nil)
+  }
+
+  @Test func remindersCreatedOutsideTheAppAreImportedByListRole() throws {
+    let store = try seeded([])
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(id: "N1", listID: "L-alpha", title: "From phone"),
+        ReminderEntry(id: "N2", listID: "L-someday", title: "Learn piano"),
+        ReminderEntry(id: "N3", listID: "L-waiting", title: "Invoice from Bob"),
+        ReminderEntry(id: "N4", listID: "L-rituals", title: "Weekly Review"),
+        ReminderEntry(id: "N5", listID: "L-unmapped", title: "Groceries"),
+        ReminderEntry(id: "N6", listID: "L-alpha", title: "Done occurrence", isCompleted: true),
+      ])
+    #expect(result.imported.map(\.reminderID) == ["N1", "N2", "N3"])
+    let n1 = try #require(try store.task(reminderID: "N1"))
+    #expect(n1.status == .inbox && n1.projectId == alpha.id && n1.areaId == work.id)
+    #expect(try store.task(reminderID: "N2")?.status == .someday)
+    #expect(try store.task(reminderID: "N3")?.status == .waiting)
+    // Imported once only.
+    #expect(
+      try sync(
+        store,
+        [
+          ReminderEntry(id: "N1", listID: "L-alpha", title: "From phone"),
+          ReminderEntry(id: "N2", listID: "L-someday", title: "Learn piano"),
+          ReminderEntry(id: "N3", listID: "L-waiting", title: "Invoice from Bob"),
+        ]
+      ).isEmpty)
+  }
+}
