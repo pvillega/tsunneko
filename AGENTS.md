@@ -11,5 +11,5 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 
 ## Requirements
 
-- Requirements, research and decisions live in `docs/requirements.md` (master copy: the Amp artifact linked at its top). Read it before planning or implementing features.
-- Deferred v2/v3 items are in section 8 of that file. The model comparison harness and results are in `docs/research/model-eval/`.
+- Requirements, research and decisions live only in the Amp document linked from `docs/requirements.md`. Read it with the artifact tool before planning or implementing features, and update it there rather than copying it into the repo.
+- Deferred v2/v3 items are in section 8 of that document. The model comparison harness and results are in `docs/research/model-eval/`.
