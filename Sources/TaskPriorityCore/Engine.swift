@@ -93,8 +93,9 @@ public enum Commitment: Hashable, Sendable {
 public enum PickReason: Hashable, Sendable {
   /// A cue reminder whose time has just come.
   case cueDue
-  /// The starvation guard chose this project (Q11).
-  case starving(projectID: UUID)
+  /// The starvation guard chose this project (Q11): unseen for `unseenDays` working days,
+  /// or, when nil, behind its share of the week.
+  case starving(projectID: UUID, unseenDays: Int?)
   /// The first eligible task in plan order, in the tier the hour favours.
   case planOrder(duringWorkHours: Bool)
 }
@@ -277,11 +278,7 @@ extension EngineContext {
   /// How starving a project is, or nil when it is not. Higher is more starving.
   func starvation(of project: Project) -> Double? {
     guard project.status == .active, let area = area(project.areaID) else { return nil }
-    var score: Double?
-    if let last = lastWorked[project.id] {
-      let days = daysSince(last, workOnly: area.kind == .work)
-      if days >= settings.starvationWorkingDays { score = Double(days) }
-    }
+    var score = unseenDays(project).map(Double.init)
     let expected = project.share * area.weeklyHours * 60 * weekFractionElapsed
     let worked = Double(minutesWorkedThisWeek[project.id] ?? 0)
     if expected >= Double(settings.minimumShareMinutes),
@@ -290,6 +287,13 @@ extension EngineContext {
       score = max(score ?? 0, 1 - worked / expected)
     }
     return score
+  }
+
+  /// Working days since the project was last worked on, when that reaches the starvation threshold.
+  func unseenDays(_ project: Project) -> Int? {
+    guard let last = lastWorked[project.id], let area = area(project.areaID) else { return nil }
+    let days = daysSince(last, workOnly: area.kind == .work)
+    return days >= settings.starvationWorkingDays ? days : nil
   }
 
   /// Starving projects, most starving first.
@@ -327,7 +331,8 @@ extension EngineContext {
         candidates.contains { $0.projectID == project.id }
       }) {
         let task = candidates.first { $0.projectID == project.id }!
-        pick = Pick(task: task, reason: .starving(projectID: project.id))
+        pick = Pick(
+          task: task, reason: .starving(projectID: project.id, unseenDays: unseenDays(project)))
       } else {
         pick = Pick(task: candidates[0], reason: .planOrder(duringWorkHours: isWorkTime))
       }

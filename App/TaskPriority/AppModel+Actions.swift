@@ -1,0 +1,85 @@
+import Foundation
+import TaskPriorityCore
+import TaskPriorityStore
+
+/// UI actions. Each goes through `TaskService`, then bumps `revision` so views recompute.
+extension AppModel {
+  func perform(_ action: () throws -> Void) {
+    do {
+      try action()
+      lastError = nil
+    } catch {
+      lastError = "\(error)"
+    }
+    changed()
+  }
+
+  func nowView(at now: Date) -> NowView? {
+    _ = revision
+    return try? engineContext(now: now).nowView()
+  }
+
+  func todayView(at now: Date) -> TodayView? {
+    _ = revision
+    return try? engineContext(now: now).todayView(tasksPerProject: settings.tasksPerProjectInToday)
+  }
+
+  func record(_ id: UUID) -> TaskRecord? { try? store.task(id: id) }
+
+  var inbox: [TaskRecord] {
+    _ = revision
+    // Orphans (deleted or moved away in Reminders) wait for the Weekly Review instead.
+    return ((try? store.tasks(statuses: [.inbox])) ?? []).filter { $0.orphanedAt == nil }
+  }
+
+  var areas: [AreaRecord] {
+    _ = revision
+    return (try? store.areas()) ?? []
+  }
+
+  var projects: [ProjectRecord] {
+    _ = revision
+    return (try? store.projects()) ?? []
+  }
+
+  func capture(_ text: String) {
+    perform { try service.capture(text, calendar: .current, now: Date()) }
+  }
+
+  func complete(_ id: UUID) { perform { try service.complete(id, now: Date()) } }
+
+  func snooze(_ id: UUID, _ preset: SnoozePreset, note: String?) {
+    let until = preset.until(
+      from: Date(), calendar: .current, morningMinute: settings.workStartMinute)
+    perform { try service.snooze(id, until: until, resumeNote: note, now: Date()) }
+  }
+
+  func setStatus(_ id: UUID, _ status: TaskItem.Status) {
+    perform { try service.setStatus(id, status, now: Date()) }
+  }
+
+  func clarify(_ id: UUID, _ answer: Clarification) {
+    perform { try service.clarify(id, answer, now: Date()) }
+  }
+
+  /// Swap to a waiting project: its first eligible task jumps to the front of the plan.
+  func swap(to projectID: UUID) {
+    perform {
+      let context = try engineContext()
+      guard let task = try service.swap(to: projectID, context: context),
+        var record = try store.task(id: task.id)
+      else { return }
+      let lowest = context.tasks.compactMap(\.planRank).min() ?? 0
+      record.planRank = lowest - 1
+      try store.save(record, at: Date())
+    }
+  }
+
+  func mark(_ event: CalendarEvent, _ mark: OccurrenceMark?) {
+    perform { try store.setMark(mark, for: event.key, at: Date()) }
+  }
+
+  func saveArea(_ area: AreaRecord) { perform { try store.save(area, at: Date()) } }
+  func saveProject(_ project: ProjectRecord) { perform { try store.save(project, at: Date()) } }
+  func deleteProject(_ id: UUID) { perform { try store.softDelete("project", id: id, at: Date()) } }
+}

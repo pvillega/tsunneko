@@ -11,30 +11,86 @@ struct TaskPriorityApp: App {
       MenuContent(model: model)
     }
     .menuBarExtraStyle(.window)
+    Settings {
+      SettingsView(model: model)
+    }
   }
 }
 
+enum Pane: String, CaseIterable, Identifiable {
+  case now = "Now"
+  case today = "Today"
+  case inbox = "Inbox"
+  var id: String { rawValue }
+}
+
 struct MenuContent: View {
-  let model: AppModel
+  @Bindable var model: AppModel
+  @State private var pane: Pane = .now
+  @Environment(\.openSettings) private var openSettings
+  @Environment(\.dismiss) private var dismiss
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
+    VStack(alignment: .leading, spacing: 10) {
       if !model.hasAccess {
         Text("task-priority needs Reminders and Calendar access.")
         Button("Grant access") { Task { await model.start() } }
+        Divider()
+      }
+      CaptureField(model: model)
+      Picker("", selection: $pane) {
+        ForEach(Pane.allCases) { pane in
+          Text(
+            pane == .inbox && !model.inbox.isEmpty ? "Inbox (\(model.inbox.count))" : pane.rawValue
+          )
+          .tag(pane)
+        }
+      }
+      .pickerStyle(.segmented)
+      .labelsHidden()
+      .background {
+        // ⌘1 to ⌘3 switch panes.
+        ForEach(Array(Pane.allCases.enumerated()), id: \.offset) { index, item in
+          Button("") { pane = item }
+            .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
+            .opacity(0)
+        }
+      }
+      Group {
+        switch pane {
+        case .now: NowPane(model: model)
+        case .today: TodayPane(model: model)
+        case .inbox: InboxPane(model: model)
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      if let error = model.lastError {
+        Text(error).font(.caption).foregroundStyle(.red).lineLimit(3)
       }
       Divider()
-      HStack {
-        Text(model.lastSyncSummary).font(.caption).foregroundStyle(.secondary)
+      HStack(spacing: 8) {
+        Text(model.lastSyncSummary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         Spacer()
-        Button("Sync now") { model.syncNow() }
+        Button("Sync now") { model.syncNow() }.controlSize(.small)
+        Button {
+          NSApplication.shared.activate()
+          openSettings()
+          dismiss()
+        } label: {
+          Image(systemName: "gearshape")
+        }
+        .buttonStyle(.borderless)
+        .help("Settings")
+        Button {
+          NSApplication.shared.terminate(nil)
+        } label: {
+          Image(systemName: "power")
+        }
+        .buttonStyle(.borderless)
+        .help("Quit")
       }
-      if let error = model.lastError {
-        Text(error).font(.caption).foregroundStyle(.red)
-      }
-      Button("Quit") { NSApplication.shared.terminate(nil) }
     }
     .padding(12)
-    .frame(width: 360)
+    .frame(width: 400)
   }
 }

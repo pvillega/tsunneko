@@ -191,7 +191,7 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(pickedTitle(view) == "Beta task")
     #expect(
       view.decision
-        == .task(Pick(task: tasks[1], reason: .starving(projectID: f.beta.id))))
+        == .task(Pick(task: tasks[1], reason: .starving(projectID: f.beta.id, unseenDays: 3))))
 
     // A holiday on Monday is not a working day, so Beta is not starving yet on Wednesday.
     let withHoliday = f.context(
@@ -210,6 +210,9 @@ func pickedTitle(_ view: NowView) -> String? {
       minutes: [f.alpha.id: 900, f.beta.id: 60, f.garden.id: 0])
     let view = underShare.nowView()
     #expect(pickedTitle(view) == "Beta task")
+    #expect(
+      view.decision
+        == .task(Pick(task: tasks[1], reason: .starving(projectID: f.beta.id, unseenDays: nil))))
     // Garden is starving too but is personal; it shows as waiting rather than winning in work hours.
     #expect(view.waiting.map(\.name) == ["Garden"])
 
