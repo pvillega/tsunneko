@@ -10,6 +10,7 @@ extension AppModel {
   enum ListChoice: Hashable {
     case splitLater
     case area(UUID)
+    case project(UUID)
     case newProject(name: String, areaID: UUID)
     case someday
     case somedayProjects
@@ -27,6 +28,23 @@ extension AppModel {
   }
 
   var needsOnboarding: Bool { areas.isEmpty }
+
+  /// The roles already saved, so reopening the wizard starts from them instead of "Split later".
+  var savedListChoices: [String: ListChoice] {
+    var choices: [String: ListChoice] = [:]
+    for area in areas { if let list = area.reminderListID { choices[list] = .area(area.id) } }
+    for project in projects {
+      if let list = project.reminderListID { choices[list] = .project(project.id) }
+    }
+    let special: [(String, ListChoice)] = [
+      ("list.someday", .someday), ("list.somedayProjects", .somedayProjects),
+      ("list.waiting", .waiting), ("list.rituals", .rituals),
+    ]
+    for (key, choice) in special {
+      if let list = UserDefaults.standard.string(forKey: key) { choices[list] = choice }
+    }
+    return choices
+  }
 
   /// Recurring and all-day series from a month back to three months ahead, for classification.
   func calendarSeries(now: Date = Date()) -> [Series] {
@@ -79,6 +97,9 @@ extension AppModel {
       case .area(let id):
         let name = areas.first { $0.id == id }?.name ?? "area"
         outcome = "\(name) single actions; \(becomes)"
+      case .project(let id):
+        let name = projects.first { $0.id == id }?.name ?? "project"
+        outcome = "Project \"\(name)\"; \(becomes)"
       case .newProject(let name, _):
         outcome = "New project \"\(name)\"; \(becomes)"
       case .someday: outcome = "Someday / Maybe; \(open) \(open == 1 ? "item" : "items")"
@@ -106,6 +127,8 @@ extension AppModel {
           guard var area = areas.first(where: { $0.id == id }) else { continue }
           area.reminderListID = listID
           try store.save(area, at: now)
+          if asNext { nextLists.insert(listID) }
+        case .project:
           if asNext { nextLists.insert(listID) }
         case .newProject(let name, let areaID):
           // Applying twice must not create a second project for the same list.

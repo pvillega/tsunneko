@@ -63,6 +63,7 @@ struct OnboardingView: View {
       }
     }
     .padding(20)
+    .onAppear { choices = model.savedListChoices }
     .frame(minWidth: 680, minHeight: 560, alignment: .topLeading)
   }
 
@@ -124,6 +125,9 @@ struct OnboardingView: View {
         ) {
           Text("Split later").tag("split")
           ForEach(model.areas, id: \.id) { Text("Area: \($0.name)").tag("area:\($0.id)") }
+          ForEach(model.projects.filter { $0.reminderListID == list.id }, id: \.id) {
+            Text("Project: \($0.name)").tag("proj:\($0.id)")
+          }
           Text("New project…").tag("project")
           Text("Someday / Maybe").tag("someday")
           Text("Someday projects").tag("somedayProjects")
@@ -151,6 +155,7 @@ struct OnboardingView: View {
     switch choice ?? .splitLater {
     case .splitLater: "split"
     case .area(let id): "area:\(id)"
+    case .project(let id): "proj:\(id)"
     case .newProject: "project"
     case .someday: "someday"
     case .somedayProjects: "somedayProjects"
@@ -171,7 +176,8 @@ struct OnboardingView: View {
     case "waiting": choices[list.id] = .waiting
     case "rituals": choices[list.id] = .rituals
     default:
-      if let id = UUID(uuidString: String(kind.dropFirst(5))) { choices[list.id] = .area(id) }
+      guard let id = UUID(uuidString: String(kind.dropFirst(5))) else { return }
+      choices[list.id] = kind.hasPrefix("proj:") ? .project(id) : .area(id)
     }
   }
 
