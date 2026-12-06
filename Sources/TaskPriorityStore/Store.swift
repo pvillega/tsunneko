@@ -1,0 +1,247 @@
+import Foundation
+import GRDB
+import TaskPriorityCore
+
+/// The SQLite database: metadata and tracking around Reminders and Calendar (C19).
+///
+/// Nothing is hard-deleted: removal sets `deletedAt` (Q4, R2-Q11).
+public final class Store: Sendable {
+  public let writer: any DatabaseWriter
+
+  /// Opens or creates the database at `path` and migrates it.
+  public convenience init(path: String) throws {
+    try self.init(writer: DatabasePool(path: path))
+  }
+
+  /// An in-memory database, for tests and previews.
+  public static func inMemory() throws -> Store {
+    try Store(writer: DatabaseQueue())
+  }
+
+  init(writer: any DatabaseWriter) throws {
+    self.writer = writer
+    try Schema.migrator.migrate(writer)
+  }
+
+  // MARK: Areas, missions, projects
+
+  public func save(_ record: AreaRecord, at now: Date) throws {
+    var record = record
+    record.updatedAt = now
+    try writer.write { try record.save($0) }
+  }
+
+  public func areas() throws -> [AreaRecord] {
+    try writer.read {
+      try AreaRecord.filter(Column("deletedAt") == nil).order(Column("name")).fetchAll($0)
+    }
+  }
+
+  public func save(_ record: MissionRecord, at now: Date) throws {
+    var record = record
+    record.updatedAt = now
+    try writer.write { try record.save($0) }
+  }
+
+  public func missions() throws -> [MissionRecord] {
+    try writer.read { try MissionRecord.filter(Column("deletedAt") == nil).fetchAll($0) }
+  }
+
+  public func save(_ record: ProjectRecord, at now: Date) throws {
+    var record = record
+    record.updatedAt = now
+    try writer.write { try record.save($0) }
+  }
+
+  public func projects() throws -> [ProjectRecord] {
+    try writer.read {
+      try ProjectRecord.filter(Column("deletedAt") == nil).order(Column("name")).fetchAll($0)
+    }
+  }
+
+  /// Soft-deletes a row of `table` (area, mission, project or task).
+  public func softDelete(_ table: String, id: UUID, at now: Date) throws {
+    try writer.write { db in
+      try db.execute(
+        sql: "UPDATE \(table) SET deletedAt = ?, updatedAt = ? WHERE id = ?",
+        arguments: [now, now, id])
+    }
+  }
+
+  // MARK: Tasks
+
+  public func save(_ record: TaskRecord, at now: Date) throws {
+    var record = record
+    record.updatedAt = now
+    try writer.write { try record.save($0) }
+  }
+
+  public func task(id: UUID) throws -> TaskRecord? {
+    try writer.read { try TaskRecord.fetchOne($0, key: id) }
+  }
+
+  public func task(reminderID: String) throws -> TaskRecord? {
+    try writer.read {
+      try TaskRecord.filter(Column("reminderID") == reminderID).fetchOne($0)
+    }
+  }
+
+  /// Tasks that are not deleted, optionally limited to some statuses, oldest first.
+  public func tasks(statuses: Set<TaskItem.Status>? = nil) throws -> [TaskRecord] {
+    try writer.read { db in
+      var request = TaskRecord.filter(Column("deletedAt") == nil)
+      if let statuses {
+        request = request.filter(statuses.map(\.rawValue).contains(Column("status")))
+      }
+      return try request.order(Column("createdAt"), Column("id")).fetchAll(db)
+    }
+  }
+
+  // MARK: History
+
+  public func record(_ entry: HistoryRecord) throws {
+    try writer.write { try entry.insert($0) }
+  }
+
+  public func history(since: Date) throws -> [HistoryRecord] {
+    try writer.read {
+      try HistoryRecord.filter(Column("at") >= since).order(Column("at")).fetchAll($0)
+    }
+  }
+
+  /// When each project was last worked on: a task done or worked from it.
+  public func lastWorked() throws -> [UUID: Date] {
+    try writer.read { db in
+      let rows = try Row.fetchAll(
+        db,
+        sql: """
+          SELECT projectId, MAX(at) AS last FROM history
+          WHERE projectId IS NOT NULL AND kind IN ('done', 'worked') GROUP BY projectId
+          """)
+      return Dictionary(
+        uniqueKeysWithValues: rows.map { ($0["projectId"] as UUID, $0["last"] as Date) })
+    }
+  }
+
+  public func minutesWorked(since: Date) throws -> [UUID: Int] {
+    try writer.read { db in
+      let rows = try Row.fetchAll(
+        db,
+        sql: """
+          SELECT projectId, SUM(minutes) AS total FROM history
+          WHERE projectId IS NOT NULL AND at >= ? GROUP BY projectId
+          """, arguments: [since])
+      return Dictionary(
+        uniqueKeysWithValues: rows.map { ($0["projectId"] as UUID, $0["total"] as Int) })
+    }
+  }
+
+  // MARK: Calendar metadata (C23, C27, C28)
+
+  /// Marks an occurrence done or skipped; nil clears the mark.
+  public func setMark(_ mark: OccurrenceMark?, for key: OccurrenceKey, at now: Date) throws {
+    try writer.write { db in
+      if let mark {
+        try OccurrenceMarkRecord(
+          seriesID: key.seriesID, occurrenceDate: key.occurrenceDate, mark: mark, updatedAt: now
+        ).save(db)
+      } else {
+        _ = try OccurrenceMarkRecord.deleteOne(
+          db, key: ["seriesID": key.seriesID, "occurrenceDate": key.occurrenceDate])
+      }
+    }
+  }
+
+  public func marks() throws -> [OccurrenceKey: OccurrenceMark] {
+    try writer.read { db in
+      let records = try OccurrenceMarkRecord.fetchAll(db)
+      return Dictionary(
+        uniqueKeysWithValues: records.map {
+          (
+            OccurrenceKey(externalIdentifier: $0.seriesID, occurrenceDate: $0.occurrenceDate),
+            $0.mark
+          )
+        })
+    }
+  }
+
+  public func setClassification(
+    _ classification: EventClassification?, seriesID: String, title: String, at now: Date
+  ) throws {
+    try writer.write { db in
+      if let classification {
+        try EventClassificationRecord(
+          seriesID: seriesID, classification: classification, title: title, updatedAt: now
+        ).save(db)
+      } else {
+        _ = try EventClassificationRecord.deleteOne(db, key: seriesID)
+      }
+    }
+  }
+
+  public func classifications() throws -> [String: EventClassification] {
+    try writer.read { db in
+      Dictionary(
+        uniqueKeysWithValues: try EventClassificationRecord.fetchAll(db).map {
+          ($0.seriesID, $0.classification)
+        })
+    }
+  }
+
+  /// Marks `holiday.day` (normalised to the start of its day) as a holiday.
+  public func setHoliday(_ holiday: Holiday, calendar: Calendar, at now: Date) throws {
+    let day = calendar.startOfDay(for: holiday.day)
+    try writer.write {
+      try HolidayRecord(day: day, isHalf: holiday.isHalf, updatedAt: now).save($0)
+    }
+  }
+
+  public func removeHoliday(on day: Date, calendar: Calendar) throws {
+    let day = calendar.startOfDay(for: day)
+    _ = try writer.write { try HolidayRecord.deleteOne($0, key: day) }
+  }
+
+  public func holidays() throws -> [Holiday] {
+    try writer.read { db in
+      try HolidayRecord.order(Column("day")).fetchAll(db).map {
+        Holiday(day: $0.day, isHalf: $0.isHalf)
+      }
+    }
+  }
+
+  // MARK: Rituals
+
+  public func logRitual(
+    _ kind: Ritual.Kind, trigger: Date, outcome: RitualLogRecord.Outcome, at now: Date
+  ) throws {
+    try writer.write {
+      try RitualLogRecord(id: UUID(), kind: kind, trigger: trigger, outcome: outcome, at: now)
+        .insert($0)
+    }
+  }
+
+  /// When the owner last did or skipped `kind`, for `Ritual.dueTrigger(now:lastActed:calendar:)`.
+  public func lastActed(_ kind: Ritual.Kind) throws -> Date? {
+    try writer.read { db in
+      try Date.fetchOne(
+        db, sql: "SELECT MAX(at) FROM ritualLog WHERE kind = ?", arguments: [kind.rawValue])
+    }
+  }
+
+  // MARK: Engine input
+
+  /// Builds the engine's context from the store plus what the Apple layer and settings provide.
+  public func engineContext(
+    now: Date, calendar: Calendar, workHours: [AvailabilityWindow], events: [CalendarEvent],
+    commitmentCalendarIDs: Set<String>? = nil, settings: EngineSettings = EngineSettings()
+  ) throws -> EngineContext {
+    let weekStart = calendar.dateInterval(of: .weekOfYear, for: now)?.start ?? now
+    return EngineContext(
+      now: now, calendar: calendar, workHours: workHours, holidays: try holidays(),
+      areas: try areas().map(\.area), projects: try projects().map(\.project),
+      tasks: try tasks().filter { $0.orphanedAt == nil }.map(\.item), events: events,
+      commitmentCalendarIDs: commitmentCalendarIDs, marks: try marks(),
+      classifications: try classifications(), lastWorked: try lastWorked(),
+      minutesWorkedThisWeek: try minutesWorked(since: weekStart), settings: settings)
+  }
+}

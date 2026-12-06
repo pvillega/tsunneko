@@ -2,7 +2,7 @@ import Foundation
 
 /// An area of responsibility, such as work or personal life.
 public struct Area: Identifiable, Hashable, Sendable {
-  public enum Kind: String, Sendable { case work, personal, freeTime }
+  public enum Kind: String, Sendable, Codable { case work, personal, freeTime }
 
   public var id: UUID
   public var name: String
@@ -19,7 +19,7 @@ public struct Area: Identifiable, Hashable, Sendable {
 }
 
 /// When a project is actionable (C5): weekly on some days and times, or within a date interval.
-public enum AvailabilityWindow: Hashable, Sendable {
+public enum AvailabilityWindow: Hashable, Sendable, Codable {
   /// `weekdays` uses `Calendar` numbering (1 = Sunday). Minutes count from midnight; `end` is exclusive.
   case weekly(weekdays: Set<Int>, startMinute: Int, endMinute: Int)
   case interval(DateInterval)
@@ -62,7 +62,7 @@ public enum AvailabilityWindow: Hashable, Sendable {
 }
 
 public struct Project: Identifiable, Hashable, Sendable {
-  public enum Status: String, Sendable { case active, someday, done }
+  public enum Status: String, Sendable, Codable { case active, someday, done }
 
   public var id: UUID
   public var name: String
@@ -105,10 +105,12 @@ public struct EstimateRange: Hashable, Sendable {
 }
 
 public struct TaskItem: Identifiable, Hashable, Sendable {
-  public enum Status: String, Sendable { case inbox, next, waiting, someday, done, dropped }
+  public enum Status: String, Sendable, Codable {
+    case inbox, next, waiting, someday, done, dropped
+  }
 
   /// How a reminder with a time of day behaves (R4-Q1).
-  public enum TimedKind: String, Sendable {
+  public enum TimedKind: String, Sendable, Codable {
     /// Hidden until its time, then briefly boosted. Never missed.
     case cue
     /// Behaves like a calendar commitment; goes to Missed if not done that day.
@@ -169,7 +171,7 @@ public struct OccurrenceKey: Hashable, Sendable {
 }
 
 public struct CalendarEvent: Hashable, Sendable {
-  public enum Availability: String, Sendable { case busy, free, tentative, unavailable }
+  public enum Availability: String, Sendable, Codable { case busy, free, tentative, unavailable }
 
   public var key: OccurrenceKey
   public var title: String
@@ -202,7 +204,9 @@ public struct CalendarEvent: Hashable, Sendable {
 }
 
 /// How the owner classified a calendar series during onboarding (C27). Stored in SQLite only.
-public enum EventClassification: String, Sendable { case timeOff, birthday, busy, info, ignore }
+public enum EventClassification: String, Sendable, Codable {
+  case timeOff, birthday, busy, info, ignore
+}
 
 /// Done or skipped marks on calendar occurrences (C23).
-public enum OccurrenceMark: String, Sendable { case done, skipped }
+public enum OccurrenceMark: String, Sendable, Codable { case done, skipped }

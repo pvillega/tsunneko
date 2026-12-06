@@ -1,0 +1,103 @@
+import GRDB
+
+/// SQLite schema. Rules from R2-Q11 so v2 sync stays cheap: UUID keys, soft deletes
+/// (`deletedAt`), and `updatedAt` on every row that can change.
+enum Schema {
+  static var migrator: DatabaseMigrator {
+    var migrator = DatabaseMigrator()
+    migrator.registerMigration("v1") { db in
+      try db.create(table: "area") { t in
+        t.primaryKey("id", .blob)
+        t.column("name", .text).notNull()
+        t.column("kind", .text).notNull()
+        t.column("weeklyHours", .double).notNull()
+        t.column("reminderListID", .text)
+        timestamps(t)
+      }
+      try db.create(table: "mission") { t in
+        t.primaryKey("id", .blob)
+        t.column("name", .text).notNull()
+        t.belongsTo("area").notNull()
+        timestamps(t)
+      }
+      try db.create(table: "project") { t in
+        t.primaryKey("id", .blob)
+        t.column("name", .text).notNull()
+        t.belongsTo("area").notNull()
+        t.column("share", .double).notNull()
+        t.column("status", .text).notNull()
+        t.column("windows", .jsonText).notNull()
+        t.column("reminderListID", .text)
+        timestamps(t)
+      }
+      try db.create(table: "task") { t in
+        t.primaryKey("id", .blob)
+        // nil while the task is still in the SQLite-only inbox (Q2).
+        t.column("reminderID", .text).unique()
+        t.column("title", .text).notNull()
+        t.column("notes", .text).notNull().defaults(to: "")
+        t.belongsTo("area").notNull()
+        t.belongsTo("project")
+        t.column("status", .text).notNull()
+        t.column("deferUntil", .datetime)
+        t.column("snoozedUntil", .datetime)
+        t.column("deadline", .datetime)
+        t.column("time", .datetime)
+        t.column("timedKind", .text).notNull()
+        t.column("estimateMin", .integer)
+        t.column("estimateLikely", .integer)
+        t.column("estimateMax", .integer)
+        t.column("planRank", .integer)
+        t.column("waitingFor", .text)
+        t.column("followUp", .datetime)
+        t.column("resumeNote", .text)
+        // Set when reconcile finds the reminder edited away or deleted in Reminders (Q9).
+        t.column("orphanedAt", .datetime)
+        t.column("createdAt", .datetime).notNull()
+        t.column("updatedAt", .datetime).notNull()
+        t.column("deletedAt", .datetime)
+      }
+      try db.create(table: "history") { t in
+        t.primaryKey("id", .blob)
+        t.belongsTo("task")
+        t.belongsTo("project")
+        t.column("kind", .text).notNull()
+        t.column("at", .datetime).notNull().indexed()
+        t.column("minutes", .integer).notNull().defaults(to: 0)
+        t.column("detail", .text)
+      }
+      try db.create(table: "occurrenceMark") { t in
+        t.column("seriesID", .text).notNull()
+        t.column("occurrenceDate", .datetime).notNull()
+        t.column("mark", .text).notNull()
+        t.column("updatedAt", .datetime).notNull()
+        t.primaryKey(["seriesID", "occurrenceDate"])
+      }
+      try db.create(table: "eventClassification") { t in
+        t.primaryKey("seriesID", .text)
+        t.column("classification", .text).notNull()
+        t.column("title", .text).notNull()
+        t.column("updatedAt", .datetime).notNull()
+      }
+      try db.create(table: "holiday") { t in
+        t.primaryKey("day", .datetime)
+        t.column("isHalf", .boolean).notNull()
+        t.column("updatedAt", .datetime).notNull()
+      }
+      try db.create(table: "ritualLog") { t in
+        t.primaryKey("id", .blob)
+        t.column("kind", .text).notNull()
+        t.column("trigger", .datetime).notNull()
+        t.column("outcome", .text).notNull()
+        t.column("at", .datetime).notNull()
+      }
+    }
+    return migrator
+  }
+
+  private static func timestamps(_ t: TableDefinition) {
+    t.column("createdAt", .datetime).notNull()
+    t.column("updatedAt", .datetime).notNull()
+    t.column("deletedAt", .datetime)
+  }
+}

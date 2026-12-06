@@ -26,4 +26,4 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo \
             "swift:$(tr -d '[:space:]' < .swift-version)" \
-            bash -c 'swift build && swift test && swift format lint --strict -r Package.swift Sources Tests'
+            bash -c 'apt-get update -qq && apt-get install -y -qq libsqlite3-dev >/dev/null && swift build && swift test && swift format lint --strict -r Package.swift Sources Tests'
