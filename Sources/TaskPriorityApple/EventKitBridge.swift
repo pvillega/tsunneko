@@ -210,4 +210,6 @@
         creationDate: reminder.creationDate, lastModifiedDate: reminder.lastModifiedDate)
     }
   }
+
+  extension EventKitBridge: ReminderWriter {}
 #endif

@@ -225,6 +225,8 @@ extension EngineContext {
     return true
   }
 
+  public func isEligibleNow(_ task: TaskItem) -> Bool { isEligible(task, at: now) }
+
   func isCueDue(_ task: TaskItem) -> Bool {
     guard let time = task.time, task.timedKind == .cue else { return false }
     return time <= now && now < time.addingTimeInterval(Double(settings.cueBoostMinutes) * 60)
@@ -237,7 +239,7 @@ extension EngineContext {
   }
 
   /// Plan order (Q12, D6): FVP rank, then real deadline, then age.
-  static func planOrder(_ lhs: TaskItem, _ rhs: TaskItem) -> Bool {
+  public static func planOrder(_ lhs: TaskItem, _ rhs: TaskItem) -> Bool {
     switch (lhs.planRank, rhs.planRank) {
     case (let l?, let r?) where l != r: return l < r
     case (.some, nil): return true

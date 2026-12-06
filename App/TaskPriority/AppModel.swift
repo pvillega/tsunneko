@@ -11,7 +11,12 @@ final class AppModel {
   let bridge = EventKitBridge()
   let store: Store
   let sync: SyncService
+  /// The actions the UI and the MCP server share (Q20).
+  let service: TaskService
   let dataDirectory: URL
+  var settings = AppSettings.load() {
+    didSet { settings.save() }
+  }
   var lastSync: Date?
   var lastSyncSummary = "Not synced yet"
   var lastError: String?
@@ -36,6 +41,8 @@ final class AppModel {
       bridge: bridge, store: store,
       snapshots: SnapshotStore(directory: base.appendingPathComponent("snapshots")),
       specialLists: { SpecialLists.roles() })
+    service = TaskService(
+      store: store, reminders: bridge, specialLists: { SpecialLists.ids() })
     sync.onSync = { [weak self] report in
       Task { @MainActor in self?.didSync(report) }
     }
@@ -63,6 +70,22 @@ final class AppModel {
     }
     syncNow()
   }
+
+  /// The engine's input for `now`: the store plus calendar events from yesterday to a week ahead.
+  nonisolated func engineContext(now: Date = Date()) throws -> EngineContext {
+    let calendar = Calendar.current
+    let settings = AppSettings.load()
+    let start = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: now))!
+    let end = calendar.date(byAdding: .day, value: 8, to: start)!
+    let events = bridge.events(in: DateInterval(start: start, end: end))
+    return try store.engineContext(
+      now: now, calendar: calendar, workHours: settings.workHours, events: events,
+      commitmentCalendarIDs: settings.commitmentCalendarIDs.isEmpty
+        ? nil : settings.commitmentCalendarIDs)
+  }
+
+  /// Call after any local change so views recompute.
+  func changed() { revision += 1 }
 
   func syncNow() {
     let sync = sync
@@ -93,6 +116,12 @@ enum SpecialLists {
     ("list.waiting", .waiting, "Waiting For"),
     ("list.rituals", .rituals, "Rituals"),
   ]
+
+  static func ids() -> SpecialListIDs {
+    SpecialListIDs(
+      someday: UserDefaults.standard.string(forKey: "list.someday"),
+      waiting: UserDefaults.standard.string(forKey: "list.waiting"))
+  }
 
   static func roles() -> [String: ListRole] {
     var roles: [String: ListRole] = [:]

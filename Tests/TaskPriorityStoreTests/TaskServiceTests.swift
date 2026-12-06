@@ -1,0 +1,135 @@
+import Foundation
+import TaskPriorityCore
+import Testing
+
+@testable import TaskPriorityStore
+
+/// Reminders in memory. Has no delete, like the real writer.
+final class FakeReminders: ReminderWriter, @unchecked Sendable {
+  struct Item: Equatable {
+    var title: String
+    var notes: String
+    var listID: String
+    var completed = false
+  }
+  var items: [String: Item] = [:]
+  var lists: [String: String] = [:]
+  private var next = 0
+
+  func createReminder(title: String, notes: String, listID: String) throws -> String {
+    next += 1
+    items["R\(next)"] = Item(title: title, notes: notes, listID: listID)
+    return "R\(next)"
+  }
+  func updateReminder(id: String, title: String?, notes: String?, listID: String?) throws {
+    if let title { items[id]!.title = title }
+    if let notes { items[id]!.notes = notes }
+    if let listID { items[id]!.listID = listID }
+  }
+  func setCompleted(id: String, _ completed: Bool) throws { items[id]!.completed = completed }
+  func createList(title: String) throws -> String {
+    next += 1
+    lists["L\(next)"] = title
+    return "L\(next)"
+  }
+}
+
+@Suite struct TaskServiceTests {
+  let now = Date(timeIntervalSince1970: 1_797_000_000)
+  let calendar: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "UTC")!
+    return calendar
+  }()
+  let work = Area(name: "Work", kind: .work, weeklyHours: 40)
+  let alpha: Project
+  let reminders = FakeReminders()
+  let service: TaskService
+
+  init() throws {
+    alpha = Project(name: "Alpha", areaID: work.id, share: 0.5)
+    let store = try Store.inMemory()
+    try store.save(AreaRecord(work, at: now), at: now)
+    try store.save(ProjectRecord(alpha, at: now), at: now)
+    service = TaskService(
+      store: store, reminders: reminders,
+      specialLists: { SpecialListIDs(someday: "L-someday", waiting: "L-waiting") })
+  }
+
+  @Test func captureStaysInSQLiteUntilClarified() throws {
+    let items = try service.capture("Draft spec #alpha\nCall Ana", calendar: calendar, now: now)
+    #expect(items.map(\.title) == ["Draft spec", "Call Ana"])
+    #expect(items.allSatisfy { $0.status == .inbox && $0.reminderID == nil })
+    #expect(items[0].projectId == alpha.id)
+    #expect(reminders.items.isEmpty)
+  }
+
+  @Test func clarifyCreatesTheReminderInTheProjectListOnce() throws {
+    let item = try service.capture("draft spec", calendar: calendar, now: now)[0]
+    let answer = Clarification(
+      title: "Draft the spec outline", outcome: .next, projectID: alpha.id,
+      estimate: EstimateRange(min: 30, likely: 60, max: 120))
+    let clarified = try service.clarify(item.id, answer, now: now)
+    #expect(clarified.status == .next && clarified.areaId == work.id)
+    let reminderID = try #require(clarified.reminderID)
+    let listID = reminders.items[reminderID]!.listID
+    #expect(reminders.lists[listID] == "Alpha")
+    #expect(try service.store.projects().first?.reminderListID == listID)
+
+    // Re-clarifying updates the same reminder instead of adding one.
+    _ = try service.clarify(item.id, answer, now: now)
+    #expect(reminders.items.count == 1)
+  }
+
+  @Test func waitingForCarriesTheProjectInNotes() throws {
+    let item = try service.capture("invoice from Bob", calendar: calendar, now: now)[0]
+    let clarified = try service.clarify(
+      item.id,
+      Clarification(
+        title: "Invoice from Bob", outcome: .waiting(who: "Bob", followUp: nil),
+        projectID: alpha.id), now: now)
+    let reminder = reminders.items[clarified.reminderID!]!
+    #expect(reminder.listID == "L-waiting" && reminder.notes == "Project: Alpha")
+    #expect(clarified.waitingFor == "Bob")
+  }
+
+  @Test func nextActionWithoutAreaIsRefused() throws {
+    let item = try service.capture("something", calendar: calendar, now: now)[0]
+    #expect(throws: TaskServiceError.needsArea) {
+      try service.clarify(item.id, Clarification(title: "Something", outcome: .next), now: now)
+    }
+    #expect(reminders.items.isEmpty)
+  }
+
+  @Test func dropCompletesTheReminderAndKeepsTheRow() throws {
+    let item = try service.capture("old idea", calendar: calendar, now: now)[0]
+    let dropped = try service.clarify(
+      item.id, Clarification(title: "Old idea", outcome: .drop, areaID: work.id), now: now)
+    #expect(dropped.status == .dropped && dropped.deletedAt == nil)
+    #expect(reminders.items[dropped.reminderID!]!.completed)
+    // Back to next: un-completed and moved to the area's single-actions list.
+    let revived = try service.setStatus(item.id, .next, now: now)
+    let reminder = reminders.items[revived.reminderID!]!
+    #expect(!reminder.completed && reminders.lists[reminder.listID] == "Work · Single actions")
+  }
+
+  @Test func completeAndSnoozeFeedHistoryAndTheEngine() throws {
+    let item = try service.capture("draft spec", calendar: calendar, now: now)[0]
+    _ = try service.clarify(
+      item.id,
+      Clarification(
+        title: "Draft spec", outcome: .next, projectID: alpha.id,
+        estimate: EstimateRange(min: 20, likely: 40, max: 90)), now: now)
+    let later = now.addingTimeInterval(3600)
+    let snoozed = try service.snooze(item.id, until: later, resumeNote: "section 2", now: now)
+    #expect(snoozed.snoozedUntil == later && snoozed.resumeNote == "section 2")
+    let context = try service.store.engineContext(
+      now: now, calendar: calendar, workHours: [], events: [])
+    #expect(context.nowView().decision == .nothing)
+
+    let done = try service.complete(item.id, now: later)
+    #expect(done.status == .done && reminders.items[done.reminderID!]!.completed)
+    #expect(try service.store.minutesWorked(since: now) == [alpha.id: 40])
+    #expect(try service.store.lastWorked() == [alpha.id: later])
+  }
+}

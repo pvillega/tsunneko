@@ -1,0 +1,65 @@
+import Foundation
+import TaskPriorityCore
+
+/// Plain preferences (section 2): work hours, ritual times, calendars for the exception, limits.
+/// Stored in UserDefaults; everything about tasks and projects lives in SQLite.
+struct AppSettings: Codable, Equatable {
+  /// `Calendar` weekdays (1 = Sunday) that are work days.
+  var workDays: Set<Int> = [2, 3, 4, 5, 6]
+  var workStartMinute = 9 * 60
+  var workEndMinute = 17 * 60 + 30
+  /// Calendars that can take over the Now view (Q7); empty means all.
+  var commitmentCalendarIDs: Set<String> = []
+  var dailyPlanningMinute = 9 * 60
+  var shutdownMinute = 17 * 60 + 30
+  var weeklyReviewWeekday = 6
+  var weeklyReviewMinute = 15 * 60
+  var tasksPerProjectInToday = 3
+  var limits = LimitSettingsCodable()
+
+  var workHours: [AvailabilityWindow] {
+    [.weekly(weekdays: workDays, startMinute: workStartMinute, endMinute: workEndMinute)]
+  }
+
+  var rituals: [Ritual] {
+    [
+      .dailyPlanning(weekdays: workDays, minute: dailyPlanningMinute),
+      .shutdown(weekdays: workDays, minute: shutdownMinute),
+      .weeklyReview(weekday: weeklyReviewWeekday, minute: weeklyReviewMinute),
+    ]
+  }
+
+  static let key = "settings.v1"
+
+  static func load() -> AppSettings {
+    guard let data = UserDefaults.standard.data(forKey: key),
+      let settings = try? JSONDecoder().decode(AppSettings.self, from: data)
+    else { return AppSettings() }
+    return settings
+  }
+
+  func save() {
+    if let data = try? JSONEncoder().encode(self) {
+      UserDefaults.standard.set(data, forKey: Self.key)
+    }
+  }
+}
+
+/// Q16 defaults, Codable for preferences.
+struct LimitSettingsCodable: Codable, Equatable {
+  var missionsPerArea = 2
+  var activeWorkProjects = 5
+  var activePersonalProjects = 4
+  var plannedCapacityFraction = 1.0
+  var tasksInDailyPlan = 5
+
+  var core: LimitSettings {
+    var limits = LimitSettings()
+    limits.missionsPerArea = missionsPerArea
+    limits.activeWorkProjects = activeWorkProjects
+    limits.activePersonalProjects = activePersonalProjects
+    limits.plannedCapacityFraction = plannedCapacityFraction
+    limits.tasksInDailyPlan = tasksInDailyPlan
+    return limits
+  }
+}
