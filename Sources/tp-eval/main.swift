@@ -11,7 +11,8 @@ struct Fixture: Decodable {
   struct Task: Decodable {
     let id: String
     let title: String
-    let dupGroup: String
+    /// Only tasks that have duplicates carry a group.
+    let dupGroup: String?
     let prior: [Int]?
     enum CodingKeys: String, CodingKey {
       case id, title, prior
@@ -32,13 +33,17 @@ struct CloudResult: Decodable {
 func scoreDuplicates(_ groups: [[String]], fixture: Fixture) -> (
   found: Int, total: Int, falsePositives: Int
 ) {
-  let truth = Dictionary(grouping: fixture.tasks, by: \.dupGroup).filter { $0.value.count > 1 }
-  let groupOf = Dictionary(uniqueKeysWithValues: fixture.tasks.map { ($0.id, $0.dupGroup) })
+  let grouped = fixture.tasks.filter { $0.dupGroup != nil }
+  let truth = Dictionary(grouping: grouped, by: { $0.dupGroup! }).filter { $0.value.count > 1 }
+  let groupOf = Dictionary(uniqueKeysWithValues: grouped.map { ($0.id, $0.dupGroup!) })
   var falsePositives = 0
   var found = Set<String>()
   for group in groups {
+    // An id without a group is a singleton, so grouping it with anything is a false positive.
     let letters = Set(group.compactMap { groupOf[$0] })
-    if letters.count == 1, let letter = letters.first, truth[letter] != nil {
+    if letters.count == 1, group.allSatisfy({ groupOf[$0] != nil }), let letter = letters.first,
+      truth[letter] != nil
+    {
       if Set(group) == Set(truth[letter]!.map(\.id)) { found.insert(letter) }
     } else {
       falsePositives += 1
