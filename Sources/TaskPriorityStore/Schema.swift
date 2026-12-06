@@ -99,6 +99,9 @@ enum Schema {
         t.add(column: "possibleDuplicateOf", .blob).references("task")
       }
     }
+    migrator.registerMigration("v3: reminder due dates") { db in
+      try db.alter(table: "task") { t in t.add(column: "reminderDue", .datetime) }
+    }
     return migrator
   }
 

@@ -139,4 +139,48 @@ extension ReconcileTests {
     #expect(
       try sync(store, [ReminderEntry(id: "NEW", listID: "L-alpha", title: "Write report")]).isEmpty)
   }
+
+  @Test func dueDatesSetInRemindersReachTasksWithoutUndoingAppEdits() throws {
+    let appDeadline = now.addingTimeInterval(86_400 * 3)
+    var appointment = record("Dentist", "R1")
+    appointment.timedKind = .appointment
+    var planned = record("Budget", "R2")
+    planned.deadline = appDeadline  // set in task-priority, never written to Reminders
+    let store = try seeded([appointment, planned])
+    let nine = now.addingTimeInterval(3_600)
+    let friday = now.addingTimeInterval(86_400 * 2)
+
+    _ = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Dentist", due: .time(nine)),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget"),
+        ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent", due: .deadline(friday)),
+      ])
+    var dentist = try #require(try store.task(reminderID: "R1"))
+    #expect(dentist.time == nine && dentist.timedKind == .appointment)
+    #expect(try store.task(reminderID: "R2")?.deadline == appDeadline)
+    #expect(try store.task(reminderID: "N1")?.deadline == friday)
+
+    // Moved in task-priority: the unchanged Reminders date must not move it back.
+    dentist.time = nine.addingTimeInterval(1_800)
+    try store.save(dentist, at: now)
+    let unchanged = [
+      ReminderEntry(id: "R1", listID: "L-alpha", title: "Dentist", due: .time(nine)),
+      ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget"),
+      ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent", due: .deadline(friday)),
+    ]
+    #expect(try sync(store, unchanged).isEmpty)
+    #expect(try store.task(reminderID: "R1")?.time == nine.addingTimeInterval(1_800))
+
+    // Date removed in Reminders: the deadline it set goes too.
+    _ = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Dentist", due: .time(nine)),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget"),
+        ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent"),
+      ])
+    #expect(try store.task(reminderID: "N1")?.deadline == nil)
+  }
 }

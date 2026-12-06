@@ -9,10 +9,25 @@ public struct ReminderEntry: Hashable, Sendable {
   public var notes: String
   public var isCompleted: Bool
   public var completionDate: Date?
+  public var due: Due?
+
+  /// A reminder's due date as task-priority uses it.
+  public enum Due: Hashable, Sendable {
+    /// A due date with a time: the task's time (a cue unless it is already an appointment).
+    case time(Date)
+    /// A due date without a time: a deadline at the end of that day, as capture does for "due".
+    case deadline(Date)
+
+    public var date: Date {
+      switch self {
+      case .time(let date), .deadline(let date): date
+      }
+    }
+  }
 
   public init(
     id: String, listID: String, title: String, notes: String = "", isCompleted: Bool = false,
-    completionDate: Date? = nil
+    completionDate: Date? = nil, due: Due? = nil
   ) {
     self.id = id
     self.listID = listID
@@ -20,6 +35,7 @@ public struct ReminderEntry: Hashable, Sendable {
     self.notes = notes
     self.isCompleted = isCompleted
     self.completionDate = completionDate
+    self.due = due
   }
 }
 
@@ -53,6 +69,9 @@ extension Store {
   /// - Completed in Reminders: the task becomes done. Un-completed: it becomes a next action again.
   ///   A completed occurrence of a recurring reminder arrives as a new completed reminder; it is not
   ///   imported, because its series keeps the original identifier (M0 spike 2).
+  /// - A due date set or changed in Reminders sets the task's time or deadline. It applies only when
+  ///   it differs from the last one seen, so dates set in task-priority (which are not written to
+  ///   Reminders) survive later passes. Removing it in Reminders clears only the value it had set.
   /// - Missing from Reminders: the row is flagged orphaned, never deleted. It clears if the reminder returns.
   /// - An open reminder unknown to SQLite in a list with a role is imported: into the inbox,
   ///   or as someday or waiting-for for those lists. The Rituals list is never imported.
@@ -83,6 +102,7 @@ extension Store {
       next.orphanedAt = nil
       next.title = reminder.title
       next.notes = reminder.notes
+      Self.applyDue(reminder.due, to: &next)
       switch roles[reminder.listID] {
       case .project(let projectID):
         next.projectId = projectID
@@ -115,6 +135,7 @@ extension Store {
       guard let role = roles[reminder.listID], role != .rituals else { continue }
       var record = TaskRecord(
         inbox: reminder.title, notes: reminder.notes, reminderID: reminder.id, at: now)
+      Self.applyDue(reminder.due, to: &record)
       switch role {
       case .area(let areaID):
         record.areaId = areaID
@@ -133,6 +154,20 @@ extension Store {
       result.imported.append(record)
     }
     return result
+  }
+
+  static func applyDue(_ due: ReminderEntry.Due?, to task: inout TaskRecord) {
+    guard due?.date != task.reminderDue else { return }
+    if let old = task.reminderDue {
+      if task.time == old { task.time = nil }
+      if task.deadline == old { task.deadline = nil }
+    }
+    switch due {
+    case .time(let date): task.time = date
+    case .deadline(let date): task.deadline = date
+    case nil: break
+    }
+    task.reminderDue = due?.date
   }
 
   /// Points rows at recreated reminders after a snapshot restore (M0 spike 6: restored reminders

@@ -71,7 +71,17 @@
       ReminderEntry(
         id: reminder.calendarItemIdentifier, listID: reminder.calendar.calendarIdentifier,
         title: reminder.title ?? "", notes: reminder.notes ?? "",
-        isCompleted: reminder.isCompleted, completionDate: reminder.completionDate)
+        isCompleted: reminder.isCompleted, completionDate: reminder.completionDate,
+        due: due(reminder.dueDateComponents))
+    }
+
+    static func due(_ components: DateComponents?) -> ReminderEntry.Due? {
+      guard let components else { return nil }
+      let calendar = Calendar.current
+      guard let date = calendar.date(from: components) else { return nil }
+      if components.hour != nil { return .time(date) }
+      let nextDay = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: date))!
+      return .deadline(nextDay.addingTimeInterval(-1))
     }
 
     /// Events overlapping `interval`, as EventKit objects (for travel estimates).
