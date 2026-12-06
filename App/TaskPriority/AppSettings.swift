@@ -1,5 +1,6 @@
 import Foundation
 import TaskPriorityCore
+import TaskPriorityIntelligence
 
 /// Plain preferences (section 2): work hours, ritual times, calendars for the exception, limits.
 /// Stored in UserDefaults; everything about tasks and projects lives in SQLite.
@@ -15,6 +16,8 @@ struct AppSettings: Codable, Equatable {
   var weeklyReviewWeekday = 6
   var weeklyReviewMinute = 15 * 60
   var tasksPerProjectInToday = 3
+  /// Codex model for estimates and the duplicate batch (R4-Q2).
+  var estimateModel = CodexProvider.Model.solLow
   var limits = LimitSettingsCodable()
 
   var workHours: [AvailabilityWindow] {

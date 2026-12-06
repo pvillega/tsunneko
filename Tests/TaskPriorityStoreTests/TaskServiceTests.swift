@@ -133,3 +133,29 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     #expect(try service.store.lastWorked() == [alpha.id: later])
   }
 }
+
+extension TaskServiceTests {
+  @Test func mergeKeepsTheOlderTaskAndDropsTheDuplicate() throws {
+    let older = try service.capture("Call the dentist", calendar: calendar, now: now)[0]
+    _ = try service.clarify(
+      older.id, Clarification(title: "Call the dentist", outcome: .next, areaID: work.id), now: now)
+    let newer = try service.capture("Ring dentist to book", calendar: calendar, now: now)[0]
+    try service.flagDuplicate(newer.id, of: older.id, now: now)
+    #expect(try service.store.task(id: newer.id)?.possibleDuplicateOf == older.id)
+
+    let kept = try service.merge(newer.id, into: older.id, now: now)
+    #expect(kept.notes == "Merged: Ring dentist to book")
+    #expect(reminders.items[kept.reminderID!]!.notes == "Merged: Ring dentist to book")
+    // The inbox-only duplicate is hidden but still in the database.
+    #expect(try service.store.tasks(statuses: [.inbox]).isEmpty)
+    #expect(try service.store.task(id: newer.id)?.deletedAt == now)
+
+    // A duplicate that already has a reminder is dropped, its reminder completed.
+    let third = try service.capture("Dentist call", calendar: calendar, now: now)[0]
+    _ = try service.clarify(
+      third.id, Clarification(title: "Dentist call", outcome: .next, areaID: work.id), now: now)
+    _ = try service.merge(third.id, into: older.id, now: now)
+    let dropped = try #require(try service.store.task(id: third.id))
+    #expect(dropped.status == .dropped && reminders.items[dropped.reminderID!]!.completed)
+  }
+}

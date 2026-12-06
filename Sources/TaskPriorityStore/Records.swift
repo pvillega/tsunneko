@@ -105,6 +105,8 @@ public struct TaskRecord: Codable, Hashable, Sendable, FetchableRecord, Persista
   public var followUp: Date?
   /// A ready-to-resume note left on snooze or interruption (Leroy & Glomb).
   public var resumeNote: String?
+  /// Another task this one probably duplicates, from the capture-time check (R4-Q3).
+  public var possibleDuplicateOf: UUID?
   public var orphanedAt: Date?
   public var createdAt: Date
   public var updatedAt: Date

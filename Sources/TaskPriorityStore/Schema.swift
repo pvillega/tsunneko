@@ -93,6 +93,12 @@ enum Schema {
         t.column("at", .datetime).notNull()
       }
     }
+    migrator.registerMigration("v2: possible duplicates") { db in
+      try db.alter(table: "task") { t in
+        // Set by the duplicate check at capture (R4-Q3); cleared when the owner decides.
+        t.add(column: "possibleDuplicateOf", .blob).references("task")
+      }
+    }
     return migrator
   }
 

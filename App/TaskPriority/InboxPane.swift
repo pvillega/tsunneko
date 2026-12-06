@@ -16,16 +16,63 @@ struct InboxPane: View {
     } else {
       VStack(alignment: .leading, spacing: 6) {
         ForEach(items, id: \.id) { item in
-          HStack {
-            Text(item.title).lineLimit(1)
-            Spacer()
-            Button("Clarify") { clarifying = item.id }.controlSize(.small)
+          VStack(alignment: .leading, spacing: 2) {
+            HStack {
+              Text(item.title).lineLimit(1)
+              Spacer()
+              Button("Clarify") { clarifying = item.id }.controlSize(.small)
+            }
+            if let other = item.possibleDuplicateOf.flatMap(model.record) {
+              HStack(spacing: 6) {
+                Text("Possible duplicate of “\(other.title)”")
+                  .font(.caption).foregroundStyle(.orange).lineLimit(1)
+                Spacer()
+                Button("Merge") { model.merge([other.id, item.id]) }.controlSize(.mini)
+                Button("Keep both") { model.notDuplicate(item.id) }.controlSize(.mini)
+              }
+            }
           }
         }
-        Button("Clarify first item") { clarifying = items.first?.id }
-          .buttonStyle(.borderedProminent)
-          .padding(.top, 4)
+        DuplicateGroups(model: model)
+        HStack {
+          Button("Clarify first item") { clarifying = items.first?.id }
+            .buttonStyle(.borderedProminent)
+          Button(model.duplicateSearch == .running ? "Looking for duplicates…" : "Find duplicates")
+          {
+            model.findDuplicates()
+          }
+          .disabled(model.duplicateSearch == .running)
+          .help(model.codexStatus)
+        }
+        .padding(.top, 4)
       }
+    }
+  }
+}
+
+/// Groups from the Codex batch; each merge needs the owner's click (Q15).
+struct DuplicateGroups: View {
+  let model: AppModel
+
+  var body: some View {
+    if case .found(let groups) = model.duplicateSearch {
+      VStack(alignment: .leading, spacing: 4) {
+        Text(groups.isEmpty ? "No duplicates found." : "Likely duplicates")
+          .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+        ForEach(groups, id: \.self) { group in
+          HStack(alignment: .top) {
+            VStack(alignment: .leading) {
+              ForEach(group, id: \.self) { id in
+                Text("• " + (model.record(id)?.title ?? "?")).font(.caption).lineLimit(1)
+              }
+            }
+            Spacer()
+            Button("Merge") { model.merge(group) }.controlSize(.mini)
+          }
+        }
+      }
+      .padding(8)
+      .background(.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
     }
   }
 }
@@ -59,6 +106,7 @@ struct ClarifyForm: View {
   @State private var hasDeadline = false
   @State private var deadline = Date()
   @State private var estimate = ""
+  @State private var estimateNote = ""
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
@@ -105,6 +153,9 @@ struct ClarifyForm: View {
         }
         TextField("Estimate in minutes: min-likely-max, e.g. 15-30-60", text: $estimate)
           .textFieldStyle(.roundedBorder)
+        if !estimateNote.isEmpty {
+          Text(estimateNote).font(.caption).foregroundStyle(.secondary)
+        }
       }
       HStack {
         Button("Save") { save() }
@@ -115,6 +166,21 @@ struct ClarifyForm: View {
       }
     }
     .onAppear(perform: load)
+    .task { await suggestEstimate() }
+  }
+
+  /// Asks Codex for an estimate in the background (R4-Q2); fills the field only if it is still empty.
+  func suggestEstimate() async {
+    guard estimate.isEmpty else { return }
+    let model = model.settings.estimateModel
+    estimateNote = "Asking Codex (\(model.rawValue)) for an estimate…"
+    switch await self.model.suggestEstimate(for: record.title, model: model) {
+    case .success(let range):
+      if estimate.isEmpty { estimate = "\(range.min)-\(range.likely)-\(range.max)" }
+      estimateNote = "Suggested by Codex \(model.rawValue). Edit it if you know better."
+    case .failure(let error):
+      estimateNote = "No estimate: \(error)"
+    }
   }
 
   func load() {

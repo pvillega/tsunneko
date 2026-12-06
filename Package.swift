@@ -17,6 +17,8 @@ let package = Package(
     .library(name: "TaskPriorityIPC", targets: ["TaskPriorityIPC"]),
     // Stdio MCP server bundled in the app; forwards every tool call to the app (R2-Q10).
     .executable(name: "tp-mcp", targets: ["tp-mcp"]),
+    // Estimates and duplicate detection: Codex everywhere, Apple's on-device model on macOS.
+    .library(name: "TaskPriorityIntelligence", targets: ["TaskPriorityIntelligence"]),
   ],
   dependencies: [
     .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0"),
@@ -35,6 +37,10 @@ let package = Package(
       dependencies: [
         "TaskPriorityCore", "TaskPriorityIPC", .product(name: "MCP", package: "swift-sdk"),
       ]),
+    .target(name: "TaskPriorityIntelligence", dependencies: ["TaskPriorityCore"]),
+    // Runs the model-comparison fixture through the providers (plan M6).
+    .executableTarget(name: "tp-eval", dependencies: ["TaskPriorityIntelligence"]),
+    .testTarget(name: "TaskPriorityIntelligenceTests", dependencies: ["TaskPriorityIntelligence"]),
     .testTarget(name: "TaskPriorityCoreTests", dependencies: ["TaskPriorityCore"]),
     .testTarget(name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"]),
     .testTarget(name: "TaskPriorityIPCTests", dependencies: ["TaskPriorityIPC"]),

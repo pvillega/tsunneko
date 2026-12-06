@@ -1,0 +1,87 @@
+import Foundation
+import TaskPriorityCore
+import Testing
+
+@testable import TaskPriorityIntelligence
+
+/// Plays `codex exec`: checks the arguments and writes a canned answer to the `-o` file.
+struct FakeCodex: CommandRunner {
+  var answer: String
+  var status: Int32 = 0
+  var output = ""
+  let seen = Seen()
+
+  final class Seen: @unchecked Sendable { var arguments: [String] = [] }
+
+  func run(_ executable: URL, arguments: [String]) async throws -> (status: Int32, output: String) {
+    seen.arguments = arguments
+    if status == 0, let index = arguments.firstIndex(of: "-o") {
+      try answer.write(toFile: arguments[index + 1], atomically: true, encoding: .utf8)
+    }
+    return (status, output)
+  }
+}
+
+@Suite struct CodexProviderTests {
+  let tasks = [
+    TaskText(id: "a", title: "Call the dentist"), TaskText(id: "b", title: "Ring dentist to book"),
+    TaskText(id: "c", title: "Pay invoice for Acme"),
+  ]
+
+  @Test func estimatesRunCodexWithModelEffortAndSchema() async throws {
+    let fake = FakeCodex(
+      answer: """
+        ```json
+        {"estimates":[{"id":"a","min":5,"likely":10,"max":20},{"id":"c","min":30,"likely":3,"max":10},
+        {"id":"zzz","min":1,"likely":2,"max":3},{"id":"b","min":0,"likely":0,"max":0}]}
+        ```
+        """)
+    let provider = CodexProvider(
+      model: .terraLow, executable: URL(fileURLWithPath: "/bin/codex"), runner: fake)
+    let result = try await provider.estimate(tasks)
+    // Unordered ranges are sorted, unknown ids and all-zero answers are dropped.
+    #expect(
+      result == [
+        "a": EstimateRange(min: 5, likely: 10, max: 20),
+        "c": EstimateRange(min: 3, likely: 10, max: 30),
+      ])
+    let args = fake.seen.arguments
+    #expect(
+      Array(args.prefix(6)) == [
+        "exec", "--skip-git-repo-check", "--ephemeral", "-m", "gpt-6.1-terra", "-c",
+      ])
+    #expect(args.contains("model_reasoning_effort=low") && args.contains("--output-schema"))
+    #expect(args.last?.contains("c: Pay invoice for Acme") == true)
+  }
+
+  @Test func duplicateGroupsKeepOnlyRealGroups() async throws {
+    let fake = FakeCodex(
+      answer: #"{"duplicate_groups":[["a","b","a"],["c"],["b","c"],["x","y"]]}"#)
+    let provider = CodexProvider(executable: URL(fileURLWithPath: "/bin/codex"), runner: fake)
+    // "b" is already grouped, so ["b","c"] shrinks to ["c"] and is dropped.
+    #expect(try await provider.duplicateGroups(tasks) == [["a", "b"]])
+  }
+
+  @Test func signedOutCodexExplainsWhatToDo() async {
+    let fake = FakeCodex(
+      answer: "", status: 1, output: "Error: not logged in. Please run codex login")
+    let provider = CodexProvider(executable: URL(fileURLWithPath: "/bin/codex"), runner: fake)
+    await #expect {
+      try await provider.estimate(tasks)
+    } throws: { error in
+      "\(error)".contains("codex login")
+    }
+  }
+
+  @Test func locateFindsCodexOnPathOrReportsMissing() throws {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    #expect(CodexProvider.locate(environment: ["PATH": dir.path, "HOME": dir.path]) == nil)
+    let binary = dir.appendingPathComponent("codex")
+    try "#!/bin/sh\n".write(to: binary, atomically: true, encoding: .utf8)
+    try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: binary.path)
+    #expect(
+      CodexProvider.locate(environment: ["PATH": dir.path, "HOME": dir.path])?.path == binary.path)
+  }
+}

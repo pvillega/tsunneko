@@ -271,6 +271,41 @@ public struct TaskService: Sendable {
     return record
   }
 
+  // MARK: Duplicates (Q15)
+
+  /// Merges a confirmed duplicate into the task to keep: its title is added to the kept task's
+  /// notes (and reminder notes), and the duplicate is dropped (its reminder completed) or, when it
+  /// never reached Reminders, soft-deleted. Nothing is hard-deleted (Q4).
+  @discardableResult
+  public func merge(_ duplicateID: UUID, into keepID: UUID, now: Date) throws -> TaskRecord {
+    let duplicate = try task(duplicateID)
+    var keep = try task(keepID)
+    let line = "Merged: \(duplicate.title)"
+    keep.notes = keep.notes.isEmpty ? line : "\(keep.notes)\n\(line)"
+    if keep.possibleDuplicateOf == duplicateID { keep.possibleDuplicateOf = nil }
+    if let reminderID = keep.reminderID {
+      try reminders.updateReminder(id: reminderID, title: nil, notes: keep.notes, listID: nil)
+    }
+    try store.save(keep, at: now)
+    if duplicate.reminderID != nil {
+      try setStatus(duplicateID, .dropped, now: now)
+    } else {
+      try store.softDelete("task", id: duplicateID, at: now)
+    }
+    try store.record(
+      HistoryRecord(
+        taskId: duplicateID, projectId: duplicate.projectId, kind: .dropped, at: now,
+        detail: "merged into \(keepID)"))
+    return keep
+  }
+
+  /// Records the possible-duplicate flag, or clears it when the owner says it isn't one.
+  public func flagDuplicate(_ id: UUID, of other: UUID?, now: Date) throws {
+    var record = try task(id)
+    record.possibleDuplicateOf = other
+    try store.save(record, at: now)
+  }
+
   /// Records that the owner swapped to a waiting project (Q11) and returns its first eligible task.
   public func swap(to projectID: UUID, context: EngineContext) throws -> TaskItem? {
     let task = context.tasks.filter { $0.projectID == projectID && context.isEligibleNow($0) }

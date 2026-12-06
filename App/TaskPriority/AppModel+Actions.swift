@@ -43,7 +43,9 @@ extension AppModel {
   }
 
   func capture(_ text: String) {
-    perform { try service.capture(text, calendar: .current, now: Date()) }
+    var created: [TaskRecord] = []
+    perform { created = try service.capture(text, calendar: .current, now: Date()) }
+    checkDuplicates(created)
   }
 
   func complete(_ id: UUID) { perform { try service.complete(id, now: Date()) } }

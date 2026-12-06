@@ -1,6 +1,7 @@
 import SwiftUI
 import TaskPriorityApple
 import TaskPriorityCore
+import TaskPriorityIntelligence
 import TaskPriorityStore
 
 struct SettingsView: View {
@@ -75,6 +76,17 @@ struct GeneralSettings: View {
         DatePicker(
           "Weekly Review time", selection: minuteBinding($model.settings.weeklyReviewMinute),
           displayedComponents: .hourAndMinute)
+      }
+      Section("Estimates and duplicates (C17, C18)") {
+        Picker("Codex model", selection: $model.settings.estimateModel) {
+          Text("Sol, low effort").tag(CodexProvider.Model.solLow)
+          Text("Terra, low effort").tag(CodexProvider.Model.terraLow)
+        }
+        Text(
+          model.codexStatus
+            + " Task titles are sent to OpenAI under your plan. Duplicates are also flagged on this Mac by Apple's on-device model when it is available."
+        )
+        .font(.caption).foregroundStyle(.secondary)
       }
       Section("Calendars that take over the Now view (Q7)") {
         Text(

@@ -25,6 +25,7 @@ final class AppModel {
   var lastError: String?
   /// Bumped after every sync or local change so views recompute.
   var revision = 0
+  var duplicateSearch = DuplicateSearch.idle
   private var timer: Timer?
   private var started = false
 
