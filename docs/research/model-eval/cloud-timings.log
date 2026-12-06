@@ -1,0 +1,356 @@
+Reading additional input from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /private/tmp/task-priority-model-eval
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2486c-4275-70a0-9ecc-08f19f0fccd9
+--------
+user
+For each task below: (1) estimate minutes as min, likely, max for one person; (2) list groups of ids that are duplicates of the same real-world action (different people, clients or documents are NOT duplicates). Reply with JSON only: {"estimates":[{"id":"t01","min":0,"likely":0,"max":0}],"duplicate_groups":[["t01","t13"]]}
+
+t01: Call the dentist to book a cleaning
+t02: Renew car insurance
+t03: Buy birthday present for Ana
+t04: Write Q1 roadmap draft for the platform team
+t05: Fix leaking kitchen tap
+t06: Send invoice to Acme for November
+t07: Review Marta's PR on the auth refactor
+t08: Cancel unused Netflix subscription
+t09: Call mum about Christmas plans
+t10: Book flights to Lisbon for the conference
+t11: Renew passport
+t12: Pay electricity bill
+t13: Book dental cleaning appointment
+t14: Send invoice to Globex for November
+t15: Get Ana a gift for her birthday
+t16: Clean out the garage
+t17: Draft platform team roadmap for Q1
+t18: Book hotel in Lisbon for the conference
+t19: Kitchen faucet drips - repair
+t20: Call mum on her birthday
+t21: Sort out the car insurance renewal
+t22: Review Marta's performance review draft
+t23: Renew driving licence
+t24: Invoice Acme (Nov)
+t25: Code review: auth refactor PR from Marta
+t26: Stop paying for Netflix
+t27: Regalo de cumpleaños para Ana
+t28: Reservar mesa para la cena de empresa
+t29: Prepare slides for Thursday's client demo
+t30: Reply to the landlord about the boiler service
+t31: Set up automatic backups for the home NAS
+t32: Read chapter 3 of Four Thousand Weeks
+t33: Go for a 5 km run
+t34: File quarterly VAT return
+t35: Migrate CI pipeline from Jenkins to GitHub Actions
+t36: Hacer la compra semanal
+t37: Water the plants
+t38: Plan weekend trip to the Pyrenees
+t39: Update LinkedIn profile
+t40: Write blog post about GTD and calendars
+hook: SessionStart
+hook: SessionStart Completed
+codex
+{
+  "estimates": [
+    {"id":"t01","min":3,"likely":8,"max":20},
+    {"id":"t02","min":10,"likely":30,"max":90},
+    {"id":"t03","min":10,"likely":45,"max":150},
+    {"id":"t04","min":60,"likely":180,"max":480},
+    {"id":"t05","min":20,"likely":60,"max":180},
+    {"id":"t06","min":5,"likely":15,"max":45},
+    {"id":"t07","min":20,"likely":60,"max":180},
+    {"id":"t08","min":2,"likely":5,"max":15},
+    {"id":"t09","min":5,"likely":20,"max":60},
+    {"id":"t10","min":15,"likely":45,"max":120},
+    {"id":"t11","min":20,"likely":75,"max":240},
+    {"id":"t12","min":2,"likely":5,"max":15},
+    {"id":"t13","min":3,"likely":8,"max":20},
+    {"id":"t14","min":5,"likely":15,"max":45},
+    {"id":"t15","min":10,"likely":45,"max":150},
+    {"id":"t16","min":60,"likely":180,"max":480},
+    {"id":"t17","min":60,"likely":180,"max":480},
+    {"id":"t18","min":10,"likely":30,"max":90},
+    {"id":"t19","min":20,"likely":60,"max":180},
+    {"id":"t20","min":5,"likely":20,"max":60},
+    {"id":"t21","min":10,"likely":30,"max":90},
+    {"id":"t22","min":15,"likely":35,"max":90},
+    {"id":"t23","min":15,"likely":60,"max":180},
+    {"id":"t24","min":5,"likely":15,"max":45},
+    {"id":"t25","min":20,"likely":60,"max":180},
+    {"id":"t26","min":2,"likely":5,"max":15},
+    {"id":"t27","min":10,"likely":45,"max":150},
+    {"id":"t28","min":5,"likely":20,"max":60},
+    {"id":"t29","min":45,"likely":120,"max":300},
+    {"id":"t30","min":3,"likely":10,"max":30},
+    {"id":"t31","min":30,"likely":90,"max":240},
+    {"id":"t32","min":10,"likely":20,"max":40},
+    {"id":"t33","min":20,"likely":32,"max":55},
+    {"id":"t34","min":30,"likely":120,"max":360},
+    {"id":"t35","min":120,"likely":480,"max":2400},
+    {"id":"t36","min":25,"likely":60,"max":120},
+    {"id":"t37","min":3,"likely":10,"max":30},
+    {"id":"t38","min":30,"likely":90,"max":240},
+    {"id":"t39","min":10,"likely":45,"max":150},
+    {"id":"t40","min":45,"likely":150,"max":360}
+  ],
+  "duplicate_groups": [
+    ["t01","t13"],
+    ["t02","t21"],
+    ["t03","t15","t27"],
+    ["t04","t17"],
+    ["t05","t19"],
+    ["t06","t24"],
+    ["t07","t25"],
+    ["t08","t26"]
+  ]
+}
+tokens used
+9.376
+gpt-6.2-sol low: 22s
+Reading additional input from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /private/tmp/task-priority-model-eval
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2486c-95b9-7732-bf2d-bebe4e6cfefa
+--------
+user
+For each task below: (1) estimate minutes as min, likely, max for one person; (2) list groups of ids that are duplicates of the same real-world action (different people, clients or documents are NOT duplicates). Reply with JSON only: {"estimates":[{"id":"t01","min":0,"likely":0,"max":0}],"duplicate_groups":[["t01","t13"]]}
+
+t01: Call the dentist to book a cleaning
+t02: Renew car insurance
+t03: Buy birthday present for Ana
+t04: Write Q1 roadmap draft for the platform team
+t05: Fix leaking kitchen tap
+t06: Send invoice to Acme for November
+t07: Review Marta's PR on the auth refactor
+t08: Cancel unused Netflix subscription
+t09: Call mum about Christmas plans
+t10: Book flights to Lisbon for the conference
+t11: Renew passport
+t12: Pay electricity bill
+t13: Book dental cleaning appointment
+t14: Send invoice to Globex for November
+t15: Get Ana a gift for her birthday
+t16: Clean out the garage
+t17: Draft platform team roadmap for Q1
+t18: Book hotel in Lisbon for the conference
+t19: Kitchen faucet drips - repair
+t20: Call mum on her birthday
+t21: Sort out the car insurance renewal
+t22: Review Marta's performance review draft
+t23: Renew driving licence
+t24: Invoice Acme (Nov)
+t25: Code review: auth refactor PR from Marta
+t26: Stop paying for Netflix
+t27: Regalo de cumpleaños para Ana
+t28: Reservar mesa para la cena de empresa
+t29: Prepare slides for Thursday's client demo
+t30: Reply to the landlord about the boiler service
+t31: Set up automatic backups for the home NAS
+t32: Read chapter 3 of Four Thousand Weeks
+t33: Go for a 5 km run
+t34: File quarterly VAT return
+t35: Migrate CI pipeline from Jenkins to GitHub Actions
+t36: Hacer la compra semanal
+t37: Water the plants
+t38: Plan weekend trip to the Pyrenees
+t39: Update LinkedIn profile
+t40: Write blog post about GTD and calendars
+hook: SessionStart
+hook: SessionStart Completed
+codex
+{
+  "estimates": [
+    {"id":"t01","min":3,"likely":10,"max":25},
+    {"id":"t02","min":10,"likely":35,"max":120},
+    {"id":"t03","min":15,"likely":45,"max":120},
+    {"id":"t04","min":60,"likely":150,"max":360},
+    {"id":"t05","min":20,"likely":60,"max":180},
+    {"id":"t06","min":5,"likely":15,"max":45},
+    {"id":"t07","min":20,"likely":60,"max":150},
+    {"id":"t08","min":2,"likely":5,"max":15},
+    {"id":"t09","min":5,"likely":20,"max":60},
+    {"id":"t10","min":15,"likely":40,"max":120},
+    {"id":"t11","min":25,"likely":75,"max":180},
+    {"id":"t12","min":2,"likely":5,"max":15},
+    {"id":"t13","min":3,"likely":10,"max":25},
+    {"id":"t14","min":5,"likely":15,"max":45},
+    {"id":"t15","min":15,"likely":45,"max":120},
+    {"id":"t16","min":60,"likely":240,"max":600},
+    {"id":"t17","min":60,"likely":150,"max":360},
+    {"id":"t18","min":10,"likely":30,"max":90},
+    {"id":"t19","min":20,"likely":60,"max":180},
+    {"id":"t20","min":5,"likely":20,"max":60},
+    {"id":"t21","min":10,"likely":35,"max":120},
+    {"id":"t22","min":15,"likely":40,"max":90},
+    {"id":"t23","min":20,"likely":60,"max":150},
+    {"id":"t24","min":5,"likely":15,"max":45},
+    {"id":"t25","min":20,"likely":60,"max":150},
+    {"id":"t26","min":2,"likely":5,"max":15},
+    {"id":"t27","min":15,"likely":45,"max":120},
+    {"id":"t28","min":10,"likely":30,"max":90},
+    {"id":"t29","min":30,"likely":90,"max":240},
+    {"id":"t30","min":3,"likely":10,"max":25},
+    {"id":"t31","min":25,"likely":75,"max":240},
+    {"id":"t32","min":15,"likely":25,"max":45},
+    {"id":"t33","min":20,"likely":35,"max":55},
+    {"id":"t34","min":25,"likely":90,"max":300},
+    {"id":"t35","min":120,"likely":480,"max":1920},
+    {"id":"t36","min":25,"likely":60,"max":120},
+    {"id":"t37","min":5,"likely":15,"max":35},
+    {"id":"t38","min":30,"likely":90,"max":240},
+    {"id":"t39","min":10,"likely":40,"max":120},
+    {"id":"t40","min":45,"likely":120,"max":300}
+  ],
+  "duplicate_groups": [
+    ["t01","t13"],
+    ["t02","t21"],
+    ["t03","t15","t27"],
+    ["t04","t17"],
+    ["t05","t19"],
+    ["t06","t24"],
+    ["t07","t25"],
+    ["t08","t26"]
+  ]
+}
+tokens used
+9.376
+gpt-6.2-sol medium: 21s
+Reading additional input from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /private/tmp/task-priority-model-eval
+model: gpt-6.1-terra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a2486c-e8f9-7033-afc0-8e032f457149
+--------
+user
+For each task below: (1) estimate minutes as min, likely, max for one person; (2) list groups of ids that are duplicates of the same real-world action (different people, clients or documents are NOT duplicates). Reply with JSON only: {"estimates":[{"id":"t01","min":0,"likely":0,"max":0}],"duplicate_groups":[["t01","t13"]]}
+
+t01: Call the dentist to book a cleaning
+t02: Renew car insurance
+t03: Buy birthday present for Ana
+t04: Write Q1 roadmap draft for the platform team
+t05: Fix leaking kitchen tap
+t06: Send invoice to Acme for November
+t07: Review Marta's PR on the auth refactor
+t08: Cancel unused Netflix subscription
+t09: Call mum about Christmas plans
+t10: Book flights to Lisbon for the conference
+t11: Renew passport
+t12: Pay electricity bill
+t13: Book dental cleaning appointment
+t14: Send invoice to Globex for November
+t15: Get Ana a gift for her birthday
+t16: Clean out the garage
+t17: Draft platform team roadmap for Q1
+t18: Book hotel in Lisbon for the conference
+t19: Kitchen faucet drips - repair
+t20: Call mum on her birthday
+t21: Sort out the car insurance renewal
+t22: Review Marta's performance review draft
+t23: Renew driving licence
+t24: Invoice Acme (Nov)
+t25: Code review: auth refactor PR from Marta
+t26: Stop paying for Netflix
+t27: Regalo de cumpleaños para Ana
+t28: Reservar mesa para la cena de empresa
+t29: Prepare slides for Thursday's client demo
+t30: Reply to the landlord about the boiler service
+t31: Set up automatic backups for the home NAS
+t32: Read chapter 3 of Four Thousand Weeks
+t33: Go for a 5 km run
+t34: File quarterly VAT return
+t35: Migrate CI pipeline from Jenkins to GitHub Actions
+t36: Hacer la compra semanal
+t37: Water the plants
+t38: Plan weekend trip to the Pyrenees
+t39: Update LinkedIn profile
+t40: Write blog post about GTD and calendars
+hook: SessionStart
+hook: SessionStart Completed
+codex
+{"estimates":[{"id":"t01","min":5,"likely":10,"max":20},{"id":"t02","min":15,"likely":30,"max":60},{"id":"t03","min":20,"likely":45,"max":120},{"id":"t04","min":120,"likely":240,"max":480},{"id":"t05","min":30,"likely":90,"max":240},{"id":"t06","min":10,"likely":20,"max":45},{"id":"t07","min":30,"likely":60,"max":180},{"id":"t08","min":5,"likely":10,"max":20},{"id":"t09","min":10,"likely":25,"max":60},{"id":"t10","min":20,"likely":45,"max":120},{"id":"t11","min":30,"likely":90,"max":240},{"id":"t12","min":5,"likely":10,"max":20},{"id":"t13","min":5,"likely":10,"max":20},{"id":"t14","min":10,"likely":20,"max":45},{"id":"t15","min":20,"likely":45,"max":120},{"id":"t16","min":120,"likely":240,"max":480},{"id":"t17","min":120,"likely":240,"max":480},{"id":"t18","min":20,"likely":45,"max":90},{"id":"t19","min":30,"likely":90,"max":240},{"id":"t20","min":10,"likely":25,"max":60},{"id":"t21","min":15,"likely":30,"max":60},{"id":"t22","min":20,"likely":45,"max":90},{"id":"t23","min":30,"likely":90,"max":240},{"id":"t24","min":10,"likely":20,"max":45},{"id":"t25","min":30,"likely":60,"max":180},{"id":"t26","min":5,"likely":10,"max":20},{"id":"t27","min":20,"likely":45,"max":120},{"id":"t28","min":10,"likely":20,"max":45},{"id":"t29","min":60,"likely":180,"max":360},{"id":"t30","min":5,"likely":10,"max":20},{"id":"t31","min":45,"likely":120,"max":300},{"id":"t32","min":20,"likely":35,"max":60},{"id":"t33","min":25,"likely":40,"max":60},{"id":"t34","min":30,"likely":90,"max":240},{"id":"t35","min":240,"likely":960,"max":2400},{"id":"t36","min":30,"likely":60,"max":120},{"id":"t37","min":5,"likely":10,"max":25},{"id":"t38","min":30,"likely":90,"max":180},{"id":"t39","min":20,"likely":60,"max":180},{"id":"t40","min":120,"likely":240,"max":480}],"duplicate_groups":[["t01","t13"],["t02","t21"],["t03","t15","t27"],["t04","t17"],["t05","t19"],["t06","t24"],["t07","t25"],["t08","t26"]]}
+tokens used
+9.332
+gpt-6.1-terra low: 18s
+Reading additional input from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /private/tmp/task-priority-model-eval
+model: gpt-6.1-terra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2486d-2cc3-76e1-a104-d87b39a32851
+--------
+user
+For each task below: (1) estimate minutes as min, likely, max for one person; (2) list groups of ids that are duplicates of the same real-world action (different people, clients or documents are NOT duplicates). Reply with JSON only: {"estimates":[{"id":"t01","min":0,"likely":0,"max":0}],"duplicate_groups":[["t01","t13"]]}
+
+t01: Call the dentist to book a cleaning
+t02: Renew car insurance
+t03: Buy birthday present for Ana
+t04: Write Q1 roadmap draft for the platform team
+t05: Fix leaking kitchen tap
+t06: Send invoice to Acme for November
+t07: Review Marta's PR on the auth refactor
+t08: Cancel unused Netflix subscription
+t09: Call mum about Christmas plans
+t10: Book flights to Lisbon for the conference
+t11: Renew passport
+t12: Pay electricity bill
+t13: Book dental cleaning appointment
+t14: Send invoice to Globex for November
+t15: Get Ana a gift for her birthday
+t16: Clean out the garage
+t17: Draft platform team roadmap for Q1
+t18: Book hotel in Lisbon for the conference
+t19: Kitchen faucet drips - repair
+t20: Call mum on her birthday
+t21: Sort out the car insurance renewal
+t22: Review Marta's performance review draft
+t23: Renew driving licence
+t24: Invoice Acme (Nov)
+t25: Code review: auth refactor PR from Marta
+t26: Stop paying for Netflix
+t27: Regalo de cumpleaños para Ana
+t28: Reservar mesa para la cena de empresa
+t29: Prepare slides for Thursday's client demo
+t30: Reply to the landlord about the boiler service
+t31: Set up automatic backups for the home NAS
+t32: Read chapter 3 of Four Thousand Weeks
+t33: Go for a 5 km run
+t34: File quarterly VAT return
+t35: Migrate CI pipeline from Jenkins to GitHub Actions
+t36: Hacer la compra semanal
+t37: Water the plants
+t38: Plan weekend trip to the Pyrenees
+t39: Update LinkedIn profile
+t40: Write blog post about GTD and calendars
+hook: SessionStart
+hook: SessionStart Completed
+codex
+{"estimates":[{"id":"t01","min":5,"likely":10,"max":20},{"id":"t02","min":15,"likely":30,"max":90},{"id":"t03","min":15,"likely":45,"max":120},{"id":"t04","min":120,"likely":240,"max":480},{"id":"t05","min":30,"likely":90,"max":240},{"id":"t06","min":10,"likely":20,"max":45},{"id":"t07","min":30,"likely":60,"max":150},{"id":"t08","min":5,"likely":10,"max":20},{"id":"t09","min":10,"likely":25,"max":60},{"id":"t10","min":20,"likely":45,"max":120},{"id":"t11","min":30,"likely":90,"max":240},{"id":"t12","min":5,"likely":10,"max":20},{"id":"t13","min":5,"likely":10,"max":20},{"id":"t14","min":10,"likely":20,"max":45},{"id":"t15","min":15,"likely":45,"max":120},{"id":"t16","min":120,"likely":240,"max":480},{"id":"t17","min":120,"likely":240,"max":480},{"id":"t18","min":20,"likely":45,"max":90},{"id":"t19","min":30,"likely":90,"max":240},{"id":"t20","min":10,"likely":25,"max":60},{"id":"t21","min":15,"likely":30,"max":90},{"id":"t22","min":30,"likely":60,"max":120},{"id":"t23","min":30,"likely":90,"max":240},{"id":"t24","min":10,"likely":20,"max":45},{"id":"t25","min":30,"likely":60,"max":150},{"id":"t26","min":5,"likely":10,"max":20},{"id":"t27","min":15,"likely":45,"max":120},{"id":"t28","min":10,"likely":25,"max":60},{"id":"t29","min":60,"likely":150,"max":300},{"id":"t30","min":5,"likely":10,"max":25},{"id":"t31","min":60,"likely":150,"max":360},{"id":"t32","min":20,"likely":35,"max":60},{"id":"t33","min":20,"likely":35,"max":60},{"id":"t34","min":60,"likely":180,"max":480},{"id":"t35","min":480,"likely":1440,"max":4800},{"id":"t36","min":30,"likely":60,"max":120},{"id":"t37","min":5,"likely":10,"max":25},{"id":"t38","min":45,"likely":120,"max":300},{"id":"t39","min":20,"likely":60,"max":180},{"id":"t40","min":120,"likely":240,"max":480}],"duplicate_groups":[["t01","t13"],["t02","t21"],["t03","t15","t27"],["t04","t17"],["t05","t19"],["t06","t24"],["t07","t25"],["t08","t26"]]}
+tokens used
+9.333
+gpt-6.1-terra medium: 17s
+claude-opus-5-5: 13s
+claude-sonnet-5-5: 8s

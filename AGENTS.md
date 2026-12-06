@@ -8,3 +8,8 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 - Keep platform-independent logic (prioritization, scheduling rules, models) in a Swift package with no Apple-only imports, so its tests run on the Linux orb without a Mac.
 - Code that uses EventKit, SwiftUI, AppKit, or UIKit only builds on macOS. Build and test it, and use the iOS Simulator, on a Mac satellite (`mac_sidecar` start, then `xcodebuild` in `mac_shell`).
 - Installing on the owner's iPhone uses a free Apple ID (Personal Team) from Xcode on a real Mac. Those builds expire after 7 days and cannot use TestFlight, which needs a paid developer account.
+
+## Requirements
+
+- Requirements, research and decisions live in `docs/requirements.md` (master copy: the Amp artifact linked at its top). Read it before planning or implementing features.
+- Deferred v2/v3 items are in section 8 of that file. The model comparison harness and results are in `docs/research/model-eval/`.
