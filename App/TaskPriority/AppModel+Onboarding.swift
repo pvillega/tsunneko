@@ -108,6 +108,11 @@ extension AppModel {
           try store.save(area, at: now)
           if asNext { nextLists.insert(listID) }
         case .newProject(let name, let areaID):
+          // Applying twice must not create a second project for the same list.
+          if projects.contains(where: { $0.reminderListID == listID }) {
+            if asNext { nextLists.insert(listID) }
+            continue
+          }
           try store.save(
             ProjectRecord(
               Project(name: name, areaID: areaID, share: 0.1), reminderListID: listID, at: now),
