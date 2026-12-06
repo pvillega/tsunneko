@@ -125,7 +125,10 @@ struct OnboardingView: View {
         ) {
           Text("Split later").tag("split")
           ForEach(model.areas, id: \.id) { Text("Area: \($0.name)").tag("area:\($0.id)") }
-          ForEach(model.projects.filter { $0.reminderListID == list.id }, id: \.id) {
+          ForEach(
+            model.projects.filter { $0.reminderListID == list.id || $0.reminderListID == nil },
+            id: \.id
+          ) {
             Text("Project: \($0.name)").tag("proj:\($0.id)")
           }
           Text("New project…").tag("project")

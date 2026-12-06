@@ -36,11 +36,7 @@ extension AppModel {
     for project in projects {
       if let list = project.reminderListID { choices[list] = .project(project.id) }
     }
-    let special: [(String, ListChoice)] = [
-      ("list.someday", .someday), ("list.somedayProjects", .somedayProjects),
-      ("list.waiting", .waiting), ("list.rituals", .rituals),
-    ]
-    for (key, choice) in special {
+    for (choice, key) in Self.listKeys {
       if let list = UserDefaults.standard.string(forKey: key) { choices[list] = choice }
     }
     return choices
@@ -85,6 +81,7 @@ extension AppModel {
   /// What applying the mapping would do, list by list, before anything changes.
   func preview(_ choices: [String: ListChoice], asNext: Bool) async -> [ListPreview] {
     let entries = await bridge.reminderEntries()
+    let saved = savedListChoices
     return bridge.reminderLists().map { list in
       let open = entries.filter { $0.listID == list.id && !$0.isCompleted }.count
       let outcome: String
@@ -93,6 +90,8 @@ extension AppModel {
         ? "1 reminder becomes \(asNext ? "a next action" : "an inbox item")"
         : "\(open) reminders become \(asNext ? "next actions" : "inbox items")"
       switch choices[list.id] ?? .splitLater {
+      case .splitLater where saved[list.id] != nil:
+        outcome = "Role removed; its tasks stay, new reminders here are no longer imported"
       case .splitLater: outcome = "Left alone for now"
       case .area(let id):
         let name = areas.first { $0.id == id }?.name ?? "area"
@@ -120,7 +119,10 @@ extension AppModel {
       let snapshot = await bridge.snapshot(reason: "onboarding apply", at: now)
       let url = try sync.snapshots.write(snapshot)
       var nextLists = Set<String>()
+      let saved = savedListChoices
       for (listID, choice) in choices {
+        // A changed choice replaces the list's old role, including "Split later" on a mapped list.
+        if let old = saved[listID], old != choice { try clearRole(old, of: listID, at: now) }
         switch choice {
         case .splitLater: break
         case .area(let id):
@@ -128,7 +130,12 @@ extension AppModel {
           area.reminderListID = listID
           try store.save(area, at: now)
           if asNext { nextLists.insert(listID) }
-        case .project:
+        case .project(let id):
+          guard var project = projects.first(where: { $0.id == id }) else { continue }
+          if project.reminderListID != listID {
+            project.reminderListID = listID
+            try store.save(project, at: now)
+          }
           if asNext { nextLists.insert(listID) }
         case .newProject(let name, let areaID):
           // Applying twice must not create a second project for the same list.
@@ -156,6 +163,33 @@ extension AppModel {
       return "Onboarding failed: \(error)"
     }
   }
+
+  /// Removes one saved role from a list. Tasks already imported keep their area or project.
+  private func clearRole(_ role: ListChoice, of listID: String, at now: Date) throws {
+    switch role {
+    case .area(let id):
+      guard var area = areas.first(where: { $0.id == id }), area.reminderListID == listID
+      else { return }
+      area.reminderListID = nil
+      try store.save(area, at: now)
+    case .project(let id):
+      guard var project = projects.first(where: { $0.id == id }), project.reminderListID == listID
+      else { return }
+      project.reminderListID = nil
+      try store.save(project, at: now)
+    case .someday, .somedayProjects, .waiting, .rituals:
+      let key = Self.listKeys[role]!
+      if UserDefaults.standard.string(forKey: key) == listID {
+        UserDefaults.standard.removeObject(forKey: key)
+      }
+    case .splitLater, .newProject: break
+    }
+  }
+
+  private static let listKeys: [ListChoice: String] = [
+    .someday: "list.someday", .somedayProjects: "list.somedayProjects", .waiting: "list.waiting",
+    .rituals: "list.rituals",
+  ]
 
   /// Restore drill: recreates reminders missing since `snapshotURL` and remaps SQLite rows to them.
   func restore(from snapshotURL: URL) -> String {
