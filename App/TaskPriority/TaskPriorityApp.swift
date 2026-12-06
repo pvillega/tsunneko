@@ -14,6 +14,13 @@ struct TaskPriorityApp: App {
     Settings {
       SettingsView(model: model)
     }
+    Window("Ritual", id: "ritual") {
+      RitualWindow(model: model)
+    }
+    .windowResizability(.contentSize)
+    Window("Projects board", id: "board") {
+      BoardView(model: model)
+    }
   }
 }
 
@@ -29,6 +36,7 @@ struct MenuContent: View {
   @State private var pane: Pane = .now
   @Environment(\.openSettings) private var openSettings
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.openWindow) private var openWindow
 
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
@@ -37,6 +45,7 @@ struct MenuContent: View {
         Button("Grant access") { Task { await model.start() } }
         Divider()
       }
+      RitualBanners(model: model)
       CaptureField(model: model)
       Picker("", selection: $pane) {
         ForEach(Pane.allCases) { pane in
@@ -72,6 +81,26 @@ struct MenuContent: View {
         Text(model.lastSyncSummary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         Spacer()
         Button("Sync now") { model.syncNow() }.controlSize(.small)
+        Menu {
+          Button("Projects board") { show("board") }
+          Button("Weekly Review") {
+            model.activeRitual = .weeklyReview
+            show("ritual")
+          }
+          Button("Daily planning") {
+            model.activeRitual = .dailyPlanning
+            show("ritual")
+          }
+          Button("Shutdown") {
+            model.activeRitual = .shutdown
+            show("ritual")
+          }
+        } label: {
+          Image(systemName: "rectangle.3.group")
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help("Board and rituals")
         Button {
           NSApplication.shared.activate()
           openSettings()
@@ -92,5 +121,11 @@ struct MenuContent: View {
     }
     .padding(12)
     .frame(width: 400)
+  }
+
+  func show(_ id: String) {
+    NSApplication.shared.activate()
+    openWindow(id: id)
+    dismiss()
   }
 }

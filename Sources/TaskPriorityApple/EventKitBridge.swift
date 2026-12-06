@@ -164,6 +164,52 @@
       try store.save(reminder, commit: true)
     }
 
+    /// Creates a weekly recurring reminder with an alarm at `minute` on `weekdays` (1 = Sunday),
+    /// unless an open reminder with that title is already in the list. Used for the Rituals list.
+    public func createRecurringReminder(
+      title: String, listID: String, weekdays: Set<Int>, minute: Int, now: Date = Date()
+    ) throws {
+      let list = try list(listID)
+      let semaphore = DispatchSemaphore(value: 0)
+      nonisolated(unsafe) var open: [EKReminder] = []
+      store.fetchReminders(
+        matching: store.predicateForIncompleteReminders(
+          withDueDateStarting: nil, ending: nil, calendars: [list])
+      ) { reminders in
+        open = reminders ?? []
+        semaphore.signal()
+      }
+      semaphore.wait()
+      guard !open.contains(where: { $0.title == title }), !weekdays.isEmpty else { return }
+
+      let calendar = Calendar.current
+      var day = calendar.startOfDay(for: now)
+      var first = now
+      for _ in 0..<8 {
+        let candidate = calendar.date(byAdding: .minute, value: minute, to: day)!
+        if weekdays.contains(calendar.component(.weekday, from: day)), candidate > now {
+          first = candidate
+          break
+        }
+        day = calendar.date(byAdding: .day, value: 1, to: day)!
+      }
+      let reminder = EKReminder(eventStore: store)
+      reminder.title = title
+      reminder.calendar = list
+      reminder.dueDateComponents = calendar.dateComponents(
+        [.year, .month, .day, .hour, .minute], from: first)
+      reminder.addAlarm(EKAlarm(relativeOffset: 0))
+      reminder.addRecurrenceRule(
+        EKRecurrenceRule(
+          recurrenceWith: .weekly, interval: 1,
+          daysOfTheWeek: weekdays.sorted().compactMap {
+            EKWeekday(rawValue: $0).map { EKRecurrenceDayOfWeek($0) }
+          },
+          daysOfTheMonth: nil, monthsOfTheYear: nil, weeksOfTheYear: nil, daysOfTheYear: nil,
+          setPositions: nil, end: nil))
+      try store.save(reminder, commit: true)
+    }
+
     /// Creates a reminder list in the default reminders account.
     public func createList(title: String) throws -> String {
       let list = EKCalendar(for: .reminder, eventStore: store)
@@ -215,7 +261,11 @@
         dueDateComponents: components(reminder.dueDateComponents),
         alarmDates: alarms.compactMap(\.absoluteDate),
         alarmOffsets: alarms.filter { $0.absoluteDate == nil }.map(\.relativeOffset),
-        recurrenceRules: (reminder.recurrenceRules ?? []).map(\.description),
+        // The description is "EKRecurrenceRule <0x…> RRULE FREQ=…"; keep only the RRULE text.
+        recurrenceRules: (reminder.recurrenceRules ?? []).map { rule in
+          let text = rule.description
+          return text.range(of: "RRULE ").map { String(text[$0.upperBound...]) } ?? text
+        },
         creationDate: reminder.creationDate, lastModifiedDate: reminder.lastModifiedDate)
     }
   }

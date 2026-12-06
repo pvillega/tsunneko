@@ -26,6 +26,8 @@ final class AppModel {
   /// Bumped after every sync or local change so views recompute.
   var revision = 0
   var duplicateSearch = DuplicateSearch.idle
+  /// The ritual whose flow is open in the Rituals window.
+  var activeRitual: Ritual.Kind?
   private var timer: Timer?
   private var started = false
 

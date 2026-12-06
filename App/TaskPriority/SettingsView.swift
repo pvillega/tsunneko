@@ -88,6 +88,13 @@ struct GeneralSettings: View {
         )
         .font(.caption).foregroundStyle(.secondary)
       }
+      Section("Ritual reminders (Q18)") {
+        Text(
+          "Reminders sends the ritual notifications; the app has none of its own. This creates a \"Rituals\" list with one repeating reminder per ritual at the times above."
+        )
+        .font(.caption).foregroundStyle(.secondary)
+        Button("Create ritual reminders") { model.createRitualReminders() }
+      }
       Section("Calendars that take over the Now view (Q7)") {
         Text(
           "None selected means all calendars. Free, cancelled and declined events never take over."
