@@ -10,7 +10,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      # This repository uses SHA-256 object IDs. actions/checkout creates a SHA-1
+      # repository and cannot fetch them, so fetch the commit with plain git.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       # Runs in the official Swift image for the version pinned in .swift-version,
       # the same toolchain .agents/setup installs on orbs.
       - name: Build, test, and lint
