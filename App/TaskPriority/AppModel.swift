@@ -1,4 +1,5 @@
 import AppKit
+import CoreLocation
 import Foundation
 import Observation
 import TaskPriorityApple
@@ -9,6 +10,8 @@ import TaskPriorityStore
 @MainActor @Observable
 final class AppModel {
   let bridge = EventKitBridge()
+  let travel = TravelEstimator()
+  private let location = CLLocationManager()
   let store: Store
   let sync: SyncService
   /// The actions the UI and the MCP server share (Q20).
@@ -68,7 +71,19 @@ final class AppModel {
     ) { [weak self] _ in
       Task { @MainActor in self?.syncNow() }
     }
+    // Maps travel estimates need the current location (Q6). Without it events keep Calendar's own travel time.
+    location.requestWhenInUseAuthorization()
     syncNow()
+  }
+
+  /// Re-estimates travel for upcoming events with a location; runs after each sync.
+  func refreshTravel() {
+    let events = bridge.ekEvents(in: DateInterval(start: Date(), duration: 6 * 3600))
+    nonisolated(unsafe) let unsafeEvents = events
+    let travel = travel
+    Task {
+      if await travel.refresh(unsafeEvents) { self.changed() }
+    }
   }
 
   /// The engine's input for `now`: the store plus calendar events from yesterday to a week ahead.
@@ -77,7 +92,7 @@ final class AppModel {
     let settings = AppSettings.load()
     let start = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: now))!
     let end = calendar.date(byAdding: .day, value: 8, to: start)!
-    let events = bridge.events(in: DateInterval(start: start, end: end))
+    let events = travel.apply(to: bridge.events(in: DateInterval(start: start, end: end)))
     return try store.engineContext(
       now: now, calendar: calendar, workHours: settings.workHours, events: events,
       commitmentCalendarIDs: settings.commitmentCalendarIDs.isEmpty
@@ -105,6 +120,7 @@ final class AppModel {
       "\(report.reminders) reminders; \(r.imported.count) imported, \(r.completed.count) completed, \(r.orphaned.count) orphaned"
     lastError = nil
     revision += 1
+    refreshTravel()
   }
 }
 

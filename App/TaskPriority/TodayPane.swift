@@ -51,7 +51,8 @@ struct TodayPane: View {
             }
           }
         }
-        .frame(maxHeight: 420)
+        // A scroll view in a menu-bar window shrinks to nothing without a minimum height.
+        .frame(minHeight: 280, maxHeight: 420)
       }
     }
   }

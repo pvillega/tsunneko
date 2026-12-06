@@ -74,6 +74,15 @@
         isCompleted: reminder.isCompleted, completionDate: reminder.completionDate)
     }
 
+    /// Events overlapping `interval`, as EventKit objects (for travel estimates).
+    public func ekEvents(in interval: DateInterval) -> [EKEvent] {
+      let calendars = store.calendars(for: .event)
+      guard !calendars.isEmpty else { return [] }
+      return store.events(
+        matching: store.predicateForEvents(
+          withStart: interval.start, end: interval.end, calendars: calendars))
+    }
+
     /// Events overlapping `interval`, as core values.
     public func events(in interval: DateInterval, calendarIDs: Set<String>? = nil)
       -> [CalendarEvent]
