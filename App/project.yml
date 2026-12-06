@@ -1,0 +1,34 @@
+# XcodeGen spec for the macOS menu-bar app. Regenerate with `xcodegen` in App/.
+# Not sandboxed (plan decision D2). Signing: set DEVELOPMENT_TEAM to your
+# Personal Team in Xcode, so Calendar/Reminders permission survives rebuilds;
+# ad-hoc signed builds lose it on every rebuild (M0 spike).
+name: TaskPriority
+options:
+  bundleIdPrefix: dev.pvillega
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  TaskPriority:
+    path: ..
+targets:
+  TaskPriority:
+    type: application
+    platform: macOS
+    sources: [TaskPriority]
+    dependencies:
+      - package: TaskPriority
+        product: TaskPriorityCore
+    info:
+      path: TaskPriority/Info.plist
+      properties:
+        LSUIElement: true
+        NSRemindersFullAccessUsageDescription: task-priority keeps your tasks in Reminders and picks the next one.
+        NSCalendarsFullAccessUsageDescription: task-priority reads your calendar to work around fixed commitments. It never changes events.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: NO
+        SWIFT_VERSION: "6.0"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"

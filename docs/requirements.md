@@ -7,3 +7,5 @@ https://ampcode.com/artifacts/task-priority-requirements-draft-and-research-03d7
 Read it with Amp's artifact tool (or open it in a browser) before planning or implementing anything. Deferred v2 and v3 items are in its section 8. Do not copy its content into this repository; update the Amp document instead.
 
 The model comparison harness and its December 2026 results are kept here, in [`research/model-eval/`](research/model-eval/), because they are files rather than prose.
+
+The v1 implementation plan is a separate Amp document: https://ampcode.com/artifacts/task-priority-v1-implementation-plan-3a0c9b9a-b786-41cf-a02b-91d451920c49

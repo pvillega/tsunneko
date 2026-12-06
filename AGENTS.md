@@ -13,3 +13,9 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 
 - Requirements, research and decisions live only in the Amp document linked from `docs/requirements.md`. Read it with the artifact tool before planning or implementing features, and update it there rather than copying it into the repo.
 - Deferred v2/v3 items are in section 8 of that document. The model comparison harness and results are in `docs/research/model-eval/`.
+
+## macOS app
+
+- The menu-bar app lives in `App/`. Its Xcode project is generated: `brew install xcodegen`, then `xcodegen` in `App/`. Build on a Mac satellite with `xcodebuild -project App/TaskPriority.xcodeproj -scheme TaskPriority CODE_SIGN_IDENTITY=- build`.
+- On a Mac satellite, EventKit permission prompts can be accepted with UI scripting: `osascript -e 'tell application "System Events" to tell process "UserNotificationCenter" to click button "Allow" of window 1'` (the Calendar prompt's button is "Allow Full Access"). Use fake data only.
+- Ad-hoc signed builds lose Calendar/Reminders permission on every rebuild. On the owner's Mac, sign with the Personal Team.
