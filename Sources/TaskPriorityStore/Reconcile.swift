@@ -56,9 +56,12 @@ extension Store {
   /// - Missing from Reminders: the row is flagged orphaned, never deleted. It clears if the reminder returns.
   /// - An open reminder unknown to SQLite in a list with a role is imported: into the inbox,
   ///   or as someday or waiting-for for those lists. The Rituals list is never imported.
+  ///
+  /// `importAsNext` lists import their open reminders as next actions instead of inbox items; onboarding
+  /// uses it for lists the owner has already organised (R2-Q7).
   public func reconcile(
     reminders: [ReminderEntry], roles: [String: ListRole], projectAreas: [UUID: UUID],
-    now: Date
+    importAsNext: Set<String> = [], now: Date
   ) throws -> ReconcileResult {
     var result = ReconcileResult()
     let byID = Dictionary(reminders.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -115,9 +118,11 @@ extension Store {
       switch role {
       case .area(let areaID):
         record.areaId = areaID
+        if importAsNext.contains(reminder.listID) { record.status = .next }
       case .project(let projectID):
         record.projectId = projectID
         record.areaId = projectAreas[projectID]
+        if importAsNext.contains(reminder.listID) && record.areaId != nil { record.status = .next }
       case .someday, .somedayProjects:
         record.status = .someday
       case .waiting:
@@ -128,6 +133,19 @@ extension Store {
       result.imported.append(record)
     }
     return result
+  }
+
+  /// Points rows at recreated reminders after a snapshot restore (M0 spike 6: restored reminders
+  /// get new identifiers) and clears their orphan flag.
+  public func remapReminderIDs(_ mapping: [String: String], now: Date) throws {
+    try writer.write { db in
+      for (old, new) in mapping {
+        try db.execute(
+          sql:
+            "UPDATE task SET reminderID = ?, orphanedAt = NULL, updatedAt = ? WHERE reminderID = ?",
+          arguments: [new, now, old])
+      }
+    }
   }
 
   /// Applies a reconcile result in one transaction.

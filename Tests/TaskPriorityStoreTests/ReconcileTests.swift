@@ -117,3 +117,26 @@ import Testing
       ).isEmpty)
   }
 }
+
+extension ReconcileTests {
+  @Test func onboardingImportsOrganisedListsAsNextActions() throws {
+    let store = try seeded([])
+    let result = try store.reconcile(
+      reminders: [
+        ReminderEntry(id: "A", listID: "L-alpha", title: "Spec"),
+        ReminderEntry(id: "H", listID: "L-home", title: "Fix tap"),
+      ],
+      roles: roles, projectAreas: [alpha.id: work.id], importAsNext: ["L-home"], now: now)
+    #expect(result.imported.map(\.status) == [.inbox, .next])
+  }
+
+  @Test func restoreRemapPointsRowsAtRecreatedReminders() throws {
+    let store = try seeded([record("Write report", "OLD")])
+    _ = try sync(store, [])  // the reminder went missing
+    try store.remapReminderIDs(["OLD": "NEW"], now: now)
+    let row = try #require(try store.task(reminderID: "NEW"))
+    #expect(row.title == "Write report" && row.orphanedAt == nil)
+    #expect(
+      try sync(store, [ReminderEntry(id: "NEW", listID: "L-alpha", title: "Write report")]).isEmpty)
+  }
+}

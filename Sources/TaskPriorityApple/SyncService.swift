@@ -59,16 +59,17 @@
 
     /// One full reconcile. Takes a snapshot first when none exists yet (first sync, C25).
     @discardableResult
-    public func syncNow(now: Date = Date()) async throws -> Report? {
+    public func syncNow(now: Date = Date(), importAsNext: Set<String> = []) async throws -> Report?
+    {
       guard claim() else { return nil }
-      let report = try await reconcileOnce(now: now)
+      let report = try await reconcileOnce(now: now, importAsNext: importAsNext)
       while release() {
         _ = try await reconcileOnce(now: Date())
       }
       return report
     }
 
-    private func reconcileOnce(now: Date) async throws -> Report {
+    private func reconcileOnce(now: Date, importAsNext: Set<String> = []) async throws -> Report {
       bridge.store.refreshSourcesIfNecessary()
       var snapshotURL: URL?
       if try snapshots.files().isEmpty {
@@ -78,7 +79,8 @@
       let projectAreas = Dictionary(
         uniqueKeysWithValues: try store.projects().map { ($0.id, $0.areaId) })
       let result = try store.reconcile(
-        reminders: entries, roles: try roles(), projectAreas: projectAreas, now: now)
+        reminders: entries, roles: try roles(), projectAreas: projectAreas,
+        importAsNext: importAsNext, now: now)
       try store.apply(result, at: now)
       let report = Report(
         at: now, reminders: entries.count, result: result, snapshot: snapshotURL)

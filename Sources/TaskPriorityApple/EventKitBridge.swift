@@ -114,7 +114,8 @@
         title: event.title ?? "", calendarID: event.calendar.calendarIdentifier,
         start: event.startDate, end: event.endDate, isAllDay: event.isAllDay,
         availability: availability, isCancelled: event.status == .canceled,
-        isDeclined: declined, travelMinutes: TravelTime.calendarTravelMinutes(event))
+        isDeclined: declined, travelMinutes: TravelTime.calendarTravelMinutes(event),
+        isRecurring: event.hasRecurrenceRules)
     }
 
     // MARK: Writing reminders

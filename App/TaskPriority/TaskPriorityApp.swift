@@ -18,6 +18,10 @@ struct TaskPriorityApp: App {
       RitualWindow(model: model)
     }
     .windowResizability(.contentSize)
+    Window("Set up task-priority", id: "onboarding") {
+      OnboardingView(model: model)
+    }
+    .windowResizability(.contentSize)
     Window("Projects board", id: "board") {
       BoardView(model: model)
     }
@@ -44,6 +48,16 @@ struct MenuContent: View {
         Text("task-priority needs Reminders and Calendar access.")
         Button("Grant access") { Task { await model.start() } }
         Divider()
+      }
+      if model.hasAccess && model.needsOnboarding {
+        HStack {
+          Image(systemName: "sparkles").foregroundStyle(.blue)
+          Text("Set up your areas, calendar and lists.").font(.callout)
+          Spacer()
+          Button("Start") { show("onboarding") }.controlSize(.small)
+        }
+        .padding(8)
+        .background(.blue.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
       }
       RitualBanners(model: model)
       CaptureField(model: model)
@@ -83,6 +97,7 @@ struct MenuContent: View {
         Button("Sync now") { model.syncNow() }.controlSize(.small)
         Menu {
           Button("Projects board") { show("board") }
+          Button("Set up (onboarding)") { show("onboarding") }
           Button("Weekly Review") {
             model.activeRitual = .weeklyReview
             show("ritual")

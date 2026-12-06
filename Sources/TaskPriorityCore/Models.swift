@@ -184,11 +184,13 @@ public struct CalendarEvent: Hashable, Sendable {
   public var isDeclined: Bool
   /// From Calendar's travel time or a Maps estimate; nil when unknown.
   public var travelMinutes: Int?
+  /// Part of a repeating series; onboarding offers these for classification (C27).
+  public var isRecurring: Bool
 
   public init(
     key: OccurrenceKey, title: String, calendarID: String, start: Date, end: Date,
     isAllDay: Bool = false, availability: Availability = .busy, isCancelled: Bool = false,
-    isDeclined: Bool = false, travelMinutes: Int? = nil
+    isDeclined: Bool = false, travelMinutes: Int? = nil, isRecurring: Bool = false
   ) {
     self.key = key
     self.title = title
@@ -200,6 +202,7 @@ public struct CalendarEvent: Hashable, Sendable {
     self.isCancelled = isCancelled
     self.isDeclined = isDeclined
     self.travelMinutes = travelMinutes
+    self.isRecurring = isRecurring
   }
 }
 

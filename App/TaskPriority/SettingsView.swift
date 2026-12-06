@@ -13,6 +13,9 @@ struct SettingsView: View {
       AreasSettings(model: model).tabItem { Label("Areas & projects", systemImage: "square.stack") }
       ListsSettings(model: model).tabItem { Label("Lists", systemImage: "list.bullet") }
       LimitsSettings(model: model).tabItem { Label("Limits", systemImage: "gauge") }
+      SnapshotSettings(model: model).tabItem {
+        Label("Snapshots", systemImage: "clock.arrow.circlepath")
+      }
     }
     .frame(width: 560, height: 460)
   }
