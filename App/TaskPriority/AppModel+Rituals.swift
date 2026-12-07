@@ -115,27 +115,6 @@ extension AppModel {
     }
   }
 
-  func setHoliday(_ day: Date, _ kind: HolidayChoice) {
-    perform {
-      switch kind {
-      case .none: try store.removeHoliday(on: day, calendar: .current)
-      case .half:
-        try store.setHoliday(Holiday(day: day, isHalf: true), calendar: .current, at: Date())
-      case .full: try store.setHoliday(Holiday(day: day), calendar: .current, at: Date())
-      }
-    }
-  }
-
-  func holidayChoice(_ day: Date) -> HolidayChoice {
-    _ = revision
-    guard
-      let holiday = ((try? store.holidays()) ?? []).first(where: {
-        Calendar.current.isDate($0.day, inSameDayAs: day)
-      })
-    else { return .none }
-    return holiday.isHalf ? .half : .full
-  }
-
   func capacityThisWeek(at now: Date) -> Capacity? {
     guard let context = try? engineContext(now: now),
       let week = Calendar.current.dateInterval(of: .weekOfYear, for: now)
@@ -165,10 +144,4 @@ extension AppModel {
       return "\(count) tasks in today's plan; your limit is \(limit)."
     }
   }
-}
-
-enum HolidayChoice: String, CaseIterable {
-  case none = "Work day"
-  case half = "Half day off"
-  case full = "Day off"
 }

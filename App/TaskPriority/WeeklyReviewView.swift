@@ -5,11 +5,10 @@ import TaskPriorityStore
 /// The Weekly Review wizard (C11, flow 5): get clear, get current, plan the week, get creative.
 struct WeeklyReviewView: View {
   enum Step: Int, CaseIterable {
-    case clear, calendar, current, plan, creative
+    case clear, current, plan, creative
     var title: String {
       switch self {
       case .clear: "Get clear"
-      case .calendar: "Calendar and holidays"
       case .current: "Get current"
       case .plan: "Plan the week"
       case .creative: "Get creative"
@@ -34,7 +33,6 @@ struct WeeklyReviewView: View {
         VStack(alignment: .leading, spacing: 12) {
           switch step {
           case .clear: clear
-          case .calendar: calendar
           case .current: current
           case .plan: plan
           case .creative: creative
@@ -57,6 +55,10 @@ struct WeeklyReviewView: View {
         }
       }
     }
+    // The duplicate check runs by itself each time the review opens (7b); merges still need a click.
+    .onAppear {
+      if model.duplicateSearch != .running && model.codex != nil { model.findDuplicates() }
+    }
   }
 
   // MARK: Steps
@@ -69,7 +71,15 @@ struct WeeklyReviewView: View {
           ? "Inbox zero."
           : "\(count) \(count == 1 ? "item" : "items") to clarify. Process them from the menu's Inbox pane."
       )
-      Button("Find duplicates with Codex") { model.findDuplicates() }
+      if model.duplicateSearch == .running {
+        HStack(spacing: 6) {
+          ProgressView().controlSize(.small)
+          Text("Checking the inbox and next actions for duplicates with Codex…")
+            .foregroundStyle(.secondary)
+        }
+      } else if model.codex == nil {
+        Text(model.codexStatus).font(.caption).foregroundStyle(.secondary)
+      }
       DuplicateGroups(model: model)
     }
     RitualSection("Changed in Reminders") {
@@ -81,37 +91,6 @@ struct WeeklyReviewView: View {
           Text("deleted or moved away in Reminders").font(.caption).foregroundStyle(.secondary)
           Spacer()
           Button("Drop") { model.setStatus(item.id, .dropped) }
-        }
-      }
-    }
-  }
-
-  @ViewBuilder var calendar: some View {
-    let days = (0..<14).map {
-      Calendar.current.date(
-        byAdding: .day, value: $0, to: Calendar.current.startOfDay(for: Date()))!
-    }
-    let events = (try? model.engineContext().events) ?? []
-    RitualSection("Next two weeks: mark days off (C28)") {
-      ForEach(days, id: \.self) { day in
-        let allDay = events.filter {
-          $0.isAllDay && $0.start <= day && $0.end > day
-        }
-        HStack {
-          Text(day.formatted(.dateTime.weekday(.abbreviated).day().month()))
-            .frame(width: 110, alignment: .leading)
-          Text(allDay.map(\.title).joined(separator: ", ")).font(.caption)
-            .foregroundStyle(.secondary).lineLimit(1)
-          Spacer()
-          Picker(
-            "",
-            selection: Binding(
-              get: { model.holidayChoice(day) }, set: { model.setHoliday(day, $0) })
-          ) {
-            ForEach(HolidayChoice.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-          }
-          .labelsHidden()
-          .fixedSize()
         }
       }
     }
@@ -155,7 +134,7 @@ struct WeeklyReviewView: View {
 
   @ViewBuilder var plan: some View {
     if let capacity = model.capacityThisWeek(at: Date()) {
-      RitualSection("Capacity this week (Q14)") {
+      RitualSection("Capacity this week") {
         ProgressView(value: min(capacity.load, 1.2), total: 1.2)
           .tint(capacity.level == .red ? .red : capacity.level == .amber ? .orange : .green)
         Text(
@@ -164,7 +143,7 @@ struct WeeklyReviewView: View {
         .font(.caption)
       }
     }
-    RitualSection("Order the week with FVP (Q12)") {
+    RitualSection("Order the week with FVP") {
       if ordering {
         FVPChooser(model: model, items: model.nextActions) { order in
           model.applyPlan(order)

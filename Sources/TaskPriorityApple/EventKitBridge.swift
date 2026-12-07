@@ -112,7 +112,10 @@
         case .free: .free
         case .tentative: .tentative
         case .unavailable: .unavailable
-        default: .busy
+        case .busy: .busy
+        // Calendars without availability (Birthdays, most subscriptions): a timed event still
+        // counts as busy, but an all-day one must not become a day off.
+        default: event.isAllDay ? .free : .busy
         }
       let declined =
         event.attendees?.contains { $0.isCurrentUser && $0.participantStatus == .declined }

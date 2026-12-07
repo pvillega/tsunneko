@@ -185,6 +185,24 @@ func pickedTitle(_ view: NowView) -> String? {
       lastWorked: calm.lastWorked, minutes: calm.minutes)
     classified.classifications["off"] = .timeOff
     #expect(pickedTitle(classified.nowView()) == "Mow lawn")
+
+    // So is an unclassified all-day event shown as busy, with no Weekly Review step (7b).
+    // A free one is not, and neither is a busy one classified as a birthday.
+    func allDay(_ availability: CalendarEvent.Availability) -> EngineContext {
+      f.context(
+        now: now, tasks: tasks,
+        events: [
+          event(
+            "Away", start: Week.at(2, 0), minutes: 24 * 60, availability: availability,
+            allDay: true, id: "away")
+        ],
+        lastWorked: calm.lastWorked, minutes: calm.minutes)
+    }
+    #expect(pickedTitle(allDay(.busy).nowView()) == "Mow lawn")
+    #expect(pickedTitle(allDay(.free).nowView()) == "Write report")
+    var birthday = allDay(.busy)
+    birthday.classifications["away"] = .birthday
+    #expect(pickedTitle(birthday.nowView()) == "Write report")
   }
 
   @Test func projectUnseenForThreeWorkingDaysWins() {
@@ -297,7 +315,8 @@ func pickedTitle(_ view: NowView) -> String? {
     let now = Week.at(4, 10)
     let calm = f.calm(now)
     let birthday = event(
-      "Ana's birthday", start: Week.at(4, 0), minutes: 24 * 60, allDay: true, id: "bday")
+      "Ana's birthday", start: Week.at(4, 0), minutes: 24 * 60, availability: .free,
+      allDay: true, id: "bday")
     var context = f.context(
       now: now, tasks: [f.task("Write report", f.alpha)], events: [birthday],
       lastWorked: calm.lastWorked, minutes: calm.minutes)

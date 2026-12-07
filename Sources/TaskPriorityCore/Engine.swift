@@ -128,9 +128,22 @@ extension EngineContext {
   func holiday(on date: Date) -> Holiday? {
     holidays.first { calendar.isDate($0.day, inSameDayAs: date) }
       ?? events.first { event in
-        event.isAllDay && classifications[event.key.seriesID] == .timeOff
-          && marks[event.key] != .skipped && event.start <= date && date < event.end
+        isDayOff(event) && marks[event.key] != .skipped && event.start <= date && date < event.end
       }.map { Holiday(day: calendar.startOfDay(for: $0.start)) }
+  }
+
+  /// An all-day event classified as time off, or an all-day event shown as busy in a commitment
+  /// calendar unless classified as something else (7b: a busy all-day event is enough).
+  func isDayOff(_ event: CalendarEvent) -> Bool {
+    guard event.isAllDay else { return false }
+    switch classifications[event.key.seriesID] {
+    case .timeOff: return true
+    case .birthday, .anniversary, .info, .ignore: return false
+    case .busy, nil:
+      let busy = event.availability == .busy || event.availability == .unavailable
+      let inCalendars = commitmentCalendarIDs?.contains(event.calendarID) ?? true
+      return busy && inCalendars && !event.isCancelled && !event.isDeclined
+    }
   }
 
   func isFullHoliday(_ date: Date) -> Bool { holiday(on: date).map { !$0.isHalf } ?? false }
