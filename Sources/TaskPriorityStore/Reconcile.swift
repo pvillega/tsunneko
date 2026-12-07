@@ -76,8 +76,9 @@ extension Store {
   /// - An open reminder unknown to SQLite in a list with a role is imported: into the inbox,
   ///   or as someday or waiting-for for those lists. The Rituals list is never imported.
   ///
-  /// `importAsNext` lists import their open reminders as next actions instead of inbox items; onboarding
-  /// uses it for lists the owner has already organised (R2-Q7).
+  /// `importAsNext` lists import their open reminders as next actions instead of inbox items, and
+  /// turn inbox items already imported from them into next actions; onboarding uses it for lists the
+  /// owner has already organised (R2-Q7).
   public func reconcile(
     reminders: [ReminderEntry], roles: [String: ListRole], projectAreas: [UUID: UUID],
     importAsNext: Set<String> = [], now: Date
@@ -127,6 +128,11 @@ extension Store {
       } else if !reminder.isCompleted && next.status == .done {
         next.status = next.areaId == nil ? .inbox : .next
         result.reopened.append(next)
+      } else if next.status == .inbox && next.areaId != nil
+        && importAsNext.contains(reminder.listID)
+      {
+        // An earlier pass (such as a sync that was already running) imported it into the inbox.
+        next.status = .next
       }
       if next != task { result.updated.append(next) }
     }

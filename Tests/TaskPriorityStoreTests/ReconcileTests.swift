@@ -130,6 +130,26 @@ extension ReconcileTests {
     #expect(result.imported.map(\.status) == [.inbox, .next])
   }
 
+  /// A sync that was already running can import a mapped list before onboarding's own pass runs.
+  /// Onboarding's pass must still turn those items into next actions, or the board stays empty.
+  @Test func onboardingTurnsItemsAlreadyImportedToTheInboxIntoNextActions() throws {
+    let store = try seeded([])
+    let reminders = [
+      ReminderEntry(id: "A", listID: "L-alpha", title: "Spec"),
+      ReminderEntry(id: "H", listID: "L-home", title: "Fix tap"),
+    ]
+    _ = try sync(store, reminders)
+    #expect(try store.tasks().map(\.status) == [.inbox, .inbox])
+    let result = try store.reconcile(
+      reminders: reminders, roles: roles, projectAreas: [alpha.id: work.id],
+      importAsNext: ["L-alpha"], now: now)
+    try store.apply(result, at: now)
+    let tasks = try store.tasks()
+    #expect(tasks.first { $0.reminderID == "A" }?.status == .next)
+    #expect(tasks.first { $0.reminderID == "A" }?.projectId == alpha.id)
+    #expect(tasks.first { $0.reminderID == "H" }?.status == .inbox)
+  }
+
   @Test func restoreRemapPointsRowsAtRecreatedReminders() throws {
     let store = try seeded([record("Write report", "OLD")])
     _ = try sync(store, [])  // the reminder went missing

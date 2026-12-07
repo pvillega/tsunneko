@@ -25,6 +25,9 @@
     private var running = false
     /// Set when a sync was requested while one was running; that sync then runs once more.
     private var pending = false
+    /// Lists to import as next actions in that pass, and the callers waiting for it.
+    private var pendingImportAsNext = Set<String>()
+    private var waiters: [CheckedContinuation<Report?, Error>] = []
 
     public init(
       bridge: EventKitBridge, store: Store, snapshots: SnapshotStore,
@@ -58,15 +61,38 @@
     }
 
     /// One full reconcile. Takes a snapshot first when none exists yet (first sync, C25).
+    ///
+    /// While a sync runs, further requests are merged into one more pass after it. A plain request
+    /// returns nil at once; a request with `importAsNext` lists waits for that pass, which imports
+    /// them, and returns its report. Onboarding's lists used to be lost this way when a sync
+    /// triggered by a change notification was already running.
     @discardableResult
     public func syncNow(now: Date = Date(), importAsNext: Set<String> = []) async throws -> Report?
     {
-      guard claim() else { return nil }
-      let report = try await reconcileOnce(now: now, importAsNext: importAsNext)
-      while release() {
-        _ = try await reconcileOnce(now: Date())
+      if importAsNext.isEmpty {
+        guard claim() else { return nil }
+      } else if let report = try await claimOrWait(importAsNext) {
+        return report
       }
-      return report
+      var waiting: [CheckedContinuation<Report?, Error>] = []
+      do {
+        let report = try await reconcileOnce(now: now, importAsNext: importAsNext)
+        while let turn = release() {
+          waiting = turn.waiters
+          let next = try await reconcileOnce(now: Date(), importAsNext: turn.importAsNext)
+          for waiter in waiting { waiter.resume(returning: next) }
+          waiting = []
+        }
+        return report
+      } catch {
+        // A failed pass must not leave `running` set, or every later sync would be skipped.
+        let rest = queue.sync {
+          defer { (running, pending, pendingImportAsNext, waiters) = (false, false, [], []) }
+          return waiters
+        }
+        for waiter in waiting + rest { waiter.resume(throwing: error) }
+        throw error
+      }
     }
 
     private func reconcileOnce(now: Date, importAsNext: Set<String> = []) async throws -> Report {
@@ -99,15 +125,36 @@
       }
     }
 
-    /// Ends a sync, or keeps it claimed and returns true when another pass was requested meanwhile.
-    private func release() -> Bool {
-      queue.sync {
-        if pending {
-          pending = false
+    /// Claims the sync and returns nil, or, when one is running, queues `importAsNext` for the pass
+    /// after it and returns that pass's report.
+    private func claimOrWait(_ importAsNext: Set<String>) async throws -> Report? {
+      try await withCheckedThrowingContinuation { continuation in
+        let claimed = queue.sync {
+          if running {
+            pending = true
+            pendingImportAsNext.formUnion(importAsNext)
+            waiters.append(continuation)
+            return false
+          }
+          running = true
           return true
         }
-        running = false
-        return false
+        if claimed { continuation.resume(returning: nil) }
+      }
+    }
+
+    /// Ends a sync, or keeps it claimed and returns what the next pass must do when another pass
+    /// was requested meanwhile.
+    private func release() -> (
+      importAsNext: Set<String>, waiters: [CheckedContinuation<Report?, Error>]
+    )? {
+      queue.sync {
+        guard pending else {
+          running = false
+          return nil
+        }
+        defer { (pending, pendingImportAsNext, waiters) = (false, [], []) }
+        return (pendingImportAsNext, waiters)
       }
     }
   }

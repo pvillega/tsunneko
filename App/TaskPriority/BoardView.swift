@@ -8,6 +8,8 @@ struct BoardView: View {
   let model: AppModel
 
   var body: some View {
+    // Read so the board redraws after every sync or change, not only once a minute.
+    let _ = model.revision
     TimelineView(.everyMinute) { timeline in
       if let context = try? model.engineContext(now: timeline.date) {
         let starving = Set(context.starvingProjects.map(\.id))
@@ -56,6 +58,11 @@ struct BoardView: View {
           .foregroundStyle(context.isEligibleNow(task) ? .primary : .secondary)
       }
       if tasks.isEmpty { Text("No next action").font(.callout).foregroundStyle(.red) }
+      // Reminders imported into the inbox keep their project; say so rather than look empty.
+      let inbox = context.tasks.filter { $0.projectID == project.id && $0.status == .inbox }.count
+      if inbox > 0 {
+        Text("\(inbox) in the inbox to clarify").font(.caption).foregroundStyle(.secondary)
+      }
       Spacer(minLength: 0)
       if starving {
         Button("Swap to this project") { model.swap(to: project.id) }.controlSize(.small)
