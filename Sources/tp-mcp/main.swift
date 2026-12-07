@@ -226,8 +226,17 @@ func render(_ response: IPCResponse) -> CallTool.Result {
 
 // MARK: Server
 
+// Codex reads the first 512 characters of these as server-wide guidance.
+let instructions = """
+  task-priority is the owner's GTD app. For "what should I do now?" call `now` once and answer \
+  from its result; for today's plan call `today`. Every tool talks to the running app; never run \
+  tp-mcp from a shell. Capture new items with `capture`; use `list` before `clarify`, \
+  `complete`, `snooze` or `status` when you need a task id.
+  """
+
 let server = Server(
-  name: "task-priority", version: "0.1.0", capabilities: .init(tools: .init(listChanged: false)))
+  name: "task-priority", version: "0.1.0", instructions: instructions,
+  capabilities: .init(tools: .init(listChanged: false)))
 await server.withMethodHandler(ListTools.self) { _ in .init(tools: tools) }
 await server.withMethodHandler(CallTool.self) { params in
   do {

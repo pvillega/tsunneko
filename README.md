@@ -11,13 +11,30 @@ tools. It never opens Reminders or the database itself: it forwards every call t
 over a socket at `~/Library/Application Support/TaskPriority/mcp.sock` (readable only by you),
 and launches the app first if it isn't running.
 
-Register it in `~/.codex/config.toml`, using the path where the app is installed:
+Register it in `~/.codex/config.toml` (the ChatGPT desktop app, Codex CLI and IDE extension share
+this file), using the path where the app is installed:
 
 ```toml
 [mcp_servers.task-priority]
 command = "/Applications/TaskPriority.app/Contents/MacOS/tp-mcp"
+# Fail loudly at startup if the server can't start, instead of leaving Codex to improvise.
+required = true
+# Read-only tools (now, today, list) run without asking; the others ask first.
+default_tools_approval_mode = "writes"
 ```
 
-Then start a new Codex session (or restart ChatGPT desktop) and ask, for example, "capture 'renew
-passport' in task-priority" or "what should I do now?". Dates in tool arguments are ISO 8601 in
-local time, such as `2026-12-07T09:30`.
+Or run `codex mcp add task-priority -- /Applications/TaskPriority.app/Contents/MacOS/tp-mcp`.
+Then start a new Codex session (or select Restart in ChatGPT desktop's MCP settings), check that
+`/mcp` lists task-priority with its tools, and ask, for example, "capture 'renew passport' in
+task-priority" or "what should I do now in task-priority?". The second should be a single `now`
+call. Dates in tool arguments are ISO 8601 in local time, such as `2026-12-07T09:30`.
+
+### No sandbox setting is needed
+
+Codex starts stdio MCP servers outside its sandbox, so `tp-mcp` can reach the app's socket with
+no extra permission. Codex's sandbox applies to shell commands the model runs. If the server
+isn't registered, or the session started before it was, Codex may try to run `tp-mcp` from its
+shell instead; the sandbox then blocks the socket ("Operation not permitted") and Codex asks to
+escalate. In that case `tp-mcp`'s error tells the model to use the MCP tools. The fix is to
+register the server as above and start a new session; don't allowlist the socket for shell
+commands.

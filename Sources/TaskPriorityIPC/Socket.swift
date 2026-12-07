@@ -12,6 +12,9 @@ public enum IPCError: Error, Equatable, CustomStringConvertible {
   case pathTooLong(String)
   /// Nothing is listening on the socket: the app is not running.
   case notRunning(String)
+  /// A sandbox refused the connection: tp-mcp was run as a sandboxed shell command, such as by
+  /// Codex's shell tool, instead of as an MCP server.
+  case sandboxed(String)
   case system(call: String, errno: Int32)
   case badMessage(String)
 
@@ -19,6 +22,11 @@ public enum IPCError: Error, Equatable, CustomStringConvertible {
     switch self {
     case .pathTooLong(let path): "The socket path is too long: \(path)"
     case .notRunning(let path): "task-priority is not running (no socket at \(path))."
+    case .sandboxed(let path):
+      """
+      A sandbox blocked the connection to \(path). Use task-priority's MCP tools (such as now) \
+      instead of running tp-mcp from a shell; Codex runs MCP servers outside its sandbox.
+      """
     case .system(let call, let code): "\(call) failed: \(String(cString: strerror(code)))"
     case .badMessage(let detail): "Bad message: \(detail)"
     }
@@ -146,6 +154,7 @@ public struct IPCClient: Sendable {
     if status != 0 {
       let code = errno
       if code == ENOENT || code == ECONNREFUSED { throw IPCError.notRunning(path) }
+      if code == EPERM { throw IPCError.sandboxed(path) }
       throw IPCError.system(call: "connect", errno: code)
     }
     Socket.setTimeout(fd, seconds: timeoutSeconds)
