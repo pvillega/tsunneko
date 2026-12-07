@@ -1,0 +1,91 @@
+import Foundation
+
+/// A repeating or all-day calendar series as onboarding shows it for classification.
+public struct CalendarSeries: Identifiable, Hashable, Sendable {
+  public var id: String
+  public var title: String
+  public var calendarID: String
+  public var isAllDay: Bool
+  public var occurrences: Int
+  /// The next occurrence, or the first one when every occurrence is past.
+  public var next: Date
+  /// Start of every day an all-day series covers; empty for timed series.
+  public var days: Set<Date>
+
+  public init(
+    id: String, title: String, calendarID: String, isAllDay: Bool, occurrences: Int, next: Date,
+    days: Set<Date> = []
+  ) {
+    self.id = id
+    self.title = title
+    self.calendarID = calendarID
+    self.isAllDay = isAllDay
+    self.occurrences = occurrences
+    self.next = next
+    self.days = days
+  }
+
+  /// Groups the recurring and all-day events among `events` into series, all-day first.
+  public static func group(_ events: [CalendarEvent], now: Date, calendar: Calendar)
+    -> [CalendarSeries]
+  {
+    let relevant = events.filter { $0.isAllDay || $0.isRecurring }
+    return Dictionary(grouping: relevant, by: \.key.seriesID).compactMap { id, group in
+      guard let first = group.min(by: { $0.start < $1.start }) else { return nil }
+      let upcoming = group.filter { $0.end > now }.min { $0.start < $1.start } ?? first
+      var days = Set<Date>()
+      if first.isAllDay {
+        for event in group {
+          var day = calendar.startOfDay(for: event.start)
+          repeat {
+            days.insert(day)
+            day = calendar.date(byAdding: .day, value: 1, to: day)!
+          } while day < event.end
+        }
+      }
+      return CalendarSeries(
+        id: id, title: first.title, calendarID: first.calendarID, isAllDay: first.isAllDay,
+        occurrences: group.count, next: upcoming.start, days: days)
+    }
+    .sorted { ($0.isAllDay ? 0 : 1, $0.title) < ($1.isAllDay ? 0 : 1, $1.title) }
+  }
+
+  /// All-day series in other calendars that share a day with this one: candidates for the same
+  /// occasion filed twice, such as a holiday in both a work and a national holidays calendar.
+  public func sameDayCandidates(in all: [CalendarSeries]) -> [CalendarSeries] {
+    guard isAllDay else { return [] }
+    return all.filter {
+      $0.isAllDay && $0.id != id && $0.calendarID != calendarID && !$0.days.isDisjoint(with: days)
+    }
+  }
+}
+
+extension EventClassification {
+  /// A default from the entry's name, or failing that its calendar's name: holidays and time off,
+  /// birthdays, anniversaries. The entry wins because a birthdays calendar also holds anniversaries.
+  /// Onboarding shows these as suggestions to review, not as decisions.
+  public static func suggested(title: String, calendarName: String) -> EventClassification? {
+    match(title) ?? match(calendarName)
+  }
+
+  private static func match(_ name: String) -> EventClassification? {
+    let lower = name.lowercased()
+    let words = Set(lower.split { !$0.isLetter }.map(String.init))
+    func any(_ terms: [String]) -> Bool { terms.contains { words.contains($0) } }
+    if any(["birthday", "birthdays", "bday", "cumpleaños", "cumple", "cumpleanos"])
+      || lower.contains("b-day")
+    {
+      return .birthday
+    }
+    if any(["anniversary", "anniversaries", "aniversario", "aniversarios"]) { return .anniversary }
+    if any([
+      "holiday", "holidays", "vacation", "vacations", "vacaciones", "festivo", "festivos",
+      "feriado", "feriados", "pto", "ooo",
+    ]) || lower.contains("time off") || lower.contains("day off") || lower.contains("days off")
+      || lower.contains("out of office")
+    {
+      return .timeOff
+    }
+    return nil
+  }
+}

@@ -1,6 +1,7 @@
 import Foundation
 import TaskPriorityApple
 import TaskPriorityCore
+import TaskPriorityIntelligence
 import TaskPriorityStore
 
 /// Onboarding (C27, R2-Q7): calendar classification in SQLite only, then mapping existing Reminders
@@ -18,15 +19,6 @@ extension AppModel {
     case rituals
   }
 
-  struct Series: Identifiable, Hashable {
-    var id: String
-    var title: String
-    var calendar: String
-    var isAllDay: Bool
-    var occurrences: Int
-    var next: Date
-  }
-
   var needsOnboarding: Bool { areas.isEmpty }
 
   /// The roles already saved, so reopening the wizard starts from them instead of "Split later".
@@ -42,22 +34,50 @@ extension AppModel {
     return choices
   }
 
+  // MARK: Areas
+
+  /// Work, Personal and Free time, created when the wizard opens with no areas yet.
+  func seedDefaultAreas() {
+    guard areas.isEmpty else { return }
+    let now = Date()
+    perform {
+      for (offset, area) in [
+        Area(name: "Work", kind: .work, weeklyHours: 40),
+        Area(name: "Personal", kind: .personal, weeklyHours: 10),
+        Area(name: "Free time", kind: .freeTime, weeklyHours: 10),
+      ].enumerated() {
+        // Distinct creation times keep the wizard's order: Work, Personal, Free time.
+        let at = now.addingTimeInterval(Double(offset))
+        try store.save(AreaRecord(area, at: at), at: at)
+      }
+    }
+  }
+
+  /// Every area can be removed except the last work area, so Work always exists. Areas that
+  /// already hold a list or projects stay, so nothing is left without an area.
+  func canRemove(_ area: AreaRecord) -> Bool {
+    !isLastWorkArea(area) && area.reminderListID == nil
+      && !projects.contains { $0.areaId == area.id }
+  }
+
+  func isLastWorkArea(_ area: AreaRecord) -> Bool {
+    area.kind == .work && areas.filter { $0.kind == .work }.count == 1
+  }
+
+  func removeArea(_ area: AreaRecord) {
+    guard canRemove(area) else { return }
+    perform { try store.softDelete("area", id: area.id, at: Date()) }
+  }
+
+  // MARK: Calendar classification
+
   /// Recurring and all-day series from a month back to three months ahead, for classification.
-  func calendarSeries(now: Date = Date()) -> [Series] {
+  func calendarSeries(now: Date = Date()) -> [CalendarSeries] {
     let start = Calendar.current.date(byAdding: .day, value: -30, to: now)!
     let end = Calendar.current.date(byAdding: .day, value: 90, to: now)!
-    let names = Dictionary(uniqueKeysWithValues: bridge.calendars().map { ($0.id, $0.title) })
-    let events = bridge.events(in: DateInterval(start: start, end: end))
-      .filter { $0.isAllDay || $0.isRecurring }
-    return Dictionary(grouping: events, by: \.key.seriesID).compactMap { id, group in
-      guard let first = group.min(by: { $0.start < $1.start }) else { return nil }
-      let upcoming = group.filter { $0.end > now }.min { $0.start < $1.start } ?? first
-      return Series(
-        id: id, title: first.title, calendar: names[first.calendarID] ?? "",
-        isAllDay: first.isAllDay,
-        occurrences: group.count, next: upcoming.start)
-    }
-    .sorted { ($0.isAllDay ? 0 : 1, $0.title) < ($1.isAllDay ? 0 : 1, $1.title) }
+    return CalendarSeries.group(
+      bridge.events(in: DateInterval(start: start, end: end)), now: now,
+      calendar: .current)
   }
 
   var classifications: [String: EventClassification] {
@@ -65,11 +85,95 @@ extension AppModel {
     return (try? store.classifications()) ?? [:]
   }
 
-  func classify(_ series: Series, _ value: EventClassification?) {
+  /// Series whose class was filled in for the owner (from names, or same-day propagation) and
+  /// not yet looked at. Kept in preferences: it is wizard state, not task data.
+  var classificationsToReview: Set<String> {
+    _ = revision
+    return Set(UserDefaults.standard.stringArray(forKey: Self.toReviewKey) ?? [])
+  }
+
+  private func setToReview(_ ids: Set<String>) {
+    UserDefaults.standard.set(ids.sorted(), forKey: Self.toReviewKey)
+  }
+
+  /// The owner's own choice: stored, and no longer marked for review.
+  func classify(
+    _ series: CalendarSeries, _ value: EventClassification?, among all: [CalendarSeries]
+  ) {
     perform {
       try store.setClassification(value, seriesID: series.id, title: series.title, at: Date())
     }
+    setToReview(classificationsToReview.subtracting([series.id]))
+    changed()
+    if let value { propagateSameDay(from: series, value, among: all) }
   }
+
+  func confirmClassification(_ series: CalendarSeries) {
+    setToReview(classificationsToReview.subtracting([series.id]))
+    changed()
+  }
+
+  /// Fills in name-based defaults (holidays, birthdays, anniversaries) for series never
+  /// classified or prefilled before, and marks them for review. A series the owner later sets
+  /// back to "Not set" is not prefilled again.
+  func prefillClassifications(_ series: [CalendarSeries], calendarNames: [String: String]) {
+    var seen = Set(UserDefaults.standard.stringArray(forKey: Self.prefilledKey) ?? [])
+    var review = classificationsToReview
+    let current = classifications
+    let now = Date()
+    perform {
+      for item in series where current[item.id] == nil && !seen.contains(item.id) {
+        seen.insert(item.id)
+        guard
+          let suggestion = EventClassification.suggested(
+            title: item.title, calendarName: calendarNames[item.calendarID] ?? "")
+        else { continue }
+        try store.setClassification(suggestion, seriesID: item.id, title: item.title, at: now)
+        review.insert(item.id)
+      }
+    }
+    UserDefaults.standard.set(seen.sorted(), forKey: Self.prefilledKey)
+    setToReview(review)
+    changed()
+  }
+
+  /// Off until `tp-eval docs/research/model-eval/same-day.json apple-same-day` passes on the
+  /// owner's Mac; then `defaults write dev.pvillega.taskpriority onboarding.sameDayPropagation
+  /// -bool true` turns it on.
+  static var sameDayPropagationEnabled: Bool {
+    UserDefaults.standard.bool(forKey: "onboarding.sameDayPropagation")
+  }
+
+  /// Asks Apple's on-device model whether unclassified all-day entries on the same day in other
+  /// calendars are the same occasion, and gives those the same class, marked for review.
+  private func propagateSameDay(
+    from series: CalendarSeries, _ value: EventClassification, among all: [CalendarSeries]
+  ) {
+    guard Self.sameDayPropagationEnabled, #available(macOS 26, *),
+      AppleSameDayMatcher.isAvailable
+    else { return }
+    let current = classifications
+    let candidates = series.sameDayCandidates(in: all).filter { current[$0.id] == nil }
+    guard !candidates.isEmpty else { return }
+    Task {
+      for candidate in candidates {
+        guard
+          (try? await AppleSameDayMatcher().isSameOccasion(
+            series.title, kind: value.label, candidate: candidate.title)) == true,
+          classifications[candidate.id] == nil
+        else { continue }
+        perform {
+          try store.setClassification(
+            value, seriesID: candidate.id, title: candidate.title, at: Date())
+        }
+        setToReview(classificationsToReview.union([candidate.id]))
+        changed()
+      }
+    }
+  }
+
+  private static let toReviewKey = "onboarding.classificationsToReview"
+  private static let prefilledKey = "onboarding.prefilled"
 
   struct ListPreview: Identifiable {
     var id: String
@@ -82,7 +186,10 @@ extension AppModel {
   func preview(_ choices: [String: ListChoice], asNext: Bool) async -> [ListPreview] {
     let entries = await bridge.reminderEntries()
     let saved = savedListChoices
-    return bridge.reminderLists().map { list in
+    let lists = bridge.reminderLists()
+    // Lists with the same name in two accounts (iCloud and On My Mac) show their account.
+    let shared = Set(Dictionary(grouping: lists, by: \.title).filter { $0.value.count > 1 }.keys)
+    return lists.map { list in
       let open = entries.filter { $0.listID == list.id && !$0.isCompleted }.count
       let outcome: String
       let becomes =
@@ -107,7 +214,8 @@ extension AppModel {
       case .waiting: outcome = "Waiting For; \(open) \(open == 1 ? "item" : "items")"
       case .rituals: outcome = "Rituals list (not imported)"
       }
-      return ListPreview(id: list.id, title: list.title, open: open, outcome: outcome)
+      let title = shared.contains(list.title) ? "\(list.title) (\(list.source))" : list.title
+      return ListPreview(id: list.id, title: title, open: open, outcome: outcome)
     }
   }
 

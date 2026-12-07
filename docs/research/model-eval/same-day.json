@@ -1,0 +1,38 @@
+{
+  "about": "Onboarding same-day propagation. Each case: an all-day entry the owner classified (kind), and another all-day entry on the same day in another calendar. same = true when it is the same occasion filed twice. Pass: no false positives and at least 80% of true pairs found.",
+  "cases": [
+    { "id": "s01", "classified": "Christmas Day", "kind": "time off", "candidate": "Navidad", "same": true },
+    { "id": "s02", "classified": "Christmas Day", "kind": "time off", "candidate": "Christmas", "same": true },
+    { "id": "s03", "classified": "New Year's Day", "kind": "time off", "candidate": "Año Nuevo", "same": true },
+    { "id": "s04", "classified": "Epiphany", "kind": "time off", "candidate": "Día de Reyes", "same": true },
+    { "id": "s05", "classified": "Good Friday", "kind": "time off", "candidate": "Viernes Santo", "same": true },
+    { "id": "s06", "classified": "Labour Day", "kind": "time off", "candidate": "Fiesta del Trabajo", "same": true },
+    { "id": "s07", "classified": "Spanish National Day", "kind": "time off", "candidate": "Fiesta Nacional de España", "same": true },
+    { "id": "s08", "classified": "Constitution Day", "kind": "time off", "candidate": "Día de la Constitución Española", "same": true },
+    { "id": "s09", "classified": "Office closed - Christmas", "kind": "time off", "candidate": "Christmas Day", "same": true },
+    { "id": "s10", "classified": "Ana García", "kind": "birthday", "candidate": "Ana's birthday", "same": true },
+    { "id": "s11", "classified": "Mum's birthday", "kind": "birthday", "candidate": "Cumpleaños de mamá", "same": true },
+    { "id": "s12", "classified": "Luis Pérez's Birthday", "kind": "birthday", "candidate": "Luis bday 🎂", "same": true },
+    { "id": "s13", "classified": "Wedding anniversary", "kind": "anniversary", "candidate": "Our anniversary", "same": true },
+    { "id": "s14", "classified": "Ana & Luis anniversary", "kind": "anniversary", "candidate": "Aniversario Ana y Luis", "same": true },
+    { "id": "s15", "classified": "Summer vacation", "kind": "time off", "candidate": "Vacaciones de verano", "same": true },
+    { "id": "s16", "classified": "Assumption of Mary", "kind": "time off", "candidate": "Asunción de la Virgen", "same": true },
+
+    { "id": "d01", "classified": "Christmas Day", "kind": "time off", "candidate": "Ana's birthday", "same": false },
+    { "id": "d02", "classified": "Ana García", "kind": "birthday", "candidate": "Luis Pérez", "same": false },
+    { "id": "d03", "classified": "Ana's birthday", "kind": "birthday", "candidate": "Ana & Luis anniversary", "same": false },
+    { "id": "d04", "classified": "Mum's birthday", "kind": "birthday", "candidate": "Dad's birthday", "same": false },
+    { "id": "d05", "classified": "Christmas Day", "kind": "time off", "candidate": "Boxing Day", "same": false },
+    { "id": "d06", "classified": "Good Friday", "kind": "time off", "candidate": "Conference day 2", "same": false },
+    { "id": "d07", "classified": "Labour Day", "kind": "time off", "candidate": "Rent due", "same": false },
+    { "id": "d08", "classified": "Wedding anniversary", "kind": "anniversary", "candidate": "Bin collection", "same": false },
+    { "id": "d09", "classified": "Summer vacation", "kind": "time off", "candidate": "Mum's birthday", "same": false },
+    { "id": "d10", "classified": "New Year's Day", "kind": "time off", "candidate": "Sara's birthday", "same": false },
+    { "id": "d11", "classified": "Luis Pérez's Birthday", "kind": "birthday", "candidate": "Luis's work anniversary", "same": false },
+    { "id": "d12", "classified": "Constitution Day", "kind": "time off", "candidate": "Team offsite", "same": false },
+    { "id": "d13", "classified": "Epiphany", "kind": "time off", "candidate": "Kids back to school", "same": false },
+    { "id": "d14", "classified": "Spanish National Day", "kind": "time off", "candidate": "Madrid marathon", "same": false },
+    { "id": "d15", "classified": "Ana's birthday", "kind": "birthday", "candidate": "Ana Torres's birthday", "same": false },
+    { "id": "d16", "classified": "Office closed - Christmas", "kind": "time off", "candidate": "Ana's birthday", "same": false }
+  ]
+}

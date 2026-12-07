@@ -3,7 +3,8 @@ import TaskPriorityApple
 import TaskPriorityCore
 import TaskPriorityStore
 
-/// Onboarding wizard (C27): areas, calendar classification, Reminders list mapping, apply.
+/// Onboarding wizard: areas, calendar classification, Reminders list mapping, apply.
+/// One thing per step; projects come from mapping lists in step 3.
 struct OnboardingView: View {
   enum Step: Int, CaseIterable {
     case areas, calendar, lists, apply
@@ -20,11 +21,15 @@ struct OnboardingView: View {
   @Bindable var model: AppModel
   @State private var step = Step.areas
   @State private var choices: [String: AppModel.ListChoice] = [:]
-  @State private var projectAreas: [String: UUID] = [:]
   @State private var asNext = true
   @State private var preview: [AppModel.ListPreview] = []
   @State private var result: String?
   @State private var applying = false
+  @State private var editingArea: UUID?
+  @State private var series: [CalendarSeries] = []
+  @State private var calendarTab: String?
+  @State private var selectedList: String?
+  @State private var entries: [ReminderEntry] = []
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
@@ -35,17 +40,19 @@ struct OnboardingView: View {
           .secondary)
       }
       Divider()
-      ScrollView {
-        VStack(alignment: .leading, spacing: 12) {
-          switch step {
-          case .areas: AreasSettings(model: model).frame(height: 360)
-          case .calendar: calendar
-          case .lists: lists
-          case .apply: apply
+      VStack(alignment: .leading, spacing: 12) {
+        switch step {
+        case .areas: areasStep
+        case .calendar: calendarStep
+        case .lists: listsStep
+        case .apply:
+          ScrollView {
+            VStack(alignment: .leading, spacing: 12) { applyStep }
+              .frame(maxWidth: .infinity, alignment: .leading)
           }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
       }
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       Divider()
       HStack {
         if step != .areas && result == nil {
@@ -63,93 +70,304 @@ struct OnboardingView: View {
       }
     }
     .padding(20)
-    .onAppear { choices = model.savedListChoices }
-    .frame(minWidth: 680, minHeight: 560, alignment: .topLeading)
+    .onAppear {
+      model.seedDefaultAreas()
+      choices = model.savedListChoices
+    }
+    .frame(minWidth: 760, minHeight: 560, alignment: .topLeading)
   }
 
-  // MARK: Calendar classification (SQLite only)
+  // MARK: Step 1, areas
 
-  @ViewBuilder var calendar: some View {
+  /// In the order they were created, so a row doesn't jump while its name is edited.
+  var orderedAreas: [AreaRecord] { model.areas.sorted { $0.createdAt < $1.createdAt } }
+
+  @ViewBuilder var areasStep: some View {
     Text(
-      "Tell the app what your repeating and all-day events are. This is stored only in the app; your calendar is not changed."
+      "Areas are the parts of your life your time goes to. Click an area to change its name, kind or planned hours per week. Work hours rank work first; outside them, personal and free time come first."
     )
     .foregroundStyle(.secondary)
-    let series = model.calendarSeries()
-    if series.isEmpty { Text("No repeating or all-day events found.").foregroundStyle(.secondary) }
-    ForEach(series) { item in
-      HStack {
-        VStack(alignment: .leading) {
-          Text(item.title)
-          Text(
-            "\(item.calendar) · \(item.isAllDay ? "all day" : "repeating") · next \(item.next.formatted(date: .abbreviated, time: item.isAllDay ? .omitted : .shortened))"
-          )
-          .font(.caption).foregroundStyle(.secondary)
+    .fixedSize(horizontal: false, vertical: true)
+    List {
+      ForEach(orderedAreas, id: \.id) { area in
+        if editingArea == area.id {
+          AreaEditor(model: model, area: area) { editingArea = nil }
+        } else {
+          HStack {
+            VStack(alignment: .leading, spacing: 2) {
+              Text(area.name.isEmpty ? "Untitled area" : area.name)
+              Text("\(area.kind.label) · \(area.weeklyHours.formatted()) h per week")
+                .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button("Edit") { editingArea = area.id }.buttonStyle(.borderless)
+            if model.canRemove(area) {
+              Button(role: .destructive) {
+                model.removeArea(area)
+              } label: {
+                Image(systemName: "minus.circle")
+              }
+              .buttonStyle(.borderless)
+              .help("Remove this area")
+            }
+          }
+          .padding(.vertical, 4)
+          .contentShape(Rectangle())
+          .onTapGesture { editingArea = area.id }
         }
-        Spacer()
-        Picker(
-          "",
-          selection: Binding(
-            get: { model.classifications[item.id] }, set: { model.classify(item, $0) })
-        ) {
-          Text("Not set").tag(EventClassification?.none)
-          Text("Time off / holiday").tag(Optional(EventClassification.timeOff))
-          Text("Birthday").tag(Optional(EventClassification.birthday))
-          Text("Busy").tag(Optional(EventClassification.busy))
-          Text("Info only").tag(Optional(EventClassification.info))
-          Text("Ignore").tag(Optional(EventClassification.ignore))
-        }
-        .labelsHidden()
-        .frame(width: 180)
       }
+    }
+    .listStyle(.bordered(alternatesRowBackgrounds: false))
+    Button {
+      let area = AreaRecord(
+        Area(name: "New area", kind: .personal, weeklyHours: 5), at: Date())
+      model.saveArea(area)
+      editingArea = area.id
+    } label: {
+      Label("Add area", systemImage: "plus")
     }
   }
 
-  // MARK: Reminders list mapping
+  // MARK: Step 2, calendar classification (SQLite only)
 
-  @ViewBuilder var lists: some View {
+  var calendarNames: [String: String] {
+    Dictionary(model.bridge.calendars().map { ($0.id, $0.title) }) { first, _ in first }
+  }
+
+  /// Calendars with something to classify, by name.
+  var calendarTabs: [(id: String, name: String)] {
+    let names = calendarNames
+    return Set(series.map(\.calendarID)).map { (id: $0, name: names[$0] ?? "Calendar") }
+      .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+  }
+
+  @ViewBuilder var calendarStep: some View {
     Text(
-      "Give each existing list a role. Nothing moves: lists keep their reminders. \"Split later\" leaves a list alone until you sort it out."
+      "Tell the app what your repeating and all-day events are. This is stored only in the app; your calendar is not changed. Entries filled in from their names are highlighted: check them."
     )
     .foregroundStyle(.secondary)
+    .fixedSize(horizontal: false, vertical: true)
+    VStack(alignment: .leading, spacing: 8) {
+      if series.isEmpty {
+        Text("No repeating or all-day events found.").foregroundStyle(.secondary)
+      } else {
+        // A tab strip of our own: TabView puts its tabs in the window toolbar on macOS 27.
+        ScrollView(.horizontal, showsIndicators: false) {
+          HStack(spacing: 6) {
+            ForEach(calendarTabs, id: \.id) { tab in
+              let unset = series.filter {
+                $0.calendarID == tab.id && model.classifications[$0.id] == nil
+              }.count
+              Button {
+                calendarTab = tab.id
+              } label: {
+                HStack(spacing: 4) {
+                  Text(tab.name)
+                  if unset > 0 {
+                    Text("\(unset)").font(.caption.monospacedDigit())
+                      .padding(.horizontal, 5)
+                      .background(.secondary.opacity(0.25), in: Capsule())
+                  }
+                }
+              }
+              .buttonStyle(.bordered)
+              .tint(calendarTab == tab.id ? .accentColor : nil)
+              .help(unset > 0 ? "\(unset) not set" : "All set")
+            }
+          }
+        }
+        if let calendarTab { calendarTabContent(calendarTab) }
+      }
+    }
+    .frame(maxHeight: .infinity, alignment: .top)
+    .onAppear {
+      series = model.calendarSeries()
+      model.prefillClassifications(series, calendarNames: calendarNames)
+      if calendarTab == nil { calendarTab = calendarTabs.first?.id }
+    }
+  }
+
+  /// Unknown entries first, then the ones filled in for review, then the ones already decided.
+  func calendarTabContent(_ calendarID: String) -> some View {
+    let classes = model.classifications
+    let review = model.classificationsToReview
+    let items = series.filter { $0.calendarID == calendarID }.sorted {
+      func rank(_ s: CalendarSeries) -> Int {
+        classes[s.id] == nil ? 0 : review.contains(s.id) ? 1 : 2
+      }
+      return (rank($0), $0.isAllDay ? 0 : 1, $0.title) < (rank($1), $1.isAllDay ? 0 : 1, $1.title)
+    }
+    return VStack(alignment: .leading, spacing: 8) {
+      HStack {
+        Text(
+          "\(items.count) \(items.count == 1 ? "entry" : "entries"), \(items.filter { classes[$0.id] == nil }.count) not set"
+        )
+        .font(.caption).foregroundStyle(.secondary)
+        Spacer()
+        Menu("Mark all as…") {
+          ForEach(EventClassification.allCases, id: \.self) { value in
+            Button(value.label) {
+              for item in items { model.classify(item, value, among: series) }
+            }
+          }
+          Divider()
+          Button("Not set") { for item in items { model.classify(item, nil, among: series) } }
+        }
+        .fixedSize()
+      }
+      List(items) { item in
+        seriesRow(item, value: classes[item.id], toReview: review.contains(item.id))
+      }
+      .listStyle(.bordered(alternatesRowBackgrounds: false))
+    }
+    .padding(8)
+  }
+
+  func seriesRow(_ item: CalendarSeries, value: EventClassification?, toReview: Bool) -> some View {
+    HStack {
+      VStack(alignment: .leading, spacing: 2) {
+        Text(item.title)
+        Text(
+          "\(item.isAllDay ? "All day" : "Repeating") · next \(item.next.formatted(date: .abbreviated, time: item.isAllDay ? .omitted : .shortened))"
+        )
+        .font(.caption).foregroundStyle(.secondary)
+        if toReview {
+          Label("Suggested from the name. Check it.", systemImage: "wand.and.stars")
+            .font(.caption).foregroundStyle(.orange)
+        }
+      }
+      Spacer()
+      if toReview {
+        Button("Looks right") { model.confirmClassification(item) }.controlSize(.small)
+      }
+      Picker(
+        "",
+        selection: Binding(get: { value }, set: { model.classify(item, $0, among: series) })
+      ) {
+        Text("Not set").tag(EventClassification?.none)
+        ForEach(EventClassification.allCases, id: \.self) {
+          Text($0.label).tag(Optional($0))
+        }
+      }
+      .labelsHidden()
+      .frame(width: 170)
+    }
+    .padding(.vertical, 3)
+    .padding(.horizontal, 6)
+    .background(
+      toReview ? Color.orange.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: 6))
+  }
+
+  // MARK: Step 3, Reminders list mapping
+
+  @ViewBuilder var listsStep: some View {
+    Text(
+      "Give each existing list a role. Nothing moves: lists keep their reminders. \"Split later\" leaves a list alone until you sort it out. Select a list to see what is in it."
+    )
+    .foregroundStyle(.secondary)
+    .fixedSize(horizontal: false, vertical: true)
     Toggle(
       "Treat reminders in area and project lists as next actions (otherwise they go to the inbox)",
       isOn: $asNext)
-    ForEach(model.bridge.reminderLists(), id: \.id) { list in
-      HStack {
-        Text(list.title).frame(width: 180, alignment: .leading)
-        Picker(
-          "",
-          selection: Binding(
-            get: { kind(of: choices[list.id]) },
-            set: { setKind($0, for: list) })
+    let lists = model.bridge.reminderLists()
+    // Lists with the same name in two accounts (iCloud and On My Mac) show their account.
+    let shared = Dictionary(grouping: lists, by: \.title).filter { $0.value.count > 1 }.keys
+    HStack(alignment: .top, spacing: 12) {
+      List(lists, id: \.id, selection: $selectedList) { list in
+        HStack {
+          VStack(alignment: .leading, spacing: 2) {
+            Text(list.title)
+            Text(
+              shared.contains(list.title)
+                ? "\(list.source) · \(openCount(list.id)) open" : "\(openCount(list.id)) open"
+            )
+            .font(.caption).foregroundStyle(.secondary)
+          }
+          Spacer()
+          rolePicker(for: list)
+        }
+        .padding(.vertical, 2)
+        .tag(list.id)
+      }
+      .listStyle(.bordered(alternatesRowBackgrounds: false))
+      .frame(minWidth: 430)
+      listPreview(lists.first { $0.id == selectedList })
+        .frame(width: 250)
+    }
+    .frame(maxHeight: .infinity)
+    .task {
+      entries = await model.bridge.reminderEntries()
+      if selectedList == nil { selectedList = lists.first?.id }
+    }
+  }
+
+  func openCount(_ listID: String) -> Int {
+    entries.filter { $0.listID == listID && !$0.isCompleted }.count
+  }
+
+  @ViewBuilder func listPreview(_ list: EventKitBridge.ListInfo?) -> some View {
+    VStack(alignment: .leading, spacing: 6) {
+      if let list {
+        Text(list.title).font(.headline)
+        let open = entries.filter { $0.listID == list.id && !$0.isCompleted }
+        if open.isEmpty {
+          Text("No open reminders.").font(.callout).foregroundStyle(.secondary)
+        } else {
+          ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+              ForEach(open.prefix(30), id: \.id) { entry in
+                Label(entry.title, systemImage: "circle").font(.callout).lineLimit(2)
+              }
+              if open.count > 30 {
+                Text("and \(open.count - 30) more").font(.caption).foregroundStyle(.secondary)
+              }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+          }
+        }
+      } else {
+        Text("Select a list to see its reminders.").foregroundStyle(.secondary)
+      }
+    }
+    .padding(10)
+    .frame(maxHeight: .infinity, alignment: .topLeading)
+    .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 8))
+  }
+
+  @ViewBuilder func rolePicker(for list: EventKitBridge.ListInfo) -> some View {
+    VStack(alignment: .trailing, spacing: 4) {
+      Picker(
+        "",
+        selection: Binding(
+          get: { kind(of: choices[list.id]) },
+          set: { setKind($0, for: list) })
+      ) {
+        Text("Split later").tag("split")
+        ForEach(model.areas, id: \.id) { Text("Area: \($0.name)").tag("area:\($0.id)") }
+        ForEach(
+          model.projects.filter { $0.reminderListID == list.id || $0.reminderListID == nil },
+          id: \.id
         ) {
-          Text("Split later").tag("split")
-          ForEach(model.areas, id: \.id) { Text("Area: \($0.name)").tag("area:\($0.id)") }
-          ForEach(
-            model.projects.filter { $0.reminderListID == list.id || $0.reminderListID == nil },
-            id: \.id
-          ) {
-            Text("Project: \($0.name)").tag("proj:\($0.id)")
-          }
-          Text("New project…").tag("project")
-          Text("Someday / Maybe").tag("someday")
-          Text("Someday projects").tag("somedayProjects")
-          Text("Waiting For").tag("waiting")
-          Text("Rituals").tag("rituals")
+          Text("Project: \($0.name)").tag("proj:\($0.id)")
         }
-        .labelsHidden()
-        .frame(width: 200)
-        if case .newProject(_, let areaID) = choices[list.id] {
-          Picker(
-            "in",
-            selection: Binding(
-              get: { areaID },
-              set: { choices[list.id] = .newProject(name: list.title, areaID: $0) })
-          ) {
-            ForEach(model.areas, id: \.id) { Text($0.name).tag($0.id) }
-          }
-          .frame(width: 160)
+        Text("New project…").tag("project")
+        Text("Someday / Maybe").tag("someday")
+        Text("Someday projects").tag("somedayProjects")
+        Text("Waiting For").tag("waiting")
+        Text("Rituals").tag("rituals")
+      }
+      .labelsHidden()
+      .frame(width: 190)
+      if case .newProject(_, let areaID) = choices[list.id] {
+        Picker(
+          "in",
+          selection: Binding(
+            get: { areaID },
+            set: { choices[list.id] = .newProject(name: list.title, areaID: $0) })
+        ) {
+          ForEach(model.areas, id: \.id) { Text($0.name).tag($0.id) }
         }
+        .frame(width: 190)
       }
     }
   }
@@ -184,9 +402,9 @@ struct OnboardingView: View {
     }
   }
 
-  // MARK: Preview and apply
+  // MARK: Step 4, preview and apply
 
-  @ViewBuilder var apply: some View {
+  @ViewBuilder var applyStep: some View {
     Text("A snapshot of every reminder is saved first, so this can be undone.")
       .foregroundStyle(.secondary)
     ForEach(preview) { item in
@@ -208,6 +426,87 @@ struct OnboardingView: View {
       }
       .buttonStyle(.borderedProminent)
       .disabled(applying)
+    }
+  }
+}
+
+/// Inline editor for one area: name, kind and planned hours, saved as they change.
+struct AreaEditor: View {
+  let model: AppModel
+  let area: AreaRecord
+  let done: () -> Void
+
+  func save(_ change: (inout AreaRecord) -> Void) {
+    var copy = area
+    change(&copy)
+    model.saveArea(copy)
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      HStack {
+        Text("Name")
+        TextField(
+          "Name", text: Binding(get: { area.name }, set: { name in save { $0.name = name } })
+        )
+        .textFieldStyle(.roundedBorder)
+        .labelsHidden()
+      }
+      HStack {
+        Picker(
+          "Kind", selection: Binding(get: { area.kind }, set: { kind in save { $0.kind = kind } })
+        ) {
+          ForEach([Area.Kind.work, .personal, .freeTime], id: \.self) { Text($0.label).tag($0) }
+        }
+        .fixedSize()
+        // Work must keep at least one area.
+        .disabled(model.isLastWorkArea(area))
+        Spacer()
+        Text("Hours per week")
+        TextField(
+          "Hours",
+          value: Binding(get: { area.weeklyHours }, set: { h in save { $0.weeklyHours = h } }),
+          format: .number
+        )
+        .textFieldStyle(.roundedBorder)
+        .labelsHidden()
+        .frame(width: 56)
+        .multilineTextAlignment(.trailing)
+        Stepper(
+          "", value: Binding(get: { area.weeklyHours }, set: { h in save { $0.weeklyHours = h } }),
+          in: 0...100
+        )
+        .labelsHidden()
+      }
+      HStack {
+        Spacer()
+        Button("Done", action: done).keyboardShortcut(.defaultAction)
+      }
+    }
+    .padding(8)
+    .background(.blue.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
+  }
+}
+
+extension Area.Kind {
+  var label: String {
+    switch self {
+    case .work: "Work"
+    case .personal: "Personal"
+    case .freeTime: "Free time"
+    }
+  }
+}
+
+extension EventClassification {
+  var label: String {
+    switch self {
+    case .timeOff: "Time off / holiday"
+    case .birthday: "Birthday"
+    case .anniversary: "Anniversary"
+    case .busy: "Busy"
+    case .info: "Info only"
+    case .ignore: "Ignore"
     }
   }
 }

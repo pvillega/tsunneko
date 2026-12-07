@@ -148,6 +148,19 @@ func pickedTitle(_ view: NowView) -> String? {
       now: Week.at(1, 19), tasks: [tasks[1]], lastWorked: calm.lastWorked,
       minutes: calm.minutes)
     #expect(pickedTitle(onlyWork.nowView()) == "Write report")
+
+    // Free time is non-work: it waits during work hours and wins in the evening.
+    let leisure = [f.task("Read novel", area: f.fun, rank: 1), tasks[1]]
+    #expect(
+      pickedTitle(
+        f.context(
+          now: Week.at(1, 10), tasks: leisure, lastWorked: calm.lastWorked, minutes: calm.minutes
+        ).nowView()) == "Write report")
+    #expect(
+      pickedTitle(
+        f.context(
+          now: Week.at(1, 19), tasks: leisure, lastWorked: calm.lastWorked, minutes: calm.minutes
+        ).nowView()) == "Read novel")
   }
 
   @Test func fullHolidayExcludesWorkButHalfHolidayDoesNot() {

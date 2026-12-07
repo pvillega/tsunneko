@@ -164,7 +164,7 @@ extension EngineContext {
     if let ids = commitmentCalendarIDs, !ids.contains(event.calendarID) { return false }
     switch classifications[event.key.seriesID] {
     case .ignore, .info, .timeOff: return false
-    case .busy, .birthday, nil: return true
+    case .busy, .birthday, .anniversary, nil: return true
     }
   }
 

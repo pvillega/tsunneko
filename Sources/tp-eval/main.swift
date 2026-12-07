@@ -6,6 +6,54 @@ import TaskPriorityIntelligence
 //   swift run tp-eval docs/research/model-eval/tasks.json [codex-sol-low|codex-terra-low|apple-duplicates]
 // Scores duplicates against `dup_group` and estimates against `prior` and the December cloud consensus
 // in docs/research/model-eval/out/.
+//   swift run tp-eval docs/research/model-eval/same-day.json apple-same-day
+// Scores onboarding's same-day propagation; exits 0 only when it passes the bar in the fixture.
+
+struct SameDayFixture: Decodable {
+  struct Case: Decodable {
+    let id: String
+    let classified: String
+    let kind: String
+    let candidate: String
+    let same: Bool
+  }
+  let cases: [Case]
+}
+
+/// Pass: no false positives (a wrong class is worse than none) and at least 80% of true pairs.
+func runSameDay(_ url: URL) async throws -> Never {
+  let cases = try JSONDecoder().decode(SameDayFixture.self, from: Data(contentsOf: url)).cases
+  #if canImport(FoundationModels)
+    guard #available(macOS 26, *), AppleSameDayMatcher.isAvailable else {
+      print("Apple Intelligence is not available on this Mac (virtual Macs are not eligible).")
+      exit(2)
+    }
+    let start = Date()
+    var falsePositives: [String] = []
+    var missed: [String] = []
+    for item in cases {
+      let said = try await AppleSameDayMatcher().isSameOccasion(
+        item.classified, kind: item.kind, candidate: item.candidate)
+      if said && !item.same { falsePositives.append(item.id) }
+      if !said && item.same { missed.append(item.id) }
+    }
+    let truePairs = cases.filter(\.same).count
+    let found = truePairs - missed.count
+    let passed = falsePositives.isEmpty && Double(found) >= 0.8 * Double(truePairs)
+    print(
+      """
+      mode: apple-same-day
+      same occasion found: \(found)/\(truePairs), missed: \(missed)
+      false positives: \(falsePositives.count) \(falsePositives)
+      \(String(format: "seconds: %.1f", Date().timeIntervalSince(start)))
+      result: \(passed ? "PASS" : "FAIL") (needs 0 false positives and at least 80% found)
+      """)
+    exit(passed ? 0 : 1)
+  #else
+    print("Foundation Models is not available here (\(cases.count) cases not run)")
+    exit(2)
+  #endif
+}
 
 struct Fixture: Decodable {
   struct Task: Decodable {
@@ -55,6 +103,9 @@ func scoreDuplicates(_ groups: [[String]], fixture: Fixture) -> (
 let args = CommandLine.arguments.dropFirst()
 let path = args.first ?? "docs/research/model-eval/tasks.json"
 let mode = args.dropFirst().first ?? "codex-sol-low"
+if mode == "apple-same-day" {
+  try await runSameDay(URL(fileURLWithPath: path))
+}
 let fixtureURL = URL(fileURLWithPath: path)
 let fixture = try JSONDecoder().decode(Fixture.self, from: Data(contentsOf: fixtureURL))
 let texts = fixture.tasks.map { TaskText(id: $0.id, title: $0.title) }

@@ -207,8 +207,8 @@ public struct CalendarEvent: Hashable, Sendable {
 }
 
 /// How the owner classified a calendar series during onboarding (C27). Stored in SQLite only.
-public enum EventClassification: String, Sendable, Codable {
-  case timeOff, birthday, busy, info, ignore
+public enum EventClassification: String, Sendable, Codable, CaseIterable {
+  case timeOff, birthday, anniversary, busy, info, ignore
 }
 
 /// Done or skipped marks on calendar occurrences (C23).
