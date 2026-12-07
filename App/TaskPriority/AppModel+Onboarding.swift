@@ -298,26 +298,4 @@ extension AppModel {
     .someday: "list.someday", .somedayProjects: "list.somedayProjects", .waiting: "list.waiting",
     .rituals: "list.rituals",
   ]
-
-  /// Restore drill: recreates reminders missing since `snapshotURL` and remaps SQLite rows to them.
-  func restore(from snapshotURL: URL) -> String {
-    do {
-      let snapshot = try sync.snapshots.read(snapshotURL)
-      let result = try bridge.restoreMissing(from: snapshot)
-      try store.remapReminderIDs(result.mapping, now: Date())
-      changed()
-      let count = result.mapping.count
-      var text = "Recreated \(count) \(count == 1 ? "reminder" : "reminders")."
-      if !result.listsCreated.isEmpty {
-        text += " New lists: \(result.listsCreated.joined(separator: ", "))."
-      }
-      if !result.recurrenceDropped.isEmpty {
-        text +=
-          " Repeat rules not restored for: \(result.recurrenceDropped.joined(separator: ", "))."
-      }
-      return text
-    } catch {
-      return "Restore failed: \(error)"
-    }
-  }
 }

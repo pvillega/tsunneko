@@ -41,7 +41,7 @@ struct GeneralSettings: View {
 
   var body: some View {
     Form {
-      Section("Work hours (C4)") {
+      Section("Work hours") {
         HStack {
           ForEach(1...7, id: \.self) { day in
             Toggle(
@@ -66,7 +66,7 @@ struct GeneralSettings: View {
           "End", selection: minuteBinding($model.settings.workEndMinute),
           displayedComponents: .hourAndMinute)
       }
-      Section("Rituals (C11, C12)") {
+      Section("Rituals") {
         DatePicker(
           "Daily planning", selection: minuteBinding($model.settings.dailyPlanningMinute),
           displayedComponents: .hourAndMinute)
@@ -80,7 +80,7 @@ struct GeneralSettings: View {
           "Weekly Review time", selection: minuteBinding($model.settings.weeklyReviewMinute),
           displayedComponents: .hourAndMinute)
       }
-      Section("Estimates and duplicates (C17, C18)") {
+      Section("Estimates and duplicates") {
         Picker("Codex model", selection: $model.settings.estimateModel) {
           Text("Sol, low effort").tag(CodexProvider.Model.solLow)
           Text("Terra, low effort").tag(CodexProvider.Model.terraLow)
@@ -91,14 +91,14 @@ struct GeneralSettings: View {
         )
         .font(.caption).foregroundStyle(.secondary)
       }
-      Section("Ritual reminders (Q18)") {
+      Section("Ritual reminders") {
         Text(
           "Reminders sends the ritual notifications; the app has none of its own. This creates a \"Rituals\" list with one repeating reminder per ritual at the times above."
         )
         .font(.caption).foregroundStyle(.secondary)
         Button("Create ritual reminders") { model.createRitualReminders() }
       }
-      Section("Calendars that take over the Now view (Q7)") {
+      Section("Calendars that take over the Now view") {
         Text(
           "None selected means all calendars. Free, cancelled and declined events never take over."
         )
@@ -131,7 +131,7 @@ struct AreasSettings: View {
 
   var body: some View {
     Form {
-      Section("Areas, with planned hours per week (Q10, Q17)") {
+      Section("Areas, with planned hours per week") {
         ForEach(model.areas, id: \.id) { area in
           HStack {
             Text(area.name)
@@ -167,7 +167,7 @@ struct AreasSettings: View {
           .disabled(newArea.isEmpty)
         }
       }
-      Section("Projects: share of the area's hours, and status (Q10)") {
+      Section("Projects: share of the area's hours, and status") {
         ForEach(model.projects, id: \.id) { project in
           HStack {
             Text(project.name)
@@ -230,7 +230,7 @@ struct ListsSettings: View {
 
   var body: some View {
     Form {
-      Section("Lists with a fixed role (C21)") {
+      Section("Lists with a fixed role") {
         Text(
           "Each project gets its own list, and each area a \"Single actions\" list, when you first clarify into them. Someday and Waiting For need a list chosen here."
         )
@@ -312,6 +312,88 @@ struct LimitsSettings: View {
       Stepper("\(title): \(value.wrappedValue)", value: value, in: range)
       Text(why).font(.caption).foregroundStyle(.secondary)
       Link(source, destination: link).font(.caption)
+    }
+  }
+}
+
+/// Settings tab listing snapshots, with the restore drill (C25). The result of the last restore
+/// stays at the top until the next one.
+struct SnapshotSettings: View {
+  let model: AppModel
+  @State private var files: [URL] = []
+  @State private var summary: RestoreSummary?
+  @State private var confirming: URL?
+
+  var body: some View {
+    Form {
+      if let summary { Section("Last restore") { RestoreSummaryView(summary: summary) } }
+      Section("Reminder snapshots (newest first, last 10 kept)") {
+        ForEach(files, id: \.self) { file in
+          HStack {
+            Text(file.lastPathComponent).font(.callout.monospaced())
+            Spacer()
+            Button("Restore missing…") { confirming = file }
+          }
+        }
+        if files.isEmpty { Text("No snapshots yet.").foregroundStyle(.secondary) }
+        Text(
+          "Restoring recreates reminders that were deleted since the snapshot. Existing reminders are not touched. Repeat rules cannot be restored."
+        )
+        .font(.caption).foregroundStyle(.secondary)
+      }
+    }
+    .formStyle(.grouped)
+    .onAppear { files = (try? model.sync.snapshots.files()) ?? [] }
+    .confirmationDialog(
+      "Recreate reminders missing since this snapshot?",
+      isPresented: Binding(
+        get: { confirming != nil }, set: { if !$0 { confirming = nil } })
+    ) {
+      Button("Restore") {
+        if let file = confirming { summary = model.restore(from: file) }
+        confirming = nil
+      }
+    }
+  }
+}
+
+struct RestoreSummaryView: View {
+  let summary: RestoreSummary
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      if let error = summary.error {
+        Label("Restore from \(summary.snapshot) failed: \(error)", systemImage: "xmark.octagon")
+          .foregroundStyle(.red)
+      } else if summary.restored.isEmpty {
+        Label(
+          "Nothing restored: no reminder from \(summary.snapshot) is missing.",
+          systemImage: "checkmark.circle")
+      } else {
+        let count = summary.restored.count
+        Label(
+          "Recreated \(count) \(count == 1 ? "reminder" : "reminders") from \(summary.snapshot):",
+          systemImage: "checkmark.circle.fill"
+        )
+        .foregroundStyle(.green)
+        ForEach(Array(summary.restored.enumerated()), id: \.offset) { _, item in
+          HStack {
+            Text(item.title)
+            Spacer()
+            Text(item.list).foregroundStyle(.secondary)
+          }
+          .font(.callout)
+        }
+        if !summary.listsCreated.isEmpty {
+          Text("New lists: \(summary.listsCreated.joined(separator: ", ")).").font(.caption)
+        }
+        if !summary.recurrenceDropped.isEmpty {
+          Text(
+            "Repeat rules not restored for: \(summary.recurrenceDropped.joined(separator: ", "))."
+          )
+          .font(.caption).foregroundStyle(.orange)
+        }
+      }
     }
   }
 }

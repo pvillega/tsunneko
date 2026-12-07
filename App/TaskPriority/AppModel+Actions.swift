@@ -1,4 +1,5 @@
 import Foundation
+import TaskPriorityApple
 import TaskPriorityCore
 import TaskPriorityStore
 
@@ -84,4 +85,33 @@ extension AppModel {
   func saveArea(_ area: AreaRecord) { perform { try store.save(area, at: Date()) } }
   func saveProject(_ project: ProjectRecord) { perform { try store.save(project, at: Date()) } }
   func deleteProject(_ id: UUID) { perform { try store.softDelete("project", id: id, at: Date()) } }
+}
+
+/// What one snapshot restore did, shown in Settings → Snapshots.
+struct RestoreSummary: Equatable {
+  var snapshot: String
+  var restored: [EventKitBridge.RestoreResult.Restored] = []
+  var listsCreated: [String] = []
+  var recurrenceDropped: [String] = []
+  var error: String?
+}
+
+extension AppModel {
+  /// Restore drill (C25): recreates reminders missing since `snapshotURL` and remaps SQLite rows.
+  func restore(from snapshotURL: URL) -> RestoreSummary {
+    var summary = RestoreSummary(snapshot: snapshotURL.lastPathComponent)
+    do {
+      let snapshot = try sync.snapshots.read(snapshotURL)
+      let result = try bridge.restoreMissing(from: snapshot)
+      try store.remapReminderIDs(result.mapping, now: Date())
+      summary.restored = result.restored
+      summary.listsCreated = result.listsCreated
+      summary.recurrenceDropped = result.recurrenceDropped
+      changed()
+      syncNow()
+    } catch {
+      summary.error = "\(error)"
+    }
+    return summary
+  }
 }
