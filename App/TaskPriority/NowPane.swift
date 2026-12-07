@@ -138,7 +138,7 @@ struct CommitmentCard: View {
       HStack {
         switch commitment {
         case .event(let event):
-          Button("Done") { model.mark(event, .done) }
+          Button("Done") { model.mark(event, .done) }.buttonStyle(.borderedProminent)
           Button("Skip") { model.mark(event, .skipped) }
         case .appointment(let task):
           Button("Done") { model.complete(task.id) }.buttonStyle(.borderedProminent)
@@ -195,17 +195,25 @@ struct MissedList: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
       Text("Missed").font(.caption.weight(.semibold)).foregroundStyle(.red)
-      ForEach(tasks) { task in
-        HStack {
-          Text(task.title).lineLimit(1)
-          Text(task.time?.formatted(date: .abbreviated, time: .shortened) ?? "")
-            .font(.caption).foregroundStyle(.secondary)
-          Spacer()
-          Button("Done") { model.complete(task.id) }.controlSize(.small)
-          Button("Drop") { model.setStatus(task.id, .dropped) }.controlSize(.small)
-        }
-        .font(.callout)
-      }
+      ForEach(tasks) { MissedRow(model: model, task: $0).font(.callout) }
+    }
+    .controlSize(.small)
+  }
+}
+
+/// A missed appointment or cue, the same in the Now view and in daily planning.
+struct MissedRow: View {
+  let model: AppModel
+  let task: TaskItem
+
+  var body: some View {
+    HStack {
+      Text(task.title).lineLimit(1)
+      Text(task.time?.formatted(date: .abbreviated, time: .shortened) ?? "")
+        .font(.caption).foregroundStyle(.secondary)
+      Spacer()
+      Button("Done") { model.complete(task.id) }
+      Button("Drop") { model.setStatus(task.id, .dropped) }
     }
   }
 }
@@ -219,7 +227,7 @@ struct WaitingLine: View {
       Image(systemName: "hourglass").foregroundStyle(.secondary)
       Text("Waiting: \(project.name)").font(.callout)
       Spacer()
-      Button("Swap") { model.swap(to: project.id) }.controlSize(.small)
+      Button("Swap to this project") { model.swap(to: project.id) }.controlSize(.small)
     }
   }
 }

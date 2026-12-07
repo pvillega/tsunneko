@@ -92,9 +92,9 @@ struct RitualWindow: View {
         VStack(spacing: 12) {
           Text("Pick a ritual").font(.headline)
           HStack {
-            Button("Daily planning") { model.activeRitual = .dailyPlanning }
-            Button("Shutdown") { model.activeRitual = .shutdown }
-            Button("Weekly Review") { model.activeRitual = .weeklyReview }
+            ForEach(AppModel.ritualKinds, id: \.self) { kind in
+              Button(AppModel.ritualTitles[kind]!) { model.activeRitual = kind }
+            }
           }
         }
       }
@@ -124,14 +124,7 @@ struct DailyPlanningView: View {
         Text("Daily planning").font(.title2.weight(.semibold))
         if !missed.isEmpty {
           RitualSection("Missed yesterday or earlier") {
-            ForEach(missed) { task in
-              HStack {
-                Text(task.title)
-                Spacer()
-                Button("Done") { model.complete(task.id) }
-                Button("Drop") { model.setStatus(task.id, .dropped) }
-              }
-            }
+            ForEach(missed) { MissedRow(model: model, task: $0) }
           }
         }
         RitualSection("Today's calendar") {

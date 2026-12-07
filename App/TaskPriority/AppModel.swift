@@ -129,13 +129,18 @@ final class AppModel {
 }
 
 /// Lists with a fixed role, chosen in Settings or onboarding. Stored as preferences (section 2).
+/// Every screen names and orders these roles from `keys`.
 enum SpecialLists {
   static let keys: [(key: String, role: ListRole, title: String)] = [
-    ("list.someday", .someday, "Someday"),
-    ("list.somedayProjects", .somedayProjects, "Someday · Projects"),
+    ("list.someday", .someday, "Someday / Maybe"),
+    ("list.somedayProjects", .somedayProjects, "Someday projects"),
     ("list.waiting", .waiting, "Waiting For"),
     ("list.rituals", .rituals, "Rituals"),
   ]
+
+  static func title(forKey key: String) -> String {
+    keys.first { $0.key == key }?.title ?? key
+  }
 
   static func ids() -> SpecialListIDs {
     SpecialListIDs(
@@ -149,5 +154,16 @@ enum SpecialLists {
       if let id = UserDefaults.app.string(forKey: entry.key) { roles[id] = entry.role }
     }
     return roles
+  }
+}
+
+extension [ReminderListInfo] {
+  /// How every screen names these lists or calendars, by id: the title, with its account only
+  /// when another one has the same title (iCloud and On My Mac).
+  var displayNames: [String: String] {
+    let shared = Set(Dictionary(grouping: self, by: \.title).filter { $0.value.count > 1 }.keys)
+    return Dictionary(
+      map { ($0.id, shared.contains($0.title) ? "\($0.title) (\($0.source))" : $0.title) }
+    ) { first, _ in first }
   }
 }

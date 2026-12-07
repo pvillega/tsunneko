@@ -8,12 +8,9 @@ struct AreasEditor: View {
   let model: AppModel
   @State private var editingArea: UUID?
 
-  /// In the order they were created, so a row doesn't jump while its name is edited.
-  var orderedAreas: [AreaRecord] { model.areas.sorted { $0.createdAt < $1.createdAt } }
-
   var body: some View {
     Section("Areas, with planned hours per week") {
-      ForEach(orderedAreas, id: \.id) { area in
+      ForEach(model.areas, id: \.id) { area in
         if editingArea == area.id {
           AreaEditor(model: model, area: area) { editingArea = nil }
         } else {
@@ -88,20 +85,9 @@ struct AreaEditor: View {
         // Work must keep at least one area.
         .disabled(model.isLastWorkArea(area))
         Text("Hours per week").padding(.leading, 16)
-        TextField(
-          "Hours",
+        NumberField(
           value: Binding(get: { area.weeklyHours }, set: { h in save { $0.weeklyHours = h } }),
-          format: .number
-        )
-        .textFieldStyle(.roundedBorder)
-        .labelsHidden()
-        .frame(width: 56)
-        .multilineTextAlignment(.trailing)
-        Stepper(
-          "", value: Binding(get: { area.weeklyHours }, set: { h in save { $0.weeklyHours = h } }),
-          in: 0...100
-        )
-        .labelsHidden()
+          in: 0...100, step: 1, format: .number)
       }
       Button("Done", action: done).keyboardShortcut(.defaultAction)
         .frame(maxWidth: .infinity, alignment: .trailing)

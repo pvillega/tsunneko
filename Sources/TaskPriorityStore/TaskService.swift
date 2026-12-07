@@ -157,7 +157,7 @@ public struct TaskService: Sendable {
       if let project { record.notes = "Project: \(project.name)" }
     case .someday:
       guard let someday = specialLists().someday else {
-        throw TaskServiceError.needsList("Someday")
+        throw TaskServiceError.needsList("Someday / Maybe")
       }
       listID = someday
       record.status = .someday
@@ -244,7 +244,9 @@ public struct TaskService: Sendable {
         try reminders.updateReminder(id: reminderID, title: nil, notes: nil, listID: list)
       }
     case .someday:
-      guard let list = specialLists().someday else { throw TaskServiceError.needsList("Someday") }
+      guard let list = specialLists().someday else {
+        throw TaskServiceError.needsList("Someday / Maybe")
+      }
       if let reminderID = record.reminderID {
         try reminders.updateReminder(id: reminderID, title: nil, notes: nil, listID: list)
       }

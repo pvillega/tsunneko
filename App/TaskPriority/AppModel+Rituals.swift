@@ -43,6 +43,9 @@ extension AppModel {
     if activeRitual == kind { activeRitual = nil }
   }
 
+  /// The order rituals are listed in everywhere: the day's two, then the week's.
+  static let ritualKinds: [Ritual.Kind] = [.dailyPlanning, .shutdown, .weeklyReview]
+
   static let ritualTitles: [Ritual.Kind: String] = [
     .dailyPlanning: "Daily planning", .shutdown: "Shutdown", .weeklyReview: "Weekly Review",
   ]

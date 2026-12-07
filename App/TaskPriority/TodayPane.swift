@@ -35,12 +35,7 @@ struct TodayPane: View {
                     if let estimate = task.estimate {
                       Text("\(estimate.likely) min").font(.caption).foregroundStyle(.secondary)
                     }
-                    Button {
-                      model.complete(task.id)
-                    } label: {
-                      Image(systemName: "checkmark.circle")
-                    }
-                    .buttonStyle(.borderless)
+                    Button("Done") { model.complete(task.id) }.controlSize(.mini)
                   }
                   .font(.callout)
                 }

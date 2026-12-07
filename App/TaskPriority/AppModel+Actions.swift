@@ -33,9 +33,11 @@ extension AppModel {
     return ((try? store.tasks(statuses: [.inbox])) ?? []).filter { $0.orphanedAt == nil }
   }
 
+  /// In the order they were created, so the areas editor and every area picker list them the
+  /// same way, and a row doesn't jump while its name is edited.
   var areas: [AreaRecord] {
     _ = revision
-    return (try? store.areas()) ?? []
+    return ((try? store.areas()) ?? []).sorted { $0.createdAt < $1.createdAt }
   }
 
   var projects: [ProjectRecord] {

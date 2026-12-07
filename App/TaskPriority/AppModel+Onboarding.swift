@@ -186,8 +186,7 @@ extension AppModel {
     let entries = await bridge.reminderEntries()
     let saved = savedListChoices
     let lists = bridge.reminderLists()
-    // Lists with the same name in two accounts (iCloud and On My Mac) show their account.
-    let shared = Set(Dictionary(grouping: lists, by: \.title).filter { $0.value.count > 1 }.keys)
+    let names = lists.displayNames
     return lists.map { list in
       let open = entries.filter { $0.listID == list.id && !$0.isCompleted }.count
       let outcome: String
@@ -195,7 +194,10 @@ extension AppModel {
         open == 1
         ? "1 reminder becomes \(asNext ? "a next action" : "an inbox item")"
         : "\(open) reminders become \(asNext ? "next actions" : "inbox items")"
-      switch choices[list.id] ?? .splitLater {
+      let choice = choices[list.id] ?? .splitLater
+      // Fixed roles are named as in Settings › Lists.
+      let role = Self.listKeys[choice].map(SpecialLists.title(forKey:)) ?? ""
+      switch choice {
       case .splitLater where saved[list.id] != nil:
         outcome = "Role removed; its tasks stay, new reminders here are no longer imported"
       case .splitLater: outcome = "Left alone for now"
@@ -207,14 +209,13 @@ extension AppModel {
         outcome = "Project \"\(name)\"; \(becomes)"
       case .newProject(let name, _):
         outcome = "New project \"\(name)\"; \(becomes)"
-      case .someday: outcome = "Someday / Maybe; \(open) \(open == 1 ? "item" : "items")"
-      case .somedayProjects:
-        outcome = "Someday projects list; \(open) \(open == 1 ? "item" : "items")"
-      case .waiting: outcome = "Waiting For; \(open) \(open == 1 ? "item" : "items")"
-      case .rituals: outcome = "Rituals list (not imported)"
+      case .someday, .somedayProjects, .waiting:
+        outcome = "\(role) list; \(open) \(open == 1 ? "item" : "items")"
+      case .rituals:
+        outcome = "\(role) list (not imported)"
       }
-      let title = shared.contains(list.title) ? "\(list.title) (\(list.source))" : list.title
-      return ListPreview(id: list.id, title: title, open: open, outcome: outcome)
+      return ListPreview(
+        id: list.id, title: names[list.id] ?? list.title, open: open, outcome: outcome)
     }
   }
 
@@ -293,7 +294,7 @@ extension AppModel {
     }
   }
 
-  private static let listKeys: [ListChoice: String] = [
+  static let listKeys: [ListChoice: String] = [
     .someday: "list.someday", .somedayProjects: "list.somedayProjects", .waiting: "list.waiting",
     .rituals: "list.rituals",
   ]

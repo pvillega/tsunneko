@@ -101,17 +101,11 @@ struct MenuContent: View {
         Menu {
           Button("Projects board") { show("board") }
           Button("Set up (onboarding)") { show("onboarding") }
-          Button("Weekly Review") {
-            model.activeRitual = .weeklyReview
-            show("ritual")
-          }
-          Button("Daily planning") {
-            model.activeRitual = .dailyPlanning
-            show("ritual")
-          }
-          Button("Shutdown") {
-            model.activeRitual = .shutdown
-            show("ritual")
+          ForEach(AppModel.ritualKinds, id: \.self) { kind in
+            Button(AppModel.ritualTitles[kind]!) {
+              model.activeRitual = kind
+              show("ritual")
+            }
           }
         } label: {
           Image(systemName: "rectangle.3.group")

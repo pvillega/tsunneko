@@ -90,9 +90,7 @@ struct OnboardingView: View {
 
   // MARK: Step 2, calendar classification (SQLite only)
 
-  var calendarNames: [String: String] {
-    Dictionary(model.bridge.calendars().map { ($0.id, $0.title) }) { first, _ in first }
-  }
+  var calendarNames: [String: String] { model.bridge.calendars().displayNames }
 
   /// Calendars with something to classify, by name.
   var calendarTabs: [(id: String, name: String)] {
@@ -164,19 +162,22 @@ struct OnboardingView: View {
         )
         .font(.caption).foregroundStyle(.secondary)
         Spacer()
+        // Same options in the same order as each entry's picker.
         Menu("Mark all as…") {
+          Button("Not set") { for item in items { model.classify(item, nil, among: series) } }
+          Divider()
           ForEach(EventClassification.allCases, id: \.self) { value in
             Button(value.label) {
               for item in items { model.classify(item, value, among: series) }
             }
           }
-          Divider()
-          Button("Not set") { for item in items { model.classify(item, nil, among: series) } }
         }
         .fixedSize()
       }
       // A calendar's name only prompts; setting its entries is the owner's decision.
-      if let kind = EventClassification.suggested(name: calendarNames[calendarID] ?? "") {
+      if let kind = EventClassification.suggested(
+        name: model.bridge.calendars().first { $0.id == calendarID }?.title ?? "")
+      {
         Label(
           "This calendar's name suggests \(kind.label.lowercased()) entries. Nothing is set for you: use Mark all as… to set them all, then change the ones that differ.",
           systemImage: "lightbulb"
@@ -238,18 +239,13 @@ struct OnboardingView: View {
       "Treat reminders in area and project lists as next actions (otherwise they go to the inbox)",
       isOn: $asNext)
     let lists = model.bridge.reminderLists()
-    // Lists with the same name in two accounts (iCloud and On My Mac) show their account.
-    let shared = Dictionary(grouping: lists, by: \.title).filter { $0.value.count > 1 }.keys
+    let names = lists.displayNames
     HStack(alignment: .top, spacing: 12) {
       List(lists, id: \.id, selection: $selectedList) { list in
         HStack {
           VStack(alignment: .leading, spacing: 2) {
-            Text(list.title)
-            Text(
-              shared.contains(list.title)
-                ? "\(list.source) · \(openCount(list.id)) open" : "\(openCount(list.id)) open"
-            )
-            .font(.caption).foregroundStyle(.secondary)
+            Text(names[list.id] ?? list.title)
+            Text("\(openCount(list.id)) open").font(.caption).foregroundStyle(.secondary)
           }
           Spacer()
           rolePicker(for: list)
@@ -259,7 +255,7 @@ struct OnboardingView: View {
       }
       .listStyle(.bordered(alternatesRowBackgrounds: false))
       .frame(minWidth: 430)
-      listPreview(lists.first { $0.id == selectedList })
+      listPreview(lists.first { $0.id == selectedList }, names: names)
         .frame(width: 250)
     }
     .frame(maxHeight: .infinity)
@@ -273,10 +269,12 @@ struct OnboardingView: View {
     entries.filter { $0.listID == listID && !$0.isCompleted }.count
   }
 
-  @ViewBuilder func listPreview(_ list: EventKitBridge.ListInfo?) -> some View {
+  @ViewBuilder func listPreview(_ list: EventKitBridge.ListInfo?, names: [String: String])
+    -> some View
+  {
     VStack(alignment: .leading, spacing: 6) {
       if let list {
-        Text(list.title).font(.headline)
+        Text(names[list.id] ?? list.title).font(.headline)
         let open = entries.filter { $0.listID == list.id && !$0.isCompleted }
         if open.isEmpty {
           Text("No open reminders.").font(.callout).foregroundStyle(.secondary)
@@ -319,10 +317,7 @@ struct OnboardingView: View {
           Text("Project: \($0.name)").tag("proj:\($0.id)")
         }
         Text("New project…").tag("project")
-        Text("Someday / Maybe").tag("someday")
-        Text("Someday projects").tag("somedayProjects")
-        Text("Waiting For").tag("waiting")
-        Text("Rituals").tag("rituals")
+        ForEach(SpecialLists.keys, id: \.key) { Text($0.title).tag($0.key) }
       }
       .labelsHidden()
       .frame(width: 190)
@@ -346,10 +341,7 @@ struct OnboardingView: View {
     case .area(let id): "area:\(id)"
     case .project(let id): "proj:\(id)"
     case .newProject: "project"
-    case .someday: "someday"
-    case .somedayProjects: "somedayProjects"
-    case .waiting: "waiting"
-    case .rituals: "rituals"
+    case let special: AppModel.listKeys[special]!
     }
   }
 
@@ -360,10 +352,8 @@ struct OnboardingView: View {
       if let area = model.areas.first?.id {
         choices[list.id] = .newProject(name: list.title, areaID: area)
       }
-    case "someday": choices[list.id] = .someday
-    case "somedayProjects": choices[list.id] = .somedayProjects
-    case "waiting": choices[list.id] = .waiting
-    case "rituals": choices[list.id] = .rituals
+    case _ where kind.hasPrefix("list."):
+      choices[list.id] = AppModel.listKeys.first { $0.value == kind }?.key
     default:
       guard let id = UUID(uuidString: String(kind.dropFirst(5))) else { return }
       choices[list.id] = kind.hasPrefix("proj:") ? .project(id) : .area(id)

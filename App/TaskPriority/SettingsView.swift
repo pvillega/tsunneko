@@ -104,9 +104,11 @@ struct GeneralSettings: View {
           "None selected means all calendars. Free, cancelled and declined events never take over."
         )
         .font(.caption).foregroundStyle(.secondary)
-        ForEach(model.bridge.calendars(), id: \.id) { calendar in
+        let calendars = model.bridge.calendars()
+        let names = calendars.displayNames
+        ForEach(calendars, id: \.id) { calendar in
           Toggle(
-            "\(calendar.title) (\(calendar.source))",
+            names[calendar.id] ?? calendar.title,
             isOn: Binding(
               get: { model.settings.commitmentCalendarIDs.contains(calendar.id) },
               set: { on in
@@ -138,15 +140,14 @@ struct AreasSettings: View {
             Text(model.areas.first { $0.id == project.areaId }?.name ?? "")
               .font(.caption).foregroundStyle(.secondary)
             Spacer()
-            Stepper(
-              "\(Int(project.share * 100))%",
+            NumberField(
               value: Binding(
-                get: { project.share },
+                get: { Int((project.share * 100).rounded()) },
                 set: {
                   var copy = project
-                  copy.share = $0
+                  copy.share = Double($0) / 100
                   model.saveProject(copy)
-                }), in: 0...1, step: 0.05)
+                }), in: 0...100, step: 5, format: .number, unit: "%")
             Picker(
               "",
               selection: Binding(
@@ -196,7 +197,7 @@ struct ListsSettings: View {
     Form {
       Section("Lists with a fixed role") {
         Text(
-          "Each project gets its own list, and each area a \"Single actions\" list, when you first clarify into them. Someday and Waiting For need a list chosen here."
+          "Each project gets its own list, and each area a \"Single actions\" list, when you first clarify into them. Someday / Maybe and Waiting For need a list chosen here."
         )
         .font(.caption).foregroundStyle(.secondary)
         ForEach(SpecialLists.keys, id: \.key) { entry in
@@ -204,7 +205,8 @@ struct ListsSettings: View {
             entry.title,
             selection: Binding(
               get: {
-                _ = revision
+                // model.revision: roles applied in onboarding show here while Settings is open.
+                _ = (revision, model.revision)
                 return UserDefaults.app.string(forKey: entry.key)
               },
               set: {
@@ -213,7 +215,9 @@ struct ListsSettings: View {
               })
           ) {
             Text("None").tag(String?.none)
-            ForEach(lists, id: \.id) { Text("\($0.title) (\($0.source))").tag(Optional($0.id)) }
+            ForEach(lists, id: \.id) {
+              Text(lists.displayNames[$0.id] ?? $0.title).tag(Optional($0.id))
+            }
           }
         }
       }
@@ -273,7 +277,11 @@ struct LimitsSettings: View {
     source: String
   ) -> some View {
     Section {
-      Stepper("\(title): \(value.wrappedValue)", value: value, in: range)
+      HStack {
+        Text(title)
+        Spacer()
+        NumberField(value: value, in: range, step: 1, format: .number)
+      }
       Text(why).font(.caption).foregroundStyle(.secondary)
       Link(source, destination: link).font(.caption)
     }
