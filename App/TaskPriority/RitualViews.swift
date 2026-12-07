@@ -110,13 +110,15 @@ struct RitualWindow: View {
 
 struct DailyPlanningView: View {
   let model: AppModel
-  @State private var ordering = false
+  /// Set once the FVP order is saved, so the chooser does not start again.
+  @State private var ordered = false
 
   var body: some View {
     let now = Date()
     let today = model.todayView(at: now)
     let missed = model.nowView(at: now)?.missed ?? []
     let planned = today?.groups.flatMap(\.tasks) ?? []
+    let records = planned.compactMap { model.record($0.id) }
     ScrollView {
       VStack(alignment: .leading, spacing: 14) {
         Text("Daily planning").font(.title2.weight(.semibold))
@@ -140,25 +142,41 @@ struct DailyPlanningView: View {
             Text("Nothing fixed today.").foregroundStyle(.secondary)
           }
         }
-        RitualSection("Candidates for today") {
-          ForEach(planned) { task in Text("• \(task.title)") }
+        RitualSection("Order today's tasks") {
           ForEach(model.warnings(at: now, dailyPlanCount: planned.count), id: \.self) {
             Label(model.describe($0), systemImage: "exclamationmark.triangle").foregroundStyle(
               .orange)
           }
+          if records.count < 2 || ordered {
+            Text(
+              records.isEmpty
+                ? "No tasks are available today."
+                : ordered ? "Saved. The Now view follows this order." : "Only one task today:"
+            )
+            .foregroundStyle(.secondary)
+            if records.count == 1 { Text("• \(records[0].title)") }
+          } else {
+            Text(
+              """
+              These are the \(records.count) tasks available today. Compare them one at a time: \
+              the first is marked, then for each next task say whether you want to do it more \
+              than the marked one. Your answers become today's order.
+              """
+            )
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            ForEach(records, id: \.id) { Text("• \($0.title)").font(.callout) }
+            Divider()
+            FVPChooser(model: model, items: records) { order in
+              model.applyPlan(order)
+              ordered = true
+            }
+          }
         }
-        if ordering {
-          FVPChooser(model: model, items: planned.compactMap { model.record($0.id) }) { order in
-            model.applyPlan(order)
-            ordering = false
-          }
-        } else {
-          HStack {
-            Button("Order with FVP (optional)") { ordering = true }.disabled(planned.count < 2)
-            Spacer()
-            Button("Done") { model.finishRitual(.dailyPlanning, outcome: .done) }
-              .buttonStyle(.borderedProminent)
-          }
+        HStack {
+          Spacer()
+          Button("Done") { model.finishRitual(.dailyPlanning, outcome: .done) }
+            .buttonStyle(.borderedProminent)
         }
       }
     }
