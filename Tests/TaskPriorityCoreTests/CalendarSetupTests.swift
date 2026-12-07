@@ -4,25 +4,23 @@ import Testing
 @testable import TaskPriorityCore
 
 @Suite struct CalendarSetupTests {
-  @Test func namesSuggestAClassAndTheEntryNameWinsOverItsCalendar() {
-    let cases: [(String, String, EventClassification?)] = [
-      ("Christmas Day", "Holidays in Spain", .timeOff),
-      ("Día de la Constitución", "Festivos España", .timeOff),
-      ("Summer vacation", "Family", .timeOff),
-      ("Out of office", "Work", .timeOff),
-      ("Ana García", "Birthdays", .birthday),
-      ("Ana & Luis's Anniversary", "Birthdays", .anniversary),
-      ("Cumpleaños de Ana", "Family", .birthday),
-      ("Mum's b-day", "Family", .birthday),
-      ("Wedding anniversary", "Holidays", .anniversary),
-      // Whole words only, and nothing at all when neither name says anything.
-      ("Holidaymakers meetup", "Work", nil),
-      ("Sprint planning", "Work", nil),
+  @Test func onlyTheEntryNameSuggestsAClassNeverItsCalendar() {
+    let cases: [(String, EventClassification?)] = [
+      ("Summer vacation", .timeOff),
+      ("Día festivo local", .timeOff),
+      ("Out of office", .timeOff),
+      ("Ana & Luis's Anniversary", .anniversary),
+      ("Cumpleaños de Ana", .birthday),
+      ("Mum's b-day", .birthday),
+      // Names that say nothing: no default, even inside a "Holidays" or "Birthdays" calendar.
+      ("Christmas Day", nil),
+      ("Groundhog Day", nil),
+      ("Ana García", nil),
+      // Whole words only.
+      ("Holidaymakers meetup", nil),
     ]
-    for (title, calendar, expected) in cases {
-      #expect(
-        EventClassification.suggested(title: title, calendarName: calendar) == expected,
-        "\(title) in \(calendar)")
+    for (name, expected) in cases {
+      #expect(EventClassification.suggested(name: name) == expected, "\(name)")
     }
   }
 

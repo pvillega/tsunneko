@@ -61,14 +61,11 @@ public struct CalendarSeries: Identifiable, Hashable, Sendable {
 }
 
 extension EventClassification {
-  /// A default from the entry's name, or failing that its calendar's name: holidays and time off,
-  /// birthdays, anniversaries. The entry wins because a birthdays calendar also holds anniversaries.
-  /// Onboarding shows these as suggestions to review, not as decisions.
-  public static func suggested(title: String, calendarName: String) -> EventClassification? {
-    match(title) ?? match(calendarName)
-  }
-
-  private static func match(_ name: String) -> EventClassification? {
+  /// A default from a name that says what it is: holidays and time off, birthdays, anniversaries.
+  /// Onboarding prefills entries from their own name only, for review. A calendar's name is not
+  /// enough: holiday calendars also hold observances such as Valentine's Day, and EventKit marks
+  /// them no differently, so for a whole calendar the owner decides with "Mark all as…".
+  public static func suggested(name: String) -> EventClassification? {
     let lower = name.lowercased()
     let words = Set(lower.split { !$0.isLetter }.map(String.init))
     func any(_ terms: [String]) -> Bool { terms.contains { words.contains($0) } }

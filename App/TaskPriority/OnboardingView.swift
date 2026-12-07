@@ -25,7 +25,6 @@ struct OnboardingView: View {
   @State private var preview: [AppModel.ListPreview] = []
   @State private var result: String?
   @State private var applying = false
-  @State private var editingArea: UUID?
   @State private var series: [CalendarSeries] = []
   @State private var calendarTab: String?
   @State private var selectedList: String?
@@ -79,53 +78,14 @@ struct OnboardingView: View {
 
   // MARK: Step 1, areas
 
-  /// In the order they were created, so a row doesn't jump while its name is edited.
-  var orderedAreas: [AreaRecord] { model.areas.sorted { $0.createdAt < $1.createdAt } }
-
   @ViewBuilder var areasStep: some View {
     Text(
       "Areas are the parts of your life your time goes to. Click an area to change its name, kind or planned hours per week. Work hours rank work first; outside them, personal and free time come first."
     )
     .foregroundStyle(.secondary)
     .fixedSize(horizontal: false, vertical: true)
-    List {
-      ForEach(orderedAreas, id: \.id) { area in
-        if editingArea == area.id {
-          AreaEditor(model: model, area: area) { editingArea = nil }
-        } else {
-          HStack {
-            VStack(alignment: .leading, spacing: 2) {
-              Text(area.name.isEmpty ? "Untitled area" : area.name)
-              Text("\(area.kind.label) · \(area.weeklyHours.formatted()) h per week")
-                .font(.caption).foregroundStyle(.secondary)
-            }
-            Spacer()
-            Button("Edit") { editingArea = area.id }.buttonStyle(.borderless)
-            if model.canRemove(area) {
-              Button(role: .destructive) {
-                model.removeArea(area)
-              } label: {
-                Image(systemName: "minus.circle")
-              }
-              .buttonStyle(.borderless)
-              .help("Remove this area")
-            }
-          }
-          .padding(.vertical, 4)
-          .contentShape(Rectangle())
-          .onTapGesture { editingArea = area.id }
-        }
-      }
-    }
-    .listStyle(.bordered(alternatesRowBackgrounds: false))
-    Button {
-      let area = AreaRecord(
-        Area(name: "New area", kind: .personal, weeklyHours: 5), at: Date())
-      model.saveArea(area)
-      editingArea = area.id
-    } label: {
-      Label("Add area", systemImage: "plus")
-    }
+    Form { AreasEditor(model: model) }
+      .formStyle(.grouped)
   }
 
   // MARK: Step 2, calendar classification (SQLite only)
@@ -182,7 +142,7 @@ struct OnboardingView: View {
     .frame(maxHeight: .infinity, alignment: .top)
     .onAppear {
       series = model.calendarSeries()
-      model.prefillClassifications(series, calendarNames: calendarNames)
+      model.prefillClassifications(series)
       if calendarTab == nil { calendarTab = calendarTabs.first?.id }
     }
   }
@@ -214,6 +174,14 @@ struct OnboardingView: View {
           Button("Not set") { for item in items { model.classify(item, nil, among: series) } }
         }
         .fixedSize()
+      }
+      // A calendar's name only prompts; setting its entries is the owner's decision.
+      if let kind = EventClassification.suggested(name: calendarNames[calendarID] ?? "") {
+        Label(
+          "This calendar's name suggests \(kind.label.lowercased()) entries. Nothing is set for you: use Mark all as… to set them all, then change the ones that differ.",
+          systemImage: "lightbulb"
+        )
+        .font(.caption).foregroundStyle(.secondary)
       }
       List(items) { item in
         seriesRow(item, value: classes[item.id], toReview: review.contains(item.id))
@@ -426,74 +394,6 @@ struct OnboardingView: View {
       }
       .buttonStyle(.borderedProminent)
       .disabled(applying)
-    }
-  }
-}
-
-/// Inline editor for one area: name, kind and planned hours, saved as they change.
-struct AreaEditor: View {
-  let model: AppModel
-  let area: AreaRecord
-  let done: () -> Void
-
-  func save(_ change: (inout AreaRecord) -> Void) {
-    var copy = area
-    change(&copy)
-    model.saveArea(copy)
-  }
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      HStack {
-        Text("Name")
-        TextField(
-          "Name", text: Binding(get: { area.name }, set: { name in save { $0.name = name } })
-        )
-        .textFieldStyle(.roundedBorder)
-        .labelsHidden()
-      }
-      HStack {
-        Picker(
-          "Kind", selection: Binding(get: { area.kind }, set: { kind in save { $0.kind = kind } })
-        ) {
-          ForEach([Area.Kind.work, .personal, .freeTime], id: \.self) { Text($0.label).tag($0) }
-        }
-        .fixedSize()
-        // Work must keep at least one area.
-        .disabled(model.isLastWorkArea(area))
-        Spacer()
-        Text("Hours per week")
-        TextField(
-          "Hours",
-          value: Binding(get: { area.weeklyHours }, set: { h in save { $0.weeklyHours = h } }),
-          format: .number
-        )
-        .textFieldStyle(.roundedBorder)
-        .labelsHidden()
-        .frame(width: 56)
-        .multilineTextAlignment(.trailing)
-        Stepper(
-          "", value: Binding(get: { area.weeklyHours }, set: { h in save { $0.weeklyHours = h } }),
-          in: 0...100
-        )
-        .labelsHidden()
-      }
-      HStack {
-        Spacer()
-        Button("Done", action: done).keyboardShortcut(.defaultAction)
-      }
-    }
-    .padding(8)
-    .background(.blue.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
-  }
-}
-
-extension Area.Kind {
-  var label: String {
-    switch self {
-    case .work: "Work"
-    case .personal: "Personal"
-    case .freeTime: "Free time"
     }
   }
 }

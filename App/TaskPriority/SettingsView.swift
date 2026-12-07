@@ -125,49 +125,12 @@ struct GeneralSettings: View {
 
 struct AreasSettings: View {
   let model: AppModel
-  @State private var newArea = ""
-  @State private var newKind = Area.Kind.work
   @State private var newProject = ""
   @State private var projectArea: UUID?
 
   var body: some View {
     Form {
-      Section("Areas, with planned hours per week") {
-        ForEach(model.areas, id: \.id) { area in
-          HStack {
-            Text(area.name)
-            Text(area.kind.rawValue).font(.caption).foregroundStyle(.secondary)
-            Spacer()
-            Stepper(
-              "\(Int(area.weeklyHours)) h/week",
-              value: Binding(
-                get: { area.weeklyHours },
-                set: {
-                  var copy = area
-                  copy.weeklyHours = $0
-                  model.saveArea(copy)
-                }), in: 0...80)
-          }
-        }
-        HStack {
-          TextField("New area", text: $newArea)
-          Picker("", selection: $newKind) {
-            Text("Work").tag(Area.Kind.work)
-            Text("Personal").tag(Area.Kind.personal)
-            Text("Free time").tag(Area.Kind.freeTime)
-          }
-          .labelsHidden()
-          .fixedSize()
-          Button("Add") {
-            model.saveArea(
-              AreaRecord(
-                Area(name: newArea, kind: newKind, weeklyHours: newKind == .work ? 40 : 5),
-                at: Date()))
-            newArea = ""
-          }
-          .disabled(newArea.isEmpty)
-        }
-      }
+      AreasEditor(model: model)
       Section("Projects: share of the area's hours, and status") {
         ForEach(model.projects, id: \.id) { project in
           HStack {

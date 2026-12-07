@@ -113,10 +113,10 @@ extension AppModel {
     changed()
   }
 
-  /// Fills in name-based defaults (holidays, birthdays, anniversaries) for series never
-  /// classified or prefilled before, and marks them for review. A series the owner later sets
+  /// Fills in defaults from each entry's own name (holidays, birthdays, anniversaries) for series
+  /// never classified or prefilled before, and marks them for review. A series the owner later sets
   /// back to "Not set" is not prefilled again.
-  func prefillClassifications(_ series: [CalendarSeries], calendarNames: [String: String]) {
+  func prefillClassifications(_ series: [CalendarSeries]) {
     var seen = Set(UserDefaults.app.stringArray(forKey: Self.prefilledKey) ?? [])
     var review = classificationsToReview
     let current = classifications
@@ -125,8 +125,7 @@ extension AppModel {
       for item in series where current[item.id] == nil && !seen.contains(item.id) {
         seen.insert(item.id)
         guard
-          let suggestion = EventClassification.suggested(
-            title: item.title, calendarName: calendarNames[item.calendarID] ?? "")
+          let suggestion = EventClassification.suggested(name: item.title)
         else { continue }
         try store.setClassification(suggestion, seriesID: item.id, title: item.title, at: now)
         review.insert(item.id)
