@@ -55,14 +55,17 @@ install_swift_toolchain() {
   "$swiftly_bin" run swift --version
 }
 
+# Clones straight into .build. The shared SwiftPM cache (~/.cache/org.swift.swiftpm) would
+# keep a second full copy of every repository (~335 MB, mostly GRDB history) in the snapshot.
 resolve_swift_packages() {
   if [[ -f Package.swift ]]; then
-    "$swiftly_bin" run swift package resolve
+    "$swiftly_bin" run swift package resolve --disable-dependency-cache
   else
     echo "no Package.swift yet"
   fi
 }
 
+# apt must finish first: `swiftly install` exits 1 when these packages are missing.
 step "apt packages" install_apt_packages
 step "swiftly" install_swiftly
 step "swift toolchain $swift_version" install_swift_toolchain
