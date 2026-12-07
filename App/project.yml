@@ -51,6 +51,11 @@ targets:
         SWIFT_VERSION: "6.0"
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
+      # Debug builds (run from Xcode) use fake data by default (DataSource.swift). Their own
+      # bundle id keeps their preferences and Calendar/Reminders permission apart from Release.
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority.debug
   tp-mcp:
     type: tool
     platform: macOS

@@ -16,6 +16,7 @@ struct SettingsView: View {
       SnapshotSettings(model: model).tabItem {
         Label("Snapshots", systemImage: "clock.arrow.circlepath")
       }
+      DataSettings(model: model).tabItem { Label("Data", systemImage: "externaldrive") }
     }
     .frame(width: 560, height: 460)
   }

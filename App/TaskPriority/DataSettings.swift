@@ -1,0 +1,113 @@
+import SwiftUI
+import TaskPriorityApple
+
+extension AppModel {
+  /// The fake data set, when the app runs on it (Debug builds by default).
+  var fakeData: FakeBridge? { bridge as? FakeBridge }
+
+  /// Replaces the fake data set with the sample. Its identifiers are fixed, so tasks stay linked.
+  func resetFakeData() -> String {
+    guard let fakeData else { return "Not on fake data." }
+    do {
+      try fakeData.replace(with: .sample())
+      return "The fake data is back to the sample set."
+    } catch {
+      return "Reset failed: \(error)"
+    }
+  }
+
+  /// Replaces the fake data set with a read-only copy of the real Reminders and Calendar.
+  func copyRealDataIntoFake() async -> String {
+    guard let fakeData else { return "Not on fake data." }
+    do {
+      let copy = try await FakeData.copyOfRealData()
+      try fakeData.replace(with: copy)
+      func count(_ n: Int, _ noun: String) -> String { "\(n) \(noun)\(n == 1 ? "" : "s")" }
+      return
+        "Copied \(count(copy.reminders.count, "reminder")), \(count(copy.lists.count, "list")) and \(count(copy.events.count, "event")). Reminders and Calendar were only read."
+    } catch {
+      return "Copy failed: \(error)"
+    }
+  }
+}
+
+/// A small badge shown while the app is on fake data.
+struct FakeDataBadge: View {
+  var body: some View {
+    Label("Fake data", systemImage: "testtube.2")
+      .font(.caption.weight(.semibold))
+      .foregroundStyle(.white)
+      .padding(.horizontal, 8)
+      .padding(.vertical, 3)
+      .background(.orange, in: Capsule())
+      .help(
+        "This build uses a fake data set, not your Reminders and Calendar. See Settings > Data.")
+  }
+}
+
+struct DataSettings: View {
+  @Bindable var model: AppModel
+  @State private var message: String?
+  @State private var confirmCopy = false
+  @State private var copying = false
+
+  var body: some View {
+    Form {
+      if let fake = model.fakeData {
+        Section {
+          HStack {
+            FakeDataBadge()
+            Spacer()
+          }
+          Text(
+            "This build uses a fake data set. It never reads or changes your Reminders or Calendar. Creating, completing and moving reminders works and is saved in the fake set."
+          )
+          .fixedSize(horizontal: false, vertical: true)
+          LabeledContent("File") {
+            Text(fake.fileURL.path).textSelection(.enabled).font(.caption)
+          }
+          HStack {
+            Button("Show in Finder") {
+              NSWorkspace.shared.activateFileViewerSelecting([fake.fileURL])
+            }
+            Button("Reset to sample data") { message = model.resetFakeData() }
+            Button("Copy my real data…") { confirmCopy = true }.disabled(copying)
+          }
+        }
+        Section("Real data") {
+          Text(
+            "To use the real Reminders and Calendar in a Debug build, set TP_REAL_DATA=1 in the scheme's environment (Product > Scheme > Edit Scheme > Run > Arguments). Release builds always use the real data."
+          )
+          .fixedSize(horizontal: false, vertical: true)
+          .foregroundStyle(.secondary)
+        }
+      } else {
+        Section("Data") {
+          Text("Reminders and Calendar on this Mac (real data).")
+          LabeledContent("Folder") {
+            Text(model.dataDirectory.path).textSelection(.enabled).font(.caption)
+          }
+        }
+      }
+      if let message {
+        Text(message).font(.callout)
+      }
+    }
+    .formStyle(.grouped)
+    .confirmationDialog(
+      "Replace the fake data with a copy of your real data?", isPresented: $confirmCopy
+    ) {
+      Button("Copy") {
+        copying = true
+        Task {
+          message = await model.copyRealDataIntoFake()
+          copying = false
+        }
+      }
+    } message: {
+      Text(
+        "Reminders and Calendar are read once and never changed. macOS asks for access the first time. Tasks linked to the sample reminders become orphaned."
+      )
+    }
+  }
+}

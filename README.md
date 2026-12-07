@@ -38,3 +38,20 @@ shell instead; the sandbox then blocks the socket ("Operation not permitted") an
 escalate. In that case `tp-mcp`'s error tells the model to use the MCP tools. The fix is to
 register the server as above and start a new session; don't allowlist the socket for shell
 commands.
+
+## Fake data in development builds
+
+Debug builds, such as running from Xcode, never read or write your Reminders or Calendar. They use
+a fake data set (work, home, errands, someday and waiting lists; work, personal, holiday and birthday
+calendars) in `~/Library/Application Support/TaskPriority-Fake/fake-data.json`, show an orange
+"Fake data" badge, and keep their own preferences (bundle id `dev.pvillega.taskpriority.debug`).
+Creating, completing and moving reminders works and is saved in that file.
+
+- Settings > Data can reset the fake set to the sample, or replace it with a copy of your real
+  data. The copy only reads Reminders and Calendar.
+- To use the real data in a Debug build, add `TP_REAL_DATA=1` to the scheme's environment
+  (Product > Scheme > Edit Scheme > Run > Arguments). It then uses
+  `~/Library/Application Support/TaskPriority-Debug/`.
+- Release builds always use the real data; `TP_FAKE_DATA=1` puts any build on fake data.
+- To talk to a Debug build over MCP, run `tp-mcp` with
+  `TP_DATA_DIR="$HOME/Library/Application Support/TaskPriority-Fake"`.

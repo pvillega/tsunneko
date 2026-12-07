@@ -44,6 +44,9 @@ struct MenuContent: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
+      if model.fakeData != nil {
+        FakeDataBadge()
+      }
       if !model.hasAccess {
         Text("task-priority needs Reminders and Calendar access.")
         Button("Grant access") { Task { await model.start() } }

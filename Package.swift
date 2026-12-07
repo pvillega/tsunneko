@@ -11,7 +11,7 @@ let package = Package(
   products: [
     .library(name: "TaskPriorityCore", targets: ["TaskPriorityCore"]),
     .library(name: "TaskPriorityStore", targets: ["TaskPriorityStore"]),
-    // EventKit adapter; compiles to an empty module on Linux.
+    // EventKit adapter and the fake data set debug builds use; the EventKit parts are macOS-only.
     .library(name: "TaskPriorityApple", targets: ["TaskPriorityApple"]),
     // The app's local socket for tp-mcp (D3).
     .library(name: "TaskPriorityIPC", targets: ["TaskPriorityIPC"]),
@@ -44,5 +44,6 @@ let package = Package(
     .testTarget(name: "TaskPriorityCoreTests", dependencies: ["TaskPriorityCore"]),
     .testTarget(name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"]),
     .testTarget(name: "TaskPriorityIPCTests", dependencies: ["TaskPriorityIPC"]),
+    .testTarget(name: "TaskPriorityAppleTests", dependencies: ["TaskPriorityApple"]),
   ]
 )

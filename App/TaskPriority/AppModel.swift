@@ -9,7 +9,8 @@ import TaskPriorityStore
 /// App-wide state: the store, the EventKit bridge and sync (C22, Q9).
 @MainActor @Observable
 final class AppModel {
-  let bridge = EventKitBridge()
+  /// Real EventKit, or the fake data set in Debug builds (see `DataSource`).
+  let bridge: any RemindersBridge
   let travel = TravelEstimator()
   private let location = CLLocationManager()
   let store: Store
@@ -32,12 +33,10 @@ final class AppModel {
   private var started = false
 
   init() {
-    let base =
-      ProcessInfo.processInfo.environment["TP_DATA_DIR"].map { URL(fileURLWithPath: $0) }
-      ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-      .appendingPathComponent("TaskPriority")
+    let base = DataSource.current.dataDirectory
     try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
     dataDirectory = base
+    bridge = DataSource.current.makeBridge(dataDirectory: base)
     do {
       store = try Store(path: base.appendingPathComponent("task-priority.sqlite").path)
     } catch {
@@ -76,13 +75,14 @@ final class AppModel {
       Task { @MainActor in self?.syncNow() }
     }
     // Maps travel estimates need the current location (Q6). Without it events keep Calendar's own travel time.
-    location.requestWhenInUseAuthorization()
+    if bridge is EventKitBridge { location.requestWhenInUseAuthorization() }
     syncNow()
   }
 
   /// Re-estimates travel for upcoming events with a location; runs after each sync.
   func refreshTravel() {
-    let events = bridge.ekEvents(in: DateInterval(start: Date(), duration: 6 * 3600))
+    guard let eventKit = bridge as? EventKitBridge else { return }
+    let events = eventKit.ekEvents(in: DateInterval(start: Date(), duration: 6 * 3600))
     nonisolated(unsafe) let unsafeEvents = events
     let travel = travel
     Task {

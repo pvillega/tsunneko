@@ -30,11 +30,7 @@
 
     // MARK: Reading
 
-    public struct ListInfo: Hashable, Sendable {
-      public var id: String
-      public var title: String
-      public var source: String
-    }
+    public typealias ListInfo = ReminderListInfo
 
     public func reminderLists() -> [ListInfo] {
       store.calendars(for: .reminder).map {
@@ -63,7 +59,7 @@
       }
     }
 
-    public func reminderEntries(listIDs: Set<String>? = nil) async -> [ReminderEntry] {
+    public func reminderEntries(listIDs: Set<String>?) async -> [ReminderEntry] {
       await fetchReminders(listIDs: listIDs).map(Self.entry)
     }
 
@@ -76,12 +72,7 @@
     }
 
     static func due(_ components: DateComponents?) -> ReminderEntry.Due? {
-      guard let components else { return nil }
-      let calendar = Calendar.current
-      guard let date = calendar.date(from: components) else { return nil }
-      if components.hour != nil { return .time(date) }
-      let nextDay = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: date))!
-      return .deadline(nextDay.addingTimeInterval(-1))
+      ComponentsCoding.due(components)
     }
 
     /// Events overlapping `interval`, as EventKit objects (for travel estimates).
@@ -94,7 +85,7 @@
     }
 
     /// Events overlapping `interval`, as core values.
-    public func events(in interval: DateInterval, calendarIDs: Set<String>? = nil)
+    public func events(in interval: DateInterval, calendarIDs: Set<String>?)
       -> [CalendarEvent]
     {
       let calendars = store.calendars(for: .event).filter {
@@ -181,7 +172,7 @@
     /// Creates a weekly recurring reminder with an alarm at `minute` on `weekdays` (1 = Sunday),
     /// unless an open reminder with that title is already in the list. Used for the Rituals list.
     public func createRecurringReminder(
-      title: String, listID: String, weekdays: Set<Int>, minute: Int, now: Date = Date()
+      title: String, listID: String, weekdays: Set<Int>, minute: Int, now: Date
     ) throws {
       let list = try list(listID)
       let semaphore = DispatchSemaphore(value: 0)
@@ -197,16 +188,7 @@
       guard !open.contains(where: { $0.title == title }), !weekdays.isEmpty else { return }
 
       let calendar = Calendar.current
-      var day = calendar.startOfDay(for: now)
-      var first = now
-      for _ in 0..<8 {
-        let candidate = calendar.date(byAdding: .minute, value: minute, to: day)!
-        if weekdays.contains(calendar.component(.weekday, from: day)), candidate > now {
-          first = candidate
-          break
-        }
-        day = calendar.date(byAdding: .day, value: 1, to: day)!
-      }
+      let first = firstOccurrence(weekdays: weekdays, minute: minute, after: now)
       let reminder = EKReminder(eventStore: store)
       reminder.title = title
       reminder.calendar = list
@@ -250,17 +232,7 @@
     }
 
     static func components(_ components: DateComponents?) -> [String: Int]? {
-      guard let components else { return nil }
-      var result: [String: Int] = [:]
-      for (key, value) in [
-        ("year", components.year), ("month", components.month), ("day", components.day),
-        ("hour", components.hour), ("minute", components.minute),
-        ("second", components.second),
-      ] {
-        if let value { result[key] = value }
-      }
-      if let zone = components.timeZone { result["secondsFromGMT"] = zone.secondsFromGMT() }
-      return result
+      ComponentsCoding.dictionary(components)
     }
 
     static func snapshotReminder(_ reminder: EKReminder) -> ReminderSnapshot.Reminder {
@@ -284,5 +256,15 @@
     }
   }
 
-  extension EventKitBridge: ReminderWriter {}
+  extension EventKitBridge: RemindersBridge {
+    public func refreshSourcesIfNecessary() {
+      store.refreshSourcesIfNecessary()
+    }
+
+    public func observeChanges(_ onChange: @escaping @Sendable () -> Void) -> any NSObjectProtocol {
+      NotificationCenter.default.addObserver(
+        forName: .EKEventStoreChanged, object: store, queue: nil
+      ) { _ in onChange() }
+    }
+  }
 #endif

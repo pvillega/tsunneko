@@ -4,20 +4,7 @@
   import TaskPriorityStore
 
   extension EventKitBridge {
-    public struct RestoreResult: Sendable {
-      public struct Restored: Sendable, Hashable {
-        public var title: String
-        /// The list it was recreated in.
-        public var list: String
-      }
-      /// Old identifier → identifier of the recreated reminder.
-      public var mapping: [String: String]
-      /// Every recreated reminder, in snapshot order, for the summary shown after a restore.
-      public var restored: [Restored]
-      /// Reminders recreated without their repeat rule (EventKit cannot parse RRULE text).
-      public var recurrenceDropped: [String]
-      public var listsCreated: [String]
-    }
+    public typealias RestoreResult = ReminderRestoreResult
 
     /// Recreates every reminder in `snapshot` that no longer exists, in its original list when that
     /// list still exists (by identifier, then by title), else in a new "<title> (restored)" list.
@@ -89,14 +76,7 @@
     }
 
     static func dateComponents(_ values: [String: Int]?) -> DateComponents? {
-      guard let values else { return nil }
-      var components = DateComponents(
-        year: values["year"], month: values["month"], day: values["day"], hour: values["hour"],
-        minute: values["minute"], second: values["second"])
-      if let offset = values["secondsFromGMT"] {
-        components.timeZone = TimeZone(secondsFromGMT: offset)
-      }
-      return components
+      ComponentsCoding.components(values)
     }
   }
 #endif
