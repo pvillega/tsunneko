@@ -1,0 +1,477 @@
+import SwiftUI
+
+/// The text of the Help window: a tutorial, a guide per screen and a glossary.
+///
+/// It describes what the app does now, not what is planned. When a change renames a screen,
+/// button or setting, or changes how the app behaves, update the matching text here in the same
+/// change (AGENTS.md, "Help"). Strings are `LocalizedStringKey`, so they can be translated later
+/// and render inline Markdown (`**bold**`, `*italic*`).
+@MainActor
+struct HelpTopic: Identifiable {
+  enum ID: String, CaseIterable {
+    case tutorial, menu, now, inbox, today, rituals, board, settings, data, intelligence, mcp
+    case glossary
+  }
+
+  enum Block {
+    case heading(LocalizedStringKey)
+    case text(LocalizedStringKey)
+    /// A numbered list.
+    case steps([LocalizedStringKey])
+    case bullets([LocalizedStringKey])
+    /// A glossary entry: the term, then its definition.
+    case term(LocalizedStringKey, LocalizedStringKey)
+  }
+
+  let id: ID
+  let title: LocalizedStringKey
+  let symbol: String
+  let blocks: [Block]
+
+  static let tutorialTopics: [HelpTopic] = [tutorial]
+  static let guideTopics: [HelpTopic] = [
+    menu, now, inbox, today, rituals, board, settings, data, intelligence, mcp,
+  ]
+  static let referenceTopics: [HelpTopic] = [glossary]
+  static let all = tutorialTopics + guideTopics + referenceTopics
+
+  static func topic(_ id: ID) -> HelpTopic { all.first { $0.id == id }! }
+}
+
+// MARK: Tutorial
+
+extension HelpTopic {
+  static let tutorial = HelpTopic(
+    id: .tutorial, title: "Tutorial for newcomers", symbol: "graduationcap",
+    blocks: [
+      .text(
+        "task-priority answers one question: **what should I do now?** It shows one thing at a time in the menu bar, and works around your calendar so you never have to pick from a long list."
+      ),
+      .heading("How this workflow fits together"),
+      .bullets([
+        "**Reminders** holds your tasks, so you can see them on every Apple device and Reminders sends the notifications.",
+        "**Calendar** holds your fixed commitments. task-priority only reads it and never changes an event.",
+        "**task-priority** keeps everything else in its own database on this Mac: the inbox, areas, projects, how much of your week each project should get, the plan order, snoozes, estimates and what you did.",
+        "It follows GTD (Getting Things Done): **capture** everything into an inbox, **clarify** each item into a next action, then **engage** by working from one pick. Rituals keep it current: daily planning, a shutdown and a Weekly Review.",
+        "Nothing is ever deleted. Dropping a task completes its reminder and marks it dropped.",
+      ]),
+      .heading("1. Set up (once)"),
+      .steps([
+        "Click the task-priority icon in the menu bar. If asked, click **Grant access** and allow Reminders and Calendar.",
+        "Click **Start** on the “Set up your areas, calendar and lists” banner. Setup has four steps.",
+        "**Areas**: the parts of your life your time goes to. Work, Personal and Free time are created for you. Click one to change its name, kind or hours per week. During work hours work comes first; outside them, personal and free time come first.",
+        "**Calendar**: say what your repeating and all-day events are (time off, birthday, anniversary, busy, info only, ignore), one tab per calendar. Entries filled in from their names are highlighted: check them. This is stored only in task-priority.",
+        "**Reminders lists**: give each list a role, such as an area, a new project, Someday / Maybe, Waiting For, or **Split later** to leave it alone for now. Select a list to see what is in it. Nothing moves between lists.",
+        "**Preview and apply**: check what will happen and click **Apply**. A snapshot of every reminder is saved first.",
+      ]),
+      .text(
+        "Then open **Settings** (the gear) and check your work days and hours, the ritual times, which calendars can take over the Now view, and on the Lists tab the role of each Reminders list, including which hold Someday / Maybe and Waiting For. On the General tab, **Create ritual reminders** makes Reminders notify you when a ritual is due."
+      ),
+      .heading("2. Capture everything"),
+      .text(
+        "Type anything on your mind into the capture field at the top of the menu and press Return. It goes to the **Inbox**, not to Reminders yet. The line under the field shows what was understood, for example:"
+      ),
+      .bullets([
+        "`Call Ana friday 10am` sets a time on Friday.",
+        "`Renew passport tomorrow` hides the item until tomorrow.",
+        "`Send report due 2026-12-18` sets a real deadline.",
+        "`#garden` puts it in your project called Garden; `@work` puts it in the Work area.",
+        "Paste a list and each line becomes its own inbox item.",
+      ]),
+      .heading("3. Clarify the inbox"),
+      .text(
+        "Open the **Inbox** pane (⌘3) and click **Clarify**. Write the next action starting with a verb (“Email Ana the draft”), say whether it is actionable, and choose its area and project. Add a time, a “not before” date, a real deadline or an estimate only when they matter. **Save** creates the reminder in the project's list, or in the area's “Single actions” list."
+      ),
+      .heading("4. Work from Now"),
+      .text(
+        "The **Now** pane (⌘1) shows one task under “Do this next”, with a line saying why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. **Status** sends it to Waiting For, Someday or back to the inbox, or drops it."
+      ),
+      .text(
+        "When a calendar event is about to start, it takes over the pane until it ends, so you leave in time. If a project has been left behind, a **Behind:** line names it, and **Swap to this project** makes its next task the pick."
+      ),
+      .heading("5. Keep it current with rituals"),
+      .bullets([
+        "**Daily planning** (each work day): look at today's calendar and put today's tasks in order by comparing them two at a time.",
+        "**Shutdown** (end of the work day): see what you did, send loose ends to the inbox, check what you are waiting for.",
+        "**Weekly Review** (once a week): empty the inbox, check duplicates, projects and limits, order the week's tasks, and look at Someday.",
+      ]),
+      .text(
+        "A banner appears in the menu when a ritual is due. Click **Start**, or **Skip** if not today. If you ignore it, it goes away by itself (after 4 hours for the daily ones, 2 days for the Weekly Review)."
+      ),
+      .heading("6. Look wider when you need to"),
+      .text(
+        "**Today** (⌘2) shows today's calendar and the next few tasks of each project, to spot work you can run in parallel. The **Projects board** (from the board and rituals button at the bottom of the menu) shows every active project, how much of its weekly time it got, and which ones are being left behind."
+      ),
+    ])
+}
+
+// MARK: Guide
+
+extension HelpTopic {
+  static let menu = HelpTopic(
+    id: .menu, title: "The menu-bar window", symbol: "menubar.rectangle",
+    blocks: [
+      .text(
+        "Click the task-priority icon in the menu bar to open task-priority. From top to bottom:"
+      ),
+      .bullets([
+        "**Banners** for setup and for rituals that are due, each with **Start** and, for rituals, **Skip**.",
+        "**Capture field**: type and press Return to add to the inbox. See *Inbox and Clarify* for what it understands.",
+        "**Now**, **Today** and **Inbox** panes, also on ⌘1, ⌘2 and ⌘3. The Inbox tab shows how many items wait.",
+        "Errors, if any, in red.",
+        "At the bottom: when it last synced and what changed, **Sync now**, the board and rituals button (Projects board, setup and the three rituals), the gear for Settings, and the power button to quit.",
+      ]),
+      .text(
+        "task-priority syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you click **Sync now**."
+      ),
+    ])
+
+  static let now = HelpTopic(
+    id: .now, title: "Now: one thing to do", symbol: "scope",
+    blocks: [
+      .text(
+        "The Now pane shows exactly one thing: the task to do next, or the calendar commitment that is about to start. Above it you may see today's all-day events and missed appointments; below it, a Behind line."
+      ),
+      .heading("The task card"),
+      .bullets([
+        "Under the title, a line says where the task belongs and why it was picked: its time has come, its project has been left behind, or it is first in your plan.",
+        "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
+        "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
+        "**Status**: **Waiting for** moves it to your Waiting For list, **Someday** to your Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped.",
+      ]),
+      .heading("How the pick is made"),
+      .steps([
+        "A timed calendar event takes over from its start time minus its travel time minus 10 minutes, until it ends. Free, cancelled and declined events, all-day events, events you marked done or skipped, and events classified as time off, info only or ignore never take over. In Settings you can limit this to some calendars.",
+        "An appointment reminder takes over from 10 minutes before its time until its likely estimate (or 30 minutes) has passed.",
+        "Otherwise only tasks that can be done now count: next actions whose “not before” date, snooze and time have passed, in an active project whose availability window is open. Work tasks don't count on a day off.",
+        "A cue whose time came within the last hour goes first.",
+        "During work hours work tasks rank first; outside them, personal and free-time tasks do. The other kind still appears when nothing else is available.",
+        "Among those, a project that has been left behind gets the pick. Otherwise the first task in your plan order wins: the order from FVP, then the nearest real deadline, then the oldest.",
+      ]),
+      .heading("Around the card"),
+      .bullets([
+        "**Coming up / Happening now**: the commitment's start, and when to leave if it has a travel time. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
+        "**All-day events** for today show as a strip with **Done** and **Skip**.",
+        "**Missed**: appointments from earlier days that were not done. Mark them **Done** or **Drop** them; they never move to another day by themselves.",
+        "**Behind: project**: a project behind its share that the pick did not serve. **Swap to this project** makes its next task the first in your plan. It does not override the work-hours rule.",
+        "“Nothing to do right now” means no next action is available: clarify the inbox or take the break.",
+      ]),
+    ])
+
+  static let inbox = HelpTopic(
+    id: .inbox, title: "Inbox and Clarify", symbol: "tray",
+    blocks: [
+      .heading("Capture"),
+      .text(
+        "Everything you type in the capture field goes to the inbox, kept only in task-priority until you clarify it. Pasting several lines adds one item per line; list bullets are removed. The line under the field shows what was understood:"
+      ),
+      .bullets([
+        "**Days**: `today`, `tomorrow` (or `tmr`), a weekday such as `friday` or `fri` (the next one, today included), or a date such as `2026-12-18`. A day alone hides the item until that day.",
+        "**Times**: `10am`, `9:30pm`, `21:00` or `at 9am`. A time alone that has already passed today means tomorrow. A timed item is a cue unless you clarify it as an appointment.",
+        "**Deadlines**: `due` followed by a day (and optionally a time).",
+        "**Project and area**: `#name` for a project and `@name` for an area. Write spaces as `-` or `_`; the start of a name is enough when it matches only one. A `#tag` that matches nothing stays in the title.",
+        "Words are English only. Prices such as 12.50 are not read as times.",
+      ]),
+      .text(
+        "Reminders you add directly in Reminders, to a list that has a role, also arrive in the inbox at the next sync (or straight into Someday or Waiting For when added to those lists)."
+      ),
+      .heading("Duplicates"),
+      .bullets([
+        "When Apple's on-device model is available, it checks new captures and marks a likely duplicate. Choose **Merge** or **Keep both**.",
+        "**Find duplicates** asks Codex to check the inbox and next actions together.",
+        "Merging keeps one task and adds the other's title to its notes. The other one is dropped, never deleted. Nothing merges without your click.",
+      ]),
+      .heading("Clarify"),
+      .text(
+        "Click **Clarify** on an item, or **Clarify first item**. Write the next action starting with a verb, then answer *Is it actionable?*:"
+      ),
+      .bullets([
+        "**Next action**: choose an area and, if it belongs to one, a project (or *Single action*). Optional: **Not before** (hidden until that day), **At a time of day** as a *cue* or an *appointment*, **Real deadline (rare)**, and an estimate in minutes written as min-likely-max, such as `15-30-60`.",
+        "**Waiting for**: say who you are waiting for. The reminder goes to your Waiting For list, with the project name in its notes.",
+        "**Someday**: the reminder goes to your Someday / Maybe list.",
+        "**Done (< 2 min)**: if it takes less than two minutes, do it now and record it as done.",
+        "**Drop**: not worth keeping. The reminder is completed and the task marked dropped.",
+      ]),
+      .text(
+        "**Save** (⌘Return) creates or moves the reminder: into the project's list, or into the area's “Area · Single actions” list, creating the list the first time. Waiting for and Someday need the Waiting For and Someday / Maybe lists chosen in Settings › Lists first. While the form is open, Codex suggests an estimate if the field is empty; edit it if you know better."
+      ),
+    ])
+
+  static let today = HelpTopic(
+    id: .today, title: "Today", symbol: "sun.max",
+    blocks: [
+      .text(
+        "Today shows the shape of the day, to spot work you can run in parallel. It does not choose for you; Now does."
+      ),
+      .bullets([
+        "Today's all-day events, with **Done** and **Skip**.",
+        "**Calendar**: today's timed events and appointment reminders in order. Past ones are dimmed.",
+        "Then the next 3 tasks of each active project that can be done at some point today, projects with the most planned hours first, then each area's single actions. A **behind** tag marks a project that is being left behind.",
+        "The likely estimate shows next to a task; **Done** completes it.",
+      ]),
+    ])
+
+  static let rituals = HelpTopic(
+    id: .rituals, title: "Rituals", symbol: "sunrise",
+    blocks: [
+      .text(
+        "Three rituals keep the system trusted. Their times are in Settings › General. When one is due, a banner shows in the menu with **Start** and **Skip**. It goes away when you finish or skip the ritual, or by itself after 4 hours (daily planning and shutdown) or 2 days (Weekly Review). You can open any ritual at any time from the board and rituals button."
+      ),
+      .text(
+        "task-priority sends no notifications itself. **Create ritual reminders** in Settings › General adds a Rituals list to Reminders with one repeating reminder per ritual; finishing or skipping a ritual completes that day's reminder."
+      ),
+      .heading("Daily planning"),
+      .bullets([
+        "**Missed yesterday or earlier**: appointments not done. **Done** or **Drop**.",
+        "**Today's calendar**.",
+        "**Order today's tasks**: warnings if you are over a limit, then the tasks available today and a short FVP comparison. The first task is marked; for each next one, answer whether you want to do it more than the marked one (**Yes, more**, Y, or **No**, N). **Use this order** saves it, and Now follows it.",
+      ]),
+      .heading("Shutdown"),
+      .bullets([
+        "**Done today**: what you completed.",
+        "Anything still on your mind: one per line goes to the inbox when you click **Shut down for today**.",
+        "**Waiting for**: what you are waiting on, and from whom.",
+      ]),
+      .heading("Weekly Review"),
+      .text("Four steps. The duplicate check with Codex starts by itself when the review opens."),
+      .steps([
+        "**Get clear**: how many items are in the inbox (clarify them from the Inbox pane), duplicates to merge, and tasks whose reminder was deleted or moved away in Reminders, which you can drop.",
+        "**Get current**: Waiting For items (**Got it** turns one back into a next action, **Done** completes it), active projects without a next action, projects with availability windows, and limit warnings.",
+        "**Plan the week**: capacity (planned hours against available hours) and **Start FVP** to order all next actions for the week.",
+        "**Get creative**: Someday projects to **Activate**, and Someday / Maybe items to turn into next actions.",
+      ]),
+    ])
+
+  static let board = HelpTopic(
+    id: .board, title: "Projects board", symbol: "rectangle.split.3x1",
+    blocks: [
+      .text(
+        "Open it from the board and rituals button at the bottom of the menu. One column per active project, the most planned hours first. Each column shows:"
+      ),
+      .bullets([
+        "Its area, and the hours worked this week against its planned hours (its share of the area's weekly hours).",
+        "When it was last worked on, and how many of its next actions can be done now.",
+        "Its first next actions, dimmed when they can't be done now, or “No next action” in red.",
+        "How many of its items are still in the inbox.",
+        "Projects being left behind are orange, marked **behind**, and have **Swap to this project**.",
+      ]),
+    ])
+
+  static let settings = HelpTopic(
+    id: .settings, title: "Settings", symbol: "gearshape",
+    blocks: [
+      .bullets([
+        "**General**: work days (in the order your Mac starts the week) and hours; ritual times and the Weekly Review day; the Codex model for estimates and duplicates; **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
+        "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
+        "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**.",
+        "**Limits**: how many missions per area, active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
+        "**Snapshots**: reminder snapshots and **Restore missing…**. See *Reminders and Calendar*.",
+        "**Data**: where the data lives, and the fake data tools in development builds.",
+      ]),
+      .text(
+        "Not editable in the app yet: project availability windows, missions, and the number of tasks per project in Today (3)."
+      ),
+    ])
+
+  static let data = HelpTopic(
+    id: .data, title: "Reminders and Calendar", symbol: "externaldrive",
+    blocks: [
+      .heading("What task-priority changes"),
+      .bullets([
+        "**Calendar: nothing.** It only reads events. Done, skip and event classifications are stored in task-priority.",
+        "**Reminders**: it creates reminders when you clarify, moves them between lists when their status changes, completes them, and creates lists it needs (a project's list, an area's single actions list, Rituals). It never deletes a reminder.",
+        "Everything else lives in a database in `~/Library/Application Support/TaskPriority/`.",
+      ]),
+      .heading("Changes made in Reminders"),
+      .bullets([
+        "Only lists with a role are read. Other lists are left alone.",
+        "New reminders in those lists arrive in the inbox. Edits and completions are picked up.",
+        "A due date set in Reminders is read: with a time it becomes the task's time, without one a deadline at the end of that day.",
+        "Moving a reminder into the Someday or Waiting For list changes its status.",
+        "A reminder deleted or moved to a list without a role is not deleted in task-priority: it is hidden and listed in the Weekly Review, where you can drop it.",
+      ]),
+      .heading("Snapshots"),
+      .text(
+        "Before the first sync and before setup applies its changes, task-priority saves a JSON snapshot of every reminder; the last 10 are kept. Settings › Snapshots › **Restore missing…** recreates reminders deleted since a snapshot, without touching existing ones, and shows what it restored. Repeat rules can't be restored."
+      ),
+    ])
+
+  static let intelligence = HelpTopic(
+    id: .intelligence, title: "Estimates and duplicates", symbol: "sparkles",
+    blocks: [
+      .bullets([
+        "**Estimates** are ranges in minutes: min, likely and max. When you clarify a task with no estimate, Codex suggests one in the background. Only the likely value is used, for time worked and capacity.",
+        "**Duplicates**: Apple's on-device model flags likely duplicates when you capture, if it is available on this Mac. Codex checks the whole inbox and next actions when you click **Find duplicates** and when the Weekly Review opens.",
+        "Codex runs as `codex exec` with your own ChatGPT sign-in, using the model chosen in Settings › General (Sol or Terra, low effort). Task titles are sent to OpenAI under your plan.",
+        "Without Codex installed or signed in, the app says so and carries on without estimates or the duplicate batch.",
+      ])
+    ])
+
+  static let mcp = HelpTopic(
+    id: .mcp, title: "Codex and MCP", symbol: "terminal",
+    blocks: [
+      .text(
+        "The app includes `tp-mcp`, an MCP server for Codex and the ChatGPT desktop app, with the tools capture, now, today, complete, snooze, status, list and clarify. It has no bulk or destructive tools. It talks to the running app, and starts it if needed."
+      ),
+      .text(
+        "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in task-priority?”."
+      ),
+    ])
+}
+
+// MARK: Glossary
+
+extension HelpTopic {
+  static let glossary = HelpTopic(
+    id: .glossary, title: "Glossary", symbol: "character.book.closed",
+    blocks: [
+      .term(
+        "Area",
+        "A part of your life your time goes to, such as Work, Personal or Free time. Each has a kind (work, personal or free time) and planned hours per week. Work must keep at least one area."
+      ),
+      .term(
+        "Project",
+        "Something you want done that takes more than one action. It belongs to an area, has its own Reminders list, a share of the area's weekly hours, and a status: Active, Someday or Done."
+      ),
+      .term(
+        "Share",
+        "The part of an area's weekly hours a project should get. A 20% share of a 10-hour area plans 2 hours a week for the project."
+      ),
+      .term(
+        "Single action",
+        "A next action that belongs to an area but no project. It lives in the area's “Area · Single actions” list."
+      ),
+      .term(
+        "Inbox",
+        "Where everything you capture waits until you clarify it. It is kept only in task-priority, not in Reminders."
+      ),
+      .term(
+        "Capture", "Writing something down quickly so it leaves your head. It goes to the inbox."),
+      .term(
+        "Clarify",
+        "Deciding what an inbox item is: a next action, something you wait for, someday, done in two minutes, or dropped."
+      ),
+      .term(
+        "Next action",
+        "The very next physical thing to do, written starting with a verb, such as “Email Ana the draft”. Only next actions can be picked in Now."
+      ),
+      .term(
+        "Waiting For",
+        "Something someone else has to do before you can go on. Kept in your Waiting For list with who you are waiting for."
+      ),
+      .term(
+        "Someday / Maybe",
+        "Ideas you might do later. Kept in your Someday / Maybe list and looked at in the Weekly Review. Someday projects are projects with that status."
+      ),
+      .term(
+        "Drop",
+        "Letting something go. The reminder is completed and the task marked dropped; nothing is deleted."
+      ),
+      .term(
+        "Not before",
+        "A date before which a task is hidden. It is not a deadline: the task can wait as long as it needs after that."
+      ),
+      .term(
+        "Real deadline",
+        "A date something truly must be done by. Use it rarely: fake deadlines make tasks look urgent when they are not."
+      ),
+      .term(
+        "Cue",
+        "A task with a time of day that is hidden until then and goes first for the hour after it. It never counts as missed."
+      ),
+      .term(
+        "Appointment",
+        "A task with a time of day that behaves like a calendar event: it takes over Now and shows in Today's calendar. If it isn't done that day, it shows as missed."
+      ),
+      .term(
+        "Missed",
+        "An appointment from an earlier day that was not done. It stays until you mark it done or drop it; it is never moved to another day for you."
+      ),
+      .term(
+        "Snooze",
+        "Hiding the current task for a while, with an optional ready-to-resume note about where you were."
+      ),
+      .term(
+        "Ready-to-resume note",
+        "A short note on where you stopped, shown when the task comes back, so getting back into it is quicker."
+      ),
+      .term(
+        "Commitment",
+        "A timed calendar event, or an appointment reminder, that takes over the Now view."
+      ),
+      .term(
+        "Takeover",
+        "When a commitment replaces the task in Now: from its start minus travel time minus 10 minutes until it ends."
+      ),
+      .term(
+        "Travel time",
+        "How long it takes to get to an event: Calendar's own travel time when set, or an Apple Maps estimate for events with a location in the next 6 hours."
+      ),
+      .term(
+        "Event classification",
+        "What a repeating or all-day event is: time off / holiday, birthday, anniversary, busy, info only or ignore. Stored only in task-priority; set during setup."
+      ),
+      .term(
+        "Day off",
+        "A day with an all-day event classified as time off, or an all-day busy event in a calendar that takes over Now. Work tasks are not picked that day."
+      ),
+      .term(
+        "Work hours",
+        "The days and times set in Settings. During them work tasks come first; outside them personal and free-time tasks do."
+      ),
+      .term(
+        "Plan order",
+        "The order tasks are picked in: the order you set with FVP, then the nearest real deadline, then the oldest."
+      ),
+      .term(
+        "FVP (Final Version Perfected)",
+        "Mark Forster's way to order a list by comparing two items at a time: the first is marked, and for each next one you say whether you want to do it more than the last marked one."
+      ),
+      .term(
+        "Left behind (behind)",
+        "A project with a next action that was last worked on 3 or more working days ago, or has had less than half of the hours its share plans so far this week (once that is at least an hour). It gets the next pick in its tier, and is marked behind in Now, Today and on the board. Not the same as Waiting For."
+      ),
+      .term(
+        "Swap to this project", "Making a left-behind project's next task the first in your plan."),
+      .term(
+        "Estimate",
+        "How long a task takes, as min, likely and max minutes. The likely value counts as time worked when you complete the task."
+      ),
+      .term(
+        "Capacity",
+        "Your work hours this week minus busy calendar time, against the likely estimates of your next actions. Over 85% is amber, over 100% red."
+      ),
+      .term(
+        "Limits",
+        "How many missions, active projects and tasks in today's plan you aim for. Going over shows a warning; nothing is blocked."
+      ),
+      .term(
+        "Mission",
+        "A large goal in an area. Counted for the missions limit; not editable in the app yet."
+      ),
+      .term(
+        "Availability window",
+        "When a project can be worked on: weekly times or a date range. Outside it the project's tasks are not picked. Not editable in the app yet."
+      ),
+      .term(
+        "Rituals",
+        "Daily planning, shutdown and the Weekly Review: short routines that keep the lists trusted."
+      ),
+      .term(
+        "List role",
+        "What a Reminders list is for task-priority: an area, a project, Someday / Maybe, Someday projects, Waiting For or Rituals. Lists without a role are ignored."
+      ),
+      .term(
+        "Orphan",
+        "A task whose reminder was deleted or moved to a list without a role. It is hidden, not deleted, and listed in the Weekly Review."
+      ),
+      .term(
+        "Snapshot",
+        "A JSON copy of every reminder, saved before the first sync and before setup applies, used to restore deleted reminders."
+      ),
+      .term(
+        "Fake data",
+        "The sample Reminders and Calendar that development builds use instead of yours, shown by an orange badge."
+      ),
+    ])
+}

@@ -5,6 +5,8 @@
 name: TaskPriority
 options:
   bundleIdPrefix: dev.pvillega
+  # English is the source language; translations are v2 (AGENTS.md, Localization).
+  developmentLanguage: en
   deploymentTarget:
     macOS: "27.0"
 packages:
@@ -50,6 +52,8 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: NO
         SWIFT_VERSION: "6.0"
+        # Lets Xcode extract SwiftUI string literals into a String Catalog when translation starts.
+        SWIFT_EMIT_LOC_STRINGS: YES
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
       # Debug builds (run from Xcode) use fake data by default (DataSource.swift). Their own

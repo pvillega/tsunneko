@@ -5,10 +5,11 @@ import TaskPriorityCore
 @main
 struct TaskPriorityApp: App {
   @State private var model = AppModel()
+  @State private var helpTopic: HelpTopic.ID? = .tutorial
 
   var body: some Scene {
     MenuBarExtra("task-priority", image: "MenuBarIcon") {
-      MenuContent(model: model)
+      MenuContent(model: model, helpTopic: $helpTopic)
     }
     .menuBarExtraStyle(.window)
     Settings {
@@ -25,6 +26,9 @@ struct TaskPriorityApp: App {
     Window("Projects board", id: "board") {
       BoardView(model: model)
     }
+    Window("task-priority Help", id: "help") {
+      HelpView(selection: $helpTopic)
+    }
   }
 }
 
@@ -37,6 +41,7 @@ enum Pane: String, CaseIterable, Identifiable {
 
 struct MenuContent: View {
   @Bindable var model: AppModel
+  @Binding var helpTopic: HelpTopic.ID?
   @State private var pane: Pane = .now
   @Environment(\.openSettings) private var openSettings
   @Environment(\.dismiss) private var dismiss
@@ -113,6 +118,16 @@ struct MenuContent: View {
         .menuStyle(.borderlessButton)
         .fixedSize()
         .help("Board and rituals")
+        Menu {
+          Button("Tutorial for newcomers") { showHelp(.tutorial) }
+          Button("Guide") { showHelp(.menu) }
+          Button("Glossary") { showHelp(.glossary) }
+        } label: {
+          Image(systemName: "questionmark.circle")
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help("Help")
         Button {
           NSApplication.shared.activate()
           openSettings()
@@ -133,6 +148,11 @@ struct MenuContent: View {
     }
     .padding(12)
     .frame(width: 400)
+  }
+
+  func showHelp(_ topic: HelpTopic.ID) {
+    helpTopic = topic
+    show("help")
   }
 
   func show(_ id: String) {
