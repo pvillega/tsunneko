@@ -35,7 +35,7 @@ struct AppSettings: Codable, Equatable {
   static let key = "settings.v1"
 
   static func load() -> AppSettings {
-    guard let data = UserDefaults.standard.data(forKey: key),
+    guard let data = UserDefaults.app.data(forKey: key),
       let settings = try? JSONDecoder().decode(AppSettings.self, from: data)
     else { return AppSettings() }
     return settings
@@ -43,7 +43,7 @@ struct AppSettings: Codable, Equatable {
 
   func save() {
     if let data = try? JSONEncoder().encode(self) {
-      UserDefaults.standard.set(data, forKey: Self.key)
+      UserDefaults.app.set(data, forKey: Self.key)
     }
   }
 }

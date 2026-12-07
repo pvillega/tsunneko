@@ -46,6 +46,7 @@ a fake data set (work, home, errands, someday and waiting lists; work, personal,
 calendars) in `~/Library/Application Support/TaskPriority-Fake/fake-data.json`, show an orange
 "Fake data" badge, and keep their own preferences (bundle id `dev.pvillega.taskpriority.debug`).
 Creating, completing and moving reminders works and is saved in that file.
+Fake-data runs keep their preferences (list roles, settings) apart from real-data runs too.
 
 - Settings > Data can reset the fake set to the sample, or replace it with a copy of your real
   data. The copy only reads Reminders and Calendar.

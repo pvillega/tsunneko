@@ -139,14 +139,14 @@ enum SpecialLists {
 
   static func ids() -> SpecialListIDs {
     SpecialListIDs(
-      someday: UserDefaults.standard.string(forKey: "list.someday"),
-      waiting: UserDefaults.standard.string(forKey: "list.waiting"))
+      someday: UserDefaults.app.string(forKey: "list.someday"),
+      waiting: UserDefaults.app.string(forKey: "list.waiting"))
   }
 
   static func roles() -> [String: ListRole] {
     var roles: [String: ListRole] = [:]
     for entry in keys {
-      if let id = UserDefaults.standard.string(forKey: entry.key) { roles[id] = entry.role }
+      if let id = UserDefaults.app.string(forKey: entry.key) { roles[id] = entry.role }
     }
     return roles
   }

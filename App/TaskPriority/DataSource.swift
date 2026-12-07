@@ -55,3 +55,18 @@ enum DataSource {
 
   static let fakeFileName = "fake-data.json"
 }
+
+extension UserDefaults {
+  /// The app's preferences (list roles, settings). On fake data they live in their own suite,
+  /// `<bundle id>.fake`, so fake list IDs never reach a real-data run and the other way round.
+  /// On real data this is `.standard`. Use it instead of `UserDefaults.standard`.
+  // UserDefaults is thread-safe but not marked Sendable in this SDK.
+  nonisolated(unsafe) static let app: UserDefaults = {
+    switch DataSource.current {
+    case .real: return .standard
+    case .fake:
+      let bundle = Bundle.main.bundleIdentifier ?? "dev.pvillega.taskpriority"
+      return UserDefaults(suiteName: "\(bundle).fake") ?? .standard
+    }
+  }()
+}

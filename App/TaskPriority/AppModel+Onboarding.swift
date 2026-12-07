@@ -29,7 +29,7 @@ extension AppModel {
       if let list = project.reminderListID { choices[list] = .project(project.id) }
     }
     for (choice, key) in Self.listKeys {
-      if let list = UserDefaults.standard.string(forKey: key) { choices[list] = choice }
+      if let list = UserDefaults.app.string(forKey: key) { choices[list] = choice }
     }
     return choices
   }
@@ -89,11 +89,11 @@ extension AppModel {
   /// not yet looked at. Kept in preferences: it is wizard state, not task data.
   var classificationsToReview: Set<String> {
     _ = revision
-    return Set(UserDefaults.standard.stringArray(forKey: Self.toReviewKey) ?? [])
+    return Set(UserDefaults.app.stringArray(forKey: Self.toReviewKey) ?? [])
   }
 
   private func setToReview(_ ids: Set<String>) {
-    UserDefaults.standard.set(ids.sorted(), forKey: Self.toReviewKey)
+    UserDefaults.app.set(ids.sorted(), forKey: Self.toReviewKey)
   }
 
   /// The owner's own choice: stored, and no longer marked for review.
@@ -117,7 +117,7 @@ extension AppModel {
   /// classified or prefilled before, and marks them for review. A series the owner later sets
   /// back to "Not set" is not prefilled again.
   func prefillClassifications(_ series: [CalendarSeries], calendarNames: [String: String]) {
-    var seen = Set(UserDefaults.standard.stringArray(forKey: Self.prefilledKey) ?? [])
+    var seen = Set(UserDefaults.app.stringArray(forKey: Self.prefilledKey) ?? [])
     var review = classificationsToReview
     let current = classifications
     let now = Date()
@@ -132,7 +132,7 @@ extension AppModel {
         review.insert(item.id)
       }
     }
-    UserDefaults.standard.set(seen.sorted(), forKey: Self.prefilledKey)
+    UserDefaults.app.set(seen.sorted(), forKey: Self.prefilledKey)
     setToReview(review)
     changed()
   }
@@ -141,7 +141,7 @@ extension AppModel {
   /// owner's Mac; then `defaults write dev.pvillega.taskpriority onboarding.sameDayPropagation
   /// -bool true` turns it on.
   static var sameDayPropagationEnabled: Bool {
-    UserDefaults.standard.bool(forKey: "onboarding.sameDayPropagation")
+    UserDefaults.app.bool(forKey: "onboarding.sameDayPropagation")
   }
 
   /// Asks Apple's on-device model whether unclassified all-day entries on the same day in other
@@ -256,10 +256,10 @@ extension AppModel {
               Project(name: name, areaID: areaID, share: 0.1), reminderListID: listID, at: now),
             at: now)
           if asNext { nextLists.insert(listID) }
-        case .someday: UserDefaults.standard.set(listID, forKey: "list.someday")
-        case .somedayProjects: UserDefaults.standard.set(listID, forKey: "list.somedayProjects")
-        case .waiting: UserDefaults.standard.set(listID, forKey: "list.waiting")
-        case .rituals: UserDefaults.standard.set(listID, forKey: "list.rituals")
+        case .someday: UserDefaults.app.set(listID, forKey: "list.someday")
+        case .somedayProjects: UserDefaults.app.set(listID, forKey: "list.somedayProjects")
+        case .waiting: UserDefaults.app.set(listID, forKey: "list.waiting")
+        case .rituals: UserDefaults.app.set(listID, forKey: "list.rituals")
         }
       }
       let report = try await sync.syncNow(now: now, importAsNext: nextLists)
@@ -287,8 +287,8 @@ extension AppModel {
       try store.save(project, at: now)
     case .someday, .somedayProjects, .waiting, .rituals:
       let key = Self.listKeys[role]!
-      if UserDefaults.standard.string(forKey: key) == listID {
-        UserDefaults.standard.removeObject(forKey: key)
+      if UserDefaults.app.string(forKey: key) == listID {
+        UserDefaults.app.removeObject(forKey: key)
       }
     case .splitLater, .newProject: break
     }

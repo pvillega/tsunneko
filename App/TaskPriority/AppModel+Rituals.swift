@@ -32,7 +32,7 @@ extension AppModel {
       settings.rituals.first { $0.kind == kind }?.lastTrigger(before: now, calendar: .current)
       ?? now
     perform { try store.logRitual(kind, trigger: trigger, outcome: outcome, at: now) }
-    if let listID = UserDefaults.standard.string(forKey: "list.rituals") {
+    if let listID = UserDefaults.app.string(forKey: "list.rituals") {
       let title = Self.ritualTitles[kind]!
       Task {
         let open = await bridge.reminderEntries(listIDs: [listID])
@@ -52,11 +52,11 @@ extension AppModel {
   func createRitualReminders() {
     perform {
       let listID: String
-      if let existing = UserDefaults.standard.string(forKey: "list.rituals") {
+      if let existing = UserDefaults.app.string(forKey: "list.rituals") {
         listID = existing
       } else {
         listID = try bridge.createList(title: "Rituals")
-        UserDefaults.standard.set(listID, forKey: "list.rituals")
+        UserDefaults.app.set(listID, forKey: "list.rituals")
       }
       for ritual in settings.rituals {
         try bridge.createRecurringReminder(

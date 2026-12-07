@@ -242,10 +242,10 @@ struct ListsSettings: View {
             selection: Binding(
               get: {
                 _ = revision
-                return UserDefaults.standard.string(forKey: entry.key)
+                return UserDefaults.app.string(forKey: entry.key)
               },
               set: {
-                UserDefaults.standard.set($0, forKey: entry.key)
+                UserDefaults.app.set($0, forKey: entry.key)
                 revision += 1
               })
           ) {
