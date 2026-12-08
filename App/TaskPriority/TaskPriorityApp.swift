@@ -7,7 +7,7 @@ struct TaskPriorityApp: App {
   @State private var model = AppModel()
 
   var body: some Scene {
-    MenuBarExtra("task-priority", systemImage: "checklist") {
+    MenuBarExtra("task-priority", image: "MenuBarIcon") {
       MenuContent(model: model)
     }
     .menuBarExtraStyle(.window)
