@@ -174,4 +174,48 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     #expect(try bridge.restoreMissing(from: snapshot).restored.isEmpty)
     #expect(bridge.current.reminders.filter { $0.title == "Buy printer ink" }.count == 1)
   }
+
+  @Test func restoreKeepsRepeatRules() async throws {
+    let bridge = try open()
+    defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+    var snapshot = await bridge.snapshot(reason: "test", at: now)
+    let home = try #require(snapshot.lists.firstIndex { $0.identifier == "list-home" })
+    let due = ["year": 2026, "month": 12, "day": 8, "hour": 9]
+    snapshot.lists[home].reminders += [
+      .init(
+        identifier: "gone-tuesday", title: "Pay rent", dueDateComponents: due,
+        recurrenceRules: ["EKRecurrenceRule <0x791ec34180> RRULE FREQ=MONTHLY;INTERVAL=1;BYDAY=2TU"]
+      ),
+      .init(identifier: "gone-undated", title: "Stretch", recurrenceRules: ["FREQ=DAILY"]),
+      .init(
+        identifier: "gone-hourly", title: "Drink water", dueDateComponents: due,
+        recurrenceRules: ["FREQ=HOURLY;INTERVAL=1"]),
+    ]
+    var data = bridge.current
+    let plants = try #require(data.reminders.first { $0.id == "rem-plants" })
+    data.reminders.removeAll { $0.id == "rem-plants" }
+    try bridge.replace(with: data)
+
+    let result = try bridge.restoreMissing(from: snapshot)
+    // EventKit refuses a repeating reminder without a due date, and has no hourly repeat.
+    #expect(result.recurrenceDropped == ["Stretch", "Drink water"])
+    func restored(_ id: String) throws -> FakeData.Reminder {
+      let newID = try #require(result.mapping[id])
+      return try #require(bridge.current.reminders.first { $0.id == newID })
+    }
+    #expect(try restored("gone-tuesday").recurrence == "FREQ=MONTHLY;INTERVAL=1;BYDAY=2TU")
+    #expect(try restored("gone-undated").recurrence == nil)
+    let restoredPlants = try restored("rem-plants")
+    #expect(
+      restoredPlants.recurrence.flatMap { RecurrenceRule($0) }
+        == RecurrenceRule("FREQ=WEEKLY;BYDAY=SU"))
+    #expect(restoredPlants.due == plants.due)
+    // The restored series still advances: Sunday 13 Dec moves to Sunday 20 Dec.
+    try bridge.setCompleted(id: restoredPlants.id, true)
+    #expect(
+      bridge.current.reminders.first { $0.id == restoredPlants.id }?.due
+        == ComponentsCoding.dictionary(
+          calendar.dateComponents([.year, .month, .day, .hour, .minute], from: at(2026, 12, 20, 9)))
+    )
+  }
 }

@@ -359,7 +359,7 @@ struct SnapshotSettings: View {
         }
         if files.isEmpty { Text("No snapshots yet.").foregroundStyle(.secondary) }
         Text(
-          "Restoring recreates reminders that were deleted since the snapshot. Existing reminders are not touched. Repeat rules cannot be restored."
+          "Restoring recreates reminders that were deleted since the snapshot. Existing reminders are not touched."
         )
         .font(.caption).foregroundStyle(.secondary)
       }
@@ -411,7 +411,7 @@ struct RestoreSummaryView: View {
         }
         if !summary.recurrenceDropped.isEmpty {
           Text(
-            "Repeat rules not restored for: \(summary.recurrenceDropped.joined(separator: ", "))."
+            "Repeat rules not restored (unreadable rule or no due date) for: \(summary.recurrenceDropped.joined(separator: ", "))."
           )
           .font(.caption).foregroundStyle(.orange)
         }
