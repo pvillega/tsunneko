@@ -147,14 +147,22 @@ struct ClarifyForm: View {
           .pickerStyle(.radioGroup)
           .labelsHidden()
         }
-        Toggle("Real deadline (rare)", isOn: $hasDeadline)
-        if hasDeadline {
-          DatePicker("", selection: $deadline, displayedComponents: .date).labelsHidden()
-        }
         TextField("Estimate in minutes: min-likely-max, e.g. 15-30-60", text: $estimate)
           .textFieldStyle(.roundedBorder)
         if !estimateNote.isEmpty {
           Text(estimateNote).font(.caption).foregroundStyle(.secondary)
+        }
+        // Secondary on purpose: a date on a reminder means "not before"; real deadlines are rare.
+        Toggle("Real deadline (rare)", isOn: $hasDeadline)
+          .controlSize(.small)
+          .foregroundStyle(.secondary)
+        if hasDeadline {
+          DatePicker("", selection: $deadline, displayedComponents: .date)
+            .labelsHidden()
+            .controlSize(.small)
+          Text("Only for a date it truly must be done by.")
+            .font(.caption)
+            .foregroundStyle(.secondary)
         }
       }
       HStack {
@@ -187,10 +195,9 @@ struct ClarifyForm: View {
     title = record.title
     areaID = record.areaId
     projectID = record.projectId
-    if let date = record.deferUntil {
-      hasDefer = true
-      deferUntil = date
-    }
+    // A date on the item's reminder means "available from", so Not before starts there.
+    deferUntil = record.deferUntil ?? record.reminderDue ?? Date()
+    hasDefer = record.deferUntil != nil
     if let date = record.time {
       hasTime = true
       time = date

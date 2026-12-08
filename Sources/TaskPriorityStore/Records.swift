@@ -107,7 +107,8 @@ public struct TaskRecord: Codable, Hashable, Sendable, FetchableRecord, Persista
   public var resumeNote: String?
   /// Another task this one probably duplicates, from the capture-time check (R4-Q3).
   public var possibleDuplicateOf: UUID?
-  /// The last due date seen in Reminders, as a time or deadline, so reconcile applies only changes.
+  /// The last due date seen in Reminders, as a time or Not before date, so reconcile applies only
+  /// changes.
   public var reminderDue: Date?
   public var orphanedAt: Date?
   public var createdAt: Date

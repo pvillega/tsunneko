@@ -15,12 +15,13 @@ public struct ReminderEntry: Hashable, Sendable {
   public enum Due: Hashable, Sendable {
     /// A due date with a time: the task's time (a cue unless it is already an appointment).
     case time(Date)
-    /// A due date without a time: a deadline at the end of that day, as capture does for "due".
-    case deadline(Date)
+    /// A due date without a time: the task's Not before, from the start of that day. It means
+    /// "available from", never a deadline; real deadlines come only from "due" at capture or clarify.
+    case day(Date)
 
     public var date: Date {
       switch self {
-      case .time(let date), .deadline(let date): date
+      case .time(let date), .day(let date): date
       }
     }
   }
@@ -69,9 +70,13 @@ extension Store {
   /// - Completed in Reminders: the task becomes done. Un-completed: it becomes a next action again.
   ///   A completed occurrence of a recurring reminder arrives as a new completed reminder; it is not
   ///   imported, because its series keeps the original identifier (M0 spike 2).
-  /// - A due date set or changed in Reminders sets the task's time or deadline. It applies only when
-  ///   it differs from the last one seen, so dates set in task-priority (which are not written to
-  ///   Reminders) survive later passes. Removing it in Reminders clears only the value it had set.
+  /// - A due date set or changed in Reminders sets the task's time, or its Not before date when it
+  ///   has no time. It applies only when it differs from the last one seen, so dates set in
+  ///   task-priority (which are not written to Reminders) survive later passes. Removing it in
+  ///   Reminders clears only the value it had set.
+  /// - A recurring reminder is a routine: Done completes it, Reminders moves it to its next date
+  ///   under the same identifier, and this pass reopens the task with that date, so it hides
+  ///   until then.
   /// - Missing from Reminders: the row is flagged orphaned, never deleted. It clears if the reminder returns.
   /// - An open reminder unknown to SQLite in a list with a role is imported: into the inbox,
   ///   or as someday or waiting-for for those lists. The Rituals list is never imported.
@@ -166,11 +171,13 @@ extension Store {
     guard due?.date != task.reminderDue else { return }
     if let old = task.reminderDue {
       if task.time == old { task.time = nil }
+      if task.deferUntil == old { task.deferUntil = nil }
+      // Date-only reminders used to set a deadline at the end of the day; drop the ones they set.
       if task.deadline == old { task.deadline = nil }
     }
     switch due {
     case .time(let date): task.time = date
-    case .deadline(let date): task.deadline = date
+    case .day(let date): task.deferUntil = date
     case nil: break
     }
     task.reminderDue = due?.date

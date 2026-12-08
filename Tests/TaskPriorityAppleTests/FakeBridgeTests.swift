@@ -91,6 +91,45 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     #expect(!entries.contains { $0.title == "Lost" })
   }
 
+  @Test func doneRoutineHidesUntilItsNextDateThenComesBack() async throws {
+    let bridge = try open()
+    defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+    var data = bridge.current
+    data.reminders.append(
+      .init(
+        id: "rem-recycling", listID: "list-home", title: "Take out the recycling",
+        due: ["year": 2026, "month": 12, "day": 7], recurrence: "FREQ=WEEKLY;BYDAY=MO"))
+    try bridge.replace(with: data)
+    let store = try Store.inMemory()
+    let home = Area(name: "Home", kind: .personal, weeklyHours: 10)
+    try store.save(AreaRecord(home, reminderListID: "list-home", at: now), at: now)
+    let sync = SyncService(
+      bridge: bridge, store: store,
+      snapshots: SnapshotStore(directory: file.deletingLastPathComponent()))
+    let service = TaskService(store: store, reminders: bridge, specialLists: { .init() })
+    func eligible(at date: Date) throws -> Bool {
+      let task = try #require(try store.task(reminderID: "rem-recycling"))
+      let context = try store.engineContext(
+        now: date, calendar: calendar, workHours: [], events: [])
+      return context.isEligibleNow(try #require(task.item))
+    }
+
+    try await sync.syncNow(now: now, importAsNext: ["list-home"])
+    let routine = try #require(try store.task(reminderID: "rem-recycling"))
+    #expect(routine.status == .next && routine.deferUntil == at(2026, 12, 7))
+    #expect(try eligible(at: now))
+
+    try service.complete(routine.id, now: now)
+    try await sync.syncNow(now: now)
+    let next = try #require(try store.task(reminderID: "rem-recycling"))
+    #expect(next.status == .next && next.deferUntil == at(2026, 12, 14) && next.deadline == nil)
+    #expect(try !eligible(at: now))
+    #expect(try !eligible(at: at(2026, 12, 13, 23)))
+    #expect(try eligible(at: at(2026, 12, 14, 8)))
+    // The completed copy Reminders leaves behind is not imported as another task.
+    #expect(try store.tasks().filter { $0.title == "Take out the recycling" }.count == 1)
+  }
+
   @Test func restoreRecreatesMissingRemindersOnce() async throws {
     let bridge = try open()
     defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }

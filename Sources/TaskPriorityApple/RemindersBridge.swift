@@ -114,14 +114,13 @@ enum ComponentsCoding {
   }
 
   /// A reminder's due date as task-priority reads it: with a time it is the task's time,
-  /// without one it is a deadline at the end of that day.
+  /// without one the task's Not before date, from the start of that day.
   static func due(_ components: DateComponents?, calendar: Calendar = .current)
     -> ReminderEntry.Due?
   {
     guard let components, let date = calendar.date(from: components) else { return nil }
     if components.hour != nil { return .time(date) }
-    let nextDay = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: date))!
-    return .deadline(nextDay.addingTimeInterval(-1))
+    return .day(calendar.startOfDay(for: date))
   }
 }
 

@@ -186,7 +186,7 @@ extension HelpTopic {
         "Click **Clarify** on an item, or **Clarify first item**. Write the next action starting with a verb, then answer *Is it actionable?*:"
       ),
       .bullets([
-        "**Next action**: choose an area and, if it belongs to one, a project (or *Single action*). Optional: **Not before** (hidden until that day), **At a time of day** as a *cue* or an *appointment*, **Real deadline (rare)**, and an estimate in minutes written as min-likely-max, such as `15-30-60`.",
+        "**Next action**: choose an area and, if it belongs to one, a project (or *Single action*). Optional: **Not before** (hidden until that day; when the item's reminder has a date, it starts on that date), **At a time of day** as a *cue* or an *appointment*, an estimate in minutes written as min-likely-max, such as `15-30-60`, and, below it, **Real deadline (rare)**. A task can have both a Not before date and a deadline.",
         "**Waiting for**: say who you are waiting for. The reminder goes to your Waiting For list, with the project name in its notes.",
         "**Someday**: the reminder goes to your Someday / Maybe list.",
         "**Done (< 2 min)**: if it takes less than two minutes, do it now and record it as done.",
@@ -286,7 +286,8 @@ extension HelpTopic {
       .bullets([
         "Only lists with a role are read. Other lists are left alone.",
         "New reminders in those lists arrive in the inbox. Edits and completions are picked up.",
-        "A due date set in Reminders is read: with a time it becomes the task's time, without one a deadline at the end of that day.",
+        "A date set on a reminder in Reminders is read as “available from”: with a time it becomes the task's time, without one its Not before date. It never becomes a deadline; real deadlines come only from `due` when you capture or **Real deadline (rare)** when you clarify.",
+        "A repeating reminder is a routine: it is hidden until its date, then competes like any task. **Done** completes it, Reminders moves it to its next date, and the next sync hides it again until then. The repeat itself is set in Reminders.",
         "Moving a reminder into the Someday or Waiting For list changes its status.",
         "A reminder deleted or moved to a list without a role is not deleted in task-priority: it is hidden and listed in the Weekly Review, where you can drop it.",
       ]),
@@ -369,11 +370,15 @@ extension HelpTopic {
       ),
       .term(
         "Not before",
-        "A date before which a task is hidden. It is not a deadline: the task can wait as long as it needs after that."
+        "A date before which a task is hidden. It is not a deadline: the task can wait as long as it needs after that. A date without a time on a reminder becomes its Not before."
       ),
       .term(
         "Real deadline",
-        "A date something truly must be done by. Use it rarely: fake deadlines make tasks look urgent when they are not."
+        "A date something truly must be done by. Use it rarely: fake deadlines make tasks look urgent when they are not. A task can have a deadline and a Not before date."
+      ),
+      .term(
+        "Routine",
+        "A repeating reminder. It is hidden until its date, then competes like any task; after **Done**, Reminders moves it to its next date and it hides until then."
       ),
       .term(
         "Cue",

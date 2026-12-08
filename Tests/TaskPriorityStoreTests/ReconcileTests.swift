@@ -166,41 +166,60 @@ extension ReconcileTests {
     appointment.timedKind = .appointment
     var planned = record("Budget", "R2")
     planned.deadline = appDeadline  // set in task-priority, never written to Reminders
-    let store = try seeded([appointment, planned])
+    // Read under the old rule, when a date without a time became a deadline at the end of the day.
+    var legacy = record("Renew passport", "R3")
+    let legacyDue = now.addingTimeInterval(86_400 * 4 - 1)
+    (legacy.deadline, legacy.reminderDue) = (legacyDue, legacyDue)
+    let store = try seeded([appointment, planned, legacy])
     let nine = now.addingTimeInterval(3_600)
     let friday = now.addingTimeInterval(86_400 * 2)
+    let thursday = now.addingTimeInterval(86_400 * 3)
 
     _ = try sync(
       store,
       [
         ReminderEntry(id: "R1", listID: "L-alpha", title: "Dentist", due: .time(nine)),
-        ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget"),
-        ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent", due: .deadline(friday)),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget", due: .day(friday)),
+        ReminderEntry(id: "R3", listID: "L-alpha", title: "Renew passport", due: .day(thursday)),
+        ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent", due: .day(friday)),
       ])
     var dentist = try #require(try store.task(reminderID: "R1"))
     #expect(dentist.time == nine && dentist.timedKind == .appointment)
-    #expect(try store.task(reminderID: "R2")?.deadline == appDeadline)
-    #expect(try store.task(reminderID: "N1")?.deadline == friday)
+    // A date without a time means "not before", and sits beside a deadline set in the app.
+    let budget = try #require(try store.task(reminderID: "R2"))
+    #expect(budget.deferUntil == friday && budget.deadline == appDeadline)
+    let passport = try #require(try store.task(reminderID: "R3"))
+    #expect(passport.deferUntil == thursday && passport.deadline == nil)
+    let rent = try #require(try store.task(reminderID: "N1"))
+    #expect(rent.deferUntil == friday && rent.deadline == nil)
 
-    // Moved in task-priority: the unchanged Reminders date must not move it back.
+    // Moved in task-priority: the unchanged Reminders dates must not move them back.
     dentist.time = nine.addingTimeInterval(1_800)
     try store.save(dentist, at: now)
+    var movedRent = rent
+    movedRent.deferUntil = thursday
+    try store.save(movedRent, at: now)
     let unchanged = [
       ReminderEntry(id: "R1", listID: "L-alpha", title: "Dentist", due: .time(nine)),
-      ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget"),
-      ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent", due: .deadline(friday)),
+      ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget", due: .day(friday)),
+      ReminderEntry(id: "R3", listID: "L-alpha", title: "Renew passport", due: .day(thursday)),
+      ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent", due: .day(friday)),
     ]
     #expect(try sync(store, unchanged).isEmpty)
     #expect(try store.task(reminderID: "R1")?.time == nine.addingTimeInterval(1_800))
+    #expect(try store.task(reminderID: "N1")?.deferUntil == thursday)
 
-    // Date removed in Reminders: the deadline it set goes too.
+    // Date removed in Reminders: the Not before it set goes, the app's deadline stays.
     _ = try sync(
       store,
       [
         ReminderEntry(id: "R1", listID: "L-alpha", title: "Dentist", due: .time(nine)),
         ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget"),
+        ReminderEntry(id: "R3", listID: "L-alpha", title: "Renew passport", due: .day(thursday)),
         ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent"),
       ])
-    #expect(try store.task(reminderID: "N1")?.deadline == nil)
+    let cleared = try #require(try store.task(reminderID: "R2"))
+    #expect(cleared.deferUntil == nil && cleared.deadline == appDeadline)
+    #expect(try store.task(reminderID: "N1")?.deferUntil == thursday)
   }
 }
