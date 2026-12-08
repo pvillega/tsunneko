@@ -181,7 +181,7 @@ struct OnboardingView: View {
       }
     } else {
       Text(
-        "Goals say what your projects are for: outcomes you have committed to, this year, in the next two years or in the long term. If you already have one in mind, add it now and your projects can serve it. If not, continue; you can add goals later in the Goals tab (⌘4)."
+        "Goals say what your projects are for: outcomes you have committed to, this year, in the next two years or in the long term. If you already have one in mind, add it now and your projects can serve it. If not, continue; you can add goals later in the Goals tab of the main window, opened from the window button at the bottom of the menu."
       )
       .foregroundStyle(.secondary)
       .fixedSize(horizontal: false, vertical: true)

@@ -42,6 +42,7 @@ struct GeneralSettings: View {
   @Bindable var model: AppModel
   @AppStorage(MenuBarCountdown.enabledKey, store: .app) private var countdown = false
   @AppStorage(MenuBarCountdown.leadKey, store: .app) private var countdownLead = 60
+  @AppStorage(MenuBarTitle.enabledKey, store: .app) private var nowTitle = true
 
   var body: some View {
     Form {
@@ -56,6 +57,12 @@ struct GeneralSettings: View {
           ForEach(MenuBarCountdown.leads, id: \.self) { Text("\($0) min before").tag($0) }
         }
         .disabled(!countdown)
+        Toggle(isOn: $nowTitle) {
+          Text("Show the Now task in the menu bar")
+          Text(
+            "Next to the icon: the task Now shows, or the commitment that takes over. A long title rotates through its parts."
+          )
+        }
       }
       Section("Work hours") {
         HStack {

@@ -170,32 +170,7 @@ struct WeeklyReviewView: View {
   }
 
   @ViewBuilder var creative: some View {
-    RitualSection("Someday projects", systemImage: "folder") {
-      let projects = model.projects.filter { $0.status == .someday }
-      if projects.isEmpty { Text("None.").foregroundStyle(.secondary) }
-      ForEach(projects, id: \.id) { project in
-        RitualRow(title: Text(project.name)) {
-          AreaTile(model: model, areaID: project.areaId)
-        } trailing: {
-          Button("Activate") {
-            var copy = project
-            copy.status = .active
-            model.saveProject(copy)
-          }
-        }
-      }
-    }
-    RitualSection("Someday / Maybe", systemImage: "sparkle") {
-      if model.someday.isEmpty { Text("Nothing.").foregroundStyle(.secondary) }
-      ForEach(model.someday, id: \.id) { item in
-        RitualRow(title: Text(item.title)) {
-          TaskIcon(systemName: "lightbulb", color: .yellow)
-        } trailing: {
-          Button("Make it a next action") { model.setStatus(item.id, .next) }
-            .disabled(item.areaId == nil)
-        }
-      }
-    }
+    SomedayLists(model: model)
     Label(
       "Anything new? Capture it from the menu; it lands in the inbox.", systemImage: "plus.circle"
     )

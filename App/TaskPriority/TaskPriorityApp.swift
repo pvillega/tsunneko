@@ -25,8 +25,8 @@ struct TaskPriorityApp: App {
       OnboardingView(model: model)
     }
     .windowResizability(.contentSize)
-    Window("Projects board", id: "board") {
-      BoardView(model: model)
+    Window("task-priority", id: "main") {
+      MainWindow(model: model)
     }
     Window("task-priority Help", id: "help") {
       HelpView(selection: $helpTopic)
@@ -38,7 +38,6 @@ enum Pane: String, CaseIterable, Identifiable {
   case now = "Now"
   case today = "Today"
   case inbox = "Inbox"
-  case goals = "Goals"
   var id: String { rawValue }
 }
 
@@ -108,7 +107,7 @@ struct MenuContent: View {
       .labelsHidden()
       .frame(maxWidth: .infinity)
       .background {
-        // ⌘1 to ⌘4 switch panes.
+        // ⌘1 to ⌘3 switch panes.
         ForEach(Array(Pane.allCases.enumerated()), id: \.offset) { index, item in
           Button("") { pane = item }
             .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
@@ -120,7 +119,6 @@ struct MenuContent: View {
         case .now: NowPane(model: model)
         case .today: TodayPane(model: model)
         case .inbox: InboxPane(model: model)
-        case .goals: GoalsPane(model: model)
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -138,21 +136,13 @@ struct MenuContent: View {
         }
         .buttonStyle(.borderless)
         .help("Sync now")
-        Menu {
-          Button("Projects board") { show("board") }
-          Button("Set up (onboarding)") { show("onboarding") }
-          ForEach(AppModel.ritualKinds, id: \.self) { kind in
-            Button(AppModel.ritualTitles[kind]!) {
-              model.activeRitual = kind
-              show("ritual")
-            }
-          }
+        Button {
+          show("main")
         } label: {
-          Image(systemName: "rectangle.3.group").frame(width: 26, height: 26)
+          Image(systemName: "macwindow").frame(width: 26, height: 26).contentShape(.circle)
         }
-        .menuStyle(.borderlessButton)
-        .fixedSize()
-        .help("Board and rituals")
+        .buttonStyle(.borderless)
+        .help("Open the main window")
         Menu {
           Button("Tutorial for newcomers") { showHelp(.tutorial) }
           Button("Guide") { showHelp(.menu) }
@@ -184,7 +174,7 @@ struct MenuContent: View {
       .padding(.leading, 6)
     }
     .padding(12)
-    .frame(width: 400)
+    .frame(width: 480)
   }
 
   func showHelp(_ topic: HelpTopic.ID) {
