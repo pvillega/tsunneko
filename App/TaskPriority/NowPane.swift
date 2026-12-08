@@ -1,17 +1,25 @@
 import SwiftUI
 import TaskPriorityCore
 
-/// The main view: exactly one thing to do (C2), or the commitment that takes over (C3).
+/// The main view: exactly one thing to do (C2), or the commitment that takes over (C3),
+/// shown against today's day strip.
 struct NowPane: View {
   let model: AppModel
 
   var body: some View {
-    TimelineView(.everyMinute) { timeline in
-      if let view = model.nowView(at: timeline.date) {
+    TimelineView(.everyMinute) { context in
+      if let view = model.nowView(at: context.date) {
+        let timeline = model.timeline(at: context.date)
         VStack(alignment: .leading, spacing: 10) {
+          if let timeline {
+            DayStrip(timeline: timeline, pickMinutes: pickMinutes(view.decision))
+          }
           if !view.allDay.isEmpty { AllDayStrip(model: model, events: view.allDay) }
           if !view.missed.isEmpty { MissedList(model: model, tasks: view.missed) }
-          DecisionCard(model: model, decision: view.decision, now: timeline.date)
+          DecisionCard(model: model, decision: view.decision, timeline: timeline, now: context.date)
+          if case .task = view.decision, let next = timeline?.next {
+            NextCommitmentRow(block: next, now: context.date)
+          }
           if let waiting = view.waiting.first { WaitingLine(model: model, project: waiting) }
         }
       } else {
@@ -19,11 +27,17 @@ struct NowPane: View {
       }
     }
   }
+
+  func pickMinutes(_ decision: NowDecision) -> Int? {
+    if case .task(let pick) = decision { return pick.task.estimate?.likely }
+    return nil
+  }
 }
 
 struct DecisionCard: View {
   let model: AppModel
   let decision: NowDecision
+  let timeline: DayTimeline?
   let now: Date
 
   var body: some View {
@@ -31,10 +45,11 @@ struct DecisionCard: View {
     case .commitment(let commitment):
       CommitmentCard(model: model, commitment: commitment, now: now)
     case .task(let pick):
-      TaskCard(model: model, pick: pick)
+      TaskCard(model: model, pick: pick, timeline: timeline)
     case .nothing:
       VStack(alignment: .leading, spacing: 4) {
-        Text("Nothing to do right now").font(.title3.weight(.semibold))
+        Label("Nothing to do right now", systemImage: "cup.and.saucer.fill")
+          .font(.title3.weight(.semibold))
         Text("No next action is available. Clarify the inbox or enjoy the break.")
           .font(.callout).foregroundStyle(.secondary)
           .fixedSize(horizontal: false, vertical: true)
@@ -47,25 +62,50 @@ struct DecisionCard: View {
 struct TaskCard: View {
   let model: AppModel
   let pick: Pick
+  let timeline: DayTimeline?
   @State private var note = ""
   @State private var showingSnooze = false
 
   var body: some View {
     let record = model.record(pick.task.id)
-    VStack(alignment: .leading, spacing: 8) {
-      Text("Do this next").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-        .textCase(.uppercase)
-      Text(pick.task.title).font(.title3.weight(.semibold)).fixedSize(
-        horizontal: false, vertical: true)
-      Text(why).font(.caption).foregroundStyle(.secondary)
-      if let resume = record?.resumeNote {
-        Label(resume, systemImage: "bookmark").font(.caption)
-      }
+    let free = timeline?.minutesUntilTakeover
+    VStack(alignment: .leading, spacing: 10) {
       HStack {
-        Button("Done") { model.complete(pick.task.id) }
-          .buttonStyle(.borderedProminent)
-          .keyboardShortcut(.return, modifiers: .command)
+        Label("Do this next", systemImage: "scope")
+          .font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
+        Spacer()
+        if let free {
+          HStack(alignment: .firstTextBaseline, spacing: 3) {
+            Text("\(free)").font(.number(15))
+            Text("min free").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+          }
+        }
+      }
+      Text(pick.task.title)
+        .font(.title2.weight(.semibold))
+        .fixedSize(horizontal: false, vertical: true)
+      HStack(spacing: 6) {
+        if let place { Chip(text: place.name, systemImage: place.symbol, tint: place.tint) }
+        Chip(text: why, systemImage: nil, tint: .secondary)
+      }
+      if let resume = record?.resumeNote {
+        Label(resume, systemImage: "bookmark.fill").font(.caption).foregroundStyle(.secondary)
+      }
+      if let estimate = pick.task.estimate {
+        FitBar(estimate: estimate, minutesFree: free, wallLabel: wallLabel)
+      }
+      HStack(spacing: 8) {
+        Button {
+          model.complete(pick.task.id)
+        } label: {
+          Label("Done", systemImage: "checkmark").fontWeight(.semibold)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .keyboardShortcut(.return, modifiers: .command)
         Button("Snooze…") { showingSnooze = true }
+          .buttonStyle(.bordered)
+          .buttonBorderShape(.capsule)
           .popover(isPresented: $showingSnooze, arrowEdge: .bottom) {
             SnoozePopover(note: $note) { preset in
               model.snooze(pick.task.id, preset, note: note)
@@ -73,30 +113,67 @@ struct TaskCard: View {
               note = ""
             }
           }
-        Menu("Status") {
+        Menu {
           Button("Waiting for") { model.setStatus(pick.task.id, .waiting) }
           Button("Someday") { model.setStatus(pick.task.id, .someday) }
           Button("Back to inbox") { model.setStatus(pick.task.id, .inbox) }
           Divider()
-          Button("Drop") { model.setStatus(pick.task.id, .dropped) }
+          Button("Drop", role: .destructive) { model.setStatus(pick.task.id, .dropped) }
+        } label: {
+          Image(systemName: "ellipsis")
         }
+        .menuStyle(.button)
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.circle)
+        .menuIndicator(.hidden)
         .fixedSize()
+        .help("Change status")
       }
+      .controlSize(.large)
     }
     .card()
   }
 
-  var why: String {
-    let project = model.projects.first { $0.id == pick.task.projectID }?.name
-    let area = model.areas.first { $0.id == pick.task.areaID }?.name ?? ""
-    let place = project.map { "\($0) · \(area)" } ?? area
-    switch pick.reason {
-    case .cueDue: return "\(place). Its time has come."
-    case .starving(_, let days?): return "\(place). Untouched for \(days) working days."
-    case .starving(_, nil): return "\(place). Behind its share of your week."
-    case .planOrder(let workHours):
-      return "\(place). First in your plan\(workHours ? " during work hours" : "")."
+  var wallLabel: String? {
+    guard let next = timeline?.next else { return nil }
+    return "\(next.start.formatted(date: .omitted, time: .shortened)) \(next.commitment.title)"
+  }
+
+  /// The project, or the area for single actions.
+  var place: (name: String, symbol: String, tint: Color)? {
+    let area = model.areas.first { $0.id == pick.task.areaID }
+    let kind = area?.area.kind ?? .personal
+    if let project = model.projects.first(where: { $0.id == pick.task.projectID }) {
+      return (project.name, kind.symbol, kind.tint)
     }
+    return area.map { ($0.name, kind.symbol, kind.tint) }
+  }
+
+  var why: String {
+    switch pick.reason {
+    case .cueDue: "Its time has come"
+    case .starving(_, let days?): "Untouched \(days) working days"
+    case .starving(_, nil): "Behind its share"
+    case .planOrder(let workHours): workHours ? "First in your work plan" : "First in your plan"
+    }
+  }
+}
+
+struct Chip: View {
+  let text: String
+  let systemImage: String?
+  let tint: Color
+
+  var body: some View {
+    HStack(spacing: 4) {
+      if let systemImage { Image(systemName: systemImage) }
+      Text(text).lineLimit(1)
+    }
+    .font(.caption.weight(.medium))
+    .foregroundStyle(tint)
+    .padding(.horizontal, 8)
+    .frame(height: 22)
+    .background(tint.opacity(0.12), in: Capsule())
   }
 }
 
@@ -106,13 +183,14 @@ struct SnoozePopover: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("Where were you? (optional)").font(.caption)
+      Text("Where were you? (optional)").font(.caption).foregroundStyle(.secondary)
       TextField("Ready-to-resume note", text: $note).frame(width: 220)
+        .textFieldStyle(.roundedBorder)
       ForEach(SnoozePreset.allCases, id: \.self) { preset in
         Button(label(preset)) { choose(preset) }.buttonStyle(.link)
       }
     }
-    .padding(12)
+    .padding(14)
   }
 
   func label(_ preset: SnoozePreset) -> String {
@@ -125,25 +203,34 @@ struct SnoozePopover: View {
   }
 }
 
+/// The commitment that has taken over the Now view.
 struct CommitmentCard: View {
   let model: AppModel
   let commitment: Commitment
   let now: Date
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 6) {
-      Text(label).font(.caption.weight(.semibold)).foregroundStyle(.orange).textCase(.uppercase)
-      Text(commitment.title).font(.title3.weight(.semibold))
-      Text(detail).font(.caption).foregroundStyle(.secondary)
+    VStack(alignment: .leading, spacing: 10) {
       HStack {
+        Label(label, systemImage: "calendar").font(.caption.weight(.semibold))
+          .foregroundStyle(.orange)
+        Spacer()
+        if start > now { BigNumber(minutes: Int(start.timeIntervalSince(now) / 60), size: 20) }
+      }
+      Text(commitment.title).font(.title2.weight(.semibold))
+        .fixedSize(horizontal: false, vertical: true)
+      Text(detail).font(.callout).foregroundStyle(.secondary)
+      HStack(spacing: 8) {
         switch commitment {
         case .event(let event):
           Button("Done") { model.mark(event, .done) }.buttonStyle(.borderedProminent)
-          Button("Skip") { model.mark(event, .skipped) }
+          Button("Skip") { model.mark(event, .skipped) }.buttonStyle(.bordered)
         case .appointment(let task):
           Button("Done") { model.complete(task.id) }.buttonStyle(.borderedProminent)
         }
       }
+      .buttonBorderShape(.capsule)
+      .controlSize(.large)
     }
     .card(tint: .orange)
   }
@@ -168,23 +255,49 @@ struct CommitmentCard: View {
   }
 }
 
+/// The next commitment under the pick, with a big countdown.
+struct NextCommitmentRow: View {
+  let block: DayTimeline.Block
+  let now: Date
+
+  var body: some View {
+    HStack(spacing: 10) {
+      SymbolTile(systemName: "calendar", color: .orange)
+      VStack(alignment: .leading, spacing: 1) {
+        Text(block.commitment.title).fontWeight(.semibold).lineLimit(1)
+        Text(
+          "\(block.start.formatted(date: .omitted, time: .shortened))–\(block.end.formatted(date: .omitted, time: .shortened))"
+        )
+        .font(.number(11, weight: .semibold)).foregroundStyle(.secondary)
+      }
+      Spacer()
+      BigNumber(minutes: max(0, Int(block.start.timeIntervalSince(now) / 60)))
+    }
+    .padding(10)
+    .group()
+  }
+}
+
 struct AllDayStrip: View {
   let model: AppModel
   let events: [CalendarEvent]
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 4) {
+    VStack(spacing: 0) {
       ForEach(events, id: \.key) { event in
-        HStack {
-          Image(systemName: "calendar").foregroundStyle(.secondary)
+        HStack(spacing: 8) {
+          Image(systemName: "sun.max.fill").foregroundStyle(.yellow)
           Text(event.title).lineLimit(1)
           Spacer()
-          Button("Done") { model.mark(event, .done) }.controlSize(.small)
-          Button("Skip") { model.mark(event, .skipped) }.controlSize(.small)
+          Button("Done") { model.mark(event, .done) }
+          Button("Skip") { model.mark(event, .skipped) }
         }
+        .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
         .font(.callout)
+        .padding(.horizontal, 10).frame(minHeight: 32)
       }
     }
+    .group()
   }
 }
 
@@ -194,10 +307,12 @@ struct MissedList: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
-      Text("Missed").font(.caption.weight(.semibold)).foregroundStyle(.red)
-      ForEach(tasks) { MissedRow(model: model, task: $0).font(.callout) }
+      GroupHeader(title: "Missed", systemImage: "exclamationmark.circle.fill", tint: .red)
+      VStack(spacing: 0) {
+        ForEach(tasks) { MissedRow(model: model, task: $0).padding(.horizontal, 10) }
+      }
+      .group()
     }
-    .controlSize(.small)
   }
 }
 
@@ -207,7 +322,7 @@ struct MissedRow: View {
   let task: TaskItem
 
   var body: some View {
-    HStack {
+    HStack(spacing: 8) {
       Text(task.title).lineLimit(1)
       Text(task.time?.formatted(date: .abbreviated, time: .shortened) ?? "")
         .font(.caption).foregroundStyle(.secondary)
@@ -215,6 +330,9 @@ struct MissedRow: View {
       Button("Done") { model.complete(task.id) }
       Button("Drop") { model.setStatus(task.id, .dropped) }
     }
+    .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+    .font(.callout)
+    .frame(minHeight: 32)
   }
 }
 
@@ -223,21 +341,17 @@ struct WaitingLine: View {
   let project: Project
 
   var body: some View {
-    HStack {
-      Image(systemName: "hourglass").foregroundStyle(.secondary)
-      Text("Behind: \(project.name)").font(.callout)
+    HStack(spacing: 10) {
+      SymbolTile(systemName: "hourglass", color: .green)
+      VStack(alignment: .leading, spacing: 1) {
+        Text("Behind: \(project.name)").fontWeight(.semibold).lineLimit(1)
+        Text("Behind its share this week").font(.caption).foregroundStyle(.secondary)
+      }
       Spacer()
-      Button("Swap to this project") { model.swap(to: project.id) }.controlSize(.small)
+      Button("Swap to this project") { model.swap(to: project.id) }
+        .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
     }
-  }
-}
-
-extension View {
-  func card(tint: Color = .accentColor) -> some View {
-    padding(12)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .background(tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-      .overlay(
-        RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(tint.opacity(0.2)))
+    .padding(10)
+    .group()
   }
 }

@@ -21,6 +21,9 @@ final class AppModel {
   var settings = AppSettings.load() {
     didSet { settings.save() }
   }
+  /// The current minute, for views that cannot host a `TimelineView`, such as the menu-bar label.
+  var clock = Date()
+  private var clockTimer: Timer?
   var lastSync: Date?
   var lastSyncSummary = "Not synced yet"
   var lastError: String?
@@ -50,6 +53,9 @@ final class AppModel {
       store: store, reminders: bridge, specialLists: { SpecialLists.ids() })
     sync.onSync = { [weak self] report in
       Task { @MainActor in self?.didSync(report) }
+    }
+    clockTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+      Task { @MainActor in self?.clock = Date() }
     }
     // Sync runs from launch, not only once the menu has been opened.
     Task { await self.start() }

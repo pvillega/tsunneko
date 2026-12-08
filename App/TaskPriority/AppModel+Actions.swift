@@ -25,6 +25,11 @@ extension AppModel {
     return try? engineContext(now: now).todayView(tasksPerProject: settings.tasksPerProjectInToday)
   }
 
+  func timeline(at now: Date) -> DayTimeline? {
+    _ = revision
+    return try? engineContext(now: now).dayTimeline()
+  }
+
   func record(_ id: UUID) -> TaskRecord? { try? store.task(id: id) }
 
   var inbox: [TaskRecord] {

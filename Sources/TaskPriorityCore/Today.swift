@@ -8,6 +8,8 @@ public struct TodayView: Hashable, Sendable {
     public var area: Area
     public var tasks: [TaskItem]
     public var isStarving: Bool
+    /// Minutes behind the project's share of the week so far; nil for single actions.
+    public var minutesBehindShare: Int? = nil
   }
 
   /// Timed commitments today, events and appointment reminders, in start order.
@@ -64,7 +66,8 @@ extension EngineContext {
       groups.append(
         .init(
           project: project, area: area, tasks: Array(next),
-          isStarving: starving.contains(project.id)))
+          isStarving: starving.contains(project.id),
+          minutesBehindShare: minutesBehindShare(project)))
     }
     groups.sort { lhs, rhs in
       let l = lhs.project!.share * lhs.area.weeklyHours

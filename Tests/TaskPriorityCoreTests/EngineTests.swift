@@ -359,6 +359,34 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(view.groups[3].tasks.map(\.title) == ["Book lunch"])
   }
 
+  @Test func timelineCountsFreeTimeAndTheNextTakeover() {
+    let now = Week.at(0, 10)
+    let events = [
+      event("Standup", start: Week.at(0, 9, 30), minutes: 30),
+      event("Review", start: Week.at(0, 11), minutes: 60, travel: 15),
+      event("Overlap", start: Week.at(0, 11, 30), minutes: 60),
+      event("Focus block", start: Week.at(0, 14), availability: .free),
+      event("Late call", start: Week.at(0, 17), minutes: 90),
+    ]
+    let alpha = f.task("Alpha 1", f.alpha)
+    let context = f.context(now: now, tasks: [alpha], events: events, minutes: [f.alpha.id: 30])
+    let timeline = context.dayTimeline()
+
+    #expect(
+      timeline.blocks.map(\.commitment.title) == ["Standup", "Review", "Overlap", "Late call"])
+    // Work hours 9:00 to 17:00, widened to 19:00 by the call that ends at 18:30.
+    #expect(timeline.range == DateInterval(start: Week.at(0, 9), end: Week.at(0, 19)))
+    // 30 + 90 (11:00 to 12:30, overlap counted once) + 90; the free event is not busy.
+    #expect(timeline.busyMinutes == 210)
+    // 10:00 to 19:00 is 540 minutes, minus 90 and 90 still to come.
+    #expect(timeline.freeMinutesLeft == 360)
+    // The review takes over at 10:35: 15 min travel plus the 10 min buffer.
+    #expect(timeline.next?.commitment.title == "Review")
+    #expect(timeline.minutesUntilTakeover == 35)
+    // Alpha's share is 0.6 of 40 h; 10 of the week's 168 hours have passed: 85.7 expected, 30 worked.
+    #expect(context.todayView().groups.first?.minutesBehindShare == 56)
+  }
+
   @Test func projectWindowLaterTodayCountsButNotTomorrow() {
     let evening = Project(
       name: "Course", areaID: f.home.id, share: 0.3,

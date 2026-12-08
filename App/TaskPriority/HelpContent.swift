@@ -84,10 +84,10 @@ extension HelpTopic {
       ),
       .heading("4. Work from Now"),
       .text(
-        "The **Now** pane (⌘1) shows one task under “Do this next”, with a line saying why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. **Status** sends it to Waiting For, Someday or back to the inbox, or drops it."
+        "The **Now** pane (⌘1) shows one task under “Do this next”, with a line saying why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. The **…** button (Change status) sends it to Waiting For, Someday or back to the inbox, or drops it."
       ),
       .text(
-        "When a calendar event is about to start, it takes over the pane until it ends, so you leave in time. If a project has been left behind, a **Behind:** line names it, and **Swap to this project** makes its next task the pick."
+        "When a calendar event is about to start, it takes over the pane until it ends, so you leave in time. If a project has been left behind, a line says “Behind: *Project*”, and **Swap to this project** makes its next task the pick."
       ),
       .heading("5. Keep it current with rituals"),
       .bullets([
@@ -116,13 +116,16 @@ extension HelpTopic {
       ),
       .bullets([
         "**Banners** for setup and for rituals that are due, each with **Start** and, for rituals, **Skip**.",
-        "**Capture field**: type and press Return to add to the inbox. See *Inbox and Clarify* for what it understands.",
+        "**Capture field** (with the blue plus): type and press Return to add to the inbox. See *Inbox and Clarify* for what it understands.",
         "**Now**, **Today** and **Inbox** panes, also on ⌘1, ⌘2 and ⌘3. The Inbox tab shows how many items wait.",
         "Errors, if any, in red.",
-        "At the bottom: when it last synced and what changed, **Sync now**, the board and rituals button (Projects board, setup and the three rituals), the gear for Settings, and the power button to quit.",
+        "At the bottom: when it last synced and what changed, the circular-arrow button (**Sync now**), the board and rituals button (Projects board, setup and the three rituals), the gear for Settings, and the power button to quit.",
       ]),
       .text(
         "task-priority syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you click **Sync now**."
+      ),
+      .text(
+        "With **Show countdown in the menu bar** on (Settings › General › Menu bar), the menu-bar icon shows the minutes until your next commitment, such as “45m”, from the time you choose in **Start counting down**."
       ),
     ])
 
@@ -130,14 +133,15 @@ extension HelpTopic {
     id: .now, title: "Now: one thing to do", symbol: "scope",
     blocks: [
       .text(
-        "The Now pane shows exactly one thing: the task to do next, or the calendar commitment that is about to start. Above it you may see today's all-day events and missed appointments; below it, a Behind line."
+        "The Now pane shows exactly one thing: the task to do next, or the calendar commitment that is about to start. Above it you may see today's all-day events and missed appointments, and a day strip with a line for now. Below it, the next commitment with a countdown, and a line for a project that is behind."
       ),
       .heading("The task card"),
       .bullets([
-        "Under the title, a line says where the task belongs and why it was picked: its time has come, its project has been left behind, or it is first in your plan.",
+        "Around the title: **N min free** until your next commitment, a chip with its project, and a chip saying why it was picked: “Its time has come”, “Untouched N working days”, “Behind its share”, or “First in your work plan” (or your plan).",
+        "A bar shows the task's likely and maximum estimate against the time until the next commitment, so you see whether it fits.",
         "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
         "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
-        "**Status**: **Waiting for** moves it to your Waiting For list, **Someday** to your Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped.",
+        "**…** (Change status): **Waiting for** moves it to your Waiting For list, **Someday** to your Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped.",
       ]),
       .heading("How the pick is made"),
       .steps([
@@ -153,7 +157,8 @@ extension HelpTopic {
         "**Coming up / Happening now**: the commitment's start, and when to leave if it has a travel time. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
         "**All-day events** for today show as a strip with **Done** and **Skip**.",
         "**Missed**: appointments from earlier days that were not done. Mark them **Done** or **Drop** them; they never move to another day by themselves.",
-        "**Behind: project**: a project behind its share that the pick did not serve. **Swap to this project** makes its next task the first in your plan. It does not override the work-hours rule.",
+        "**Next commitment**: under the card, the next event or appointment with a big countdown.",
+        "**“Behind: *Project* · Behind its share this week”**: a project behind its share that the pick did not serve. **Swap to this project** makes its next task the first in your plan. It does not override the work-hours rule.",
         "“Nothing to do right now” means no next action is available: clarify the inbox or take the break.",
       ]),
     ])
@@ -204,9 +209,10 @@ extension HelpTopic {
         "Today shows the shape of the day, to spot work you can run in parallel. It does not choose for you; Now does."
       ),
       .bullets([
+        "Three tiles: **free today**, **in meetings** and **planned load** (planned work against free time, in percent). Then a day strip with a line for now.",
         "Today's all-day events, with **Done** and **Skip**.",
-        "**Calendar**: today's timed events and appointment reminders in order. Past ones are dimmed.",
-        "Then the next 3 tasks of each active project that can be done at some point today, projects with the most planned hours first, then each area's single actions. A **behind** tag marks a project that is being left behind.",
+        "**Calendar**: today's timed events and appointment reminders in order. Past ones are dimmed; the next one is highlighted with “in Xm”.",
+        "Then the next 3 tasks of each active project that can be done at some point today, projects with the most planned hours first, then each area's single actions. Each project header shows **on share**, or how far behind its share it is (such as “−1:30 behind”, in orange when it is being left behind). A project with no share figure shows **behind** when it is being left behind.",
         "The likely estimate shows next to a task; **Done** completes it.",
       ]),
     ])
@@ -224,7 +230,7 @@ extension HelpTopic {
       .bullets([
         "**Missed yesterday or earlier**: appointments not done. **Done** or **Drop**.",
         "**Today's calendar**.",
-        "**Order today's tasks**: warnings if you are over a limit, then the tasks available today and a short FVP comparison. The first task is marked; for each next one, answer whether you want to do it more than the marked one (**Yes, more**, Y, or **No**, N). **Use this order** saves it, and Now follows it.",
+        "**Order today's tasks**: warnings if you are over a limit, then the tasks available today and a short FVP comparison. The marked task sits in a row and the candidate in a card below it; answer whether you want to do the candidate more than the marked one (**Yes, more**, Y, or **No**, N). An “Order · x of n” bar shows progress and compares the ordered tasks with today's free time. **Use this order** saves it, and Now follows it.",
       ]),
       .heading("Shutdown"),
       .bullets([
@@ -261,7 +267,7 @@ extension HelpTopic {
     id: .settings, title: "Settings", symbol: "gearshape",
     blocks: [
       .bullets([
-        "**General**: work days (in the order your Mac starts the week) and hours; ritual times and the Weekly Review day; the Codex model for estimates and duplicates; **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
+        "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment); work days (in the order your Mac starts the week) and hours; ritual times and the Weekly Review day; the Codex model for estimates and duplicates; **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
         "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
         "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**.",
         "**Limits**: how many missions per area, active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",

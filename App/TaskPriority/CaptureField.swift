@@ -10,17 +10,25 @@ struct CaptureField: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
-      TextField(
-        "Capture… (try \"Call Ana friday 10am #project @area\")", text: $text, axis: .vertical
-      )
-      .textFieldStyle(.roundedBorder)
-      .lineLimit(1...6)
-      .focused($focused)
-      .onSubmit(add)
+      HStack(alignment: .firstTextBaseline, spacing: 8) {
+        Image(systemName: "plus.circle.fill")
+          .font(.system(size: 18)).foregroundStyle(.white, Color.accentColor)
+          .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
+        TextField(
+          "Capture… (try \"Call Ana friday 10am #project @area\")", text: $text, axis: .vertical
+        )
+        .textFieldStyle(.plain)
+        .lineLimit(1...6)
+        .focused($focused)
+        .onSubmit(add)
+      }
+      .padding(.horizontal, 9).padding(.vertical, 8)
+      .group(radius: 16)
       if !previews.isEmpty {
         VStack(alignment: .leading, spacing: 2) {
           ForEach(Array(previews.enumerated()), id: \.offset) { _, parse in
             Text(describe(parse)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+              .padding(.leading, 12)
           }
         }
       }

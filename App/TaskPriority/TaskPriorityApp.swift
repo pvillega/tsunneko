@@ -8,8 +8,10 @@ struct TaskPriorityApp: App {
   @State private var helpTopic: HelpTopic.ID? = .tutorial
 
   var body: some Scene {
-    MenuBarExtra("task-priority", image: "MenuBarIcon") {
+    MenuBarExtra {
       MenuContent(model: model, helpTopic: $helpTopic)
+    } label: {
+      MenuBarLabel(model: model)
     }
     .menuBarExtraStyle(.window)
     Settings {
@@ -58,14 +60,15 @@ struct MenuContent: View {
         Divider()
       }
       if model.hasAccess && model.needsOnboarding {
-        HStack {
-          Image(systemName: "sparkles").foregroundStyle(.blue)
+        HStack(spacing: 10) {
+          SymbolTile(systemName: "sparkles", color: .blue)
           Text("Set up your areas, calendar and lists.").font(.callout)
           Spacer()
-          Button("Start") { show("onboarding") }.controlSize(.small)
+          Button("Start") { show("onboarding") }
+            .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.small)
         }
-        .padding(8)
-        .background(.blue.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+        .padding(10)
+        .group()
       }
       RitualBanners(model: model)
       CaptureField(model: model)
@@ -79,6 +82,7 @@ struct MenuContent: View {
       }
       .pickerStyle(.segmented)
       .labelsHidden()
+      .frame(maxWidth: .infinity)
       .background {
         // ⌘1 to ⌘3 switch panes.
         ForEach(Array(Pane.allCases.enumerated()), id: \.offset) { index, item in
@@ -98,11 +102,17 @@ struct MenuContent: View {
       if let error = model.lastError {
         Text(error).font(.caption).foregroundStyle(.red).lineLimit(3)
       }
-      Divider()
-      HStack(spacing: 8) {
+      HStack(spacing: 4) {
         Text(model.lastSyncSummary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         Spacer()
-        Button("Sync now") { model.syncNow() }.controlSize(.small)
+        Button {
+          model.syncNow()
+        } label: {
+          Label("Sync now", systemImage: "arrow.clockwise").labelStyle(.iconOnly)
+            .frame(width: 26, height: 26).contentShape(.circle)
+        }
+        .buttonStyle(.borderless)
+        .help("Sync now")
         Menu {
           Button("Projects board") { show("board") }
           Button("Set up (onboarding)") { show("onboarding") }
@@ -113,7 +123,7 @@ struct MenuContent: View {
             }
           }
         } label: {
-          Image(systemName: "rectangle.3.group")
+          Image(systemName: "rectangle.3.group").frame(width: 26, height: 26)
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
@@ -123,7 +133,7 @@ struct MenuContent: View {
           Button("Guide") { showHelp(.menu) }
           Button("Glossary") { showHelp(.glossary) }
         } label: {
-          Image(systemName: "questionmark.circle")
+          Image(systemName: "questionmark.circle").frame(width: 26, height: 26)
         }
         .menuStyle(.borderlessButton)
         .fixedSize()
@@ -133,18 +143,20 @@ struct MenuContent: View {
           openSettings()
           dismiss()
         } label: {
-          Image(systemName: "gearshape")
+          Image(systemName: "gearshape").frame(width: 26, height: 26).contentShape(.circle)
         }
         .buttonStyle(.borderless)
         .help("Settings")
         Button {
           NSApplication.shared.terminate(nil)
         } label: {
-          Image(systemName: "power")
+          Image(systemName: "power").frame(width: 26, height: 26).contentShape(.circle)
         }
         .buttonStyle(.borderless)
         .help("Quit")
       }
+      .foregroundStyle(.secondary)
+      .padding(.leading, 6)
     }
     .padding(12)
     .frame(width: 400)

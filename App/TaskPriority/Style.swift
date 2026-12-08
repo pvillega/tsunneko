@@ -1,0 +1,300 @@
+import SwiftUI
+import TaskPriorityCore
+
+/// The app's look: Glass components (system materials, capsule buttons, colour symbol tiles,
+/// the system accent) with time shown as bars and big rounded numbers.
+
+extension Font {
+  /// Big SF Rounded numbers for durations, countdowns and capacity.
+  static func number(_ size: CGFloat, weight: Font.Weight = .bold) -> Font {
+    .system(size: size, weight: weight, design: .rounded).monospacedDigit()
+  }
+}
+
+/// "42m" below an hour, "1:20h" from an hour.
+func compactDuration(_ minutes: Int) -> String {
+  minutes < 60 ? "\(minutes)m" : "\(minutes / 60):\(String(format: "%02d", minutes % 60))h"
+}
+
+/// "42 min" below an hour, "1 h 20 m" from an hour.
+func spokenDuration(_ minutes: Int) -> String {
+  minutes < 60 ? "\(minutes) min" : "\(minutes / 60) h \(String(format: "%02d", minutes % 60)) m"
+}
+
+extension View {
+  /// A raised card on the menu's glass. The tint washes in from the top-right corner.
+  func card(tint: Color = .accentColor, radius: CGFloat = 16) -> some View {
+    padding(14)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .background {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        shape.fill(Color(nsColor: .controlBackgroundColor).opacity(0.9))
+          .overlay(
+            shape.fill(
+              RadialGradient(
+                colors: [tint.opacity(0.12), .clear], center: .topTrailing, startRadius: 0,
+                endRadius: 260))
+          )
+          .shadow(color: .black.opacity(0.05), radius: 1, y: 1)
+          .shadow(color: tint.opacity(0.18), radius: 12, y: 6)
+      }
+  }
+
+  /// A quieter grouped surface for rows and lists, like an inset grouped form.
+  func group(radius: CGFloat = 14) -> some View {
+    background(
+      Color(nsColor: .controlBackgroundColor).opacity(0.55),
+      in: RoundedRectangle(cornerRadius: radius, style: .continuous)
+    )
+    .overlay(
+      RoundedRectangle(cornerRadius: radius, style: .continuous)
+        .strokeBorder(.primary.opacity(0.05), lineWidth: 0.5))
+  }
+}
+
+/// An SF Symbol on a colour tile, as in System Settings.
+struct SymbolTile: View {
+  let systemName: String
+  let color: Color
+  var size: CGFloat = 28
+
+  var body: some View {
+    Image(systemName: systemName)
+      .font(.system(size: size * 0.5, weight: .semibold))
+      .foregroundStyle(.white)
+      .frame(width: size, height: size)
+      .background(
+        color.gradient, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+  }
+}
+
+/// Section header above a group: symbol, title, optional trailing status.
+struct GroupHeader<Trailing: View>: View {
+  let title: String
+  var systemImage: String? = nil
+  var tint: Color = .secondary
+  @ViewBuilder var trailing: Trailing
+
+  var body: some View {
+    HStack(spacing: 6) {
+      if let systemImage { Image(systemName: systemImage).foregroundStyle(tint) }
+      Text(title)
+      Spacer()
+      trailing
+    }
+    .font(.caption.weight(.semibold))
+    .foregroundStyle(.secondary)
+    .padding(.horizontal, 10)
+  }
+}
+
+extension GroupHeader where Trailing == EmptyView {
+  init(title: String, systemImage: String? = nil, tint: Color = .secondary) {
+    self.init(title: title, systemImage: systemImage, tint: tint) { EmptyView() }
+  }
+}
+
+extension Area.Kind {
+  var symbol: String {
+    switch self {
+    case .work: "briefcase.fill"
+    case .personal: "house.fill"
+    case .freeTime: "leaf.fill"
+    }
+  }
+
+  var tint: Color {
+    switch self {
+    case .work: .indigo
+    case .personal: .green
+    case .freeTime: .teal
+    }
+  }
+}
+
+/// Today's commitments on one track, with a needle at now. The pick, when given, is drawn
+/// from now for its likely estimate.
+struct DayStrip: View {
+  let timeline: DayTimeline
+  var pickMinutes: Int? = nil
+  var showsHours = true
+
+  var body: some View {
+    VStack(spacing: 4) {
+      if showsHours {
+        HStack {
+          ForEach(Array(hourMarks.enumerated()), id: \.offset) { index, hour in
+            if index > 0 { Spacer(minLength: 0) }
+            Text(hour.formatted(.dateTime.hour()))
+          }
+        }
+        .font(.number(10, weight: .semibold)).foregroundStyle(.tertiary)
+      }
+      GeometryReader { geo in
+        let width = geo.size.width
+        ZStack(alignment: .leading) {
+          Capsule().fill(.primary.opacity(0.06))
+          ForEach(Array(timeline.blocks.enumerated()), id: \.offset) { _, block in
+            bar(from: block.start, to: block.end, width: width, color: color(block))
+          }
+          if let pickMinutes {
+            let end = timeline.now.addingTimeInterval(Double(pickMinutes) * 60)
+            bar(from: timeline.now, to: end, width: width, color: .accentColor.opacity(0.3))
+              .overlay(
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                  .strokeBorder(Color.accentColor.opacity(0.6))
+                  .frame(width: span(timeline.now, end, width).width, height: 12)
+                  .offset(x: span(timeline.now, end, width).x), alignment: .leading)
+          }
+          RoundedRectangle(cornerRadius: 1)
+            .fill(.primary)
+            .frame(width: 2, height: 24)
+            .shadow(color: Color(nsColor: .windowBackgroundColor), radius: 0.5)
+            .offset(x: x(timeline.now, in: width) - 1)
+        }
+      }
+      .frame(height: 18)
+    }
+    .accessibilityElement()
+    .accessibilityLabel(accessibilityText)
+  }
+
+  func span(_ start: Date, _ end: Date, _ width: CGFloat) -> (x: CGFloat, width: CGFloat) {
+    let left = x(start, in: width)
+    return (left, max(x(end, in: width) - left, 6))
+  }
+
+  func bar(from start: Date, to end: Date, width: CGFloat, color: Color) -> some View {
+    RoundedRectangle(cornerRadius: 6, style: .continuous).fill(color)
+      .frame(width: span(start, end, width).width, height: 12)
+      .offset(x: span(start, end, width).x)
+  }
+
+  func color(_ block: DayTimeline.Block) -> Color {
+    if block.end <= timeline.now { return .primary.opacity(0.15) }
+    return block == timeline.next ? .orange : .orange.opacity(0.4)
+  }
+
+  func x(_ date: Date, in width: CGFloat) -> CGFloat {
+    let range = timeline.range
+    guard range.duration > 0 else { return 0 }
+    let fraction = date.timeIntervalSince(range.start) / range.duration
+    return CGFloat(min(max(fraction, 0), 1)) * width
+  }
+
+  /// About four whole-hour labels across the range.
+  var hourMarks: [Date] {
+    let hours = Int(timeline.range.duration / 3600)
+    let step = max(1, Int((Double(hours) / 3).rounded()))
+    return stride(from: 0, through: hours, by: step).map {
+      timeline.range.start.addingTimeInterval(Double($0) * 3600)
+    }
+  }
+
+  var accessibilityText: String {
+    let left =
+      timeline.minutesUntilTakeover.map { "\(spokenDuration($0)) until the next commitment. " }
+      ?? ""
+    return "Day timeline. \(timeline.blocks.count) commitments today. \(left)"
+  }
+}
+
+/// The pick's estimate against the time before the next commitment takes over.
+struct FitBar: View {
+  let estimate: EstimateRange
+  let minutesFree: Int?
+  let wallLabel: String?
+
+  var body: some View {
+    let scale = Double(max(minutesFree ?? 0, estimate.max, 1))
+    let tight = minutesFree.map { estimate.likely > $0 } ?? false
+    VStack(spacing: 6) {
+      GeometryReader { geo in
+        let width = geo.size.width
+        ZStack(alignment: .leading) {
+          Capsule().fill(.primary.opacity(0.07))
+          Capsule().fill((tight ? Color.orange : .accentColor).opacity(0.25))
+            .frame(width: width * Double(estimate.max) / scale)
+          Capsule().fill((tight ? Color.orange : .accentColor).gradient)
+            .frame(width: width * Double(estimate.likely) / scale)
+          if let minutesFree {
+            RoundedRectangle(cornerRadius: 1.5).fill(.orange)
+              .frame(width: 3, height: 16)
+              .offset(x: width * Double(minutesFree) / scale - 3)
+          }
+        }
+      }
+      .frame(height: 8)
+      HStack {
+        Text("likely \(estimate.likely) min")
+        Spacer()
+        Text("up to \(estimate.max)")
+        if let wallLabel {
+          Spacer()
+          Text(wallLabel).foregroundStyle(.orange).lineLimit(1)
+        }
+      }
+      .font(.number(11, weight: .semibold))
+      .foregroundStyle(.secondary)
+    }
+    .accessibilityElement(children: .combine)
+  }
+}
+
+/// A big rounded number with a small unit, such as 42m.
+struct BigNumber: View {
+  let minutes: Int
+  var color: Color = .orange
+  var size: CGFloat = 24
+
+  var body: some View {
+    let text = compactDuration(minutes)
+    HStack(alignment: .firstTextBaseline, spacing: 1) {
+      Text(text.dropLast()).font(.number(size))
+      Text(String(text.last!)).font(.number(size / 2, weight: .semibold))
+    }
+    .foregroundStyle(color)
+  }
+}
+
+/// The menu-bar item: the icon, plus the minutes until the next commitment takes over when the
+/// countdown is on in Settings and that commitment is close enough.
+struct MenuBarLabel: View {
+  let model: AppModel
+  @AppStorage(MenuBarCountdown.enabledKey, store: .app) private var countdown = false
+  @AppStorage(MenuBarCountdown.leadKey, store: .app) private var lead = 60
+
+  var body: some View {
+    if countdown, let minutes = model.timeline(at: model.clock)?.minutesUntilTakeover,
+      minutes <= lead
+    {
+      // A menu-bar label drops symbols inside Text, so draw both into one template image.
+      Image(nsImage: Self.render(compactDuration(minutes)))
+    } else {
+      Image("MenuBarIcon")
+    }
+  }
+}
+
+extension MenuBarLabel {
+  @MainActor static func render(_ text: String) -> NSImage {
+    let renderer = ImageRenderer(
+      content: HStack(spacing: 3) {
+        Image("MenuBarIcon").resizable().scaledToFit().frame(height: 16)
+        Text(text).monospacedDigit()
+      }
+      .font(.system(size: 13, weight: .medium))
+      .foregroundStyle(.black)
+      .padding(.vertical, 1))
+    renderer.scale = NSScreen.main?.backingScaleFactor ?? 2
+    let image = renderer.nsImage ?? NSImage()
+    image.isTemplate = true
+    return image
+  }
+}
+
+enum MenuBarCountdown {
+  static let enabledKey = "menuBar.countdown"
+  static let leadKey = "menuBar.countdownLead"
+  static let leads = [15, 30, 60, 120]
+}

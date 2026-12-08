@@ -40,9 +40,21 @@ private let weekdayNames = Calendar.current.shortWeekdaySymbols
 
 struct GeneralSettings: View {
   @Bindable var model: AppModel
+  @AppStorage(MenuBarCountdown.enabledKey, store: .app) private var countdown = false
+  @AppStorage(MenuBarCountdown.leadKey, store: .app) private var countdownLead = 60
 
   var body: some View {
     Form {
+      Section("Menu bar") {
+        Toggle(isOn: $countdown) {
+          Text("Show countdown in the menu bar")
+          Text("The icon shows the minutes until your next commitment.")
+        }
+        Picker("Start counting down", selection: $countdownLead) {
+          ForEach(MenuBarCountdown.leads, id: \.self) { Text("\($0) min before").tag($0) }
+        }
+        .disabled(!countdown)
+      }
       Section("Work hours") {
         HStack {
           ForEach(AppSettings.weekdaysInOrder, id: \.self) { day in
