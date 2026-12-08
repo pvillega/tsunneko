@@ -88,7 +88,7 @@ extension HelpTopic {
         "The **Now** pane (⌘1) shows one task under “Do this next”, with a line saying why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. The **…** button (Change status) sends it to Waiting For, Someday or back to the inbox, or drops it."
       ),
       .text(
-        "When a calendar event is about to start, it takes over the pane until it ends, so you leave in time. If a project has been left behind, a line says “Behind: *Project*”, and **Swap to this project** makes its next task the pick."
+        "When a calendar event is about to start, it takes over the pane until it ends, so you leave in time. If a project has been left behind, a line names it, says it is behind its share this week, and **Swap to this project** makes its next task the pick."
       ),
       .heading("5. Keep it current with rituals"),
       .bullets([
@@ -169,8 +169,8 @@ extension HelpTopic {
       ),
       .heading("The task card"),
       .bullets([
-        "Around the title: **N min free** until your next commitment, a chip with its project, and a chip saying why it was picked: “Its time has come”, “Untouched N working days”, “Behind its share”, or “First in your work plan” (or your plan).",
-        "A bar shows the task's likely and maximum estimate against the time until the next commitment, so you see whether it fits.",
+        "Around the title: **N min free** until your next commitment starts, or until it is time to leave when it has a travel time (the same number as the menu-bar countdown), a chip with its project, and a chip saying why it was picked: “Its time has come”, “Untouched N working days”, “Behind its share”, or “First in your work plan” (or your plan).",
+        "A bar shows the task's likely and maximum estimate against those free minutes, so you see whether it fits. The orange mark is when to leave; a thin tick before it is when the commitment takes over the Now pane, 10 minutes earlier.",
         "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
         "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
         "**…** (Change status): **Waiting for** moves it to task-priority's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
@@ -190,7 +190,7 @@ extension HelpTopic {
         "**All-day events** for today show as a strip with **Done** and **Skip**.",
         "**Missed**: appointments from earlier days that were not done. Mark them **Done** or **Drop** them; they never move to another day by themselves.",
         "**Next commitment**: under the card, the next event or appointment with a big countdown to its start, or to when to leave if it has a travel time.",
-        "**“Behind: *Project* · Behind its share this week”**: a project behind its share that the pick did not serve. **Swap to this project** makes its next task the first in your plan. It does not override the work-hours rule.",
+        "**“*Project* · Behind its share this week”**: a project behind its share that the pick did not serve. **Swap to this project** makes its next task the first in your plan. It does not override the work-hours rule.",
         "“Nothing to do right now” means no next action is available: clarify the inbox or take the break.",
       ]),
     ])

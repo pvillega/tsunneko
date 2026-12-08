@@ -219,16 +219,18 @@ struct DayStrip: View {
 
   var accessibilityText: String {
     let left =
-      timeline.minutesUntilTakeover.map { "\(spokenDuration($0)) until the next commitment. " }
+      timeline.minutesUntilLeave.map { "\(spokenDuration($0)) until the next commitment. " }
       ?? ""
     return "Day timeline. \(timeline.blocks.count) commitments today. \(left)"
   }
 }
 
-/// The pick's estimate against the time before the next commitment takes over.
+/// The pick's estimate against the time until you need to leave for the next commitment, with
+/// a thin tick where the Now view's takeover (the buffer before it) begins.
 struct FitBar: View {
   let estimate: EstimateRange
   let minutesFree: Int?
+  var takeoverMinutes: Int? = nil
   let wallLabel: String?
 
   var body: some View {
@@ -243,6 +245,11 @@ struct FitBar: View {
             .frame(width: width * Double(estimate.max) / scale)
           Capsule().fill((tight ? Color.orange : .accentColor).gradient)
             .frame(width: width * Double(estimate.likely) / scale)
+          if let takeoverMinutes, takeoverMinutes > 0, takeoverMinutes < minutesFree ?? 0 {
+            Capsule().fill(.secondary)
+              .frame(width: 1, height: 12)
+              .offset(x: width * Double(takeoverMinutes) / scale - 0.5)
+          }
           if let minutesFree {
             RoundedRectangle(cornerRadius: 1.5).fill(.orange)
               .frame(width: 3, height: 16)

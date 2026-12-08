@@ -387,6 +387,16 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(context.todayView().groups.first?.minutesBehindShare == 56)
   }
 
+  @Test func minFreeAndCountdownReadTheSameMinutes() {
+    // The confirmed mock: 10:18, an 11:00 review without travel. The Now card's "min free", its
+    // fit bar and the menu-bar countdown all read minutesUntilLeave: 42, not the 32 until takeover.
+    let review = event("Review", start: Week.at(0, 11), minutes: 45)
+    let day = f.context(now: Week.at(0, 10, 18), tasks: [], events: [review]).dayTimeline()
+    #expect(day.minutesUntilLeave == 42)
+    #expect(day.minutesUntilTakeover == 32)
+    #expect(day.nextToLeave == day.next)
+  }
+
   @Test func countdownRunsToLeaveByAndRoundsUp() {
     let review = event("Review", start: Week.at(0, 11), minutes: 45)
     let lunch = event("Lunch", start: Week.at(0, 13, 30), travel: 15)

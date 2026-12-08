@@ -68,7 +68,8 @@ struct TaskCard: View {
 
   var body: some View {
     let record = model.record(pick.task.id)
-    let free = timeline?.minutesUntilTakeover
+    // The same number as the menu-bar countdown and the next-commitment row.
+    let free = timeline?.minutesUntilLeave
     VStack(alignment: .leading, spacing: 10) {
       HStack {
         Label("Do this next", systemImage: "scope")
@@ -92,7 +93,9 @@ struct TaskCard: View {
         Label(resume, systemImage: "bookmark.fill").font(.caption).foregroundStyle(.secondary)
       }
       if let estimate = pick.task.estimate {
-        FitBar(estimate: estimate, minutesFree: free, wallLabel: wallLabel)
+        FitBar(
+          estimate: estimate, minutesFree: free, takeoverMinutes: timeline?.minutesUntilTakeover,
+          wallLabel: wallLabel)
       }
       HStack(spacing: 8) {
         Button {
@@ -135,8 +138,10 @@ struct TaskCard: View {
   }
 
   var wallLabel: String? {
-    guard let next = timeline?.next else { return nil }
-    return "\(next.start.formatted(date: .omitted, time: .shortened)) \(next.commitment.title)"
+    guard let next = timeline?.nextToLeave else { return nil }
+    let time = next.leaveBy.formatted(date: .omitted, time: .shortened)
+    return next.leaveBy < next.start
+      ? "leave \(time) · \(next.commitment.title)" : "\(time) \(next.commitment.title)"
   }
 
   /// The project, or the area for single actions.
@@ -345,7 +350,8 @@ struct WaitingLine: View {
     HStack(spacing: 10) {
       SymbolTile(systemName: "hourglass", color: .green)
       VStack(alignment: .leading, spacing: 1) {
-        Text("Behind: \(project.name)").fontWeight(.semibold).lineLimit(1)
+        Text(project.name).fontWeight(.semibold).lineLimit(2)
+          .fixedSize(horizontal: false, vertical: true)
         Text("Behind its share this week").font(.caption).foregroundStyle(.secondary)
       }
       Spacer()

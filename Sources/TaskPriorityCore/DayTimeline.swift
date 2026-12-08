@@ -35,8 +35,9 @@ public struct DayTimeline: Hashable, Sendable {
   /// The first commitment whose leave-by time is still to come.
   public var nextToLeave: Block? { blocks.first { $0.leaveBy > now } }
 
-  /// The countdown: whole minutes until `nextToLeave`'s leave-by time, rounded up so it never
-  /// shows less time than there is; nil when nothing is left today.
+  /// The countdown, and the Now card's "min free" and fit bar: whole minutes until
+  /// `nextToLeave`'s leave-by time, rounded up so it never shows less time than there is; nil when
+  /// nothing is left today. The takeover starts `commitmentLeadMinutes` earlier, as a buffer.
   public var minutesUntilLeave: Int? { nextToLeave.map { minutes(until: $0.leaveBy) } }
 
   /// Whole minutes from now until `date`, rounded up, at least 0.
