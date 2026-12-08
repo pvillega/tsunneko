@@ -160,6 +160,28 @@ extension ReconcileTests {
       try sync(store, [ReminderEntry(id: "NEW", listID: "L-alpha", title: "Write report")]).isEmpty)
   }
 
+  @Test func appChangesMadeWhileASyncRunsWin() throws {
+    let store = try seeded([record("Water the plants", "R1")])
+    let result = try store.reconcile(
+      reminders: [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Water the plants", isCompleted: true)
+      ],
+      roles: roles, projectAreas: [alpha.id: work.id], now: now)
+    // Snoozed in the app after reconcile read the row and before the result is applied.
+    var snoozed = try #require(try store.task(reminderID: "R1"))
+    snoozed.snoozedUntil = now.addingTimeInterval(3_600)
+    try store.save(snoozed, at: now.addingTimeInterval(1))
+    try store.apply(result, at: now.addingTimeInterval(2))
+    let row = try #require(try store.task(reminderID: "R1"))
+    #expect(row.status == .next && row.snoozedUntil == now.addingTimeInterval(3_600))
+    #expect(try store.history(since: .distantPast).isEmpty)
+    // The next pass sees both.
+    _ = try sync(
+      store,
+      [ReminderEntry(id: "R1", listID: "L-alpha", title: "Water the plants", isCompleted: true)])
+    #expect(try store.task(reminderID: "R1")?.status == .done)
+  }
+
   @Test func dueDatesSetInRemindersReachTasksWithoutUndoingAppEdits() throws {
     let appDeadline = now.addingTimeInterval(86_400 * 3)
     var appointment = record("Dentist", "R1")
@@ -170,7 +192,12 @@ extension ReconcileTests {
     var legacy = record("Renew passport", "R3")
     let legacyDue = now.addingTimeInterval(86_400 * 4 - 1)
     (legacy.deadline, legacy.reminderDue) = (legacyDue, legacyDue)
-    let store = try seeded([appointment, planned, legacy])
+    // Also read under the old rule, then given a Not before in the app.
+    var legacyPlanned = record("Book the ITV", "R4")
+    let legacyPlannedDue = now.addingTimeInterval(86_400 * 2 - 1)
+    (legacyPlanned.deadline, legacyPlanned.reminderDue) = (legacyPlannedDue, legacyPlannedDue)
+    legacyPlanned.deferUntil = now.addingTimeInterval(86_400 * 5)
+    let store = try seeded([appointment, planned, legacy, legacyPlanned])
     let nine = now.addingTimeInterval(3_600)
     let friday = now.addingTimeInterval(86_400 * 2)
     let thursday = now.addingTimeInterval(86_400 * 3)
@@ -181,8 +208,14 @@ extension ReconcileTests {
         ReminderEntry(id: "R1", listID: "L-alpha", title: "Dentist", due: .time(nine)),
         ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget", due: .day(friday)),
         ReminderEntry(id: "R3", listID: "L-alpha", title: "Renew passport", due: .day(thursday)),
+        ReminderEntry(
+          id: "R4", listID: "L-alpha", title: "Book the ITV",
+          due: .day(now.addingTimeInterval(86_400))),
         ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent", due: .day(friday)),
       ])
+    // Same date in the new format: the app's Not before stays, the old rule's deadline goes.
+    let itv = try #require(try store.task(reminderID: "R4"))
+    #expect(itv.deferUntil == now.addingTimeInterval(86_400 * 5) && itv.deadline == nil)
     var dentist = try #require(try store.task(reminderID: "R1"))
     #expect(dentist.time == nine && dentist.timedKind == .appointment)
     // A date without a time means "not before", and sits beside a deadline set in the app.
@@ -203,6 +236,9 @@ extension ReconcileTests {
       ReminderEntry(id: "R1", listID: "L-alpha", title: "Dentist", due: .time(nine)),
       ReminderEntry(id: "R2", listID: "L-alpha", title: "Budget", due: .day(friday)),
       ReminderEntry(id: "R3", listID: "L-alpha", title: "Renew passport", due: .day(thursday)),
+      ReminderEntry(
+        id: "R4", listID: "L-alpha", title: "Book the ITV",
+        due: .day(now.addingTimeInterval(86_400))),
       ReminderEntry(id: "N1", listID: "L-home", title: "Pay rent", due: .day(friday)),
     ]
     #expect(try sync(store, unchanged).isEmpty)

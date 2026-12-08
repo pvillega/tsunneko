@@ -115,9 +115,14 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     }
 
     try await sync.syncNow(now: now, importAsNext: ["list-home"])
-    let routine = try #require(try store.task(reminderID: "rem-recycling"))
+    var routine = try #require(try store.task(reminderID: "rem-recycling"))
     #expect(routine.status == .next && routine.deferUntil == at(2026, 12, 7))
     #expect(try eligible(at: now))
+    routine.estimateLikely = 15
+    try store.save(routine, at: now)
+    func done() throws -> [HistoryRecord] {
+      try store.history(since: .distantPast).filter { $0.taskId == routine.id && $0.kind == .done }
+    }
 
     try service.complete(routine.id, now: now)
     try await sync.syncNow(now: now)
@@ -128,6 +133,29 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     #expect(try eligible(at: at(2026, 12, 14, 8)))
     // The completed copy Reminders leaves behind is not imported as another task.
     #expect(try store.tasks().filter { $0.title == "Take out the recycling" }.count == 1)
+    #expect(try done().count == 1)
+
+    // Completed in Reminders itself: the work is recorded once, and the routine moves on.
+    try bridge.setCompleted(id: "rem-recycling", true)
+    try await sync.syncNow(now: now)
+    try await sync.syncNow(now: now)
+    #expect(try store.task(reminderID: "rem-recycling")?.deferUntil == at(2026, 12, 21))
+    #expect(try done().map(\.minutes) == [15, 15])
+    #expect(try store.tasks().filter { $0.title == "Take out the recycling" }.count == 1)
+
+    // Dropped as a skip: this occurrence is completed and the routine returns on its next date.
+    try service.setStatus(routine.id, .dropped, now: now)
+    try await sync.syncNow(now: now)
+    let skipped = try #require(try store.task(reminderID: "rem-recycling"))
+    #expect(skipped.status == .next && skipped.deferUntil == at(2026, 12, 28))
+
+    // Stopped: the reminder is completed without its repeat rule, kept, and stays dropped.
+    try service.stopRoutine(routine.id, now: now)
+    try await sync.syncNow(now: now)
+    let stopped = try #require(bridge.current.reminders.first { $0.id == "rem-recycling" })
+    #expect(stopped.isCompleted && stopped.recurrence == nil && !bridge.isRepeating(id: stopped.id))
+    #expect(try store.task(reminderID: "rem-recycling")?.status == .dropped)
+    #expect(bridge.current.reminders.filter { $0.title == "Take out the recycling" }.count == 4)
   }
 
   @Test func restoreRecreatesMissingRemindersOnce() async throws {

@@ -222,6 +222,11 @@ struct ClarifyForm: View {
   }
 
   func save() {
+    if choice == .drop && model.isRoutine(record.id) {
+      model.drop(record.id)
+      close()
+      return
+    }
     let outcome: Clarification.Outcome =
       switch choice {
       case .next: .next

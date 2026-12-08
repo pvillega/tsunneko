@@ -7,6 +7,8 @@ public protocol ReminderWriter: Sendable {
   func createReminder(title: String, notes: String, listID: String) throws -> String
   func updateReminder(id: String, title: String?, notes: String?, listID: String?) throws
   func setCompleted(id: String, _ completed: Bool) throws
+  /// Removes a recurring reminder's repeat rules. The reminder itself stays.
+  func stopRepeating(id: String) throws
   func createList(title: String) throws -> String
 }
 
@@ -271,6 +273,14 @@ public struct TaskService: Sendable {
         kind: status == .dropped ? .dropped : .statusChanged,
         at: now, detail: "\(previous.rawValue) → \(status.rawValue)"))
     return record
+  }
+
+  /// Drops a routine for good: its reminder stops repeating and is completed, never deleted.
+  /// Dropping it with `setStatus` instead skips one occurrence; it returns on its next date.
+  @discardableResult
+  public func stopRoutine(_ id: UUID, now: Date) throws -> TaskRecord {
+    if let reminderID = try task(id).reminderID { try reminders.stopRepeating(id: reminderID) }
+    return try setStatus(id, .dropped, now: now)
   }
 
   // MARK: Duplicates (Q15)

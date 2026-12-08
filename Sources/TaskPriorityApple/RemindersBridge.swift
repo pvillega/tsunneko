@@ -55,6 +55,8 @@ public protocol RemindersBridge: ReminderWriter {
   func calendars() -> [ReminderListInfo]
   /// Every reminder in `listIDs` (all lists when nil), open and completed.
   func reminderEntries(listIDs: Set<String>?) async -> [ReminderEntry]
+  /// Whether the reminder repeats, which makes its task a routine.
+  func isRepeating(id: String) -> Bool
   /// Event occurrences overlapping `interval`.
   func events(in interval: DateInterval, calendarIDs: Set<String>?) -> [CalendarEvent]
   /// Creates a weekly recurring reminder with an alarm at `minute` on `weekdays` (1 = Sunday),

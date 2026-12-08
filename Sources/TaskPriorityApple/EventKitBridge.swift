@@ -169,6 +169,16 @@
       try store.save(reminder, commit: true)
     }
 
+    public func stopRepeating(id: String) throws {
+      let reminder = try reminder(id)
+      for rule in reminder.recurrenceRules ?? [] { reminder.removeRecurrenceRule(rule) }
+      try store.save(reminder, commit: true)
+    }
+
+    public func isRepeating(id: String) -> Bool {
+      (try? reminder(id))?.hasRecurrenceRules ?? false
+    }
+
     /// Creates a weekly recurring reminder with an alarm at `minute` on `weekdays` (1 = Sunday),
     /// unless an open reminder with that title is already in the list. Used for the Rituals list.
     public func createRecurringReminder(

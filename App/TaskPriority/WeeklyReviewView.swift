@@ -90,7 +90,7 @@ struct WeeklyReviewView: View {
           Text(item.title)
           Text("deleted or moved away in Reminders").font(.caption).foregroundStyle(.secondary)
           Spacer()
-          Button("Drop") { model.setStatus(item.id, .dropped) }
+          Button("Drop") { model.drop(item.id) }
         }
       }
     }

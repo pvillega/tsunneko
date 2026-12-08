@@ -21,6 +21,7 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     if let listID { items[id]!.listID = listID }
   }
   func setCompleted(id: String, _ completed: Bool) throws { items[id]!.completed = completed }
+  func stopRepeating(id: String) throws {}
   func createList(title: String) throws -> String {
     next += 1
     lists["L\(next)"] = title

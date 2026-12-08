@@ -118,7 +118,7 @@ struct TaskCard: View {
           Button("Someday") { model.setStatus(pick.task.id, .someday) }
           Button("Back to inbox") { model.setStatus(pick.task.id, .inbox) }
           Divider()
-          Button("Drop", role: .destructive) { model.setStatus(pick.task.id, .dropped) }
+          Button("Drop", role: .destructive) { model.drop(pick.task.id) }
         } label: {
           Image(systemName: "ellipsis")
         }
@@ -328,7 +328,7 @@ struct MissedRow: View {
         .font(.caption).foregroundStyle(.secondary)
       Spacer()
       Button("Done") { model.complete(task.id) }
-      Button("Drop") { model.setStatus(task.id, .dropped) }
+      Button("Drop") { model.drop(task.id) }
     }
     .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
     .font(.callout)

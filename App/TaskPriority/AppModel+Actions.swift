@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import TaskPriorityApple
 import TaskPriorityCore
@@ -66,6 +67,39 @@ extension AppModel {
 
   func setStatus(_ id: UUID, _ status: TaskItem.Status) {
     perform { try service.setStatus(id, status, now: Date()) }
+  }
+
+  /// Whether the task's reminder repeats in Reminders.
+  func isRoutine(_ id: UUID) -> Bool {
+    guard let reminderID = record(id)?.reminderID else { return false }
+    return bridge.isRepeating(id: reminderID)
+  }
+
+  /// Every Drop button. A routine asks first: skip this occurrence, or stop it repeating.
+  func drop(_ id: UUID) {
+    guard isRoutine(id) else { return setStatus(id, .dropped) }
+    let alert = NSAlert()
+    alert.messageText = String(localized: "Drop a routine")
+    alert.informativeText = String(
+      localized:
+        "Skip this time completes this occurrence; the task comes back on its next date. Stop repeating removes the repeat in Reminders and completes the reminder. Nothing is deleted."
+    )
+    alert.addButton(withTitle: String(localized: "Skip this time"))
+    alert.addButton(withTitle: String(localized: "Stop repeating"))
+    alert.addButton(withTitle: String(localized: "Cancel"))
+    let answer = { (response: NSApplication.ModalResponse) in
+      switch response {
+      case .alertFirstButtonReturn: self.setStatus(id, .dropped)
+      case .alertSecondButtonReturn: self.perform { try self.service.stopRoutine(id, now: Date()) }
+      default: break
+      }
+    }
+    // A sheet on the window the Drop came from: a free alert would open behind the menu-bar window.
+    if let window = NSApp.keyWindow {
+      alert.beginSheetModal(for: window, completionHandler: answer)
+    } else {
+      answer(alert.runModal())
+    }
   }
 
   func clarify(_ id: UUID, _ answer: Clarification) {

@@ -173,7 +173,7 @@ extension HelpTopic {
         "A bar shows the task's likely and maximum estimate against the time until the next commitment, so you see whether it fits.",
         "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
         "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
-        "**…** (Change status): **Waiting for** moves it to your Waiting For list, **Someday** to your Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped.",
+        "**…** (Change status): **Waiting for** moves it to your Waiting For list, **Someday** to your Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**.",
       ]),
       .heading("How the pick is made"),
       .steps([
@@ -325,7 +325,7 @@ extension HelpTopic {
         "Only lists with a role are read. Other lists are left alone.",
         "New reminders in those lists arrive in the inbox. Edits and completions are picked up.",
         "A date set on a reminder in Reminders is read as “available from”: with a time it becomes the task's time, without one its Not before date. It never becomes a deadline; real deadlines come only from `due` when you capture or **Real deadline (rare)** when you clarify.",
-        "A repeating reminder is a routine: it is hidden until its date, then competes like any task. **Done** completes it, Reminders moves it to its next date, and the next sync hides it again until then. The repeat itself is set in Reminders.",
+        "A repeating reminder is a routine: it is hidden until its date, then competes like any task. **Done** completes it, Reminders moves it to its next date, and the next sync hides it again until then. The repeat itself is set in Reminders. Completing it in Reminders instead counts as done in task-priority too. **Drop** on a routine asks: **Skip this time** completes this occurrence and it comes back on its next date; **Stop repeating** removes the repeat in Reminders and completes the reminder, without deleting it.",
         "Moving a reminder into the Someday or Waiting For list changes its status.",
         "A reminder deleted or moved to a list without a role is not deleted in task-priority: it is hidden and listed in the Weekly Review, where you can drop it.",
       ]),
@@ -416,7 +416,7 @@ extension HelpTopic {
       ),
       .term(
         "Routine",
-        "A repeating reminder. It is hidden until its date, then competes like any task; after **Done**, Reminders moves it to its next date and it hides until then."
+        "A repeating reminder. It is hidden until its date, then competes like any task; after **Done**, Reminders moves it to its next date and it hides until then. **Drop** asks whether to skip this time or stop repeating."
       ),
       .term(
         "Cue",

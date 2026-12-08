@@ -91,11 +91,12 @@ extension Store {
     var result = ReconcileResult()
     let byID = Dictionary(reminders.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     let known = try writer.read { try TaskRecord.fetchAll($0) }.filter { $0.deletedAt == nil }
-    var knownIDs = Set<String>()
+    let knownIDs = Set(known.compactMap(\.reminderID))
+    // Completed occurrences of recurring reminders: new identifiers, never imported (M0 spike 2).
+    var copies = reminders.filter { $0.isCompleted && !knownIDs.contains($0.id) }
 
     for task in known {
       guard let reminderID = task.reminderID else { continue }
-      knownIDs.insert(reminderID)
       var next = task
       guard let reminder = byID[reminderID] else {
         if task.orphanedAt == nil && task.status != .done && task.status != .dropped {
@@ -108,7 +109,24 @@ extension Store {
       next.orphanedAt = nil
       next.title = reminder.title
       next.notes = reminder.notes
+      // A recurring reminder that Reminders moved to its next date (its series keeps the identifier).
+      let advanced =
+        task.reminderDue != nil && reminder.due != nil && !reminder.isCompleted
+        && !Self.isSameDue(task.reminderDue, reminder.due)
       Self.applyDue(reminder.due, to: &next)
+      if advanced && task.status != .done && task.status != .dropped,
+        let index = copies.firstIndex(where: {
+          Self.isCompletedCopy($0, of: reminder, previousDue: task.reminderDue!)
+        })
+      {
+        // Completed in Reminders, not in the app: record the work the app would have recorded.
+        let copy = copies.remove(at: index)
+        result.history.append(
+          HistoryRecord(
+            taskId: next.id, projectId: next.projectId, kind: .done,
+            at: copy.completionDate ?? now, minutes: next.estimateLikely ?? 0,
+            detail: "completed in Reminders"))
+      }
       switch roles[reminder.listID] {
       case .project(let projectID):
         next.projectId = projectID
@@ -130,7 +148,10 @@ extension Store {
           HistoryRecord(
             taskId: next.id, projectId: next.projectId, kind: .done,
             at: reminder.completionDate ?? now, detail: "completed in Reminders"))
-      } else if !reminder.isCompleted && next.status == .done {
+      } else if !reminder.isCompleted
+        && (next.status == .done || (next.status == .dropped && advanced))
+      {
+        // A routine dropped as "skip this time" comes back with its next date.
         next.status = next.areaId == nil ? .inbox : .next
         result.reopened.append(next)
       } else if next.status == .inbox && next.areaId != nil
@@ -168,6 +189,14 @@ extension Store {
   }
 
   static func applyDue(_ due: ReminderEntry.Due?, to task: inout TaskRecord) {
+    if let old = task.reminderDue, case .day(let day) = due, isLegacyEndOfDay(old, of: day) {
+      // Seen under the old rule (a deadline at the end of that day). The date has not changed,
+      // so a Not before set in the app stays; only the deadline the old rule set goes.
+      if task.deadline == old { task.deadline = nil }
+      if task.deferUntil == nil { task.deferUntil = day }
+      task.reminderDue = day
+      return
+    }
     guard due?.date != task.reminderDue else { return }
     if let old = task.reminderDue {
       if task.time == old { task.time = nil }
@@ -183,6 +212,29 @@ extension Store {
     task.reminderDue = due?.date
   }
 
+  /// Whether `stored`, the last due date seen, is the date `due` carries now, in either format.
+  static func isSameDue(_ stored: Date?, _ due: ReminderEntry.Due?) -> Bool {
+    if stored == due?.date { return true }
+    guard let stored, case .day(let day) = due else { return false }
+    return isLegacyEndOfDay(stored, of: day)
+  }
+
+  /// Whether `stored` is the end of `day` as the old rule stored it: 23, 24 or 25 hours (a
+  /// daylight-saving day) less one second after its start.
+  static func isLegacyEndOfDay(_ stored: Date, of day: Date) -> Bool {
+    [82_799, 86_399, 89_999].contains(stored.timeIntervalSince(day))
+  }
+
+  /// Whether `copy` is the completed occurrence Reminders left when `series` moved on from
+  /// `previousDue`: same title and list, and due on that date (or with no due date).
+  static func isCompletedCopy(_ copy: ReminderEntry, of series: ReminderEntry, previousDue: Date)
+    -> Bool
+  {
+    guard copy.title == series.title, copy.listID == series.listID else { return false }
+    guard let due = copy.due?.date else { return true }
+    return due == previousDue || isLegacyEndOfDay(previousDue, of: due)
+  }
+
   /// Points rows at recreated reminders after a snapshot restore (M0 spike 6: restored reminders
   /// get new identifiers) and clears their orphan flag.
   public func remapReminderIDs(_ mapping: [String: String], now: Date) throws {
@@ -196,14 +248,30 @@ extension Store {
     }
   }
 
-  /// Applies a reconcile result in one transaction.
+  /// Applies a reconcile result in one transaction. Rows the app changed after reconcile read
+  /// them are left as the app saved them, with their history entries.
   public func apply(_ result: ReconcileResult, at now: Date) throws {
     try writer.write { db in
-      for var record in result.updated + result.imported {
+      var skipped = Set<UUID>()
+      for var record in result.updated {
+        // Changed in the app since reconcile read it, such as Done while this sync ran: the app's
+        // change wins, and the next pass works from both.
+        if let current = try TaskRecord.fetchOne(db, key: record.id),
+          current.updatedAt != record.updatedAt
+        {
+          skipped.insert(record.id)
+          continue
+        }
         record.updatedAt = now
         try record.save(db)
       }
-      for entry in result.history { try entry.insert(db) }
+      for var record in result.imported {
+        record.updatedAt = now
+        try record.save(db)
+      }
+      for entry in result.history where !skipped.contains(entry.taskId ?? UUID()) {
+        try entry.insert(db)
+      }
     }
   }
 }

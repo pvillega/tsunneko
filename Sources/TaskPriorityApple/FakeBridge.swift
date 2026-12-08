@@ -274,6 +274,14 @@ public final class FakeBridge: RemindersBridge, @unchecked Sendable {
     }
   }
 
+  public func stopRepeating(id: String) throws {
+    try mutate { data in data.reminders[try Self.index(of: id, in: data)].recurrence = nil }
+  }
+
+  public func isRepeating(id: String) -> Bool {
+    locked { data.reminders.first { $0.id == id }?.recurrence != nil }
+  }
+
   public func createList(title: String) throws -> String {
     let id = Self.newID()
     try mutate { $0.lists.append(ReminderListInfo(id: id, title: title, source: "Fake")) }
