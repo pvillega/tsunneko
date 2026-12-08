@@ -9,7 +9,7 @@ import TaskPriorityStore
 extension AppModel {
   /// What the owner chose for one existing Reminders list.
   enum ListChoice: Hashable {
-    case splitLater
+    case notUsed
     case area(UUID)
     case project(UUID)
     case newProject(name: String, areaID: UUID)
@@ -21,7 +21,7 @@ extension AppModel {
 
   var needsOnboarding: Bool { areas.isEmpty }
 
-  /// The roles already saved, so reopening the wizard starts from them instead of "Split later".
+  /// The roles already saved, so reopening the wizard starts from them instead of "Not used".
   var savedListChoices: [String: ListChoice] {
     var choices: [String: ListChoice] = [:]
     for area in areas { if let list = area.reminderListID { choices[list] = .area(area.id) } }
@@ -195,13 +195,13 @@ extension AppModel {
         open == 1
         ? "1 reminder becomes \(asNext ? "a next action" : "an inbox item")"
         : "\(open) reminders become \(asNext ? "next actions" : "inbox items")"
-      let choice = choices[list.id] ?? .splitLater
+      let choice = choices[list.id] ?? .notUsed
       // Fixed roles are named as in Settings › Lists.
       let role = Self.listKeys[choice].map(SpecialLists.title(forKey:)) ?? ""
       switch choice {
-      case .splitLater where saved[list.id] != nil:
+      case .notUsed where saved[list.id] != nil:
         outcome = "Role removed; its tasks stay, new reminders here are no longer imported"
-      case .splitLater: outcome = "Left alone for now"
+      case .notUsed: outcome = "Not used: never read or written"
       case .area(let id):
         let name = areas.first { $0.id == id }?.name ?? "area"
         outcome = "Area \(name); \(becomes)"
@@ -231,10 +231,10 @@ extension AppModel {
       var nextLists = Set<String>()
       let saved = savedListChoices
       for (listID, choice) in choices {
-        // A changed choice replaces the list's old role, including "Split later" on a mapped list.
+        // A changed choice replaces the list's old role, including "Not used" on a mapped list.
         if let old = saved[listID], old != choice { try clearRole(old, of: listID, at: now) }
         switch choice {
-        case .splitLater: break
+        case .notUsed: break
         case .area(let id):
           guard var area = areas.first(where: { $0.id == id }) else { continue }
           area.reminderListID = listID
@@ -293,7 +293,7 @@ extension AppModel {
       if UserDefaults.app.string(forKey: key) == listID {
         UserDefaults.app.removeObject(forKey: key)
       }
-    case .splitLater, .newProject: break
+    case .notUsed, .newProject: break
     }
   }
 

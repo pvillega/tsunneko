@@ -259,7 +259,7 @@ struct ListsSettings: View {
       // Only lists whose role differs from the saved one; a new project waits for its area and
       // the Create project button.
       let saved = model.savedListChoices
-      for (listID, choice) in choices where (saved[listID] ?? .splitLater) != choice {
+      for (listID, choice) in choices where (saved[listID] ?? .notUsed) != choice {
         if case .newProject = choice { continue }
         apply(listID)
       }

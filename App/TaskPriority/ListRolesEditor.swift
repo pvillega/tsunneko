@@ -19,7 +19,7 @@ struct ListRolesEditor: View {
 
   @ViewBuilder var content: some View {
     Text(
-      "Give each existing list a role. Your lists stay yours: task-priority reads them but moves nothing out and adds no new tasks; new tasks go into its own lists. \"Split later\" leaves a list alone until you sort it out. Select a list to see what is in it."
+      "Give each existing list a role. Your lists stay yours: task-priority reads them but moves nothing out and adds no new tasks; new tasks go into its own lists. \"Not used\" means task-priority ignores the list. Select a list to see what is in it."
     )
     .foregroundStyle(.secondary)
     .fixedSize(horizontal: false, vertical: true)
@@ -98,7 +98,7 @@ struct ListRolesEditor: View {
           get: { kind(of: choices[list.id]) },
           set: { setKind($0, for: list) })
       ) {
-        Text("Split later").tag("split")
+        Text("Not used").tag("notUsed")
         ForEach(model.areas, id: \.id) { Text("Area: \($0.name)").tag("area:\($0.id)") }
         ForEach(
           model.projects.filter { $0.reminderListID == list.id || $0.reminderListID == nil },
@@ -127,8 +127,8 @@ struct ListRolesEditor: View {
   }
 
   func kind(of choice: AppModel.ListChoice?) -> String {
-    switch choice ?? .splitLater {
-    case .splitLater: "split"
+    switch choice ?? .notUsed {
+    case .notUsed: "notUsed"
     case .area(let id): "area:\(id)"
     case .project(let id): "proj:\(id)"
     case .newProject: "project"
@@ -138,7 +138,7 @@ struct ListRolesEditor: View {
 
   func setKind(_ kind: String, for list: EventKitBridge.ListInfo) {
     switch kind {
-    case "split": choices[list.id] = .splitLater
+    case "notUsed": choices[list.id] = .notUsed
     case "project":
       if let area = model.areas.first?.id {
         choices[list.id] = .newProject(name: list.title, areaID: area)
