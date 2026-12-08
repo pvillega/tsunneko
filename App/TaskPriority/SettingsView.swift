@@ -97,6 +97,19 @@ struct GeneralSettings: View {
         DatePicker(
           "Weekly Review time", selection: minuteBinding($model.settings.weeklyReviewMinute),
           displayedComponents: .hourAndMinute)
+        HStack {
+          Picker("Annual Review", selection: $model.settings.annualReview.month) {
+            ForEach(1...12, id: \.self) {
+              Text(Calendar.current.monthSymbols[$0 - 1]).tag($0)
+            }
+          }
+          NumberField(
+            value: $model.settings.annualReview.day, in: 1...31, step: 1, format: .number)
+        }
+        Text(
+          "Goals' \"This year\" runs until this date. 1 January unless you change it; a birthday or the start of a season works too."
+        )
+        .font(.caption).foregroundStyle(.secondary)
       }
       Section("Estimates and duplicates") {
         Picker("Codex model", selection: $model.settings.estimateModel) {
@@ -111,7 +124,7 @@ struct GeneralSettings: View {
       }
       Section("Ritual reminders") {
         Text(
-          "Reminders sends the ritual notifications; the app has none of its own. This creates a \"Rituals\" list with one repeating reminder per ritual at the times above."
+          "Reminders sends the ritual notifications; the app has none of its own. This creates a \"Rituals\" list with one repeating reminder per weekly or daily ritual at the times above. The Annual Review gets no reminder yet; its banner stays for two weeks."
         )
         .font(.caption).foregroundStyle(.secondary)
         Button("Create ritual reminders") { model.createRitualReminders() }
@@ -150,7 +163,7 @@ struct AreasSettings: View {
   var body: some View {
     Form {
       AreasEditor(model: model)
-      Section("Projects: share of the area's hours, and status") {
+      Section("Projects: share of the area's hours, goal and status") {
         ForEach(model.projects, id: \.id) { project in
           HStack {
             Text(project.name)
@@ -165,6 +178,7 @@ struct AreasSettings: View {
                   copy.share = Double($0) / 100
                   model.saveProject(copy)
                 }), in: 0...100, step: 5, format: .number, unit: "%")
+            GoalPicker(model: model, project: project)
             Picker(
               "",
               selection: Binding(
@@ -271,9 +285,9 @@ struct LimitsSettings: View {
   var body: some View {
     Form {
       limit(
-        "Missions and goals per area", value: $model.settings.limits.missionsPerArea, range: 1...6,
+        "Goals per area", value: $model.settings.limits.goalsPerArea, range: 1...6,
         why:
-          "Newport's Slow Productivity: do fewer things, so each gets real attention. One or two big commitments per area is his rule of thumb.",
+          "Newport's Slow Productivity: do fewer things, so each gets real attention. One or two big commitments (he calls them missions) per area is his rule of thumb. Counts active This year and Next two years goals; Long term goals do not count.",
         link: Self.newport, source: "Cal Newport, Slow Productivity")
       limit(
         "Active work projects", value: $model.settings.limits.activeWorkProjects, range: 1...12,

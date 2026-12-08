@@ -40,6 +40,7 @@ struct RitualBanners: View {
     case .dailyPlanning: "sunrise"
     case .shutdown: "moon"
     case .weeklyReview: "calendar.badge.checkmark"
+    case .annualReview: "sparkles"
     }
   }
 }
@@ -176,6 +177,7 @@ struct RitualWindow: View {
       case .dailyPlanning: DailyPlanningView(model: model)
       case .shutdown: ShutdownView(model: model)
       case .weeklyReview: WeeklyReviewView(model: model)
+      case .annualReview: AnnualReviewView(model: model)
       case nil:
         VStack(spacing: 12) {
           Text("Pick a ritual").font(.headline)

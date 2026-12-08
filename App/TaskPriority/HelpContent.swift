@@ -9,7 +9,7 @@ import SwiftUI
 @MainActor
 struct HelpTopic: Identifiable {
   enum ID: String, CaseIterable {
-    case tutorial, whyReminders, menu, now, inbox, today, rituals, board, settings, data,
+    case tutorial, whyReminders, menu, now, inbox, today, goals, rituals, board, settings, data,
       intelligence, mcp
     case glossary
   }
@@ -31,7 +31,7 @@ struct HelpTopic: Identifiable {
 
   static let tutorialTopics: [HelpTopic] = [tutorial, whyReminders]
   static let guideTopics: [HelpTopic] = [
-    menu, now, inbox, today, rituals, board, settings, data, intelligence, mcp,
+    menu, now, inbox, today, goals, rituals, board, settings, data, intelligence, mcp,
   ]
   static let referenceTopics: [HelpTopic] = [glossary]
   static let all = tutorialTopics + guideTopics + referenceTopics
@@ -53,18 +53,24 @@ extension HelpTopic {
         "**Reminders** holds your tasks, so you can see them on every Apple device and Reminders sends the notifications. *Why tasks live in Reminders* explains this choice.",
         "**Calendar** holds your fixed commitments. task-priority only reads it and never changes an event.",
         "**task-priority** keeps everything else in its own database on this Mac: the inbox, areas, projects, how much of your week each project should get, the plan order, snoozes, estimates and what you did.",
-        "It follows GTD (Getting Things Done): **capture** everything into an inbox, **clarify** each item into a next action, then **engage** by working from one pick. Rituals keep it current: daily planning, a shutdown and a Weekly Review.",
+        "It follows GTD (Getting Things Done): **capture** everything into an inbox, **clarify** each item into a next action, then **engage** by working from one pick. Rituals keep it current: daily planning, a shutdown, a Weekly Review and an Annual Review.",
+        "**Goals** sit above projects, as in GTD's horizons of focus: what you want to achieve this year, in the next two years and in the long term. Projects serve goals, next actions move projects, and the reviews check that your projects still serve what matters.",
         "Nothing is ever deleted. Dropping a task completes its reminder and marks it dropped.",
       ]),
       .heading("1. Set up (once)"),
       .steps([
         "Click the task-priority icon in the menu bar. If asked, click **Grant access** and allow Reminders and Calendar.",
-        "Click **Start** on the “Set up your areas, calendar and lists” banner. Setup has four steps.",
+        "Click **Start** on the “Set up your areas, goals, lists and calendar” banner. Setup goes from what matters down to the details, as GTD does; the Goals step is optional, and the linking step appears only when you have goals and projects to link, so without goals it is five screens.",
         "**Areas**: the parts of your life your time goes to. Work, Personal and Free time are created for you. Click one to change its name, kind or hours per week. During work hours work comes first; outside them, personal and free time come first.",
-        "**Calendar**: say what your repeating and all-day events are (time off, birthday, anniversary, busy, info only, ignore), one tab per calendar. Entries filled in from their names are highlighted: check them. This is stored only in task-priority.",
+        "**Goals** (optional): if you already have a goal in mind, click **Set a goal first…** and say what done looks like and why it matters. Otherwise click **Continue to Reminders lists**; you can add goals later in the Goals pane.",
         "**Reminders lists**: give each list a role, such as an area, a new project, Someday / Maybe, Waiting For, or **Split later** to leave it alone for now. Select a list to see what is in it. Your lists stay yours: nothing moves out of them, and new tasks go into task-priority's own lists.",
-        "**Preview and apply**: check what will happen and click **Apply**. A snapshot of every reminder is saved first.",
+        "**Projects and goals** (only when you have goals and projects): pick the goal each project serves, or leave **No goal**.",
+        "**Calendar**: say what your repeating and all-day events are (time off, birthday, anniversary, busy, info only, ignore), one tab per calendar. Entries filled in from their names are highlighted: check them. This is stored only in task-priority.",
+        "**Preview and apply**: check what will happen and click **Apply**. A snapshot of every reminder is saved first. Apply saves the list roles and project links; areas, goals and calendar classifications are saved as you edit them.",
       ]),
+      .text(
+        "Opening setup again later (board and rituals button › **Set up (onboarding)**) shows what is saved, with **Open** beside each section, so you change only what you need."
+      ),
       .text(
         "Then open **Settings** (the gear) and check your work days and hours, the ritual times, which calendars can take over the Now view, and on the Lists tab the role of each Reminders list, including which hold Someday / Maybe and Waiting For. On the General tab, **Create ritual reminders** makes Reminders notify you when a ritual is due."
       ),
@@ -94,12 +100,17 @@ extension HelpTopic {
       .bullets([
         "**Daily planning** (each work day): look at today's calendar and put today's tasks in order by comparing them two at a time.",
         "**Shutdown** (end of the work day): see what you did, send loose ends to the inbox, check what you are waiting for.",
-        "**Weekly Review** (once a week): empty the inbox, check duplicates, projects and limits, order the week's tasks, and look at Someday.",
+        "**Weekly Review** (once a week): empty the inbox, check duplicates, projects and limits, check in on your goals, order the week's tasks, and look at Someday.",
+        "**Annual Review** (once a year, 1 January unless you change it): close or drop goals, move goals whose target year now fits another horizon, and add new ones.",
       ]),
       .text(
-        "A banner appears in the menu when a ritual is due. Click **Start**, or **Skip** if not today. If you ignore it, it goes away by itself (after 4 hours for the daily ones, 2 days for the Weekly Review)."
+        "A banner appears in the menu when a ritual is due. Click **Start**, or **Skip** if not today. If you ignore it, it goes away by itself (after 4 hours for the daily ones, 2 days for the Weekly Review, 2 weeks for the Annual Review)."
       ),
-      .heading("6. Look wider when you need to"),
+      .heading("6. Say what your projects are for"),
+      .text(
+        "Open the **Goals** pane (⌘4) and click **Add goal…**. Write the outcome, when it counts as done, and **why it matters to you**. Choose its area and horizon (**This year**, **Next two years** or **Long term**), and tick the projects that serve it. Goals do not change what Now picks; they make the Weekly Review ask whether your time goes where you want it."
+      ),
+      .heading("7. Look wider when you need to"),
       .text(
         "**Today** (⌘2) shows today's calendar and the next few tasks of each project, to spot work you can run in parallel. The **Projects board** (from the board and rituals button at the bottom of the menu) shows every active project, how much of its weekly time it got, and which ones are being left behind."
       ),
@@ -149,9 +160,9 @@ extension HelpTopic {
       .bullets([
         "**Banners** for setup and for rituals that are due, each with **Start** and, for rituals, **Skip**.",
         "**Capture field** (with the blue plus): type and press Return to add to the inbox. See *Inbox and Clarify* for what it understands.",
-        "**Now**, **Today** and **Inbox** panes, also on ⌘1, ⌘2 and ⌘3. The Inbox tab shows how many items wait.",
+        "**Now**, **Today**, **Inbox** and **Goals** panes, also on ⌘1 to ⌘4. The Inbox tab shows how many items wait.",
         "Errors, if any, in red.",
-        "At the bottom: when it last synced and what changed, the circular-arrow button (**Sync now**), the board and rituals button (Projects board, setup and the three rituals), the gear for Settings, and the power button to quit.",
+        "At the bottom: when it last synced and what changed, the circular-arrow button (**Sync now**), the board and rituals button (Projects board, setup and the four rituals), the gear for Settings, and the power button to quit.",
       ]),
       .text(
         "task-priority syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you click **Sync now**."
@@ -249,14 +260,51 @@ extension HelpTopic {
       ]),
     ])
 
+  static let goals = HelpTopic(
+    id: .goals, title: "Goals", symbol: "flag",
+    blocks: [
+      .text(
+        "A goal is an outcome you have committed to, with a horizon. Goals keep your projects serving real priorities rather than passing enthusiasms. They are kept only in task-priority, never in Reminders or Calendar."
+      ),
+      .heading("How goals fit GTD"),
+      .bullets([
+        "GTD looks at your work at several heights. From the ground up: **next actions**, **projects**, **areas**, **goals** for the next year or two, and a **long-term vision**. task-priority's horizons follow that: **This year** and **Next two years** are GTD's goals; **Long term** is its vision.",
+        "Priorities flow down: a goal is reached through projects, and each project through next actions. A project serves at most one goal, the one it serves most; tasks belong to a goal through their project.",
+        "Goals do not change what Now picks. You act on them in the reviews, where you set project shares, order the week with FVP, and activate or park projects.",
+      ]),
+      .heading("The Goals pane (⌘4)"),
+      .bullets([
+        "Active goals grouped by horizon. Each card shows the area, the target year, why it matters, the latest check-in (**On track**, **Slow** or **Stuck**), the projects that serve it and the hours worked on them this week. “No project serves it yet” is orange.",
+        "**Add goal…** opens the goal form; click a card to edit it. **Achieved and dropped** folds closed goals away at the bottom.",
+      ]),
+      .heading("The goal form"),
+      .bullets([
+        "**Goal**, **Done when** (what is true when it is achieved) and **Why does this matter to you?** Goals held for your own reasons get more effort than goals you think you should have.",
+        "**Obstacle (optional)**: what could get in the way, so you can plan around it.",
+        "**Area**, **Target year** and **Horizon**. A target year picks the horizon for you; you can still choose another.",
+        "**Projects that serve it**: tick them. Ticking a project that serves another goal moves it to this one.",
+        "**Achieved** and **Drop** close the goal; **Make active again** reopens it. Dropping a goal you no longer want is a good outcome, not a failure.",
+      ]),
+      .heading("Goals and other things"),
+      .bullets([
+        "**Someday**: an idea you are not committed to is a Someday project or a Someday / Maybe item, not a goal. Goals have no someday state. A Someday project can serve a goal, as a possible way to reach it.",
+        "**Area**: an area never ends (“stay healthy”); a goal does (“run a half marathon by June”).",
+        "**Project**: the how. A goal is achieved when its outcome is true, not when its projects are done.",
+        "Upkeep projects, such as fixing the boiler, need not serve a goal.",
+      ]),
+      .text(
+        "**This year** runs until the next Annual Review date (1 January unless changed in Settings › General). The **Goals per area** limit counts active This year and Next two years goals."
+      ),
+    ])
+
   static let rituals = HelpTopic(
     id: .rituals, title: "Rituals", symbol: "sunrise",
     blocks: [
       .text(
-        "Three rituals keep the system trusted. Their times are in Settings › General. When one is due, a banner shows in the menu with **Start** and **Skip**. It goes away when you finish or skip the ritual, or by itself after 4 hours (daily planning and shutdown) or 2 days (Weekly Review). You can open any ritual at any time from the board and rituals button."
+        "Four rituals keep the system trusted. Their times are in Settings › General. When one is due, a banner shows in the menu with **Start** and **Skip**. It goes away when you finish or skip the ritual, or by itself after 4 hours (daily planning and shutdown), 2 days (Weekly Review) or 2 weeks (Annual Review). You can open any ritual at any time from the board and rituals button."
       ),
       .text(
-        "task-priority sends no notifications itself. **Create ritual reminders** in Settings › General adds a Rituals list to Reminders with one repeating reminder per ritual; finishing or skipping a ritual completes that day's reminder."
+        "task-priority sends no notifications itself. **Create ritual reminders** in Settings › General adds a Rituals list to Reminders with one repeating reminder per daily or weekly ritual (the Annual Review has none yet); finishing or skipping a ritual completes that day's reminder."
       ),
       .heading("Daily planning"),
       .bullets([
@@ -271,12 +319,23 @@ extension HelpTopic {
         "**Waiting for**: what you are waiting on, and from whom.",
       ]),
       .heading("Weekly Review"),
-      .text("Four steps. The duplicate check with Codex starts by itself when the review opens."),
+      .text("Five steps. The duplicate check with Codex starts by itself when the review opens."),
       .steps([
         "**Get clear**: how many items are in the inbox (clarify them from the Inbox pane), duplicates to merge, and tasks whose reminder was deleted or moved away in Reminders, which you can drop.",
         "**Get current**: Waiting For items (**Got it** turns one back into a next action, **Done** completes it), active projects without a next action, projects with availability windows, and limit warnings.",
+        "**Goals**: for each This year and Next two years goal, the projects serving it, hours this week and when they were last worked, then a check-in: **On track**, **Slow** or **Stuck**, with an optional note. Check-ins are recorded, because writing progress down helps. A goal with no active project lists its Someday projects with **Activate**. Long-term goals are listed without a check-in. Last, **Active projects that serve no goal**, each with a goal picker; upkeep is fine there.",
         "**Plan the week**: capacity (planned hours against available hours) and **Start FVP** to order all next actions for the week.",
         "**Get creative**: Someday projects to **Activate**, and Someday / Maybe items to turn into next actions.",
+      ]),
+      .heading("Annual Review"),
+      .text(
+        "Once a year, 1 January unless you choose another date in Settings › General. A new year, a birthday or the start of a season is a natural moment for a fresh start. Four steps:"
+      ),
+      .steps([
+        "**Look back**: goals achieved or dropped since the last review, then each active goal: **Achieved**, **Keep** or **Drop**.",
+        "**Reclassify**: goals whose target year now fits another horizon, with **Move to** the suggested one, and This year goals without a target year, which you can move or edit.",
+        "**New goals**: your goals by horizon, **Edit…** and **Add goal…**.",
+        "**Limits**: goals per area over your limit.",
       ]),
     ])
 
@@ -299,15 +358,15 @@ extension HelpTopic {
     id: .settings, title: "Settings", symbol: "gearshape",
     blocks: [
       .bullets([
-        "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment); work days (in the order your Mac starts the week) and hours; ritual times and the Weekly Review day; the Codex model for estimates and duplicates; **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
-        "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
+        "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates; **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
+        "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent), the goal it serves (**No goal** or one active goal) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
         "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**. Below it, **Check for unused lists every 15 days** (on by default) flags your lists with nothing left to do; see *Reminders and Calendar*.",
-        "**Limits**: how many missions per area, active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
+        "**Limits**: how many goals per area (This year and Next two years only), active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
         "**Snapshots**: reminder snapshots and **Restore missing…**. See *Reminders and Calendar*.",
         "**Data**: why your tasks are reminders, where the data lives, and the fake data tools in development builds.",
       ]),
       .text(
-        "Not editable in the app yet: project availability windows, missions, and the number of tasks per project in Today (3)."
+        "Not editable in the app yet: project availability windows and the number of tasks per project in Today (3)."
       ),
     ])
 
@@ -368,7 +427,7 @@ extension HelpTopic {
     id: .mcp, title: "Codex and MCP", symbol: "terminal",
     blocks: [
       .text(
-        "The app includes `tp-mcp`, an MCP server for Codex and the ChatGPT desktop app, with the tools capture, now, today, complete, snooze, status, list and clarify. It has no bulk or destructive tools. It talks to the running app, and starts it if needed."
+        "The app includes `tp-mcp`, an MCP server for Codex and the ChatGPT desktop app, with the tools capture, now, today, complete, snooze, status, list, clarify and goals. **goals** is read-only: it gives each goal with its horizon, why it matters, the projects serving it, this week's hours and the latest check-in. It has no bulk or destructive tools. It talks to the running app, and starts it if needed."
       ),
       .text(
         "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in task-priority?”."
@@ -388,7 +447,19 @@ extension HelpTopic {
       ),
       .term(
         "Project",
-        "Something you want done that takes more than one action. It belongs to an area, gets its own task-priority list in Reminders for new tasks, can read from one of your lists, has a share of the area's weekly hours, and a status: Active, Someday or Done."
+        "Something you want done that takes more than one action. It belongs to an area, gets its own task-priority list in Reminders for new tasks, can read from one of your lists, has a share of the area's weekly hours, a status (Active, Someday or Done), and may serve one goal."
+      ),
+      .term(
+        "Goal",
+        "An outcome you have committed to, with a Done when, a reason, an area and a horizon. Projects serve it. Active, Achieved or Dropped; no someday state. Kept only in task-priority."
+      ),
+      .term(
+        "Horizon",
+        "When a goal should be reached: This year (until the next Annual Review), Next two years, or Long term. From GTD's horizons of focus."
+      ),
+      .term(
+        "Check-in",
+        "A recorded On track, Slow or Stuck, with an optional note, for a goal in the Weekly Review. The Goals pane shows the latest."
       ),
       .term(
         "Share",
@@ -504,11 +575,7 @@ extension HelpTopic {
       ),
       .term(
         "Limits",
-        "How many missions, active projects and tasks in today's plan you aim for. Going over shows a warning; nothing is blocked."
-      ),
-      .term(
-        "Mission",
-        "A large goal in an area. Counted for the missions limit; not editable in the app yet."
+        "How many goals per area, active projects and tasks in today's plan you aim for. Going over shows a warning; nothing is blocked."
       ),
       .term(
         "Availability window",
@@ -516,7 +583,11 @@ extension HelpTopic {
       ),
       .term(
         "Rituals",
-        "Daily planning, shutdown and the Weekly Review: short routines that keep the lists trusted."
+        "Daily planning, shutdown, the Weekly Review and the Annual Review: short routines that keep the lists trusted."
+      ),
+      .term(
+        "Annual Review",
+        "A yearly ritual, 1 January unless changed in Settings: close or drop goals, move them to the horizon their target year now fits, and add new ones."
       ),
       .term(
         "List role",

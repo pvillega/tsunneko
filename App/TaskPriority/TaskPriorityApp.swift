@@ -38,6 +38,7 @@ enum Pane: String, CaseIterable, Identifiable {
   case now = "Now"
   case today = "Today"
   case inbox = "Inbox"
+  case goals = "Goals"
   var id: String { rawValue }
 }
 
@@ -62,7 +63,7 @@ struct MenuContent: View {
       if model.hasAccess && model.needsOnboarding {
         HStack(spacing: 10) {
           SymbolTile(systemName: "sparkles", color: .blue)
-          Text("Set up your areas, calendar and lists.").font(.callout)
+          Text("Set up your areas, goals, lists and calendar.").font(.callout)
           Spacer()
           Button("Start") { show("onboarding") }
             .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.small)
@@ -107,7 +108,7 @@ struct MenuContent: View {
       .labelsHidden()
       .frame(maxWidth: .infinity)
       .background {
-        // ⌘1 to ⌘3 switch panes.
+        // ⌘1 to ⌘4 switch panes.
         ForEach(Array(Pane.allCases.enumerated()), id: \.offset) { index, item in
           Button("") { pane = item }
             .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
@@ -119,6 +120,7 @@ struct MenuContent: View {
         case .now: NowPane(model: model)
         case .today: TodayPane(model: model)
         case .inbox: InboxPane(model: model)
+        case .goals: GoalsPane(model: model)
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)

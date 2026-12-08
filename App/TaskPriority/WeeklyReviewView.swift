@@ -5,11 +5,12 @@ import TaskPriorityStore
 /// The Weekly Review wizard (C11, flow 5): get clear, get current, plan the week, get creative.
 struct WeeklyReviewView: View {
   enum Step: Int, CaseIterable {
-    case clear, current, plan, creative
+    case clear, current, goals, plan, creative
     var title: String {
       switch self {
       case .clear: "Get clear"
       case .current: "Get current"
+      case .goals: "Goals"
       case .plan: "Plan the week"
       case .creative: "Get creative"
       }
@@ -30,6 +31,7 @@ struct WeeklyReviewView: View {
           switch step {
           case .clear: clear
           case .current: current
+          case .goals: WeeklyGoalsStep(model: model)
           case .plan: plan
           case .creative: creative
           }

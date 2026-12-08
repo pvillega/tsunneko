@@ -43,11 +43,12 @@ extension AppModel {
     if activeRitual == kind { activeRitual = nil }
   }
 
-  /// The order rituals are listed in everywhere: the day's two, then the week's.
-  static let ritualKinds: [Ritual.Kind] = [.dailyPlanning, .shutdown, .weeklyReview]
+  /// The order rituals are listed in everywhere: the day's two, the week's, then the year's.
+  static let ritualKinds: [Ritual.Kind] = [.dailyPlanning, .shutdown, .weeklyReview, .annualReview]
 
   static let ritualTitles: [Ritual.Kind: String] = [
     .dailyPlanning: "Daily planning", .shutdown: "Shutdown", .weeklyReview: "Weekly Review",
+    .annualReview: "Annual Review",
   ]
 
   /// Creates the "Rituals" list with one recurring reminder per ritual, so Reminders sends the
@@ -61,7 +62,8 @@ extension AppModel {
         listID = try bridge.createList(title: "Rituals")
         UserDefaults.app.set(listID, forKey: "list.rituals")
       }
-      for ritual in settings.rituals {
+      // Reminders gets weekly rituals only; the bridge has no yearly repeat yet.
+      for ritual in settings.rituals where ritual.yearly == nil {
         try bridge.createRecurringReminder(
           title: Self.ritualTitles[ritual.kind]!, listID: listID, weekdays: ritual.weekdays,
           minute: ritual.minute)
@@ -128,16 +130,16 @@ extension AppModel {
   func warnings(at now: Date, dailyPlanCount: Int = 0) -> [LimitWarning] {
     limitWarnings(
       areas: areas.map(\.area), projects: projects.map(\.project),
-      missions: ((try? store.missions()) ?? []).map(\.mission),
+      goals: goals.map(\.goal),
       capacity: capacityThisWeek(at: now), dailyPlanCount: dailyPlanCount,
       limits: settings.limits.core)
   }
 
   func describe(_ warning: LimitWarning) -> String {
     switch warning {
-    case .missions(let areaID, let count, let limit):
+    case .goals(let areaID, let count, let limit):
       let area = areas.first { $0.id == areaID }?.name ?? "an area"
-      return "\(count) missions in \(area); your limit is \(limit)."
+      return "\(count) goals for this year and the next two in \(area); your limit is \(limit)."
     case .activeProjects(let kind, let count, let limit):
       return
         "\(count) active \(kind == .work ? "work" : "personal") projects; your limit is \(limit)."

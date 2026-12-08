@@ -125,6 +125,16 @@ let tools = [
         ]),
       ], required: ["id", "outcome"]),
     annotations: .init(title: "Clarify", destructiveHint: false)),
+  Tool(
+    name: "goals",
+    description: """
+      The owner's goals: outcome (doneWhen), why it matters, area, horizon (thisYear, \
+      nextTwoYears, longTerm), target year, status, the projects serving it, minutes worked on \
+      them this week and the latest weekly check-in (onTrack, slow, stuck). Read-only. Goals do \
+      not change what `now` picks; use them to explain why work matters or which project serves what.
+      """,
+    inputSchema: schema([:]),
+    annotations: .init(title: "Goals", readOnlyHint: true)),
 ]
 
 // MARK: Calls
@@ -157,6 +167,7 @@ func request(_ name: String, _ arguments: [String: Value]?) throws -> IPCRequest
     return .status(id: args.id, status: status)
   case "list": return .list(try decode(ListRequest.self, arguments))
   case "clarify": return .clarify(try decode(ClarifyRequest.self, arguments))
+  case "goals": return .goals
   default: throw IPCError.badMessage("Unknown tool \(name).")
   }
 }
@@ -219,6 +230,7 @@ func render(_ response: IPCResponse) -> CallTool.Result {
   case .list(let list): value = list
   case .now(let now): value = now
   case .today(let today): value = today
+  case .goals(let goals): value = goals
   }
   let data = (try? encoder.encode(value)) ?? Data("null".utf8)
   return result(String(decoding: data, as: UTF8.self))
@@ -231,7 +243,7 @@ let instructions = """
   task-priority is the owner's GTD app. For "what should I do now?" call `now` once and answer \
   from its result; for today's plan call `today`. Every tool talks to the running app; never run \
   tp-mcp from a shell. Capture new items with `capture`; use `list` before `clarify`, \
-  `complete`, `snooze` or `status` when you need a task id.
+  `complete`, `snooze` or `status` when you need a task id. `goals` lists what the work is for.
   """
 
 let server = Server(

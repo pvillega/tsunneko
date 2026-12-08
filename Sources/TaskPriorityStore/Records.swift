@@ -27,24 +27,72 @@ public struct AreaRecord: Codable, Hashable, Sendable, FetchableRecord, Persista
   public var area: Area { Area(id: id, name: name, kind: kind, weeklyHours: weeklyHours) }
 }
 
-public struct MissionRecord: Codable, Hashable, Sendable, FetchableRecord, PersistableRecord {
-  public static let databaseTableName = "mission"
+/// A goal (above projects). SQLite only; nothing about goals is written to Reminders.
+public struct GoalRecord: Codable, Hashable, Sendable, FetchableRecord, PersistableRecord {
+  public static let databaseTableName = "goal"
   public var id: UUID
   public var name: String
+  public var doneWhen: String
+  public var why: String
+  public var obstacle: String
   public var areaId: UUID
+  public var horizon: Goal.Horizon
+  public var targetYear: Int?
+  public var status: Goal.Status
+  public var closedAt: Date?
   public var createdAt: Date
   public var updatedAt: Date
   public var deletedAt: Date?
 
-  public init(_ mission: Mission, at now: Date) {
-    id = mission.id
-    name = mission.name
-    areaId = mission.areaID
+  public init(_ goal: Goal, at now: Date) {
+    id = goal.id
+    name = goal.name
+    doneWhen = goal.doneWhen
+    why = goal.why
+    obstacle = goal.obstacle
+    areaId = goal.areaID
+    horizon = goal.horizon
+    targetYear = goal.targetYear
+    status = goal.status
+    closedAt = goal.closedAt
     createdAt = now
     updatedAt = now
   }
 
-  public var mission: Mission { Mission(id: id, name: name, areaID: areaId) }
+  /// Copies `goal` onto this record, keeping its timestamps.
+  public mutating func apply(_ goal: Goal) {
+    let created = createdAt
+    self = GoalRecord(goal, at: updatedAt)
+    createdAt = created
+  }
+
+  public var goal: Goal {
+    Goal(
+      id: id, name: name, doneWhen: doneWhen, why: why, obstacle: obstacle, areaID: areaId,
+      horizon: horizon, targetYear: targetYear, status: status, closedAt: closedAt)
+  }
+}
+
+/// A recorded weekly check-in on a goal.
+public struct GoalCheckInRecord: Codable, Hashable, Sendable, FetchableRecord, PersistableRecord {
+  public static let databaseTableName = "goalCheckIn"
+  public var id: UUID
+  public var goalId: UUID
+  public var rating: GoalCheckIn.Rating
+  public var note: String
+  public var at: Date
+
+  public init(_ checkIn: GoalCheckIn) {
+    id = checkIn.id
+    goalId = checkIn.goalID
+    rating = checkIn.rating
+    note = checkIn.note
+    at = checkIn.at
+  }
+
+  public var checkIn: GoalCheckIn {
+    GoalCheckIn(id: id, goalID: goalId, rating: rating, note: note, at: at)
+  }
 }
 
 public struct ProjectRecord: Codable, Hashable, Sendable, FetchableRecord, PersistableRecord {
@@ -57,6 +105,7 @@ public struct ProjectRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
   public var windows: [AvailabilityWindow]
   /// The project's own list in Reminders; nil for someday projects (R2-Q2).
   public var reminderListID: String?
+  public var goalId: UUID?
   public var createdAt: Date
   public var updatedAt: Date
   public var deletedAt: Date?
@@ -68,6 +117,7 @@ public struct ProjectRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
     share = project.share
     status = project.status
     windows = project.windows
+    goalId = project.goalID
     self.reminderListID = reminderListID
     createdAt = now
     updatedAt = now
@@ -75,7 +125,8 @@ public struct ProjectRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
 
   public var project: Project {
     Project(
-      id: id, name: name, areaID: areaId, share: share, status: status, windows: windows)
+      id: id, name: name, areaID: areaId, share: share, status: status, windows: windows,
+      goalID: goalId)
   }
 }
 

@@ -182,3 +182,58 @@ final class Counter: @unchecked Sendable {
     #expect(IPCCoding.parseDate("next tuesday") == nil)
   }
 }
+
+@Suite struct GoalsToolTests {
+  @Test func goalsListActiveFirstWithServingProjectsHoursAndLatestCheckIn() throws {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "UTC")!
+    calendar.firstWeekday = 2
+    // Wednesday 9 Dec 2026; the week started Monday 7 Dec.
+    let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 9, hour: 12))!
+    let store = try Store.inMemory()
+    let home = Area(name: "Home", kind: .personal, weeklyHours: 10)
+    let vision = Goal(name: "Own a house", areaID: home.id, horizon: .longTerm)
+    let fit = Goal(
+      name: "Run a half marathon", doneWhen: "Finish under 2 h", why: "Feel strong at 50",
+      areaID: home.id, horizon: .thisYear, targetYear: 2026)
+    let old = Goal(name: "Old aim", areaID: home.id, horizon: .thisYear, status: .dropped)
+    let training = Project(name: "Training plan", areaID: home.id, share: 0.5, goalID: fit.id)
+    let other = Project(name: "Garden", areaID: home.id, share: 0.5)
+    try store.save(AreaRecord(home, at: now), at: now)
+    for goal in [old, vision, fit] { try store.save(GoalRecord(goal, at: now), at: now) }
+    for project in [training, other] { try store.save(ProjectRecord(project, at: now), at: now) }
+    let lastWeek = now.addingTimeInterval(-7 * 86400)
+    for (project, at, minutes) in [(training, now, 45), (training, lastWeek, 90), (other, now, 30)]
+    {
+      try store.record(
+        HistoryRecord(taskId: nil, projectId: project.id, kind: .worked, at: at, minutes: minutes))
+    }
+    try store.record(GoalCheckIn(goalID: fit.id, rating: .slow, at: lastWeek))
+    try store.record(GoalCheckIn(goalID: fit.id, rating: .onTrack, note: "10 km done", at: now))
+
+    let handler = IPCHandler(
+      service: TaskService(store: store, reminders: FakeReminders()),
+      engineContext: { _ in throw IPCError.badMessage("unused") }, calendar: calendar,
+      clock: { now })
+    guard case .goals(let goals) = handler.handle(.goals) else {
+      Issue.record("goals failed")
+      return
+    }
+    #expect(goals.map(\.name) == ["Run a half marathon", "Own a house", "Old aim"])
+    #expect(goals[0].projects.map(\.name) == ["Training plan"] && goals[0].area == "Home")
+    // Only this week's minutes on serving projects: not last week's 90, not Garden's 30.
+    #expect(goals[0].minutesThisWeek == 45)
+    #expect(
+      goals[0].latestCheckIn?.rating == .onTrack && goals[0].latestCheckIn?.note == "10 km done")
+    #expect(goals[1].projects.isEmpty && goals[1].latestCheckIn == nil)
+
+    // The answer survives the socket's JSON coding.
+    let data = try IPCCoding.encoder().encode(IPCResponse.goals(goals))
+    let decoded = try IPCCoding.decoder().decode(IPCResponse.self, from: data)
+    guard case .goals(let back) = decoded else {
+      Issue.record("decode")
+      return
+    }
+    #expect(back.map(\.name) == goals.map(\.name) && back[0].horizon == .thisYear)
+  }
+}

@@ -3,16 +3,19 @@ import TaskPriorityApple
 import TaskPriorityCore
 import TaskPriorityStore
 
-/// Onboarding wizard: areas, calendar classification, Reminders list mapping, apply.
-/// One thing per step; projects come from mapping lists in step 3.
+/// Onboarding wizard, goals first (C27, C41): areas, optional goals, Reminders list roles,
+/// optional project-goal links, calendar, then preview and apply. One thing per step. Reopened
+/// after setup, it starts at an overview of what is saved, with a shortcut to each section.
 struct OnboardingView: View {
   enum Step: Int, CaseIterable {
-    case areas, calendar, lists, apply
+    case areas, goals, lists, links, calendar, apply
     var title: String {
       switch self {
       case .areas: "Areas"
-      case .calendar: "Calendar"
+      case .goals: "Goals"
       case .lists: "Reminders lists"
+      case .links: "Projects and goals"
+      case .calendar: "Calendar"
       case .apply: "Preview and apply"
       }
     }
@@ -27,51 +30,137 @@ struct OnboardingView: View {
   @State private var applying = false
   @State private var series: [CalendarSeries] = []
   @State private var calendarTab: String?
+  /// Links chosen in the linking step, saved only on Apply, after new projects exist.
+  @State private var links: [AppModel.LinkKey: UUID?] = [:]
+  @State private var editingGoal: Goal?
+  /// Set when the wizard opens after setup was done once: show the section chooser.
+  @State private var showsOverview = false
+
+  var activeGoals: [Goal] { model.goals.map(\.goal).filter { $0.status == .active } }
+
+  /// The linking step shows only when there is something to link.
+  var steps: [Step] {
+    let linkable = !activeGoals.isEmpty && !model.linkCandidates(choices).isEmpty
+    return Step.allCases.filter { $0 != .links || linkable }
+  }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      StepHeader(
-        title: "Set up task-priority", systemImage: "sparkles", step: step.rawValue,
-        count: Step.allCases.count, stepTitle: step.title)
+      if showsOverview {
+        Label("Set up task-priority", systemImage: "sparkles").font(.title.weight(.bold))
+      } else {
+        StepHeader(
+          title: "Set up task-priority", systemImage: "sparkles",
+          step: steps.firstIndex(of: step) ?? 0, count: steps.count, stepTitle: step.title)
+      }
       VStack(alignment: .leading, spacing: 12) {
-        switch step {
-        case .areas: areasStep
-        case .calendar: calendarStep
-        case .lists: listsStep
-        case .apply:
-          ScrollView {
-            VStack(alignment: .leading, spacing: 12) { applyStep }
-              .frame(maxWidth: .infinity, alignment: .leading)
+        if showsOverview {
+          overview
+        } else {
+          switch step {
+          case .areas: areasStep
+          case .goals: goalsStep
+          case .lists: listsStep
+          case .links: linksStep
+          case .calendar: calendarStep
+          case .apply:
+            ScrollView {
+              VStack(alignment: .leading, spacing: 12) { applyStep }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
           }
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-      HStack {
-        if step != .areas && result == nil {
-          Button("Back") { step = Step(rawValue: step.rawValue - 1)! }
-        }
-        Spacer()
-        if step != .apply {
-          Button("Next") {
-            step = Step(rawValue: step.rawValue + 1)!
-            if step == .apply { Task { preview = await model.preview(choices, asNext: asNext) } }
+      if !showsOverview && editingGoal == nil {
+        HStack {
+          if step != .areas && result == nil {
+            Button("Back") { move(-1) }
           }
-          .buttonStyle(.borderedProminent)
-          .disabled(step == .areas && model.areas.isEmpty)
+          Spacer()
+          if step != .apply {
+            Button(step == .goals ? "Continue to Reminders lists" : "Next") { move(1) }
+              .buttonStyle(.borderedProminent)
+              .disabled(step == .areas && model.areas.isEmpty)
+          }
         }
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
       }
-      .buttonBorderShape(.capsule)
-      .controlSize(.large)
     }
     .padding(20)
     .onAppear {
+      // Decided before the default areas are seeded: seeding is not finishing setup.
+      showsOverview = !model.needsOnboarding
       model.seedDefaultAreas()
       choices = model.savedListChoices
     }
     .frame(minWidth: 760, minHeight: 560, alignment: .topLeading)
   }
 
-  // MARK: Step 1, areas
+  func move(_ offset: Int) {
+    let visible = steps
+    guard let index = visible.firstIndex(of: step), visible.indices.contains(index + offset)
+    else { return }
+    step = visible[index + offset]
+    if step == .apply { Task { preview = await model.preview(choices, asNext: asNext) } }
+  }
+
+  // MARK: Overview, when setup is reopened
+
+  @ViewBuilder var overview: some View {
+    Text("Setup is done. Open the section you want to change; everything else stays as it is.")
+      .foregroundStyle(.secondary)
+    let linked = model.projects.filter { $0.goalId != nil }.count
+    let roles = model.savedListChoices.count
+    let classified = model.classifications.count
+    VStack(spacing: 0) {
+      overviewRow(
+        .areas, "square.grid.2x2", model.areas.map(\.name).joined(separator: ", "))
+      Divider().padding(.leading, 44)
+      overviewRow(
+        .goals, "flag",
+        "\(activeGoals.count) active \(activeGoals.count == 1 ? "goal" : "goals"), \(linked) linked \(linked == 1 ? "project" : "projects")"
+      )
+      Divider().padding(.leading, 44)
+      overviewRow(
+        .lists, "list.bullet", "\(roles) \(roles == 1 ? "list has" : "lists have") a role")
+      Divider().padding(.leading, 44)
+      overviewRow(
+        .calendar, "calendar",
+        "\(classified) \(classified == 1 ? "entry" : "entries") classified")
+    }
+    .group()
+    HStack {
+      Button("Walk through every step") {
+        step = .areas
+        showsOverview = false
+      }
+      Spacer()
+      Button("Done") { NSApplication.shared.keyWindow?.close() }
+        .buttonStyle(.borderedProminent)
+    }
+    .buttonBorderShape(.capsule)
+  }
+
+  func overviewRow(_ target: Step, _ symbol: String, _ summary: String) -> some View {
+    HStack(spacing: 10) {
+      SymbolTile(systemName: symbol, color: .blue, size: 24)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(target == .goals ? "Goals and project links" : target.title)
+        Text(summary).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+      }
+      Spacer()
+      Button("Open") {
+        step = target
+        showsOverview = false
+      }
+      .buttonBorderShape(.capsule).controlSize(.small)
+    }
+    .padding(.vertical, 8).padding(.horizontal, 10)
+  }
+
+  // MARK: Areas
 
   @ViewBuilder var areasStep: some View {
     Text(
@@ -81,6 +170,73 @@ struct OnboardingView: View {
     .fixedSize(horizontal: false, vertical: true)
     Form { AreasEditor(model: model) }
       .formStyle(.grouped)
+  }
+
+  // MARK: Goals (optional)
+
+  @ViewBuilder var goalsStep: some View {
+    if let goal = editingGoal {
+      ScrollView {
+        GoalEditor(model: model, goal: goal) { editingGoal = nil }.padding(.trailing, 8)
+      }
+    } else {
+      Text(
+        "Goals say what your projects are for: outcomes you have committed to, this year, in the next two years or in the long term. If you already have one in mind, add it now and your projects can serve it. If not, continue; you can add goals later in the Goals tab (⌘4)."
+      )
+      .foregroundStyle(.secondary)
+      .fixedSize(horizontal: false, vertical: true)
+      if !activeGoals.isEmpty {
+        VStack(spacing: 0) {
+          ForEach(activeGoals) { goal in
+            HStack {
+              Text(goal.name)
+              Text(goal.horizon.title).font(.caption).foregroundStyle(.secondary)
+              Spacer()
+              Button("Edit…") { editingGoal = goal }.controlSize(.small)
+            }
+            .padding(.vertical, 6).padding(.horizontal, 10)
+          }
+        }
+        .group()
+      }
+      Button(activeGoals.isEmpty ? "Set a goal first…" : "Add another goal…") {
+        let area = model.areas.first { $0.kind == .personal } ?? model.areas.first
+        if let area { editingGoal = Goal(name: "", areaID: area.id, horizon: .thisYear) }
+      }
+      .buttonStyle(.bordered).buttonBorderShape(.capsule)
+    }
+  }
+
+  // MARK: Project-goal links (optional)
+
+  @ViewBuilder var linksStep: some View {
+    Text(
+      "Which goal does each project serve? Pick one, or leave No goal: upkeep does not need one. Links are saved when you apply, and they do not change what Now picks."
+    )
+    .foregroundStyle(.secondary)
+    .fixedSize(horizontal: false, vertical: true)
+    ScrollView {
+      VStack(spacing: 0) {
+        ForEach(model.linkCandidates(choices)) { candidate in
+          HStack {
+            Text(candidate.name)
+            Text(model.areas.first { $0.id == candidate.areaID }?.name ?? "")
+              .font(.caption).foregroundStyle(.secondary)
+            if candidate.isNew {
+              Text("New").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            GoalPicker(
+              model: model,
+              selection: Binding(
+                get: { links[candidate.key] ?? candidate.current },
+                set: { value in links[candidate.key] = .some(value) }))
+          }
+          .padding(.vertical, 6).padding(.horizontal, 10)
+        }
+      }
+      .group()
+    }
   }
 
   // MARK: Step 2, calendar classification (SQLite only)
@@ -222,13 +378,13 @@ struct OnboardingView: View {
       toReview ? Color.orange.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: 6))
   }
 
-  // MARK: Step 3, Reminders list mapping
+  // MARK: Reminders list mapping
 
   var listsStep: some View {
     ListRolesEditor(model: model, choices: $choices, asNext: $asNext)
   }
 
-  // MARK: Step 4, preview and apply
+  // MARK: Preview and apply
 
   @ViewBuilder var applyStep: some View {
     Text("A snapshot of every reminder is saved first, so this can be undone.")
@@ -239,6 +395,20 @@ struct OnboardingView: View {
         Text(item.outcome).foregroundStyle(.secondary)
       }
     }
+    let pending = pendingLinks
+    if !pending.isEmpty {
+      Text("Projects and goals").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+      ForEach(pending, id: \.project) { line in
+        HStack(alignment: .top) {
+          Text(line.project).frame(width: 180, alignment: .leading)
+          Text(line.goal).foregroundStyle(.secondary)
+        }
+      }
+    }
+    Text(
+      "Areas, goals and calendar classifications are saved as you edit them; Apply saves the list roles and project links."
+    )
+    .font(.caption).foregroundStyle(.secondary)
     if let result {
       Label(result, systemImage: "checkmark.circle").foregroundStyle(.green)
       Button("Done") { NSApplication.shared.keyWindow?.close() }
@@ -246,13 +416,27 @@ struct OnboardingView: View {
     } else {
       Button(applying ? "Applying…" : "Apply") {
         applying = true
+        // Taken before Apply, while new projects are still drafts keyed by their list.
+        let candidates = model.linkCandidates(choices)
         Task {
           result = await model.applyOnboarding(choices, asNext: asNext)
+          model.applyGoalLinks(links, candidates: candidates)
           applying = false
         }
       }
       .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
       .disabled(applying)
+    }
+  }
+}
+
+extension OnboardingView {
+  /// Link changes the owner made, for the preview.
+  var pendingLinks: [(project: String, goal: String)] {
+    model.linkCandidates(choices).compactMap { candidate in
+      guard let choice = links[candidate.key], choice != candidate.current else { return nil }
+      let name = choice.flatMap { id in activeGoals.first { $0.id == id }?.name }
+      return (candidate.name, name.map { "Serves \($0)" } ?? "No goal")
     }
   }
 }

@@ -12,6 +12,8 @@ public enum IPCRequest: Codable, Sendable, Equatable {
   case status(id: UUID, status: TaskItem.Status)
   case list(ListRequest)
   case clarify(ClarifyRequest)
+  /// Read-only: goals with their horizon, serving projects and latest check-in.
+  case goals
 }
 
 public struct SnoozeRequest: Codable, Sendable, Equatable {
@@ -103,7 +105,32 @@ public enum IPCResponse: Codable, Sendable, Equatable {
   case list(ListResult)
   case now(NowResult)
   case today(TodayResult)
+  case goals([GoalSummary])
   case failure(String)
+}
+
+/// A goal as the model sees it. Goals rank nothing in `now`; they explain why projects matter.
+public struct GoalSummary: Codable, Sendable, Equatable {
+  public struct CheckIn: Codable, Sendable, Equatable {
+    public var rating: GoalCheckIn.Rating
+    public var note: String
+    public var at: Date
+  }
+
+  public var id: UUID
+  public var name: String
+  public var doneWhen: String
+  public var why: String
+  public var obstacle: String
+  public var area: String?
+  public var horizon: Goal.Horizon
+  public var targetYear: Int?
+  public var status: Goal.Status
+  /// Projects that serve this goal.
+  public var projects: [ProjectSummary]
+  /// Minutes logged this week on those projects.
+  public var minutesThisWeek: Int
+  public var latestCheckIn: CheckIn?
 }
 
 /// A task as the model sees it, with project and area names instead of ids.

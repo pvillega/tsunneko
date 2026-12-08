@@ -459,14 +459,19 @@ func pickedTitle(_ view: NowView) -> String? {
     let fiveWork = (1...5).map { Project(name: "W\($0)", areaID: f.work.id, share: 0.1) }
     let fivePersonal = (1...5).map { Project(name: "P\($0)", areaID: f.home.id, share: 0.1) }
     let someday = Project(name: "Later", areaID: f.work.id, share: 0, status: .someday)
-    let missions = (1...3).map { Mission(name: "M\($0)", areaID: f.home.id) }
+    // Long-term and closed goals do not count: 3 near-term active goals against a limit of 2.
+    let goals =
+      (1...3).map { Goal(name: "G\($0)", areaID: f.home.id, horizon: .nextTwoYears) } + [
+        Goal(name: "Vision", areaID: f.home.id, horizon: .longTerm),
+        Goal(name: "Done", areaID: f.home.id, horizon: .thisYear, status: .achieved),
+      ]
     let warnings = limitWarnings(
       areas: [f.work, f.home], projects: fiveWork + [someday] + fivePersonal,
-      missions: missions, capacity: Capacity(availableMinutes: 100, plannedMinutes: 101),
+      goals: goals, capacity: Capacity(availableMinutes: 100, plannedMinutes: 101),
       dailyPlanCount: 5)
     #expect(
       warnings == [
-        .missions(areaID: f.home.id, count: 3, limit: 2),
+        .goals(areaID: f.home.id, count: 3, limit: 2),
         .activeProjects(kind: .personal, count: 5, limit: 4),
         .plannedHours(load: 1.01, limit: 1),
       ])

@@ -72,10 +72,12 @@ public struct Project: Identifiable, Hashable, Sendable {
   public var status: Status
   /// Empty means always actionable.
   public var windows: [AvailabilityWindow]
+  /// The one goal this project serves most, if any. The engine ignores it; the reviews use it.
+  public var goalID: UUID?
 
   public init(
     id: UUID = UUID(), name: String, areaID: UUID, share: Double, status: Status = .active,
-    windows: [AvailabilityWindow] = []
+    windows: [AvailabilityWindow] = [], goalID: UUID? = nil
   ) {
     self.id = id
     self.name = name
@@ -83,6 +85,7 @@ public struct Project: Identifiable, Hashable, Sendable {
     self.share = share
     self.status = status
     self.windows = windows
+    self.goalID = goalID
   }
 
   public func isOpen(at date: Date, calendar: Calendar) -> Bool {

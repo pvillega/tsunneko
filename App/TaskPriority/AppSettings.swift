@@ -22,6 +22,9 @@ struct AppSettings: Codable, Equatable {
   /// Share of its area's hours a new project starts with, from onboarding or Settings. Optional so
   /// settings saved before it existed still decode.
   var newProjectSharePercent: Int?
+  /// The Annual Review date, 1 January unless changed. Optional so older settings still decode.
+  var annualReviewMonth: Int?
+  var annualReviewDay: Int?
 
   var newProjectShare: Double { Double(newProjectSharePercent ?? 10) / 100 }
   /// Whether the owner's lists with nothing open are flagged every 15 days. Optional so settings
@@ -31,6 +34,15 @@ struct AppSettings: Codable, Equatable {
   var checksUnusedLists: Bool {
     get { unusedListCheck ?? true }
     set { unusedListCheck = newValue }
+  }
+
+  /// When the Annual Review is due; it also decides where "This year" ends for goals.
+  var annualReview: MonthDay {
+    get { MonthDay(month: annualReviewMonth ?? 1, day: annualReviewDay ?? 1) }
+    set {
+      annualReviewMonth = newValue.month
+      annualReviewDay = newValue.day
+    }
   }
 
   /// `Calendar` weekdays (1 = Sunday) in the order this Mac shows a week.
@@ -48,6 +60,7 @@ struct AppSettings: Codable, Equatable {
       .dailyPlanning(weekdays: workDays, minute: dailyPlanningMinute),
       .shutdown(weekdays: workDays, minute: shutdownMinute),
       .weeklyReview(weekday: weeklyReviewWeekday, minute: weeklyReviewMinute),
+      .annualReview(date: annualReview),
     ]
   }
 
@@ -69,15 +82,21 @@ struct AppSettings: Codable, Equatable {
 
 /// Q16 defaults, Codable for preferences.
 struct LimitSettingsCodable: Codable, Equatable {
-  var missionsPerArea = 2
+  var goalsPerArea = 2
   var activeWorkProjects = 5
   var activePersonalProjects = 4
   var plannedCapacityFraction = 1.0
   var tasksInDailyPlan = 5
 
+  // Goals replaced missions; the saved key keeps its old name so existing settings still decode.
+  enum CodingKeys: String, CodingKey {
+    case goalsPerArea = "missionsPerArea"
+    case activeWorkProjects, activePersonalProjects, plannedCapacityFraction, tasksInDailyPlan
+  }
+
   var core: LimitSettings {
     var limits = LimitSettings()
-    limits.missionsPerArea = missionsPerArea
+    limits.goalsPerArea = goalsPerArea
     limits.activeWorkProjects = activeWorkProjects
     limits.activePersonalProjects = activePersonalProjects
     limits.plannedCapacityFraction = plannedCapacityFraction

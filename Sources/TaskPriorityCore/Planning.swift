@@ -59,21 +59,9 @@ extension EngineContext {
 
 // MARK: Limits (C13, Q16)
 
-/// A mission or goal, the level above projects (Slow Productivity).
-public struct Mission: Identifiable, Hashable, Sendable {
-  public var id: UUID
-  public var name: String
-  public var areaID: UUID
-
-  public init(id: UUID = UUID(), name: String, areaID: UUID) {
-    self.id = id
-    self.name = name
-    self.areaID = areaID
-  }
-}
-
 public struct LimitSettings: Hashable, Sendable {
-  public var missionsPerArea = 2
+  /// Active This year and Next two years goals per area (Newport's missions; long term not counted).
+  public var goalsPerArea = 2
   public var activeWorkProjects = 5
   public var activePersonalProjects = 4
   public var plannedCapacityFraction = 1.0
@@ -84,21 +72,22 @@ public struct LimitSettings: Hashable, Sendable {
 
 /// A limit that is exceeded. The app warns; it never blocks (C13).
 public enum LimitWarning: Hashable, Sendable {
-  case missions(areaID: UUID, count: Int, limit: Int)
+  case goals(areaID: UUID, count: Int, limit: Int)
   case activeProjects(kind: Area.Kind, count: Int, limit: Int)
   case plannedHours(load: Double, limit: Double)
   case dailyPlan(count: Int, limit: Int)
 }
 
 public func limitWarnings(
-  areas: [Area], projects: [Project], missions: [Mission], capacity: Capacity?,
+  areas: [Area], projects: [Project], goals: [Goal], capacity: Capacity?,
   dailyPlanCount: Int, limits: LimitSettings = LimitSettings()
 ) -> [LimitWarning] {
   var warnings: [LimitWarning] = []
   for area in areas {
-    let count = missions.filter { $0.areaID == area.id }.count
-    if count > limits.missionsPerArea {
-      warnings.append(.missions(areaID: area.id, count: count, limit: limits.missionsPerArea))
+    let count = goals.filter { $0.areaID == area.id && $0.status == .active && $0.isNearTerm }
+      .count
+    if count > limits.goalsPerArea {
+      warnings.append(.goals(areaID: area.id, count: count, limit: limits.goalsPerArea))
     }
   }
   let kinds = Dictionary(uniqueKeysWithValues: areas.map { ($0.id, $0.kind) })

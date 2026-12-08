@@ -113,6 +113,36 @@ enum Schema {
       // The list each reminder was last seen in, so list membership applies only on a change.
       try db.alter(table: "task") { t in t.add(column: "listID", .text) }
     }
+    migrator.registerMigration("v5: goals") { db in
+      try db.create(table: "goal") { t in
+        t.primaryKey("id", .blob)
+        t.column("name", .text).notNull()
+        t.column("doneWhen", .text).notNull().defaults(to: "")
+        t.column("why", .text).notNull().defaults(to: "")
+        t.column("obstacle", .text).notNull().defaults(to: "")
+        t.belongsTo("area").notNull()
+        t.column("horizon", .text).notNull()
+        t.column("targetYear", .integer)
+        t.column("status", .text).notNull()
+        t.column("closedAt", .datetime)
+        timestamps(t)
+      }
+      try db.create(table: "goalCheckIn") { t in
+        t.primaryKey("id", .blob)
+        t.belongsTo("goal").notNull()
+        t.column("rating", .text).notNull()
+        t.column("note", .text).notNull().defaults(to: "")
+        t.column("at", .datetime).notNull().indexed()
+      }
+      try db.alter(table: "project") { t in t.add(column: "goalId", .blob).references("goal") }
+      // Goals replace missions, which no screen created; carry any rows over, then retire the table.
+      try db.execute(
+        sql: """
+          INSERT INTO goal (id, name, areaId, horizon, status, createdAt, updatedAt, deletedAt)
+          SELECT id, name, areaId, 'thisYear', 'active', createdAt, updatedAt, deletedAt FROM mission
+          """)
+      try db.drop(table: "mission")
+    }
     return migrator
   }
 

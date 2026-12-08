@@ -32,24 +32,34 @@ private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
     let store = try Store.inMemory()
     let now = at(0, 9)
     let work = Area(name: "Work", kind: .work, weeklyHours: 40)
+    let goal = Goal(
+      name: "Get certified", doneWhen: "Certificate in hand", why: "Lead the platform team",
+      obstacle: "Evenings fill up", areaID: work.id, horizon: .nextTwoYears, targetYear: 2027)
     let project = Project(
       name: "Course", areaID: work.id, share: 0.25,
       windows: [
         .weekly(weekdays: [3, 5], startMinute: 19 * 60, endMinute: 21 * 60),
         .interval(DateInterval(start: at(0, 0), end: at(14, 0))),
-      ])
+      ], goalID: goal.id)
     let task = TaskItem(
       title: "Watch lecture", areaID: work.id, projectID: project.id, createdAt: at(-1, 8),
       deferUntil: at(1, 9), snoozedUntil: at(1, 10), deadline: at(5, 17), time: at(1, 19),
       timedKind: .appointment, estimate: EstimateRange(min: 30, likely: 45, max: 90), planRank: 3)
     try store.save(AreaRecord(work, reminderListID: "L1", at: now), at: now)
+    try store.save(GoalRecord(goal, at: now), at: now)
     try store.save(ProjectRecord(project, reminderListID: "L2", at: now), at: now)
+    let older = GoalCheckIn(goalID: goal.id, rating: .slow, at: at(-7, 15))
+    let newer = GoalCheckIn(goalID: goal.id, rating: .onTrack, note: "Module 2 done", at: now)
+    try store.record(older)
+    try store.record(newer)
     var record = TaskRecord(task, reminderID: "R1", notes: "n", at: now)
     record.waitingFor = "Ana"
     try store.save(record, at: now)
 
     #expect(try store.areas().map(\.area) == [work])
     #expect(try store.projects().map(\.project) == [project])
+    #expect(try store.goals().map(\.goal) == [goal])
+    #expect(try store.checkIns() == [newer, older])
     #expect(try store.task(reminderID: "R1")?.item == task)
     #expect(try store.task(id: task.id)?.waitingFor == "Ana")
 

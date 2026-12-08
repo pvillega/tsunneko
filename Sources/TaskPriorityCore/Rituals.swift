@@ -2,7 +2,7 @@ import Foundation
 
 /// Planning rituals shown as skippable banners (C11, C12, Q18).
 public struct Ritual: Hashable, Sendable {
-  public enum Kind: String, Sendable { case dailyPlanning, shutdown, weeklyReview }
+  public enum Kind: String, Sendable { case dailyPlanning, shutdown, weeklyReview, annualReview }
 
   public var kind: Kind
   /// `Calendar` weekdays (1 = Sunday) the ritual triggers on.
@@ -11,12 +11,17 @@ public struct Ritual: Hashable, Sendable {
   public var minute: Int
   /// Hours the banner stays before it goes away until the next trigger.
   public var expiryHours: Double
+  /// Set for a yearly ritual: it triggers on this date, and `weekdays` is ignored.
+  public var yearly: MonthDay?
 
-  public init(kind: Kind, weekdays: Set<Int>, minute: Int, expiryHours: Double) {
+  public init(
+    kind: Kind, weekdays: Set<Int>, minute: Int, expiryHours: Double, yearly: MonthDay? = nil
+  ) {
     self.kind = kind
     self.weekdays = weekdays
     self.minute = minute
     self.expiryHours = expiryHours
+    self.yearly = yearly
   }
 
   /// Defaults from Q18: daily banners last 4 hours, the Weekly Review 2 days.
@@ -32,8 +37,24 @@ public struct Ritual: Hashable, Sendable {
     Ritual(kind: .weeklyReview, weekdays: [weekday], minute: minute, expiryHours: 48)
   }
 
-  /// The latest trigger at or before `now`, looking back at most two weeks.
+  /// The Annual Review: once a year on `date` (1 January by default); the banner stays 14 days.
+  public static func annualReview(date: MonthDay = .newYear, minute: Int = 9 * 60) -> Ritual {
+    Ritual(kind: .annualReview, weekdays: [], minute: minute, expiryHours: 14 * 24, yearly: date)
+  }
+
+  /// The latest trigger at or before `now`, looking back at most two weeks (a year for a yearly
+  /// ritual).
   public func lastTrigger(before now: Date, calendar: Calendar) -> Date? {
+    if let yearly {
+      let year = calendar.component(.year, from: now)
+      for candidate in [year, year - 1] {
+        let day = yearly.date(in: candidate, calendar: calendar)
+        if let trigger = calendar.date(byAdding: .minute, value: minute, to: day), trigger <= now {
+          return trigger
+        }
+      }
+      return nil
+    }
     var day = calendar.startOfDay(for: now)
     for _ in 0..<15 {
       if weekdays.contains(calendar.component(.weekday, from: day)),

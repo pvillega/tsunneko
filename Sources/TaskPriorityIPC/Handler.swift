@@ -66,6 +66,8 @@ public struct IPCHandler: Sendable {
         let record = try clarify(request, now: now)
         changed()
         return .task(try summary(record))
+      case .goals:
+        return .goals(try goals(now: now))
       }
     } catch {
       return .failure("\(error)")
@@ -90,6 +92,37 @@ public struct IPCHandler: Sendable {
           status: project.status)
       },
       areas: areas.map(\.name))
+  }
+
+  /// Active goals first, by horizon, then achieved and dropped ones.
+  private func goals(now: Date) throws -> [GoalSummary] {
+    let store = service.store
+    let areas = try store.areas()
+    let projects = try store.projects()
+    let weekStart = calendar.dateInterval(of: .weekOfYear, for: now)?.start ?? now
+    let minutes = try store.minutesWorked(since: weekStart)
+    let checkIns = try store.checkIns()
+    let order = Goal.Horizon.allCases
+    return try store.goals().map(\.goal)
+      .sorted {
+        ($0.status == .active ? 0 : 1, order.firstIndex(of: $0.horizon)!)
+          < ($1.status == .active ? 0 : 1, order.firstIndex(of: $1.horizon)!)
+      }
+      .map { goal in
+        let serving = projects.filter { $0.goalId == goal.id }
+        let latest = checkIns.first { $0.goalID == goal.id }
+        return GoalSummary(
+          id: goal.id, name: goal.name, doneWhen: goal.doneWhen, why: goal.why,
+          obstacle: goal.obstacle, area: areas.first { $0.id == goal.areaID }?.name,
+          horizon: goal.horizon, targetYear: goal.targetYear, status: goal.status,
+          projects: serving.map { project in
+            ProjectSummary(
+              name: project.name, area: areas.first { $0.id == project.areaId }?.name,
+              status: project.status)
+          },
+          minutesThisWeek: serving.reduce(0) { $0 + (minutes[$1.id] ?? 0) },
+          latestCheckIn: latest.map { .init(rating: $0.rating, note: $0.note, at: $0.at) })
+      }
   }
 
   private func clarify(_ request: ClarifyRequest, now: Date) throws -> TaskRecord {

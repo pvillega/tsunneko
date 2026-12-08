@@ -23,7 +23,7 @@ public final class Store: Sendable {
     try Schema.migrator.migrate(writer)
   }
 
-  // MARK: Areas, missions, projects
+  // MARK: Areas, goals, projects
 
   public func save(_ record: AreaRecord, at now: Date) throws {
     var record = record
@@ -37,14 +37,27 @@ public final class Store: Sendable {
     }
   }
 
-  public func save(_ record: MissionRecord, at now: Date) throws {
+  public func save(_ record: GoalRecord, at now: Date) throws {
     var record = record
     record.updatedAt = now
     try writer.write { try record.save($0) }
   }
 
-  public func missions() throws -> [MissionRecord] {
-    try writer.read { try MissionRecord.filter(Column("deletedAt") == nil).fetchAll($0) }
+  public func goals() throws -> [GoalRecord] {
+    try writer.read {
+      try GoalRecord.filter(Column("deletedAt") == nil).order(Column("createdAt")).fetchAll($0)
+    }
+  }
+
+  public func record(_ checkIn: GoalCheckIn) throws {
+    try writer.write { try GoalCheckInRecord(checkIn).insert($0) }
+  }
+
+  /// Every check-in, newest first.
+  public func checkIns() throws -> [GoalCheckIn] {
+    try writer.read {
+      try GoalCheckInRecord.order(Column("at").desc).fetchAll($0).map(\.checkIn)
+    }
   }
 
   public func save(_ record: ProjectRecord, at now: Date) throws {
@@ -59,7 +72,7 @@ public final class Store: Sendable {
     }
   }
 
-  /// Soft-deletes a row of `table` (area, mission, project or task).
+  /// Soft-deletes a row of `table` (area, goal, project or task).
   public func softDelete(_ table: String, id: UUID, at now: Date) throws {
     try writer.write { db in
       try db.execute(
