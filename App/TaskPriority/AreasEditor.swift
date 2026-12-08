@@ -14,7 +14,8 @@ struct AreasEditor: View {
         if editingArea == area.id {
           AreaEditor(model: model, area: area) { editingArea = nil }
         } else {
-          HStack {
+          HStack(spacing: 10) {
+            SymbolTile(systemName: area.kind.symbol, color: area.kind.tint)
             VStack(alignment: .leading, spacing: 2) {
               Text(area.name.isEmpty ? "Untitled area" : area.name)
               Text("\(area.kind.label) · \(area.weeklyHours.formatted()) h per week")

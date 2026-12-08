@@ -30,13 +30,9 @@ struct OnboardingView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      HStack {
-        Text("Set up task-priority").font(.title2.weight(.semibold))
-        Spacer()
-        Text("\(step.rawValue + 1) of \(Step.allCases.count): \(step.title)").foregroundStyle(
-          .secondary)
-      }
-      Divider()
+      StepHeader(
+        title: "Set up task-priority", systemImage: "sparkles", step: step.rawValue,
+        count: Step.allCases.count, stepTitle: step.title)
       VStack(alignment: .leading, spacing: 12) {
         switch step {
         case .areas: areasStep
@@ -50,7 +46,6 @@ struct OnboardingView: View {
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-      Divider()
       HStack {
         if step != .areas && result == nil {
           Button("Back") { step = Step(rawValue: step.rawValue - 1)! }
@@ -65,6 +60,8 @@ struct OnboardingView: View {
           .disabled(step == .areas && model.areas.isEmpty)
         }
       }
+      .buttonBorderShape(.capsule)
+      .controlSize(.large)
     }
     .padding(20)
     .onAppear {
@@ -126,7 +123,7 @@ struct OnboardingView: View {
                   }
                 }
               }
-              .buttonStyle(.bordered)
+              .buttonStyle(.bordered).buttonBorderShape(.capsule)
               .tint(calendarTab == tab.id ? .accentColor : nil)
               .help(unset > 0 ? "\(unset) not set" : "All set")
             }
@@ -244,7 +241,8 @@ struct OnboardingView: View {
     }
     if let result {
       Label(result, systemImage: "checkmark.circle").foregroundStyle(.green)
-      Button("Done") { NSApplication.shared.keyWindow?.close() }.buttonStyle(.borderedProminent)
+      Button("Done") { NSApplication.shared.keyWindow?.close() }
+        .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
     } else {
       Button(applying ? "Applying…" : "Apply") {
         applying = true
@@ -253,7 +251,7 @@ struct OnboardingView: View {
           applying = false
         }
       }
-      .buttonStyle(.borderedProminent)
+      .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
       .disabled(applying)
     }
   }

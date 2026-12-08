@@ -87,7 +87,7 @@ struct ListRolesEditor: View {
     }
     .padding(10)
     .frame(maxHeight: .infinity, alignment: .topLeading)
-    .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 8))
+    .group()
   }
 
   @ViewBuilder func rolePicker(for list: EventKitBridge.ListInfo) -> some View {

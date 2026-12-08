@@ -14,25 +14,29 @@ struct InboxPane: View {
     } else if items.isEmpty {
       Text("Inbox zero.").foregroundStyle(.secondary)
     } else {
-      VStack(alignment: .leading, spacing: 6) {
-        ForEach(items, id: \.id) { item in
-          VStack(alignment: .leading, spacing: 2) {
-            HStack {
-              Text(item.title).lineLimit(1)
-              Spacer()
-              Button("Clarify") { clarifying = item.id }.controlSize(.small)
-            }
-            if let other = item.possibleDuplicateOf.flatMap(model.record) {
-              HStack(spacing: 6) {
-                Text("Possible duplicate of “\(other.title)”")
-                  .font(.caption).foregroundStyle(.orange).lineLimit(1)
+      VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 0) {
+          ForEach(items, id: \.id) { item in
+            VStack(alignment: .leading, spacing: 2) {
+              HStack {
+                Text(item.title).lineLimit(1)
                 Spacer()
-                Button("Merge") { model.merge([other.id, item.id]) }.controlSize(.mini)
-                Button("Keep both") { model.notDuplicate(item.id) }.controlSize(.mini)
+                Button("Clarify") { clarifying = item.id }.controlSize(.small)
+              }
+              if let other = item.possibleDuplicateOf.flatMap(model.record) {
+                HStack(spacing: 6) {
+                  Text("Possible duplicate of “\(other.title)”")
+                    .font(.caption).foregroundStyle(.orange).lineLimit(1)
+                  Spacer()
+                  Button("Merge") { model.merge([other.id, item.id]) }.controlSize(.mini)
+                  Button("Keep both") { model.notDuplicate(item.id) }.controlSize(.mini)
+                }
               }
             }
+            .padding(.horizontal, 12).padding(.vertical, 6)
           }
         }
+        .group()
         DuplicateGroups(model: model)
         HStack {
           Button("Clarify first item") { clarifying = items.first?.id }
@@ -44,6 +48,7 @@ struct InboxPane: View {
           .disabled(model.duplicateSearch == .running)
           .help(model.codexStatus)
         }
+        .buttonBorderShape(.capsule)
         .padding(.top, 4)
       }
     }
@@ -57,8 +62,12 @@ struct DuplicateGroups: View {
   var body: some View {
     if case .found(let groups) = model.duplicateSearch {
       VStack(alignment: .leading, spacing: 4) {
-        Text(groups.isEmpty ? "No duplicates found." : "Likely duplicates")
-          .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+        Label(
+          groups.isEmpty ? "No duplicates found." : "Likely duplicates",
+          systemImage: "square.on.square"
+        )
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(groups.isEmpty ? Color.secondary : .orange)
         ForEach(groups, id: \.self) { group in
           HStack(alignment: .top) {
             VStack(alignment: .leading) {
@@ -71,8 +80,9 @@ struct DuplicateGroups: View {
           }
         }
       }
-      .padding(8)
-      .background(.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+      .padding(10)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .group()
     }
   }
 }
@@ -110,8 +120,13 @@ struct ClarifyForm: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("Clarify").font(.headline)
-      Text(record.title).font(.callout).foregroundStyle(.secondary)
+      HStack(spacing: 8) {
+        SymbolTile(systemName: "tray.and.arrow.down.fill", color: .blue, size: 24)
+        VStack(alignment: .leading, spacing: 1) {
+          Text("Clarify").font(.headline)
+          Text(record.title).font(.callout).foregroundStyle(.secondary).lineLimit(2)
+        }
+      }
       TextField("Next action, verb first (\"Email Ana the draft\")", text: $title)
         .textFieldStyle(.roundedBorder)
       Picker("Is it actionable?", selection: $choice) {
@@ -172,6 +187,7 @@ struct ClarifyForm: View {
           .keyboardShortcut(.return, modifiers: .command)
         Button("Cancel", action: close)
       }
+      .buttonBorderShape(.capsule)
     }
     .onAppear(perform: load)
     .task { await suggestEstimate() }

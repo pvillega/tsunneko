@@ -190,8 +190,7 @@ public final class FakeBridge: RemindersBridge, @unchecked Sendable {
         travelMinutes: event.travelMinutes,
         isRecurring: event.recurrence != nil || event.repeats == true)
     }
-    guard let rule = event.recurrence.flatMap({ RecurrenceRule($0, timeZone: calendar.timeZone) })
-    else {
+    guard let rule = event.recurrence.flatMap(RecurrenceRule.init) else {
       return occurrence(event.start).map { [$0] } ?? []
     }
     let firstDay = calendar.startOfDay(for: event.start)
@@ -252,7 +251,7 @@ public final class FakeBridge: RemindersBridge, @unchecked Sendable {
       let index = try Self.index(of: id, in: data)
       var reminder = data.reminders[index]
       if completed, !reminder.isCompleted,
-        let rule = reminder.recurrence.flatMap({ RecurrenceRule($0, timeZone: calendar.timeZone) }),
+        let rule = reminder.recurrence.flatMap(RecurrenceRule.init),
         let components = ComponentsCoding.components(reminder.due),
         let due = calendar.date(from: components)
       {
@@ -377,9 +376,8 @@ public final class FakeBridge: RemindersBridge, @unchecked Sendable {
             .init(
               id: id, listID: target.id, title: saved.title, notes: saved.notes ?? "",
               isCompleted: saved.isCompleted, completionDate: saved.completionDate,
-              due: saved.dueDateComponents,
-              recurrence: saved.restorableRules?.first?.text, creationDate: saved.creationDate))
-          if saved.restorableRules == nil { result.recurrenceDropped.append(saved.title) }
+              due: saved.dueDateComponents, creationDate: saved.creationDate))
+          if !saved.recurrenceRules.isEmpty { result.recurrenceDropped.append(saved.title) }
           result.mapping[saved.identifier] = id
           result.restored.append(.init(title: saved.title, list: target.title))
         }
@@ -430,11 +428,40 @@ public final class FakeBridge: RemindersBridge, @unchecked Sendable {
   }
 }
 
-/// How fake data repeats reminders and events: FREQ, INTERVAL and the BYDAY weekdays.
-extension RecurrenceRule {
-  /// 1 = Sunday; empty means the weekday of the first occurrence. "2MO" (second Monday) is read
-  /// as every Monday; good enough for fake data.
-  var weekdays: Set<Int> { Set(days.map(\.weekday)) }
+/// The part of an iCalendar RRULE the fake data uses: FREQ, INTERVAL and BYDAY.
+struct RecurrenceRule {
+  enum Frequency: String {
+    case daily = "DAILY"
+    case weekly = "WEEKLY"
+    case monthly = "MONTHLY"
+    case yearly = "YEARLY"
+  }
+
+  static let dayCodes = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]
+
+  var frequency: Frequency
+  var interval = 1
+  /// 1 = Sunday; empty means the weekday of the first occurrence.
+  var weekdays: Set<Int> = []
+
+  init?(_ text: String) {
+    var fields: [String: String] = [:]
+    for part in text.split(separator: ";") {
+      let pair = part.split(separator: "=", maxSplits: 1).map(String.init)
+      if pair.count == 2 { fields[pair[0].uppercased()] = pair[1] }
+    }
+    guard let frequency = fields["FREQ"].flatMap({ Frequency(rawValue: $0.uppercased()) }) else {
+      return nil
+    }
+    self.frequency = frequency
+    interval = max(1, fields["INTERVAL"].flatMap(Int.init) ?? 1)
+    // "2MO" (second Monday) is read as every Monday; good enough for fake data.
+    for code in fields["BYDAY"]?.split(separator: ",") ?? [] {
+      if let index = Self.dayCodes.firstIndex(of: String(code.suffix(2)).uppercased()) {
+        weekdays.insert(index + 1)
+      }
+    }
+  }
 
   /// Whether `day` (a start of day on or after `first`) has an occurrence.
   func matches(_ day: Date, first: Date, calendar: Calendar) -> Bool {

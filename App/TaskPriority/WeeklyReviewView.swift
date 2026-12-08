@@ -22,13 +22,9 @@ struct WeeklyReviewView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
-      HStack {
-        Text("Weekly Review").font(.title2.weight(.semibold))
-        Spacer()
-        Text("\(step.rawValue + 1) of \(Step.allCases.count): \(step.title)")
-          .foregroundStyle(.secondary)
-      }
-      Divider()
+      StepHeader(
+        title: "Weekly Review", systemImage: "calendar.badge.checkmark", step: step.rawValue,
+        count: Step.allCases.count, stepTitle: step.title)
       ScrollView {
         VStack(alignment: .leading, spacing: 12) {
           switch step {
@@ -40,7 +36,6 @@ struct WeeklyReviewView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
       }
-      Divider()
       HStack {
         if step != .clear {
           Button("Back") { step = Step(rawValue: step.rawValue - 1)! }
@@ -54,6 +49,8 @@ struct WeeklyReviewView: View {
             .buttonStyle(.borderedProminent)
         }
       }
+      .buttonBorderShape(.capsule)
+      .controlSize(.large)
     }
     // The duplicate check runs by itself each time the review opens (7b); merges still need a click.
     .onAppear {

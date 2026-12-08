@@ -387,6 +387,23 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(context.todayView().groups.first?.minutesBehindShare == 56)
   }
 
+  @Test func countdownRunsToLeaveByAndRoundsUp() {
+    let review = event("Review", start: Week.at(0, 11), minutes: 45)
+    let lunch = event("Lunch", start: Week.at(0, 13, 30), travel: 15)
+    func timeline(_ now: Date) -> DayTimeline {
+      f.context(now: now, tasks: [], events: [review, lunch]).dayTimeline()
+    }
+    // 42.5 minutes before the review reads 43, never less time than there is.
+    #expect(timeline(Week.at(0, 10, 17).addingTimeInterval(30)).minutesUntilLeave == 43)
+    // The review has taken over (10:50) but its start is still the time to count to.
+    #expect(timeline(Week.at(0, 10, 55)).nextToLeave?.commitment.title == "Review")
+    #expect(timeline(Week.at(0, 10, 55)).minutesUntilLeave == 5)
+    // Lunch has 15 min travel: count to 13:15, not to its start or its 13:05 takeover.
+    #expect(timeline(Week.at(0, 13)).minutesUntilLeave == 15)
+    // Once it is time to leave there is nothing left to count down to.
+    #expect(timeline(Week.at(0, 13, 20)).minutesUntilLeave == nil)
+  }
+
   @Test func projectWindowLaterTodayCountsButNotTomorrow() {
     let evening = Project(
       name: "Course", areaID: f.home.id, share: 0.3,

@@ -9,6 +9,8 @@ public struct DayTimeline: Hashable, Sendable {
     public var end: Date
     /// When it takes over the Now view: start minus travel and the buffer (Q7).
     public var takeover: Date
+    /// When to leave: start minus travel, or the start when there is no travel.
+    public var leaveBy: Date
   }
 
   public var now: Date
@@ -29,6 +31,18 @@ public struct DayTimeline: Hashable, Sendable {
   public var minutesUntilTakeover: Int? {
     next.map { Int($0.takeover.timeIntervalSince(now) / 60) }
   }
+
+  /// The first commitment whose leave-by time is still to come.
+  public var nextToLeave: Block? { blocks.first { $0.leaveBy > now } }
+
+  /// The countdown: whole minutes until `nextToLeave`'s leave-by time, rounded up so it never
+  /// shows less time than there is; nil when nothing is left today.
+  public var minutesUntilLeave: Int? { nextToLeave.map { minutes(until: $0.leaveBy) } }
+
+  /// Whole minutes from now until `date`, rounded up, at least 0.
+  public func minutes(until date: Date) -> Int {
+    max(0, Int((date.timeIntervalSince(now) / 60).rounded(.up)))
+  }
 }
 
 extension EngineContext {
@@ -38,14 +52,17 @@ extension EngineContext {
       isCommitment($0) && $0.start < endOfToday && $0.end > startOfToday
     }.map {
       DayTimeline.Block(
-        commitment: .event($0), start: $0.start, end: $0.end, takeover: takeoverStart($0))
+        commitment: .event($0), start: $0.start, end: $0.end, takeover: takeoverStart($0),
+        leaveBy: $0.start - Double($0.travelMinutes ?? 0) * 60)
     }
     for task in tasks where task.status == .next && task.isAppointment {
       guard let time = task.time, let end = appointmentEnd(task),
         calendar.isDate(time, inSameDayAs: now)
       else { continue }
       blocks.append(
-        .init(commitment: .appointment(task), start: time, end: end, takeover: time - lead))
+        .init(
+          commitment: .appointment(task), start: time, end: end, takeover: time - lead,
+          leaveBy: time))
     }
     blocks.sort { $0.start < $1.start }
 

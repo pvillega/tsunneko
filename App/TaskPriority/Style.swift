@@ -68,6 +68,32 @@ struct SymbolTile: View {
   }
 }
 
+/// The title of a window that works in steps (onboarding, Weekly Review): its symbol and name,
+/// the current step, and a dot per step.
+struct StepHeader: View {
+  let title: String
+  let systemImage: String
+  let step: Int
+  let count: Int
+  let stepTitle: String
+
+  var body: some View {
+    HStack(alignment: .firstTextBaseline) {
+      Label(title, systemImage: systemImage).font(.title.weight(.bold))
+      Spacer()
+      Text("Step \(step + 1) of \(count): \(stepTitle)")
+        .font(.callout.weight(.semibold)).foregroundStyle(.secondary)
+      HStack(spacing: 5) {
+        ForEach(0..<count, id: \.self) { index in
+          Circle().fill(index <= step ? Color.accentColor : .primary.opacity(0.15))
+            .frame(width: 7, height: 7)
+        }
+      }
+      .accessibilityHidden(true)
+    }
+  }
+}
+
 /// Section header above a group: symbol, title, optional trailing status.
 struct GroupHeader<Trailing: View>: View {
   let title: String
@@ -257,15 +283,15 @@ struct BigNumber: View {
   }
 }
 
-/// The menu-bar item: the icon, plus the minutes until the next commitment takes over when the
-/// countdown is on in Settings and that commitment is close enough.
+/// The menu-bar item: the icon, plus the minutes until the next commitment starts (or until it is
+/// time to leave, when it has travel) when the countdown is on and that time is close enough.
 struct MenuBarLabel: View {
   let model: AppModel
   @AppStorage(MenuBarCountdown.enabledKey, store: .app) private var countdown = false
   @AppStorage(MenuBarCountdown.leadKey, store: .app) private var lead = 60
 
   var body: some View {
-    if countdown, let minutes = model.timeline(at: model.clock)?.minutesUntilTakeover,
+    if countdown, let minutes = model.timeline(at: model.clock)?.minutesUntilLeave,
       minutes <= lead
     {
       // A menu-bar label drops symbols inside Text, so draw both into one template image.

@@ -9,8 +9,7 @@
     /// Recreates every reminder in `snapshot` that no longer exists, in its original list when that
     /// list still exists (by identifier, then by title), else in a new "<title> (restored)" list.
     /// Existing reminders are never touched. Restored reminders get new identifiers; pass the
-    /// mapping to `Store.remapReminderIDs` (M0 spike 6). Repeat rules are rebuilt from their RRULE
-    /// text; a reminder whose rule cannot be rebuilt comes back without it, in `recurrenceDropped`.
+    /// mapping to `Store.remapReminderIDs` (M0 spike 6). Repeat rules are not restored.
     public func restoreMissing(from snapshot: ReminderSnapshot) throws -> RestoreResult {
       var result = RestoreResult(
         mapping: [:], restored: [], recurrenceDropped: [], listsCreated: [])
@@ -51,11 +50,7 @@
           for offset in saved.alarmOffsets { reminder.addAlarm(EKAlarm(relativeOffset: offset)) }
           reminder.isCompleted = saved.isCompleted
           if saved.isCompleted { reminder.completionDate = saved.completionDate }
-          if let rules = saved.restorableRules {
-            for rule in rules { reminder.addRecurrenceRule(Self.recurrenceRule(rule)) }
-          } else {
-            result.recurrenceDropped.append(saved.title)
-          }
+          if !saved.recurrenceRules.isEmpty { result.recurrenceDropped.append(saved.title) }
           try store.save(reminder, commit: false)
           result.mapping[saved.identifier] = reminder.calendarItemIdentifier
           result.restored.append(.init(title: saved.title, list: target.title))
@@ -82,37 +77,6 @@
 
     static func dateComponents(_ values: [String: Int]?) -> DateComponents? {
       ComponentsCoding.components(values)
-    }
-
-    /// EventKit has no RRULE initializer, so the rule is built from its parts.
-    static func recurrenceRule(_ rule: RecurrenceRule) -> EKRecurrenceRule {
-      func numbers(_ values: [Int]) -> [NSNumber]? {
-        values.isEmpty ? nil : values.map { NSNumber(value: $0) }
-      }
-      let frequency: EKRecurrenceFrequency =
-        switch rule.frequency {
-        case .daily: .daily
-        case .weekly: .weekly
-        case .monthly: .monthly
-        case .yearly: .yearly
-        }
-      let end: EKRecurrenceEnd? =
-        switch rule.end {
-        case .count(let count): EKRecurrenceEnd(occurrenceCount: count)
-        case .until(let date): EKRecurrenceEnd(end: date)
-        case nil: nil
-        }
-      return EKRecurrenceRule(
-        recurrenceWith: frequency, interval: rule.interval,
-        daysOfTheWeek: rule.days.isEmpty
-          ? nil
-          : rule.days.map {
-            EKRecurrenceDayOfWeek(
-              dayOfTheWeek: EKWeekday(rawValue: $0.weekday)!, weekNumber: $0.week)
-          },
-        daysOfTheMonth: numbers(rule.monthDays), monthsOfTheYear: numbers(rule.months),
-        weeksOfTheYear: numbers(rule.weeksOfYear), daysOfTheYear: numbers(rule.yearDays),
-        setPositions: numbers(rule.setPositions), end: end)
     }
   }
 #endif

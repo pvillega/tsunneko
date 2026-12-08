@@ -266,36 +266,12 @@
         dueDateComponents: components(reminder.dueDateComponents),
         alarmDates: alarms.compactMap(\.absoluteDate),
         alarmOffsets: alarms.filter { $0.absoluteDate == nil }.map(\.relativeOffset),
-        recurrenceRules: (reminder.recurrenceRules ?? []).map(recurrenceText),
-        creationDate: reminder.creationDate, lastModifiedDate: reminder.lastModifiedDate)
-    }
-
-    /// RRULE text built from the rule's parts rather than its undocumented `description`.
-    static func recurrenceText(_ rule: EKRecurrenceRule) -> String {
-      func ints(_ values: [NSNumber]?) -> [Int] { (values ?? []).map(\.intValue) }
-      let frequency: RecurrenceRule.Frequency
-      switch rule.frequency {
-      case .daily: frequency = .daily
-      case .weekly: frequency = .weekly
-      case .monthly: frequency = .monthly
-      case .yearly: frequency = .yearly
-      @unknown default:
         // The description is "EKRecurrenceRule <0x…> RRULE FREQ=…"; keep only the RRULE text.
-        let text = rule.description
-        return text.range(of: "RRULE ").map { String(text[$0.upperBound...]) } ?? text
-      }
-      return RecurrenceRule(
-        frequency: frequency, interval: rule.interval,
-        days: (rule.daysOfTheWeek ?? []).map {
-          .init(weekday: $0.dayOfTheWeek.rawValue, week: $0.weekNumber)
+        recurrenceRules: (reminder.recurrenceRules ?? []).map { rule in
+          let text = rule.description
+          return text.range(of: "RRULE ").map { String(text[$0.upperBound...]) } ?? text
         },
-        monthDays: ints(rule.daysOfTheMonth), months: ints(rule.monthsOfTheYear),
-        weeksOfYear: ints(rule.weeksOfTheYear), yearDays: ints(rule.daysOfTheYear),
-        setPositions: ints(rule.setPositions),
-        end: rule.recurrenceEnd.map { end in
-          end.endDate.map { .until($0) } ?? .count(end.occurrenceCount)
-        }
-      ).text
+        creationDate: reminder.creationDate, lastModifiedDate: reminder.lastModifiedDate)
     }
   }
 

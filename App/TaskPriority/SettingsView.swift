@@ -48,7 +48,9 @@ struct GeneralSettings: View {
       Section("Menu bar") {
         Toggle(isOn: $countdown) {
           Text("Show countdown in the menu bar")
-          Text("The icon shows the minutes until your next commitment.")
+          Text(
+            "The icon shows the minutes until your next commitment, or until it is time to leave for it."
+          )
         }
         Picker("Start counting down", selection: $countdownLead) {
           ForEach(MenuBarCountdown.leads, id: \.self) { Text("\($0) min before").tag($0) }
@@ -336,7 +338,7 @@ struct SnapshotSettings: View {
         }
         if files.isEmpty { Text("No snapshots yet.").foregroundStyle(.secondary) }
         Text(
-          "Restoring recreates reminders that were deleted since the snapshot. Existing reminders are not touched."
+          "Restoring recreates reminders that were deleted since the snapshot. Existing reminders are not touched. Repeat rules cannot be restored."
         )
         .font(.caption).foregroundStyle(.secondary)
       }
@@ -388,7 +390,7 @@ struct RestoreSummaryView: View {
         }
         if !summary.recurrenceDropped.isEmpty {
           Text(
-            "Repeat rules not restored (unreadable rule or no due date) for: \(summary.recurrenceDropped.joined(separator: ", "))."
+            "Repeat rules not restored for: \(summary.recurrenceDropped.joined(separator: ", "))."
           )
           .font(.caption).foregroundStyle(.orange)
         }

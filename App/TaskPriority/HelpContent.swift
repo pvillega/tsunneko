@@ -157,7 +157,7 @@ extension HelpTopic {
         "task-priority syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you click **Sync now**."
       ),
       .text(
-        "With **Show countdown in the menu bar** on (Settings › General › Menu bar), the menu-bar icon shows the minutes until your next commitment, such as “45m”, from the time you choose in **Start counting down**."
+        "With **Show countdown in the menu bar** on (Settings › General › Menu bar), the menu-bar icon shows the minutes until your next commitment starts, such as “45m”, or until it is time to leave when the event has a travel time, from the time you choose in **Start counting down**."
       ),
     ])
 
@@ -189,7 +189,7 @@ extension HelpTopic {
         "**Coming up / Happening now**: the commitment's start, and when to leave if it has a travel time. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
         "**All-day events** for today show as a strip with **Done** and **Skip**.",
         "**Missed**: appointments from earlier days that were not done. Mark them **Done** or **Drop** them; they never move to another day by themselves.",
-        "**Next commitment**: under the card, the next event or appointment with a big countdown.",
+        "**Next commitment**: under the card, the next event or appointment with a big countdown to its start, or to when to leave if it has a travel time.",
         "**“Behind: *Project* · Behind its share this week”**: a project behind its share that the pick did not serve. **Swap to this project** makes its next task the first in your plan. It does not override the work-hours rule.",
         "“Nothing to do right now” means no next action is available: clarify the inbox or take the break.",
       ]),
@@ -349,7 +349,7 @@ extension HelpTopic {
       ),
       .heading("Snapshots"),
       .text(
-        "Before the first sync and before setup applies its changes, task-priority saves a JSON snapshot of every reminder; the last 10 are kept. Settings › Snapshots › **Restore missing…** recreates reminders deleted since a snapshot, without touching existing ones, and shows what it restored. Repeating reminders come back with their repeat rule; the summary lists any whose rule couldn't be read or that have no due date, which come back without it."
+        "Before the first sync and before setup applies its changes, task-priority saves a JSON snapshot of every reminder; the last 10 are kept. Settings › Snapshots › **Restore missing…** recreates reminders deleted since a snapshot, without touching existing ones, and shows what it restored. Repeat rules can't be restored."
       ),
     ])
 

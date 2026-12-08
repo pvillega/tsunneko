@@ -41,15 +41,23 @@ struct BoardView: View {
     let plannedMinutes = project.share * (area?.weeklyHours ?? 0) * 60
     let doneMinutes = Double(context.minutesWorkedThisWeek[project.id] ?? 0)
     return VStack(alignment: .leading, spacing: 8) {
-      HStack {
-        Text(project.name).font(.headline)
+      HStack(spacing: 8) {
+        if let area { SymbolTile(systemName: area.kind.symbol, color: area.kind.tint, size: 24) }
+        VStack(alignment: .leading, spacing: 0) {
+          Text(project.name).font(.headline).lineLimit(1)
+          Text(area?.name ?? "").font(.caption).foregroundStyle(.secondary)
+        }
         Spacer()
-        if starving { Text("behind").font(.caption).foregroundStyle(.orange) }
+        if starving {
+          Text("behind").font(.caption.weight(.semibold)).foregroundStyle(.orange)
+        }
       }
-      Text(area?.name ?? "").font(.caption).foregroundStyle(.secondary)
       ProgressView(value: min(doneMinutes, plannedMinutes), total: max(plannedMinutes, 1))
-      Text("\(hours(doneMinutes)) of \(hours(plannedMinutes)) h this week")
-        .font(.caption)
+        .tint(starving ? .orange : .accentColor)
+      Text(
+        "\(Text(hours(doneMinutes)).font(.number(18))) of \(hours(plannedMinutes)) h this week"
+      )
+      .font(.number(12, weight: .semibold))
       Text(lastWorked(context.lastWorked[project.id])).font(.caption).foregroundStyle(.secondary)
       Text("\(eligible.count) of \(tasks.count) actionable now").font(.caption)
       Divider()
@@ -65,15 +73,13 @@ struct BoardView: View {
       }
       Spacer(minLength: 0)
       if starving {
-        Button("Swap to this project") { model.swap(to: project.id) }.controlSize(.small)
+        Button("Swap to this project") { model.swap(to: project.id) }
+          .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
       }
     }
-    .padding(12)
-    .frame(width: 210, alignment: .topLeading)
-    .frame(minHeight: 320, alignment: .top)
-    .background(
-      (starving ? Color.orange : Color.secondary).opacity(0.08),
-      in: RoundedRectangle(cornerRadius: 10))
+    .frame(width: 196, alignment: .topLeading)
+    .frame(minHeight: 296, alignment: .top)
+    .card(tint: starving ? .orange : area?.kind.tint ?? .accentColor)
   }
 
   func hours(_ minutes: Double) -> String {

@@ -271,7 +271,8 @@ struct NextCommitmentRow: View {
         .font(.number(11, weight: .semibold)).foregroundStyle(.secondary)
       }
       Spacer()
-      BigNumber(minutes: max(0, Int(block.start.timeIntervalSince(now) / 60)))
+      // Counts to when to leave, as the menu-bar countdown does.
+      BigNumber(minutes: max(0, Int((block.leaveBy.timeIntervalSince(now) / 60).rounded(.up))))
     }
     .padding(10)
     .group()
