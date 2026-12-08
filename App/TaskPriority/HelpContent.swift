@@ -9,7 +9,8 @@ import SwiftUI
 @MainActor
 struct HelpTopic: Identifiable {
   enum ID: String, CaseIterable {
-    case tutorial, menu, now, inbox, today, rituals, board, settings, data, intelligence, mcp
+    case tutorial, whyReminders, menu, now, inbox, today, rituals, board, settings, data,
+      intelligence, mcp
     case glossary
   }
 
@@ -28,7 +29,7 @@ struct HelpTopic: Identifiable {
   let symbol: String
   let blocks: [Block]
 
-  static let tutorialTopics: [HelpTopic] = [tutorial]
+  static let tutorialTopics: [HelpTopic] = [tutorial, whyReminders]
   static let guideTopics: [HelpTopic] = [
     menu, now, inbox, today, rituals, board, settings, data, intelligence, mcp,
   ]
@@ -49,7 +50,7 @@ extension HelpTopic {
       ),
       .heading("How this workflow fits together"),
       .bullets([
-        "**Reminders** holds your tasks, so you can see them on every Apple device and Reminders sends the notifications.",
+        "**Reminders** holds your tasks, so you can see them on every Apple device and Reminders sends the notifications. *Why tasks live in Reminders* explains this choice.",
         "**Calendar** holds your fixed commitments. task-priority only reads it and never changes an event.",
         "**task-priority** keeps everything else in its own database on this Mac: the inbox, areas, projects, how much of your week each project should get, the plan order, snoozes, estimates and what you did.",
         "It follows GTD (Getting Things Done): **capture** everything into an inbox, **clarify** each item into a next action, then **engage** by working from one pick. Rituals keep it current: daily planning, a shutdown and a Weekly Review.",
@@ -102,6 +103,37 @@ extension HelpTopic {
       .text(
         "**Today** (⌘2) shows today's calendar and the next few tasks of each project, to spot work you can run in parallel. The **Projects board** (from the board and rituals button at the bottom of the menu) shows every active project, how much of its weekly time it got, and which ones are being left behind."
       ),
+    ])
+}
+
+// MARK: Why Reminders
+
+extension HelpTopic {
+  static let whyReminders = HelpTopic(
+    id: .whyReminders, title: "Why tasks live in Reminders", symbol: "bell",
+    blocks: [
+      .text(
+        "task-priority keeps your tasks in Apple's Reminders instead of a task list of its own. That gives you:"
+      ),
+      .bullets([
+        "**Your tasks everywhere.** Each task is an ordinary reminder, so you see it in Reminders on your Mac, iPhone, iPad and Apple Watch.",
+        "**Siri.** Say “Remind me to…” as usual. If the reminder lands in a list that has a role, it arrives in the inbox at the next sync.",
+        "**Nothing extra to lose.** Your tasks are kept and synced like any other reminder. If you stopped using task-priority, they would still be in Reminders. Its own database holds only the planning around them, and the inbox until you clarify it.",
+        "**Alerts that already work.** Reminders and Calendar notify you, on every device, with the alert settings you already have.",
+      ]),
+      .heading("Why task-priority sends no alerts"),
+      .text(
+        "Reminders and Calendar already alert you. Alerts from task-priority as well would mean two for the same thing, and one more app to silence. So task-priority shows what to do when you look at it, and leaves alerts to those apps. To be alerted when a ritual is due, use **Create ritual reminders** in Settings › General."
+      ),
+      .heading("Other apps and double alerts"),
+      .text(
+        "Other apps can read the same Reminders and Calendar. Some send their own alerts, so if Apple's alerts are on too you may get two for one item. What their makers say:"
+      ),
+      .bullets([
+        "**BusyCal** and **Fantastical** show your reminders and events and can alert you themselves. Both advise turning off Calendar and Reminders in System Settings › Notifications when you use their alerts. Or keep their alerts off and let Apple's apps alert you.",
+        "**Things**, **OmniFocus**, **TickTick** and **Due** can import from a Reminders list, but then delete or complete the original reminder. Don't let them import from a list task-priority uses.",
+        "Check each device, Mac and iPhone, so that only one app alerts you about each item.",
+      ]),
     ])
 }
 
@@ -272,7 +304,7 @@ extension HelpTopic {
         "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**.",
         "**Limits**: how many missions per area, active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
         "**Snapshots**: reminder snapshots and **Restore missing…**. See *Reminders and Calendar*.",
-        "**Data**: where the data lives, and the fake data tools in development builds.",
+        "**Data**: why your tasks are reminders, where the data lives, and the fake data tools in development builds.",
       ]),
       .text(
         "Not editable in the app yet: project availability windows, missions, and the number of tasks per project in Today (3)."
