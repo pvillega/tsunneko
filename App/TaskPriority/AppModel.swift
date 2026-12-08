@@ -49,8 +49,7 @@ final class AppModel {
       bridge: bridge, store: store,
       snapshots: SnapshotStore(directory: base.appendingPathComponent("snapshots")),
       specialLists: { SpecialLists.roles() })
-    service = TaskService(
-      store: store, reminders: bridge, specialLists: { SpecialLists.ids() })
+    service = TaskService(store: store, reminders: bridge)
     sync.onSync = { [weak self] report in
       Task { @MainActor in self?.didSync(report) }
     }
@@ -131,6 +130,7 @@ final class AppModel {
     lastError = nil
     revision += 1
     refreshTravel()
+    checkUnusedListsIfDue(now: report.at)
   }
 }
 
@@ -146,12 +146,6 @@ enum SpecialLists {
 
   static func title(forKey key: String) -> String {
     keys.first { $0.key == key }?.title ?? key
-  }
-
-  static func ids() -> SpecialListIDs {
-    SpecialListIDs(
-      someday: UserDefaults.app.string(forKey: "list.someday"),
-      waiting: UserDefaults.app.string(forKey: "list.waiting"))
   }
 
   static func roles() -> [String: ListRole] {

@@ -30,9 +30,11 @@ import Testing
 
   func record(_ title: String, _ reminderID: String, status: TaskItem.Status = .next) -> TaskRecord
   {
-    TaskRecord(
+    var record = TaskRecord(
       TaskItem(title: title, areaID: work.id, projectID: alpha.id, status: status, createdAt: now),
       reminderID: reminderID, at: now)
+    record.listID = "L-alpha"
+    return record
   }
 
   func sync(_ store: Store, _ reminders: [ReminderEntry]) throws -> ReconcileResult {
@@ -47,6 +49,25 @@ import Testing
     let result = try sync(
       store, [ReminderEntry(id: "R1", listID: "L-alpha", title: "Write report")])
     #expect(result.isEmpty)
+  }
+
+  @Test func aListsRoleAppliesOnlyWhenTheReminderArrivesInIt() throws {
+    // Set in task-priority for a reminder that stays in the Alpha list: no project, Someday.
+    var task = record("Plan the trip", "R1")
+    task.projectId = nil
+    task.areaId = home.id
+    task.status = .someday
+    let store = try seeded([task])
+    let stays = try sync(
+      store, [ReminderEntry(id: "R1", listID: "L-alpha", title: "Plan the trip")])
+    #expect(stays.isEmpty)
+    // Moved to the Waiting For list in Reminders: that role applies, and the project stays unset.
+    var row = try #require(try store.task(id: task.id))
+    row.status = .next
+    try store.save(row, at: now)
+    _ = try sync(store, [ReminderEntry(id: "R1", listID: "L-waiting", title: "Plan the trip")])
+    row = try #require(try store.task(id: task.id))
+    #expect(row.status == .waiting && row.projectId == nil && row.listID == "L-waiting")
   }
 
   @Test func editsMovesAndCompletionInRemindersReachSQLite() throws {

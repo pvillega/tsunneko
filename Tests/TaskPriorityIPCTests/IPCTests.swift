@@ -57,9 +57,7 @@ final class Counter: @unchecked Sendable {
     let store = try Store.inMemory()
     try store.save(AreaRecord(work, at: now), at: now)
     try store.save(ProjectRecord(alpha, at: now), at: now)
-    let service = TaskService(
-      store: store, reminders: reminders,
-      specialLists: { SpecialListIDs(someday: "L-someday", waiting: "L-waiting") })
+    let service = TaskService(store: store, reminders: reminders)
     let (calendar, now, changes) = (calendar, now, changes)
     let handler = IPCHandler(
       service: service,
@@ -112,7 +110,7 @@ final class Counter: @unchecked Sendable {
     // The project parsed at capture is kept; the reminder goes in the project's list.
     #expect(clarified.project == "Alpha" && clarified.area == "Work" && clarified.status == .next)
     #expect(reminders.items.values.map(\.title) == ["Draft the spec outline"])
-    #expect(reminders.lists[reminders.items.values.first!.listID] == "Alpha")
+    #expect(reminders.lists[reminders.items.values.first!.listID] == "Alpha · task-priority")
 
     guard case .now(let pick) = try client.send(.now) else {
       Issue.record("now")

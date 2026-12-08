@@ -12,17 +12,6 @@ public protocol ReminderWriter: Sendable {
   func createList(title: String) throws -> String
 }
 
-/// Where lists with a fixed role live, and how to create missing ones.
-public struct SpecialListIDs: Hashable, Sendable {
-  public var someday: String?
-  public var waiting: String?
-
-  public init(someday: String? = nil, waiting: String? = nil) {
-    self.someday = someday
-    self.waiting = waiting
-  }
-}
-
 /// The owner's answers when clarifying an inbox item (C1, flow 2).
 public struct Clarification: Hashable, Sendable {
   public enum Outcome: Hashable, Sendable {
@@ -67,13 +56,11 @@ public struct Clarification: Hashable, Sendable {
 public enum TaskServiceError: Error, Equatable, CustomStringConvertible {
   case notFound(UUID)
   case needsArea
-  case needsList(String)
 
   public var description: String {
     switch self {
     case .notFound(let id): "No task with id \(id)."
     case .needsArea: "A next action needs an area or a project."
-    case .needsList(let role): "No \(role) list is set up in Reminders yet."
     }
   }
 }
@@ -83,15 +70,10 @@ public enum TaskServiceError: Error, Equatable, CustomStringConvertible {
 public struct TaskService: Sendable {
   public let store: Store
   public let reminders: any ReminderWriter
-  public var specialLists: @Sendable () -> SpecialListIDs
 
-  public init(
-    store: Store, reminders: any ReminderWriter,
-    specialLists: @escaping @Sendable () -> SpecialListIDs
-  ) {
+  public init(store: Store, reminders: any ReminderWriter) {
     self.store = store
     self.reminders = reminders
-    self.specialLists = specialLists
   }
 
   private func task(_ id: UUID) throws -> TaskRecord {
@@ -141,37 +123,20 @@ public struct TaskService: Sendable {
     record.estimateLikely = answer.estimate?.likely
     record.estimateMax = answer.estimate?.max
 
-    var listID: String
     switch answer.outcome {
     case .next, .done, .drop:
       guard record.areaId != nil else { throw TaskServiceError.needsArea }
-      listID = try list(forProject: project?.id, area: record.areaId!, now: now)
       record.status = .next
     case .waiting(let who, let followUp):
-      guard let waiting = specialLists().waiting else {
-        throw TaskServiceError.needsList("Waiting For")
-      }
-      listID = waiting
       record.status = .waiting
       record.waitingFor = who
       record.followUp = followUp
       // The project name goes in the notes so it shows in Reminders (C35).
       if let project { record.notes = "Project: \(project.name)" }
     case .someday:
-      guard let someday = specialLists().someday else {
-        throw TaskServiceError.needsList("Someday / Maybe")
-      }
-      listID = someday
       record.status = .someday
     }
-
-    if let reminderID = record.reminderID {
-      try reminders.updateReminder(
-        id: reminderID, title: record.title, notes: record.notes, listID: listID)
-    } else {
-      record.reminderID = try reminders.createReminder(
-        title: record.title, notes: record.notes, listID: listID)
-    }
+    try placeReminder(&record, title: record.title, notes: record.notes, now: now)
     try store.save(record, at: now)
     switch answer.outcome {
     case .done: return try complete(id, now: now)
@@ -180,21 +145,55 @@ public struct TaskService: Sendable {
     }
   }
 
-  /// The project's list, or the area's single-actions list; created when missing.
-  func list(forProject projectID: UUID?, area areaID: UUID, now: Date) throws -> String {
-    if let projectID, var project = try store.projects().first(where: { $0.id == projectID }) {
-      if let list = project.reminderListID { return list }
-      project.reminderListID = try reminders.createList(title: project.name)
-      try store.save(project, at: now)
-      return project.reminderListID!
+  /// Puts the task's reminder where its status and project say: created in task-priority's own
+  /// list for it, or moved there when it sits in another of the app's lists. A reminder in one of
+  /// the owner's lists is never moved (plan section 6); `title` and `notes` are written either way.
+  func placeReminder(_ record: inout TaskRecord, title: String?, notes: String?, now: Date)
+    throws
+  {
+    guard let reminderID = record.reminderID else {
+      let listID = try appList(for: record, now: now)
+      record.reminderID = try reminders.createReminder(
+        title: record.title, notes: record.notes, listID: listID)
+      record.listID = listID
+      return
     }
-    guard var area = try store.areas().first(where: { $0.id == areaID }) else {
-      throw TaskServiceError.needsArea
+    let appLists = Set(try store.appLists().map(\.listID))
+    var move: String?
+    if let current = record.listID, appLists.contains(current) {
+      let listID = try appList(for: record, now: now)
+      if listID != current { move = listID }
     }
-    if let list = area.reminderListID { return list }
-    area.reminderListID = try reminders.createList(title: "\(area.name) · Single actions")
-    try store.save(area, at: now)
-    return area.reminderListID!
+    guard title != nil || notes != nil || move != nil else { return }
+    try reminders.updateReminder(id: reminderID, title: title, notes: notes, listID: move)
+    if let move { record.listID = move }
+  }
+
+  /// task-priority's own list for the task: Waiting For, Someday / Maybe, or its project's or
+  /// area's list. Created on first use and recorded as the app's; the owner's lists, including
+  /// those mapped to an area or project, never receive new reminders.
+  func appList(for record: TaskRecord, now: Date) throws -> String {
+    let kind: AppListRecord.Kind
+    let owner: UUID?
+    let title: String
+    switch record.status {
+    case .waiting: (kind, owner, title) = (.waiting, nil, "Waiting For")
+    case .someday: (kind, owner, title) = (.someday, nil, "Someday / Maybe")
+    default:
+      if let project = try store.projects().first(where: { $0.id == record.projectId }) {
+        (kind, owner, title) = (.project, project.id, project.name)
+      } else if let area = try store.areas().first(where: { $0.id == record.areaId }) {
+        (kind, owner, title) = (.area, area.id, area.name)
+      } else {
+        throw TaskServiceError.needsArea
+      }
+    }
+    if let list = try store.appLists().first(where: { $0.kind == kind && $0.ownerId == owner }) {
+      return list.listID
+    }
+    let listID = try reminders.createList(title: "\(title) · task-priority")
+    try store.save(AppListRecord(listID: listID, kind: kind, ownerId: owner, at: now), at: now)
+    return listID
   }
 
   // MARK: Engage (flow 3)
@@ -231,41 +230,31 @@ public struct TaskService: Sendable {
     return record
   }
 
-  /// Changes status. Waiting and someday move the reminder to those lists; dropping completes it
-  /// and marks it dropped (Q4); back to next moves it to its project or area list.
+  /// Changes status. Waiting and someday move the reminder to the app's lists for them; dropping
+  /// completes it and marks it dropped (Q4); back to next moves it to its project or area list.
+  /// Only reminders already in the app's lists move (see `placeReminder`).
   @discardableResult
   public func setStatus(_ id: UUID, _ status: TaskItem.Status, now: Date) throws -> TaskRecord {
     var record = try task(id)
     let previous = record.status
+    record.status = status
     switch status {
-    case .waiting:
-      guard let list = specialLists().waiting else {
-        throw TaskServiceError.needsList("Waiting For")
-      }
-      if let reminderID = record.reminderID {
-        try reminders.updateReminder(id: reminderID, title: nil, notes: nil, listID: list)
-      }
-    case .someday:
-      guard let list = specialLists().someday else {
-        throw TaskServiceError.needsList("Someday / Maybe")
-      }
-      if let reminderID = record.reminderID {
-        try reminders.updateReminder(id: reminderID, title: nil, notes: nil, listID: list)
+    case .waiting, .someday:
+      if record.reminderID != nil {
+        try placeReminder(&record, title: nil, notes: nil, now: now)
       }
     case .dropped, .done:
       if let reminderID = record.reminderID { try reminders.setCompleted(id: reminderID, true) }
     case .next:
-      if let reminderID = record.reminderID, let area = record.areaId {
+      if let reminderID = record.reminderID, record.areaId != nil {
         if previous == .done || previous == .dropped {
           try reminders.setCompleted(id: reminderID, false)
         }
-        let list = try list(forProject: record.projectId, area: area, now: now)
-        try reminders.updateReminder(id: reminderID, title: nil, notes: nil, listID: list)
+        try placeReminder(&record, title: nil, notes: nil, now: now)
       }
     case .inbox:
       break
     }
-    record.status = status
     try store.save(record, at: now)
     try store.record(
       HistoryRecord(

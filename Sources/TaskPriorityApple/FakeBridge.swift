@@ -102,6 +102,7 @@ public final class FakeBridge: RemindersBridge, @unchecked Sendable {
   public enum FakeError: Error, Equatable {
     case listNotFound(String)
     case reminderNotFound(String)
+    case listNotEmpty(String)
   }
 
   public static let didChange = Notification.Name("FakeBridge.didChange")
@@ -286,6 +287,16 @@ public final class FakeBridge: RemindersBridge, @unchecked Sendable {
     let id = Self.newID()
     try mutate { $0.lists.append(ReminderListInfo(id: id, title: title, source: "Fake")) }
     return id
+  }
+
+  public func removeEmptyList(id: String) async throws {
+    try mutate { data in
+      guard data.lists.contains(where: { $0.id == id }) else { throw FakeError.listNotFound(id) }
+      guard !data.reminders.contains(where: { $0.listID == id }) else {
+        throw FakeError.listNotEmpty(id)
+      }
+      data.lists.removeAll { $0.id == id }
+    }
   }
 
   public func createRecurringReminder(

@@ -50,6 +50,9 @@ extension FakeData {
         .init(id: "list-someday", title: "Someday", source: "Fake"),
         .init(id: "list-waiting", title: "Waiting For", source: "Fake"),
         .init(id: "list-reminders", title: "Reminders", source: "Fake"),
+        // Unused lists for the 15-day check: one with only completed reminders, one empty.
+        .init(id: "list-lisbon", title: "Lisbon trip", source: "Fake"),
+        .init(id: "list-old", title: "Old ideas", source: "Fake"),
       ],
       calendars: [
         .init(id: "cal-work", title: "Work", source: "Fake"),
@@ -71,6 +74,12 @@ extension FakeData {
         R(
           id: "rem-invoice", listID: "list-work", title: "Send the November invoice",
           isCompleted: true, completionDate: day(-1, 17)),
+        R(
+          id: "rem-lisbon-hotel", listID: "list-lisbon", title: "Book the hotel in Lisbon",
+          isCompleted: true, completionDate: day(-40, 10)),
+        R(
+          id: "rem-lisbon-tickets", listID: "list-lisbon", title: "Buy train tickets to Lisbon",
+          isCompleted: true, completionDate: day(-38, 18)),
         R(id: "rem-tap", listID: "list-home", title: "Fix the bathroom tap"),
         R(id: "rem-plumber", listID: "list-home", title: "Call the plumber", due: due(1, 10)),
         R(

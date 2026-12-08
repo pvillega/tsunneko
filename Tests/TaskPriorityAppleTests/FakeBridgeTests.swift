@@ -106,7 +106,7 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     let sync = SyncService(
       bridge: bridge, store: store,
       snapshots: SnapshotStore(directory: file.deletingLastPathComponent()))
-    let service = TaskService(store: store, reminders: bridge, specialLists: { .init() })
+    let service = TaskService(store: store, reminders: bridge)
     func eligible(at date: Date) throws -> Bool {
       let task = try #require(try store.task(reminderID: "rem-recycling"))
       let context = try store.engineContext(

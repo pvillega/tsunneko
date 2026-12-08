@@ -228,6 +228,7 @@ struct ListsSettings: View {
       ListRolesEditor(model: model, choices: $choices, asNext: $asNext) { apply($0) }
         .disabled(applying)
       if let result { Text(result).font(.caption).foregroundStyle(.secondary) }
+      UnusedListsReview(model: model)
     }
     .padding(20)
     .onAppear { choices = model.savedListChoices }

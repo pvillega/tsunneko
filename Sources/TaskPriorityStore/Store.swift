@@ -68,6 +68,22 @@ public final class Store: Sendable {
     }
   }
 
+  // MARK: App lists
+
+  public func save(_ record: AppListRecord, at now: Date) throws {
+    var record = record
+    record.updatedAt = now
+    try writer.write { try record.save($0) }
+  }
+
+  /// Every list task-priority created, oldest first.
+  public func appLists() throws -> [AppListRecord] {
+    try writer.read {
+      try AppListRecord.filter(Column("deletedAt") == nil).order(Column("createdAt"))
+        .fetchAll($0)
+    }
+  }
+
   // MARK: Tasks
 
   public func save(_ record: TaskRecord, at now: Date) throws {

@@ -110,6 +110,8 @@ public struct TaskRecord: Codable, Hashable, Sendable, FetchableRecord, Persista
   /// The last due date seen in Reminders, as a time or Not before date, so reconcile applies only
   /// changes.
   public var reminderDue: Date?
+  /// The Reminders list the reminder was last seen in, by sync or by the app's own move.
+  public var listID: String?
   public var orphanedAt: Date?
   public var createdAt: Date
   public var updatedAt: Date
@@ -170,6 +172,38 @@ public struct TaskRecord: Codable, Hashable, Sendable, FetchableRecord, Persista
       createdAt: createdAt, deferUntil: deferUntil, snoozedUntil: snoozedUntil,
       deadline: deadline, time: time, timedKind: timedKind, estimate: estimate,
       planRank: planRank)
+  }
+}
+
+/// A Reminders list task-priority created and owns: where new reminders for an area, a project,
+/// Waiting For or Someday / Maybe go. The owner's own lists are only read from (plan section 6).
+public struct AppListRecord: Codable, Hashable, Sendable, FetchableRecord, PersistableRecord {
+  public static let databaseTableName = "appList"
+  public enum Kind: String, Codable, Sendable { case area, project, someday, waiting }
+
+  public var listID: String
+  public var kind: Kind
+  /// The area or project the list is for.
+  public var ownerId: UUID?
+  public var createdAt: Date
+  public var updatedAt: Date
+  public var deletedAt: Date?
+
+  public init(listID: String, kind: Kind, ownerId: UUID? = nil, at now: Date) {
+    self.listID = listID
+    self.kind = kind
+    self.ownerId = ownerId
+    createdAt = now
+    updatedAt = now
+  }
+
+  public var role: ListRole {
+    switch kind {
+    case .area: .area(ownerId!)
+    case .project: .project(ownerId!)
+    case .someday: .someday
+    case .waiting: .waiting
+    }
   }
 }
 

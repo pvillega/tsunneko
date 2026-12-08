@@ -24,6 +24,14 @@ struct AppSettings: Codable, Equatable {
   var newProjectSharePercent: Int?
 
   var newProjectShare: Double { Double(newProjectSharePercent ?? 10) / 100 }
+  /// Whether the owner's lists with nothing open are flagged every 15 days. Optional so settings
+  /// saved before it existed still decode; on unless turned off.
+  var unusedListCheck: Bool?
+
+  var checksUnusedLists: Bool {
+    get { unusedListCheck ?? true }
+    set { unusedListCheck = newValue }
+  }
 
   /// `Calendar` weekdays (1 = Sunday) in the order this Mac shows a week.
   static var weekdaysInOrder: [Int] {

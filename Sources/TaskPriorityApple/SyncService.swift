@@ -15,7 +15,7 @@ public final class SyncService: @unchecked Sendable {
   public let bridge: any RemindersBridge
   public let store: Store
   public let snapshots: SnapshotStore
-  /// Roles for lists that are not an area's or project's own list: Someday, Waiting For, Rituals.
+  /// Roles for the owner's lists mapped as Someday, Waiting For or Rituals.
   public var specialLists: @Sendable () -> [String: ListRole]
   public var onSync: (@Sendable (Report) -> Void)?
   private var observer: NSObjectProtocol?
@@ -53,6 +53,7 @@ public final class SyncService: @unchecked Sendable {
     for project in try store.projects() {
       if let list = project.reminderListID { roles[list] = .project(project.id) }
     }
+    for list in try store.appLists() { roles[list.listID] = list.role }
     return roles
   }
 

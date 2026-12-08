@@ -102,6 +102,17 @@ enum Schema {
     migrator.registerMigration("v3: reminder due dates") { db in
       try db.alter(table: "task") { t in t.add(column: "reminderDue", .datetime) }
     }
+    migrator.registerMigration("v4: app lists") { db in
+      // Lists task-priority created for new tasks; the owner's lists are never in here.
+      try db.create(table: "appList") { t in
+        t.primaryKey("listID", .text)
+        t.column("kind", .text).notNull()
+        t.column("ownerId", .blob)
+        timestamps(t)
+      }
+      // The list each reminder was last seen in, so list membership applies only on a change.
+      try db.alter(table: "task") { t in t.add(column: "listID", .text) }
+    }
     return migrator
   }
 

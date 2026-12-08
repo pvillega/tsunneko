@@ -19,14 +19,16 @@ struct ListRolesEditor: View {
 
   @ViewBuilder var content: some View {
     Text(
-      "Give each existing list a role. Nothing moves: lists keep their reminders. \"Split later\" leaves a list alone until you sort it out. Select a list to see what is in it."
+      "Give each existing list a role. Your lists stay yours: task-priority reads them but moves nothing out and adds no new tasks; new tasks go into its own lists. \"Split later\" leaves a list alone until you sort it out. Select a list to see what is in it."
     )
     .foregroundStyle(.secondary)
     .fixedSize(horizontal: false, vertical: true)
     Toggle(
       "Treat reminders in area and project lists as next actions (otherwise they go to the inbox)",
       isOn: $asNext)
-    let lists = model.bridge.reminderLists()
+    // Only the owner's lists get a role; task-priority's own lists are where new tasks go.
+    let appLists = model.appListIDs
+    let lists = model.bridge.reminderLists().filter { !appLists.contains($0.id) }
     let names = lists.displayNames
     HStack(alignment: .top, spacing: 12) {
       List(lists, id: \.id, selection: $selectedList) { list in

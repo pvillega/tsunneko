@@ -127,6 +127,7 @@
     public enum BridgeError: Error, Equatable {
       case listNotFound(String)
       case reminderNotFound(String)
+      case listNotEmpty(String)
     }
 
     private func list(_ id: String) throws -> EKCalendar {
@@ -226,6 +227,14 @@
       list.source = source
       try store.saveCalendar(list, commit: true)
       return list.calendarIdentifier
+    }
+
+    public func removeEmptyList(id: String) async throws {
+      let list = try list(id)
+      guard await fetchReminders(listIDs: [id]).isEmpty else {
+        throw BridgeError.listNotEmpty(id)
+      }
+      try store.removeCalendar(list, commit: true)
     }
 
     // MARK: Snapshot (C25, Q5)

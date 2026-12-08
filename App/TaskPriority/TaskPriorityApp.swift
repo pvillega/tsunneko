@@ -70,6 +70,29 @@ struct MenuContent: View {
         .padding(10)
         .group()
       }
+      if model.hasAccess && model.flaggedListCount > 0 {
+        HStack(spacing: 10) {
+          SymbolTile(systemName: "tray", color: .gray)
+          Group {
+            if model.flaggedListCount == 1 {
+              Text("1 of your lists has nothing left to do.")
+            } else {
+              Text("\(model.flaggedListCount) of your lists have nothing left to do.")
+            }
+          }
+          .font(.callout)
+          Spacer()
+          // Opens Settings, where the Lists tab reviews them.
+          Button("Review") {
+            NSApplication.shared.activate()
+            openSettings()
+            dismiss()
+          }
+          .buttonBorderShape(.capsule).controlSize(.small)
+        }
+        .padding(10)
+        .group()
+      }
       RitualBanners(model: model)
       CaptureField(model: model)
       Picker("", selection: $pane) {

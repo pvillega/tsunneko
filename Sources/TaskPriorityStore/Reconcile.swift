@@ -66,7 +66,9 @@ public struct ReconcileResult: Hashable, Sendable {
 extension Store {
   /// Compares SQLite with a full read of Reminders and returns the changes, without applying them.
   ///
-  /// - Title, notes and list edits made in Reminders win; a move to a project or area list moves the task.
+  /// - Title and notes edits made in Reminders win. Moving a reminder to another list with a role
+  ///   applies that role (project, area, Someday, Waiting For); staying in a list does not, so
+  ///   what the owner set in task-priority for it survives.
   /// - Completed in Reminders: the task becomes done. Un-completed: it becomes a next action again.
   ///   A completed occurrence of a recurring reminder arrives as a new completed reminder; it is not
   ///   imported, because its series keeps the original identifier (M0 spike 2).
@@ -127,7 +129,11 @@ extension Store {
             at: copy.completionDate ?? now, minutes: next.estimateLikely ?? 0,
             detail: "completed in Reminders"))
       }
-      switch roles[reminder.listID] {
+      // The list's role applies only when the reminder arrives in a list, so a project or status
+      // set in task-priority for a reminder left in the owner's list survives later passes.
+      let movedList = next.listID != reminder.listID
+      next.listID = reminder.listID
+      switch movedList ? roles[reminder.listID] : nil {
       case .project(let projectID):
         next.projectId = projectID
         next.areaId = projectAreas[projectID] ?? next.areaId
@@ -167,6 +173,7 @@ extension Store {
       guard let role = roles[reminder.listID], role != .rituals else { continue }
       var record = TaskRecord(
         inbox: reminder.title, notes: reminder.notes, reminderID: reminder.id, at: now)
+      record.listID = reminder.listID
       Self.applyDue(reminder.due, to: &record)
       switch role {
       case .area(let areaID):

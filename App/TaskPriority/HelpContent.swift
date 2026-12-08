@@ -62,7 +62,7 @@ extension HelpTopic {
         "Click **Start** on the “Set up your areas, calendar and lists” banner. Setup has four steps.",
         "**Areas**: the parts of your life your time goes to. Work, Personal and Free time are created for you. Click one to change its name, kind or hours per week. During work hours work comes first; outside them, personal and free time come first.",
         "**Calendar**: say what your repeating and all-day events are (time off, birthday, anniversary, busy, info only, ignore), one tab per calendar. Entries filled in from their names are highlighted: check them. This is stored only in task-priority.",
-        "**Reminders lists**: give each list a role, such as an area, a new project, Someday / Maybe, Waiting For, or **Split later** to leave it alone for now. Select a list to see what is in it. Nothing moves between lists.",
+        "**Reminders lists**: give each list a role, such as an area, a new project, Someday / Maybe, Waiting For, or **Split later** to leave it alone for now. Select a list to see what is in it. Your lists stay yours: nothing moves out of them, and new tasks go into task-priority's own lists.",
         "**Preview and apply**: check what will happen and click **Apply**. A snapshot of every reminder is saved first.",
       ]),
       .text(
@@ -81,7 +81,7 @@ extension HelpTopic {
       ]),
       .heading("3. Clarify the inbox"),
       .text(
-        "Open the **Inbox** pane (⌘3) and click **Clarify**. Write the next action starting with a verb (“Email Ana the draft”), say whether it is actionable, and choose its area and project. Add a time, a “not before” date, a real deadline or an estimate only when they matter. **Save** creates the reminder in the project's list, or in the area's “Single actions” list."
+        "Open the **Inbox** pane (⌘3) and click **Clarify**. Write the next action starting with a verb (“Email Ana the draft”), say whether it is actionable, and choose its area and project. Add a time, a “not before” date, a real deadline or an estimate only when they matter. **Save** creates the reminder in task-priority's own list for the project or area, such as “Errands · task-priority”."
       ),
       .heading("4. Work from Now"),
       .text(
@@ -173,7 +173,7 @@ extension HelpTopic {
         "A bar shows the task's likely and maximum estimate against the time until the next commitment, so you see whether it fits.",
         "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
         "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
-        "**…** (Change status): **Waiting for** moves it to your Waiting For list, **Someday** to your Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**.",
+        "**…** (Change status): **Waiting for** moves it to task-priority's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
       ]),
       .heading("How the pick is made"),
       .steps([
@@ -224,13 +224,13 @@ extension HelpTopic {
       ),
       .bullets([
         "**Next action**: choose an area and, if it belongs to one, a project (or *Single action*). Optional: **Not before** (hidden until that day; when the item's reminder has a date, it starts on that date), **At a time of day** as a *cue* or an *appointment*, an estimate in minutes written as min-likely-max, such as `15-30-60`, and, below it, **Real deadline (rare)**. A task can have both a Not before date and a deadline.",
-        "**Waiting for**: say who you are waiting for. The reminder goes to your Waiting For list, with the project name in its notes.",
-        "**Someday**: the reminder goes to your Someday / Maybe list.",
+        "**Waiting for**: say who you are waiting for. The reminder goes to task-priority's Waiting For list, with the project name in its notes.",
+        "**Someday**: the reminder goes to task-priority's Someday / Maybe list.",
         "**Done (< 2 min)**: if it takes less than two minutes, do it now and record it as done.",
         "**Drop**: not worth keeping. The reminder is completed and the task marked dropped.",
       ]),
       .text(
-        "**Save** (⌘Return) creates or moves the reminder: into the project's list, or into the area's “Area · Single actions” list, creating the list the first time. Waiting for and Someday need the Waiting For and Someday / Maybe lists chosen in Settings › Lists first. While the form is open, Codex suggests an estimate if the field is empty; edit it if you know better."
+        "**Save** (⌘Return) creates the reminder in task-priority's own list for the project, the area, Waiting For or Someday / Maybe, named like “Errands · task-priority” and created the first time. A reminder that came from one of your own lists is renamed if you changed its title, but stays in your list. While the form is open, Codex suggests an estimate if the field is empty; edit it if you know better."
       ),
     ])
 
@@ -301,7 +301,7 @@ extension HelpTopic {
       .bullets([
         "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment); work days (in the order your Mac starts the week) and hours; ritual times and the Weekly Review day; the Codex model for estimates and duplicates; **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
         "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
-        "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**.",
+        "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**. Below it, **Check for unused lists every 15 days** (on by default) flags your lists with nothing left to do; see *Reminders and Calendar*.",
         "**Limits**: how many missions per area, active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
         "**Snapshots**: reminder snapshots and **Restore missing…**. See *Reminders and Calendar*.",
         "**Data**: why your tasks are reminders, where the data lives, and the fake data tools in development builds.",
@@ -317,7 +317,8 @@ extension HelpTopic {
       .heading("What task-priority changes"),
       .bullets([
         "**Calendar: nothing.** It only reads events. Done, skip and event classifications are stored in task-priority.",
-        "**Reminders**: it creates reminders when you clarify, moves them between lists when their status changes, completes them, and creates lists it needs (a project's list, an area's single actions list, Rituals). It never deletes a reminder.",
+        "**Reminders**: it creates reminders when you clarify, in lists of its own: one per area and project you use, plus Waiting For and Someday / Maybe, all named “… · task-priority” and created the first time they are needed, and Rituals when you ask for it. It moves reminders only between its own lists, and completes them. It never deletes a reminder.",
+        "**Your lists stay yours.** Giving a list a role means task-priority reads its reminders; it never moves them out or adds new ones to it. Lists task-priority made before 8 December 2026 count as yours.",
         "Everything else lives in a database in `~/Library/Application Support/TaskPriority/`.",
       ]),
       .heading("Changes made in Reminders"),
@@ -326,9 +327,26 @@ extension HelpTopic {
         "New reminders in those lists arrive in the inbox. Edits and completions are picked up.",
         "A date set on a reminder in Reminders is read as “available from”: with a time it becomes the task's time, without one its Not before date. It never becomes a deadline; real deadlines come only from `due` when you capture or **Real deadline (rare)** when you clarify.",
         "A repeating reminder is a routine: it is hidden until its date, then competes like any task. **Done** completes it, Reminders moves it to its next date, and the next sync hides it again until then. The repeat itself is set in Reminders. Completing it in Reminders instead counts as done in task-priority too. **Drop** on a routine asks: **Skip this time** completes this occurrence and it comes back on its next date; **Stop repeating** removes the repeat in Reminders and completes the reminder, without deleting it.",
-        "Moving a reminder into the Someday or Waiting For list changes its status.",
+        "Moving a reminder into another list with a role applies that role: a project or area list sets its project or area, a Someday / Maybe or Waiting For list its status. A reminder that stays in its list keeps what you set in task-priority.",
         "A reminder deleted or moved to a list without a role is not deleted in task-priority: it is hidden and listed in the Weekly Review, where you can drop it.",
       ]),
+      .heading("Lists with nothing left to do"),
+      .text(
+        "Every 15 days task-priority looks for your own lists that have no open reminders (its own lists and Rituals are skipped). It shows a notice, and lists them in Settings › Lists with their completed reminders. **Keep** stops it asking about that list. **Delete empty list…** appears only for a list with no reminders at all, and asks first. A list with completed reminders is never deleted by task-priority. Turn the check off with **Check for unused lists every 15 days**; **Check now** runs it at once."
+      ),
+      .heading("Leaving task-priority"),
+      .text(
+        "Quit the app and remove it. To clean up Reminders, delete or rename its “… · task-priority” lists yourself; your own lists need nothing. What that loses:"
+      ),
+      .bullets([
+        "**Reminders in its lists, open and completed.** Deleting a list in Reminders deletes everything in it, including completed reminders that show past work. Rename a list instead to keep them.",
+        "**What only task-priority knew**, kept in its database: areas, projects and their shares, estimates, Not before dates, snoozes, waiting-for details, the plan order, calendar classifications and done or skipped marks.",
+        "**History**: time logged, swaps and the ritual log.",
+        "**List roles**: which list stood for which area or project is not stored in Reminders.",
+      ]),
+      .text(
+        "The database stays in `~/Library/Application Support/TaskPriority/` until you delete that folder."
+      ),
       .heading("Snapshots"),
       .text(
         "Before the first sync and before setup applies its changes, task-priority saves a JSON snapshot of every reminder; the last 10 are kept. Settings › Snapshots › **Restore missing…** recreates reminders deleted since a snapshot, without touching existing ones, and shows what it restored. Repeat rules can't be restored."
@@ -370,7 +388,7 @@ extension HelpTopic {
       ),
       .term(
         "Project",
-        "Something you want done that takes more than one action. It belongs to an area, has its own Reminders list, a share of the area's weekly hours, and a status: Active, Someday or Done."
+        "Something you want done that takes more than one action. It belongs to an area, gets its own task-priority list in Reminders for new tasks, can read from one of your lists, has a share of the area's weekly hours, and a status: Active, Someday or Done."
       ),
       .term(
         "Share",
@@ -378,7 +396,7 @@ extension HelpTopic {
       ),
       .term(
         "Single action",
-        "A next action that belongs to an area but no project. It lives in the area's “Area · Single actions” list."
+        "A next action that belongs to an area but no project. New ones go into the area's own task-priority list."
       ),
       .term(
         "Inbox",
@@ -396,11 +414,11 @@ extension HelpTopic {
       ),
       .term(
         "Waiting For",
-        "Something someone else has to do before you can go on. Kept in your Waiting For list with who you are waiting for."
+        "Something someone else has to do before you can go on. New ones go into task-priority's Waiting For list; task-priority keeps who you are waiting for."
       ),
       .term(
         "Someday / Maybe",
-        "Ideas you might do later. Kept in your Someday / Maybe list and looked at in the Weekly Review. Someday projects are projects with that status."
+        "Ideas you might do later. New ones go into task-priority's Someday / Maybe list; they are looked at in the Weekly Review. Someday projects are projects with that status."
       ),
       .term(
         "Drop",
@@ -502,7 +520,15 @@ extension HelpTopic {
       ),
       .term(
         "List role",
-        "What a Reminders list is for task-priority: an area, a project, Someday / Maybe, Someday projects, Waiting For or Rituals. Lists without a role are ignored."
+        "What one of your Reminders lists is for task-priority: an area, a project, Someday / Maybe, Someday projects, Waiting For or Rituals. task-priority reads lists with a role and ignores the rest; it never adds new tasks to them."
+      ),
+      .term(
+        "task-priority list",
+        "A Reminders list task-priority created for new tasks, named “… · task-priority”: one per area and project you use, plus Waiting For and Someday / Maybe."
+      ),
+      .term(
+        "Unused list",
+        "One of your lists with no open reminders, flagged every 15 days for you to keep or, if completely empty, delete."
       ),
       .term(
         "Orphan",

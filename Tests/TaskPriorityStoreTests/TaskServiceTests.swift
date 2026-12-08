@@ -52,9 +52,7 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     let store = try Store.inMemory()
     try store.save(AreaRecord(work, at: now), at: now)
     try store.save(ProjectRecord(alpha, at: now), at: now)
-    service = TaskService(
-      store: store, reminders: reminders,
-      specialLists: { SpecialListIDs(someday: "L-someday", waiting: "L-waiting") })
+    service = TaskService(store: store, reminders: reminders)
   }
 
   @Test func captureStaysInSQLiteUntilClarified() throws {
@@ -74,8 +72,8 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     #expect(clarified.status == .next && clarified.areaId == work.id)
     let reminderID = try #require(clarified.reminderID)
     let listID = reminders.items[reminderID]!.listID
-    #expect(reminders.lists[listID] == "Alpha")
-    #expect(try service.store.projects().first?.reminderListID == listID)
+    #expect(reminders.lists[listID] == "Alpha · task-priority")
+    #expect(try service.store.appLists().map(\.listID) == [listID])
 
     // Re-clarifying updates the same reminder instead of adding one.
     _ = try service.clarify(item.id, answer, now: now)
@@ -90,7 +88,8 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
         title: "Invoice from Bob", outcome: .waiting(who: "Bob", followUp: nil),
         projectID: alpha.id), now: now)
     let reminder = reminders.items[clarified.reminderID!]!
-    #expect(reminder.listID == "L-waiting" && reminder.notes == "Project: Alpha")
+    #expect(reminders.lists[reminder.listID] == "Waiting For · task-priority")
+    #expect(reminder.notes == "Project: Alpha")
     #expect(clarified.waitingFor == "Bob")
   }
 
@@ -108,10 +107,10 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
       item.id, Clarification(title: "Old idea", outcome: .drop, areaID: work.id), now: now)
     #expect(dropped.status == .dropped && dropped.deletedAt == nil)
     #expect(reminders.items[dropped.reminderID!]!.completed)
-    // Back to next: un-completed and moved to the area's single-actions list.
+    // Back to next: un-completed, in the area's own list.
     let revived = try service.setStatus(item.id, .next, now: now)
     let reminder = reminders.items[revived.reminderID!]!
-    #expect(!reminder.completed && reminders.lists[reminder.listID] == "Work · Single actions")
+    #expect(!reminder.completed && reminders.lists[reminder.listID] == "Work · task-priority")
   }
 
   @Test func completeAndSnoozeFeedHistoryAndTheEngine() throws {
@@ -136,6 +135,46 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
 }
 
 extension TaskServiceTests {
+  /// Plan section 6: the owner's lists are never written to or emptied by the app.
+  @Test func newRemindersGoToAppListsAndTheOwnersListsKeepTheirs() throws {
+    // Alpha is mapped to the owner's own list, which already holds an imported reminder.
+    var project = try #require(try service.store.projects().first)
+    project.reminderListID = "L-owner"
+    try service.store.save(project, at: now)
+    reminders.items["R-owner"] = .init(title: "Old task", notes: "", listID: "L-owner")
+    var imported = TaskRecord(inbox: "Old task", reminderID: "R-owner", at: now)
+    imported.listID = "L-owner"
+    try service.store.save(imported, at: now)
+
+    let item = try service.capture("new task #alpha", calendar: calendar, now: now)[0]
+    let created = try service.clarify(
+      item.id, Clarification(title: "New task", outcome: .next, projectID: alpha.id), now: now)
+    let appList = try #require(reminders.items[created.reminderID!]?.listID)
+    #expect(appList != "L-owner" && reminders.lists[appList] == "Alpha · task-priority")
+
+    // Clarifying the imported reminder edits it but leaves it in the owner's list, and changing
+    // its status keeps it there too.
+    _ = try service.clarify(
+      imported.id, Clarification(title: "Old task, clarified", outcome: .next, projectID: alpha.id),
+      now: now)
+    _ = try service.setStatus(imported.id, .someday, now: now)
+    #expect(
+      reminders.items["R-owner"]
+        == .init(title: "Old task, clarified", notes: "", listID: "L-owner"))
+    #expect(try service.store.task(id: imported.id)?.status == .someday)
+
+    // A reminder in an app list moves between app lists, and back.
+    _ = try service.setStatus(created.id, .waiting, now: now)
+    let waiting = try #require(reminders.items[created.reminderID!]?.listID)
+    #expect(reminders.lists[waiting] == "Waiting For · task-priority")
+    _ = try service.setStatus(created.id, .next, now: now)
+    #expect(reminders.items[created.reminderID!]?.listID == appList)
+    #expect(try service.store.task(id: created.id)?.listID == appList)
+    // One list per destination, created once.
+    #expect(reminders.lists.count == 2)
+    #expect(try service.store.appLists().count == 2)
+  }
+
   @Test func mergeKeepsTheOlderTaskAndDropsTheDuplicate() throws {
     let older = try service.capture("Call the dentist", calendar: calendar, now: now)[0]
     _ = try service.clarify(

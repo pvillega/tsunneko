@@ -185,7 +185,8 @@ extension AppModel {
   func preview(_ choices: [String: ListChoice], asNext: Bool) async -> [ListPreview] {
     let entries = await bridge.reminderEntries()
     let saved = savedListChoices
-    let lists = bridge.reminderLists()
+    let appLists = appListIDs
+    let lists = bridge.reminderLists().filter { !appLists.contains($0.id) }
     let names = lists.displayNames
     return lists.map { list in
       let open = entries.filter { $0.listID == list.id && !$0.isCompleted }.count
@@ -203,7 +204,7 @@ extension AppModel {
       case .splitLater: outcome = "Left alone for now"
       case .area(let id):
         let name = areas.first { $0.id == id }?.name ?? "area"
-        outcome = "\(name) single actions; \(becomes)"
+        outcome = "Area \(name); \(becomes)"
       case .project(let id):
         let name = projects.first { $0.id == id }?.name ?? "project"
         outcome = "Project \"\(name)\"; \(becomes)"
@@ -220,7 +221,8 @@ extension AppModel {
   }
 
   /// Takes a snapshot of every reminder, records the mapping, then syncs. Reminders are not moved
-  /// or edited: lists keep their contents and gain a role.
+  /// or edited: lists keep their contents and gain a role, which only says where tasks are read
+  /// from. New tasks go into the app's own lists (`TaskService.appList`, plan section 6).
   func applyOnboarding(_ choices: [String: ListChoice], asNext: Bool) async -> String {
     let now = Date()
     do {

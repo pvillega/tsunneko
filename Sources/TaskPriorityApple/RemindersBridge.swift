@@ -63,6 +63,9 @@ public protocol RemindersBridge: ReminderWriter {
   /// unless an open reminder with that title is already in the list. Used for the Rituals list.
   func createRecurringReminder(
     title: String, listID: String, weekdays: Set<Int>, minute: Int, now: Date) throws
+  /// Deletes a list that holds no reminders, open or completed; throws otherwise. Only called
+  /// after the owner confirms in the UI (plan section 6). There is no way to delete a reminder.
+  func removeEmptyList(id: String) async throws
   func snapshot(reason: String, at now: Date) async -> ReminderSnapshot
   /// Recreates every reminder in `snapshot` that no longer exists. See `EventKitBridge`.
   func restoreMissing(from snapshot: ReminderSnapshot) throws -> ReminderRestoreResult
