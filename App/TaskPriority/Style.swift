@@ -138,6 +138,17 @@ extension Area.Kind {
   }
 }
 
+extension Ritual.Kind {
+  var symbol: String {
+    switch self {
+    case .dailyPlanning: "sunrise"
+    case .shutdown: "moon"
+    case .weeklyReview: "calendar.badge.checkmark"
+    case .annualReview: "sparkles"
+    }
+  }
+}
+
 /// Today's commitments on one track, with a needle at now. The pick, when given, is drawn
 /// from now for its likely estimate.
 struct DayStrip: View {
@@ -290,31 +301,63 @@ struct BigNumber: View {
   }
 }
 
-/// The menu-bar item: the icon, plus the minutes until the next commitment starts (or until it is
-/// time to leave, when it has travel) when the countdown is on and that time is close enough.
+/// The menu-bar item: the icon; the minutes until the next commitment starts (or until it is
+/// time to leave, when it has travel) when the countdown is on and that time is close enough; and
+/// the title of what Now shows, when that is on. A title too wide for the menu bar rotates through
+/// its parts.
 struct MenuBarLabel: View {
   let model: AppModel
   @AppStorage(MenuBarCountdown.enabledKey, store: .app) private var countdown = false
   @AppStorage(MenuBarCountdown.leadKey, store: .app) private var lead = 60
+  @AppStorage(MenuBarTitle.enabledKey, store: .app) private var showsTitle = true
+  @State private var page = 0
 
   var body: some View {
-    if countdown, let minutes = model.timeline(at: model.clock)?.minutesUntilLeave,
-      minutes <= lead
-    {
-      // A menu-bar label drops symbols inside Text, so draw both into one template image.
-      Image(nsImage: Self.render(compactDuration(minutes)))
-    } else {
-      Image("MenuBarIcon")
+    let minutes = model.timeline(at: model.clock)?.minutesUntilLeave
+    let countdownText = countdown ? minutes.flatMap { $0 <= lead ? compactDuration($0) : nil } : nil
+    let pages = showsTitle ? MenuBarTitle.pages(of: nowTitle) : []
+    Group {
+      if countdownText == nil && pages.isEmpty {
+        Image("MenuBarIcon")
+      } else {
+        // A menu-bar label drops symbols inside Text, so draw it all into one template image.
+        Image(
+          nsImage: Self.render(
+            countdown: countdownText, title: pages.isEmpty ? nil : pages[page % pages.count],
+            titleWidth: MenuBarTitle.width(of: pages)))
+      }
+    }
+    // A TimelineView here hides the menu-bar item, so a task turns the pages.
+    .task(id: pages) {
+      page = 0
+      while pages.count > 1, !Task.isCancelled {
+        try? await Task.sleep(for: .seconds(MenuBarTitle.seconds))
+        page += 1
+      }
+    }
+  }
+
+  /// What the Now pane shows: the pick's title, or the commitment that takes over.
+  var nowTitle: String? {
+    switch model.nowView(at: model.clock)?.decision {
+    case .task(let pick): pick.task.title
+    case .commitment(let commitment): commitment.title
+    case .nothing, nil: nil
     }
   }
 }
 
 extension MenuBarLabel {
-  @MainActor static func render(_ text: String) -> NSImage {
+  @MainActor static func render(countdown: String?, title: String?, titleWidth: CGFloat)
+    -> NSImage
+  {
     let renderer = ImageRenderer(
-      content: HStack(spacing: 3) {
+      content: HStack(spacing: 4) {
         Image("MenuBarIcon").resizable().scaledToFit().frame(height: 16)
-        Text(text).monospacedDigit()
+        if let countdown { Text(countdown).monospacedDigit() }
+        if let title {
+          Text(verbatim: title).lineLimit(1).frame(width: ceil(titleWidth) + 1, alignment: .leading)
+        }
       }
       .font(.system(size: 13, weight: .medium))
       .foregroundStyle(.black)
@@ -330,4 +373,50 @@ enum MenuBarCountdown {
   static let enabledKey = "menuBar.countdown"
   static let leadKey = "menuBar.countdownLead"
   static let leads = [15, 30, 60, 120]
+}
+
+enum MenuBarTitle {
+  static let enabledKey = "menuBar.nowTitle"
+  /// The widest the title gets in the menu bar, in points, so it leaves room for other items.
+  static let maxWidth: CGFloat = 200
+  /// How long each part of a long title shows.
+  static let seconds: TimeInterval = 3
+
+  /// The title as one page when it fits, otherwise as parts of whole words that each fit, with
+  /// "…" where a part continues.
+  static func pages(of title: String?) -> [String] {
+    guard let title = title?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty
+    else { return [] }
+    let font = NSFont.systemFont(ofSize: 13, weight: .medium)
+    func fits(_ text: String) -> Bool {
+      (text as NSString).size(withAttributes: [.font: font]).width <= maxWidth
+    }
+    if fits(title) { return [title] }
+    var pages: [String] = []
+    var current = ""
+    for word in title.split(separator: " ").map(String.init) {
+      let candidate = current.isEmpty ? word : "\(current) \(word)"
+      if current.isEmpty || fits((pages.isEmpty ? "" : "… ") + candidate + " …") {
+        current = candidate
+      } else {
+        pages.append(current)
+        current = word
+      }
+    }
+    pages.append(current)
+    return pages.enumerated().map { index, page in
+      let text = (index > 0 ? "… " : "") + page + (index < pages.count - 1 ? " …" : "")
+      // A single word wider than the limit is cut.
+      guard !fits(text) else { return text }
+      var cut = text
+      while !fits(cut + "…") && !cut.isEmpty { cut.removeLast() }
+      return cut + "…"
+    }
+  }
+
+  /// The width of the widest page, so the menu-bar item keeps one width while the title rotates.
+  static func width(of pages: [String]) -> CGFloat {
+    let font = NSFont.systemFont(ofSize: 13, weight: .medium)
+    return pages.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
+  }
 }

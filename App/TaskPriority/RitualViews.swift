@@ -13,7 +13,7 @@ struct RitualBanners: View {
       VStack(spacing: 6) {
         ForEach(model.dueRituals(at: timeline.date)) { due in
           HStack(spacing: 10) {
-            SymbolTile(systemName: icon(due.ritual.kind), color: .blue)
+            SymbolTile(systemName: due.ritual.kind.symbol, color: .blue)
             Text("\(AppModel.ritualTitles[due.ritual.kind]!) is due").font(.callout)
             Spacer()
             Button("Start") {
@@ -32,15 +32,6 @@ struct RitualBanners: View {
           .group()
         }
       }
-    }
-  }
-
-  func icon(_ kind: Ritual.Kind) -> String {
-    switch kind {
-    case .dailyPlanning: "sunrise"
-    case .shutdown: "moon"
-    case .weeklyReview: "calendar.badge.checkmark"
-    case .annualReview: "sparkles"
     }
   }
 }

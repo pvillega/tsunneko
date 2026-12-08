@@ -2,7 +2,7 @@ import SwiftUI
 import TaskPriorityCore
 import TaskPriorityStore
 
-/// The Goals tab (C41): active goals by horizon, each with why it matters, its latest check-in
+/// The Goals tab of the main window (C41): active goals by horizon, each with why it matters, its latest check-in
 /// and the projects that serve it. Achieved and dropped goals fold away at the bottom.
 struct GoalsPane: View {
   let model: AppModel
@@ -11,11 +11,9 @@ struct GoalsPane: View {
 
   var body: some View {
     if let goal = editing {
-      // The menu window is short, so the form scrolls like the list does.
       ScrollView {
         GoalEditor(model: model, goal: goal) { editing = nil }.padding(.trailing, 8)
       }
-      .frame(minHeight: 280, maxHeight: 460)
     } else {
       list
     }
@@ -85,7 +83,6 @@ struct GoalsPane: View {
         }
       }
     }
-    .frame(minHeight: 280, maxHeight: 460)
   }
 
   func newGoal() -> Goal {

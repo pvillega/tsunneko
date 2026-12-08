@@ -159,32 +159,7 @@ struct WeeklyReviewView: View {
   }
 
   @ViewBuilder var creative: some View {
-    RitualSection("Someday projects") {
-      let projects = model.projects.filter { $0.status == .someday }
-      if projects.isEmpty { Text("None.").foregroundStyle(.secondary) }
-      ForEach(projects, id: \.id) { project in
-        HStack {
-          Text(project.name)
-          Spacer()
-          Button("Activate") {
-            var copy = project
-            copy.status = .active
-            model.saveProject(copy)
-          }
-        }
-      }
-    }
-    RitualSection("Someday / Maybe") {
-      if model.someday.isEmpty { Text("Nothing.").foregroundStyle(.secondary) }
-      ForEach(model.someday, id: \.id) { item in
-        HStack {
-          Text(item.title)
-          Spacer()
-          Button("Make it a next action") { model.setStatus(item.id, .next) }
-            .disabled(item.areaId == nil)
-        }
-      }
-    }
+    SomedayLists(model: model)
     Text("Anything new? Capture it from the menu; it lands in the inbox.").foregroundStyle(
       .secondary)
   }

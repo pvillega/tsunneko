@@ -19,7 +19,7 @@ struct WeeklyGoalsStep: View {
     if active.isEmpty {
       RitualSection("Goals") {
         Text(
-          "No goals yet. Add one in the Goals tab (⌘4) when you know what your projects are for."
+          "No goals yet. Add one in the main window's Goals tab when you know what your projects are for."
         )
         .foregroundStyle(.secondary)
       }
