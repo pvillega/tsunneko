@@ -349,7 +349,7 @@ extension HelpTopic {
       ),
       .heading("Snapshots"),
       .text(
-        "Before the first sync and before setup applies its changes, task-priority saves a JSON snapshot of every reminder; the last 10 are kept. Settings › Snapshots › **Restore missing…** recreates reminders deleted since a snapshot, without touching existing ones, and shows what it restored. Repeat rules can't be restored."
+        "Before the first sync and before setup applies its changes, task-priority saves a JSON snapshot of every reminder; the last 10 are kept. Settings › Snapshots › **Restore missing…** recreates reminders deleted since a snapshot, without touching existing ones, and shows what it restored. Repeating reminders come back with their repeat rule; the summary lists any whose rule couldn't be read or that have no due date, which come back without it."
       ),
     ])
 
