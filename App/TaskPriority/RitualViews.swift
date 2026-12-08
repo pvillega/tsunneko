@@ -93,17 +93,8 @@ struct FVPChooser: View {
         VStack(spacing: 0) {
           ForEach(Array(session.ordered.enumerated()), id: \.offset) { index, id in
             if index > 0 { Divider().padding(.leading, 36) }
-            HStack(spacing: 10) {
-              Text("\(index + 1)").font(.number(13)).foregroundStyle(Color.accentColor)
-                .frame(width: 16)
-              Text(title(id)).lineLimit(1)
-              Spacer()
-              if let likely = record(id)?.estimateLikely {
-                Text(compactDuration(likely)).font(.number(11.5, weight: .semibold))
-                  .foregroundStyle(.secondary)
-              }
-            }
-            .padding(.horizontal, 10).frame(minHeight: 32)
+            PlanRow(number: index + 1, title: title(id), minutes: record(id)?.estimateLikely)
+              .padding(.horizontal, 10).frame(minHeight: 32)
           }
         }
         .group()
@@ -186,6 +177,7 @@ struct RitualWindow: View {
               Button(AppModel.ritualTitles[kind]!) { model.activeRitual = kind }
             }
           }
+          .buttonStyle(.bordered).buttonBorderShape(.capsule)
         }
       }
     }
@@ -211,22 +203,23 @@ struct DailyPlanningView: View {
     let records = planned.compactMap { model.record($0.id) }
     ScrollView {
       VStack(alignment: .leading, spacing: 14) {
-        Label("Daily planning", systemImage: "sunrise.fill")
-          .font(.title.weight(.bold)).symbolRenderingMode(.multicolor)
+        Label("Daily planning", systemImage: "sunrise.fill").font(.title.weight(.bold))
         if !missed.isEmpty {
-          RitualSection("Missed yesterday or earlier") {
+          RitualSection(
+            "Missed yesterday or earlier", systemImage: "clock.badge.exclamationmark", tint: .orange
+          ) {
             ForEach(missed) { MissedRow(model: model, task: $0) }
           }
         }
-        RitualSection("Today's calendar") {
+        RitualSection("Today's calendar", systemImage: "calendar") {
           ForEach(Array((today?.commitments ?? []).enumerated()), id: \.offset) { _, item in
-            CommitmentRow(model: model, commitment: item, now: now)
+            CommitmentRow(model: model, commitment: item, now: now).padding(.horizontal, -10)
           }
           if today?.commitments.isEmpty ?? true {
             Text("Nothing fixed today.").foregroundStyle(.secondary)
           }
         }
-        RitualSection("Order today's tasks") {
+        RitualSection("Order today's tasks", systemImage: "list.number") {
           ForEach(model.warnings(at: now, dailyPlanCount: planned.count), id: \.self) {
             Label(model.describe($0), systemImage: "exclamationmark.triangle").foregroundStyle(
               .orange)
@@ -238,7 +231,7 @@ struct DailyPlanningView: View {
                 : ordered ? "Saved. The Now view follows this order." : "Only one task today:"
             )
             .foregroundStyle(.secondary)
-            if records.count == 1 { Text("• \(records[0].title)") }
+            if records.count == 1 { taskRow(records[0]) }
           } else {
             Text(
               """
@@ -249,15 +242,16 @@ struct DailyPlanningView: View {
             )
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
-            ForEach(records, id: \.id) { Text("• \($0.title)").font(.callout) }
-            Divider()
-            FVPChooser(
-              model: model, items: records,
-              freeMinutes: model.timeline(at: now)?.freeMinutesLeft
-            ) { order in
-              model.applyPlan(order)
-              ordered = true
-            }
+            ForEach(records, id: \.id) { taskRow($0) }
+          }
+        }
+        if records.count >= 2 && !ordered {
+          FVPChooser(
+            model: model, items: records,
+            freeMinutes: model.timeline(at: now)?.freeMinutesLeft
+          ) { order in
+            model.applyPlan(order)
+            ordered = true
           }
         }
         HStack {
@@ -267,6 +261,19 @@ struct DailyPlanningView: View {
         }
       }
     }
+  }
+
+  func taskRow(_ record: TaskRecord) -> some View {
+    HStack(spacing: 10) {
+      TaskIcon()
+      Text(record.title).lineLimit(1)
+      Spacer()
+      if let likely = record.estimateLikely {
+        Text(compactDuration(likely)).font(.number(11.5, weight: .semibold))
+          .foregroundStyle(.secondary)
+      }
+    }
+    .font(.callout)
   }
 }
 
@@ -278,18 +285,26 @@ struct ShutdownView: View {
     let now = Date()
     VStack(alignment: .leading, spacing: 14) {
       Label("Shutdown", systemImage: "moon.fill").font(.title.weight(.bold))
-      RitualSection("Done today") {
+      RitualSection("Done today", systemImage: "checkmark.circle", tint: .green) {
         let done = model.doneToday(at: now)
-        ForEach(done, id: \.id) { Text("✓ \($0.title)") }
+        ForEach(done, id: \.id) { item in
+          RitualRow(title: Text(item.title)) {
+            TaskIcon(systemName: "checkmark.circle.fill", color: .green)
+          }
+        }
         if done.isEmpty { Text("Nothing marked done today.").foregroundStyle(.secondary) }
       }
-      RitualSection("Anything still on your mind? One per line goes to the inbox.") {
-        TextEditor(text: $looseEnds).frame(height: 90).border(.quaternary)
+      RitualSection(
+        "Anything still on your mind? One per line goes to the inbox.", systemImage: "tray"
+      ) {
+        TextEditor(text: $looseEnds).font(.body).scrollContentBackground(.hidden).frame(height: 90)
       }
-      RitualSection("Waiting for") {
+      RitualSection("Waiting for", systemImage: "hourglass") {
         if model.waitingFor.isEmpty { Text("Nothing.").foregroundStyle(.secondary) }
         ForEach(model.waitingFor, id: \.id) { item in
-          Text("\(item.title)\(item.waitingFor.map { " — \($0)" } ?? "")")
+          RitualRow(title: Text(item.title), detail: item.waitingFor.map { Text($0) }) {
+            TaskIcon(systemName: "hourglass", color: .green)
+          }
         }
       }
       Spacer()
@@ -307,22 +322,132 @@ struct ShutdownView: View {
   }
 }
 
+/// A titled group in a ritual window: a section header, then each row of the content on a
+/// grouped surface with a divider between rows. Buttons in it are small capsules.
 struct RitualSection<Content: View>: View {
   let title: String
+  let systemImage: String?
+  let tint: Color
   @ViewBuilder let content: Content
 
-  init(_ title: String, @ViewBuilder content: () -> Content) {
+  init(
+    _ title: String, systemImage: String? = nil, tint: Color = .secondary,
+    @ViewBuilder content: () -> Content
+  ) {
     self.title = title
+    self.systemImage = systemImage
+    self.tint = tint
     self.content = content()
   }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
-      Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-      VStack(alignment: .leading, spacing: 6) { content }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .group()
+      GroupHeader(title: title, systemImage: systemImage, tint: tint)
+      VStack(alignment: .leading, spacing: 0) {
+        Group(subviews: content) { rows in
+          ForEach(rows.indices, id: \.self) { index in
+            if index > 0 { Divider().padding(.leading, 12) }
+            rows[index]
+              .padding(.horizontal, 12).padding(.vertical, 8)
+              .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+          }
+        }
+      }
+      .group()
+      .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
     }
+  }
+}
+
+/// One row in a ritual section: an icon or symbol tile, a title with an optional detail line,
+/// and the row's buttons.
+struct RitualRow<Leading: View, Trailing: View>: View {
+  let title: Text
+  var detail: Text? = nil
+  @ViewBuilder var leading: Leading
+  @ViewBuilder var trailing: Trailing
+
+  var body: some View {
+    HStack(spacing: 10) {
+      leading
+      VStack(alignment: .leading, spacing: 1) {
+        title.lineLimit(2)
+        if let detail { detail.font(.caption).foregroundStyle(.secondary).lineLimit(2) }
+      }
+      Spacer(minLength: 8)
+      trailing
+    }
+  }
+}
+
+extension RitualRow where Trailing == EmptyView {
+  init(title: Text, detail: Text? = nil, @ViewBuilder leading: () -> Leading) {
+    self.init(title: title, detail: detail, leading: leading) { EmptyView() }
+  }
+}
+
+/// The icon in front of a task row, as in the Today pane.
+struct TaskIcon: View {
+  var systemName = "circle"
+  var color: Color = .secondary
+
+  var body: some View {
+    Image(systemName: systemName).font(.system(size: 14)).foregroundStyle(color)
+      .frame(width: 24)
+  }
+}
+
+/// A project's area tile, so projects and goals carry their area's colour in every ritual.
+struct AreaTile: View {
+  let model: AppModel
+  let areaID: UUID?
+
+  var body: some View {
+    let kind = model.areas.first { $0.id == areaID }?.area.kind
+    SymbolTile(systemName: kind?.symbol ?? "folder.fill", color: kind?.tint ?? .gray, size: 24)
+  }
+}
+
+/// A task in plan order: its number, title and likely time. FVP's result and the Weekly
+/// Review's plan show the order with it.
+struct PlanRow: View {
+  let number: Int
+  let title: String
+  let minutes: Int?
+
+  var body: some View {
+    HStack(spacing: 10) {
+      Text("\(number)").font(.number(13)).foregroundStyle(Color.accentColor)
+        .frame(width: 16)
+      Text(title).lineLimit(1)
+      Spacer()
+      if let minutes {
+        Text(compactDuration(minutes)).font(.number(11.5, weight: .semibold))
+          .foregroundStyle(.secondary)
+      }
+    }
+  }
+}
+
+/// Back, then Next or Finish review, at the bottom of the Weekly and Annual Review.
+struct ReviewStepButtons<Step: CaseIterable & RawRepresentable>: View where Step.RawValue == Int {
+  @Binding var step: Step
+  let finish: () -> Void
+
+  var body: some View {
+    HStack {
+      if step.rawValue > 0 {
+        Button("Back") { step = Step(rawValue: step.rawValue - 1)! }
+      }
+      Spacer()
+      if step.rawValue == Step.allCases.count - 1 {
+        Button("Finish review", action: finish).buttonStyle(.borderedProminent)
+      } else {
+        Button("Next") { step = Step(rawValue: step.rawValue + 1)! }
+          .buttonStyle(.borderedProminent)
+      }
+    }
+    .buttonBorderShape(.capsule)
+    .controlSize(.large)
   }
 }
