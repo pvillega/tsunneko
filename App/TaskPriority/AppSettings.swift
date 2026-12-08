@@ -19,6 +19,17 @@ struct AppSettings: Codable, Equatable {
   /// Codex model for estimates and the duplicate batch (R4-Q2).
   var estimateModel = CodexProvider.Model.solLow
   var limits = LimitSettingsCodable()
+  /// Share of its area's hours a new project starts with, from onboarding or Settings. Optional so
+  /// settings saved before it existed still decode.
+  var newProjectSharePercent: Int?
+
+  var newProjectShare: Double { Double(newProjectSharePercent ?? 10) / 100 }
+
+  /// `Calendar` weekdays (1 = Sunday) in the order this Mac shows a week.
+  static var weekdaysInOrder: [Int] {
+    let first = Calendar.current.firstWeekday
+    return (0..<7).map { (first - 1 + $0) % 7 + 1 }
+  }
 
   var workHours: [AvailabilityWindow] {
     [.weekly(weekdays: workDays, startMinute: workStartMinute, endMinute: workEndMinute)]

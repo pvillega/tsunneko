@@ -44,7 +44,7 @@ struct BoardView: View {
       HStack {
         Text(project.name).font(.headline)
         Spacer()
-        if starving { Text("waiting").font(.caption).foregroundStyle(.orange) }
+        if starving { Text("behind").font(.caption).foregroundStyle(.orange) }
       }
       Text(area?.name ?? "").font(.caption).foregroundStyle(.secondary)
       ProgressView(value: min(doneMinutes, plannedMinutes), total: max(plannedMinutes, 1))

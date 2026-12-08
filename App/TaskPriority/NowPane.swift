@@ -74,7 +74,7 @@ struct TaskCard: View {
             }
           }
         Menu("Status") {
-          Button("Waiting for…") { model.setStatus(pick.task.id, .waiting) }
+          Button("Waiting for") { model.setStatus(pick.task.id, .waiting) }
           Button("Someday") { model.setStatus(pick.task.id, .someday) }
           Button("Back to inbox") { model.setStatus(pick.task.id, .inbox) }
           Divider()
@@ -225,7 +225,7 @@ struct WaitingLine: View {
   var body: some View {
     HStack {
       Image(systemName: "hourglass").foregroundStyle(.secondary)
-      Text("Waiting: \(project.name)").font(.callout)
+      Text("Behind: \(project.name)").font(.callout)
       Spacer()
       Button("Swap to this project") { model.swap(to: project.id) }.controlSize(.small)
     }

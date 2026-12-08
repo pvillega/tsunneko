@@ -253,7 +253,8 @@ extension AppModel {
           }
           try store.save(
             ProjectRecord(
-              Project(name: name, areaID: areaID, share: 0.1), reminderListID: listID, at: now),
+              Project(name: name, areaID: areaID, share: settings.newProjectShare),
+              reminderListID: listID, at: now),
             at: now)
           if asNext { nextLists.insert(listID) }
         case .someday: UserDefaults.app.set(listID, forKey: "list.someday")

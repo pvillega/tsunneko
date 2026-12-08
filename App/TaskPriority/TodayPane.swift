@@ -25,7 +25,7 @@ struct TodayPane: View {
                   Text(group.project?.name ?? "\(group.area.name) · single actions")
                     .font(.caption.weight(.semibold))
                   if group.isStarving {
-                    Text("waiting").font(.caption2).foregroundStyle(.orange)
+                    Text("behind").font(.caption2).foregroundStyle(.orange)
                   }
                 }
                 ForEach(group.tasks) { task in

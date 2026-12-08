@@ -18,7 +18,8 @@ struct SettingsView: View {
       }
       DataSettings(model: model).tabItem { Label("Data", systemImage: "externaldrive") }
     }
-    .frame(width: 560, height: 460)
+    // Wide enough for the list-role editor, which it shares with onboarding.
+    .frame(width: 760, height: 560)
   }
 }
 
@@ -44,7 +45,7 @@ struct GeneralSettings: View {
     Form {
       Section("Work hours") {
         HStack {
-          ForEach(1...7, id: \.self) { day in
+          ForEach(AppSettings.weekdaysInOrder, id: \.self) { day in
             Toggle(
               weekdayNames[day - 1],
               isOn: Binding(
@@ -75,7 +76,9 @@ struct GeneralSettings: View {
           "Shutdown", selection: minuteBinding($model.settings.shutdownMinute),
           displayedComponents: .hourAndMinute)
         Picker("Weekly Review day", selection: $model.settings.weeklyReviewWeekday) {
-          ForEach(1...7, id: \.self) { Text(Calendar.current.weekdaySymbols[$0 - 1]).tag($0) }
+          ForEach(AppSettings.weekdaysInOrder, id: \.self) {
+            Text(Calendar.current.weekdaySymbols[$0 - 1]).tag($0)
+          }
         }
         DatePicker(
           "Weekly Review time", selection: minuteBinding($model.settings.weeklyReviewMinute),
@@ -177,10 +180,21 @@ struct AreasSettings: View {
           Button("Add") {
             guard let area = projectArea else { return }
             model.saveProject(
-              ProjectRecord(Project(name: newProject, areaID: area, share: 0.2), at: Date()))
+              ProjectRecord(
+                Project(name: newProject, areaID: area, share: model.settings.newProjectShare),
+                at: Date()))
             newProject = ""
           }
           .disabled(newProject.isEmpty || projectArea == nil)
+        }
+        HStack {
+          Text("Share for new projects, here and in onboarding")
+          Spacer()
+          NumberField(
+            value: Binding(
+              get: { Int((model.settings.newProjectShare * 100).rounded()) },
+              set: { model.settings.newProjectSharePercent = $0 }),
+            in: 0...100, step: 5, format: .number, unit: "%")
         }
       }
     }
@@ -188,42 +202,42 @@ struct AreasSettings: View {
   }
 }
 
+/// The same list-role editor as onboarding. Each change applies at once for that list, with a
+/// snapshot first and a sync after, as onboarding's Apply does for all of them.
 struct ListsSettings: View {
   let model: AppModel
-  @State private var lists: [EventKitBridge.ListInfo] = []
-  @State private var revision = 0
+  @State private var choices: [String: AppModel.ListChoice] = [:]
+  @State private var asNext = true
+  @State private var applying = false
+  @State private var result: String?
 
   var body: some View {
-    Form {
-      Section("Lists with a fixed role") {
-        Text(
-          "Each project gets its own list, and each area a \"Single actions\" list, when you first clarify into them. Someday / Maybe and Waiting For need a list chosen here."
-        )
-        .font(.caption).foregroundStyle(.secondary)
-        ForEach(SpecialLists.keys, id: \.key) { entry in
-          Picker(
-            entry.title,
-            selection: Binding(
-              get: {
-                // model.revision: roles applied in onboarding show here while Settings is open.
-                _ = (revision, model.revision)
-                return UserDefaults.app.string(forKey: entry.key)
-              },
-              set: {
-                UserDefaults.app.set($0, forKey: entry.key)
-                revision += 1
-              })
-          ) {
-            Text("None").tag(String?.none)
-            ForEach(lists, id: \.id) {
-              Text(lists.displayNames[$0.id] ?? $0.title).tag(Optional($0.id))
-            }
-          }
-        }
+    VStack(alignment: .leading, spacing: 8) {
+      ListRolesEditor(model: model, choices: $choices, asNext: $asNext) { apply($0) }
+        .disabled(applying)
+      if let result { Text(result).font(.caption).foregroundStyle(.secondary) }
+    }
+    .padding(20)
+    .onAppear { choices = model.savedListChoices }
+    .onChange(of: choices) {
+      // Only lists whose role differs from the saved one; a new project waits for its area and
+      // the Create project button.
+      let saved = model.savedListChoices
+      for (listID, choice) in choices where (saved[listID] ?? .splitLater) != choice {
+        if case .newProject = choice { continue }
+        apply(listID)
       }
     }
-    .formStyle(.grouped)
-    .onAppear { lists = model.bridge.reminderLists() }
+  }
+
+  func apply(_ listID: String) {
+    guard !applying, let choice = choices[listID] else { return }
+    applying = true
+    Task {
+      result = await model.applyOnboarding([listID: choice], asNext: asNext)
+      choices = model.savedListChoices
+      applying = false
+    }
   }
 }
 

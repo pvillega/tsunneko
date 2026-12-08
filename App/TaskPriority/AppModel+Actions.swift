@@ -67,7 +67,7 @@ extension AppModel {
     perform { try service.clarify(id, answer, now: Date()) }
   }
 
-  /// Swap to a waiting project: its first eligible task jumps to the front of the plan.
+  /// Swap to a project behind its share: its first eligible task jumps to the front of the plan.
   func swap(to projectID: UUID) {
     perform {
       let context = try engineContext()
