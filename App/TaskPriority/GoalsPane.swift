@@ -10,12 +10,22 @@ struct GoalsPane: View {
   @State private var showsClosed = false
 
   var body: some View {
-    if let goal = editing {
-      ScrollView {
-        GoalEditor(model: model, goal: goal) { editing = nil }.padding(.trailing, 8)
+    Group {
+      if let goal = editing {
+        GoalEditor(model: model, goal: goal) { editing = nil }
+      } else {
+        list
       }
-    } else {
-      list
+    }
+    .toolbar {
+      if editing == nil {
+        ToolbarItem(placement: .primaryAction) {
+          Button("Add goal…", systemImage: "plus") { editing = newGoal() }
+            .labelStyle(.titleAndIcon)
+            .buttonStyle(.glassProminent)
+            .disabled(model.areas.isEmpty)
+        }
+      }
     }
   }
 
@@ -23,64 +33,56 @@ struct GoalsPane: View {
     let goals = model.goals.map(\.goal)
     let active = goals.filter { $0.status == .active }
     let closed = goals.filter { $0.status != .active }
-    return ScrollView {
-      VStack(alignment: .leading, spacing: 8) {
-        HStack {
-          Text("What your projects are for").font(.callout).foregroundStyle(.secondary)
-          Spacer()
-          Button("Add goal…") { editing = newGoal() }
-            .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.small)
-            .disabled(model.areas.isEmpty)
-        }
-        if active.isEmpty {
-          Text(
-            "No goals yet. A goal is an outcome you have committed to, with a horizon. Ideas you are not committed to belong in Someday."
-          )
-          .font(.callout).foregroundStyle(.secondary)
-          .padding(12).frame(maxWidth: .infinity, alignment: .leading).group()
-        }
-        ForEach(Goal.Horizon.allCases, id: \.self) { horizon in
-          let inHorizon = active.filter { $0.horizon == horizon }
-          if !inHorizon.isEmpty {
-            GroupHeader(title: horizon.title, systemImage: horizon.symbol, tint: .accentColor)
-              .padding(.top, 4)
-            ForEach(inHorizon) { goal in
-              Button {
-                editing = goal
-              } label: {
-                GoalCard(model: model, goal: goal)
-              }
-              .buttonStyle(.plain)
+    return VStack(alignment: .leading, spacing: 10) {
+      Text("What your projects are for").helperText()
+      if active.isEmpty {
+        Text(
+          "No goals yet. A goal is an outcome you have committed to, with a horizon. Ideas you are not committed to belong in Someday."
+        )
+        .font(.callout).foregroundStyle(.secondary)
+        .padding(12).frame(maxWidth: .infinity, alignment: .leading).group()
+      }
+      ForEach(Goal.Horizon.allCases, id: \.self) { horizon in
+        let inHorizon = active.filter { $0.horizon == horizon }
+        if !inHorizon.isEmpty {
+          GroupHeader(title: horizon.title, systemImage: horizon.symbol, tint: .accentColor)
+            .padding(.top, 14)
+          ForEach(inHorizon) { goal in
+            Button {
+              editing = goal
+            } label: {
+              GoalCard(model: model, goal: goal)
             }
+            .buttonStyle(.plain)
           }
         }
-        if !closed.isEmpty {
-          DisclosureGroup("Achieved and dropped (\(closed.count))", isExpanded: $showsClosed) {
-            VStack(spacing: 0) {
-              ForEach(closed) { goal in
-                HStack {
-                  Image(
-                    systemName: goal.status == .achieved
-                      ? "checkmark.seal.fill" : "xmark.circle"
-                  )
-                  .foregroundStyle(goal.status == .achieved ? .green : .secondary)
-                  Text(goal.name).lineLimit(1)
-                  Spacer()
-                  if let closedAt = goal.closedAt {
-                    Text(closedAt.formatted(date: .abbreviated, time: .omitted))
-                      .font(.caption).foregroundStyle(.secondary)
-                  }
+      }
+      if !closed.isEmpty {
+        DisclosureGroup("Achieved and dropped (\(closed.count))", isExpanded: $showsClosed) {
+          VStack(spacing: 0) {
+            ForEach(closed) { goal in
+              HStack {
+                Image(
+                  systemName: goal.status == .achieved
+                    ? "checkmark.seal.fill" : "xmark.circle"
+                )
+                .foregroundStyle(goal.status == .achieved ? .green : .secondary)
+                Text(goal.name).lineLimit(1)
+                Spacer()
+                if let closedAt = goal.closedAt {
+                  Text(closedAt.formatted(date: .abbreviated, time: .omitted))
+                    .font(.caption).foregroundStyle(.secondary)
                 }
-                .padding(.vertical, 6).padding(.horizontal, 10)
-                .contentShape(.rect)
-                .onTapGesture { editing = goal }
               }
+              .padding(.vertical, 6).padding(.horizontal, 10)
+              .contentShape(.rect)
+              .onTapGesture { editing = goal }
             }
-            .group()
           }
-          .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-          .padding(.top, 4)
+          .group()
         }
+        .font(.callout.weight(.semibold)).foregroundStyle(.secondary)
+        .padding(.top, 14)
       }
     }
   }

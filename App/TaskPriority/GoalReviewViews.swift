@@ -45,8 +45,7 @@ struct WeeklyGoalsStep: View {
       if unlinked.isEmpty {
         Text("Every active project serves a goal.").foregroundStyle(.secondary)
       } else {
-        Text("Upkeep is fine here. A new enthusiasm may be worth a second look.")
-          .font(.caption).foregroundStyle(.secondary)
+        Text("Upkeep is fine here. A new enthusiasm may be worth a second look.").helperText()
       }
       ForEach(unlinked, id: \.id) { project in
         RitualRow(title: Text(project.name)) {
@@ -107,13 +106,11 @@ struct WeeklyGoalsStep: View {
         text: Binding(get: { notes[goal.id] ?? "" }, set: { notes[goal.id] = $0 })
       )
       .textFieldStyle(.roundedBorder)
-      ForEach(GoalCheckIn.Rating.allCases, id: \.self) { rating in
-        Button {
-          model.checkIn(goal.id, rating, note: notes[goal.id] ?? "")
-        } label: {
-          Label(rating.title, systemImage: rating.symbol)
-        }
-        .tint(recent?.rating == rating ? .accentColor : nil)
+      ChoicePicker(
+        options: GoalCheckIn.Rating.allCases.map { ($0, LocalizedStringKey($0.title)) },
+        selection: recent?.rating
+      ) { rating in
+        model.checkIn(goal.id, rating, note: notes[goal.id] ?? "")
       }
     }
   }
@@ -141,34 +138,28 @@ struct AnnualReviewView: View {
   let model: AppModel
   @State private var step = Step.lookBack
   @State private var editing: Goal?
-  /// Goals the owner chose to keep in Look back, so their row shows the choice.
-  @State private var kept: Set<UUID> = []
+  /// The answer given to each goal in Look back this session, so its row stays and shows it.
+  @State private var decided: [UUID: Goal.Status] = [:]
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 12) {
-      StepHeader(
-        title: "Annual Review", systemImage: "sparkles", step: step.rawValue,
-        count: Step.allCases.count, stepTitle: step.title)
-      ScrollView {
-        VStack(alignment: .leading, spacing: 12) {
-          if let goal = editing {
-            GoalEditor(model: model, goal: goal) { editing = nil }
-          } else {
-            switch step {
-            case .lookBack: lookBack
-            case .reclassify: reclassify
-            case .newGoals: newGoals
-            case .limits: limits
-            }
-          }
+    ReviewScaffold(
+      title: "Annual Review", systemImage: Ritual.Kind.annualReview.symbol, step: $step,
+      stepTitle: step.title, showsButtons: editing == nil, finish: finish
+    ) {
+      if let goal = editing {
+        GoalEditor(model: model, goal: goal) { editing = nil }
+      } else {
+        switch step {
+        case .lookBack: lookBack
+        case .reclassify: reclassify
+        case .newGoals: newGoals
+        case .limits: limits
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-      }
-      if editing == nil {
-        ReviewStepButtons(step: $step) { model.finishRitual(.annualReview, outcome: .done) }
       }
     }
   }
+
+  func finish() { model.finishRitual(.annualReview, outcome: .done) }
 
   var goals: [Goal] { model.goals.map(\.goal) }
 
@@ -176,7 +167,9 @@ struct AnnualReviewView: View {
     let since =
       ((try? model.store.lastActed(.annualReview)) ?? nil)
       ?? Calendar.current.date(byAdding: .year, value: -1, to: Date())!
-    let closed = goals.filter { $0.status != .active && ($0.closedAt ?? .distantPast) >= since }
+    let closed = goals.filter {
+      $0.status != .active && decided[$0.id] == nil && ($0.closedAt ?? .distantPast) >= since
+    }
     RitualSection("Closed since the last review", systemImage: "checkmark.seal", tint: .green) {
       if closed.isEmpty { Text("None.").foregroundStyle(.secondary) }
       ForEach(closed) { goal in
@@ -190,22 +183,25 @@ struct AnnualReviewView: View {
         }
       }
     }
+    // Goals answered here stay in this list, so the choice can be seen and changed.
+    let reviewing = goals.filter { $0.status == .active || decided[$0.id] != nil }
     RitualSection("Active goals: achieved, keep or drop?", systemImage: "flag") {
-      let active = goals.filter { $0.status == .active }
-      if active.isEmpty {
+      if reviewing.isEmpty {
         Text("No active goals.").foregroundStyle(.secondary)
       } else {
-        Text("Dropping a goal you no longer want is a good outcome too.")
-          .font(.caption).foregroundStyle(.secondary)
+        Text("Dropping a goal you no longer want is a good outcome too.").helperText()
       }
-      ForEach(active) { goal in
+      ForEach(reviewing) { goal in
         RitualRow(title: Text(goal.name), detail: Text(goal.horizon.title)) {
           AreaTile(model: model, areaID: goal.areaID)
         } trailing: {
-          Button("Achieved") { model.setGoalStatus(goal, .achieved) }
-          Button("Keep") { kept.insert(goal.id) }
-            .tint(kept.contains(goal.id) ? .accentColor : nil)
-          Button("Drop") { model.setGoalStatus(goal, .dropped) }
+          ChoicePicker(
+            options: [(.achieved, "Achieved"), (.active, "Keep"), (.dropped, "Drop")],
+            selection: decided[goal.id]
+          ) { choice in
+            decided[goal.id] = choice
+            if goal.status != choice { model.setGoalStatus(goal, choice) }
+          }
         }
       }
     }
@@ -261,17 +257,16 @@ struct AnnualReviewView: View {
       }
     }
     HStack {
-      Text("For each new goal, write why it matters to you, not to someone else.")
-        .font(.caption).foregroundStyle(.secondary)
+      Text("For each new goal, write why it matters to you, not to someone else.").helperText()
       Spacer()
       Button("Add goal…") {
         let area = model.areas.first { $0.kind == .personal } ?? model.areas.first
         if let area { editing = Goal(name: "", areaID: area.id, horizon: .thisYear) }
       }
-      .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.small)
+      .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
       .disabled(model.areas.isEmpty)
     }
-    .padding(.horizontal, 10)
+    .padding(.horizontal, 4)
   }
 
   @ViewBuilder var limits: some View {
@@ -286,8 +281,7 @@ struct AnnualReviewView: View {
       ForEach(warnings, id: \.self) {
         Label(model.describe($0), systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
       }
-      Text("Long term goals do not count. Change the limit in Settings › Limits.")
-        .font(.caption).foregroundStyle(.secondary)
+      Text("Long term goals do not count. Change the limit in Settings › Limits.").helperText()
     }
   }
 

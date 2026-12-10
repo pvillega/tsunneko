@@ -21,34 +21,94 @@ func spokenDuration(_ minutes: Int) -> String {
   minutes < 60 ? "\(minutes) min" : "\(minutes / 60) h \(String(format: "%02d", minutes % 60)) m"
 }
 
+/// The two places content sits. The menu-bar panel is glass, so its cards are translucent. Window
+/// pages (the main window and the ritual windows) are the content layer, which Apple keeps off
+/// glass: they get a grouped background with solid raised platters, as in System Settings.
+enum Surface {
+  static let page = dynamic(
+    light: NSColor(srgbRed: 0.945, green: 0.945, blue: 0.96, alpha: 1),
+    dark: NSColor(white: 0.11, alpha: 1))
+  static let platter = dynamic(light: .white, dark: NSColor(white: 0.175, alpha: 1))
+
+  static func dynamic(light: NSColor, dark: NSColor) -> Color {
+    Color(
+      nsColor: NSColor(name: nil) {
+        $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
+      })
+  }
+}
+
+extension EnvironmentValues {
+  /// True inside a window page, where groups and cards are solid platters.
+  @Entry var onPage = false
+}
+
 extension View {
-  /// A raised card on the menu's glass. The tint washes in from the top-right corner.
+  /// A raised card. The tint washes in from the top-right corner.
   func card(tint: Color = .accentColor, radius: CGFloat = 16) -> some View {
-    padding(14)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .background {
-        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        shape.fill(Color(nsColor: .controlBackgroundColor).opacity(0.9))
-          .overlay(
-            shape.fill(
-              RadialGradient(
-                colors: [tint.opacity(0.12), .clear], center: .topTrailing, startRadius: 0,
-                endRadius: 260))
-          )
-          .shadow(color: .black.opacity(0.05), radius: 1, y: 1)
-          .shadow(color: tint.opacity(0.18), radius: 12, y: 6)
-      }
+    modifier(CardSurface(tint: tint, radius: radius))
   }
 
   /// A quieter grouped surface for rows and lists, like an inset grouped form.
   func group(radius: CGFloat = 14) -> some View {
-    background(
-      Color(nsColor: .controlBackgroundColor).opacity(0.55),
-      in: RoundedRectangle(cornerRadius: radius, style: .continuous)
-    )
-    .overlay(
-      RoundedRectangle(cornerRadius: radius, style: .continuous)
-        .strokeBorder(.primary.opacity(0.05), lineWidth: 0.5))
+    modifier(GroupSurface(radius: radius))
+  }
+
+  /// A window page: the grouped background, with groups and cards drawn as platters.
+  func windowPage() -> some View {
+    environment(\.onPage, true).background(Surface.page)
+  }
+
+  /// Helper text under a section header or in a row: readable size, secondary colour.
+  func helperText() -> some View {
+    font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+  }
+}
+
+private struct CardSurface: ViewModifier {
+  let tint: Color
+  let radius: CGFloat
+  @Environment(\.onPage) private var onPage
+
+  func body(content: Content) -> some View {
+    let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+    content
+      .padding(14)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .background {
+        shape.fill(onPage ? Surface.platter : Color(nsColor: .controlBackgroundColor).opacity(0.9))
+          .overlay(
+            shape.fill(
+              RadialGradient(
+                colors: [tint.opacity(onPage ? 0.16 : 0.12), .clear], center: .topTrailing,
+                startRadius: 0, endRadius: 260))
+          )
+          .shadow(color: .black.opacity(onPage ? 0.08 : 0.05), radius: 1, y: 1)
+          .shadow(color: tint.opacity(onPage ? 0.14 : 0.18), radius: 12, y: 6)
+      }
+      .overlay(shape.strokeBorder(.primary.opacity(onPage ? 0.07 : 0), lineWidth: 0.5))
+  }
+}
+
+private struct GroupSurface: ViewModifier {
+  let radius: CGFloat
+  @Environment(\.onPage) private var onPage
+
+  func body(content: Content) -> some View {
+    let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+    if onPage {
+      content
+        .background {
+          shape.fill(Surface.platter)
+            .shadow(color: .black.opacity(0.07), radius: 1, y: 1)
+            .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
+        }
+        .overlay(shape.strokeBorder(.primary.opacity(0.08), lineWidth: 0.5))
+    } else {
+      content
+        .background(Color(nsColor: .controlBackgroundColor).opacity(0.55), in: shape)
+        .overlay(shape.strokeBorder(.primary.opacity(0.05), lineWidth: 0.5))
+    }
   }
 }
 
@@ -100,17 +160,22 @@ struct GroupHeader<Trailing: View>: View {
   var systemImage: String? = nil
   var tint: Color = .secondary
   @ViewBuilder var trailing: Trailing
+  @Environment(\.onPage) private var onPage
 
   var body: some View {
-    HStack(spacing: 6) {
-      if let systemImage { Image(systemName: systemImage).foregroundStyle(tint) }
-      Text(title)
+    // On a window page the header reads like a Tahoe form section: bold, primary, larger.
+    HStack(spacing: onPage ? 8 : 6) {
+      if let systemImage {
+        Image(systemName: systemImage)
+          .foregroundStyle(onPage && tint == .secondary ? Color.accentColor : tint)
+      }
+      Text(title).foregroundStyle(onPage ? .primary : .secondary)
       Spacer()
-      trailing
+      trailing.foregroundStyle(.secondary)
     }
-    .font(.caption.weight(.semibold))
+    .font(onPage ? .title3.weight(.semibold) : .caption.weight(.semibold))
     .foregroundStyle(.secondary)
-    .padding(.horizontal, 10)
+    .padding(.horizontal, onPage ? 4 : 10)
   }
 }
 

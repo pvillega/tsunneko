@@ -22,29 +22,25 @@ struct WeeklyReviewView: View {
   @State private var ordering = false
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 12) {
-      StepHeader(
-        title: "Weekly Review", systemImage: "calendar.badge.checkmark", step: step.rawValue,
-        count: Step.allCases.count, stepTitle: step.title)
-      ScrollView {
-        VStack(alignment: .leading, spacing: 12) {
-          switch step {
-          case .clear: clear
-          case .current: current
-          case .goals: WeeklyGoalsStep(model: model)
-          case .plan: plan
-          case .creative: creative
-          }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    ReviewScaffold(
+      title: "Weekly Review", systemImage: Ritual.Kind.weeklyReview.symbol, step: $step,
+      stepTitle: step.title, finish: finish
+    ) {
+      switch step {
+      case .clear: clear
+      case .current: current
+      case .goals: WeeklyGoalsStep(model: model)
+      case .plan: plan
+      case .creative: creative
       }
-      ReviewStepButtons(step: $step) { model.finishRitual(.weeklyReview, outcome: .done) }
     }
     // The duplicate check runs by itself each time the review opens (7b); merges still need a click.
     .onAppear {
       if model.duplicateSearch != .running && model.codex != nil { model.findDuplicates() }
     }
   }
+
+  func finish() { model.finishRitual(.weeklyReview, outcome: .done) }
 
   // MARK: Steps
 

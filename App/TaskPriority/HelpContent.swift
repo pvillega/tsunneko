@@ -296,7 +296,7 @@ extension HelpTopic {
       .bullets([
         "Goals are in the main window only, not in the menu-bar window: click the window button at the bottom of the menu and choose **Goals**.",
         "Active goals grouped by horizon. Each card shows the area, the target year, why it matters, the latest check-in (**On track**, **Slow** or **Stuck**), the projects that serve it and the hours worked on them this week. “No project serves it yet” is orange.",
-        "**Add goal…** opens the goal form; click a card to edit it. **Achieved and dropped** folds closed goals away at the bottom.",
+        "**Add goal…** (top right of the window) opens the goal form; click a card to edit it. **Achieved and dropped** folds closed goals away at the bottom.",
       ]),
       .heading("The goal form"),
       .bullets([
@@ -353,7 +353,7 @@ extension HelpTopic {
         "Once a year, 1 January unless you choose another date in Settings › General. A new year, a birthday or the start of a season is a natural moment for a fresh start. Four steps:"
       ),
       .steps([
-        "**Look back**: goals achieved or dropped since the last review, then each active goal: **Achieved**, **Keep** or **Drop**.",
+        "**Look back**: goals achieved or dropped since the last review, then each active goal: **Achieved**, **Keep** or **Drop**. Your answer stays highlighted, and you can change it until you close the review.",
         "**Reclassify**: goals whose target year now fits another horizon, with **Move to** the suggested one, and This year goals without a target year, which you can move or edit.",
         "**New goals**: your goals by horizon, **Edit…** and **Add goal…**.",
         "**Limits**: goals per area over your limit.",

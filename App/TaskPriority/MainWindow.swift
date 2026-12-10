@@ -18,22 +18,29 @@ struct MainWindow: View {
       }
       .navigationSplitViewColumnWidth(min: 180, ideal: 200)
     } detail: {
-      switch tab {
-      case .goals: page { GoalsPane(model: model) }.navigationTitle("Goals")
-      case .board: BoardView(model: model).navigationTitle("Projects board")
-      case .someday:
-        page { ScrollView { SomedayLists(model: model) } }.navigationTitle("Someday")
-      case .rituals: page { RitualsList(model: model) }.navigationTitle("Rituals")
+      Group {
+        switch tab {
+        case .goals: page { GoalsPane(model: model) }.navigationTitle("Goals")
+        case .board: BoardView(model: model).navigationTitle("Projects board")
+        case .someday: page { SomedayLists(model: model) }.navigationTitle("Someday")
+        case .rituals: page { RitualsList(model: model) }.navigationTitle("Rituals")
+        }
       }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .windowPage()
     }
     .frame(minWidth: 820, minHeight: 520)
   }
 
+  /// A scrolling page. The margins are inside the scroll view, so content scrolls under the
+  /// toolbar to the window's edges and focus rings at the edge are not cut off.
   func page(@ViewBuilder _ content: () -> some View) -> some View {
-    content()
-      .frame(maxWidth: 760, maxHeight: .infinity, alignment: .topLeading)
-      .padding(20)
-      .frame(maxWidth: .infinity, alignment: .topLeading)
+    ScrollView {
+      content()
+        .frame(maxWidth: 760, alignment: .topLeading)
+        .padding(.horizontal, 28).padding(.vertical, 20)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+    }
   }
 }
 
@@ -47,7 +54,7 @@ struct SomedayLists: View {
   let model: AppModel
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 12) {
+    VStack(alignment: .leading, spacing: 24) {
       RitualSection("Someday projects", systemImage: "folder") {
         let projects = model.projects.filter { $0.status == .someday }
         if projects.isEmpty { Text("None.").foregroundStyle(.secondary) }
@@ -84,12 +91,11 @@ struct RitualsList: View {
   @Environment(\.openWindow) private var openWindow
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      Text("Open any ritual at any time, not only when its banner shows.")
-        .font(.callout).foregroundStyle(.secondary)
+    VStack(alignment: .leading, spacing: 12) {
+      Text("Open any ritual at any time, not only when its banner shows.").helperText()
       VStack(spacing: 0) {
         ForEach(Array(AppModel.ritualKinds.enumerated()), id: \.element) { index, kind in
-          if index > 0 { Divider().padding(.leading, 50) }
+          if index > 0 { Divider().padding(.leading, 54) }
           row(
             LocalizedStringKey(AppModel.ritualTitles[kind]!), symbol: kind.symbol, action: "Start"
           ) {
@@ -105,7 +111,7 @@ struct RitualsList: View {
         }
       }
       .group()
-      .padding(.top, 6)
+      .padding(.top, 12)
     }
   }
 
@@ -113,13 +119,13 @@ struct RitualsList: View {
     _ title: LocalizedStringKey, symbol: String, color: Color = .blue, action: LocalizedStringKey,
     perform: @escaping () -> Void
   ) -> some View {
-    HStack(spacing: 10) {
-      SymbolTile(systemName: symbol, color: color)
+    HStack(spacing: 12) {
+      SymbolTile(systemName: symbol, color: color, size: 30)
       Text(title)
       Spacer()
       Button(action, action: perform)
-        .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+        .buttonStyle(.bordered).buttonBorderShape(.capsule)
     }
-    .padding(10)
+    .padding(.horizontal, 14).padding(.vertical, 10)
   }
 }

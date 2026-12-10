@@ -156,8 +156,8 @@ struct RitualWindow: View {
   var body: some View {
     Group {
       switch model.activeRitual {
-      case .dailyPlanning: DailyPlanningView(model: model)
-      case .shutdown: ShutdownView(model: model)
+      case .dailyPlanning: DailyPlanningView(model: model).padding(24)
+      case .shutdown: ShutdownView(model: model).padding(24)
       case .weeklyReview: WeeklyReviewView(model: model)
       case .annualReview: AnnualReviewView(model: model)
       case nil:
@@ -170,10 +170,11 @@ struct RitualWindow: View {
           }
           .buttonStyle(.bordered).buttonBorderShape(.capsule)
         }
+        .padding(24)
       }
     }
-    .padding(20)
-    .frame(minWidth: 520, minHeight: 480, alignment: .topLeading)
+    .frame(minWidth: 680, minHeight: 640, alignment: .topLeading)
+    .windowPage()
     // Finishing or skipping a ritual closes its window.
     .onChange(of: model.activeRitual) { old, new in
       if old != nil && new == nil { dismissWindow(id: "ritual") }
@@ -331,22 +332,47 @@ struct RitualSection<Content: View>: View {
     self.content = content()
   }
 
+  @Environment(\.onPage) private var onPage
+
   var body: some View {
-    VStack(alignment: .leading, spacing: 6) {
+    VStack(alignment: .leading, spacing: onPage ? 10 : 6) {
       GroupHeader(title: title, systemImage: systemImage, tint: tint)
       VStack(alignment: .leading, spacing: 0) {
         Group(subviews: content) { rows in
           ForEach(rows.indices, id: \.self) { index in
-            if index > 0 { Divider().padding(.leading, 12) }
+            if index > 0 { Divider().padding(.leading, onPage ? 14 : 12) }
             rows[index]
-              .padding(.horizontal, 12).padding(.vertical, 8)
-              .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+              .padding(.horizontal, onPage ? 14 : 12).padding(.vertical, onPage ? 10 : 8)
+              .frame(maxWidth: .infinity, minHeight: onPage ? 44 : 36, alignment: .leading)
           }
         }
       }
-      .group()
-      .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+      .group(radius: onPage ? 16 : 14)
+      .buttonStyle(.bordered).buttonBorderShape(.capsule)
+      .controlSize(onPage ? .regular : .small)
     }
+  }
+}
+
+/// One of a few mutually exclusive answers, such as Achieved, Keep or Drop, as a segmented
+/// control, so the chosen one shows.
+struct ChoicePicker<Value: Hashable>: View {
+  let options: [(value: Value, title: LocalizedStringKey)]
+  let selection: Value?
+  let choose: (Value) -> Void
+
+  var body: some View {
+    Picker(
+      "Choice",
+      selection: Binding(get: { selection }, set: { if let value = $0 { choose(value) } })
+    ) {
+      ForEach(options, id: \.value) { option in
+        Text(option.title).tag(Optional(option.value))
+      }
+    }
+    .pickerStyle(.segmented)
+    .labelsHidden()
+    .fixedSize()
   }
 }
 
@@ -357,13 +383,16 @@ struct RitualRow<Leading: View, Trailing: View>: View {
   var detail: Text? = nil
   @ViewBuilder var leading: Leading
   @ViewBuilder var trailing: Trailing
+  @Environment(\.onPage) private var onPage
 
   var body: some View {
-    HStack(spacing: 10) {
+    HStack(spacing: onPage ? 12 : 10) {
       leading
-      VStack(alignment: .leading, spacing: 1) {
+      VStack(alignment: .leading, spacing: onPage ? 2 : 1) {
         title.lineLimit(2)
-        if let detail { detail.font(.caption).foregroundStyle(.secondary).lineLimit(2) }
+        if let detail {
+          detail.font(onPage ? .callout : .caption).foregroundStyle(.secondary).lineLimit(2)
+        }
       }
       Spacer(minLength: 8)
       trailing
@@ -420,25 +449,70 @@ struct PlanRow: View {
   }
 }
 
-/// Back, then Next or Finish review, at the bottom of the Weekly and Annual Review.
-struct ReviewStepButtons<Step: CaseIterable & RawRepresentable>: View where Step.RawValue == Int {
+/// The frame of the Weekly and Annual Review: a large title with the step, the step's content in
+/// a scroll view, and Back, then Next or Finish review, on a glass bar that the content scrolls
+/// under.
+struct ReviewScaffold<Step, Content: View>: View
+where Step: CaseIterable & RawRepresentable, Step.RawValue == Int {
+  let title: LocalizedStringKey
+  let systemImage: String
   @Binding var step: Step
+  let stepTitle: String
+  var showsButtons = true
   let finish: () -> Void
+  @ViewBuilder let content: Content
 
   var body: some View {
-    HStack {
-      if step.rawValue > 0 {
-        Button("Back") { step = Step(rawValue: step.rawValue - 1)! }
+    ScrollView {
+      VStack(alignment: .leading, spacing: 24) {
+        header
+        content
+      }
+      .padding(.horizontal, 28).padding(.top, 22).padding(.bottom, 28)
+      .frame(maxWidth: 780, alignment: .leading)
+      .frame(maxWidth: .infinity)
+    }
+    .safeAreaBar(edge: .bottom) {
+      if showsButtons { buttons }
+    }
+  }
+
+  var index: Int { step.rawValue }
+  var count: Int { Step.allCases.count }
+
+  var header: some View {
+    HStack(alignment: .center, spacing: 14) {
+      SymbolTile(systemName: systemImage, color: .blue, size: 46)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(title).font(.largeTitle.weight(.bold))
+        Text("Step \(index + 1) of \(count): \(stepTitle)")
+          .font(.title3.weight(.medium)).foregroundStyle(.secondary)
       }
       Spacer()
-      if step.rawValue == Step.allCases.count - 1 {
-        Button("Finish review", action: finish).buttonStyle(.borderedProminent)
+      HStack(spacing: 5) {
+        ForEach(0..<count, id: \.self) { item in
+          Capsule().fill(item <= index ? Color.accentColor : .primary.opacity(0.14))
+            .frame(width: item == index ? 28 : 14, height: 6)
+        }
+      }
+      .animation(.snappy, value: index)
+      .accessibilityHidden(true)
+    }
+  }
+
+  var buttons: some View {
+    HStack {
+      if index > 0 {
+        Button("Back") { step = Step(rawValue: index - 1)! }.buttonStyle(.glass)
+      }
+      Spacer()
+      if index == count - 1 {
+        Button("Finish review", action: finish).buttonStyle(.glassProminent)
       } else {
-        Button("Next") { step = Step(rawValue: step.rawValue + 1)! }
-          .buttonStyle(.borderedProminent)
+        Button("Next") { step = Step(rawValue: index + 1)! }.buttonStyle(.glassProminent)
       }
     }
-    .buttonBorderShape(.capsule)
     .controlSize(.large)
+    .padding(.horizontal, 24).padding(.vertical, 14)
   }
 }

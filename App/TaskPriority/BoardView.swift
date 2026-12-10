@@ -41,10 +41,11 @@ struct BoardView: View {
     let plannedMinutes = project.share * (area?.weeklyHours ?? 0) * 60
     let doneMinutes = Double(context.minutesWorkedThisWeek[project.id] ?? 0)
     return VStack(alignment: .leading, spacing: 8) {
-      HStack(spacing: 8) {
+      HStack(alignment: .top, spacing: 8) {
         if let area { SymbolTile(systemName: area.kind.symbol, color: area.kind.tint, size: 24) }
         VStack(alignment: .leading, spacing: 0) {
-          Text(project.name).font(.headline).lineLimit(1)
+          // Two lines kept for every name, so the rows below line up across columns.
+          Text(project.name).font(.headline).lineLimit(2, reservesSpace: true)
           Text(area?.name ?? "").font(.caption).foregroundStyle(.secondary)
         }
         Spacer()
