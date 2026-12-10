@@ -95,7 +95,7 @@ extension HelpTopic {
         "The **Now** pane (⌘1) shows one task under “Do this next”, with a line saying why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. The **…** button (Change status) sends it to Waiting For, Someday or back to the inbox, or drops it."
       ),
       .text(
-        "When a calendar event is about to start, it takes over the pane until it ends, so you leave in time. If a project has been left behind, a line names it, says it is behind its share this week, and **Swap to this project** makes its next task the pick."
+        "Ten minutes before you need to leave for a calendar event, the row under the task becomes an orange countdown card. When it is time to leave, the event takes over the pane until it ends. If a project has been left behind, a line names it, says it is behind its share this week, and **Swap to this project** makes its next task the pick."
       ),
       .heading("5. Keep it current with rituals"),
       .bullets([
@@ -183,18 +183,24 @@ extension HelpTopic {
       .text(
         "The Now pane shows exactly one thing: the task to do next, or the calendar commitment that is about to start. Above it you may see today's all-day events and missed appointments, and a day strip with a line for now. Below it, the next commitment with a countdown, and a line for a project that is behind."
       ),
+      .heading("Heads-up before a commitment"),
+      .bullets([
+        "In the 10 minutes before it is time to leave for the next commitment (its start, or its start minus travel time), the row under the task becomes an orange card with a ring that empties as the time runs out. It says **Next in N min**, or **Leave in N min** when the event has a travel time, and then shows three tiles: when to leave, how long the travel takes, and when it starts. The task stays where it is.",
+        "In the menu bar, the icon becomes a clock during those 10 minutes, or a car when there is travel time; the car stays until the event starts.",
+        "When it is time to leave, the commitment takes over the pane. While you still need to get there it shows in red as **Time to go**; once it starts it shows **Happening now**.",
+      ]),
       .heading("The task card"),
       .bullets([
         "Around the title: **N min free** until your next commitment starts, or until it is time to leave when it has a travel time (the same number as the menu-bar countdown), a chip with its project, and a chip saying why it was picked: “Its time has come”, “Untouched N working days”, “Behind its share”, or “First in your work plan” (or your plan).",
-        "A bar shows the task's likely and maximum estimate against those free minutes, so you see whether it fits. The orange mark is when to leave; a thin tick before it is when the commitment takes over the Now pane, 10 minutes earlier.",
+        "A bar shows the task's likely and maximum estimate against those free minutes, so you see whether it fits. The orange mark is when to leave, which is also when the commitment takes over the Now pane. The bar turns orange when the likely estimate no longer fits.",
         "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
         "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
         "**…** (Change status): **Waiting for** moves it to Tsunneko's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
       ]),
       .heading("How the pick is made"),
       .steps([
-        "A timed calendar event takes over from its start time minus its travel time minus 10 minutes, until it ends. Free, cancelled and declined events, all-day events, events you marked done or skipped, and events classified as time off, info only or ignore never take over. In Settings you can limit this to some calendars.",
-        "An appointment reminder takes over from 10 minutes before its time until its likely estimate (or 30 minutes) has passed.",
+        "A timed calendar event takes over from its start time minus its travel time (when it is time to leave), until it ends. Free, cancelled and declined events, all-day events, events you marked done or skipped, and events classified as time off, info only or ignore never take over. In Settings you can limit this to some calendars.",
+        "An appointment reminder takes over from its time until its likely estimate (or 30 minutes) has passed.",
         "Otherwise only tasks that can be done now count: next actions whose “not before” date, snooze and time have passed, in an active project whose availability window is open. Work tasks don't count on a day off.",
         "A cue whose time came within the last hour goes first.",
         "During work hours work tasks rank first; outside them, personal and free-time tasks do. The other kind still appears when nothing else is available.",
@@ -202,7 +208,7 @@ extension HelpTopic {
       ]),
       .heading("Around the card"),
       .bullets([
-        "**Coming up / Happening now**: the commitment's start, and when to leave if it has a travel time. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
+        "**Time to go / Happening now**: the commitment's start, and when to leave if it has a travel time, with tiles for leave, travel and start while you still need to get there. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
         "**All-day events** for today show as a strip with **Done** and **Skip**.",
         "**Missed**: appointments from earlier days that were not done. Mark them **Done** or **Drop** them; they never move to another day by themselves.",
         "**Next commitment**: under the card, the next event or appointment with a big countdown to its start, or to when to leave if it has a travel time.",
@@ -602,7 +608,11 @@ extension HelpTopic {
       ),
       .term(
         "Takeover",
-        "When a commitment replaces the task in Now: from its start minus travel time minus 10 minutes until it ends."
+        "When a commitment replaces the task in Now: from its start minus travel time (when it is time to leave) until it ends. A heads-up card shows for the 10 minutes before."
+      ),
+      .term(
+        "Heads-up card",
+        "The orange countdown card that replaces the next-commitment row in Now for the 10 minutes before it is time to leave."
       ),
       .term(
         "Travel time",

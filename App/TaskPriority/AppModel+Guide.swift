@@ -115,7 +115,7 @@ extension AppModel {
     }
 
     let timeline = context.dayTimeline()
-    snapshot.minutesUntilTakeover = timeline.minutesUntilTakeover
+    snapshot.minutesUntilTakeover = timeline.minutesUntilLeave
     if let next = timeline.next {
       let id: String
       var travel: Int?
@@ -127,7 +127,7 @@ extension AppModel {
         id = task.id.uuidString
       }
       snapshot.nextCommitment = .init(
-        id: id, title: next.commitment.title, takeover: next.takeover, travelMinutes: travel)
+        id: id, title: next.commitment.title, takeover: next.leaveBy, travelMinutes: travel)
     }
 
     snapshot.followUpsDue = waitingFor.compactMap { record in

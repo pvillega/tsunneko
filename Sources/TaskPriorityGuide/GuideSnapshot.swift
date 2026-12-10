@@ -100,7 +100,7 @@ public struct GuideSnapshot: Sendable {
   public struct Commitment: Hashable, Sendable {
     public var id: String
     public var title: String
-    /// When it takes over Now: start minus travel minus the lead time.
+    /// When it takes over Now: start minus travel.
     public var takeover: Date
     public var travelMinutes: Int?
     public init(id: String, title: String, takeover: Date, travelMinutes: Int? = nil) {

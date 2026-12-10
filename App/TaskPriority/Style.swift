@@ -347,12 +347,10 @@ struct DayStrip: View {
   }
 }
 
-/// The pick's estimate against the time until you need to leave for the next commitment, with
-/// a thin tick where the Now view's takeover (the buffer before it) begins.
+/// The pick's estimate against the time until you need to leave for the next commitment.
 struct FitBar: View {
   let estimate: EstimateRange
   let minutesFree: Int?
-  var takeoverMinutes: Int? = nil
   let wallLabel: String?
 
   var body: some View {
@@ -367,11 +365,6 @@ struct FitBar: View {
             .frame(width: width * Double(estimate.max) / scale)
           Capsule().fill((tight ? Color.orange : .accentColor).gradient)
             .frame(width: width * Double(estimate.likely) / scale)
-          if let takeoverMinutes, takeoverMinutes > 0, takeoverMinutes < minutesFree ?? 0 {
-            Capsule().fill(.secondary)
-              .frame(width: 1, height: 12)
-              .offset(x: width * Double(takeoverMinutes) / scale - 0.5)
-          }
           if let minutesFree {
             RoundedRectangle(cornerRadius: 1.5).fill(.orange)
               .frame(width: 3, height: 16)
@@ -424,17 +417,20 @@ struct MenuBarLabel: View {
   @State private var page = 0
 
   var body: some View {
-    let minutes = model.timeline(at: model.clock)?.minutesUntilLeave
+    let timeline = model.timeline(at: model.clock)
+    let minutes = timeline?.minutesUntilLeave
     let countdownText = countdown ? minutes.flatMap { $0 <= lead ? compactDuration($0) : nil } : nil
     let pages = showsTitle ? MenuBarTitle.pages(of: nowTitle) : []
+    let symbol = headsUpSymbol(timeline)
     Group {
-      if countdownText == nil && pages.isEmpty {
+      if countdownText == nil && pages.isEmpty && symbol == nil {
         Image("MenuBarIcon")
       } else {
         // A menu-bar label drops symbols inside Text, so draw it all into one template image.
         Image(
           nsImage: Self.render(
-            countdown: countdownText, title: pages.isEmpty ? nil : pages[page % pages.count],
+            symbol: symbol, countdown: countdownText,
+            title: pages.isEmpty ? nil : pages[page % pages.count],
             titleWidth: MenuBarTitle.width(of: pages)))
       }
     }
@@ -448,6 +444,19 @@ struct MenuBarLabel: View {
     }
   }
 
+  /// In place of the icon: a clock while the Now pane shows the heads-up card, or a car when it is
+  /// time to leave, from the heads-up until the commitment starts.
+  func headsUpSymbol(_ timeline: DayTimeline?) -> String? {
+    guard let timeline else { return nil }
+    if timeline.isHeadsUp, let next = timeline.next {
+      return next.leaveBy < next.start ? "car.fill" : "clock.fill"
+    }
+    let travelling = timeline.blocks.contains {
+      $0.leaveBy < $0.start && $0.leaveBy <= timeline.now && timeline.now < $0.start
+    }
+    return travelling ? "car.fill" : nil
+  }
+
   /// What the Now pane shows: the pick's title, or the commitment that takes over.
   var nowTitle: String? {
     switch model.nowView(at: model.clock)?.decision {
@@ -459,12 +468,16 @@ struct MenuBarLabel: View {
 }
 
 extension MenuBarLabel {
-  @MainActor static func render(countdown: String?, title: String?, titleWidth: CGFloat)
-    -> NSImage
-  {
+  @MainActor static func render(
+    symbol: String?, countdown: String?, title: String?, titleWidth: CGFloat
+  ) -> NSImage {
     let renderer = ImageRenderer(
       content: HStack(spacing: 4) {
-        Image("MenuBarIcon").resizable().scaledToFit().frame(height: 16)
+        if let symbol {
+          Image(systemName: symbol).frame(height: 16)
+        } else {
+          Image("MenuBarIcon").resizable().scaledToFit().frame(height: 16)
+        }
         if let countdown { Text(countdown).monospacedDigit() }
         if let title {
           Text(verbatim: title).lineLimit(1).frame(width: ceil(titleWidth) + 1, alignment: .leading)

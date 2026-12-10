@@ -89,14 +89,14 @@ func pickedTitle(_ view: NowView) -> String? {
 @Suite struct NowViewScenarios {
   let f = Fixture()
 
-  @Test func meetingWithTravelTakesOverTwentyFiveMinutesBefore() {
-    // Starts at 10:00 with 15 min travel and the 10 min buffer: takes over from 9:35.
+  @Test func meetingWithTravelTakesOverWhenItIsTimeToLeave() {
+    // Starts at 10:00 with 15 min travel: takes over from 9:45, not 10 minutes earlier.
     let meeting = event("Client visit", start: Week.at(0, 10), travel: 15)
     let tasks = [f.task("Write report", f.alpha)]
     let calm = f.calm(Week.at(0, 9))
     for (time, expected) in [
-      (Week.at(0, 9, 34), "Write report"),
-      (Week.at(0, 9, 35), "commitment: Client visit"),
+      (Week.at(0, 9, 44), "Write report"),
+      (Week.at(0, 9, 45), "commitment: Client visit"),
       (Week.at(0, 10, 59), "commitment: Client visit"),
       (Week.at(0, 11), "Write report"),
     ] {
@@ -282,8 +282,8 @@ func pickedTitle(_ view: NowView) -> String? {
       f.context(now: time, tasks: tasks, lastWorked: calm.lastWorked, minutes: calm.minutes)
         .nowView()
     }
-    #expect(pickedTitle(view(Week.at(0, 14, 49))) == "Write report")
-    #expect(pickedTitle(view(Week.at(0, 14, 50))) == "commitment: Dentist")
+    #expect(pickedTitle(view(Week.at(0, 14, 59))) == "Write report")
+    #expect(pickedTitle(view(Week.at(0, 15))) == "commitment: Dentist")
     #expect(pickedTitle(view(Week.at(0, 15, 30))) == "Write report")
     #expect(view(Week.at(0, 23, 59)).missed.isEmpty)
     #expect(view(Week.at(1, 9)).missed.map(\.title) == ["Dentist"])
@@ -380,21 +380,45 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(timeline.busyMinutes == 210)
     // 10:00 to 19:00 is 540 minutes, minus 90 and 90 still to come.
     #expect(timeline.freeMinutesLeft == 360)
-    // The review takes over at 10:35: 15 min travel plus the 10 min buffer.
+    // The review takes over at 10:45, when it is time to leave for its 15 min travel.
     #expect(timeline.next?.commitment.title == "Review")
-    #expect(timeline.minutesUntilTakeover == 35)
+    #expect(timeline.minutesUntilLeave == 45)
     // Alpha's share is 0.6 of 40 h; 10 of the week's 168 hours have passed: 85.7 expected, 30 worked.
     #expect(context.todayView().groups.first?.minutesBehindShare == 56)
   }
 
   @Test func minFreeAndCountdownReadTheSameMinutes() {
     // The confirmed mock: 10:18, an 11:00 review without travel. The Now card's "min free", its
-    // fit bar and the menu-bar countdown all read minutesUntilLeave: 42, not the 32 until takeover.
+    // fit bar and the menu-bar countdown all read minutesUntilLeave: 42.
     let review = event("Review", start: Week.at(0, 11), minutes: 45)
     let day = f.context(now: Week.at(0, 10, 18), tasks: [], events: [review]).dayTimeline()
     #expect(day.minutesUntilLeave == 42)
-    #expect(day.minutesUntilTakeover == 32)
-    #expect(day.nextToLeave == day.next)
+  }
+
+  @Test func headsUpCoversTheTenMinutesBeforeLeaveByAndTheTaskStays() {
+    let review = event("Review", start: Week.at(0, 11), minutes: 45)
+    let lunch = event("Lunch", start: Week.at(0, 13, 30), travel: 15)
+    let tasks = [f.task("Write report", f.alpha)]
+    let calm = f.calm(Week.at(0, 9))
+    func context(_ now: Date) -> EngineContext {
+      f.context(
+        now: now, tasks: tasks, events: [review, lunch], lastWorked: calm.lastWorked,
+        minutes: calm.minutes)
+    }
+    for (time, headsUp, picked) in [
+      // One second more than 10 minutes before the review: still the slim row.
+      (Week.at(0, 10, 49).addingTimeInterval(59), false, "Write report"),
+      (Week.at(0, 10, 50), true, "Write report"),
+      (Week.at(0, 10, 59).addingTimeInterval(59), true, "Write report"),
+      (Week.at(0, 11), false, "commitment: Review"),
+      // Lunch counts to 13:15, its leave-by time, not to its 13:30 start.
+      (Week.at(0, 13, 4).addingTimeInterval(59), false, "Write report"),
+      (Week.at(0, 13, 5), true, "Write report"),
+      (Week.at(0, 13, 15), false, "commitment: Lunch"),
+    ] {
+      #expect(context(time).dayTimeline().isHeadsUp == headsUp, "at \(time)")
+      #expect(pickedTitle(context(time).nowView()) == picked, "at \(time)")
+    }
   }
 
   @Test func countdownRunsToLeaveByAndRoundsUp() {
@@ -405,10 +429,9 @@ func pickedTitle(_ view: NowView) -> String? {
     }
     // 42.5 minutes before the review reads 43, never less time than there is.
     #expect(timeline(Week.at(0, 10, 17).addingTimeInterval(30)).minutesUntilLeave == 43)
-    // The review has taken over (10:50) but its start is still the time to count to.
-    #expect(timeline(Week.at(0, 10, 55)).nextToLeave?.commitment.title == "Review")
+    #expect(timeline(Week.at(0, 10, 55)).next?.commitment.title == "Review")
     #expect(timeline(Week.at(0, 10, 55)).minutesUntilLeave == 5)
-    // Lunch has 15 min travel: count to 13:15, not to its start or its 13:05 takeover.
+    // Lunch has 15 min travel: count to 13:15, not to its start.
     #expect(timeline(Week.at(0, 13)).minutesUntilLeave == 15)
     // Once it is time to leave there is nothing left to count down to.
     #expect(timeline(Week.at(0, 13, 20)).minutesUntilLeave == nil)

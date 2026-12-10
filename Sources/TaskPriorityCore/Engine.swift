@@ -13,8 +13,9 @@ public struct Holiday: Hashable, Sendable {
 
 /// Tunable numbers for the selection engine. Defaults come from the requirements.
 public struct EngineSettings: Hashable, Sendable {
-  /// Buffer before a commitment's start (and travel) when it takes over the Now view (Q7).
-  public var commitmentLeadMinutes = 10
+  /// How long before a commitment's leave-by time the Now view's next-commitment row grows into a
+  /// countdown card. The commitment itself takes over at leave-by (Q7).
+  public var headsUpMinutes = 10
   /// Working days without work on a project before the starvation guard picks it (Q11).
   public var starvationWorkingDays = 3
   /// A project counts as below its share when it has worked less than this fraction of
@@ -181,9 +182,9 @@ extension EngineContext {
     }
   }
 
-  func takeoverStart(_ event: CalendarEvent) -> Date {
-    let minutes = (event.travelMinutes ?? 0) + settings.commitmentLeadMinutes
-    return event.start.addingTimeInterval(-Double(minutes) * 60)
+  /// When to leave, and when the event takes over the Now view: its start minus travel (Q7).
+  func leaveBy(_ event: CalendarEvent) -> Date {
+    event.start.addingTimeInterval(-Double(event.travelMinutes ?? 0) * 60)
   }
 
   func appointmentEnd(_ task: TaskItem) -> Date? {
@@ -202,12 +203,11 @@ extension EngineContext {
 
   func currentCommitment() -> Commitment? {
     let events = events.filter {
-      isCommitment($0) && takeoverStart($0) <= now && now < $0.end
+      isCommitment($0) && leaveBy($0) <= now && now < $0.end
     }.map { (start: $0.start, commitment: Commitment.event($0)) }
     let appointments = tasks.compactMap { task -> (start: Date, commitment: Commitment)? in
       guard task.status == .next, task.isAppointment, let time = task.time,
-        let end = appointmentEnd(task),
-        time.addingTimeInterval(-Double(settings.commitmentLeadMinutes) * 60) <= now, now < end
+        let end = appointmentEnd(task), time <= now, now < end
       else { return nil }
       return (time, .appointment(task))
     }

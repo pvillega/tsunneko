@@ -1,15 +1,14 @@
 import Foundation
 
-/// Today against the clock: the commitments on the day strip, the next one that will take over
-/// the Now view, and how much free time is left. Drives the strip, the fit bar and the countdown.
+/// Today against the clock: the commitments on the day strip, the next one to leave for, and how
+/// much free time is left. Drives the strip, the fit bar, the countdowns and the heads-up card.
 public struct DayTimeline: Hashable, Sendable {
   public struct Block: Hashable, Sendable {
     public var commitment: Commitment
     public var start: Date
     public var end: Date
-    /// When it takes over the Now view: start minus travel and the buffer (Q7).
-    public var takeover: Date
-    /// When to leave: start minus travel, or the start when there is no travel.
+    /// When to leave, and when it takes over the Now view: start minus travel, or the start when
+    /// there is no travel (Q7).
     public var leaveBy: Date
   }
 
@@ -23,22 +22,22 @@ public struct DayTimeline: Hashable, Sendable {
   public var busyMinutes: Int
   /// Minutes from now to the end of `range` that no commitment covers.
   public var freeMinutesLeft: Int
+  /// `EngineSettings.headsUpMinutes`.
+  public var headsUpMinutes: Int
 
-  /// The first commitment that has not taken over yet.
-  public var next: Block? { blocks.first { $0.takeover > now } }
+  /// The first commitment whose leave-by time is still to come: it has not taken over yet.
+  public var next: Block? { blocks.first { $0.leaveBy > now } }
 
-  /// Free minutes before `next` takes over, or nil when nothing is left today.
-  public var minutesUntilTakeover: Int? {
-    next.map { Int($0.takeover.timeIntervalSince(now) / 60) }
+  /// The countdowns, and the Now card's "min free" and fit bar: whole minutes until `next`'s
+  /// leave-by time, rounded up so it never shows less time than there is; nil when nothing is left
+  /// today.
+  public var minutesUntilLeave: Int? { next.map { minutes(until: $0.leaveBy) } }
+
+  /// Whether `next` is within `headsUpMinutes` of its leave-by time, so the Now view shows it as a
+  /// countdown card under the task.
+  public var isHeadsUp: Bool {
+    next.map { $0.leaveBy.timeIntervalSince(now) <= Double(headsUpMinutes) * 60 } ?? false
   }
-
-  /// The first commitment whose leave-by time is still to come.
-  public var nextToLeave: Block? { blocks.first { $0.leaveBy > now } }
-
-  /// The countdown, and the Now card's "min free" and fit bar: whole minutes until
-  /// `nextToLeave`'s leave-by time, rounded up so it never shows less time than there is; nil when
-  /// nothing is left today. The takeover starts `commitmentLeadMinutes` earlier, as a buffer.
-  public var minutesUntilLeave: Int? { nextToLeave.map { minutes(until: $0.leaveBy) } }
 
   /// Whole minutes from now until `date`, rounded up, at least 0.
   public func minutes(until date: Date) -> Int {
@@ -48,22 +47,17 @@ public struct DayTimeline: Hashable, Sendable {
 
 extension EngineContext {
   public func dayTimeline() -> DayTimeline {
-    let lead = Double(settings.commitmentLeadMinutes) * 60
     var blocks = events.filter {
       isCommitment($0) && $0.start < endOfToday && $0.end > startOfToday
     }.map {
       DayTimeline.Block(
-        commitment: .event($0), start: $0.start, end: $0.end, takeover: takeoverStart($0),
-        leaveBy: $0.start - Double($0.travelMinutes ?? 0) * 60)
+        commitment: .event($0), start: $0.start, end: $0.end, leaveBy: leaveBy($0))
     }
     for task in tasks where task.status == .next && task.isAppointment {
       guard let time = task.time, let end = appointmentEnd(task),
         calendar.isDate(time, inSameDayAs: now)
       else { continue }
-      blocks.append(
-        .init(
-          commitment: .appointment(task), start: time, end: end, takeover: time - lead,
-          leaveBy: time))
+      blocks.append(.init(commitment: .appointment(task), start: time, end: end, leaveBy: time))
     }
     blocks.sort { $0.start < $1.start }
 
@@ -95,7 +89,8 @@ extension EngineContext {
     let rest = DateInterval(start: min(max(now, range.start), range.end), end: range.end)
     return DayTimeline(
       now: now, range: range, blocks: blocks, busyMinutes: minutes(within: today),
-      freeMinutesLeft: Int(rest.duration / 60) - minutes(within: rest))
+      freeMinutesLeft: Int(rest.duration / 60) - minutes(within: rest),
+      headsUpMinutes: settings.headsUpMinutes)
   }
 
   /// Minutes the project is behind its expected share of the week so far; 0 when on share,

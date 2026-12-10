@@ -17,8 +17,12 @@ struct NowPane: View {
           if !view.allDay.isEmpty { AllDayStrip(model: model, events: view.allDay) }
           if !view.missed.isEmpty { MissedList(model: model, tasks: view.missed) }
           DecisionCard(model: model, decision: view.decision, timeline: timeline, now: context.date)
-          if case .task = view.decision, let next = timeline?.next {
-            NextCommitmentRow(block: next, now: context.date)
+          if case .task = view.decision, let timeline, let next = timeline.next {
+            if timeline.isHeadsUp {
+              HeadsUpCard(block: next, timeline: timeline)
+            } else {
+              NextCommitmentRow(block: next, now: context.date)
+            }
           }
           if let waiting = view.waiting.first { WaitingLine(model: model, project: waiting) }
         }
@@ -99,8 +103,7 @@ struct TaskCard: View {
       }
       if let estimate = pick.task.estimate {
         FitBar(
-          estimate: estimate, minutesFree: free, takeoverMinutes: timeline?.minutesUntilTakeover,
-          wallLabel: wallLabel)
+          estimate: estimate, minutesFree: free, wallLabel: wallLabel)
       }
       HStack(spacing: 8) {
         Button {
@@ -143,7 +146,7 @@ struct TaskCard: View {
   }
 
   var wallLabel: String? {
-    guard let next = timeline?.nextToLeave else { return nil }
+    guard let next = timeline?.next else { return nil }
     let time = next.leaveBy.formatted(date: .omitted, time: .shortened)
     return next.leaveBy < next.start
       ? "leave \(time) · \(next.commitment.title)" : "\(time) \(next.commitment.title)"
@@ -222,14 +225,23 @@ struct CommitmentCard: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
       HStack {
-        Label(label, systemImage: "calendar").font(.caption.weight(.semibold))
-          .foregroundStyle(.orange)
+        Label(label, systemImage: start > now ? "car.fill" : "calendar")
+          .font(.caption.weight(.semibold))
+          .foregroundStyle(tint)
         Spacer()
-        if start > now { BigNumber(minutes: Int(start.timeIntervalSince(now) / 60), size: 20) }
+        if start > now {
+          BigNumber(
+            minutes: Int((start.timeIntervalSince(now) / 60).rounded(.up)), color: tint, size: 20)
+        }
       }
       Text(commitment.title).font(.title2.weight(.semibold))
         .fixedSize(horizontal: false, vertical: true)
       Text(detail).font(.callout).foregroundStyle(.secondary)
+      if case .event(let event) = commitment, let travel = event.travelMinutes, start > now {
+        LeaveSteps(
+          leaveBy: start.addingTimeInterval(-Double(travel) * 60), travelMinutes: travel,
+          start: start, tint: tint)
+      }
       HStack(spacing: 8) {
         switch commitment {
         case .event(let event):
@@ -242,8 +254,11 @@ struct CommitmentCard: View {
       .buttonBorderShape(.capsule)
       .controlSize(.large)
     }
-    .card(tint: .orange)
+    .card(tint: tint)
   }
+
+  /// Red while you should be on your way: it takes over at leave-by, before the start.
+  var tint: Color { start > now ? .red : .orange }
 
   var start: Date {
     switch commitment {
@@ -252,7 +267,7 @@ struct CommitmentCard: View {
     }
   }
 
-  var label: String { start > now ? "Coming up" : "Happening now" }
+  var label: LocalizedStringKey { start > now ? "Time to go" : "Happening now" }
 
   var detail: String {
     let time = start.formatted(date: .omitted, time: .shortened)
@@ -286,6 +301,84 @@ struct NextCommitmentRow: View {
     }
     .padding(10)
     .group()
+  }
+}
+
+/// The next commitment in the last minutes before its leave-by time: an amber card under the
+/// task, with a ring that empties as the time runs out.
+struct HeadsUpCard: View {
+  let block: DayTimeline.Block
+  let timeline: DayTimeline
+
+  var body: some View {
+    let minutes = timeline.minutes(until: block.leaveBy)
+    let window = Double(timeline.headsUpMinutes) * 60
+    let left = min(max(block.leaveBy.timeIntervalSince(timeline.now) / window, 0), 1)
+    VStack(alignment: .leading, spacing: 10) {
+      HStack(spacing: 12) {
+        ZStack {
+          Circle().stroke(.orange.opacity(0.2), lineWidth: 5)
+          Circle().trim(from: 0, to: left)
+            .stroke(.orange, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+            .rotationEffect(.degrees(-90))
+          VStack(spacing: -2) {
+            Text("\(minutes)").font(.number(20))
+            Text("min").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+          }
+        }
+        .frame(width: 54, height: 54)
+        VStack(alignment: .leading, spacing: 2) {
+          Group {
+            if travel > 0 {
+              Text("Leave in \(minutes) min")
+            } else {
+              Text("Next in \(minutes) min")
+            }
+          }
+          .font(.headline).foregroundStyle(.orange)
+          Text(block.commitment.title).fontWeight(.semibold).lineLimit(1)
+          Text(
+            "\(block.start.formatted(date: .omitted, time: .shortened))–\(block.end.formatted(date: .omitted, time: .shortened))"
+          )
+          .font(.number(11, weight: .semibold)).foregroundStyle(.secondary)
+        }
+        Spacer(minLength: 0)
+      }
+      if travel > 0 {
+        LeaveSteps(leaveBy: block.leaveBy, travelMinutes: travel, start: block.start, tint: .orange)
+      }
+    }
+    .card(tint: .orange)
+    .accessibilityElement(children: .combine)
+  }
+
+  var travel: Int { Int(block.start.timeIntervalSince(block.leaveBy) / 60) }
+}
+
+/// Leave, travel and start as three tiles; the leave tile is highlighted.
+struct LeaveSteps: View {
+  let leaveBy: Date
+  let travelMinutes: Int
+  let start: Date
+  let tint: Color
+
+  var body: some View {
+    HStack(spacing: 6) {
+      tile(Text(leaveBy.formatted(date: .omitted, time: .shortened)), "leave", highlighted: true)
+      tile(Text("\(travelMinutes) min"), "travel", highlighted: false)
+      tile(Text(start.formatted(date: .omitted, time: .shortened)), "starts", highlighted: false)
+    }
+  }
+
+  func tile(_ value: Text, _ caption: LocalizedStringKey, highlighted: Bool) -> some View {
+    VStack(spacing: 1) {
+      value.font(.number(13))
+      Text(caption).font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+    }
+    .frame(maxWidth: .infinity).padding(.vertical, 6)
+    .background(
+      highlighted ? tint.opacity(0.16) : Color.primary.opacity(0.05),
+      in: RoundedRectangle(cornerRadius: 9, style: .continuous))
   }
 }
 
