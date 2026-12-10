@@ -19,6 +19,8 @@ let package = Package(
     .executable(name: "tp-mcp", targets: ["tp-mcp"]),
     // Estimates and duplicate detection: Codex everywhere, Apple's on-device model on macOS.
     .library(name: "TaskPriorityIntelligence", targets: ["TaskPriorityIntelligence"]),
+    // The guide mascot: what it says and when. Mascots are data packs under Packs/.
+    .library(name: "TaskPriorityGuide", targets: ["TaskPriorityGuide"]),
   ],
   dependencies: [
     .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0"),
@@ -38,10 +40,13 @@ let package = Package(
         "TaskPriorityCore", "TaskPriorityIPC", .product(name: "MCP", package: "swift-sdk"),
       ]),
     .target(name: "TaskPriorityIntelligence", dependencies: ["TaskPriorityCore"]),
+    .target(
+      name: "TaskPriorityGuide", dependencies: ["TaskPriorityCore"], resources: [.copy("Packs")]),
     // Runs the model-comparison fixture through the providers (plan M6).
     .executableTarget(name: "tp-eval", dependencies: ["TaskPriorityIntelligence"]),
     .testTarget(name: "TaskPriorityIntelligenceTests", dependencies: ["TaskPriorityIntelligence"]),
     .testTarget(name: "TaskPriorityCoreTests", dependencies: ["TaskPriorityCore"]),
+    .testTarget(name: "TaskPriorityGuideTests", dependencies: ["TaskPriorityGuide"]),
     .testTarget(name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"]),
     .testTarget(name: "TaskPriorityIPCTests", dependencies: ["TaskPriorityIPC"]),
     .testTarget(name: "TaskPriorityAppleTests", dependencies: ["TaskPriorityApple"]),

@@ -2,7 +2,9 @@ import Foundation
 
 /// Planning rituals shown as skippable banners (C11, C12, Q18).
 public struct Ritual: Hashable, Sendable {
-  public enum Kind: String, Sendable { case dailyPlanning, shutdown, weeklyReview, annualReview }
+  public enum Kind: String, Sendable, CaseIterable {
+    case dailyPlanning, shutdown, weeklyReview, annualReview
+  }
 
   public var kind: Kind
   /// `Calendar` weekdays (1 = Sunday) the ritual triggers on.

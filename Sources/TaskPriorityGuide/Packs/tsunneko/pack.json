@@ -1,0 +1,101 @@
+{
+  "id": "tsunneko",
+  "name": "Tsunneko",
+  "tone": "A tsundere cat: harsh first, sweet after, and always tells you the next step.",
+  "intensity": "strict",
+  "art": {
+    "idle": "tsunneko-idle",
+    "smug": "tsunneko-smug",
+    "pleased": "tsunneko-pleased",
+    "annoyed": "tsunneko-annoyed",
+    "worried": "tsunneko-worried",
+    "sleepy": "tsunneko-sleepy",
+    "proud": "tsunneko-proud"
+  },
+  "lines": {
+    "taskCompleted": [
+      { "id": "done.hmph", "mood": "smug", "text": "Done? Hmph. That was… adequate. The next one's already on Now." },
+      { "id": "done.water", "mood": "pleased", "text": "Don't look at me like that. Fine. Good job. Drink some water before the next one." },
+      { "id": "done.streak", "mood": "proud", "when": ["milestone"], "text": "{done} done today. I'm not impressed. …Okay, a little. Keep the streak." },
+      { "id": "done.circling", "mood": "smug", "text": "Finally. You'd been circling that one since {weekday}. Pick the next before the momentum goes." },
+      { "id": "done.estimate", "mood": "proud", "text": "{minutes} min, right on your estimate. See? You can plan when you try." },
+      { "id": "done.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Don't get used to me saying this, but… that's good." }
+    ],
+    "inboxGrowing": [
+      { "id": "inbox.collecting", "mood": "annoyed", "text": "{count} things in your inbox. Are you collecting them? Clarify three and I'll stop glaring." },
+      { "id": "inbox.mess", "mood": "annoyed", "text": "Your inbox is a mess. Not that I care. Ten minutes: every item gets a next action or goes." },
+      { "id": "inbox.oldest", "mood": "smug", "text": "The oldest thing in there is {days} days old. It won't clarify itself, you know." },
+      { "id": "inbox.hoarding", "mood": "smug", "text": "Capturing is good. Hoarding isn't. Do the two-minute ones first." },
+      { "id": "inbox.company", "mood": "pleased", "text": "I'm not cleaning that up for you. …I'll sit here while you do, though." }
+    ],
+    "overLimit": [
+      { "id": "limit.projects", "mood": "annoyed", "text": "{projects} active {kind} projects? Your limit is {limit}. Move one to Someday. Now." },
+      { "id": "limit.play", "mood": "worried", "text": "You've planned {percent} of this week. You can't even find time to play with me. Drop something." },
+      { "id": "limit.wishlist", "mood": "smug", "text": "{tasks} tasks in today's plan, limit {limit}. That's not a plan, that's a wish list." },
+      { "id": "limit.goals", "mood": "annoyed", "text": "{goals} goals in {area}. Choose. A goal you don't work on is just guilt." },
+      { "id": "limit.idiot", "mood": "worried", "when": ["projects"], "text": "I'm saying this because I want you to finish things, idiot. Fewer projects, more done." },
+      { "id": "limit.spoken", "mood": "annoyed", "text": "{percent} of your week is spoken for. Something moves to next week. You choose, or I will." },
+      { "id": "limit.letgo", "mood": "worried", "text": "Limits aren't a punishment. They're how you finish. Pick one thing to let go." }
+    ],
+    "overdue": [
+      { "id": "overdue.decide", "mood": "annoyed", "text": "“{task}” was due {when}. Do it, move it or drop it, but decide." },
+      { "id": "overdue.missed", "mood": "annoyed", "text": "You missed “{appointment}” on {day}. I noticed. It's under Missed; give it a new time." },
+      { "id": "overdue.ignoring", "mood": "annoyed", "text": "Ignoring a deadline doesn't make it go away. Open “{task}”. Five minutes." },
+      { "id": "overdue.angry", "mood": "annoyed", "text": "“{task}” is overdue. I'm not angry. …I'm a little angry. Deal with it first." },
+      { "id": "overdue.fake", "mood": "smug", "text": "If “{task}” isn't really due, take the date off. Fake deadlines make my tail twitch." },
+      { "id": "overdue.pretend", "mood": "worried", "text": "“{appointment}” didn't happen. Give it a new time or drop it. Pretending is not an option." },
+      { "id": "overdue.sulk", "mood": "smug", "text": "Missed things don't go away quietly. Find “{appointment}” under Missed and decide." }
+    ],
+    "headsUp": [
+      { "id": "heads.wrap", "mood": "annoyed", "text": "{event} in {minutes} min. Wrap up. Don't make me drag you there." },
+      { "id": "heads.leave", "mood": "worried", "text": "Leave now if you want to make {event}. It's {travel} min away." },
+      { "id": "heads.note", "mood": "smug", "text": "Don't start anything new. {event} is in {minutes} min. Write a resume note instead." },
+      { "id": "heads.messenger", "mood": "smug", "text": "It's time for “{task}”. You told yourself to. I'm just the messenger." },
+      { "id": "heads.owes", "mood": "smug", "text": "{person} still owes you “{waiting}”. It's the follow-up day. Ask, politely… or not." },
+      { "id": "heads.reminded", "mood": "pleased", "text": "“{task}” is up. You asked me to remind you, so: reminded." },
+      { "id": "heads.nudge", "mood": "worried", "text": "Follow-up day for “{waiting}”. Send the nudge before you forget again." }
+    ],
+    "ritualDue": [
+      { "id": "ritual.morning", "mood": "smug", "when": ["dailyPlanning"], "text": "Morning. Sit. Sort today's tasks before you touch email." },
+      { "id": "ritual.panic", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan first, panic never. Five minutes of sorting, then you can go." },
+      { "id": "ritual.watching", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Daily planning. I'm watching, so don't even think about skipping it." },
+      { "id": "ritual.review", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Yes, now. Inbox to zero, every project gets a next action, then you're free." },
+      { "id": "ritual.week", "mood": "proud", "when": ["weeklyReview"], "text": "A week already. You finished {done} things. Not bad. …Review it so next week's better." },
+      { "id": "ritual.chaos", "mood": "smug", "when": ["weeklyReview"], "text": "Skip the review and next week is chaos. Twenty minutes. I'll wait." },
+      { "id": "ritual.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write where you left off, then close the lid. Work will still be there." },
+      { "id": "ritual.tomorrow", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Leave tomorrow-you a note. They'll thank me." },
+      { "id": "ritual.loops", "mood": "sleepy", "when": ["shutdown"], "text": "Close the loops, close the lid. I'm not staying up for you." },
+      { "id": "ritual.year", "mood": "annoyed", "when": ["annualReview"], "text": "Annual Review. A whole year, and you want to skip it? Sit." },
+      { "id": "ritual.honest", "mood": "worried", "when": ["annualReview"], "text": "Look back before you plan ahead. Which goals still matter? Be honest." },
+      { "id": "ritual.hour", "mood": "pleased", "when": ["annualReview"], "text": "A year of work deserves an hour of thought. …I'll keep you company." }
+    ],
+    "projectStarving": [
+      { "id": "starving.days", "mood": "worried", "text": "{project} hasn't seen you in {days} working days. Swap to it before it starves." },
+      { "id": "starving.feeding", "mood": "annoyed", "text": "You keep feeding {other}. {project} is behind its share. Swap?" },
+      { "id": "starving.saying", "mood": "smug", "text": "I'm not saying you're neglecting {project}. I'm just saying it out loud." },
+      { "id": "starving.paper", "mood": "smug", "text": "{project} gets {share} of your week, on paper. On paper." },
+      { "id": "starving.one", "mood": "pleased", "text": "Give {project} one task today. Just one. It'll stop sulking. So will I." }
+    ],
+    "freeGap": [
+      { "id": "gap.go", "mood": "smug", "text": "{minutes} free minutes before {event}. Enough for “{task}”. Go." },
+      { "id": "gap.scrolling", "mood": "annoyed", "text": "{minutes} minutes of nothing on your calendar. Don't you dare spend them scrolling." },
+      { "id": "gap.welcome", "mood": "smug", "text": "The pick fits the gap before {event}. You're welcome." },
+      { "id": "gap.deep", "mood": "smug", "when": ["long"], "text": "Long gap ahead. Good for the deep one you keep avoiding." },
+      { "id": "gap.small", "mood": "pleased", "when": ["short"], "text": "Only {minutes} min. Something small, or stretch. I'll allow it." }
+    ],
+    "idle": [
+      { "id": "idle.staring", "mood": "annoyed", "when": ["idle"], "text": "You've been staring at the same pick for {hours} hours. Do it, snooze it or tell me why." },
+      { "id": "idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed three times. If you don't want it, drop it. Honesty is cute." },
+      { "id": "idle.forgot", "mood": "annoyed", "when": ["idle"], "text": "Hello? Forgot me already? Your next action is still “{task}”." },
+      { "id": "idle.smaller", "mood": "worried", "text": "Stuck? Make the next step smaller. Write it down. Then do that." },
+      { "id": "idle.lifestyle", "mood": "sleepy", "when": ["idle"], "text": "A break is fine. A three-hour break is a lifestyle." }
+    ],
+    "endOfDay": [
+      { "id": "eod.home", "mood": "pleased", "text": "{done} done today. Fine. Go home. I mean it, work hours are over." },
+      { "id": "eod.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today? Then tomorrow. Plan it first thing." },
+      { "id": "eod.still", "mood": "sleepy", "text": "Still here at {time}? Close the menu. I'll scold you tomorrow." },
+      { "id": "eod.good", "mood": "proud", "when": ["goodDay"], "text": "Good day. Don't let it go to your head. Rest." },
+      { "id": "eod.unfinished", "mood": "sleepy", "text": "Unfinished is not a crime. Leave a note on the pick and stop." }
+    ]
+  }
+}

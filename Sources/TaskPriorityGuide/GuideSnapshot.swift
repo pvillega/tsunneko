@@ -1,0 +1,220 @@
+import Foundation
+import TaskPriorityCore
+
+/// What the guide can talk about, in priority order: earlier cases win when several are true.
+public enum GuideTrigger: String, CaseIterable, Codable, CodingKeyRepresentable, Sendable {
+  case overdue, headsUp, ritualDue, overLimit, inboxGrowing, projectStarving, taskCompleted
+  case freeGap, idle, endOfDay
+
+  /// The placeholders the engine can fill for this trigger. A pack line may use only these.
+  public var placeholders: Set<String> {
+    switch self {
+    case .overdue: ["task", "when", "appointment", "day"]
+    case .headsUp: ["event", "minutes", "travel", "task", "waiting", "person"]
+    case .ritualDue: ["done"]
+    case .overLimit: ["projects", "kind", "limit", "goals", "area", "percent", "tasks"]
+    case .inboxGrowing: ["count", "days"]
+    case .projectStarving: ["project", "days", "share", "other"]
+    case .taskCompleted: ["done", "weekday", "minutes"]
+    case .freeGap: ["minutes", "event", "task"]
+    case .idle: ["hours", "task"]
+    case .endOfDay: ["done", "time"]
+    }
+  }
+
+  /// The tags the engine can set for this trigger. A line with `when` tags shows only when the
+  /// situation has all of them.
+  public var tags: Set<String> {
+    switch self {
+    case .ritualDue: Set(Ritual.Kind.allCases.map(\.rawValue))
+    case .overLimit: ["projects"]
+    case .taskCompleted: ["milestone"]
+    case .freeGap: ["short", "long"]
+    case .idle: ["idle", "snoozed"]
+    case .endOfDay: ["nothingDone", "goodDay"]
+    default: []
+    }
+  }
+}
+
+/// The expressions every mascot's art provides (Mascot look: the shared expression set).
+public enum GuideMood: String, CaseIterable, Codable, Sendable {
+  case smug, pleased, annoyed, worried, sleepy, proud
+}
+
+/// How much the guide talks, chosen in Settings.
+public enum GuideChattiness: String, CaseIterable, Codable, Sendable {
+  /// Only reacts to completed tasks.
+  case quiet
+  /// One bubble each time the menu opens, at most 6 an hour and 15 a day.
+  case normal
+  /// Same rules with twice the hourly and daily caps.
+  case chatty
+
+  var hourlyCap: Int { self == .chatty ? 12 : 6 }
+  var dailyCap: Int { self == .chatty ? 30 : 15 }
+}
+
+public struct GuideSettings: Codable, Equatable, Sendable {
+  public var chattiness = GuideChattiness.normal
+  /// The inbox counts as growing at this many items…
+  public var inboxItems = 10
+  /// …or when its oldest item is older than this many days.
+  public var inboxDays = 3
+
+  public init() {}
+}
+
+/// A task as the guide names it: an id that stays the same across snapshots, and its title.
+public struct GuideTask: Hashable, Sendable {
+  public var id: String
+  public var title: String
+
+  public init(id: String, title: String) {
+    self.id = id
+    self.title = title
+  }
+}
+
+/// The app's state when the menu opens or after an action. The app fills it from what it already
+/// computes (Now view, day strip, limit warnings, due rituals, history); the engine only reads it.
+public struct GuideSnapshot: Sendable {
+  public struct Deadline: Hashable, Sendable {
+    public var task: GuideTask
+    public var due: Date
+    public init(task: GuideTask, due: Date) {
+      self.task = task
+      self.due = due
+    }
+  }
+
+  /// A commitment that will take over Now. `id` must differ per occurrence.
+  public struct Commitment: Hashable, Sendable {
+    public var id: String
+    public var title: String
+    /// When it takes over Now: start minus travel minus the lead time.
+    public var takeover: Date
+    public var travelMinutes: Int?
+    public init(id: String, title: String, takeover: Date, travelMinutes: Int? = nil) {
+      self.id = id
+      self.title = title
+      self.takeover = takeover
+      self.travelMinutes = travelMinutes
+    }
+  }
+
+  /// A cue reminder whose time came, or a Waiting For item whose follow-up date came.
+  public struct Due: Hashable, Sendable {
+    public var task: GuideTask
+    public var at: Date
+    /// Who the owner is waiting for; only for follow-ups.
+    public var person: String?
+    public init(task: GuideTask, at: Date, person: String? = nil) {
+      self.task = task
+      self.at = at
+      self.person = person
+    }
+  }
+
+  public struct DueRitual: Hashable, Sendable {
+    public var kind: Ritual.Kind
+    public var trigger: Date
+    public var expiryHours: Double
+    public init(kind: Ritual.Kind, trigger: Date, expiryHours: Double) {
+      self.kind = kind
+      self.trigger = trigger
+      self.expiryHours = expiryHours
+    }
+  }
+
+  public struct Starving: Hashable, Sendable {
+    public var projectID: UUID
+    public var name: String
+    public var isWork: Bool
+    /// Working days unseen, or nil when the project is starving because it is behind its share.
+    public var unseenDays: Int?
+    public var share: Double
+    public init(projectID: UUID, name: String, isWork: Bool, unseenDays: Int?, share: Double) {
+      self.projectID = projectID
+      self.name = name
+      self.isWork = isWork
+      self.unseenDays = unseenDays
+      self.share = share
+    }
+  }
+
+  public struct Pick: Hashable, Sendable {
+    public var task: GuideTask
+    public var likelyMinutes: Int?
+    public var projectName: String?
+    public var isFreeTime: Bool
+    public init(
+      task: GuideTask, likelyMinutes: Int? = nil, projectName: String? = nil,
+      isFreeTime: Bool = false
+    ) {
+      self.task = task
+      self.likelyMinutes = likelyMinutes
+      self.projectName = projectName
+      self.isFreeTime = isFreeTime
+    }
+  }
+
+  /// Screens that already deal with a trigger, so the guide doesn't repeat them.
+  public enum Screen: Hashable, Sendable {
+    case inbox
+    case ritual(Ritual.Kind)
+  }
+
+  /// When the menu opened. The guide says at most one unprompted thing per opening.
+  public var menuOpenedAt: Date
+  public var isWorkTime = false
+  /// Today's work hours, from the first start to the last end; nil on a day off.
+  public var workHoursToday: DateInterval?
+  /// A calendar event or appointment has taken over Now.
+  public var commitmentInProgress = false
+  public var openScreen: Screen?
+
+  public var deadlinesPassed: [Deadline] = []
+  /// Appointments from earlier days that were not done (Now view's Missed list).
+  public var missedAppointments: [Deadline] = []
+  public var nextCommitment: Commitment?
+  /// Minutes until the next takeover today, or nil when nothing else takes over today.
+  public var minutesUntilTakeover: Int?
+  public var cuesDue: [Due] = []
+  public var followUpsDue: [Due] = []
+  public var dueRituals: [DueRitual] = []
+  public var limitWarnings: [LimitWarning] = []
+  /// Planned hours against capacity, for the amber level (above 85%) below the limit.
+  public var capacityLoad: Double?
+  public var areaNames: [UUID: String] = [:]
+  public var inboxCount = 0
+  public var oldestInboxItem: Date?
+  /// Starving projects the pick did not serve, most starving first (Now view's waiting line).
+  public var starving: [Starving] = []
+  public var pick: Pick?
+  public var doneToday = 0
+  public var doneThisWeek = 0
+  /// The latest Done or worked mark, or wake from sleep, whichever is later.
+  public var lastActivity: Date?
+  /// A task snoozed three or more times.
+  public var repeatedlySnoozed: GuideTask?
+
+  public init(menuOpenedAt: Date) {
+    self.menuOpenedAt = menuOpenedAt
+  }
+}
+
+/// Something the owner just did in the menu.
+public enum GuideEvent: Sendable {
+  /// A task marked Done. `minutesWorked` is set only when the app knows it.
+  case completed(
+    GuideTask, createdAt: Date, estimate: EstimateRange? = nil, minutesWorked: Int? = nil)
+}
+
+/// What the guide says.
+public struct GuideBubble: Hashable, Sendable {
+  public var trigger: GuideTrigger
+  public var lineID: String
+  public var text: String
+  public var mood: GuideMood
+}
