@@ -22,9 +22,10 @@ struct RitualBanners: View {
               openWindow(id: "ritual")
               dismiss()
             }
-            .buttonStyle(.borderedProminent)
+            .capsuleButton(prominent: true)
             .controlSize(.small)
             Button("Skip") { model.finishRitual(due.ritual.kind, outcome: .skipped) }
+              .capsuleButton()
               .controlSize(.small)
           }
           .buttonBorderShape(.capsule)

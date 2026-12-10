@@ -41,6 +41,8 @@ enum Surface {
 extension EnvironmentValues {
   /// True inside a window page, where groups and cards are solid platters.
   @Entry var onPage = false
+  /// True inside the menu-bar panel, where groups, cards and capsule buttons are Liquid Glass.
+  @Entry var onGlass = false
 }
 
 extension View {
@@ -59,9 +61,33 @@ extension View {
     environment(\.onPage, true).background(Surface.page)
   }
 
+  /// The menu-bar panel: groups, cards and capsule buttons drawn in Liquid Glass.
+  func glassPanel() -> some View {
+    environment(\.onGlass, true)
+  }
+
+  /// A capsule button: Liquid Glass in the menu-bar panel, bordered everywhere else.
+  func capsuleButton(prominent: Bool = false) -> some View {
+    modifier(CapsuleButton(prominent: prominent))
+  }
+
   /// Helper text under a section header or in a row: readable size, secondary colour.
   func helperText() -> some View {
     font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+  }
+}
+
+private struct CapsuleButton: ViewModifier {
+  let prominent: Bool
+  @Environment(\.onGlass) private var onGlass
+
+  func body(content: Content) -> some View {
+    switch (onGlass, prominent) {
+    case (true, true): content.buttonStyle(.glassProminent)
+    case (true, false): content.buttonStyle(.glass)
+    case (false, true): content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
+    case (false, false): content.buttonStyle(.bordered).buttonBorderShape(.capsule)
+    }
   }
 }
 
@@ -69,9 +95,22 @@ private struct CardSurface: ViewModifier {
   let tint: Color
   let radius: CGFloat
   @Environment(\.onPage) private var onPage
+  @Environment(\.onGlass) private var onGlass
 
   func body(content: Content) -> some View {
     let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+    if onGlass {
+      content
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // A faint tint: a stronger one drowns accent-coloured text on the card in dark mode.
+        .glassEffect(.regular.tint(tint.opacity(0.05)), in: shape)
+    } else {
+      solid(content, shape: shape)
+    }
+  }
+
+  func solid(_ content: Content, shape: RoundedRectangle) -> some View {
     content
       .padding(14)
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -93,10 +132,13 @@ private struct CardSurface: ViewModifier {
 private struct GroupSurface: ViewModifier {
   let radius: CGFloat
   @Environment(\.onPage) private var onPage
+  @Environment(\.onGlass) private var onGlass
 
   func body(content: Content) -> some View {
     let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-    if onPage {
+    if onGlass {
+      content.glassEffect(.regular, in: shape)
+    } else if onPage {
       content
         .background {
           shape.fill(Surface.platter)

@@ -65,7 +65,7 @@ struct MenuContent: View {
           Text("Set up your areas, goals, lists and calendar.").font(.callout)
           Spacer()
           Button("Start") { show("onboarding") }
-            .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.small)
+            .capsuleButton(prominent: true).controlSize(.small)
         }
         .padding(10)
         .group()
@@ -88,7 +88,7 @@ struct MenuContent: View {
             openSettings()
             dismiss()
           }
-          .buttonBorderShape(.capsule).controlSize(.small)
+          .capsuleButton().controlSize(.small)
         }
         .padding(10)
         .group()
@@ -128,53 +128,59 @@ struct MenuContent: View {
       HStack(spacing: 4) {
         Text(model.lastSyncSummary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         Spacer()
-        Button {
-          model.syncNow()
-        } label: {
-          Label("Sync now", systemImage: "arrow.clockwise").labelStyle(.iconOnly)
-            .frame(width: 26, height: 26).contentShape(.circle)
+        // The panel's controls share one glass capsule, like a toolbar group.
+        HStack(spacing: 2) {
+          Button {
+            model.syncNow()
+          } label: {
+            Label("Sync now", systemImage: "arrow.clockwise").labelStyle(.iconOnly)
+              .frame(width: 26, height: 26).contentShape(.circle)
+          }
+          .buttonStyle(.borderless)
+          .help("Sync now")
+          Button {
+            show("main")
+          } label: {
+            Image(systemName: "macwindow").frame(width: 26, height: 26).contentShape(.circle)
+          }
+          .buttonStyle(.borderless)
+          .help("Open the main window")
+          Menu {
+            Button("Tutorial for newcomers") { showHelp(.tutorial) }
+            Button("Guide") { showHelp(.menu) }
+            Button("Glossary") { showHelp(.glossary) }
+          } label: {
+            Image(systemName: "questionmark.circle").frame(width: 26, height: 26)
+          }
+          .menuStyle(.borderlessButton)
+          .fixedSize()
+          .help("Help")
+          Button {
+            NSApplication.shared.activate()
+            openSettings()
+            dismiss()
+          } label: {
+            Image(systemName: "gearshape").frame(width: 26, height: 26).contentShape(.circle)
+          }
+          .buttonStyle(.borderless)
+          .help("Settings")
+          Button {
+            NSApplication.shared.terminate(nil)
+          } label: {
+            Image(systemName: "power").frame(width: 26, height: 26).contentShape(.circle)
+          }
+          .buttonStyle(.borderless)
+          .help("Quit")
         }
-        .buttonStyle(.borderless)
-        .help("Sync now")
-        Button {
-          show("main")
-        } label: {
-          Image(systemName: "macwindow").frame(width: 26, height: 26).contentShape(.circle)
-        }
-        .buttonStyle(.borderless)
-        .help("Open the main window")
-        Menu {
-          Button("Tutorial for newcomers") { showHelp(.tutorial) }
-          Button("Guide") { showHelp(.menu) }
-          Button("Glossary") { showHelp(.glossary) }
-        } label: {
-          Image(systemName: "questionmark.circle").frame(width: 26, height: 26)
-        }
-        .menuStyle(.borderlessButton)
-        .fixedSize()
-        .help("Help")
-        Button {
-          NSApplication.shared.activate()
-          openSettings()
-          dismiss()
-        } label: {
-          Image(systemName: "gearshape").frame(width: 26, height: 26).contentShape(.circle)
-        }
-        .buttonStyle(.borderless)
-        .help("Settings")
-        Button {
-          NSApplication.shared.terminate(nil)
-        } label: {
-          Image(systemName: "power").frame(width: 26, height: 26).contentShape(.circle)
-        }
-        .buttonStyle(.borderless)
-        .help("Quit")
+        .padding(.horizontal, 4).padding(.vertical, 2)
+        .glassEffect(.regular.interactive(), in: .capsule)
       }
       .foregroundStyle(.secondary)
       .padding(.leading, 6)
     }
     .padding(12)
     .frame(width: 480)
+    .glassPanel()
   }
 
   func showHelp(_ topic: HelpTopic.ID) {

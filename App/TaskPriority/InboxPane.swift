@@ -21,15 +21,17 @@ struct InboxPane: View {
               HStack {
                 Text(item.title).lineLimit(1)
                 Spacer()
-                Button("Clarify") { clarifying = item.id }.controlSize(.small)
+                Button("Clarify") { clarifying = item.id }.capsuleButton().controlSize(.small)
               }
               if let other = item.possibleDuplicateOf.flatMap(model.record) {
                 HStack(spacing: 6) {
                   Text("Possible duplicate of “\(other.title)”")
                     .font(.caption).foregroundStyle(.orange).lineLimit(1)
                   Spacer()
-                  Button("Merge") { model.merge([other.id, item.id]) }.controlSize(.mini)
-                  Button("Keep both") { model.notDuplicate(item.id) }.controlSize(.mini)
+                  Button("Merge") { model.merge([other.id, item.id]) }.capsuleButton()
+                    .controlSize(.mini)
+                  Button("Keep both") { model.notDuplicate(item.id) }.capsuleButton()
+                    .controlSize(.mini)
                 }
               }
             }
@@ -40,11 +42,12 @@ struct InboxPane: View {
         DuplicateGroups(model: model)
         HStack {
           Button("Clarify first item") { clarifying = items.first?.id }
-            .buttonStyle(.borderedProminent)
+            .capsuleButton(prominent: true)
           Button(model.duplicateSearch == .running ? "Looking for duplicates…" : "Find duplicates")
           {
             model.findDuplicates()
           }
+          .capsuleButton()
           .disabled(model.duplicateSearch == .running)
           .help(model.codexStatus)
         }
@@ -76,7 +79,7 @@ struct DuplicateGroups: View {
               }
             }
             Spacer()
-            Button("Merge") { model.merge(group) }.controlSize(.mini)
+            Button("Merge") { model.merge(group) }.capsuleButton().controlSize(.mini)
           }
         }
       }
@@ -182,10 +185,10 @@ struct ClarifyForm: View {
       }
       HStack {
         Button("Save") { save() }
-          .buttonStyle(.borderedProminent)
+          .capsuleButton(prominent: true)
           .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
           .keyboardShortcut(.return, modifiers: .command)
-        Button("Cancel", action: close)
+        Button("Cancel", action: close).capsuleButton()
       }
       .buttonBorderShape(.capsule)
     }

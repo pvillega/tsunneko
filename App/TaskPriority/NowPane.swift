@@ -72,8 +72,13 @@ struct TaskCard: View {
     let free = timeline?.minutesUntilLeave
     VStack(alignment: .leading, spacing: 10) {
       HStack {
-        Label("Do this next", systemImage: "scope")
-          .font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
+        // Accent text is hard to read on mid-tone glass, so only the icon carries the accent.
+        Label {
+          Text("Do this next")
+        } icon: {
+          Image(systemName: "scope").foregroundStyle(Color.accentColor)
+        }
+        .font(.caption.weight(.semibold))
         Spacer()
         if let free {
           HStack(alignment: .firstTextBaseline, spacing: 3) {
@@ -103,11 +108,11 @@ struct TaskCard: View {
         } label: {
           Label("Done", systemImage: "checkmark").fontWeight(.semibold)
         }
-        .buttonStyle(.borderedProminent)
+        .capsuleButton(prominent: true)
         .buttonBorderShape(.capsule)
         .keyboardShortcut(.return, modifiers: .command)
         Button("Snooze…") { showingSnooze = true }
-          .buttonStyle(.bordered)
+          .capsuleButton()
           .buttonBorderShape(.capsule)
           .popover(isPresented: $showingSnooze, arrowEdge: .bottom) {
             SnoozePopover(note: $note) { preset in
@@ -123,13 +128,13 @@ struct TaskCard: View {
           Divider()
           Button("Drop", role: .destructive) { model.drop(pick.task.id) }
         } label: {
-          Image(systemName: "ellipsis")
+          Image(systemName: "ellipsis").frame(width: 34, height: 34).contentShape(.circle)
         }
         .menuStyle(.button)
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.circle)
+        .buttonStyle(.borderless)
         .menuIndicator(.hidden)
         .fixedSize()
+        .glassEffect(.regular.interactive(), in: .circle)
         .help("Change status")
       }
       .controlSize(.large)
@@ -228,10 +233,10 @@ struct CommitmentCard: View {
       HStack(spacing: 8) {
         switch commitment {
         case .event(let event):
-          Button("Done") { model.mark(event, .done) }.buttonStyle(.borderedProminent)
-          Button("Skip") { model.mark(event, .skipped) }.buttonStyle(.bordered)
+          Button("Done") { model.mark(event, .done) }.capsuleButton(prominent: true)
+          Button("Skip") { model.mark(event, .skipped) }.capsuleButton()
         case .appointment(let task):
-          Button("Done") { model.complete(task.id) }.buttonStyle(.borderedProminent)
+          Button("Done") { model.complete(task.id) }.capsuleButton(prominent: true)
         }
       }
       .buttonBorderShape(.capsule)
@@ -298,7 +303,7 @@ struct AllDayStrip: View {
           Button("Done") { model.mark(event, .done) }
           Button("Skip") { model.mark(event, .skipped) }
         }
-        .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+        .capsuleButton().buttonBorderShape(.capsule).controlSize(.small)
         .font(.callout)
         .padding(.horizontal, 10).frame(minHeight: 32)
       }
@@ -336,7 +341,7 @@ struct MissedRow: View {
       Button("Done") { model.complete(task.id) }
       Button("Drop") { model.drop(task.id) }
     }
-    .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+    .capsuleButton().buttonBorderShape(.capsule).controlSize(.small)
     .font(.callout)
     .frame(minHeight: 32)
   }
@@ -356,7 +361,7 @@ struct WaitingLine: View {
       }
       Spacer()
       Button("Swap to this project") { model.swap(to: project.id) }
-        .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
+        .capsuleButton().buttonBorderShape(.capsule).controlSize(.small)
     }
     .padding(10)
     .group()

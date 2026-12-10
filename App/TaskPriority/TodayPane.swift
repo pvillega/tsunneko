@@ -135,7 +135,7 @@ struct TaskRow: View {
           .font(.number(11.5, weight: .semibold)).foregroundStyle(.secondary)
       }
       Button("Done") { model.complete(task.id) }
-        .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.mini)
+        .capsuleButton().buttonBorderShape(.capsule).controlSize(.mini)
     }
     .font(.callout)
     .padding(.horizontal, 10).frame(minHeight: 34)
@@ -173,10 +173,10 @@ struct CommitmentRow: View {
       Group {
         switch commitment {
         case .event(let event):
-          Button("Done") { model.mark(event, .done) }.buttonStyle(.borderedProminent)
-          Button("Skip") { model.mark(event, .skipped) }.buttonStyle(.bordered)
+          Button("Done") { model.mark(event, .done) }.capsuleButton(prominent: true)
+          Button("Skip") { model.mark(event, .skipped) }.capsuleButton()
         case .appointment(let task):
-          Button("Done") { model.complete(task.id) }.buttonStyle(.borderedProminent)
+          Button("Done") { model.complete(task.id) }.capsuleButton(prominent: true)
         }
       }
       .buttonBorderShape(.capsule).controlSize(.mini)
