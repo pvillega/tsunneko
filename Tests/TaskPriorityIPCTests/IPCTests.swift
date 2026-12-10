@@ -110,7 +110,7 @@ final class Counter: @unchecked Sendable {
     // The project parsed at capture is kept; the reminder goes in the project's list.
     #expect(clarified.project == "Alpha" && clarified.area == "Work" && clarified.status == .next)
     #expect(reminders.items.values.map(\.title) == ["Draft the spec outline"])
-    #expect(reminders.lists[reminders.items.values.first!.listID] == "Alpha · task-priority")
+    #expect(reminders.lists[reminders.items.values.first!.listID] == "Alpha · Tsunneko")
 
     guard case .now(let pick) = try client.send(.now) else {
       Issue.record("now")

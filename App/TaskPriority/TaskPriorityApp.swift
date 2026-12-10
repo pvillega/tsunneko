@@ -21,14 +21,14 @@ struct TaskPriorityApp: App {
       RitualWindow(model: model)
     }
     .windowResizability(.contentSize)
-    Window("Set up task-priority", id: "onboarding") {
+    Window("Set up Tsunneko", id: "onboarding") {
       OnboardingView(model: model)
     }
     .windowResizability(.contentSize)
-    Window("task-priority", id: "main") {
+    Window("Tsunneko", id: "main") {
       MainWindow(model: model)
     }
-    Window("task-priority Help", id: "help") {
+    Window("Tsunneko Help", id: "help") {
       HelpView(selection: $helpTopic)
     }
   }
@@ -55,7 +55,7 @@ struct MenuContent: View {
         FakeDataBadge()
       }
       if !model.hasAccess {
-        Text("task-priority needs Reminders and Calendar access.")
+        Text("Tsunneko needs Reminders and Calendar access.")
         Button("Grant access") { Task { await model.start() } }
         Divider()
       }

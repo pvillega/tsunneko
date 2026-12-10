@@ -1,4 +1,4 @@
-# task-priority
+# Tsunneko (formerly task-priority)
 
 A macOS app (and possibly an iOS app) for GTD-style load management, synced to Calendar and Reminders. It is meant to run on the owner's own devices: no App Store distribution and no subscription.
 

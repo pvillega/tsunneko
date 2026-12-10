@@ -19,14 +19,14 @@ struct ListRolesEditor: View {
 
   @ViewBuilder var content: some View {
     Text(
-      "Give each existing list a role. Your lists stay yours: task-priority reads them but moves nothing out and adds no new tasks; new tasks go into its own lists. \"Not used\" means task-priority ignores the list. Select a list to see what is in it."
+      "Give each existing list a role. Your lists stay yours: Tsunneko reads them but moves nothing out and adds no new tasks; new tasks go into its own lists. \"Not used\" means Tsunneko ignores the list. Select a list to see what is in it."
     )
     .foregroundStyle(.secondary)
     .fixedSize(horizontal: false, vertical: true)
     Toggle(
       "Treat reminders in area and project lists as next actions (otherwise they go to the inbox)",
       isOn: $asNext)
-    // Only the owner's lists get a role; task-priority's own lists are where new tasks go.
+    // Only the owner's lists get a role; Tsunneko's own lists are where new tasks go.
     let appLists = model.appListIDs
     let lists = model.bridge.reminderLists().filter { !appLists.contains($0.id) }
     let names = lists.displayNames

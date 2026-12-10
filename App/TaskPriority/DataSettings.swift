@@ -55,7 +55,7 @@ struct DataSettings: View {
     Form {
       Section("Where your tasks live") {
         Text(
-          "Your tasks are reminders, so they show in Reminders on all your devices, Siri can add them, and they don't depend on this app. task-priority sends no alerts: Reminders and Calendar do. Help › Why tasks live in Reminders explains why, and which other apps can cause double alerts."
+          "Your tasks are reminders, so they show in Reminders on all your devices, Siri can add them, and they don't depend on this app. Tsunneko sends no alerts: Reminders and Calendar do. Help › Why tasks live in Reminders explains why, and which other apps can cause double alerts."
         )
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.secondary)

@@ -1,5 +1,9 @@
-# task-priority
-Tool to help manage load on a GTD style but synced to calendar and reminders
+# Tsunneko
+Tool to help manage load on a GTD style but synced to calendar and reminders.
+
+Tsunneko was called task-priority until December 2026. The repository, Xcode project, bundle id
+(`dev.pvillega.taskpriority`), app file (`TaskPriority.app`) and data folders keep that name, so
+Calendar and Reminders permission and existing data carry over.
 
 Requirements and research: the Amp document linked from [docs/requirements.md](docs/requirements.md) (v2 items in section 8).
 
@@ -15,7 +19,7 @@ Register it in `~/.codex/config.toml` (the ChatGPT desktop app, Codex CLI and ID
 this file), using the path where the app is installed:
 
 ```toml
-[mcp_servers.task-priority]
+[mcp_servers.tsunneko]
 command = "/Applications/TaskPriority.app/Contents/MacOS/tp-mcp"
 # Fail loudly at startup if the server can't start, instead of leaving Codex to improvise.
 required = true
@@ -23,10 +27,10 @@ required = true
 default_tools_approval_mode = "writes"
 ```
 
-Or run `codex mcp add task-priority -- /Applications/TaskPriority.app/Contents/MacOS/tp-mcp`.
+Or run `codex mcp add tsunneko -- /Applications/TaskPriority.app/Contents/MacOS/tp-mcp`.
 Then start a new Codex session (or select Restart in ChatGPT desktop's MCP settings), check that
-`/mcp` lists task-priority with its tools, and ask, for example, "capture 'renew passport' in
-task-priority" or "what should I do now in task-priority?". The second should be a single `now`
+`/mcp` lists tsunneko with its tools, and ask, for example, "capture 'renew passport' in
+Tsunneko" or "what should I do now in Tsunneko?". The second should be a single `now`
 call. Dates in tool arguments are ISO 8601 in local time, such as `2026-12-07T09:30`.
 
 ### No sandbox setting is needed

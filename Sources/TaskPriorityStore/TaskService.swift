@@ -191,7 +191,7 @@ public struct TaskService: Sendable {
     if let list = try store.appLists().first(where: { $0.kind == kind && $0.ownerId == owner }) {
       return list.listID
     }
-    let listID = try reminders.createList(title: "\(title) · task-priority")
+    let listID = try reminders.createList(title: "\(title) · Tsunneko")
     try store.save(AppListRecord(listID: listID, kind: kind, ownerId: owner, at: now), at: now)
     return listID
   }

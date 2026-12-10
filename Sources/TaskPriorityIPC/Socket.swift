@@ -21,10 +21,10 @@ public enum IPCError: Error, Equatable, CustomStringConvertible {
   public var description: String {
     switch self {
     case .pathTooLong(let path): "The socket path is too long: \(path)"
-    case .notRunning(let path): "task-priority is not running (no socket at \(path))."
+    case .notRunning(let path): "Tsunneko is not running (no socket at \(path))."
     case .sandboxed(let path):
       """
-      A sandbox blocked the connection to \(path). Use task-priority's MCP tools (such as now) \
+      A sandbox blocked the connection to \(path). Use Tsunneko's MCP tools (such as now) \
       instead of running tp-mcp from a shell; Codex runs MCP servers outside its sandbox.
       """
     case .system(let call, let code): "\(call) failed: \(String(cString: strerror(code)))"

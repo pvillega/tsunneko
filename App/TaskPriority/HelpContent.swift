@@ -46,26 +46,26 @@ extension HelpTopic {
     id: .tutorial, title: "Tutorial for newcomers", symbol: "graduationcap",
     blocks: [
       .text(
-        "task-priority answers one question: **what should I do now?** It shows one thing at a time in the menu bar, and works around your calendar so you never have to pick from a long list."
+        "Tsunneko answers one question: **what should I do now?** It shows one thing at a time in the menu bar, and works around your calendar so you never have to pick from a long list."
       ),
       .heading("How this workflow fits together"),
       .bullets([
         "**Reminders** holds your tasks, so you can see them on every Apple device and Reminders sends the notifications. *Why tasks live in Reminders* explains this choice.",
-        "**Calendar** holds your fixed commitments. task-priority only reads it and never changes an event.",
-        "**task-priority** keeps everything else in its own database on this Mac: the inbox, areas, projects, how much of your week each project should get, the plan order, snoozes, estimates and what you did.",
+        "**Calendar** holds your fixed commitments. Tsunneko only reads it and never changes an event.",
+        "**Tsunneko** keeps everything else in its own database on this Mac: the inbox, areas, projects, how much of your week each project should get, the plan order, snoozes, estimates and what you did.",
         "It follows GTD (Getting Things Done): **capture** everything into an inbox, **clarify** each item into a next action, then **engage** by working from one pick. Rituals keep it current: daily planning, a shutdown, a Weekly Review and an Annual Review.",
         "**Goals** sit above projects, as in GTD's horizons of focus: what you want to achieve this year, in the next two years and in the long term. Projects serve goals, next actions move projects, and the reviews check that your projects still serve what matters.",
         "Nothing is ever deleted. Dropping a task completes its reminder and marks it dropped.",
       ]),
       .heading("1. Set up (once)"),
       .steps([
-        "Click the task-priority icon in the menu bar. If asked, click **Grant access** and allow Reminders and Calendar.",
+        "Click the Tsunneko icon in the menu bar. If asked, click **Grant access** and allow Reminders and Calendar.",
         "Click **Start** on the “Set up your areas, goals, lists and calendar” banner. Setup goes from what matters down to the details, as GTD does; the Goals step is optional, and the linking step appears only when you have goals and projects to link, so without goals it is five screens.",
         "**Areas**: the parts of your life your time goes to. Work, Personal and Free time are created for you. Click one to change its name, kind or hours per week. During work hours work comes first; outside them, personal and free time come first.",
         "**Goals** (optional): if you already have a goal in mind, click **Set a goal first…** and say what done looks like and why it matters. Otherwise click **Continue to Reminders lists**; you can add goals later in the main window's **Goals** tab.",
-        "**Reminders lists**: give each list a role, such as an area, a new project, Someday / Maybe, Waiting For, or **Not used** to have task-priority ignore it. Select a list to see what is in it. Your lists stay yours: nothing moves out of them, and new tasks go into task-priority's own lists.",
+        "**Reminders lists**: give each list a role, such as an area, a new project, Someday / Maybe, Waiting For, or **Not used** to have Tsunneko ignore it. Select a list to see what is in it. Your lists stay yours: nothing moves out of them, and new tasks go into Tsunneko's own lists.",
         "**Projects and goals** (only when you have goals and projects): pick the goal each project serves, or leave **No goal**.",
-        "**Calendar**: say what your repeating and all-day events are (time off, birthday, anniversary, busy, info only, ignore), one tab per calendar. Entries filled in from their names are highlighted: check them. This is stored only in task-priority.",
+        "**Calendar**: say what your repeating and all-day events are (time off, birthday, anniversary, busy, info only, ignore), one tab per calendar. Entries filled in from their names are highlighted: check them. This is stored only in Tsunneko.",
         "**Preview and apply**: check what will happen and click **Apply**. A snapshot of every reminder is saved first. Apply saves the list roles and project links; areas, goals and calendar classifications are saved as you edit them.",
       ]),
       .text(
@@ -87,7 +87,7 @@ extension HelpTopic {
       ]),
       .heading("3. Clarify the inbox"),
       .text(
-        "Open the **Inbox** pane (⌘3) and click **Clarify**. Write the next action starting with a verb (“Email Ana the draft”), say whether it is actionable, and choose its area and project. Add a time, a “not before” date, a real deadline or an estimate only when they matter. **Save** creates the reminder in task-priority's own list for the project or area, such as “Errands · task-priority”."
+        "Open the **Inbox** pane (⌘3) and click **Clarify**. Write the next action starting with a verb (“Email Ana the draft”), say whether it is actionable, and choose its area and project. Add a time, a “not before” date, a real deadline or an estimate only when they matter. **Save** creates the reminder in Tsunneko's own list for the project or area, such as “Errands · Tsunneko”."
       ),
       .heading("4. Work from Now"),
       .text(
@@ -124,17 +124,17 @@ extension HelpTopic {
     id: .whyReminders, title: "Why tasks live in Reminders", symbol: "bell",
     blocks: [
       .text(
-        "task-priority keeps your tasks in Apple's Reminders instead of a task list of its own. That gives you:"
+        "Tsunneko keeps your tasks in Apple's Reminders instead of a task list of its own. That gives you:"
       ),
       .bullets([
         "**Your tasks everywhere.** Each task is an ordinary reminder, so you see it in Reminders on your Mac, iPhone, iPad and Apple Watch.",
         "**Siri.** Say “Remind me to…” as usual. If the reminder lands in a list that has a role, it arrives in the inbox at the next sync.",
-        "**Nothing extra to lose.** Your tasks are kept and synced like any other reminder. If you stopped using task-priority, they would still be in Reminders. Its own database holds only the planning around them, and the inbox until you clarify it.",
+        "**Nothing extra to lose.** Your tasks are kept and synced like any other reminder. If you stopped using Tsunneko, they would still be in Reminders. Its own database holds only the planning around them, and the inbox until you clarify it.",
         "**Alerts that already work.** Reminders and Calendar notify you, on every device, with the alert settings you already have.",
       ]),
-      .heading("Why task-priority sends no alerts"),
+      .heading("Why Tsunneko sends no alerts"),
       .text(
-        "Reminders and Calendar already alert you. Alerts from task-priority as well would mean two for the same thing, and one more app to silence. So task-priority shows what to do when you look at it, and leaves alerts to those apps. To be alerted when a ritual is due, use **Create ritual reminders** in Settings › General."
+        "Reminders and Calendar already alert you. Alerts from Tsunneko as well would mean two for the same thing, and one more app to silence. So Tsunneko shows what to do when you look at it, and leaves alerts to those apps. To be alerted when a ritual is due, use **Create ritual reminders** in Settings › General."
       ),
       .heading("Other apps and double alerts"),
       .text(
@@ -142,7 +142,7 @@ extension HelpTopic {
       ),
       .bullets([
         "**BusyCal** and **Fantastical** show your reminders and events and can alert you themselves. Both advise turning off Calendar and Reminders in System Settings › Notifications when you use their alerts. Or keep their alerts off and let Apple's apps alert you.",
-        "**Things**, **OmniFocus**, **TickTick** and **Due** can import from a Reminders list, but then delete or complete the original reminder. Don't let them import from a list task-priority uses.",
+        "**Things**, **OmniFocus**, **TickTick** and **Due** can import from a Reminders list, but then delete or complete the original reminder. Don't let them import from a list Tsunneko uses.",
         "Check each device, Mac and iPhone, so that only one app alerts you about each item.",
       ]),
     ])
@@ -155,7 +155,7 @@ extension HelpTopic {
     id: .menu, title: "The menu-bar window", symbol: "menubar.rectangle",
     blocks: [
       .text(
-        "Click the task-priority icon in the menu bar to open task-priority. From top to bottom:"
+        "Click the Tsunneko icon in the menu bar to open Tsunneko. From top to bottom:"
       ),
       .bullets([
         "**Banners** for setup and for rituals that are due, each with **Start** and, for rituals, **Skip**.",
@@ -165,7 +165,7 @@ extension HelpTopic {
         "At the bottom: when it last synced and what changed, the circular-arrow button (**Sync now**), the window button (**Open the main window**: Goals, Projects board, Someday and Rituals), the question mark for Help, the gear for Settings, and the power button to quit.",
       ]),
       .text(
-        "task-priority syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you click **Sync now**."
+        "Tsunneko syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you click **Sync now**."
       ),
       .text(
         "With **Show countdown in the menu bar** on (Settings › General › Menu bar), the menu-bar icon shows the minutes until your next commitment starts, such as “45m”, or until it is time to leave when the event has a travel time, from the time you choose in **Start counting down**."
@@ -187,7 +187,7 @@ extension HelpTopic {
         "A bar shows the task's likely and maximum estimate against those free minutes, so you see whether it fits. The orange mark is when to leave; a thin tick before it is when the commitment takes over the Now pane, 10 minutes earlier.",
         "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
         "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
-        "**…** (Change status): **Waiting for** moves it to task-priority's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
+        "**…** (Change status): **Waiting for** moves it to Tsunneko's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
       ]),
       .heading("How the pick is made"),
       .steps([
@@ -214,7 +214,7 @@ extension HelpTopic {
     blocks: [
       .heading("Capture"),
       .text(
-        "Everything you type in the capture field goes to the inbox, kept only in task-priority until you clarify it. Pasting several lines adds one item per line; list bullets are removed. The line under the field shows what was understood:"
+        "Everything you type in the capture field goes to the inbox, kept only in Tsunneko until you clarify it. Pasting several lines adds one item per line; list bullets are removed. The line under the field shows what was understood:"
       ),
       .bullets([
         "**Days**: `today`, `tomorrow` (or `tmr`), a weekday such as `friday` or `fri` (the next one, today included), or a date such as `2026-12-18`. A day alone hides the item until that day.",
@@ -238,13 +238,13 @@ extension HelpTopic {
       ),
       .bullets([
         "**Next action**: choose an area and, if it belongs to one, a project (or *Single action*). Optional: **Not before** (hidden until that day; when the item's reminder has a date, it starts on that date), **At a time of day** as a *cue* or an *appointment*, an estimate in minutes written as min-likely-max, such as `15-30-60`, and, below it, **Real deadline (rare)**. A task can have both a Not before date and a deadline.",
-        "**Waiting for**: say who you are waiting for. The reminder goes to task-priority's Waiting For list, with the project name in its notes.",
-        "**Someday**: the reminder goes to task-priority's Someday / Maybe list.",
+        "**Waiting for**: say who you are waiting for. The reminder goes to Tsunneko's Waiting For list, with the project name in its notes.",
+        "**Someday**: the reminder goes to Tsunneko's Someday / Maybe list.",
         "**Done (< 2 min)**: if it takes less than two minutes, do it now and record it as done.",
         "**Drop**: not worth keeping. The reminder is completed and the task marked dropped.",
       ]),
       .text(
-        "**Save** (⌘Return) creates the reminder in task-priority's own list for the project, the area, Waiting For or Someday / Maybe, named like “Errands · task-priority” and created the first time. A reminder that came from one of your own lists is renamed if you changed its title, but stays in your list. While the form is open, Codex suggests an estimate if the field is empty; edit it if you know better."
+        "**Save** (⌘Return) creates the reminder in Tsunneko's own list for the project, the area, Waiting For or Someday / Maybe, named like “Errands · Tsunneko” and created the first time. A reminder that came from one of your own lists is renamed if you changed its title, but stays in your list. While the form is open, Codex suggests an estimate if the field is empty; edit it if you know better."
       ),
     ])
 
@@ -284,11 +284,11 @@ extension HelpTopic {
     id: .goals, title: "Goals", symbol: "flag",
     blocks: [
       .text(
-        "A goal is an outcome you have committed to, with a horizon. Goals keep your projects serving real priorities rather than passing enthusiasms. They are kept only in task-priority, never in Reminders or Calendar."
+        "A goal is an outcome you have committed to, with a horizon. Goals keep your projects serving real priorities rather than passing enthusiasms. They are kept only in Tsunneko, never in Reminders or Calendar."
       ),
       .heading("How goals fit GTD"),
       .bullets([
-        "GTD looks at your work at several heights. From the ground up: **next actions**, **projects**, **areas**, **goals** for the next year or two, and a **long-term vision**. task-priority's horizons follow that: **This year** and **Next two years** are GTD's goals; **Long term** is its vision.",
+        "GTD looks at your work at several heights. From the ground up: **next actions**, **projects**, **areas**, **goals** for the next year or two, and a **long-term vision**. Tsunneko's horizons follow that: **This year** and **Next two years** are GTD's goals; **Long term** is its vision.",
         "Priorities flow down: a goal is reached through projects, and each project through next actions. A project serves at most one goal, the one it serves most; tasks belong to a goal through their project.",
         "Goals do not change what Now picks. You act on them in the reviews, where you set project shares, order the week with FVP, and activate or park projects.",
       ]),
@@ -325,7 +325,7 @@ extension HelpTopic {
         "Four rituals keep the system trusted. Their times are in Settings › General. When one is due, a banner shows in the menu with **Start** and **Skip**. It goes away when you finish or skip the ritual, or by itself after 4 hours (daily planning and shutdown), 2 days (Weekly Review) or 2 weeks (Annual Review). You can open any ritual at any time from the main window's **Rituals** tab."
       ),
       .text(
-        "task-priority sends no notifications itself. **Create ritual reminders** in Settings › General adds a Rituals list to Reminders with one repeating reminder per daily or weekly ritual (the Annual Review has none yet); finishing or skipping a ritual completes that day's reminder."
+        "Tsunneko sends no notifications itself. **Create ritual reminders** in Settings › General adds a Rituals list to Reminders with one repeating reminder per daily or weekly ritual (the Annual Review has none yet); finishing or skipping a ritual completes that day's reminder."
       ),
       .heading("Daily planning"),
       .bullets([
@@ -394,11 +394,11 @@ extension HelpTopic {
   static let data = HelpTopic(
     id: .data, title: "Reminders and Calendar", symbol: "externaldrive",
     blocks: [
-      .heading("What task-priority changes"),
+      .heading("What Tsunneko changes"),
       .bullets([
-        "**Calendar: nothing.** It only reads events. Done, skip and event classifications are stored in task-priority.",
-        "**Reminders**: it creates reminders when you clarify, in lists of its own: one per area and project you use, plus Waiting For and Someday / Maybe, all named “… · task-priority” and created the first time they are needed, and Rituals when you ask for it. It moves reminders only between its own lists, and completes them. It never deletes a reminder.",
-        "**Your lists stay yours.** Giving a list a role means task-priority reads its reminders; it never moves them out or adds new ones to it. Lists task-priority made before 8 December 2026 count as yours.",
+        "**Calendar: nothing.** It only reads events. Done, skip and event classifications are stored in Tsunneko.",
+        "**Reminders**: it creates reminders when you clarify, in lists of its own: one per area and project you use, plus Waiting For and Someday / Maybe, all named “… · Tsunneko” and created the first time they are needed, and Rituals when you ask for it. Lists it made when it was still called task-priority keep their “… · task-priority” names and work the same. It moves reminders only between its own lists, and completes them. It never deletes a reminder.",
+        "**Your lists stay yours.** Giving a list a role means Tsunneko reads its reminders; it never moves them out or adds new ones to it. Lists Tsunneko made before 8 December 2026 count as yours.",
         "Everything else lives in a database in `~/Library/Application Support/TaskPriority/`.",
       ]),
       .heading("Changes made in Reminders"),
@@ -406,21 +406,21 @@ extension HelpTopic {
         "Only lists with a role are read. Other lists are left alone.",
         "New reminders in those lists arrive in the inbox. Edits and completions are picked up.",
         "A date set on a reminder in Reminders is read as “available from”: with a time it becomes the task's time, without one its Not before date. It never becomes a deadline; real deadlines come only from `due` when you capture or **Real deadline (rare)** when you clarify.",
-        "A repeating reminder is a routine: it is hidden until its date, then competes like any task. **Done** completes it, Reminders moves it to its next date, and the next sync hides it again until then. The repeat itself is set in Reminders. Completing it in Reminders instead counts as done in task-priority too. **Drop** on a routine asks: **Skip this time** completes this occurrence and it comes back on its next date; **Stop repeating** removes the repeat in Reminders and completes the reminder, without deleting it.",
-        "Moving a reminder into another list with a role applies that role: a project or area list sets its project or area, a Someday / Maybe or Waiting For list its status. A reminder that stays in its list keeps what you set in task-priority.",
-        "A reminder deleted or moved to a list without a role is not deleted in task-priority: it is hidden and listed in the Weekly Review, where you can drop it.",
+        "A repeating reminder is a routine: it is hidden until its date, then competes like any task. **Done** completes it, Reminders moves it to its next date, and the next sync hides it again until then. The repeat itself is set in Reminders. Completing it in Reminders instead counts as done in Tsunneko too. **Drop** on a routine asks: **Skip this time** completes this occurrence and it comes back on its next date; **Stop repeating** removes the repeat in Reminders and completes the reminder, without deleting it.",
+        "Moving a reminder into another list with a role applies that role: a project or area list sets its project or area, a Someday / Maybe or Waiting For list its status. A reminder that stays in its list keeps what you set in Tsunneko.",
+        "A reminder deleted or moved to a list without a role is not deleted in Tsunneko: it is hidden and listed in the Weekly Review, where you can drop it.",
       ]),
       .heading("Lists with nothing left to do"),
       .text(
-        "Every 15 days task-priority looks for your own lists that have no open reminders (its own lists and Rituals are skipped). It shows a notice, and lists them in Settings › Lists with their completed reminders. **Keep** stops it asking about that list. **Delete empty list…** appears only for a list with no reminders at all, and asks first. A list with completed reminders is never deleted by task-priority. Turn the check off with **Check for unused lists every 15 days**; **Check now** runs it at once."
+        "Every 15 days Tsunneko looks for your own lists that have no open reminders (its own lists and Rituals are skipped). It shows a notice, and lists them in Settings › Lists with their completed reminders. **Keep** stops it asking about that list. **Delete empty list…** appears only for a list with no reminders at all, and asks first. A list with completed reminders is never deleted by Tsunneko. Turn the check off with **Check for unused lists every 15 days**; **Check now** runs it at once."
       ),
-      .heading("Leaving task-priority"),
+      .heading("Leaving Tsunneko"),
       .text(
-        "Quit the app and remove it. To clean up Reminders, delete or rename its “… · task-priority” lists yourself; your own lists need nothing. What that loses:"
+        "Quit the app and remove it. To clean up Reminders, delete or rename its “… · Tsunneko” lists (and older “… · task-priority” ones) yourself; your own lists need nothing. What that loses:"
       ),
       .bullets([
         "**Reminders in its lists, open and completed.** Deleting a list in Reminders deletes everything in it, including completed reminders that show past work. Rename a list instead to keep them.",
-        "**What only task-priority knew**, kept in its database: areas, projects and their shares, estimates, Not before dates, snoozes, waiting-for details, the plan order, calendar classifications and done or skipped marks.",
+        "**What only Tsunneko knew**, kept in its database: areas, projects and their shares, estimates, Not before dates, snoozes, waiting-for details, the plan order, calendar classifications and done or skipped marks.",
         "**History**: time logged, swaps and the ritual log.",
         "**List roles**: which list stood for which area or project is not stored in Reminders.",
       ]),
@@ -429,7 +429,7 @@ extension HelpTopic {
       ),
       .heading("Snapshots"),
       .text(
-        "Before the first sync and before setup applies its changes, task-priority saves a JSON snapshot of every reminder; the last 10 are kept. Settings › Snapshots › **Restore missing…** recreates reminders deleted since a snapshot, without touching existing ones, and shows what it restored. Repeating reminders come back with their repeat rule; the summary lists any whose rule couldn't be read or that have no due date, which come back without it."
+        "Before the first sync and before setup applies its changes, Tsunneko saves a JSON snapshot of every reminder; the last 10 are kept. Settings › Snapshots › **Restore missing…** recreates reminders deleted since a snapshot, without touching existing ones, and shows what it restored. Repeating reminders come back with their repeat rule; the summary lists any whose rule couldn't be read or that have no due date, which come back without it."
       ),
     ])
 
@@ -451,7 +451,7 @@ extension HelpTopic {
         "The app includes `tp-mcp`, an MCP server for Codex and the ChatGPT desktop app, with the tools capture, now, today, complete, snooze, status, list, clarify and goals. **goals** is read-only: it gives each goal with its horizon, why it matters, the projects serving it, this week's hours and the latest check-in. It has no bulk or destructive tools. It talks to the running app, and starts it if needed."
       ),
       .text(
-        "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in task-priority?”."
+        "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in Tsunneko?”."
       ),
     ])
 }
@@ -468,11 +468,11 @@ extension HelpTopic {
       ),
       .term(
         "Project",
-        "Something you want done that takes more than one action. It belongs to an area, gets its own task-priority list in Reminders for new tasks, can read from one of your lists, has a share of the area's weekly hours, a status (Active, Someday or Done), and may serve one goal."
+        "Something you want done that takes more than one action. It belongs to an area, gets its own Tsunneko list in Reminders for new tasks, can read from one of your lists, has a share of the area's weekly hours, a status (Active, Someday or Done), and may serve one goal."
       ),
       .term(
         "Goal",
-        "An outcome you have committed to, with a Done when, a reason, an area and a horizon. Projects serve it. Active, Achieved or Dropped; no someday state. Kept only in task-priority."
+        "An outcome you have committed to, with a Done when, a reason, an area and a horizon. Projects serve it. Active, Achieved or Dropped; no someday state. Kept only in Tsunneko."
       ),
       .term(
         "Main window",
@@ -492,11 +492,11 @@ extension HelpTopic {
       ),
       .term(
         "Single action",
-        "A next action that belongs to an area but no project. New ones go into the area's own task-priority list."
+        "A next action that belongs to an area but no project. New ones go into the area's own Tsunneko list."
       ),
       .term(
         "Inbox",
-        "Where everything you capture waits until you clarify it. It is kept only in task-priority, not in Reminders."
+        "Where everything you capture waits until you clarify it. It is kept only in Tsunneko, not in Reminders."
       ),
       .term(
         "Capture", "Writing something down quickly so it leaves your head. It goes to the inbox."),
@@ -510,11 +510,11 @@ extension HelpTopic {
       ),
       .term(
         "Waiting For",
-        "Something someone else has to do before you can go on. New ones go into task-priority's Waiting For list; task-priority keeps who you are waiting for."
+        "Something someone else has to do before you can go on. New ones go into Tsunneko's Waiting For list; Tsunneko keeps who you are waiting for."
       ),
       .term(
         "Someday / Maybe",
-        "Ideas you might do later. New ones go into task-priority's Someday / Maybe list; they are looked at in the Weekly Review. Someday projects are projects with that status."
+        "Ideas you might do later. New ones go into Tsunneko's Someday / Maybe list; they are looked at in the Weekly Review. Someday projects are projects with that status."
       ),
       .term(
         "Drop",
@@ -566,7 +566,7 @@ extension HelpTopic {
       ),
       .term(
         "Event classification",
-        "What a repeating or all-day event is: time off / holiday, birthday, anniversary, busy, info only or ignore. Stored only in task-priority; set during setup."
+        "What a repeating or all-day event is: time off / holiday, birthday, anniversary, busy, info only or ignore. Stored only in Tsunneko; set during setup."
       ),
       .term(
         "Day off",
@@ -616,11 +616,11 @@ extension HelpTopic {
       ),
       .term(
         "List role",
-        "What one of your Reminders lists is for task-priority: an area, a project, Someday / Maybe, Someday projects, Waiting For or Rituals. task-priority reads lists with a role and ignores the rest; it never adds new tasks to them."
+        "What one of your Reminders lists is for Tsunneko: an area, a project, Someday / Maybe, Someday projects, Waiting For or Rituals. Tsunneko reads lists with a role and ignores the rest; it never adds new tasks to them."
       ),
       .term(
-        "task-priority list",
-        "A Reminders list task-priority created for new tasks, named “… · task-priority”: one per area and project you use, plus Waiting For and Someday / Maybe."
+        "Tsunneko list",
+        "A Reminders list Tsunneko created for new tasks, named “… · Tsunneko” (“… · task-priority” if made before the app was renamed): one per area and project you use, plus Waiting For and Someday / Maybe."
       ),
       .term(
         "Unused list",

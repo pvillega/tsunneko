@@ -1,4 +1,4 @@
-// tp-mcp: a stdio MCP server for task-priority (M9). It never opens Reminders or SQLite
+// tp-mcp: a stdio MCP server for Tsunneko (M9). It never opens Reminders or SQLite
 // (R2-Q10): every tool call goes to the running app over its local socket (D3), and the app is
 // launched first when the socket is missing.
 import Foundation
@@ -30,7 +30,7 @@ let tools = [
   Tool(
     name: "capture",
     description: """
-      Adds items to the task-priority inbox, one per line. Understands dates and times \
+      Adds items to the Tsunneko inbox, one per line. Understands dates and times \
       ("tomorrow", "friday at 9:30", "due 2026-12-20"), #project and @area. Items stay in the \
       inbox until clarified.
       """,
@@ -208,7 +208,7 @@ func launchApp() throws {
     open.waitUntilExit()
     guard open.terminationStatus == 0 else {
       throw IPCError.badMessage(
-        "Could not launch task-priority (open exited \(open.terminationStatus)).")
+        "Could not launch Tsunneko (open exited \(open.terminationStatus)).")
     }
   #else
     throw IPCError.notRunning(client.path)
@@ -240,14 +240,14 @@ func render(_ response: IPCResponse) -> CallTool.Result {
 
 // Codex reads the first 512 characters of these as server-wide guidance.
 let instructions = """
-  task-priority is the owner's GTD app. For "what should I do now?" call `now` once and answer \
+  Tsunneko is the owner's GTD app. For "what should I do now?" call `now` once and answer \
   from its result; for today's plan call `today`. Every tool talks to the running app; never run \
   tp-mcp from a shell. Capture new items with `capture`; use `list` before `clarify`, \
   `complete`, `snooze` or `status` when you need a task id. `goals` lists what the work is for.
   """
 
 let server = Server(
-  name: "task-priority", version: "0.1.0", instructions: instructions,
+  name: "Tsunneko", version: "0.1.0", instructions: instructions,
   capabilities: .init(tools: .init(listChanged: false)))
 await server.withMethodHandler(ListTools.self) { _ in .init(tools: tools) }
 await server.withMethodHandler(CallTool.self) { params in

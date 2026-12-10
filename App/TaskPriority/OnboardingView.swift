@@ -49,11 +49,11 @@ struct OnboardingView: View {
       if showsOverview {
         HStack(spacing: 14) {
           SymbolTile(systemName: "sparkles", color: .blue, size: 46)
-          Text("Set up task-priority").font(.largeTitle.weight(.bold))
+          Text("Set up Tsunneko").font(.largeTitle.weight(.bold))
         }
       } else {
         StepHeader(
-          title: "Set up task-priority", systemImage: "sparkles",
+          title: "Set up Tsunneko", systemImage: "sparkles",
           step: steps.firstIndex(of: step) ?? 0, count: steps.count, stepTitle: step.title)
       }
       VStack(alignment: .leading, spacing: 12) {

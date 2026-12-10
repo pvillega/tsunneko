@@ -72,7 +72,7 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     #expect(clarified.status == .next && clarified.areaId == work.id)
     let reminderID = try #require(clarified.reminderID)
     let listID = reminders.items[reminderID]!.listID
-    #expect(reminders.lists[listID] == "Alpha · task-priority")
+    #expect(reminders.lists[listID] == "Alpha · Tsunneko")
     #expect(try service.store.appLists().map(\.listID) == [listID])
 
     // Re-clarifying updates the same reminder instead of adding one.
@@ -88,7 +88,7 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
         title: "Invoice from Bob", outcome: .waiting(who: "Bob", followUp: nil),
         projectID: alpha.id), now: now)
     let reminder = reminders.items[clarified.reminderID!]!
-    #expect(reminders.lists[reminder.listID] == "Waiting For · task-priority")
+    #expect(reminders.lists[reminder.listID] == "Waiting For · Tsunneko")
     #expect(reminder.notes == "Project: Alpha")
     #expect(clarified.waitingFor == "Bob")
   }
@@ -110,7 +110,7 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     // Back to next: un-completed, in the area's own list.
     let revived = try service.setStatus(item.id, .next, now: now)
     let reminder = reminders.items[revived.reminderID!]!
-    #expect(!reminder.completed && reminders.lists[reminder.listID] == "Work · task-priority")
+    #expect(!reminder.completed && reminders.lists[reminder.listID] == "Work · Tsunneko")
   }
 
   @Test func completeAndSnoozeFeedHistoryAndTheEngine() throws {
@@ -150,7 +150,7 @@ extension TaskServiceTests {
     let created = try service.clarify(
       item.id, Clarification(title: "New task", outcome: .next, projectID: alpha.id), now: now)
     let appList = try #require(reminders.items[created.reminderID!]?.listID)
-    #expect(appList != "L-owner" && reminders.lists[appList] == "Alpha · task-priority")
+    #expect(appList != "L-owner" && reminders.lists[appList] == "Alpha · Tsunneko")
 
     // Clarifying the imported reminder edits it but leaves it in the owner's list, and changing
     // its status keeps it there too.
@@ -166,7 +166,7 @@ extension TaskServiceTests {
     // A reminder in an app list moves between app lists, and back.
     _ = try service.setStatus(created.id, .waiting, now: now)
     let waiting = try #require(reminders.items[created.reminderID!]?.listID)
-    #expect(reminders.lists[waiting] == "Waiting For · task-priority")
+    #expect(reminders.lists[waiting] == "Waiting For · Tsunneko")
     _ = try service.setStatus(created.id, .next, now: now)
     #expect(reminders.items[created.reminderID!]?.listID == appList)
     #expect(try service.store.task(id: created.id)?.listID == appList)

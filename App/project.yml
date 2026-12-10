@@ -41,10 +41,14 @@ targets:
       path: TaskPriority/Info.plist
       properties:
         LSUIElement: true
-        NSRemindersFullAccessUsageDescription: task-priority keeps your tasks in Reminders and picks the next one.
-        NSLocationWhenInUseUsageDescription: task-priority estimates travel time to events that have a location, with Apple Maps.
-        NSLocationUsageDescription: task-priority estimates travel time to events that have a location, with Apple Maps.
-        NSCalendarsFullAccessUsageDescription: task-priority reads your calendar to work around fixed commitments. It never changes events.
+        # The app is called Tsunneko; target, bundle id and data folders keep the old
+        # TaskPriority name so Calendar/Reminders permission and existing data survive.
+        CFBundleName: Tsunneko
+        CFBundleDisplayName: Tsunneko
+        NSRemindersFullAccessUsageDescription: Tsunneko keeps your tasks in Reminders and picks the next one.
+        NSLocationWhenInUseUsageDescription: Tsunneko estimates travel time to events that have a location, with Apple Maps.
+        NSLocationUsageDescription: Tsunneko estimates travel time to events that have a location, with Apple Maps.
+        NSCalendarsFullAccessUsageDescription: Tsunneko reads your calendar to work around fixed commitments. It never changes events.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority
