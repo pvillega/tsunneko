@@ -62,9 +62,17 @@ final class AppModel {
     sync.onSync = { [weak self] report in
       Task { @MainActor in self?.didSync(report) }
     }
-    clockTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
+    // Ticks on each whole minute, as the panel's TimelineView does, so the menu bar and the panel
+    // change their countdowns together. Repeats stay aligned to the first fire date.
+    let nextMinute = Calendar.current.nextDate(
+      after: Date(), matching: DateComponents(second: 0), matchingPolicy: .nextTime)!
+    let timer = Timer(fire: nextMinute, interval: 60, repeats: true) { [weak self] _ in
       Task { @MainActor in self?.clock = Date() }
     }
+    timer.tolerance = 0.1
+    // .common keeps it ticking while the menu-bar panel is open.
+    RunLoop.main.add(timer, forMode: .common)
+    clockTimer = timer
     // Sync runs from launch, not only once the menu has been opened.
     Task { await self.start() }
   }
