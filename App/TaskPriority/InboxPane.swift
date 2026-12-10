@@ -12,7 +12,7 @@ struct InboxPane: View {
     if let id = clarifying, let record = items.first(where: { $0.id == id }) {
       ClarifyForm(model: model, record: record) { clarifying = nil }
     } else if items.isEmpty {
-      Text("Inbox zero.").foregroundStyle(.secondary)
+      Text("Inbox zero.").foregroundStyle(.secondaryText)
     } else {
       VStack(alignment: .leading, spacing: 8) {
         VStack(alignment: .leading, spacing: 0) {
@@ -70,7 +70,7 @@ struct DuplicateGroups: View {
           systemImage: "square.on.square"
         )
         .font(.caption.weight(.semibold))
-        .foregroundStyle(groups.isEmpty ? Color.secondary : .orange)
+        .foregroundStyle(groups.isEmpty ? AnyShapeStyle(.secondaryText) : AnyShapeStyle(.orange))
         ForEach(groups, id: \.self) { group in
           HStack(alignment: .top) {
             VStack(alignment: .leading) {
@@ -127,7 +127,7 @@ struct ClarifyForm: View {
         SymbolTile(systemName: "tray.and.arrow.down.fill", color: .blue, size: 24)
         VStack(alignment: .leading, spacing: 1) {
           Text("Clarify").font(.headline)
-          Text(record.title).font(.callout).foregroundStyle(.secondary).lineLimit(2)
+          Text(record.title).font(.callout).foregroundStyle(.secondaryText).lineLimit(2)
         }
       }
       TextField("Next action, verb first (\"Email Ana the draft\")", text: $title)
@@ -168,19 +168,19 @@ struct ClarifyForm: View {
         TextField("Estimate in minutes: min-likely-max, e.g. 15-30-60", text: $estimate)
           .textFieldStyle(.roundedBorder)
         if !estimateNote.isEmpty {
-          Text(estimateNote).font(.caption).foregroundStyle(.secondary)
+          Text(estimateNote).font(.caption).foregroundStyle(.secondaryText)
         }
         // Secondary on purpose: a date on a reminder means "not before"; real deadlines are rare.
         Toggle("Real deadline (rare)", isOn: $hasDeadline)
           .controlSize(.small)
-          .foregroundStyle(.secondary)
+          .foregroundStyle(.secondaryText)
         if hasDeadline {
           DatePicker("", selection: $deadline, displayedComponents: .date)
             .labelsHidden()
             .controlSize(.small)
           Text("Only for a date it truly must be done by.")
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.secondaryText)
         }
       }
       HStack {

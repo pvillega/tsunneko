@@ -52,7 +52,7 @@ struct FVPChooser: View {
         Text("Do you want to do this more than the marked one?").font(.headline)
         HStack(spacing: 10) {
           Image(systemName: "bookmark.fill").foregroundStyle(.orange)
-          Text("Marked").foregroundStyle(.secondary)
+          Text("Marked").foregroundStyle(.secondaryText)
           Text(title(question.benchmark)).fontWeight(.semibold).lineLimit(1)
         }
         .padding(10)
@@ -118,12 +118,12 @@ struct FVPChooser: View {
     VStack(alignment: .leading, spacing: 6) {
       HStack(alignment: .firstTextBaseline) {
         Text("Order · \(ordered.count) of \(items.count)")
-          .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+          .font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
         Spacer()
         Text(compactDuration(total)).font(.number(15))
         if let freeMinutes {
           Text("of \(compactDuration(freeMinutes))").font(.number(12, weight: .semibold))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.secondaryText)
         }
       }
       if let freeMinutes, freeMinutes > 0 {
@@ -209,7 +209,7 @@ struct DailyPlanningView: View {
             CommitmentRow(model: model, commitment: item, now: now).padding(.horizontal, -10)
           }
           if today?.commitments.isEmpty ?? true {
-            Text("Nothing fixed today.").foregroundStyle(.secondary)
+            Text("Nothing fixed today.").foregroundStyle(.secondaryText)
           }
         }
         RitualSection("Order today's tasks", systemImage: "list.number") {
@@ -223,7 +223,7 @@ struct DailyPlanningView: View {
                 ? "No tasks are available today."
                 : ordered ? "Saved. The Now view follows this order." : "Only one task today:"
             )
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.secondaryText)
             if records.count == 1 { taskRow(records[0]) }
           } else {
             Text(
@@ -233,7 +233,7 @@ struct DailyPlanningView: View {
               than the marked one. Your answers become today's order.
               """
             )
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
             ForEach(records, id: \.id) { taskRow($0) }
           }
@@ -263,7 +263,7 @@ struct DailyPlanningView: View {
       Spacer()
       if let likely = record.estimateLikely {
         Text(compactDuration(likely)).font(.number(11.5, weight: .semibold))
-          .foregroundStyle(.secondary)
+          .foregroundStyle(.secondaryText)
       }
     }
     .font(.callout)
@@ -285,7 +285,7 @@ struct ShutdownView: View {
             TaskIcon(systemName: "checkmark.circle.fill", color: .green)
           }
         }
-        if done.isEmpty { Text("Nothing marked done today.").foregroundStyle(.secondary) }
+        if done.isEmpty { Text("Nothing marked done today.").foregroundStyle(.secondaryText) }
       }
       RitualSection(
         "Anything still on your mind? One per line goes to the inbox.", systemImage: "tray"
@@ -293,7 +293,7 @@ struct ShutdownView: View {
         TextEditor(text: $looseEnds).font(.body).scrollContentBackground(.hidden).frame(height: 90)
       }
       RitualSection("Waiting for", systemImage: "hourglass") {
-        if model.waitingFor.isEmpty { Text("Nothing.").foregroundStyle(.secondary) }
+        if model.waitingFor.isEmpty { Text("Nothing.").foregroundStyle(.secondaryText) }
         ForEach(model.waitingFor, id: \.id) { item in
           RitualRow(title: Text(item.title), detail: item.waitingFor.map { Text($0) }) {
             TaskIcon(systemName: "hourglass", color: .green)
@@ -392,7 +392,7 @@ struct RitualRow<Leading: View, Trailing: View>: View {
       VStack(alignment: .leading, spacing: onPage ? 2 : 1) {
         title.lineLimit(2)
         if let detail {
-          detail.font(onPage ? .callout : .caption).foregroundStyle(.secondary).lineLimit(2)
+          detail.font(onPage ? .callout : .caption).foregroundStyle(.secondaryText).lineLimit(2)
         }
       }
       Spacer(minLength: 8)
@@ -444,7 +444,7 @@ struct PlanRow: View {
       Spacer()
       if let minutes {
         Text(compactDuration(minutes)).font(.number(11.5, weight: .semibold))
-          .foregroundStyle(.secondary)
+          .foregroundStyle(.secondaryText)
       }
     }
   }

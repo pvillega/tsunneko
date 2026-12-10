@@ -27,7 +27,7 @@ struct CaptureField: View {
       if !previews.isEmpty {
         VStack(alignment: .leading, spacing: 2) {
           ForEach(Array(previews.enumerated()), id: \.offset) { _, parse in
-            Text(describe(parse)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            Text(describe(parse)).font(.caption).foregroundStyle(.secondaryText).lineLimit(1)
               .padding(.leading, 12)
           }
         }

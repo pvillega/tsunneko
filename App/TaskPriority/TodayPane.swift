@@ -46,7 +46,7 @@ struct TodayPane: View {
               .group()
             }
             if today.commitments.isEmpty && today.groups.isEmpty {
-              Text("Nothing planned for today.").foregroundStyle(.secondary)
+              Text("Nothing planned for today.").foregroundStyle(.secondaryText)
             }
           }
         }
@@ -78,10 +78,10 @@ struct TodayStats: View {
       VStack(alignment: .leading, spacing: 2) {
         HStack(alignment: .firstTextBaseline, spacing: 1) {
           Text("\(Int((load * 100).rounded()))").font(.number(22))
-          Text("%").font(.number(12, weight: .semibold)).foregroundStyle(.secondary)
+          Text("%").font(.number(12, weight: .semibold)).foregroundStyle(.secondaryText)
         }
         .foregroundStyle(loadColor)
-        Text("planned load").font(.caption).foregroundStyle(.secondary)
+        Text("planned load").font(.caption).foregroundStyle(.secondaryText)
         ProgressView(value: min(load, 1)).tint(loadColor).controlSize(.small)
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -95,9 +95,10 @@ struct TodayStats: View {
     VStack(alignment: .leading, spacing: 2) {
       HStack(alignment: .firstTextBaseline, spacing: 1) {
         Text(value.dropLast()).font(.number(22))
-        Text(String(value.last!)).font(.number(12, weight: .semibold)).foregroundStyle(.secondary)
+        Text(String(value.last!)).font(.number(12, weight: .semibold)).foregroundStyle(
+          .secondaryText)
       }
-      Text(label).font(.caption).foregroundStyle(.secondary)
+      Text(label).font(.caption).foregroundStyle(.secondaryText)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .padding(.horizontal, 10).padding(.vertical, 8)
@@ -115,7 +116,8 @@ struct ShareStatus: View {
         Text("on share").foregroundStyle(.green)
       } else {
         Text("−\(behind / 60):\(String(format: "%02d", behind % 60)) behind")
-          .foregroundStyle(group.isStarving ? .orange : .secondary)
+          .foregroundStyle(
+            group.isStarving ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondaryText))
       }
     } else if group.isStarving {
       Text("behind").foregroundStyle(.orange)
@@ -129,12 +131,12 @@ struct TaskRow: View {
 
   var body: some View {
     HStack(spacing: 8) {
-      Image(systemName: "circle").font(.system(size: 14)).foregroundStyle(.tertiary)
+      Image(systemName: "circle").font(.system(size: 14)).foregroundStyle(.tertiaryText)
       Text(task.title).lineLimit(1)
       Spacer()
       if let estimate = task.estimate {
         Text(compactDuration(estimate.likely))
-          .font(.number(11.5, weight: .semibold)).foregroundStyle(.secondary)
+          .font(.number(11.5, weight: .semibold)).foregroundStyle(.secondaryText)
       }
       Button("Done") { model.guideCompleted(task.id) }
         .capsuleButton().buttonBorderShape(.capsule).controlSize(.mini)
@@ -153,7 +155,7 @@ struct CommitmentRow: View {
   var body: some View {
     HStack(spacing: 8) {
       Text(start.formatted(date: .omitted, time: .shortened))
-        .font(.number(11.5, weight: .semibold)).foregroundStyle(.secondary)
+        .font(.number(11.5, weight: .semibold)).foregroundStyle(.secondaryText)
         .lineLimit(1).fixedSize()
         .frame(minWidth: 42, alignment: .leading)
       RoundedRectangle(cornerRadius: 1.5).fill(isNext ? Color.orange : .orange.opacity(0.45))
@@ -170,7 +172,7 @@ struct CommitmentRow: View {
             date: .omitted, time: .shortened),
           systemImage: "car.fill"
         )
-        .font(.number(11.5, weight: .semibold)).foregroundStyle(.secondary)
+        .font(.number(11.5, weight: .semibold)).foregroundStyle(.secondaryText)
       }
       Group {
         switch commitment {

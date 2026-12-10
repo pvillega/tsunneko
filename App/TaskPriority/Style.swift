@@ -45,6 +45,27 @@ extension EnvironmentValues {
   @Entry var onGlass = false
 }
 
+/// Secondary and tertiary text. The system greys wash out on mid-tone Liquid Glass, so the
+/// menu-bar panel draws them brighter; everywhere else they are the system styles.
+struct PanelGrey: ShapeStyle {
+  let tertiary: Bool
+
+  func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
+    guard environment.onGlass else {
+      return tertiary ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.secondary)
+    }
+    // Fixed greys: glass remaps the system's dynamic label colours, whatever their opacity.
+    let dark = environment.colorScheme == .dark
+    let white: Double = tertiary ? (dark ? 0.72 : 0.42) : (dark ? 0.86 : 0.3)
+    return AnyShapeStyle(Color(white: white))
+  }
+}
+
+extension ShapeStyle where Self == PanelGrey {
+  static var secondaryText: PanelGrey { PanelGrey(tertiary: false) }
+  static var tertiaryText: PanelGrey { PanelGrey(tertiary: true) }
+}
+
 extension View {
   /// A raised card. The tint washes in from the top-right corner.
   func card(tint: Color = .accentColor, radius: CGFloat = 16) -> some View {
@@ -73,7 +94,7 @@ extension View {
 
   /// Helper text under a section header or in a row: readable size, secondary colour.
   func helperText() -> some View {
-    font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+    font(.callout).foregroundStyle(.secondaryText).fixedSize(horizontal: false, vertical: true)
   }
 }
 
@@ -185,7 +206,7 @@ struct StepHeader: View {
       VStack(alignment: .leading, spacing: 2) {
         Text(title).font(.largeTitle.weight(.bold))
         Text("Step \(step + 1) of \(count): \(stepTitle)")
-          .font(.title3.weight(.medium)).foregroundStyle(.secondary)
+          .font(.title3.weight(.medium)).foregroundStyle(.secondaryText)
       }
       Spacer()
       HStack(spacing: 5) {
@@ -215,12 +236,12 @@ struct GroupHeader<Trailing: View>: View {
         Image(systemName: systemImage)
           .foregroundStyle(onPage && tint == .secondary ? Color.accentColor : tint)
       }
-      Text(title).foregroundStyle(onPage ? .primary : .secondary)
+      Text(title).foregroundStyle(onPage ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondaryText))
       Spacer()
-      trailing.foregroundStyle(.secondary)
+      trailing.foregroundStyle(.secondaryText)
     }
     .font(onPage ? .title3.weight(.semibold) : .caption.weight(.semibold))
-    .foregroundStyle(.secondary)
+    .foregroundStyle(.secondaryText)
     .padding(.horizontal, onPage ? 4 : 10)
   }
 }
@@ -276,7 +297,7 @@ struct DayStrip: View {
             Text(hour.formatted(.dateTime.hour()))
           }
         }
-        .font(.number(10, weight: .semibold)).foregroundStyle(.tertiary)
+        .font(.number(10, weight: .semibold)).foregroundStyle(.tertiaryText)
       }
       GeometryReader { geo in
         let width = geo.size.width
@@ -383,7 +404,7 @@ struct FitBar: View {
         }
       }
       .font(.number(11, weight: .semibold))
-      .foregroundStyle(.secondary)
+      .foregroundStyle(.secondaryText)
     }
     .accessibilityElement(children: .combine)
   }

@@ -27,7 +27,7 @@ struct NowPane: View {
           if let waiting = view.waiting.first { WaitingLine(model: model, project: waiting) }
         }
       } else {
-        Text("Nothing to show yet.").foregroundStyle(.secondary)
+        Text("Nothing to show yet.").foregroundStyle(.secondaryText)
       }
     }
   }
@@ -55,7 +55,7 @@ struct DecisionCard: View {
         Label("Nothing to do right now", systemImage: "cup.and.saucer.fill")
           .font(.title3.weight(.semibold))
         Text("No next action is available. Clarify the inbox or enjoy the break.")
-          .font(.callout).foregroundStyle(.secondary)
+          .font(.callout).foregroundStyle(.secondaryText)
           .fixedSize(horizontal: false, vertical: true)
       }
       .card()
@@ -87,7 +87,7 @@ struct TaskCard: View {
         if let free {
           HStack(alignment: .firstTextBaseline, spacing: 3) {
             Text("\(free)").font(.number(15))
-            Text("min free").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Text("min free").font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
           }
         }
       }
@@ -99,7 +99,7 @@ struct TaskCard: View {
         Chip(text: why, systemImage: nil, tint: .secondary)
       }
       if let resume = record?.resumeNote {
-        Label(resume, systemImage: "bookmark.fill").font(.caption).foregroundStyle(.secondary)
+        Label(resume, systemImage: "bookmark.fill").font(.caption).foregroundStyle(.secondaryText)
       }
       if let estimate = pick.task.estimate {
         FitBar(
@@ -183,7 +183,7 @@ struct Chip: View {
       Text(text).lineLimit(1)
     }
     .font(.caption.weight(.medium))
-    .foregroundStyle(tint)
+    .foregroundStyle(tint == .secondary ? AnyShapeStyle(.secondaryText) : AnyShapeStyle(tint))
     .padding(.horizontal, 8)
     .frame(height: 22)
     .background(tint.opacity(0.12), in: Capsule())
@@ -196,7 +196,7 @@ struct SnoozePopover: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text("Where were you? (optional)").font(.caption).foregroundStyle(.secondary)
+      Text("Where were you? (optional)").font(.caption).foregroundStyle(.secondaryText)
       TextField("Ready-to-resume note", text: $note).frame(width: 220)
         .textFieldStyle(.roundedBorder)
       ForEach(SnoozePreset.allCases, id: \.self) { preset in
@@ -236,7 +236,7 @@ struct CommitmentCard: View {
       }
       Text(commitment.title).font(.title2.weight(.semibold))
         .fixedSize(horizontal: false, vertical: true)
-      Text(detail).font(.callout).foregroundStyle(.secondary)
+      Text(detail).font(.callout).foregroundStyle(.secondaryText)
       if case .event(let event) = commitment, let travel = event.travelMinutes, start > now {
         LeaveSteps(
           leaveBy: start.addingTimeInterval(-Double(travel) * 60), travelMinutes: travel,
@@ -293,7 +293,7 @@ struct NextCommitmentRow: View {
         Text(
           "\(block.start.formatted(date: .omitted, time: .shortened))–\(block.end.formatted(date: .omitted, time: .shortened))"
         )
-        .font(.number(11, weight: .semibold)).foregroundStyle(.secondary)
+        .font(.number(11, weight: .semibold)).foregroundStyle(.secondaryText)
       }
       Spacer()
       // Counts to when to leave, as the menu-bar countdown does.
@@ -323,7 +323,7 @@ struct HeadsUpCard: View {
             .rotationEffect(.degrees(-90))
           VStack(spacing: -2) {
             Text("\(minutes)").font(.number(20))
-            Text("min").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+            Text("min").font(.caption2.weight(.semibold)).foregroundStyle(.secondaryText)
           }
         }
         .frame(width: 54, height: 54)
@@ -340,7 +340,7 @@ struct HeadsUpCard: View {
           Text(
             "\(block.start.formatted(date: .omitted, time: .shortened))–\(block.end.formatted(date: .omitted, time: .shortened))"
           )
-          .font(.number(11, weight: .semibold)).foregroundStyle(.secondary)
+          .font(.number(11, weight: .semibold)).foregroundStyle(.secondaryText)
         }
         Spacer(minLength: 0)
       }
@@ -373,7 +373,7 @@ struct LeaveSteps: View {
   func tile(_ value: Text, _ caption: LocalizedStringKey, highlighted: Bool) -> some View {
     VStack(spacing: 1) {
       value.font(.number(13))
-      Text(caption).font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
+      Text(caption).font(.caption2.weight(.semibold)).foregroundStyle(.secondaryText)
     }
     .frame(maxWidth: .infinity).padding(.vertical, 6)
     .background(
@@ -429,7 +429,7 @@ struct MissedRow: View {
     HStack(spacing: 8) {
       Text(task.title).lineLimit(1)
       Text(task.time?.formatted(date: .abbreviated, time: .shortened) ?? "")
-        .font(.caption).foregroundStyle(.secondary)
+        .font(.caption).foregroundStyle(.secondaryText)
       Spacer()
       Button("Done") { model.guideCompleted(task.id) }
       Button("Drop") { model.drop(task.id) }
@@ -450,7 +450,7 @@ struct WaitingLine: View {
       VStack(alignment: .leading, spacing: 1) {
         Text(project.name).fontWeight(.semibold).lineLimit(2)
           .fixedSize(horizontal: false, vertical: true)
-        Text("Behind its share this week").font(.caption).foregroundStyle(.secondary)
+        Text("Behind its share this week").font(.caption).foregroundStyle(.secondaryText)
       }
       Spacer()
       Button("Swap to this project") { model.swap(to: project.id) }

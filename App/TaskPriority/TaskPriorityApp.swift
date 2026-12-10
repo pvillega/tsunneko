@@ -129,7 +129,7 @@ struct MenuContent: View {
         Text(error).font(.caption).foregroundStyle(.red).lineLimit(3)
       }
       HStack(spacing: 4) {
-        Text(model.lastSyncSummary).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+        Text(model.lastSyncSummary).font(.caption2).foregroundStyle(.secondaryText).lineLimit(1)
         Spacer()
         // The panel's controls share one glass capsule, like a toolbar group.
         HStack(spacing: 2) {
@@ -178,7 +178,7 @@ struct MenuContent: View {
         .padding(.horizontal, 4).padding(.vertical, 2)
         .glassEffect(.regular.interactive(), in: .capsule)
       }
-      .foregroundStyle(.secondary)
+      .foregroundStyle(.secondaryText)
       .padding(.leading, 6)
     }
     .padding(12)
