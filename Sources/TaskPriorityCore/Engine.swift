@@ -303,7 +303,7 @@ extension EngineContext {
   }
 
   /// Working days since the project was last worked on, when that reaches the starvation threshold.
-  func unseenDays(_ project: Project) -> Int? {
+  public func unseenDays(_ project: Project) -> Int? {
     guard let last = lastWorked[project.id], let area = area(project.areaID) else { return nil }
     let days = daysSince(last, workOnly: area.kind == .work)
     return days >= settings.starvationWorkingDays ? days : nil

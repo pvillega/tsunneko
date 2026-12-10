@@ -1,5 +1,6 @@
 import Foundation
 import TaskPriorityCore
+import TaskPriorityGuide
 import TaskPriorityIntelligence
 
 /// Plain preferences (section 2): work hours, ritual times, calendars for the exception, limits.
@@ -34,6 +35,16 @@ struct AppSettings: Codable, Equatable {
   var checksUnusedLists: Bool {
     get { unusedListCheck ?? true }
     set { unusedListCheck = newValue }
+  }
+
+  /// The guide's pack id, or "" when the guide is off. Optional so older settings still decode;
+  /// nil means the first bundled pack (Tsunneko).
+  var guidePackID: String?
+  var guideOptions: GuideSettings?
+
+  var guide: GuideSettings {
+    get { guideOptions ?? GuideSettings() }
+    set { guideOptions = newValue }
   }
 
   /// When the Annual Review is due; it also decides where "This year" ends for goals.

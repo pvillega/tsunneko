@@ -1,6 +1,7 @@
 import SwiftUI
 import TaskPriorityApple
 import TaskPriorityCore
+import TaskPriorityGuide
 import TaskPriorityIntelligence
 import TaskPriorityStore
 
@@ -13,6 +14,7 @@ struct SettingsView: View {
       AreasSettings(model: model).tabItem { Label("Areas & projects", systemImage: "square.stack") }
       ListsSettings(model: model).tabItem { Label("Lists", systemImage: "list.bullet") }
       LimitsSettings(model: model).tabItem { Label("Limits", systemImage: "gauge") }
+      GuideSettingsTab(model: model).tabItem { Label("Guide", systemImage: "cat") }
       SnapshotSettings(model: model).tabItem {
         Label("Snapshots", systemImage: "clock.arrow.circlepath")
       }
@@ -335,6 +337,69 @@ struct LimitsSettings: View {
       Text(why).font(.caption).foregroundStyle(.secondary)
       Link(source, destination: link).font(.caption)
     }
+  }
+}
+
+/// Settings tab for the guide: which mascot (or Off), how much it talks, and when the inbox
+/// counts as too full.
+struct GuideSettingsTab: View {
+  @Bindable var model: AppModel
+
+  var body: some View {
+    Form {
+      Section {
+        Picker("Guide", selection: $model.settings.guidePackID) {
+          ForEach(AppModel.guidePacks) { pack in
+            Text(verbatim: pack.name).tag(String?.some(pack.id))
+          }
+          Text("Off").tag(String?.some(""))
+        }
+        .onAppear {
+          if model.settings.guidePackID == nil {
+            model.settings.guidePackID = AppModel.guidePacks.first?.id
+          }
+        }
+        if let pack = model.guidePack {
+          Text(verbatim: pack.tone).font(.caption).foregroundStyle(.secondary)
+        }
+        Text(
+          "The guide speaks only while the menu is open, at most once each time you open it, and reacts when you mark a task Done."
+        )
+        .font(.caption).foregroundStyle(.secondary)
+      }
+      if model.guidePack != nil {
+        Section("How much it talks") {
+          Picker("How much it talks", selection: $model.settings.guide.chattiness) {
+            Text("Quiet").tag(GuideChattiness.quiet)
+            Text("Normal").tag(GuideChattiness.normal)
+            Text("Chatty").tag(GuideChattiness.chatty)
+          }
+          .pickerStyle(.segmented)
+          .labelsHidden()
+          Text(
+            "Quiet only reacts to tasks you mark Done. Normal says at most 6 things an hour and 15 a day; Chatty twice that."
+          )
+          .font(.caption).foregroundStyle(.secondary)
+        }
+        Section("Inbox") {
+          HStack {
+            Text("Remind me at")
+            Spacer()
+            NumberField(
+              value: $model.settings.guide.inboxItems, in: 1...99, step: 1, format: .number,
+              unit: "items")
+          }
+          HStack {
+            Text("or when the oldest item is older than")
+            Spacer()
+            NumberField(
+              value: $model.settings.guide.inboxDays, in: 1...30, step: 1, format: .number,
+              unit: "days")
+          }
+        }
+      }
+    }
+    .formStyle(.grouped)
   }
 }
 

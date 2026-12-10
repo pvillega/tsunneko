@@ -63,6 +63,14 @@ public struct GuideSettings: Codable, Equatable, Sendable {
   public var inboxDays = 3
 
   public init() {}
+
+  /// Missing keys keep their defaults, so settings saved by an older build still load.
+  public init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    chattiness = try container.decodeIfPresent(GuideChattiness.self, forKey: .chattiness) ?? .normal
+    inboxItems = try container.decodeIfPresent(Int.self, forKey: .inboxItems) ?? 10
+    inboxDays = try container.decodeIfPresent(Int.self, forKey: .inboxDays) ?? 3
+  }
 }
 
 /// A task as the guide names it: an id that stays the same across snapshots, and its title.

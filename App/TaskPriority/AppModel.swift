@@ -4,6 +4,7 @@ import Foundation
 import Observation
 import TaskPriorityApple
 import TaskPriorityCore
+import TaskPriorityGuide
 import TaskPriorityStore
 
 /// App-wide state: the store, the EventKit bridge and sync (C22, Q9).
@@ -32,6 +33,14 @@ final class AppModel {
   var duplicateSearch = DuplicateSearch.idle
   /// The ritual whose flow is open in the Rituals window.
   var activeRitual: Ritual.Kind?
+  /// What the guide says now, shown beside the menu until it is dismissed.
+  var guideBubble: GuideBubble?
+  /// When the menu last opened; the guide speaks unprompted at most once per opening.
+  var guideOpenedAt: Date?
+  /// Whether the menu shows the Inbox pane, so the guide doesn't nag about the inbox there.
+  var inboxPaneOpen = false
+  /// The last wake from sleep, so idle time doesn't count the time the Mac slept.
+  var lastWake: Date?
   private var timer: Timer?
   private var started = false
 
@@ -77,7 +86,10 @@ final class AppModel {
     NSWorkspace.shared.notificationCenter.addObserver(
       forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
     ) { [weak self] _ in
-      Task { @MainActor in self?.syncNow() }
+      Task { @MainActor in
+        self?.lastWake = Date()
+        self?.syncNow()
+      }
     }
     // Maps travel estimates need the current location (Q6). Without it events keep Calendar's own travel time.
     if bridge is EventKitBridge { location.requestWhenInUseAuthorization() }

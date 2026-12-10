@@ -93,6 +93,9 @@ struct MenuContent: View {
         .padding(10)
         .group()
       }
+      if let bubble = model.guideBubble {
+        GuideBubbleRow(model: model, bubble: bubble)
+      }
       RitualBanners(model: model)
       CaptureField(model: model)
       Picker("", selection: $pane) {
@@ -181,6 +184,14 @@ struct MenuContent: View {
     .padding(12)
     .frame(width: 480)
     .glassPanel()
+    .animation(.easeInOut(duration: 0.2), value: model.guideBubble)
+    .background(
+      WindowOpenObserver {
+        model.guideBubble = nil
+        model.guideMenuOpened(inboxOpen: pane == .inbox)
+      }
+    )
+    .onChange(of: pane) { model.inboxPaneOpen = pane == .inbox }
   }
 
   func showHelp(_ topic: HelpTopic.ID) {

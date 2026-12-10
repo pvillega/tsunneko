@@ -1,0 +1,163 @@
+import Foundation
+import TaskPriorityCore
+import TaskPriorityGuide
+import TaskPriorityStore
+
+/// The guide (Tsunneko): fills a `GuideSnapshot` from what the app already computes and asks the
+/// engine what to say. It speaks only while the menu is open (C24: no notifications of its own).
+extension AppModel {
+  static let guidePacks: [GuidePack] = (try? GuidePack.bundled()) ?? []
+
+  /// The chosen pack, or nil when the guide is off.
+  var guidePack: GuidePack? {
+    let id = settings.guidePackID
+    if id == "" { return nil }
+    return Self.guidePacks.first { $0.id == id } ?? Self.guidePacks.first
+  }
+
+  static let guideMemoryKey = "guide.memory"
+
+  private var guideMemory: GuideMemory {
+    get {
+      UserDefaults.app.data(forKey: Self.guideMemoryKey)
+        .flatMap { try? JSONDecoder().decode(GuideMemory.self, from: $0) } ?? GuideMemory()
+    }
+    set {
+      if let data = try? JSONEncoder().encode(newValue) {
+        UserDefaults.app.set(data, forKey: Self.guideMemoryKey)
+      }
+    }
+  }
+
+  /// The menu just opened: start a new opening and maybe say something.
+  /// Before setup there are no areas or capacity to judge, so the guide waits for it.
+  func guideMenuOpened(inboxOpen: Bool) {
+    guideOpenedAt = Date()
+    inboxPaneOpen = inboxOpen
+    if !needsOnboarding { guideSpeak(events: []) }
+  }
+
+  /// Asks the engine, and shows its bubble if it has one.
+  func guideSpeak(events: [GuideEvent]) {
+    guard let pack = guidePack, let opened = guideOpenedAt else { return }
+    let now = Date()
+    let engine = GuideEngine(pack: pack, settings: settings.guide, calendar: .current)
+    var memory = guideMemory
+    let bubble = engine.decide(guideSnapshot(opened: opened, now: now), events: events, memory: &memory, now: now)
+    guideMemory = memory
+    if let bubble { guideBubble = bubble }
+  }
+
+  /// "Not today": the bubble's trigger stays quiet until tomorrow morning.
+  func guideMuteToday() {
+    guard let bubble = guideBubble else { return }
+    let calendar = Calendar.current
+    let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: Date()))!
+    var memory = guideMemory
+    memory.mute(bubble.trigger, until: tomorrow)
+    guideMemory = memory
+    guideBubble = nil
+  }
+
+  /// Done from the menu: completes the task, then lets the guide react.
+  func guideCompleted(_ id: UUID) {
+    guard let record = self.record(id) else { return complete(id) }
+    complete(id)
+    guard self.record(id)?.status == .done else { return }
+    var estimate: EstimateRange?
+    if let min = record.estimateMin, let likely = record.estimateLikely, let max = record.estimateMax {
+      estimate = EstimateRange(min: min, likely: likely, max: max)
+    }
+    let task = GuideTask(id: record.id.uuidString, title: record.title)
+    guideSpeak(events: [.completed(task, createdAt: record.createdAt, estimate: estimate)])
+  }
+
+  func guideSnapshot(opened: Date, now: Date) -> GuideSnapshot {
+    var snapshot = GuideSnapshot(menuOpenedAt: opened)
+    let calendar = Calendar.current
+    guard let context = try? engineContext(now: now) else { return snapshot }
+    let names = Dictionary(projects.map { ($0.id, $0.name) }) { first, _ in first }
+    let guideTask = { (task: TaskItem) in GuideTask(id: task.id.uuidString, title: task.title) }
+
+    snapshot.isWorkTime = context.isWorkTime
+    let day = calendar.startOfDay(for: now)
+    if settings.workDays.contains(calendar.component(.weekday, from: now)) {
+      snapshot.workHoursToday = DateInterval(
+        start: day.addingTimeInterval(Double(settings.workStartMinute) * 60),
+        end: day.addingTimeInterval(Double(max(settings.workEndMinute, settings.workStartMinute)) * 60))
+    }
+    if inboxPaneOpen { snapshot.openScreen = .inbox }
+    if let ritual = activeRitual { snapshot.openScreen = .ritual(ritual) }
+
+    let view = context.nowView()
+    if case .commitment = view.decision { snapshot.commitmentInProgress = true }
+    snapshot.missedAppointments = view.missed.compactMap { task in
+      task.time.map { .init(task: guideTask(task), due: $0) }
+    }
+    snapshot.deadlinesPassed = context.tasks.compactMap { task in
+      guard task.status == .next, let deadline = task.deadline, deadline < now else { return nil }
+      return .init(task: guideTask(task), due: deadline)
+    }
+    if case .task(let pick) = view.decision {
+      let area = context.areas.first { $0.id == pick.task.areaID }
+      snapshot.pick = .init(
+        task: guideTask(pick.task), likelyMinutes: pick.task.estimate?.likely,
+        projectName: pick.task.projectID.flatMap { names[$0] }, isFreeTime: area?.kind == .freeTime)
+      if pick.reason == .cueDue, let time = pick.task.time {
+        snapshot.cuesDue = [.init(task: guideTask(pick.task), at: time)]
+      }
+    }
+    let kinds = Dictionary(context.areas.map { ($0.id, $0.kind) }) { first, _ in first }
+    snapshot.starving = view.waiting.map { project in
+      .init(
+        projectID: project.id, name: project.name, isWork: kinds[project.areaID] == .work,
+        unseenDays: context.unseenDays(project), share: project.share)
+    }
+
+    let timeline = context.dayTimeline()
+    snapshot.minutesUntilTakeover = timeline.minutesUntilTakeover
+    if let next = timeline.next {
+      let id: String
+      var travel: Int?
+      switch next.commitment {
+      case .event(let event):
+        id = "\(event.key.seriesID)@\(event.key.occurrenceDate.timeIntervalSince1970)"
+        travel = event.travelMinutes
+      case .appointment(let task):
+        id = task.id.uuidString
+      }
+      snapshot.nextCommitment = .init(
+        id: id, title: next.commitment.title, takeover: next.takeover, travelMinutes: travel)
+    }
+
+    snapshot.followUpsDue = waitingFor.compactMap { record in
+      guard let followUp = record.followUp, followUp <= now else { return nil }
+      return .init(
+        task: GuideTask(id: record.id.uuidString, title: record.title), at: followUp,
+        person: record.waitingFor)
+    }
+    snapshot.dueRituals = dueRituals(at: now).map {
+      .init(kind: $0.ritual.kind, trigger: $0.trigger, expiryHours: $0.ritual.expiryHours)
+    }
+    snapshot.limitWarnings = warnings(at: now)
+    snapshot.capacityLoad = capacityThisWeek(at: now).map(\.load)
+    snapshot.areaNames = Dictionary(areas.map { ($0.id, $0.name) }) { first, _ in first }
+    let inbox = self.inbox
+    snapshot.inboxCount = inbox.count
+    snapshot.oldestInboxItem = inbox.map(\.createdAt).min()
+
+    let week = calendar.dateInterval(of: .weekOfYear, for: now)?.start ?? day
+    let history = (try? store.history(since: min(week, day))) ?? []
+    snapshot.doneToday = history.filter { $0.kind == .done && $0.at >= day }.count
+    snapshot.doneThisWeek = history.filter { $0.kind == .done && $0.at >= week }.count
+    let activity = history.filter { $0.kind == .done || $0.kind == .worked }.map(\.at).max()
+    snapshot.lastActivity = [activity, lastWake].compactMap { $0 }.max()
+    let snoozes = Dictionary(grouping: history.filter { $0.kind == .snoozed }.compactMap(\.taskId)) { $0 }
+    if let id = snoozes.first(where: { $0.value.count >= 3 })?.key, let record = record(id),
+      record.status == .next
+    {
+      snapshot.repeatedlySnoozed = GuideTask(id: id.uuidString, title: record.title)
+    }
+    return snapshot
+  }
+}

@@ -10,7 +10,7 @@ import SwiftUI
 struct HelpTopic: Identifiable {
   enum ID: String, CaseIterable {
     case tutorial, whyReminders, menu, now, inbox, today, mainWindow, goals, rituals, board
-    case settings, data, intelligence, mcp
+    case guide, settings, data, intelligence, mcp
     case glossary
   }
 
@@ -31,7 +31,8 @@ struct HelpTopic: Identifiable {
 
   static let tutorialTopics: [HelpTopic] = [tutorial, whyReminders]
   static let guideTopics: [HelpTopic] = [
-    menu, now, inbox, today, mainWindow, goals, rituals, board, settings, data, intelligence, mcp,
+    menu, now, inbox, today, mainWindow, goals, rituals, board, guide, settings, data,
+    intelligence, mcp,
   ]
   static let referenceTopics: [HelpTopic] = [glossary]
   static let all = tutorialTopics + guideTopics + referenceTopics
@@ -158,6 +159,7 @@ extension HelpTopic {
         "Click the Tsunneko icon in the menu bar to open Tsunneko. From top to bottom:"
       ),
       .bullets([
+        "**The guide's bubble**, when the cat has something to say, with **Not today**. See *The guide*.",
         "**Banners** for setup and for rituals that are due, each with **Start** and, for rituals, **Skip**.",
         "**Capture field** (with the blue plus): type and press Return to add to the inbox. See *Inbox and Clarify* for what it understands.",
         "**Now**, **Today** and **Inbox** panes, also on ⌘1 to ⌘3. The Inbox tab shows how many items wait.",
@@ -375,6 +377,43 @@ extension HelpTopic {
       ]),
     ])
 
+  static let guide = HelpTopic(
+    id: .guide, title: "The guide", symbol: "cat",
+    blocks: [
+      .text(
+        "The guide is the cat the app is named after: a strict cat who is harsh first and sweet after, and always tells you the next step. It speaks in a bubble at the top of the menu. It never pops up while the menu is closed; Reminders and Calendar still send every alert."
+      ),
+      .heading("When it speaks"),
+      .text(
+        "Each time you open the menu it says at most one thing: the most important one that is true right now, in this order:"
+      ),
+      .steps([
+        "A task past its deadline, or an appointment you missed on an earlier day.",
+        "A heads-up: a commitment that takes over Now within 15 minutes, a cue reminder whose time came, or a Waiting For item whose follow-up date came.",
+        "A ritual that is due: Daily planning, Shutdown, Weekly Review or Annual Review. It reminds you once, and once more halfway before the banner goes away.",
+        "A limit you have gone over (Settings › Limits), or a week planned above 85% of its capacity.",
+        "A full inbox: 10 items or more, or an oldest item older than 3 days (Settings › Guide).",
+        "A project waiting for you that the pick did not serve. Work projects only during work hours.",
+        "A free gap of 45 minutes or more that the pick fits.",
+        "During work hours, 3 hours with nothing done, or the same task snoozed 3 times this week.",
+        "After work hours end on a work day, a goodbye, unless it already reminded you of Shutdown today.",
+      ]),
+      .text(
+        "When you click **Done** on Now or Today it may also react, at most once every 10 minutes, and always on your 3rd and 5th task of the day."
+      ),
+      .heading("When it stays quiet"),
+      .bullets([
+        "Until you finish setup, apart from reacting to **Done**.",
+        "While a commitment has taken over Now, except for heads-ups.",
+        "After it has spoken: each kind of remark waits before it comes back (once a day for a missed deadline or a limit, 4 hours and 5 more items for the inbox, and so on).",
+        "Above 6 remarks an hour or 15 a day on **Normal** (twice that on **Chatty**). **Quiet** only reacts to **Done**.",
+        "On the screen that already deals with it: no inbox remarks on the Inbox pane, none about a ritual while its window is open.",
+        "**Not today** on a bubble keeps that kind of remark quiet until tomorrow. The bubble goes away by itself after 8 seconds.",
+        "It does not repeat a line within a week while it has others that fit.",
+      ]),
+      .text("Turn it off in Settings › Guide."),
+    ])
+
   static let settings = HelpTopic(
     id: .settings, title: "Settings", symbol: "gearshape",
     blocks: [
@@ -382,6 +421,7 @@ extension HelpTopic {
         "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, and **Show the Now task in the menu bar**, on by default); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates; **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
         "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent), the goal it serves (**No goal** or one active goal) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
         "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**. Below it, **Check for unused lists every 15 days** (on by default) flags your lists with nothing left to do; see *Reminders and Calendar*.",
+        "**Guide**: which guide speaks (Tsunneko) or **Off**, **How much it talks** (Quiet, Normal or Chatty; Normal unless you change it), and when the inbox counts as too full (10 items, or an oldest item older than 3 days, unless you change them).",
         "**Limits**: how many goals per area (This year and Next two years only), active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
         "**Snapshots**: reminder snapshots and **Restore missing…**. See *Reminders and Calendar*.",
         "**Data**: why your tasks are reminders, where the data lives, and the fake data tools in development builds.",
@@ -473,6 +513,10 @@ extension HelpTopic {
       .term(
         "Goal",
         "An outcome you have committed to, with a Done when, a reason, an area and a horizon. Projects serve it. Active, Achieved or Dropped; no someday state. Kept only in Tsunneko."
+      ),
+      .term(
+        "Guide",
+        "The cat the app is named after, who comments on what you do while the menu is open: deadlines, rituals, limits, a full inbox, and tasks you finish. Chosen and turned off in Settings › Guide."
       ),
       .term(
         "Main window",

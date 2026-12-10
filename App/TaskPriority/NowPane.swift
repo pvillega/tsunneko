@@ -104,7 +104,7 @@ struct TaskCard: View {
       }
       HStack(spacing: 8) {
         Button {
-          model.complete(pick.task.id)
+          model.guideCompleted(pick.task.id)
         } label: {
           Label("Done", systemImage: "checkmark").fontWeight(.semibold)
         }
@@ -236,7 +236,7 @@ struct CommitmentCard: View {
           Button("Done") { model.mark(event, .done) }.capsuleButton(prominent: true)
           Button("Skip") { model.mark(event, .skipped) }.capsuleButton()
         case .appointment(let task):
-          Button("Done") { model.complete(task.id) }.capsuleButton(prominent: true)
+          Button("Done") { model.guideCompleted(task.id) }.capsuleButton(prominent: true)
         }
       }
       .buttonBorderShape(.capsule)
@@ -338,7 +338,7 @@ struct MissedRow: View {
       Text(task.time?.formatted(date: .abbreviated, time: .shortened) ?? "")
         .font(.caption).foregroundStyle(.secondary)
       Spacer()
-      Button("Done") { model.complete(task.id) }
+      Button("Done") { model.guideCompleted(task.id) }
       Button("Drop") { model.drop(task.id) }
     }
     .capsuleButton().buttonBorderShape(.capsule).controlSize(.small)
