@@ -16,7 +16,7 @@ step() {
 }
 
 # System libraries the Swift toolchain needs on Debian (from `swiftly install`).
-apt_packages=(binutils-gold libedit-dev libsqlite3-dev pkg-config zip)
+apt_packages=(binutils-gold libedit-dev libpython3-dev libsqlite3-dev pkg-config zip)
 install_apt_packages() {
   local missing=()
   for pkg in "${apt_packages[@]}"; do
