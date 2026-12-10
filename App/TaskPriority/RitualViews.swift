@@ -482,23 +482,8 @@ where Step: CaseIterable & RawRepresentable, Step.RawValue == Int {
   var count: Int { Step.allCases.count }
 
   var header: some View {
-    HStack(alignment: .center, spacing: 14) {
-      SymbolTile(systemName: systemImage, color: .blue, size: 46)
-      VStack(alignment: .leading, spacing: 2) {
-        Text(title).font(.largeTitle.weight(.bold))
-        Text("Step \(index + 1) of \(count): \(stepTitle)")
-          .font(.title3.weight(.medium)).foregroundStyle(.secondary)
-      }
-      Spacer()
-      HStack(spacing: 5) {
-        ForEach(0..<count, id: \.self) { item in
-          Capsule().fill(item <= index ? Color.accentColor : .primary.opacity(0.14))
-            .frame(width: item == index ? 28 : 14, height: 6)
-        }
-      }
-      .animation(.snappy, value: index)
-      .accessibilityHidden(true)
-    }
+    StepHeader(
+      title: title, systemImage: systemImage, step: index, count: count, stepTitle: stepTitle)
   }
 
   var buttons: some View {

@@ -51,6 +51,8 @@ struct TodayPane: View {
           }
         }
         // A scroll view in a menu-bar window shrinks to nothing without a minimum height.
+        // Without a trackpad macOS draws a full-size scroll bar, black on the panel's glass.
+        .scrollIndicators(.never)
         .frame(minHeight: 280, maxHeight: 460)
       }
     }

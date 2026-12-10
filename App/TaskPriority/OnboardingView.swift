@@ -47,7 +47,10 @@ struct OnboardingView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
       if showsOverview {
-        Label("Set up task-priority", systemImage: "sparkles").font(.title.weight(.bold))
+        HStack(spacing: 14) {
+          SymbolTile(systemName: "sparkles", color: .blue, size: 46)
+          Text("Set up task-priority").font(.largeTitle.weight(.bold))
+        }
       } else {
         StepHeader(
           title: "Set up task-priority", systemImage: "sparkles",
@@ -72,23 +75,26 @@ struct OnboardingView: View {
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+    .padding(.horizontal, 28).padding(.top, 22).padding(.bottom, 12)
+    // Back and Next sit on a glass bar, as in the Weekly and Annual Review.
+    .safeAreaBar(edge: .bottom) {
       if !showsOverview && editingGoal == nil {
         HStack {
           if step != .areas && result == nil {
-            Button("Back") { move(-1) }
+            Button("Back") { move(-1) }.buttonStyle(.glass)
           }
           Spacer()
           if step != .apply {
             Button(step == .goals ? "Continue to Reminders lists" : "Next") { move(1) }
-              .buttonStyle(.borderedProminent)
+              .buttonStyle(.glassProminent)
               .disabled(step == .areas && model.areas.isEmpty)
           }
         }
-        .buttonBorderShape(.capsule)
         .controlSize(.large)
+        .padding(.horizontal, 24).padding(.vertical, 14)
       }
     }
-    .padding(20)
     .onAppear {
       // Decided before the default areas are seeded: seeding is not finishing setup.
       showsOverview = !model.needsOnboarding
@@ -96,6 +102,7 @@ struct OnboardingView: View {
       choices = model.savedListChoices
     }
     .frame(minWidth: 760, minHeight: 560, alignment: .topLeading)
+    .windowPage()
   }
 
   func move(_ offset: Int) {
@@ -168,8 +175,10 @@ struct OnboardingView: View {
     )
     .foregroundStyle(.secondary)
     .fixedSize(horizontal: false, vertical: true)
+    // The page shows through; macOS draws the form's groups slightly darker than the page.
     Form { AreasEditor(model: model) }
       .formStyle(.grouped)
+      .scrollContentBackground(.hidden)
   }
 
   // MARK: Goals (optional)

@@ -170,27 +170,31 @@ struct SymbolTile: View {
   }
 }
 
-/// The title of a window that works in steps (onboarding, Weekly Review): its symbol and name,
-/// the current step, and a dot per step.
+/// The title of a window that works in steps (setup, Weekly and Annual Review): a symbol tile, a
+/// large title with the current step under it, and a capsule per step.
 struct StepHeader: View {
-  let title: String
+  let title: LocalizedStringKey
   let systemImage: String
   let step: Int
   let count: Int
   let stepTitle: String
 
   var body: some View {
-    HStack(alignment: .firstTextBaseline) {
-      Label(title, systemImage: systemImage).font(.title.weight(.bold))
+    HStack(alignment: .center, spacing: 14) {
+      SymbolTile(systemName: systemImage, color: .blue, size: 46)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(title).font(.largeTitle.weight(.bold))
+        Text("Step \(step + 1) of \(count): \(stepTitle)")
+          .font(.title3.weight(.medium)).foregroundStyle(.secondary)
+      }
       Spacer()
-      Text("Step \(step + 1) of \(count): \(stepTitle)")
-        .font(.callout.weight(.semibold)).foregroundStyle(.secondary)
       HStack(spacing: 5) {
-        ForEach(0..<count, id: \.self) { index in
-          Circle().fill(index <= step ? Color.accentColor : .primary.opacity(0.15))
-            .frame(width: 7, height: 7)
+        ForEach(0..<count, id: \.self) { item in
+          Capsule().fill(item <= step ? Color.accentColor : .primary.opacity(0.14))
+            .frame(width: item == step ? 28 : 14, height: 6)
         }
       }
+      .animation(.snappy, value: step)
       .accessibilityHidden(true)
     }
   }
