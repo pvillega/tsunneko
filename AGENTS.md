@@ -28,6 +28,10 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 - The help describes what the app does now, never what is planned. Any change that adds, renames, moves or removes a screen, button, menu item, setting or keyboard shortcut, or changes a rule the help explains (how Now picks, takeover timing, starvation, capture grammar, what is written to Reminders, ritual expiry, limits), updates the matching text in `HelpContent.swift` in the same commit. Search it for the old label before renaming a control. Add a glossary entry for a new concept the owner meets in the UI.
 - Keep the wording plain and the labels identical to the UI (same capitalization, same ellipsis), and say "not editable in the app yet" for things the engine uses but no screen sets.
 
+## Guide mascots
+
+- Mascot art, the painting prompt templates and the Blender rig live in `design/mascot/`. Before making a new guide, an expression or an outfit, read `design/mascot/README.md` and follow its steps: paint from `reference/cat.png` with the templates, keep the shared rules (proportions, collar tag, frame, six moods), and inspect every image before keeping it.
+
 ## Localization
 
 - The app is English only; translation is a v2 item (requirements document, section 8). Keep new code ready for it: put user-facing text in string literals passed to `Text`, `Button`, `Label`, `Toggle` and the like, or in `LocalizedStringKey` / `String(localized:)`, never built from `String` variables or concatenation; use interpolation inside the literal for values (`Text("\(count) items")`), and format dates, times and numbers with `formatted()` so they follow the locale. Weekday names come from `Calendar` symbols, not hard-coded English.
