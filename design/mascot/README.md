@@ -9,6 +9,7 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - `expressions/cat-<mood>.png`: the six moods cut from the sheet (about 512 × 512, transparent): smug, pleased, annoyed, worried, sleepy, proud. These are the cat's art states.
 - `siblings/fox.png`, `siblings/bunny.png`: example siblings painted from `cat.png`. Not in v1; they show what a new guide looks like when the rules are followed.
 - `siblings/tsunneko-<colour>.png` and `expressions/tsunneko-<colour>-<mood>.png`: the colour cats, Tsunneko recoloured with its pose, face and collar tag kept: red (Hinoko), yellow (Kinako), green (Matcha), blue (Aoi), pink (Momo) and slate (Sumi). Each sheet was painted from the colour cat's full body with `reference/cat-expressions-sheet.png` as a second reference for layout and poses.
+- `siblings/tsunneko-<season>.png` and `expressions/tsunneko-<season>-<mood>.png`: the seasonal Tsunnekos, the same cat with a seasonal accessory and collar: christmas (Noel), halloween (Hex), easter (Bun), summer (Sol), winter (Yuki), spring (Sakura), autumn (Momiji), valentine (Kokoro) and newyear (Kira). Hats and bunny ears reach above the cat's ears.
 - `rig/mascot.py`: procedural Blender 4.5 script that builds a mascot on the shared rig and renders a turnaround, the expressions, a 3 s idle loop, a lineup, or exports glb, usdz and blend.
 - `rig/run_all.sh`: runs every mode into `rig/r/` (generated output, not committed).
 - `rig/cat-idle-sheet-256.webp`: the cat's idle loop from the rig, 72 frames at 24 fps in a 12 × 6 grid of 256 px cells.
