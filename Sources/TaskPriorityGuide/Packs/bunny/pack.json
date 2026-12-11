@@ -1,0 +1,105 @@
+{
+  "id": "bunny",
+  "name": "Usami",
+  "theme": "animal",
+  "tone": "A flustered tsundere bunny: panics and scolds when the day overflows, then fiercely guards your rest.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}! Ah! Okay. Do it, move it or drop it!" },
+      { "id": "bunny.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You missed “{appointment}” on {day}! Oh no! New time, in Missed!" }
+    ],
+    "headsUp": [
+      { "id": "bunny.headsUp.event", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Hurry! Don't be late! Late, late!" },
+      { "id": "bunny.headsUp.cue", "mood": "annoyed", "when": ["cue"], "text": "“{task}”! Now! You said now!" },
+      { "id": "bunny.headsUp.followup", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” still hasn't come! Ask! Before it's too late!" }
+    ],
+    "ritualDue": [
+      { "id": "bunny.ritualDue.daily", "mood": "worried", "when": ["dailyPlanning"], "text": "Daily planning! Before it all overflows! Five minutes!" },
+      { "id": "bunny.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Stop! Rest! I'm guarding the door!" },
+      { "id": "bunny.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Don't skip it! Inbox to zero!" },
+      { "id": "bunny.ritualDue.annual", "mood": "worried", "when": ["annualReview"], "text": "Annual Review! A whole year! Sit! Breathe! Then look." }
+    ],
+    "overLimit": [
+      { "id": "bunny.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Limit {limit}! Too many! Pick some! Please!" },
+      { "id": "bunny.overLimit.projects", "mood": "worried", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}! It's overflowing! Park one!" },
+      { "id": "bunny.overLimit.plan", "mood": "worried", "when": ["plan"], "text": "{tasks} tasks today?! Limit {limit}! You'll never rest! Cut it!" },
+      { "id": "bunny.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's overbooked! Where's your rest?! Move something! Now!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny.inboxGrowing.panic", "mood": "worried", "text": "{count} things in the inbox! Ah! Okay, okay. Two-minute ones first!" },
+      { "id": "bunny.inboxGrowing.hop", "mood": "annoyed", "text": "{count} items! Hop to it! Before it doubles!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny.projectStarving.hungry", "mood": "worried", "text": "{project} hasn't had a nibble! One task today!" },
+      { "id": "bunny.projectStarving.carrot", "mood": "annoyed", "text": "{project} needs a carrot! One task!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny.taskCompleted.phew", "mood": "pleased", "text": "Done! Phew! Okay! Good! Don't stop… wait, take a breath first!" },
+      { "id": "bunny.taskCompleted.ears", "mood": "pleased", "text": "Finished! My ears just perked up. Not for you. Next!" },
+      { "id": "bunny.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That's so many! Okay, okay, good! Keep going! Carefully!" },
+      { "id": "bunny.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty! Rest! Right now! I'm guarding it!" }
+    ],
+    "freeGap": [
+      { "id": "bunny.freeGap.hop", "mood": "pleased", "text": "{minutes} free minutes! “{task}” fits! Hop!" },
+      { "id": "bunny.freeGap.short", "mood": "pleased", "when": ["short"], "text": "Only {minutes} min! “{task}”, or rest! Rest is fine too!" }
+    ],
+    "idle": [
+      { "id": "bunny.idle.hours", "mood": "worried", "when": ["idle"], "text": "{hours} hours and nothing?! Are you okay? Small thing. Or a real break." },
+      { "id": "bunny.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, snoozed again! Decide! Do it or drop it!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny.endOfDay.rest", "mood": "sleepy", "text": "It's {time}! Stop! Rest! I'm not letting anyone bother you!" },
+      { "id": "bunny.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? It's okay! Really! Rest. Tomorrow, one thing." },
+      { "id": "bunny.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done! Good day! Now rest! I'll guard it fiercely!" }
+    ],
+    "statsMilestone": [
+      { "id": "bunny.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time! So many! Okay! Proud! A bit!" },
+      { "id": "bunny.statsMilestone.streak", "mood": "worried", "when": ["streak"], "text": "{days} days in a row! Don't break it! But don't break yourself either!" },
+      { "id": "bunny.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record! Now rest! Please!" },
+      { "id": "bunny.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day?! Record! Stop now! Rest!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny.achievementUnlocked.did", "mood": "pleased", "text": "“{achievement}”! You did it! I'm not flustered! You are!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned! Phew! Now it won't overflow!" },
+      { "id": "bunny.ritualFinished.daily-skip", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "No plan?! Pick one must-do! Just one! Please!" },
+      { "id": "bunny.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down! Good! Rest now! Nobody gets past me!" },
+      { "id": "bunny.ritualFinished.shutdown-skip", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No shutdown?! Stop anyway! Rest is important!" },
+      { "id": "bunny.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done! Everything in place! Phew!" },
+      { "id": "bunny.ritualFinished.weekly-skip", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "Skipped the review?! Clear the inbox, at least!" },
+      { "id": "bunny.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed! Wonderful! Now rest!" },
+      { "id": "bunny.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year?! One goal for next year! Just one!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved! Yay! I mean… hmph! Good!" },
+      { "id": "bunny.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Less to worry about! Good!" }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track! Phew!" },
+      { "id": "bunny.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow! One task this week! Okay?" },
+      { "id": "bunny.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Don't panic! I'm panicking. Smaller step!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Phew! I can breathe!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny.projectSwapped.carrot", "mood": "pleased", "text": "{project}! Good! It was so hungry!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny.taskDropped.relief", "mood": "pleased", "text": "“{task}”, {days} days old. Gone! Relief! Good!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny.welcomeBack.where", "mood": "worried", "text": "{days} days! I was worried! Not really! Let's look at Now!" },
+      { "id": "bunny.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week! Okay, okay. Slowly. Inbox first." },
+      { "id": "bunny.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Welcome back! Things went late! Don't panic! Those first!" }
+    ],
+    "weekRecap": [
+      { "id": "bunny.weekRecap.week", "mood": "pleased", "text": "New week! {done} done last week! Let's plan this one carefully!" },
+      { "id": "bunny.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! Record! Now rest a bit!" },
+      { "id": "bunny.weekRecap.better", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}! Better! Good!" },
+      { "id": "bunny.weekRecap.quiet", "mood": "pleased", "when": ["quiet"], "text": "Quiet week. That's fine! Rest counts! One small thing today!" }
+    ]
+  }
+}

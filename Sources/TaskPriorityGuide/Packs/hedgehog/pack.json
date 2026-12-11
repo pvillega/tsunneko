@@ -1,0 +1,105 @@
+{
+  "id": "hedgehog",
+  "name": "Harri",
+  "theme": "animal",
+  "tone": "A prickly tsundere hedgehog: bristles at every new task, and goes soft the moment you finally rest.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "hedgehog.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}”, due {when}. Prickly subject. Do it, move it or drop it." },
+      { "id": "hedgehog.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day}, missed. Hmph. New time, in Missed." }
+    ],
+    "headsUp": [
+      { "id": "hedgehog.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min. Go. Don't poke me about it." },
+      { "id": "hedgehog.headsUp.cue", "mood": "annoyed", "when": ["cue"], "text": "“{task}”. Now. Yes, another one. Hmph." },
+      { "id": "hedgehog.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn't come. Ask. Be a little prickly if you must." }
+    ],
+    "ritualDue": [
+      { "id": "hedgehog.ritualDue.daily", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Daily planning. More tasks. Hmph. Five minutes, then." },
+      { "id": "hedgehog.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Finally. Note where you stopped and rest. I'm going soft already." },
+      { "id": "hedgehog.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Bristly work. Do it anyway." },
+      { "id": "hedgehog.ritualDue.annual", "mood": "annoyed", "when": ["annualReview"], "text": "Annual Review. A whole year of tasks. I'm prickling. Sit." }
+    ],
+    "overLimit": [
+      { "id": "hedgehog.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals, limit {limit}. More? I'm all spines. Pick fewer." },
+      { "id": "hedgehog.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Hmph. Park one." },
+      { "id": "hedgehog.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. Every one makes me bristle. Cut it." },
+      { "id": "hedgehog.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's overbooked. When do you rest? Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "hedgehog.inboxGrowing.bristle", "mood": "annoyed", "text": "{count} things in the inbox. I'm bristling. Clarify some." },
+      { "id": "hedgehog.inboxGrowing.prickly", "mood": "annoyed", "text": "{count} items. Every new one makes me pricklier. Two-minute ones first." }
+    ],
+    "projectStarving": [
+      { "id": "hedgehog.projectStarving.neglect", "mood": "annoyed", "text": "{project} is getting neglected. Hmph. One task." },
+      { "id": "hedgehog.projectStarving.curled", "mood": "worried", "text": "{project} has curled up into a ball. Uncurl it. One task." }
+    ],
+    "taskCompleted": [
+      { "id": "hedgehog.taskCompleted.spines", "mood": "smug", "text": "Done. Don't touch me. Spines are up. …Fine. Good job." },
+      { "id": "hedgehog.taskCompleted.soft", "mood": "pleased", "text": "Finished. My spines went down a little. Don't comment. Next." },
+      { "id": "hedgehog.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Hmph. Impressive. Still prickly about it." },
+      { "id": "hedgehog.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. Finally. You can rest. …I'm going soft. Shut up." }
+    ],
+    "freeGap": [
+      { "id": "hedgehog.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Hmph. Go." },
+      { "id": "hedgehog.freeGap.short", "mood": "pleased", "when": ["short"], "text": "Only {minutes} min. “{task}”, or rest. I prefer rest. Don't tell." }
+    ],
+    "idle": [
+      { "id": "hedgehog.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours, nothing done. Curled up? Uncurl. One small thing." },
+      { "id": "hedgehog.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, snoozed again. Prickly little thing. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "hedgehog.endOfDay.soft", "mood": "sleepy", "text": "It's {time}. Stop. Rest. …There, I'm soft. Happy?" },
+      { "id": "hedgehog.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Hmph. Rest anyway. Tomorrow, one thing." },
+      { "id": "hedgehog.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good day. Now rest and I'll stop bristling." }
+    ],
+    "statsMilestone": [
+      { "id": "hedgehog.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. Hmph. That's a lot of spines' worth." },
+      { "id": "hedgehog.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} days in a row. Prickly persistence. Keep it." },
+      { "id": "hedgehog.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Record. I'm almost soft about it." },
+      { "id": "hedgehog.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. Rest now. I mean it." }
+    ],
+    "achievementUnlocked": [
+      { "id": "hedgehog.achievementUnlocked.hmph", "mood": "smug", "text": "“{achievement}”. Hmph. Fine. Well done. Don't hug me." }
+    ],
+    "ritualFinished": [
+      { "id": "hedgehog.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned. Hmph. Good." },
+      { "id": "hedgehog.ritualFinished.daily-skip", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No plan? Hmph. One must-do, at least." },
+      { "id": "hedgehog.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Finally. Rest. Spines down." },
+      { "id": "hedgehog.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown? Stop anyway. Rest. I insist." },
+      { "id": "hedgehog.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. Hmph. Thorough. I'm softening." },
+      { "id": "hedgehog.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Hmph. Clear the inbox, at least." },
+      { "id": "hedgehog.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Fine. Good. Now rest." },
+      { "id": "hedgehog.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. One goal for next year. Just one." }
+    ],
+    "goalClosed": [
+      { "id": "hedgehog.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. Hmph. Good. Very good." },
+      { "id": "hedgehog.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. One less thing to bristle at." }
+    ],
+    "goalCheckedIn": [
+      { "id": "hedgehog.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Hmph. Fine." },
+      { "id": "hedgehog.goalCheckedIn.slow", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. One task this week." },
+      { "id": "hedgehog.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. Then rest." }
+    ],
+    "inboxCleared": [
+      { "id": "hedgehog.inboxCleared.calm", "mood": "proud", "text": "All {count} items gone. Spines down. Calm. Nice." }
+    ],
+    "projectSwapped": [
+      { "id": "hedgehog.projectSwapped.finally", "mood": "pleased", "text": "{project}. Finally. Hmph." }
+    ],
+    "taskDropped": [
+      { "id": "hedgehog.taskDropped.relief", "mood": "pleased", "text": "“{task}”, {days} days old. Gone. One less spine." }
+    ],
+    "welcomeBack": [
+      { "id": "hedgehog.welcomeBack.where", "mood": "annoyed", "text": "{days} days. Hmph. Where were you? Let's look at Now." },
+      { "id": "hedgehog.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week. Uncurl slowly. Inbox first." },
+      { "id": "hedgehog.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Late things piled up. Prickly. Those first." }
+    ],
+    "weekRecap": [
+      { "id": "hedgehog.weekRecap.week", "mood": "smug", "text": "New week. {done} done last week. Hmph. More tasks." },
+      { "id": "hedgehog.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record. Hmph. Good." },
+      { "id": "hedgehog.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done}, up from {before}. Better. I'm softening." },
+      { "id": "hedgehog.weekRecap.quiet", "mood": "pleased", "when": ["quiet"], "text": "Quiet week. Good. You rested. One small thing today." }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "fox",
+  "name": "Kitsu",
+  "theme": "animal",
+  "tone": "A sly, teasing tsundere fox: mocks your plan with a smirk, then quietly hands you the better one.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "fox.overdue.deadline", "mood": "smug", "when": ["deadline"], "text": "“{task}”, due {when}. Hiding from it? I can smell it from here. Five minutes." },
+      { "id": "fox.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}, missed. Sneaky. New time, in Missed." }
+    ],
+    "headsUp": [
+      { "id": "fox.headsUp.event", "mood": "smug", "when": ["commitment"], "text": "{event} in {minutes} min. Slip out now. Gracefully." },
+      { "id": "fox.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your own trap. Spring it." },
+      { "id": "fox.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Ask. Charmingly. You can do charming, right?" }
+    ],
+    "ritualDue": [
+      { "id": "fox.ritualDue.daily", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Your plan, then my better plan. Five minutes." },
+      { "id": "fox.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped. Back to the den." },
+      { "id": "fox.ritualDue.weekly", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. I'll look over your shoulder and smirk. Go." },
+      { "id": "fox.ritualDue.annual", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A year of schemes. Which ones worked?" }
+    ],
+    "overLimit": [
+      { "id": "fox.overLimit.goals", "mood": "smug", "when": ["goals"], "text": "{goals} goals, limit {limit}. Cute plan. Pick the three that matter. That's the better one." },
+      { "id": "fox.overLimit.projects", "mood": "smug", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Chasing every rabbit? Park one." },
+      { "id": "fox.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Adorable. Keep {limit}. Trust me." },
+      { "id": "fox.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overbooked. Even foxes need a den day. Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "fox.inboxGrowing.den", "mood": "smug", "text": "{count} things stashed in your den. Hoarding? Clarify a few." },
+      { "id": "fox.inboxGrowing.trick", "mood": "annoyed", "text": "{count} items. Here's the trick: two-minute ones first. You're welcome." }
+    ],
+    "projectStarving": [
+      { "id": "fox.projectStarving.forgot", "mood": "smug", "text": "{project}. Forgot it? I didn't. One task." },
+      { "id": "fox.projectStarving.cold", "mood": "worried", "text": "{project}'s trail is going cold. Pick it up today." }
+    ],
+    "taskCompleted": [
+      { "id": "fox.taskCompleted.clever", "mood": "smug", "text": "Done? Clever. Almost as clever as me. Next." },
+      { "id": "fox.taskCompleted.surprise", "mood": "smug", "text": "Finished. I'm surprised. Pleasantly. Don't tell anyone." },
+      { "id": "fox.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Fine, you're sly too. Keep going." },
+      { "id": "fox.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. Outfoxed your whole list. Go rest." }
+    ],
+    "freeGap": [
+      { "id": "fox.freeGap.sneak", "mood": "smug", "text": "{minutes} free minutes. Sneak “{task}” into them." },
+      { "id": "fox.freeGap.long", "mood": "smug", "when": ["long"], "text": "A long gap. Perfect for a proper hunt. Start “{task}”." }
+    ],
+    "idle": [
+      { "id": "fox.idle.hours", "mood": "smug", "when": ["idle"], "text": "{hours} hours, nothing done. Playing dead? Cute. One small thing." },
+      { "id": "fox.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. You can't outrun it. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "fox.endOfDay.den", "mood": "sleepy", "text": "It's {time}. Back to the den. Work can wait." },
+      { "id": "fox.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Every fox has off days. Tomorrow, one small thing." },
+      { "id": "fox.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Clever day. Rest." }
+    ],
+    "statsMilestone": [
+      { "id": "fox.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. Sly and productive. Who knew." },
+      { "id": "fox.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} days in a row. Suspiciously consistent. Keep it." },
+      { "id": "fox.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever. I'm almost impressed." },
+      { "id": "fox.statsMilestone.day", "mood": "smug", "when": ["dayRecord"], "text": "{count} today? Record. Show-off. Rest now." }
+    ],
+    "achievementUnlocked": [
+      { "id": "fox.achievementUnlocked.clever", "mood": "smug", "text": "“{achievement}”. Clever you. Not as clever as me. Close, though." }
+    ],
+    "ritualFinished": [
+      { "id": "fox.ritualFinished.daily", "mood": "smug", "when": ["dailyPlanning", "finished"], "text": "Planned. Not bad. I'd only change one thing. …Never mind. Go." },
+      { "id": "fox.ritualFinished.daily-skip", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "No plan? Bold. Pick one must-do. That's my plan for you." },
+      { "id": "fox.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Back to the den. Good." },
+      { "id": "fox.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "Skipped shutdown. One line on where you stopped. Quick." },
+      { "id": "fox.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. Every trail checked. Nice work." },
+      { "id": "fox.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Next week will outfox you. Clear the inbox, at least." },
+      { "id": "fox.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Now you know which schemes to keep." },
+      { "id": "fox.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. Pick one goal worth chasing." }
+    ],
+    "goalClosed": [
+      { "id": "fox.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, caught. Clever hunt." },
+      { "id": "fox.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Smart fox move. Fewer chases." }
+    ],
+    "goalCheckedIn": [
+      { "id": "fox.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Hm. Better than I expected." },
+      { "id": "fox.goalCheckedIn.slow", "mood": "smug", "when": ["slow"], "text": "“{goal}” is slow. Here's the trick: one task this week." },
+      { "id": "fox.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Go around it. Smaller step." }
+    ],
+    "inboxCleared": [
+      { "id": "fox.inboxCleared.den", "mood": "proud", "text": "All {count} items cleared out. Tidy den. Nice." }
+    ],
+    "projectSwapped": [
+      { "id": "fox.projectSwapped.trail", "mood": "smug", "text": "{project}. Back on the trail. Good." }
+    ],
+    "taskDropped": [
+      { "id": "fox.taskDropped.outfoxed", "mood": "smug", "text": "“{task}”, {days} days old. Dropped. You outfoxed your own guilt." }
+    ],
+    "welcomeBack": [
+      { "id": "fox.welcomeBack.where", "mood": "smug", "text": "{days} days. Off on a scheme? Let's look at Now." },
+      { "id": "fox.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week away. Sniff around first. Inbox." },
+      { "id": "fox.welcomeBack.backlog", "mood": "smug", "when": ["backlog"], "text": "Welcome back. Late things piled up. Those first. Sneakily." }
+    ],
+    "weekRecap": [
+      { "id": "fox.weekRecap.week", "mood": "smug", "text": "New week. {done} done last week. I have a better plan for this one." },
+      { "id": "fox.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record. Sly." },
+      { "id": "fox.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done}, up from {before}. Better. I'll admit it. Once." },
+      { "id": "fox.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Fine. One small thing today. My plan." }
+    ]
+  }
+}
