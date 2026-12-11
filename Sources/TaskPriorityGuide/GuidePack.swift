@@ -29,12 +29,13 @@ public struct GuidePack: Codable, Sendable, Identifiable {
   /// Every mascot bundled with the app, by theme and then name.
   public static func bundled() throws -> [GuidePack] {
     guard let packs = packsFolder else { return [] }
-    let folders = try FileManager.default.contentsOfDirectory(
-      at: packs, includingPropertiesForKeys: [.isDirectoryKey]
-    ).filter { (try? $0.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true }
-    let all = try folders.map { folder in
-      try JSONDecoder().decode(
-        GuidePack.self, from: Data(contentsOf: folder.appendingPathComponent("pack.json")))
+    let files = try FileManager.default.contentsOfDirectory(
+      at: packs, includingPropertiesForKeys: nil
+    ).map { $0.appendingPathComponent("pack.json") }
+      // A folder without a pack, such as one left empty, is not a mascot.
+      .filter { FileManager.default.fileExists(atPath: $0.path) }
+    let all = try files.map {
+      try JSONDecoder().decode(GuidePack.self, from: Data(contentsOf: $0))
     }
     let order = { (pack: GuidePack) in Theme.allCases.firstIndex(of: pack.theme)! }
     return all.sorted { (order($0), $0.name) < (order($1), $1.name) }

@@ -84,7 +84,22 @@ Event ids are the raw values of `GuideTrigger` (lowerCamelCase). Each event list
 | `idle` | hours, task | idle, snoozed |
 | `endOfDay` | done, time | nothingDone, goodDay |
 
-New events (achievements, stats, more actions) are added as `GuideTrigger` cases with their placeholders and tags, and this table grows with them.
+Events being added (agreed with the events work; each needs lines for every situation before it lands):
+
+| Event | Placeholders | Tags (situations) |
+|---|---|---|
+| `statsMilestone` | count, days | total, streak, weekRecord, dayRecord (streak fills days; the rest fill count) |
+| `achievementUnlocked` | achievement | none |
+| `ritualFinished` | done | one ritual kind, plus `skipped` when skipped: 8 situations |
+| `goalClosed` | goal | achieved, dropped |
+| `goalCheckedIn` | goal | onTrack, slow, stuck |
+| `inboxCleared` | count (peak size) | none |
+| `projectSwapped` | project | none |
+| `taskDropped` | task, days (age) | none |
+| `welcomeBack` | days, task | long, backlog: none, long, backlog, both |
+| `weekRecap` | done, before | record, better, quiet, or none |
+
+`taskCompleted` also gets the tags `firstOfDay` and `clear` (nothing left on Now), which can combine with `milestone`.
 
 ## How a line is picked
 
