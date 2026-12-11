@@ -10,6 +10,8 @@ public struct GuideMemory: Codable, Equatable, Sendable {
   var lineUsed: [String: Date] = [:]
   var bubbles: [Date] = []
   var mutedUntil: [GuideTrigger: Date] = [:]
+  /// The most items the inbox held since it was last empty.
+  var inboxPeak: Int?
 
   public init() {}
 
@@ -55,6 +57,8 @@ public struct GuideEngine: Sendable {
     var tags: Set<String> = []
     /// Counts to remember if this candidate speaks.
     var counts: [String: Int] = [:]
+    /// Other cooldowns that start when this candidate speaks.
+    var alsoFires: [String] = []
   }
 
   /// The bubble to show now, recording it in `memory`, or nil to stay quiet.
@@ -74,6 +78,10 @@ public struct GuideEngine: Sendable {
     using random: inout some RandomNumberGenerator
   ) -> GuideBubble? {
     memory.prune(now)
+    defer {
+      memory.inboxPeak =
+        snapshot.inboxCount == 0 ? nil : max(memory.inboxPeak ?? 0, snapshot.inboxCount)
+    }
     let lastHour = memory.bubbles.filter { $0 > now.addingTimeInterval(-3600) }.count
     guard lastHour < settings.chattiness.hourlyCap,
       memory.bubbles.count < settings.chattiness.dailyCap
@@ -83,7 +91,7 @@ public struct GuideEngine: Sendable {
       guard let line = line(for: candidate, memory: memory, now: now, using: &random) else {
         continue
       }
-      memory.fired[candidate.key] = now
+      for key in [candidate.key] + candidate.alsoFires { memory.fired[key] = now }
       memory.counts.merge(candidate.counts) { $1 }
       memory.lineUsed[line.id] = now
       memory.bubbles.append(now)
@@ -94,13 +102,17 @@ public struct GuideEngine: Sendable {
     return nil
   }
 
-  /// What may speak, highest priority first: the latest event's reaction, then, once per
-  /// opening and unless quiet, every unprompted trigger that is true and off cooldown.
+  /// What may speak, highest priority first: the latest event's reaction (when quiet, only
+  /// reactions to Done), then, once per opening and unless quiet, every unprompted trigger that is
+  /// true and off cooldown.
   func candidates(
     _ snapshot: GuideSnapshot, events: [GuideEvent], memory: GuideMemory, now: Date
   ) -> [Candidate] {
     let rules = Rules(engine: self, snapshot: snapshot, memory: memory, now: now)
-    var candidates = events.last.flatMap(rules.completion).map { [$0] } ?? []
+    var candidates = events.last.map(rules.reaction) ?? []
+    if settings.chattiness == .quiet {
+      candidates = candidates.filter { [.taskCompleted, .statsMilestone].contains($0.trigger) }
+    }
     if settings.chattiness != .quiet,
       !memory.bubbles.contains(where: { $0 >= snapshot.menuOpenedAt })
     {
@@ -176,8 +188,8 @@ private struct Rules {
   /// Every unprompted candidate, highest priority first. During a takeover only heads-ups speak.
   func unprompted() -> [Candidate] {
     let all =
-      overdue() + headsUp() + rituals() + limits() + inbox() + starving() + freeGap()
-      + idle() + endOfDay()
+      overdue() + headsUp() + welcomeBack() + rituals() + limits() + inbox() + starving()
+      + weekRecap() + freeGap() + idle() + endOfDay()
     return snapshot.commitmentInProgress ? all.filter { $0.trigger == .headsUp } : all
   }
 
@@ -390,7 +402,8 @@ private struct Rules {
     guard let hours = snapshot.workHoursToday, now >= hours.end,
       calendar.isDate(now, inSameDayAs: hours.end), !firedToday("endOfDay"),
       !memory.fired.contains(where: {
-        $0.key.hasPrefix("ritual:shutdown:") && calendar.isDate($0.value, inSameDayAs: now)
+        ($0.key.hasPrefix("ritual:shutdown:") || $0.key == "ritualDone:shutdown")
+          && calendar.isDate($0.value, inSameDayAs: now)
       })
     else { return [] }
     var values = ["time": time(now)]
@@ -401,6 +414,138 @@ private struct Rules {
     return [Candidate(trigger: .endOfDay, key: "endOfDay", values: values, tags: tags)]
   }
 
+  /// What an action says, highest priority first. Each reaction has its own cooldown.
+  func reaction(_ event: GuideEvent) -> [Candidate] {
+    switch event {
+    case .completed:
+      return [statsMilestone(), completion(event)].compactMap { $0 }
+    case .achievementUnlocked(let id, let name):
+      let key = "achievement:\(id)"
+      guard memory.fired[key] == nil else { return [] }
+      return [Candidate(trigger: .achievementUnlocked, key: key, values: ["achievement": name])]
+    case .ritualFinished(let kind, let skipped):
+      let key = "\(skipped ? "ritualSkipped" : "ritualDone"):\(kind.rawValue)"
+      guard !firedToday(key) else { return [] }
+      var values: [String: String] = [:]
+      if kind == .shutdown, snapshot.doneToday > 0 { values["done"] = number(snapshot.doneToday) }
+      if kind == .weeklyReview, snapshot.doneThisWeek > 0 {
+        values["done"] = number(snapshot.doneThisWeek)
+      }
+      var tags: Set<String> = [kind.rawValue]
+      if skipped { tags.insert("skipped") }
+      return [Candidate(trigger: .ritualFinished, key: key, values: values, tags: tags)]
+    case .goalClosed(let id, let name, let achieved):
+      let key = "goalClosed:\(id)"
+      guard !firedToday(key) else { return [] }
+      return [
+        Candidate(
+          trigger: .goalClosed, key: key, values: ["goal": name],
+          tags: [achieved ? "achieved" : "dropped"])
+      ]
+    case .goalCheckedIn(let name, let rating):
+      guard elapsed(since: "goalCheckedIn") >= 30 * 60 else { return [] }
+      return [
+        Candidate(
+          trigger: .goalCheckedIn, key: "goalCheckedIn", values: ["goal": name],
+          tags: [rating.rawValue])
+      ]
+    case .clarified:
+      let peak = memory.inboxPeak ?? 0
+      guard snapshot.inboxCount == 0, peak >= 5, !firedToday("inboxCleared") else { return [] }
+      return [
+        Candidate(trigger: .inboxCleared, key: "inboxCleared", values: ["count": number(peak)])
+      ]
+    case .swapped(let projectID, let name):
+      let key = "swapped:\(projectID)"
+      guard !firedToday(key) else { return [] }
+      return [Candidate(trigger: .projectSwapped, key: key, values: ["project": name])]
+    case .dropped(let task, let createdAt):
+      let age = now.timeIntervalSince(createdAt)
+      guard age >= 14 * 86400, elapsed(since: "dropped") >= 3600 else { return [] }
+      return [
+        Candidate(
+          trigger: .taskDropped, key: "dropped",
+          values: ["task": task.title, "days": number(Int(age / 86400))])
+      ]
+    }
+  }
+
+  static let totalMilestones = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+  static let streakMilestones = [3, 5, 10, 20, 30, 50, 100]
+
+  /// A Done that reaches a count worth a remark: the total, the work-day streak, a best week
+  /// (10 or more) or a best day (5 or more). Each total and streak speaks once; the records at
+  /// most once a day. It replaces the plain completion remark, which it also holds off for
+  /// 10 minutes.
+  func statsMilestone() -> Candidate? {
+    let stats = snapshot.stats
+    guard snapshot.doneToday > 0 else { return nil }
+    func candidate(_ key: String, _ tag: String, _ values: [String: String], daily: Bool = false)
+      -> Candidate?
+    {
+      guard daily ? !firedToday(key) : memory.fired[key] == nil else { return nil }
+      return Candidate(
+        trigger: .statsMilestone, key: key, values: values, tags: [tag], alsoFires: ["completed"])
+    }
+    if Self.totalMilestones.contains(stats.doneTotal) {
+      return candidate(
+        "stats:total:\(stats.doneTotal)", "total", ["count": number(stats.doneTotal)])
+    }
+    if Self.streakMilestones.contains(stats.streakDays) {
+      return candidate(
+        "stats:streak:\(stats.streakDays)", "streak", ["days": number(stats.streakDays)])
+    }
+    if snapshot.doneThisWeek >= 10, snapshot.doneThisWeek > stats.bestWeekBefore,
+      let candidate = candidate(
+        "stats:weekRecord", "weekRecord", ["count": number(snapshot.doneThisWeek)], daily: true)
+    {
+      return candidate
+    }
+    if snapshot.doneToday >= 5, snapshot.doneToday > stats.bestDayBefore {
+      return candidate(
+        "stats:dayRecord", "dayRecord", ["count": number(snapshot.doneToday)], daily: true)
+    }
+    return nil
+  }
+
+  /// When the menu was last opened at least 3 days ago. Once a day.
+  func welcomeBack() -> [Candidate] {
+    guard let days = snapshot.daysAway, days >= 3, !firedToday("welcomeBack") else { return [] }
+    var values = ["days": number(days)]
+    values["task"] = snapshot.pick?.task.title
+    var tags: Set<String> = []
+    if days >= 7 { tags.insert("long") }
+    if !snapshot.deadlinesPassed.isEmpty || !snapshot.missedAppointments.isEmpty {
+      tags.insert("backlog")
+    }
+    return [Candidate(trigger: .welcomeBack, key: "welcomeBack", values: values, tags: tags)]
+  }
+
+  /// The first opening of a week on a work day, once a week, when last week or the one before had
+  /// a Done. Only one empty week is remarked on, not every week of a long break.
+  func weekRecap() -> [Candidate] {
+    let stats = snapshot.stats
+    guard snapshot.workHoursToday != nil,
+      stats.doneLastWeek > 0 || stats.doneWeekBeforeLast > 0,
+      !(memory.fired["weekRecap"].map {
+        calendar.isDate($0, equalTo: now, toGranularity: .weekOfYear)
+      } ?? false)
+    else { return [] }
+    var values: [String: String] = [:]
+    var tags: Set<String> = []
+    if stats.doneLastWeek == 0 {
+      tags.insert("quiet")
+    } else {
+      values["done"] = number(stats.doneLastWeek)
+      if stats.doneLastWeek > stats.doneWeekBeforeLast { tags.insert("better") }
+      if stats.doneLastWeek >= 3, stats.doneLastWeek > stats.bestWeekBeforeLast {
+        tags.insert("record")
+      }
+    }
+    if stats.doneWeekBeforeLast > 0 { values["before"] = number(stats.doneWeekBeforeLast) }
+    return [Candidate(trigger: .weekRecap, key: "weekRecap", values: values, tags: tags)]
+  }
+
   /// A spoken line at most every 10 minutes, except the 3rd and 5th task of the day.
   func completion(_ event: GuideEvent) -> Candidate? {
     guard case .completed(_, let createdAt, let estimate, let worked) = event else {
@@ -409,8 +554,10 @@ private struct Rules {
     let milestone = snapshot.doneToday == 3 || snapshot.doneToday == 5
     guard milestone || elapsed(since: "completed") >= 10 * 60 else { return nil }
     var candidate = Candidate(trigger: .taskCompleted, key: "completed")
+    if snapshot.doneToday == 1 { candidate.tags.insert("firstOfDay") }
+    if snapshot.nowIsEmpty { candidate.tags.insert("clear") }
     if milestone {
-      candidate.tags = ["milestone"]
+      candidate.tags.insert("milestone")
       candidate.values["done"] = number(snapshot.doneToday)
     }
     if now.timeIntervalSince(createdAt) >= 2 * 86400 {

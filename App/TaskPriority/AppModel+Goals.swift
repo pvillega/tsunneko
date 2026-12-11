@@ -1,5 +1,6 @@
 import Foundation
 import TaskPriorityCore
+import TaskPriorityGuide
 import TaskPriorityStore
 
 /// Goals (C41): kept in SQLite only. They act through the reviews; the Now engine ignores them.
@@ -64,6 +65,10 @@ extension AppModel {
     copy.status = status
     copy.closedAt = status == .active ? nil : Date()
     saveGoal(copy, serving: Set(projects(serving: goal.id).map(\.id)))
+    if status != .active, lastError == nil {
+      guideReact(
+        .goalClosed(id: goal.id.uuidString, name: goal.name, achieved: status == .achieved))
+    }
   }
 
   func setGoal(_ goalID: UUID?, for project: ProjectRecord) {
@@ -75,6 +80,9 @@ extension AppModel {
   func checkIn(_ goalID: UUID, _ rating: GoalCheckIn.Rating, note: String) {
     perform {
       try store.record(GoalCheckIn(goalID: goalID, rating: rating, note: note, at: Date()))
+    }
+    if lastError == nil, let name = goals.first(where: { $0.id == goalID })?.name {
+      guideReact(.goalCheckedIn(name: name, rating: rating))
     }
   }
 

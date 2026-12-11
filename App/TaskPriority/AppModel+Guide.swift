@@ -34,9 +34,49 @@ extension AppModel {
   /// The menu just opened: start a new opening and maybe say something.
   /// Before setup there are no areas or capacity to judge, so the guide waits for it.
   func guideMenuOpened(inboxOpen: Bool) {
-    guideOpenedAt = Date()
+    let now = Date()
+    guideOpenedAt = now
+    guideMenuOpen = true
     inboxPaneOpen = inboxOpen
-    if !needsOnboarding { guideSpeak(events: []) }
+    updateDaysAway(now)
+    guard !needsOnboarding else { return }
+    // A reaction to something done outside the menu speaks now, unless it is over 2 hours old.
+    let pending = guidePending.flatMap { now.timeIntervalSince($0.at) < 2 * 3600 ? $0.event : nil }
+    guidePending = nil
+    guideSpeak(events: pending.map { [$0] } ?? [])
+  }
+
+  func guideMenuClosed() { guideMenuOpen = false }
+
+  /// Reacts to an action. With the menu closed there is nowhere to speak, so the reaction waits
+  /// for the next opening; only the latest one is kept.
+  func guideReact(_ event: GuideEvent) {
+    if guideMenuOpen {
+      guideSpeak(events: [event])
+    } else {
+      guidePending = (event, Date())
+    }
+  }
+
+  /// The achievements work calls this when an achievement unlocks, once per `id`.
+  func guideAchievementUnlocked(id: String, name: String) {
+    guideReact(.achievementUnlocked(id: id, name: name))
+  }
+
+  static let guideLastOpenedKey = "guide.lastOpened"
+
+  /// On the first opening of a day, how many days it has been since an earlier day's opening.
+  private func updateDaysAway(_ now: Date) {
+    let calendar = Calendar.current
+    if let last = UserDefaults.app.object(forKey: Self.guideLastOpenedKey) as? Date,
+      !calendar.isDate(last, inSameDayAs: now)
+    {
+      guideDaysAway =
+        calendar.dateComponents(
+          [.day], from: calendar.startOfDay(for: last), to: calendar.startOfDay(for: now)
+        ).day
+    }
+    UserDefaults.app.set(now, forKey: Self.guideLastOpenedKey)
   }
 
   /// Asks the engine, and shows its bubble if it has one.
@@ -46,7 +86,8 @@ extension AppModel {
     let engine = GuideEngine(
       pack: pack, generic: Self.guideGeneric, settings: settings.guide, calendar: .current)
     var memory = guideMemory
-    let bubble = engine.decide(guideSnapshot(opened: opened, now: now), events: events, memory: &memory, now: now)
+    let bubble = engine.decide(
+      guideSnapshot(opened: opened, now: now), events: events, memory: &memory, now: now)
     guideMemory = memory
     if let bubble { guideBubble = bubble }
   }
@@ -68,7 +109,9 @@ extension AppModel {
     complete(id)
     guard self.record(id)?.status == .done else { return }
     var estimate: EstimateRange?
-    if let min = record.estimateMin, let likely = record.estimateLikely, let max = record.estimateMax {
+    if let min = record.estimateMin, let likely = record.estimateLikely,
+      let max = record.estimateMax
+    {
       estimate = EstimateRange(min: min, likely: likely, max: max)
     }
     let task = GuideTask(id: record.id.uuidString, title: record.title)
@@ -87,13 +130,15 @@ extension AppModel {
     if settings.workDays.contains(calendar.component(.weekday, from: now)) {
       snapshot.workHoursToday = DateInterval(
         start: day.addingTimeInterval(Double(settings.workStartMinute) * 60),
-        end: day.addingTimeInterval(Double(max(settings.workEndMinute, settings.workStartMinute)) * 60))
+        end: day.addingTimeInterval(
+          Double(max(settings.workEndMinute, settings.workStartMinute)) * 60))
     }
     if inboxPaneOpen { snapshot.openScreen = .inbox }
     if let ritual = activeRitual { snapshot.openScreen = .ritual(ritual) }
 
     let view = context.nowView()
     if case .commitment = view.decision { snapshot.commitmentInProgress = true }
+    if case .nothing = view.decision { snapshot.nowIsEmpty = true }
     snapshot.missedAppointments = view.missed.compactMap { task in
       task.time.map { .init(task: guideTask(task), due: $0) }
     }
@@ -150,12 +195,18 @@ extension AppModel {
     snapshot.oldestInboxItem = inbox.map(\.createdAt).min()
 
     let week = calendar.dateInterval(of: .weekOfYear, for: now)?.start ?? day
-    let history = (try? store.history(since: min(week, day))) ?? []
+    let allHistory = (try? store.history(since: .distantPast)) ?? []
+    let history = allHistory.filter { $0.at >= min(week, day) }
+    snapshot.stats = GuideStats(
+      doneAt: allHistory.filter { $0.kind == .done }.map(\.at), workDays: settings.workDays,
+      now: now, calendar: calendar)
+    snapshot.daysAway = guideDaysAway
     snapshot.doneToday = history.filter { $0.kind == .done && $0.at >= day }.count
     snapshot.doneThisWeek = history.filter { $0.kind == .done && $0.at >= week }.count
     let activity = history.filter { $0.kind == .done || $0.kind == .worked }.map(\.at).max()
     snapshot.lastActivity = [activity, lastWake].compactMap { $0 }.max()
-    let snoozes = Dictionary(grouping: history.filter { $0.kind == .snoozed }.compactMap(\.taskId)) { $0 }
+    let snoozes = Dictionary(grouping: history.filter { $0.kind == .snoozed }.compactMap(\.taskId))
+    { $0 }
     if let id = snoozes.first(where: { $0.value.count >= 3 })?.key, let record = record(id),
       record.status == .next
     {

@@ -396,23 +396,38 @@ extension HelpTopic {
       .steps([
         "A task past its deadline, or an appointment you missed on an earlier day.",
         "A heads-up: a commitment that takes over Now within 15 minutes, a cue reminder whose time came, or a Waiting For item whose follow-up date came.",
+        "A welcome back, when you have not opened the menu for 3 days or more. Once a day.",
         "A ritual that is due: Daily planning, Shutdown, Weekly Review or Annual Review. It reminds you once, and once more halfway before the banner goes away.",
         "A limit you have gone over (Settings › Limits), or a week planned above 85% of its capacity.",
         "A full inbox: 10 items or more, or an oldest item older than 3 days (Settings › Guide).",
         "A project waiting for you that the pick did not serve. Work projects only during work hours.",
+        "A recap of last week: how many tasks you did and whether that beat the week before. Once a week, on a work day.",
         "A free gap of 45 minutes or more that the pick fits.",
         "During work hours, 3 hours with nothing done, or the same task snoozed 3 times this week.",
         "After work hours end on a work day, a goodbye, unless it already reminded you of Shutdown today.",
       ]),
       .text(
-        "When you click **Done** on Now or Today it may also react, at most once every 10 minutes, and always on your 3rd and 5th task of the day."
+        "When you click **Done** on Now or Today it may also react, at most once every 10 minutes, and always on your 3rd and 5th task of the day. It says something extra, and skips the 10-minute wait, when that Done reaches a total of 10, 25, 50, 100, 250, 500, 1000, 2500 or 5000 tasks; a streak of 3, 5, 10, 20, 30, 50 or 100 work days in a row with something done (days off don't break it); your best week so far (10 tasks or more); or your best day so far (5 tasks or more). Each total and streak is remarked on once; a best week or day at most once a day."
       ),
+      .heading("When it reacts to what you do"),
+      .text(
+        "Besides Done, the guide may react right after these actions. Each has its own wait, and a reaction speaks only if the menu is open: when you did it in another window, it waits and speaks the next time you open the menu, if that is within 2 hours."
+      ),
+      .bullets([
+        "An achievement unlocks: once for each achievement.",
+        "You finish or skip a ritual: once per ritual a day. Finishing Shutdown also keeps the goodbye quiet.",
+        "You mark a goal Achieved or Dropped: once per goal a day.",
+        "You check in on a goal: at most once every 30 minutes, so a Weekly Review that checks in several goals says one thing.",
+        "You clarify the last item of an inbox that held 5 or more: once a day.",
+        "You click **Swap to this project**: once per project a day.",
+        "You drop a task that is 14 days old or more: at most once an hour. Younger tasks drop in silence.",
+      ]),
       .heading("When it stays quiet"),
       .bullets([
         "Until you finish setup, apart from reacting to **Done**.",
         "While a commitment has taken over Now, except for heads-ups.",
         "After it has spoken: each kind of remark waits before it comes back (once a day for a missed deadline or a limit, 4 hours and 5 more items for the inbox, and so on).",
-        "Above 6 remarks an hour or 15 a day on **Normal** (twice that on **Chatty**). **Quiet** only reacts to **Done**.",
+        "Above 6 remarks an hour or 15 a day on **Normal** (twice that on **Chatty**). **Quiet** only reacts to **Done**, including its milestones.",
         "On the screen that already deals with it: no inbox remarks on the Inbox pane, none about a ritual while its window is open.",
         "**Not today** on a bubble keeps that kind of remark quiet until tomorrow. The bubble goes away by itself after 8 seconds.",
         "It does not repeat a line within a week while it has others that fit. Each remark is picked at random from the guide's own lines and the lines every guide shares.",

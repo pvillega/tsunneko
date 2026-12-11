@@ -7,6 +7,7 @@ import Testing
 private let calendar: Calendar = {
   var calendar = Calendar(identifier: .gregorian)
   calendar.timeZone = TimeZone(identifier: "UTC")!
+  calendar.firstWeekday = 2
   return calendar
 }()
 
@@ -138,7 +139,7 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
     let evenings = [0, 1, 3].map { done in
       (
         GuideTrigger.endOfDay, "end of day, \(done) done",
-        snapshot(at(0, 18)) { $0.doneToday = done }, [GuideEvent]()
+        snapshot(at(0, 18)) { $0.doneToday = done }, [GuideEvent](), GuideMemory()
       )
     }
     let estimate = EstimateRange(min: 20, likely: 30, max: 40)
@@ -151,17 +152,118 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
         .completed(task("d"), createdAt: at(0, 8), estimate: estimate, minutesWorked: 30)
       ),
     ]
-    let situations =
-      (cases + rituals).map { ($0.0, $0.1, snapshot(now, $0.2), [GuideEvent]()) } + evenings
-      + completions.map { name, count, event in
-        (GuideTrigger.taskCompleted, name, snapshot(now) { $0.doneToday = count }, [event])
+    // The overdue remark outranks the welcome, so it must have spoken already today.
+    var overdueSpoke = GuideMemory()
+    overdueSpoke.fired["overdue:a"] = now
+    var peaked = GuideMemory()
+    peaked.inboxPeak = 8
+    let weekStats = { (last: Int, before: Int, best: Int) -> (inout GuideSnapshot) -> Void in
+      {
+        $0.stats.doneLastWeek = last
+        $0.stats.doneWeekBeforeLast = before
+        $0.stats.bestWeekBeforeLast = best
       }
-    for (trigger, name, situation, events) in situations {
+    }
+    let reactions: [(GuideTrigger, String, GuideSnapshot, [GuideEvent], GuideMemory)] = [
+      (.taskCompleted, "clear", snapshot(now) { $0.nowIsEmpty = true }, [done()], GuideMemory()),
+      (
+        .statsMilestone, "total",
+        snapshot(now) {
+          $0.doneToday = 1
+          $0.stats.doneTotal = 100
+        }, [done()],
+        GuideMemory()
+      ),
+      (
+        .statsMilestone, "streak",
+        snapshot(now) {
+          $0.doneToday = 1
+          $0.stats.streakDays = 10
+        }, [done()],
+        GuideMemory()
+      ),
+      (
+        .statsMilestone, "week record",
+        snapshot(now) {
+          $0.doneToday = 1
+          $0.doneThisWeek = 12
+          $0.stats.bestWeekBefore = 8
+        }, [done()], GuideMemory()
+      ),
+      (
+        .statsMilestone, "day record",
+        snapshot(now) {
+          $0.doneToday = 6
+          $0.stats.bestDayBefore = 4
+        }, [done()], GuideMemory()
+      ),
+      (
+        .achievementUnlocked, "achievement", snapshot(now),
+        [.achievementUnlocked(id: "early", name: "Early Bird")], GuideMemory()
+      ),
+      (.inboxCleared, "inbox cleared", snapshot(now), [.clarified], peaked),
+      (
+        .projectSwapped, "swap", snapshot(now), [.swapped(projectID: "p", name: "Garden")],
+        GuideMemory()
+      ),
+      (
+        .taskDropped, "drop", snapshot(now), [.dropped(task("x"), createdAt: at(-20, 9))],
+        GuideMemory()
+      ),
+      (
+        .goalClosed, "goal achieved", snapshot(now),
+        [.goalClosed(id: "g", name: "Run 10k", achieved: true)], GuideMemory()
+      ),
+      (
+        .goalClosed, "goal dropped", snapshot(now),
+        [.goalClosed(id: "g", name: "Run 10k", achieved: false)], GuideMemory()
+      ),
+      (.welcomeBack, "away", snapshot(now) { $0.daysAway = 4 }, [], GuideMemory()),
+      (.welcomeBack, "away long", snapshot(now) { $0.daysAway = 9 }, [], GuideMemory()),
+      (
+        .welcomeBack, "away with backlog",
+        snapshot(now) {
+          $0.daysAway = 4
+          $0.deadlinesPassed = [.init(task: task("a"), due: at(-5, 8))]
+        }, [], overdueSpoke
+      ),
+      (.weekRecap, "recap", snapshot(now, weekStats(5, 5, 8)), [], GuideMemory()),
+      (.weekRecap, "recap record", snapshot(now, weekStats(9, 5, 6)), [], GuideMemory()),
+      (.weekRecap, "recap better", snapshot(now, weekStats(6, 4, 8)), [], GuideMemory()),
+      (.weekRecap, "recap quiet", snapshot(now, weekStats(0, 4, 8)), [], GuideMemory()),
+    ]
+    let finished = Ritual.Kind.allCases.flatMap { kind in
+      [false, true].map { skipped in
+        (
+          GuideTrigger.ritualFinished, "\(kind.rawValue)\(skipped ? " skipped" : " finished")",
+          snapshot(now) {
+            $0.doneToday = 2
+            $0.doneThisWeek = 5
+          }, [GuideEvent.ritualFinished(kind, skipped: skipped)], GuideMemory()
+        )
+      }
+    }
+    let checkIns = GoalCheckIn.Rating.allCases.map { rating in
+      (
+        GuideTrigger.goalCheckedIn, "check-in \(rating.rawValue)", snapshot(now),
+        [GuideEvent.goalCheckedIn(name: "Run 10k", rating: rating)], GuideMemory()
+      )
+    }
+    let situations =
+      (cases + rituals).map { ($0.0, $0.1, snapshot(now, $0.2), [GuideEvent](), GuideMemory()) }
+      + evenings
+      + completions.map { name, count, event in
+        (
+          GuideTrigger.taskCompleted, name, snapshot(now) { $0.doneToday = count }, [event],
+          GuideMemory()
+        )
+      } + reactions + finished + checkIns
+    for (trigger, name, situation, events, memory) in situations {
       let opened = situation.menuOpenedAt
       for pack in packs {
         let engine = engine(pack: pack)
         let candidate = engine.candidates(
-          situation, events: events, memory: GuideMemory(), now: opened
+          situation, events: events, memory: memory, now: opened
         ).first
         #expect(candidate?.trigger == trigger, "\(name)")
         guard let candidate else { continue }
@@ -170,7 +272,7 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
         )
         #expect(
           !engine.eligible(generic, for: candidate).isEmpty, "generic has no line for \(name)")
-        var memory = GuideMemory()
+        var memory = memory
         let bubble = engine.decide(situation, events: events, memory: &memory, now: opened)
         #expect(bubble?.text.contains("{") == false, "\(name): \(bubble?.text ?? "")")
       }
@@ -338,7 +440,7 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
   }
 
   @Test func idleCountsFromTheStartOfWorkNotFromLastNight() {
-    var memory = GuideMemory()
+    let memory = GuideMemory()
     func open(_ now: Date) -> GuideEngine.Candidate? {
       let lazy = snapshot(now) { $0.lastActivity = at(-1, 17) }
       return engine().candidates(lazy, events: [], memory: memory, now: now).first
@@ -366,6 +468,232 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
     #expect(engine().decide(shutdown, memory: &memory, now: at(0, 17, 30))?.trigger == .ritualDue)
     let later = snapshot(at(0, 19)) { $0.doneToday = 2 }
     #expect(engine().decide(later, memory: &memory, now: at(0, 19)) == nil)
+  }
+}
+
+/// An engine whose only lines are one plain line per event, so these tests check when the guide
+/// speaks, not what the packs say.
+private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
+  let lines = GuideLines(
+    uniqueKeysWithValues: GuideTrigger.allCases.map { trigger in
+      let json = #"{"id": "plain.\#(trigger.rawValue)", "mood": "smug", "text": "Hm."}"#
+      return (trigger, [try! JSONDecoder().decode(GuideLine.self, from: Data(json.utf8))])
+    })
+  var pack = tsunneko
+  pack.lines = [:]
+  var settings = GuideSettings()
+  settings.chattiness = chattiness
+  return GuideEngine(pack: pack, generic: lines, settings: settings, calendar: calendar)
+}
+
+@Suite struct GuideReactionTests {
+  private func speak(
+    _ engine: GuideEngine, _ now: Date, _ events: [GuideEvent] = [], memory: inout GuideMemory,
+    _ edit: (inout GuideSnapshot) -> Void = { _ in }
+  ) -> GuideTrigger? {
+    engine.decide(snapshot(now, edit), events: events, memory: &memory, now: now)?.trigger
+  }
+
+  @Test func aDoneThatReachesAMilestoneSpeaksOnceAndHoldsOffTheNextRemark() {
+    var memory = GuideMemory()
+    let hundred = { (snapshot: inout GuideSnapshot) in
+      snapshot.doneToday = 1
+      snapshot.stats.doneTotal = 100
+      snapshot.stats.streakDays = 10
+    }
+    // The total outranks the streak that the same Done also reaches.
+    var bubble = plain().decide(
+      snapshot(at(0, 10), hundred), events: [done()], memory: &memory, now: at(0, 10))
+    #expect(bubble?.trigger == .statsMilestone)
+    // Nothing for the streak, which the Done a minute later still holds at 10, until 10 minutes pass.
+    bubble = plain().decide(
+      snapshot(at(0, 10), hundred), events: [done()], memory: &memory, now: at(0, 10, 1))
+    #expect(bubble == nil)
+    // 101 is no milestone; the plain remark returns after the 10 minutes the milestone held off.
+    let after = { (snapshot: inout GuideSnapshot) in
+      snapshot.doneToday = 2
+      snapshot.stats.doneTotal = 101
+    }
+    #expect(
+      speak(plain(), at(0, 10, 9, 59), [done()], memory: &memory, after) == nil)
+    #expect(speak(plain(), at(0, 10, 10), [done()], memory: &memory, after) == .taskCompleted)
+  }
+
+  @Test func theStreakMilestoneComesWhenNoTotalIsReached() {
+    var memory = GuideMemory()
+    #expect(
+      speak(plain(), at(0, 10), [done()], memory: &memory) {
+        $0.doneToday = 1
+        $0.stats.doneTotal = 99
+        $0.stats.streakDays = 5
+      } == .statsMilestone)
+    var other = GuideMemory()
+    // A streak of 4 is not a milestone.
+    #expect(
+      speak(plain(), at(0, 10), [done()], memory: &other) {
+        $0.doneToday = 1
+        $0.stats.streakDays = 4
+      } == .taskCompleted)
+  }
+
+  @Test func recordsNeedEnoughDoneAndSpeakOnceADay() {
+    var memory = GuideMemory()
+    func record(_ now: Date, today: Int, week: Int) -> GuideTrigger? {
+      speak(plain(), now, [done()], memory: &memory) {
+        $0.doneToday = today
+        $0.doneThisWeek = week
+        $0.stats.bestDayBefore = 4
+        $0.stats.bestWeekBefore = 9
+      }
+    }
+    // 4 equals the best day; 5 beats it. A week of 9 equals the best; 10 beats it.
+    #expect(record(at(0, 10), today: 4, week: 9) == .taskCompleted)
+    #expect(record(at(0, 11), today: 5, week: 9) == .statsMilestone)
+    #expect(record(at(0, 12), today: 6, week: 10) == .statsMilestone)
+    #expect(record(at(0, 13), today: 7, week: 11) == .taskCompleted)
+    #expect(record(at(1, 10), today: 5, week: 11) == .statsMilestone)
+  }
+
+  @Test func quietKeepsTheDoneRemarksAndDropsTheOtherReactions() {
+    var memory = GuideMemory()
+    let milestone = { (snapshot: inout GuideSnapshot) in
+      snapshot.doneToday = 1
+      snapshot.stats.doneTotal = 10
+    }
+    #expect(
+      speak(plain(.quiet), at(0, 10), [done()], memory: &memory, milestone) == .statsMilestone)
+    let others: [GuideEvent] = [
+      .achievementUnlocked(id: "a", name: "A"), .ritualFinished(.shutdown, skipped: false),
+      .goalCheckedIn(name: "G", rating: .slow), .swapped(projectID: "p", name: "P"),
+      .dropped(task("t"), createdAt: at(-30, 9)),
+    ]
+    for event in others {
+      #expect(speak(plain(.quiet), at(0, 10), [event], memory: &memory) == nil, "\(event)")
+      #expect(speak(plain(), at(0, 10), [event], memory: &memory) != nil, "\(event)")
+    }
+  }
+
+  @Test func anAchievementSpeaksOncePerId() {
+    var memory = GuideMemory()
+    let unlocked = { (id: String) in GuideEvent.achievementUnlocked(id: id, name: "Early Bird") }
+    #expect(speak(plain(), at(0, 10), [unlocked("early")], memory: &memory) == .achievementUnlocked)
+    #expect(speak(plain(), at(0, 11), [unlocked("early")], memory: &memory) == nil)
+    #expect(speak(plain(), at(0, 12), [unlocked("late")], memory: &memory) == .achievementUnlocked)
+  }
+
+  @Test func aFinishedShutdownSilencesEndOfDayButASkippedOneDoesNot() {
+    for (skipped, expected) in [(false, nil), (true, GuideTrigger.endOfDay)] {
+      var memory = GuideMemory()
+      let shutdown = GuideEvent.ritualFinished(.shutdown, skipped: skipped)
+      #expect(speak(plain(), at(0, 17, 30), [shutdown], memory: &memory) == .ritualFinished)
+      #expect(speak(plain(), at(0, 18), memory: &memory) == expected, "skipped \(skipped)")
+    }
+  }
+
+  @Test func aGoalCheckInSpeaksOnceInHalfAnHour() {
+    var memory = GuideMemory()
+    let checkIn = GuideEvent.goalCheckedIn(name: "Run 10k", rating: .onTrack)
+    #expect(speak(plain(), at(0, 10), [checkIn], memory: &memory) == .goalCheckedIn)
+    #expect(speak(plain(), at(0, 10, 29), [checkIn], memory: &memory) == nil)
+    #expect(speak(plain(), at(0, 10, 30), [checkIn], memory: &memory) == .goalCheckedIn)
+  }
+
+  @Test func clearingABigInboxSpeaksOnceADay() {
+    var memory = GuideMemory()
+    func clarify(_ now: Date, left: Int, opening: Bool = false) -> GuideTrigger? {
+      speak(plain(), now, opening ? [] : [.clarified], memory: &memory) { $0.inboxCount = left }
+    }
+    // The peak is remembered from earlier openings: 4 is too small, 6 is enough.
+    _ = clarify(at(0, 9), left: 4, opening: true)
+    #expect(clarify(at(0, 9, 5), left: 0) == nil)
+    _ = clarify(at(0, 10), left: 6, opening: true)
+    #expect(clarify(at(0, 10, 5), left: 1) == nil)
+    #expect(clarify(at(0, 10, 6), left: 0) == .inboxCleared)
+    // The peak starts over once the inbox is empty.
+    _ = clarify(at(0, 11), left: 5, opening: true)
+    #expect(clarify(at(0, 11, 5), left: 0) == nil)
+    #expect(memory.inboxPeak == nil)
+  }
+
+  @Test func aSwapSpeaksOncePerProjectADay() {
+    var memory = GuideMemory()
+    let swap = { (id: String) in GuideEvent.swapped(projectID: id, name: id) }
+    #expect(speak(plain(), at(0, 10), [swap("a")], memory: &memory) == .projectSwapped)
+    #expect(speak(plain(), at(0, 11), [swap("a")], memory: &memory) == nil)
+    #expect(speak(plain(), at(0, 12), [swap("b")], memory: &memory) == .projectSwapped)
+    #expect(speak(plain(), at(1, 10), [swap("a")], memory: &memory) == .projectSwapped)
+  }
+
+  @Test func onlyDroppingAnOldTaskSpeaksAndNotMoreThanOnceAnHour() {
+    var memory = GuideMemory()
+    func drop(_ now: Date, age: Int) -> GuideTrigger? {
+      speak(
+        plain(), now,
+        [.dropped(task("t"), createdAt: now.addingTimeInterval(-Double(age) * 86400))],
+        memory: &memory)
+    }
+    #expect(drop(at(0, 10), age: 13) == nil)
+    #expect(drop(at(0, 10), age: 14) == .taskDropped)
+    #expect(drop(at(0, 10, 59), age: 30) == nil)
+    #expect(drop(at(0, 11), age: 30) == .taskDropped)
+  }
+
+  @Test func welcomeBackNeedsThreeDaysAwayAndComesOnceADayAfterHeadsUps() {
+    var memory = GuideMemory()
+    let away = { (days: Int) in { (snapshot: inout GuideSnapshot) in snapshot.daysAway = days } }
+    #expect(speak(plain(), at(0, 10), memory: &memory, away(2)) == nil)
+    // A heads-up wins the first opening; the welcome follows at the next one.
+    #expect(
+      speak(plain(), at(0, 10), memory: &memory) {
+        $0.daysAway = 4
+        $0.nextCommitment = .init(id: "e", title: "Standup", takeover: at(0, 10, 5))
+      } == .headsUp)
+    #expect(speak(plain(), at(0, 11), memory: &memory, away(4)) == .welcomeBack)
+    #expect(speak(plain(), at(0, 12), memory: &memory, away(4)) == nil)
+    #expect(speak(plain(), at(1, 10), memory: &memory, away(4)) == .welcomeBack)
+  }
+
+  @Test func weekRecapComesOncePerWeekOnAWorkDayWithSomethingToRecap() {
+    var memory = GuideMemory()
+    let stats = { (last: Int, before: Int) in
+      { (snapshot: inout GuideSnapshot) in
+        snapshot.stats.doneLastWeek = last
+        snapshot.stats.doneWeekBeforeLast = before
+      }
+    }
+    #expect(speak(plain(), at(0, 10), memory: &memory, stats(0, 0)) == nil)
+    // Sunday has no work hours, so nothing is said until a work day.
+    #expect(
+      speak(plain(), at(-1, 10), memory: &memory) {
+        $0.workHoursToday = nil
+        $0.stats.doneLastWeek = 5
+      } == nil)
+    #expect(speak(plain(), at(0, 10), memory: &memory, stats(5, 0)) == .weekRecap)
+    #expect(speak(plain(), at(1, 10), memory: &memory, stats(5, 0)) == nil)
+    #expect(speak(plain(), at(7, 10), memory: &memory, stats(0, 4)) == .weekRecap)
+    // A second empty week in a row stays quiet.
+    #expect(speak(plain(), at(14, 10), memory: &memory, stats(0, 0)) == nil)
+  }
+
+  @Test func statsCountFromTheHistoryOfDoneMarks() {
+    // Today is Tuesday 8 Dec. Work days Monday to Friday.
+    let now = at(1, 12)
+    let dates = [
+      at(1, 9),  // Tue, this week
+      at(0, 9), at(0, 10),  // Mon, this week
+      at(-3, 9), at(-4, 9), at(-4, 10), at(-4, 11),  // last week: Fri, Thu x3
+      at(-10, 9), at(-14, 9),  // the week before last: Sat and Mon
+      at(-15, 9),  // Sunday of the week before that
+    ]
+    let stats = GuideStats(doneAt: dates, workDays: [2, 3, 4, 5, 6], now: now, calendar: calendar)
+    #expect(stats.doneTotal == 10)
+    #expect(stats.bestDayBefore == 3)
+    #expect(stats.doneLastWeek == 4)
+    #expect(stats.doneWeekBeforeLast == 2)
+    #expect(stats.bestWeekBefore == 4)
+    #expect(stats.bestWeekBeforeLast == 2)
+    // Tue and Mon had Done; the weekend is skipped; Fri and Thu had Done; Wed did not.
+    #expect(stats.streakDays == 4)
   }
 }
 

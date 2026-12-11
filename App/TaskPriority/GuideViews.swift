@@ -45,15 +45,24 @@ struct GuideBubbleRow: View {
 /// means the menu was opened.
 struct WindowOpenObserver: NSViewRepresentable {
   let opened: () -> Void
+  var closed: () -> Void = {}
 
   final class ObserverView: NSView {
     var opened: () -> Void = {}
+    var closed: () -> Void = {}
     private var token: NSObjectProtocol?
+    private var closeToken: NSObjectProtocol?
 
     override func viewDidMoveToWindow() {
       super.viewDidMoveToWindow()
       token.map(NotificationCenter.default.removeObserver)
+      closeToken.map(NotificationCenter.default.removeObserver)
       guard let window else { return }
+      closeToken = NotificationCenter.default.addObserver(
+        forName: NSWindow.didResignKeyNotification, object: window, queue: .main
+      ) { [weak self] _ in
+        MainActor.assumeIsolated { self?.closed() }
+      }
       token = NotificationCenter.default.addObserver(
         forName: NSWindow.didBecomeKeyNotification, object: window, queue: .main
       ) { [weak self] _ in
@@ -66,8 +75,12 @@ struct WindowOpenObserver: NSViewRepresentable {
   func makeNSView(context: Context) -> ObserverView {
     let view = ObserverView()
     view.opened = opened
+    view.closed = closed
     return view
   }
 
-  func updateNSView(_ view: ObserverView, context: Context) { view.opened = opened }
+  func updateNSView(_ view: ObserverView, context: Context) {
+    view.opened = opened
+    view.closed = closed
+  }
 }

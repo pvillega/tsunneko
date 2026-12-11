@@ -2,6 +2,7 @@ import AppKit
 import Foundation
 import TaskPriorityApple
 import TaskPriorityCore
+import TaskPriorityGuide
 import TaskPriorityStore
 
 /// UI actions. Each goes through `TaskService`, then bumps `revision` so views recompute.
@@ -77,7 +78,15 @@ extension AppModel {
 
   /// Every Drop button. A routine asks first: skip this occurrence, or stop it repeating.
   func drop(_ id: UUID) {
-    guard isRoutine(id) else { return setStatus(id, .dropped) }
+    let task = record(id)
+    let skip = {
+      self.setStatus(id, .dropped)
+      if self.lastError == nil, let task {
+        self.guideReact(
+          .dropped(GuideTask(id: id.uuidString, title: task.title), createdAt: task.createdAt))
+      }
+    }
+    guard isRoutine(id) else { return skip() }
     let alert = NSAlert()
     alert.messageText = String(localized: "Drop a routine")
     alert.informativeText = String(
@@ -89,7 +98,7 @@ extension AppModel {
     alert.addButton(withTitle: String(localized: "Cancel"))
     let answer = { (response: NSApplication.ModalResponse) in
       switch response {
-      case .alertFirstButtonReturn: self.setStatus(id, .dropped)
+      case .alertFirstButtonReturn: skip()
       case .alertSecondButtonReturn: self.perform { try self.service.stopRoutine(id, now: Date()) }
       default: break
       }
@@ -104,6 +113,7 @@ extension AppModel {
 
   func clarify(_ id: UUID, _ answer: Clarification) {
     perform { try service.clarify(id, answer, now: Date()) }
+    if lastError == nil { guideReact(.clarified) }
   }
 
   /// Swap to a project behind its share: its first eligible task jumps to the front of the plan.
@@ -116,6 +126,9 @@ extension AppModel {
       let lowest = context.tasks.compactMap(\.planRank).min() ?? 0
       record.planRank = lowest - 1
       try store.save(record, at: Date())
+    }
+    if lastError == nil, let name = projects.first(where: { $0.id == projectID })?.name {
+      guideReact(.swapped(projectID: projectID.uuidString, name: name))
     }
   }
 

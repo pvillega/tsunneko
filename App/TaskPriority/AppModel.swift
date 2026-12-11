@@ -37,6 +37,12 @@ final class AppModel {
   var guideBubble: GuideBubble?
   /// When the menu last opened; the guide speaks unprompted at most once per opening.
   var guideOpenedAt: Date?
+  /// Whether the menu is open, so a reaction to an action elsewhere waits for the next opening.
+  var guideMenuOpen = false
+  /// The latest reaction to an action taken while the menu was closed, kept for the next opening.
+  var guidePending: (event: GuideEvent, at: Date)?
+  /// Days since the menu was last opened on an earlier day, as of the first opening today.
+  var guideDaysAway: Int?
   /// Whether the menu shows the Inbox pane, so the guide doesn't nag about the inbox there.
   var inboxPaneOpen = false
   /// The last wake from sleep, so idle time doesn't count the time the Mac slept.

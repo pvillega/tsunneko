@@ -1,5 +1,6 @@
 import Foundation
 import TaskPriorityCore
+import TaskPriorityGuide
 import TaskPriorityStore
 
 /// Rituals (C11, C12, Q18): banners that expire, the flows behind them, and the Rituals list.
@@ -41,6 +42,7 @@ extension AppModel {
       }
     }
     if activeRitual == kind { activeRitual = nil }
+    guideReact(.ritualFinished(kind, skipped: outcome == .skipped))
   }
 
   /// The order rituals are listed in everywhere: the day's two, the week's, then the year's.

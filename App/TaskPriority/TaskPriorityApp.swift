@@ -186,10 +186,12 @@ struct MenuContent: View {
     .glassPanel()
     .animation(.easeInOut(duration: 0.2), value: model.guideBubble)
     .background(
-      WindowOpenObserver {
-        model.guideBubble = nil
-        model.guideMenuOpened(inboxOpen: pane == .inbox)
-      }
+      WindowOpenObserver(
+        opened: {
+          model.guideBubble = nil
+          model.guideMenuOpened(inboxOpen: pane == .inbox)
+        },
+        closed: { model.guideMenuClosed() })
     )
     .onChange(of: pane) { model.inboxPaneOpen = pane == .inbox }
   }
