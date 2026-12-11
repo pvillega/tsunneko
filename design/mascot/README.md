@@ -8,6 +8,7 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - `reference/cat-expressions-sheet.png`: the six moods in a 3 × 2 sheet (1536 × 1024), painted from `cat.png`. The second reference for any new expression.
 - `expressions/cat-<mood>.png`: the six moods cut from the sheet (about 512 × 512, transparent): smug, pleased, annoyed, worried, sleepy, proud. These are the cat's art states.
 - `siblings/fox.png`, `siblings/bunny.png`: example siblings painted from `cat.png`. Not in v1; they show what a new guide looks like when the rules are followed.
+- `siblings/tsunneko-<colour>.png` and `expressions/tsunneko-<colour>-<mood>.png`: the colour cats, Tsunneko recoloured with its pose, face and collar tag kept: red (Hinoko), yellow (Kinako), green (Matcha), blue (Aoi), pink (Momo) and slate (Sumi). Each sheet was painted from the colour cat's full body with `reference/cat-expressions-sheet.png` as a second reference for layout and poses.
 - `rig/mascot.py`: procedural Blender 4.5 script that builds a mascot on the shared rig and renders a turnaround, the expressions, a 3 s idle loop, a lineup, or exports glb, usdz and blend.
 - `rig/run_all.sh`: runs every mode into `rig/r/` (generated output, not committed).
 - `rig/cat-idle-sheet-256.webp`: the cat's idle loop from the rig, 72 frames at 24 fps in a 12 × 6 grid of 256 px cells.
@@ -20,7 +21,7 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - Faces three-quarters to the viewer's left. The app mirrors the sprite when the panel flips sides, so the tag must still read when mirrored.
 - Every guide ships the same states: smug, pleased, annoyed, worried, sleepy, proud, plus an idle loop. The pack test fails a guide that lacks one.
 - Sprite frame: a 256 × 256 point cell (512 px at @2x). Head centre at 38% from the top, feet at 92%. Ears may reach into the top 8%; tails stay inside the cell. That keeps the speech bubble anchored in the same place for every guide.
-- Palette anchors: the app icon's indigo `#4B3FE0` to violet `#A23BE8`. Cat fur `#EEEAFB`, fox `#F4A66C`, bunny `#DCEFF6`. A new guide picks a fur colour that differs clearly from these and reads on light and dark menus.
+- Palette anchors: the app icon's indigo `#4B3FE0` to violet `#A23BE8`. Cat fur `#EEEAFB`, fox `#F4A66C`, bunny `#DCEFF6`; colour cats red `#E8676B`, yellow `#F5D565`, green `#A9D49B`, blue `#86BDF0`, pink `#F5A3C7`, slate `#7A809C`. A new guide picks a fur colour that differs clearly from these and reads on light and dark menus.
 - Each guide has one personality line (the cat is a tsundere: harsh, then sweet, always useful) that its pack's lines follow.
 
 ## Making a new guide (for agents)
