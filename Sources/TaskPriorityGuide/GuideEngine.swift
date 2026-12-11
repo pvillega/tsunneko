@@ -28,15 +28,21 @@ public struct GuideMemory: Codable, Equatable, Sendable {
   }
 }
 
-/// Decides what the guide says, if anything. Pure: the same snapshot, events, memory and time
-/// always give the same answer.
+/// Decides what the guide says, if anything. Pure apart from the random line choice: the same
+/// snapshot, events, memory, time and random generator always give the same answer.
 public struct GuideEngine: Sendable {
   public var pack: GuidePack
+  /// Lines any mascot can say, pooled with the pack's own.
+  public var generic: GuideLines
   public var settings: GuideSettings
   public var calendar: Calendar
 
-  public init(pack: GuidePack, settings: GuideSettings = GuideSettings(), calendar: Calendar) {
+  public init(
+    pack: GuidePack, generic: GuideLines, settings: GuideSettings = GuideSettings(),
+    calendar: Calendar
+  ) {
     self.pack = pack
+    self.generic = generic
     self.settings = settings
     self.calendar = calendar
   }
@@ -59,20 +65,24 @@ public struct GuideEngine: Sendable {
   public func decide(
     _ snapshot: GuideSnapshot, events: [GuideEvent] = [], memory: inout GuideMemory, now: Date
   ) -> GuideBubble? {
+    var random = SystemRandomNumberGenerator()
+    return decide(snapshot, events: events, memory: &memory, now: now, using: &random)
+  }
+
+  public func decide(
+    _ snapshot: GuideSnapshot, events: [GuideEvent] = [], memory: inout GuideMemory, now: Date,
+    using random: inout some RandomNumberGenerator
+  ) -> GuideBubble? {
     memory.prune(now)
     let lastHour = memory.bubbles.filter { $0 > now.addingTimeInterval(-3600) }.count
     guard lastHour < settings.chattiness.hourlyCap,
       memory.bubbles.count < settings.chattiness.dailyCap
     else { return nil }
-    let rules = Rules(engine: self, snapshot: snapshot, memory: memory, now: now)
-    var candidates = events.last.flatMap(rules.completion).map { [$0] } ?? []
-    if settings.chattiness != .quiet,
-      !memory.bubbles.contains(where: { $0 >= snapshot.menuOpenedAt })
-    {
-      candidates += rules.unprompted()
-    }
+    let candidates = candidates(snapshot, events: events, memory: memory, now: now)
     for candidate in candidates where (memory.mutedUntil[candidate.trigger] ?? now) <= now {
-      guard let line = line(for: candidate, memory: memory, now: now) else { continue }
+      guard let line = line(for: candidate, memory: memory, now: now, using: &random) else {
+        continue
+      }
       memory.fired[candidate.key] = now
       memory.counts.merge(candidate.counts) { $1 }
       memory.lineUsed[line.id] = now
@@ -84,23 +94,41 @@ public struct GuideEngine: Sendable {
     return nil
   }
 
-  /// A line whose placeholders can all be filled and whose tags are all set. Among lines unused
-  /// for 7 days, the one that says the most about the situation (placeholders plus tags) wins,
-  /// then pack order; when all were used, the least recently used comes back.
-  func line(for candidate: Candidate, memory: GuideMemory, now: Date) -> GuideLine? {
-    let pool = (pack.lines[candidate.trigger] ?? []).filter { line in
+  /// What may speak, highest priority first: the latest event's reaction, then, once per
+  /// opening and unless quiet, every unprompted trigger that is true and off cooldown.
+  func candidates(
+    _ snapshot: GuideSnapshot, events: [GuideEvent], memory: GuideMemory, now: Date
+  ) -> [Candidate] {
+    let rules = Rules(engine: self, snapshot: snapshot, memory: memory, now: now)
+    var candidates = events.last.flatMap(rules.completion).map { [$0] } ?? []
+    if settings.chattiness != .quiet,
+      !memory.bubbles.contains(where: { $0 >= snapshot.menuOpenedAt })
+    {
+      candidates += rules.unprompted()
+    }
+    return candidates
+  }
+
+  /// A random line from the pack's and the generic lines for the candidate's trigger that were
+  /// not used for 7 days; when all were used, the least recently used comes back.
+  func line(
+    for candidate: Candidate, memory: GuideMemory, now: Date,
+    using random: inout some RandomNumberGenerator
+  ) -> GuideLine? {
+    let pool = eligible(pack.lines, for: candidate) + eligible(generic, for: candidate)
+    let used = { (line: GuideLine) in memory.lineUsed[line.id] ?? .distantPast }
+    let fresh = pool.filter { used($0) <= now.addingTimeInterval(-7 * 86400) }
+    return fresh.randomElement(using: &random) ?? pool.min { used($0) < used($1) }
+  }
+
+  /// The lines for the candidate's trigger whose placeholders can all be filled and whose tags
+  /// are all set.
+  func eligible(_ lines: GuideLines, for candidate: Candidate) -> [GuideLine] {
+    (lines[candidate.trigger] ?? []).filter { line in
       guard let placeholders = line.placeholders else { return false }
       return line.tags.isSubset(of: candidate.tags)
         && placeholders.isSubset(of: candidate.values.keys)
     }
-    let used = { (line: GuideLine) in memory.lineUsed[line.id] ?? .distantPast }
-    let fresh = pool.filter { used($0) <= now.addingTimeInterval(-7 * 86400) }
-    let detail = { (line: GuideLine) in line.tags.count + (line.placeholders?.count ?? 0) }
-    let best = fresh.reduce(nil as GuideLine?) { best, line in
-      guard let best, detail(best) >= detail(line) else { return line }
-      return best
-    }
-    return best ?? pool.min { used($0) < used($1) }
   }
 }
 
@@ -158,12 +186,12 @@ private struct Rules {
     let deadlines = snapshot.deadlinesPassed.sorted { $0.due < $1.due }.map {
       Candidate(
         trigger: .overdue, key: "overdue:\($0.task.id)",
-        values: ["task": $0.task.title, "when": dateTime($0.due)])
+        values: ["task": $0.task.title, "when": dateTime($0.due)], tags: ["deadline"])
     }
     let missed = snapshot.missedAppointments.map {
       Candidate(
         trigger: .overdue, key: "missed:\($0.task.id)",
-        values: ["appointment": $0.task.title, "day": weekday($0.due)])
+        values: ["appointment": $0.task.title, "day": weekday($0.due)], tags: ["missed"])
     }
     return (deadlines + missed).filter { !firedToday($0.key) }
   }
@@ -180,13 +208,15 @@ private struct Rules {
         "minutes": number(Int((next.takeover.timeIntervalSince(now) / 60).rounded(.up))),
       ]
       values["travel"] = next.travelMinutes.map(number)
-      candidates.append(Candidate(trigger: .headsUp, key: "headsUp:\(next.id)", values: values))
+      candidates.append(
+        Candidate(
+          trigger: .headsUp, key: "headsUp:\(next.id)", values: values, tags: ["commitment"]))
     }
     for cue in snapshot.cuesDue {
       candidates.append(
         Candidate(
           trigger: .headsUp, key: "cue:\(cue.task.id):\(Int(cue.at.timeIntervalSince1970))",
-          values: ["task": cue.task.title]))
+          values: ["task": cue.task.title], tags: ["cue"]))
     }
     for followUp in snapshot.followUpsDue {
       var values = ["waiting": followUp.task.title]
@@ -195,7 +225,7 @@ private struct Rules {
         Candidate(
           trigger: .headsUp,
           key: "followUp:\(followUp.task.id):\(Int(followUp.at.timeIntervalSince1970))",
-          values: values))
+          values: values, tags: ["followUp"]))
     }
     return candidates.filter { memory.fired[$0.key] == nil }
   }
@@ -232,7 +262,11 @@ private struct Rules {
         var values = ["goals": number(count), "limit": number(limit)]
         values["area"] = snapshot.areaNames[areaID]
         candidates.append(
-          (Candidate(trigger: .overLimit, key: "limit:goals:\(areaID)", values: values), count))
+          (
+            Candidate(
+              trigger: .overLimit, key: "limit:goals:\(areaID)", values: values, tags: ["goals"]),
+            count
+          ))
       case .activeProjects(let kind, let count, let limit):
         let values = [
           "projects": number(count), "kind": kind == .work ? "work" : "personal",
@@ -250,7 +284,10 @@ private struct Rules {
       case .dailyPlan(let count, let limit):
         let values = ["tasks": number(count), "limit": number(limit)]
         candidates.append(
-          (Candidate(trigger: .overLimit, key: "limit:plan", values: values), count))
+          (
+            Candidate(trigger: .overLimit, key: "limit:plan", values: values, tags: ["plan"]),
+            count
+          ))
       }
     }
     // Capacity's amber level (Q14) warns before the limit does.
@@ -270,10 +307,12 @@ private struct Rules {
   /// a number speaks.
   func hours(_ load: Double) -> (Candidate, Int) {
     guard load.isFinite else {
-      return (Candidate(trigger: .overLimit, key: "limit:hours"), Int.max)
+      return (Candidate(trigger: .overLimit, key: "limit:hours", tags: ["hours"]), Int.max)
     }
     return (
-      Candidate(trigger: .overLimit, key: "limit:hours", values: ["percent": percent(load)]),
+      Candidate(
+        trigger: .overLimit, key: "limit:hours", values: ["percent": percent(load)],
+        tags: ["hours"]),
       Int(load * 10)
     )
   }

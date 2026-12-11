@@ -30,7 +30,7 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 3. Paint its expression sheet with the "expression sheet" template, passing the new full-body image. Cut it into six files with the command below and name them `<id>-<mood>.png`.
 4. Inspect every cut at 120 points wide on a light and a dark background. Redo any mood that drifts off-model (wrong colours, missing collar tag, different proportions) instead of keeping it.
 5. Optional idle loop: add the guide to `SPECS` and `EARS` in `rig/mascot.py`, render `idle` with `MASCOT=<id>`, and build its sheet (below). Otherwise the app falls back to a still with its SwiftUI bob.
-6. Put the full-body image in `siblings/` (or `reference/` once it ships) and the cuts in `expressions/`. Then export the app sprites and write the pack's lines, as the guide engine's pack format requires.
+6. Put the full-body image in `siblings/` (or `reference/` once it ships) and the cuts in `expressions/`. Then run `design/mascot/export-app-art.sh <id>` to write the app's image sets, and add the pack's `pack.json` with its lines, as `docs/mascot-packs.md` describes.
 
 Use Amp's painter tool or another image model that takes reference images, always with a transparent background. Painter prompts are not deterministic: generate, inspect, and regenerate rather than editing pixels by hand.
 

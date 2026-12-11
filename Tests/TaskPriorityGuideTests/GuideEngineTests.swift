@@ -17,12 +17,28 @@ private func at(_ day: Int, _ hour: Int, _ minute: Int = 0, _ second: Int = 0) -
       year: 2026, month: 12, day: 7 + day, hour: hour, minute: minute, second: second))!
 }
 
-private let tsunneko = try! GuidePack.bundled().first { $0.id == "tsunneko" }!
+private let packs = try! GuidePack.bundled()
+private let generic = try! GuidePack.generic()
+private let tsunneko = packs.first { $0.id == "tsunneko" }!
 
-private func engine(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
+private func engine(_ chattiness: GuideChattiness = .normal, pack: GuidePack = tsunneko)
+  -> GuideEngine
+{
   var settings = GuideSettings()
   settings.chattiness = chattiness
-  return GuideEngine(pack: tsunneko, settings: settings, calendar: calendar)
+  return GuideEngine(pack: pack, generic: generic, settings: settings, calendar: calendar)
+}
+
+/// A seeded generator (SplitMix64), so random line choices repeat from run to run.
+private struct Seeded: RandomNumberGenerator {
+  var state: UInt64
+  mutating func next() -> UInt64 {
+    state &+= 0x9E37_79B9_7F4A_7C15
+    var z = state
+    z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+    z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+    return z ^ (z >> 31)
+  }
 }
 
 /// A work-day snapshot for a menu opened at `opened`, with 9:00 to 17:30 work hours.
@@ -49,7 +65,9 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
 }
 
 @Suite struct GuideEngineTests {
-  @Test func everySituationTheEngineProducesHasALine() {
+  /// Every mascot needs an own line and the generic pool a line for every situation, so a bubble
+  /// can always mix both.
+  @Test func everySituationHasAnOwnLineForEveryMascotAndAGenericLine() {
     let now = at(0, 12, 30)
     let area = UUID()
     let cases: [(GuideTrigger, String, (inout GuideSnapshot) -> Void)] = [
@@ -117,19 +135,45 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
         }
       )
     }
-    for (trigger, name, edit) in cases + rituals {
-      var memory = GuideMemory()
-      let bubble = engine().decide(snapshot(now, edit), memory: &memory, now: now)
-      #expect(bubble?.trigger == trigger, "\(name)")
-      #expect(bubble?.text.contains("{") == false, "\(name): \(bubble?.text ?? "")")
+    let evenings = [0, 1, 3].map { done in
+      (
+        GuideTrigger.endOfDay, "end of day, \(done) done",
+        snapshot(at(0, 18)) { $0.doneToday = done }, [GuideEvent]()
+      )
     }
-    for doneToday in [0, 1, 3] {
-      var memory = GuideMemory()
-      let evening = at(0, 18)
-      let bubble = engine().decide(
-        snapshot(evening) { $0.doneToday = doneToday }, memory: &memory, now: evening)
-      #expect(bubble?.trigger == .endOfDay, "end of day, \(doneToday) done")
-      #expect(bubble?.text.contains("{") == false)
+    let estimate = EstimateRange(min: 20, likely: 30, max: 40)
+    let completions: [(String, Int, GuideEvent)] = [
+      ("done", 1, done()),
+      ("milestone", 3, done()),
+      ("since weekday", 1, done(created: at(-3, 9))),
+      (
+        "on estimate", 1,
+        .completed(task("d"), createdAt: at(0, 8), estimate: estimate, minutesWorked: 30)
+      ),
+    ]
+    let situations =
+      (cases + rituals).map { ($0.0, $0.1, snapshot(now, $0.2), [GuideEvent]()) } + evenings
+      + completions.map { name, count, event in
+        (GuideTrigger.taskCompleted, name, snapshot(now) { $0.doneToday = count }, [event])
+      }
+    for (trigger, name, situation, events) in situations {
+      let opened = situation.menuOpenedAt
+      for pack in packs {
+        let engine = engine(pack: pack)
+        let candidate = engine.candidates(
+          situation, events: events, memory: GuideMemory(), now: opened
+        ).first
+        #expect(candidate?.trigger == trigger, "\(name)")
+        guard let candidate else { continue }
+        #expect(
+          !engine.eligible(pack.lines, for: candidate).isEmpty, "\(pack.id) has no line for \(name)"
+        )
+        #expect(
+          !engine.eligible(generic, for: candidate).isEmpty, "generic has no line for \(name)")
+        var memory = GuideMemory()
+        let bubble = engine.decide(situation, events: events, memory: &memory, now: opened)
+        #expect(bubble?.text.contains("{") == false, "\(name): \(bubble?.text ?? "")")
+      }
     }
   }
 
@@ -168,9 +212,7 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
     }
     #expect(complete(start, doneToday: 1)?.trigger == .taskCompleted)
     #expect(complete(at(0, 10, 9, 59), doneToday: 2) == nil)
-    let milestone = complete(at(0, 10, 9, 59), doneToday: 3)
-    #expect(milestone?.lineID == "done.streak" || milestone?.lineID == "done.milestone")
-    #expect(milestone?.text.hasPrefix("3 ") == true)
+    #expect(complete(at(0, 10, 9, 59), doneToday: 3)?.trigger == .taskCompleted)
     #expect(complete(at(0, 10, 19, 58), doneToday: 4) == nil)
     #expect(complete(at(0, 10, 19, 59), doneToday: 4)?.trigger == .taskCompleted)
   }
@@ -184,21 +226,31 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
         == .taskCompleted)
   }
 
-  @Test func linesRotateWithoutRepeatsForAWeekAndSkipLinesThatCannotBeFilled() {
-    var memory = GuideMemory()
-    var lines: [String] = []
-    for day in 0..<6 {
-      let now = at(day, 10)
-      if let bubble = engine().decide(snapshot(now, fullInbox), memory: &memory, now: now) {
-        lines.append(bubble.lineID)
-      }
+  @Test func linesComeAtRandomFromBothPoolsWithoutRepeatsForAWeek() throws {
+    func line(_ id: String, _ text: String) -> GuideLine {
+      try! JSONDecoder().decode(
+        GuideLine.self, from: Data(#"{"id": "\#(id)", "mood": "smug", "text": "\#(text)"}"#.utf8))
     }
-    // inbox.oldest needs {days}, which only an old inbox fills, so 4 lines rotate.
-    #expect(
-      lines == [
-        "inbox.collecting", "inbox.mess", "inbox.hoarding", "inbox.company", "inbox.collecting",
-        "inbox.mess",
-      ])
+    var pack = tsunneko
+    pack.lines = [.inboxGrowing: [line("own", "Clarify."), line("old", "{days} days old.")]]
+    let both: GuideLines = [.inboxGrowing: [line("generic", "Clarify, I said.")]]
+    var firsts = Set<String>()
+    for seed in 0..<20 {
+      var random = Seeded(state: UInt64(seed))
+      var memory = GuideMemory()
+      let engine = GuideEngine(pack: pack, generic: both, calendar: calendar)
+      // The inbox speaks once a day; {days} is never filled, so "old" never shows.
+      let lines = (0..<4).compactMap { day in
+        engine.decide(
+          snapshot(at(day, 10), fullInbox), memory: &memory, now: at(day, 10), using: &random)?
+          .lineID
+      }
+      #expect(Set(lines.prefix(2)) == ["own", "generic"], "seed \(seed): \(lines)")
+      // Both were used this week, so the least recently used comes back.
+      #expect(lines.suffix(2) == lines.prefix(2), "seed \(seed): \(lines)")
+      firsts.insert(lines[0])
+    }
+    #expect(firsts == ["own", "generic"])
   }
 
   @Test func inboxWaitsFourHoursAndFiveMoreItemsOnTheSameDay() {
@@ -220,7 +272,7 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
         snapshot(now) { $0.limitWarnings = [.activeProjects(kind: .work, count: count, limit: 5)] },
         memory: &memory, now: now)
     }
-    #expect(open(at(0, 10), count: 6)?.text.hasPrefix("6 active work projects") == true)
+    #expect(open(at(0, 10), count: 6)?.trigger == .overLimit)
     #expect(open(at(0, 11), count: 6) == nil)
     #expect(open(at(0, 12), count: 7)?.trigger == .overLimit)
     #expect(open(at(1, 10), count: 7)?.trigger == .overLimit)
@@ -287,11 +339,12 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
 
   @Test func idleCountsFromTheStartOfWorkNotFromLastNight() {
     var memory = GuideMemory()
-    func open(_ now: Date) -> GuideBubble? {
-      engine().decide(snapshot(now) { $0.lastActivity = at(-1, 17) }, memory: &memory, now: now)
+    func open(_ now: Date) -> GuideEngine.Candidate? {
+      let lazy = snapshot(now) { $0.lastActivity = at(-1, 17) }
+      return engine().candidates(lazy, events: [], memory: memory, now: now).first
     }
     #expect(open(at(0, 11, 59)) == nil)
-    #expect(open(at(0, 12))?.text.contains("for 3 hours") == true)
+    #expect(open(at(0, 12))?.values["hours"] == "3")
   }
 
   @Test func workProjectsDoNotStarveOutsideWorkHours() {
@@ -318,29 +371,47 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
 
 @Suite struct GuidePackTests {
   @Test func bundledPacksCanShip() throws {
-    let packs = try GuidePack.bundled()
     #expect(packs.map(\.id).contains("tsunneko"))
+    #expect(GuidePack.problems(generic, prefix: "generic.").isEmpty)
+    var ids = Set(generic.values.joined().map(\.id))
     for pack in packs {
       #expect(pack.problems.isEmpty, "\(pack.id): \(pack.problems)")
+      for line in pack.lines.values.joined() {
+        #expect(ids.insert(line.id).inserted, "line id \(line.id) is used twice")
+      }
+    }
+  }
+
+  /// The app's asset catalog has every mascot's full-body image and all six moods.
+  @Test func everyMascotHasItsArtInTheApp() throws {
+    let catalog = URL(fileURLWithPath: #filePath)
+      .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+      .appendingPathComponent("App/TaskPriority/Assets.xcassets")
+    for pack in packs {
+      for name in ([nil] + GuideMood.allCases).map(pack.image) {
+        let set = catalog.appendingPathComponent("\(name).imageset")
+        let png = set.appendingPathComponent("\(name).png")
+        #expect(FileManager.default.fileExists(atPath: png.path), "\(pack.id) has no \(name).png")
+      }
     }
   }
 
   @Test func problemsNameWhatIsWrong() throws {
     var pack = tsunneko
-    pack.art["sleepy"] = nil
-    pack.lines[.freeGap] = Array(pack.lines[.freeGap]!.prefix(2))
+    pack.lines[.freeGap] = []
     pack.lines[.idle]![0].text = "Stop {ignoring} me"
     pack.lines[.idle]![1].text = "Broken {task"
     pack.lines[.idle]![2].when = ["milestone"]
-    pack.lines[.endOfDay]![0].id = "idle.smaller"
+    pack.lines[.idle]![3].id = "generic.idle.smaller"
+    pack.lines[.endOfDay]![0].id = "tsunneko.idle.lifestyle"
     #expect(
       Set(pack.problems) == [
-        "art has no \"sleepy\" image",
-        "freeGap has 2 lines; it needs at least 3",
-        "idle.staring uses {ignoring}, which idle never fills",
-        "idle.snoozed has an unclosed brace",
-        "idle.forgot waits for tag \"milestone\", which idle never sets",
-        "line id idle.smaller is used twice",
+        "freeGap has no lines",
+        "tsunneko.idle.staring uses {ignoring}, which idle never fills",
+        "tsunneko.idle.snoozed has an unclosed brace",
+        "tsunneko.idle.forgot waits for tag \"milestone\", which idle never sets",
+        "line id generic.idle.smaller does not start with \"tsunneko.\"",
+        "line id tsunneko.idle.lifestyle is used twice",
       ])
   }
 }

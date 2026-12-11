@@ -23,11 +23,13 @@ public enum GuideTrigger: String, CaseIterable, Codable, CodingKeyRepresentable,
   }
 
   /// The tags the engine can set for this trigger. A line with `when` tags shows only when the
-  /// situation has all of them.
+  /// situation has all of them. Some name which case of the trigger happened, such as `missed`.
   public var tags: Set<String> {
     switch self {
+    case .overdue: ["deadline", "missed"]
+    case .headsUp: ["commitment", "cue", "followUp"]
     case .ritualDue: Set(Ritual.Kind.allCases.map(\.rawValue))
-    case .overLimit: ["projects"]
+    case .overLimit: ["goals", "projects", "plan", "hours"]
     case .taskCompleted: ["milestone"]
     case .freeGap: ["short", "long"]
     case .idle: ["idle", "snoozed"]

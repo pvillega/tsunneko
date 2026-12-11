@@ -7,6 +7,8 @@ import TaskPriorityStore
 /// engine what to say. It speaks only while the menu is open (C24: no notifications of its own).
 extension AppModel {
   static let guidePacks: [GuidePack] = (try? GuidePack.bundled()) ?? []
+  /// Lines every guide can say, pooled with the chosen guide's own.
+  static let guideGeneric: GuideLines = (try? GuidePack.generic()) ?? [:]
 
   /// The chosen pack, or nil when the guide is off.
   var guidePack: GuidePack? {
@@ -41,7 +43,8 @@ extension AppModel {
   func guideSpeak(events: [GuideEvent]) {
     guard let pack = guidePack, let opened = guideOpenedAt else { return }
     let now = Date()
-    let engine = GuideEngine(pack: pack, settings: settings.guide, calendar: .current)
+    let engine = GuideEngine(
+      pack: pack, generic: Self.guideGeneric, settings: settings.guide, calendar: .current)
     var memory = guideMemory
     let bubble = engine.decide(guideSnapshot(opened: opened, now: now), events: events, memory: &memory, now: now)
     guideMemory = memory

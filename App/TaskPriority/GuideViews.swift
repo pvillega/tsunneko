@@ -10,8 +10,8 @@ struct GuideBubbleRow: View {
 
   var body: some View {
     HStack(alignment: .top, spacing: 10) {
-      if let art = model.guidePack?.art[bubble.mood.rawValue] {
-        Image(art).resizable().scaledToFit().frame(width: 56, height: 56)
+      if let pack = model.guidePack {
+        Image(pack.image(bubble.mood)).resizable().scaledToFit().frame(width: 56, height: 56)
           .accessibilityHidden(true)
       }
       VStack(alignment: .leading, spacing: 6) {

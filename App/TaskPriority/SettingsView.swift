@@ -349,9 +349,19 @@ struct GuideSettingsTab: View {
     Form {
       Section {
         Picker("Guide", selection: $model.settings.guidePackID) {
-          ForEach(AppModel.guidePacks) { pack in
-            Text(verbatim: pack.name).tag(String?.some(pack.id))
+          ForEach(GuidePack.Theme.allCases, id: \.self) { theme in
+            let packs = AppModel.guidePacks.filter { $0.theme == theme }
+            if !packs.isEmpty {
+              Section {
+                ForEach(packs) { pack in
+                  Text(verbatim: pack.name).tag(String?.some(pack.id))
+                }
+              } header: {
+                themeName(theme)
+              }
+            }
           }
+          Divider()
           Text("Off").tag(String?.some(""))
         }
         .onAppear {
@@ -360,7 +370,11 @@ struct GuideSettingsTab: View {
           }
         }
         if let pack = model.guidePack {
-          Text(verbatim: pack.tone).font(.caption).foregroundStyle(.secondary)
+          HStack(spacing: 12) {
+            Image(pack.image(nil)).resizable().scaledToFit().frame(width: 64, height: 64)
+              .accessibilityHidden(true)
+            Text(verbatim: pack.tone).font(.caption).foregroundStyle(.secondary)
+          }
         }
         Text(
           "The guide speaks only while the menu is open, at most once each time you open it, and reacts when you mark a task Done."
@@ -400,6 +414,15 @@ struct GuideSettingsTab: View {
       }
     }
     .formStyle(.grouped)
+  }
+
+  private func themeName(_ theme: GuidePack.Theme) -> Text {
+    switch theme {
+    case .classic: Text("Classic")
+    case .colour: Text("Colour")
+    case .seasonal: Text("Seasonal")
+    case .animal: Text("Animals")
+    }
   }
 }
 
