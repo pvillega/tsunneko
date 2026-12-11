@@ -7,7 +7,7 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - `reference/cat.png`: the approved cat (direction A), full body, transparent, 1199 × 1312. The first reference image for every new piece of art.
 - `reference/cat-expressions-sheet.png`: the six moods in a 3 × 2 sheet (1536 × 1024), painted from `cat.png`. The second reference for any new expression.
 - `expressions/cat-<mood>.png`: the six moods cut from the sheet (about 512 × 512, transparent): smug, pleased, annoyed, worried, sleepy, proud. These are the cat's art states.
-- `siblings/fox.png`, `siblings/bunny.png`: example siblings painted from `cat.png`. Not in v1; they show what a new guide looks like when the rules are followed.
+- `siblings/<id>.png` and `expressions/<id>-<mood>.png`: the animal guides painted from `cat.png`: fox, bunny, penguin, gecko, hedgehog and axolotl. Their fur, collar and personality are in *Animal guides* below.
 - `siblings/tsunneko-<colour>.png` and `expressions/tsunneko-<colour>-<mood>.png`: the colour cats, Tsunneko recoloured with its pose, face and collar tag kept: red (Hinoko), yellow (Kinako), green (Matcha), blue (Aoi), pink (Momo) and slate (Sumi). Each sheet was painted from the colour cat's full body with `reference/cat-expressions-sheet.png` as a second reference for layout and poses.
 - `siblings/tsunneko-<season>.png` and `expressions/tsunneko-<season>-<mood>.png`: the seasonal Tsunnekos, the same cat with a seasonal accessory and collar: christmas (Noel), halloween (Hex), easter (Bun), summer (Sol), winter (Yuki), spring (Sakura), autumn (Momiji), valentine (Kokoro) and newyear (Kira). Hats and bunny ears reach above the cat's ears.
 - `rig/mascot.py`: procedural Blender 4.5 script that builds a mascot on the shared rig and renders a turnaround, the expressions, a 3 s idle loop, a lineup, or exports glb, usdz and blend.
@@ -22,8 +22,21 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - Faces three-quarters to the viewer's left. The app mirrors the sprite when the panel flips sides, so the tag must still read when mirrored.
 - Every guide ships the same states: smug, pleased, annoyed, worried, sleepy, proud, plus an idle loop. The pack test fails a guide that lacks one.
 - Sprite frame: a 256 × 256 point cell (512 px at @2x). Head centre at 38% from the top, feet at 92%. Ears may reach into the top 8%; tails stay inside the cell. That keeps the speech bubble anchored in the same place for every guide.
-- Palette anchors: the app icon's indigo `#4B3FE0` to violet `#A23BE8`. Cat fur `#EEEAFB`, fox `#F4A66C`, bunny `#DCEFF6`; colour cats red `#E8676B`, yellow `#F5D565`, green `#A9D49B`, blue `#86BDF0`, pink `#F5A3C7`, slate `#7A809C`. A new guide picks a fur colour that differs clearly from these and reads on light and dark menus.
+- Palette anchors: the app icon's indigo `#4B3FE0` to violet `#A23BE8`. Cat fur `#EEEAFB`, the animal guides as in their table; colour cats red `#E8676B`, yellow `#F5D565`, green `#A9D49B`, blue `#86BDF0`, pink `#F5A3C7`, slate `#7A809C`. A new guide picks a fur colour that differs clearly from these and reads on light and dark menus.
 - Each guide has one personality line (the cat is a tsundere: harsh, then sweet, always useful) that its pack's lines follow.
+
+## Animal guides
+
+Every sibling is still a tsundere (harsh, then sweet, always useful); the line says how its flavour differs from the cat's.
+
+| id | Name | Fur | Collar | Personality |
+| --- | --- | --- | --- | --- |
+| `fox` | Kitsu | orange `#F4A66C`, cream muzzle, plum ear tips | indigo `#4B3FE0` | Sly and teasing: mocks your plan with a smirk, then quietly hands you the better one. |
+| `bunny` | Usami | icy blue `#DCEFF6`, lavender ears | sky blue `#4E9FDB` | Flustered: panics and scolds when the day overflows, then fiercely guards your rest. |
+| `penguin` | Pengo | slate navy `#3D4A6B`, cream face and belly | marigold `#F5B83D` | Stiff and formal: lectures about punctuality like a butler, then admits it was worried you'd be late. |
+| `gecko` | Yamo | mint `#8FD9A8`, teal spots | magenta `#D94FA3` | Deadpan: "whatever, I'm just on the wall", yet notices every small thing you finished. |
+| `hedgehog` | Harri | cocoa spines `#9A6A4F`, cream face `#F6E6D2` | teal `#2BB3A3` | Prickly: bristles at every new task, goes soft the moment you finally rest. |
+| `axolotl` | Upa | pink `#F7B6CF`, coral gills `#E8638F` | violet `#7A4FE0` | Sulky and dreamy: pouts that you never take breaks, cheers loudest when you do, and reminds you a bad day regrows. |
 
 ## Making a new guide (for agents)
 
