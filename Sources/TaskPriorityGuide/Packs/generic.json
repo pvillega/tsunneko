@@ -17,7 +17,12 @@
       { "id": "generic.taskCompleted.estimate2", "mood": "smug", "text": "Exactly {minutes} min, as planned. Annoyingly competent. Keep it up." },
       { "id": "generic.taskCompleted.milestone3", "mood": "proud", "when": ["milestone"], "text": "{done} done today. I'm not clapping. …This is just a stretch." },
       { "id": "generic.taskCompleted.milestone3b", "mood": "proud", "when": ["milestone"], "text": "{done} already? Who are you and what did you do with the procrastinator?" },
-      { "id": "generic.taskCompleted.milestone3c", "mood": "pleased", "when": ["milestone"], "text": "{done} today. Fine. You're doing well. Don't make me say it twice." }
+      { "id": "generic.taskCompleted.milestone3c", "mood": "pleased", "when": ["milestone"], "text": "{done} today. Fine. You're doing well. Don't make me say it twice." },
+      { "id": "generic.taskCompleted.first-one", "mood": "pleased", "when": ["firstOfDay"], "text": "First one of the day. Hmph. The rest will be easier now." },
+      { "id": "generic.taskCompleted.first-begins", "mood": "smug", "when": ["firstOfDay"], "text": "And so it begins. One down. Don't stop at one." },
+      { "id": "generic.taskCompleted.clear-empty", "mood": "proud", "when": ["clear"], "text": "Now is empty. Nothing left. …Fine. Take a break. You earned it." },
+      { "id": "generic.taskCompleted.clear-choice", "mood": "smug", "when": ["clear"], "text": "That was the last one on Now. Rest, or capture what's next. Your choice." },
+      { "id": "generic.taskCompleted.clear-milestone", "mood": "proud", "when": ["clear", "milestone"], "text": "{done} today and Now is empty. Okay. That was a good day's work." }
     ],
     "inboxGrowing": [
       { "id": "generic.inboxGrowing.count", "mood": "annoyed", "text": "{count} things in the inbox. It's an inbox, not a storage unit. Clarify five." },
@@ -158,6 +163,102 @@
       { "id": "generic.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A good day. Don't grin like that. …Okay, grin a little. Then rest." },
       { "id": "generic.endOfDay.good2", "mood": "proud", "when": ["goodDay"], "text": "Good work today. I'll deny saying that tomorrow. Go." },
       { "id": "generic.endOfDay.late", "mood": "annoyed", "text": "Still at it at {time}? Overtime isn't a personality. Shut it down." }
+    ],
+    "statsMilestone": [
+      { "id": "generic.statsMilestone.total-score", "mood": "proud", "when": ["total"], "text": "{count} tasks done since you started. I'm not keeping score. …The app is. Keep going." },
+      { "id": "generic.statsMilestone.total-head", "mood": "smug", "when": ["total"], "text": "{count} finished, all time. Don't let it go to your head. There's room for more." },
+      { "id": "generic.statsMilestone.total-promises", "mood": "pleased", "when": ["total"], "text": "{count} things done. That's a lot of promises you kept. Fine. Impressive." },
+      { "id": "generic.statsMilestone.streak-dare", "mood": "proud", "when": ["streak"], "text": "{days} work days in a row with something done. Don't you dare break it now." },
+      { "id": "generic.statsMilestone.streak-knew", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. Who knew you had it in you. I did. Obviously." },
+      { "id": "generic.statsMilestone.streak-burnout", "mood": "worried", "when": ["streak"], "text": "{days} days running. Protect the streak, but a small task counts. Don't burn out for it." },
+      { "id": "generic.statsMilestone.week-face", "mood": "proud", "when": ["weekRecord"], "text": "{count} done this week. Your best week ever. I'm not cheering. This is just my face." },
+      { "id": "generic.statsMilestone.week-jealous", "mood": "smug", "when": ["weekRecord"], "text": "New weekly record: {count}. Past-you is jealous. Present-you should rest a bit." },
+      { "id": "generic.statsMilestone.day-impressed", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. A new record. Okay, I'm impressed. Don't tell anyone." },
+      { "id": "generic.statsMilestone.day-tomorrow", "mood": "pleased", "when": ["dayRecord"], "text": "{count} today, your best day yet. Now stop before you make tomorrow jealous." },
+      { "id": "generic.statsMilestone.day-showoff", "mood": "smug", "when": ["dayRecord"], "text": "{count} done today? Record. Show-off. …Good." }
+    ],
+    "achievementUnlocked": [
+      { "id": "generic.achievementUnlocked.knew", "mood": "proud", "text": "“{achievement}” unlocked. Hmph. I knew you'd get there eventually." },
+      { "id": "generic.achievementUnlocked.frame", "mood": "smug", "text": "You earned “{achievement}”. Don't frame it. …Okay, frame it a little." },
+      { "id": "generic.achievementUnlocked.yours", "mood": "pleased", "text": "“{achievement}”. That's yours now. I-it's not like I'm proud. Shut up." }
+    ],
+    "ritualFinished": [
+      { "id": "generic.ritualFinished.daily-banner", "mood": "smug", "when": ["dailyPlanning"], "text": "The planning banner's gone. Now the day is yours to waste or win." },
+      { "id": "generic.ritualFinished.daily-shape", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Day planned. See? Five minutes and the day has a shape. Go." },
+      { "id": "generic.ritualFinished.daily-ignore", "mood": "smug", "when": ["dailyPlanning", "finished"], "text": "Planned. Now you know what to ignore. That's the real trick." },
+      { "id": "generic.ritualFinished.daily-grownup", "mood": "proud", "when": ["dailyPlanning", "finished"], "text": "Planning done before the chaos started. Look at you, being a grown-up." },
+      { "id": "generic.ritualFinished.daily-skip-crying", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "Skipped planning? Fine. Don't come crying when the day plans you." },
+      { "id": "generic.ritualFinished.daily-skip-one", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "No plan today. At least pick the one thing that must happen. Just one." },
+      { "id": "generic.ritualFinished.shutdown-over", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown's over, one way or another. Now actually stop." },
+      { "id": "generic.ritualFinished.shutdown-stays", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. The work stays here. You go." },
+      { "id": "generic.ritualFinished.shutdown-loops", "mood": "pleased", "when": ["shutdown", "finished"], "text": "{done} done today and the loops are closed. Good. Off you go." },
+      { "id": "generic.ritualFinished.shutdown-owes", "mood": "proud", "when": ["shutdown", "finished"], "text": "Properly shut down. Tomorrow-you owes you one." },
+      { "id": "generic.ritualFinished.shutdown-skip-lid", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "Skipped shutdown? Then at least close the lid. Work isn't going anywhere." },
+      { "id": "generic.ritualFinished.shutdown-skip-wonder", "mood": "sleepy", "when": ["shutdown", "skipped"], "text": "No shutdown, huh. Tomorrow you'll wonder where you left off. Don't blame me." },
+      { "id": "generic.ritualFinished.weekly-place", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. Everything has a place. Enjoy it while it lasts." },
+      { "id": "generic.ritualFinished.weekly-earned", "mood": "pleased", "when": ["weeklyReview", "finished"], "text": "{done} things this week, and now it's all reviewed. Fine. You've earned a break." },
+      { "id": "generic.ritualFinished.weekly-hit", "mood": "smug", "when": ["weeklyReview", "finished"], "text": "Reviewed. Next week won't know what hit it." },
+      { "id": "generic.ritualFinished.weekly-skip-blind", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "You skipped the review. Next week starts blind. Your call. A bad call." },
+      { "id": "generic.ritualFinished.weekly-skip-inbox", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "No review this week. At least empty the inbox before next week starts. Please." },
+      { "id": "generic.ritualFinished.annual-most", "mood": "proud", "when": ["annualReview", "finished"], "text": "Annual Review done. A year, looked at properly. That's more than most people do." },
+      { "id": "generic.ritualFinished.annual-glad", "mood": "pleased", "when": ["annualReview", "finished"], "text": "Done. You know what matters for next year now. …I'm glad. A little." },
+      { "id": "generic.ritualFinished.annual-skip-year", "mood": "annoyed", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review. A whole year, unexamined. Do it before the year gets away." },
+      { "id": "generic.ritualFinished.annual-skip-one", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No annual review. Then at least ask yourself which goal still matters. Just one." }
+    ],
+    "goalClosed": [
+      { "id": "generic.goalClosed.achieved-thought", "mood": "proud", "when": ["achieved"], "text": "“{goal}”: achieved. Hmph. I said you could. …Did I? Well, I thought it." },
+      { "id": "generic.goalClosed.achieved-moment", "mood": "pleased", "when": ["achieved"], "text": "You actually finished “{goal}”. Take a moment. A real one." },
+      { "id": "generic.goalClosed.achieved-flourish", "mood": "smug", "when": ["achieved"], "text": "“{goal}” done. Cross it off with a flourish. You're allowed." },
+      { "id": "generic.goalClosed.dropped-guilt", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Good. A goal you won't chase is just guilt with a title." },
+      { "id": "generic.goalClosed.dropped-decision", "mood": "worried", "when": ["dropped"], "text": "Letting go of “{goal}” is a decision, not a failure. I mean it. Don't sulk." },
+      { "id": "generic.goalClosed.dropped-room", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is gone. More room for the ones you care about. Smart. Don't tell anyone I said that." }
+    ],
+    "goalCheckedIn": [
+      { "id": "generic.goalCheckedIn.ontrack-relax", "mood": "proud", "when": ["onTrack"], "text": "“{goal}” is on track. Don't relax. …Okay, relax a little." },
+      { "id": "generic.goalCheckedIn.ontrack-pace", "mood": "smug", "when": ["onTrack"], "text": "On track with “{goal}”. Annoyingly well done. Keep the pace." },
+      { "id": "generic.goalCheckedIn.slow-moving", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Slow is still moving. Give it one task this week." },
+      { "id": "generic.goalCheckedIn.slow-hour", "mood": "annoyed", "when": ["slow"], "text": "Slow on “{goal}”? Then give it an hour this week. Scheduled. Not hoped for." },
+      { "id": "generic.goalCheckedIn.stuck-smallest", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What's the smallest next step? Write that. Nothing else." },
+      { "id": "generic.goalCheckedIn.stuck-change", "mood": "annoyed", "when": ["stuck"], "text": "Stuck on “{goal}”. Change something: the plan, the next step or the goal itself." },
+      { "id": "generic.goalCheckedIn.stuck-checked", "mood": "smug", "when": ["stuck"], "text": "“{goal}” is stuck. Stuck goals don't unstick themselves. I checked." }
+    ],
+    "inboxCleared": [
+      { "id": "generic.inboxCleared.nice", "mood": "proud", "text": "Inbox zero, from {count}. I'm not impressed. I'm just… looking at it. It's nice." },
+      { "id": "generic.inboxCleared.watching", "mood": "smug", "text": "{count} items, gone. Every one decided. Keep it that way. I'll be watching." },
+      { "id": "generic.inboxCleared.good", "mood": "pleased", "text": "Empty. All {count} of them. Fine. That was good work." }
+    ],
+    "projectSwapped": [
+      { "id": "generic.projectSwapped.lonely", "mood": "pleased", "text": "{project} it is. Good. It was getting lonely." },
+      { "id": "generic.projectSwapped.hard", "mood": "smug", "text": "Swapped to {project}. See? That wasn't so hard." },
+      { "id": "generic.projectSwapped.count", "mood": "proud", "text": "{project} gets your attention now. Finally. Make it count." }
+    ],
+    "taskDropped": [
+      { "id": "generic.taskDropped.honest", "mood": "smug", "text": "“{task}”, {days} days old, dropped. Honest. Finally." },
+      { "id": "generic.taskDropped.lighter", "mood": "pleased", "text": "Goodbye, “{task}”. {days} days of guilt, gone. Doesn't that feel lighter?" },
+      { "id": "generic.taskDropped.guts", "mood": "proud", "text": "Dropping “{task}” after {days} days takes guts. More than doing it would have, probably." }
+    ],
+    "welcomeBack": [
+      { "id": "generic.welcomeBack.where", "mood": "annoyed", "text": "{days} days. Where were you? Not that I was waiting. Sit down." },
+      { "id": "generic.welcomeBack.noticed", "mood": "smug", "text": "Oh. You're back. {days} days. I barely noticed. Let's see what's on Now." },
+      { "id": "generic.welcomeBack.missed", "mood": "pleased", "text": "You're back. …I didn't miss you. Let's look at what's waiting." },
+      { "id": "generic.welcomeBack.task", "mood": "smug", "text": "{days} days away and “{task}” is still waiting. So was I. Not that it matters." },
+      { "id": "generic.welcomeBack.long-slowly", "mood": "worried", "when": ["long"], "text": "{days} days. That's a long time. Start with the inbox and the late things. Slowly." },
+      { "id": "generic.welcomeBack.long-once", "mood": "annoyed", "when": ["long"], "text": "Over a week gone. Don't try to catch up all at once. One thing. Then the next." },
+      { "id": "generic.welcomeBack.backlog-first", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Some things went late while you were gone. Deal with those first." },
+      { "id": "generic.welcomeBack.backlog-piled", "mood": "worried", "when": ["backlog"], "text": "{days} days away and things piled up. Look at the late ones first. One at a time." },
+      { "id": "generic.welcomeBack.both-breathe", "mood": "worried", "when": ["backlog", "long"], "text": "{days} days and a pile of late things. Breathe. Drop what doesn't matter anymore, then start." }
+    ],
+    "weekRecap": [
+      { "id": "generic.weekRecap.match", "mood": "smug", "text": "New week. {done} done last week. Let's see if you can match it." },
+      { "id": "generic.weekRecap.plan", "mood": "pleased", "text": "Last week: {done} finished. Fine. Now this week. Plan it." },
+      { "id": "generic.weekRecap.numbers", "mood": "smug", "text": "{done} last week, {before} the week before. Numbers don't lie. Make this one count." },
+      { "id": "generic.weekRecap.record-head", "mood": "proud", "when": ["record"], "text": "{done} last week. Your best week ever. Don't let it go to your head." },
+      { "id": "generic.weekRecap.record-live", "mood": "smug", "when": ["record"], "text": "Record week: {done}. Now you have to live up to it. Good luck." },
+      { "id": "generic.weekRecap.better-noticed", "mood": "proud", "when": ["better"], "text": "{done} last week, up from {before}. Better. I noticed. Don't make me say it again." },
+      { "id": "generic.weekRecap.better-progress", "mood": "pleased", "when": ["better"], "text": "From {before} to {done}. Hmph. Progress. Keep going." },
+      { "id": "generic.weekRecap.quiet-small", "mood": "worried", "when": ["quiet"], "text": "Nothing finished last week. That's fine. This week, start with one small thing." },
+      { "id": "generic.weekRecap.quiet-rest", "mood": "pleased", "when": ["quiet"], "text": "Last week was quiet. Rest counts too. Now let's start again. Gently." },
+      { "id": "generic.weekRecap.quiet-blank", "mood": "annoyed", "when": ["quiet"], "text": "A blank week. I'm not mad. Plan something small for today and finish it." }
     ]
   }
 }

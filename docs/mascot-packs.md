@@ -83,23 +83,18 @@ Event ids are the raw values of `GuideTrigger` (lowerCamelCase). Each event list
 | `freeGap` | minutes, event, task | short, long |
 | `idle` | hours, task | idle, snoozed |
 | `endOfDay` | done, time | nothingDone, goodDay |
+| `statsMilestone` | count, days | total*, streak*, weekRecord*, dayRecord* (streak fills days; the others fill count) |
+| `achievementUnlocked` | achievement | |
+| `ritualFinished` | done | the ritual (as for ritualDue), plus finished* or skipped* |
+| `goalClosed` | goal | achieved*, dropped* |
+| `goalCheckedIn` | goal | onTrack*, slow*, stuck* |
+| `inboxCleared` | count (the inbox's peak size) | |
+| `projectSwapped` | project | |
+| `taskDropped` | task, days (the task's age) | |
+| `welcomeBack` | days, task | long, backlog |
+| `weekRecap` | done, before | record, better, quiet (quiet leaves {done} unfilled) |
 
-Events being added (agreed with the events work; each needs lines for every situation before it lands):
-
-| Event | Placeholders | Tags (situations) |
-|---|---|---|
-| `statsMilestone` | count, days | total, streak, weekRecord, dayRecord (streak fills days; the rest fill count) |
-| `achievementUnlocked` | achievement | none |
-| `ritualFinished` | done | one ritual kind, plus `skipped` when skipped: 8 situations |
-| `goalClosed` | goal | achieved, dropped |
-| `goalCheckedIn` | goal | onTrack, slow, stuck |
-| `inboxCleared` | count (peak size) | none |
-| `projectSwapped` | project | none |
-| `taskDropped` | task, days (age) | none |
-| `welcomeBack` | days, task | long, backlog: none, long, backlog, both |
-| `weekRecap` | done, before | record, better, quiet, or none |
-
-`taskCompleted` also gets the tags `firstOfDay` and `clear` (nothing left on Now), which can combine with `milestone`.
+`taskCompleted` also sets `firstOfDay` and `clear` (nothing left on Now), alongside `milestone`. `GuideTrigger.placeholders` and `GuideTrigger.tags` are the source of truth for this table.
 
 ## How a line is picked
 

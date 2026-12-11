@@ -37,7 +37,8 @@
     "taskCompleted": [
       { "id": "tsunneko-green.taskCompleted.surprising", "mood": "smug", "text": "Done. How surprising. …Good. Have some tea, then the next." },
       { "id": "tsunneko-green.taskCompleted.quietly", "mood": "pleased", "text": "Finished. I'll mark the occasion. Quietly. Next." },
-      { "id": "tsunneko-green.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I'd clap, but I'm busy being unimpressed. Well done." }
+      { "id": "tsunneko-green.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I'd clap, but I'm busy being unimpressed. Well done." },
+      { "id": "tsunneko-green.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Savour it. It won't last. Rest a little." }
     ],
     "freeGap": [
       { "id": "tsunneko-green.freeGap.scrolling", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Unless scrolling is the plan." },
@@ -51,6 +52,54 @@
       { "id": "tsunneko-green.endOfDay.keep", "mood": "sleepy", "text": "It's {time}. The work will keep. You won't. Go." },
       { "id": "tsunneko-green.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. It happens. Tea, sleep, and a first step for tomorrow." },
       { "id": "tsunneko-green.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A good day. Don't make a habit of impressing me. Rest." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-green.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, all time. That's… a respectable number. Keep it growing." },
+      { "id": "tsunneko-green.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} work days running. Consistent. Who are you? Keep it." },
+      { "id": "tsunneko-green.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever. I'd raise my cup. Consider it raised." },
+      { "id": "tsunneko-green.statsMilestone.day", "mood": "smug", "when": ["dayRecord"], "text": "{count} today. Record. Show-off. Now stop, before you pay for it tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-green.achievementUnlocked.quietly", "mood": "smug", "text": "“{achievement}”. Congratulations. Quietly. Very quietly." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-green.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Day planned. Now the day can try to surprise you. It'll fail." },
+      { "id": "tsunneko-green.ritualFinished.daily-skip", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "No plan today. Brave. Pick one must-do, at least." },
+      { "id": "tsunneko-green.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Good. Go home. The tasks don't miss you." },
+      { "id": "tsunneko-green.ritualFinished.shutdown-skip", "mood": "smug", "when": ["shutdown", "skipped"], "text": "Skipped shutdown. Tomorrow-you will be thrilled. One note, at least." },
+      { "id": "tsunneko-green.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. Everything in its place. Enjoy the calm." },
+      { "id": "tsunneko-green.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Next week will be an adventure. Clear the inbox, at least." },
+      { "id": "tsunneko-green.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "A year, reviewed. That's rare. Good." },
+      { "id": "tsunneko-green.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. Pick one goal that still matters. Start there." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-green.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I'm not surprised. I'm a little pleased." },
+      { "id": "tsunneko-green.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Wise. Fewer goals, more done." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-green.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}”, on track. Don't spoil it." },
+      { "id": "tsunneko-green.goalCheckedIn.slow", "mood": "smug", "when": ["slow"], "text": "“{goal}” moves like cold tea. One task this week. Warm it up." },
+      { "id": "tsunneko-green.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. Or a different goal. Both are fine." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-green.inboxCleared.cup", "mood": "proud", "text": "{count} items, all gone. Empty. Like a clean cup. Nice." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-green.projectSwapped.wilting", "mood": "pleased", "text": "{project}. Good choice. It was wilting." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-green.taskDropped.honest", "mood": "smug", "text": "“{task}”, {days} days old. Finally dropped. Honest. I approve." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-green.welcomeBack.missed", "mood": "smug", "text": "{days} days. I'd say I missed you. I won't. Look at Now." },
+      { "id": "tsunneko-green.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week. Don't catch up all at once. Inbox, then one thing." },
+      { "id": "tsunneko-green.welcomeBack.backlog", "mood": "smug", "when": ["backlog"], "text": "Welcome back. Some things went late without you. Shocking. Those first." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-green.weekRecap.repeat", "mood": "smug", "text": "New week. {done} done last week. Let's see if you can repeat it." },
+      { "id": "tsunneko-green.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. A record. I'll allow a small bow." },
+      { "id": "tsunneko-green.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done}, up from {before}. Better. Quietly better. Good." },
+      { "id": "tsunneko-green.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Fine. This week, one small thing. Then another." }
     ]
   }
 }

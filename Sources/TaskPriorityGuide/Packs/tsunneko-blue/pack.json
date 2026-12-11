@@ -37,7 +37,8 @@
     "taskCompleted": [
       { "id": "tsunneko-blue.taskCompleted.water", "mood": "smug", "text": "Done. Okay. …Drink some water. Not that I'm worried." },
       { "id": "tsunneko-blue.taskCompleted.breath", "mood": "pleased", "text": "Finished. Noted. Whatever. Take a breath before the next." },
-      { "id": "tsunneko-blue.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Fine. Good. Don't overdo it." }
+      { "id": "tsunneko-blue.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Fine. Good. Don't overdo it." },
+      { "id": "tsunneko-blue.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. So rest. I'm not asking. I'm… suggesting." }
     ],
     "freeGap": [
       { "id": "tsunneko-blue.freeGap.rest", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Or rest. …“{task}”, then rest." },
@@ -51,6 +52,54 @@
       { "id": "tsunneko-blue.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Stop. …I'm not worried. Just stop." },
       { "id": "tsunneko-blue.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Rest anyway. Tomorrow, start small." },
       { "id": "tsunneko-blue.endOfDay.good", "mood": "pleased", "when": ["goodDay"], "text": "{done} done. Enough. More than enough. Rest." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-blue.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. Huh. That's a lot. …Don't push harder because of it." },
+      { "id": "tsunneko-blue.statsMilestone.streak", "mood": "worried", "when": ["streak"], "text": "{days} days in a row. Fine. Don't break yourself to keep it." },
+      { "id": "tsunneko-blue.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Your best. …Rest this weekend. I mean it." },
+      { "id": "tsunneko-blue.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. Now stop. You'll feel it tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-blue.achievementUnlocked.smiling", "mood": "smug", "text": "“{achievement}”. Okay. Good. …I'm not smiling." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-blue.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned. Did you leave room for breaks? …Good." },
+      { "id": "tsunneko-blue.ritualFinished.daily-skip", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "Skipped planning. Whatever. Don't take on everything." },
+      { "id": "tsunneko-blue.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Good. Now actually rest. Not phone rest." },
+      { "id": "tsunneko-blue.ritualFinished.shutdown-skip", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No shutdown. Then just stop. That part matters most." },
+      { "id": "tsunneko-blue.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Reviewed. Your week is clear. Keep your days off clear too." },
+      { "id": "tsunneko-blue.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Fine. Don't overbook next week to make up for it." },
+      { "id": "tsunneko-blue.ritualFinished.annual", "mood": "pleased", "when": ["annualReview", "finished"], "text": "Year reviewed. Plan less next year. You'll do more." },
+      { "id": "tsunneko-blue.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. Just ask: what tired you most? Do less of that." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-blue.goalClosed.achieved", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”. Done. …Good. Rest before the next one." },
+      { "id": "tsunneko-blue.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Less weight. Good." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-blue.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Fine. Don't speed up." },
+      { "id": "tsunneko-blue.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Maybe you're carrying too much. Lighten something." },
+      { "id": "tsunneko-blue.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Rest, then a smaller step. Not more pushing." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-blue.inboxCleared.quiet", "mood": "pleased", "text": "{count} items, gone. Quiet now. Nice." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-blue.projectSwapped.due", "mood": "smug", "text": "{project}. Okay. It was due." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-blue.taskDropped.weight", "mood": "pleased", "text": "“{task}”, {days} days old. Gone. One less weight." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-blue.welcomeBack.rested", "mood": "smug", "text": "{days} days. I didn't notice. …Rested, I hope." },
+      { "id": "tsunneko-blue.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week. Don't rush back in. Start slow." },
+      { "id": "tsunneko-blue.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Some things went late while you were away. Look at them calmly. One at a time." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-blue.weekRecap.cost", "mood": "smug", "text": "New week. {done} done last week. Don't try to beat it at any cost." },
+      { "id": "tsunneko-blue.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record. …Rest a little this week." },
+      { "id": "tsunneko-blue.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done}, up from {before}. Fine. Sustainable, I hope." },
+      { "id": "tsunneko-blue.weekRecap.quiet", "mood": "pleased", "when": ["quiet"], "text": "Quiet week. Maybe you needed it. Start gently." }
     ]
   }
 }

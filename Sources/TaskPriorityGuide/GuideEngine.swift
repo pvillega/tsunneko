@@ -432,7 +432,7 @@ private struct Rules {
         values["done"] = number(snapshot.doneThisWeek)
       }
       var tags: Set<String> = [kind.rawValue]
-      if skipped { tags.insert("skipped") }
+      tags.insert(skipped ? "skipped" : "finished")
       return [Candidate(trigger: .ritualFinished, key: key, values: values, tags: tags)]
     case .goalClosed(let id, let name, let achieved):
       let key = "goalClosed:\(id)"

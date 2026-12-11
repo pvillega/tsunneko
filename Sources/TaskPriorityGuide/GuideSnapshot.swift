@@ -49,7 +49,7 @@ public enum GuideTrigger: String, CaseIterable, Codable, CodingKeyRepresentable,
     case .idle: ["idle", "snoozed"]
     case .endOfDay: ["nothingDone", "goodDay"]
     case .statsMilestone: ["total", "streak", "weekRecord", "dayRecord"]
-    case .ritualFinished: Set(Ritual.Kind.allCases.map(\.rawValue)).union(["skipped"])
+    case .ritualFinished: Set(Ritual.Kind.allCases.map(\.rawValue)).union(["finished", "skipped"])
     case .goalClosed: ["achieved", "dropped"]
     case .goalCheckedIn: Set(GoalCheckIn.Rating.allCases.map(\.rawValue))
     case .welcomeBack: ["long", "backlog"]
