@@ -1,0 +1,105 @@
+{
+  "id": "tsunneko-easter",
+  "name": "Bun",
+  "theme": "seasonal",
+  "tone": "A tsundere cat who insists her bunny ears aren't cute, then hides small wins for you to find, like eggs.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It's not hiding. You are. Open it." },
+      { "id": "tsunneko-easter.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "You missed “{appointment}” on {day}. New time, in Missed. Hop to it." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-easter.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min. Hop. And don't say anything about the ears." },
+      { "id": "tsunneko-easter.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. Found it for you. Right on time." },
+      { "id": "tsunneko-easter.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't arrived. Ask. It won't hatch on its own." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-easter.ritualDue.daily", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. I hid three small wins in today. Plan, then find them." },
+      { "id": "tsunneko-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped. Then rest. The ears are coming off." },
+      { "id": "tsunneko-easter.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Look under every project. Something's hiding." },
+      { "id": "tsunneko-easter.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A year of small wins, hidden everywhere. Go find them." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-easter.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals, limit {limit}. Too many eggs in one basket. Pick." },
+      { "id": "tsunneko-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Hop one over to Someday." },
+      { "id": "tsunneko-easter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. You're not a bunny. Cut it." },
+      { "id": "tsunneko-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overbooked. Leave room to breathe. And to snack." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-easter.inboxGrowing.hunt", "mood": "annoyed", "text": "{count} things in the inbox. It's not an egg hunt. Sort them." },
+      { "id": "tsunneko-easter.inboxGrowing.basket", "mood": "smug", "text": "{count} items in one basket. Bad idea. Clarify some." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-easter.projectStarving.hiding", "mood": "annoyed", "text": "{project} is hiding in the grass. Find it. One task." },
+      { "id": "tsunneko-easter.projectStarving.hungry", "mood": "worried", "text": "{project} hasn't had a bite. One task today." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-easter.taskCompleted.egg", "mood": "pleased", "text": "Done. Found an egg. …There's no egg. It's a figure of speech. Next." },
+      { "id": "tsunneko-easter.taskCompleted.ears", "mood": "smug", "text": "Finished. The ears are not twitching. They're a headband. Next." },
+      { "id": "tsunneko-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That's a whole basket. Not cute. Good." },
+      { "id": "tsunneko-easter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. Basket full. Go rest. I'll hide the next ones." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-easter.freeGap.hop", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Hop to it." },
+      { "id": "tsunneko-easter.freeGap.short", "mood": "pleased", "when": ["short"], "text": "Only {minutes} min. A small win: “{task}”. Go find it." }
+    ],
+    "idle": [
+      { "id": "tsunneko-easter.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours and nothing done. I hid a small task right in front of you. Do it." },
+      { "id": "tsunneko-easter.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. It's not a hidden egg. You know where it is." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-easter.endOfDay.basket", "mood": "sleepy", "text": "It's {time}. Put the basket down. Go rest." },
+      { "id": "tsunneko-easter.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. The eggs will still be there. Tomorrow, find one." },
+      { "id": "tsunneko-easter.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. You found them all. Fine. Not cute. Rest." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. That's a lot of eggs. I didn't hide all of them." },
+      { "id": "tsunneko-easter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. Keep hopping." },
+      { "id": "tsunneko-easter.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever. Biggest basket yet." },
+      { "id": "tsunneko-easter.statsMilestone.day", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Record. Now rest. That's an order." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-easter.achievementUnlocked.golden", "mood": "pleased", "text": "“{achievement}”. The golden egg. You found it. I didn't help. Much." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-easter.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned. Small wins hidden all over today. Go find them." },
+      { "id": "tsunneko-easter.ritualFinished.daily-skip", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "Skipped planning. Fine. Pick one small win and go." },
+      { "id": "tsunneko-easter.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Good. The headband comes off now." },
+      { "id": "tsunneko-easter.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown. Then stop anyway. One note, at least." },
+      { "id": "tsunneko-easter.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. Every project checked. Nothing hiding now." },
+      { "id": "tsunneko-easter.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Things will hide all week. Clear the inbox, at least." },
+      { "id": "tsunneko-easter.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. That was a lot of eggs. Good." },
+      { "id": "tsunneko-easter.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. Pick one goal for next year. Just one." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. The big egg. Fine. Proud. Not cute." },
+      { "id": "tsunneko-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. One less basket to carry." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Keep hopping." },
+      { "id": "tsunneko-easter.goalCheckedIn.slow", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. One task this week. Hop." },
+      { "id": "tsunneko-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. Tiny. Egg-sized." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-easter.inboxCleared.empty", "mood": "proud", "text": "All {count} items found and sorted. Empty basket. Nice." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-easter.projectSwapped.found", "mood": "pleased", "text": "{project}. Found it. Good." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-easter.taskDropped.rotten", "mood": "smug", "text": "“{task}”, {days} days old. Rotten egg. Good thing you dropped it." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-easter.welcomeBack.where", "mood": "annoyed", "text": "{days} days. Where'd you hop off to? Let's look at Now." },
+      { "id": "tsunneko-easter.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week away. Start small. Inbox first." },
+      { "id": "tsunneko-easter.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Late things are hiding everywhere. Find those first." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-easter.weekRecap.basket", "mood": "pleased", "text": "New week. {done} done last week. New basket. Fill it." },
+      { "id": "tsunneko-easter.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record. Biggest basket ever." },
+      { "id": "tsunneko-easter.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done}, up from {before}. Better. Not cute. Good." },
+      { "id": "tsunneko-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. I hid one small task for today. Find it." }
+    ]
+  }
+}
