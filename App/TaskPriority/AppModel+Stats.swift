@@ -105,35 +105,39 @@ extension AppModel {
     }
   }
 
-  /// Every habit streak as of `now`, worked out once per change and day. Calendar time off
-  /// pauses a streak as a holiday does.
+  /// Every habit streak as of `now`, worked out once per change and day.
   func streaks(at now: Date) -> [Streak] {
     let key = "\(revision) \(LocalDay(now, calendar: .current).iso)"
     if let cached = streakCache, cached.key == key { return cached.value }
-    let config = statsConfig
-    var holidays: [Holiday] = []
-    if let context = try? engineContext(now: now),
-      let start = try? store.statsLogStart(config)
-    {
-      holidays = context.holidays
-      let calendar = Calendar.current
-      let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))!
-      let events = bridge.events(
-        in: DateInterval(start: min(start.start(in: calendar), end), end: end))
-      for event in events
-      where context.isDayOff(event) && context.marks[event.key] != .skipped {
-        var day = calendar.startOfDay(for: event.start)
-        while day < event.end && day < end {
-          holidays.append(Holiday(day: day))
-          day = calendar.date(byAdding: .day, value: 1, to: day)!
-        }
-      }
-    }
     let value =
       (try? store.streaks(
-        config: config, now: now, workDays: settings.workDays, holidays: holidays)) ?? []
+        config: statsConfig, now: now, workDays: settings.workDays, holidays: daysOff(at: now)))
+      ?? []
     streakCache = (key, value)
     return value
+  }
+
+  /// Holidays stored in the app, plus each day of calendar time off since stats data starts,
+  /// through today. Streaks and the guide pause on these, as on a day that is not a work day.
+  /// Kept per change and day, since the guide asks on every menu opening.
+  func daysOff(at now: Date) -> [Holiday] {
+    let key = "\(revision) \(LocalDay(now, calendar: .current).iso)"
+    if let cached = daysOffCache, cached.key == key { return cached.value }
+    guard let context = try? engineContext(now: now) else { return [] }
+    var holidays = context.holidays
+    let calendar = Calendar.current
+    let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))!
+    let start = (try? store.statsLogStart(statsConfig))?.start(in: calendar) ?? end
+    for event in bridge.events(in: DateInterval(start: min(start, end), end: end))
+    where context.isDayOff(event) && context.marks[event.key] != .skipped {
+      var day = calendar.startOfDay(for: event.start)
+      while day < event.end && day < end {
+        holidays.append(Holiday(day: day))
+        day = calendar.date(byAdding: .day, value: 1, to: day)!
+      }
+    }
+    daysOffCache = (key, holidays)
+    return holidays
   }
 
   /// Settings › Data: saves every stats period as CSV where the owner chooses.

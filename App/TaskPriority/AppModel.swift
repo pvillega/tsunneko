@@ -39,6 +39,8 @@ final class AppModel {
   var estimatePrompt: EstimatePrompt?
   /// The streaks last worked out, by revision and day; see `streaks(at:)`.
   @ObservationIgnored var streakCache: (key: String, value: [Streak])?
+  /// Holidays and calendar time off, by revision and day; see `daysOff(at:)`.
+  @ObservationIgnored var daysOffCache: (key: String, value: [Holiday])?
   /// When the menu last opened; the guide speaks unprompted at most once per opening.
   var guideOpenedAt: Date?
   /// Whether the menu is open, so a reaction to an action elsewhere waits for the next opening.

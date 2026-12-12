@@ -39,7 +39,7 @@ struct StatsPane: View {
         ForEach(cards) { HighlightCard(card: $0, report: report, kind: kind) }
         let streaks = model.streaks(at: model.clock).filter { !$0.marks.isEmpty }
         if !streaks.isEmpty {
-          GroupHeader(title: "Streaks", systemImage: "flame").padding(.top, 8)
+          GroupHeader(title: "Streaks as of today", systemImage: "flame").padding(.top, 8)
           StreaksTable(streaks: streaks)
         }
         GroupHeader(title: "All stats", systemImage: "list.bullet").padding(.top, 8)
@@ -309,6 +309,19 @@ struct StatsTable: View {
         row("Skipped", count("rituals.\(kind.rawValue).skipped"), part: true)
         row("Expired", count("rituals.\(kind.rawValue).expired"), part: true)
       }
+      section("Estimates")
+      row("Estimate coverage", percent("estimates.coverage"))
+      row("Done without an estimate", count("estimates.missing"), part: true)
+      row("Done in Reminders, estimate unknown", count("estimates.unknown"), part: true)
+      row("Average estimate range", minutes("estimates.width.mean"))
+      // Answers only when the question is on, or when either period has some.
+      ForEach(EstimateBand.allCases.filter(showsAnswers), id: \.self) { band in
+        let prefix = "estimates.\(band.rawValue)"
+        row(bandTitle(band), count("\(prefix).answered"))
+        row("Shorter", percent("\(prefix).shorter"), part: true)
+        row("About right", percent("\(prefix).aboutRight"), part: true)
+        row("Longer", percent("\(prefix).longer"), part: true)
+      }
       section("Calendar")
       row("Commitments", count("calendar.commitments"))
       row("Time in commitments", hours("calendar.commitmentMinutes"))
@@ -321,6 +334,34 @@ struct StatsTable: View {
   }
 
   typealias Pair = (now: String, before: String)
+
+  @AppStorage(AppModel.estimateTapKey, store: .app) private var estimateTap = false
+
+  func showsAnswers(_ band: EstimateBand) -> Bool {
+    let id = "estimates.\(band.rawValue).answered"
+    return estimateTap || (report.value(id) ?? 0) > 0 || (report.previousValue(id) ?? 0) > 0
+  }
+
+  func bandTitle(_ band: EstimateBand) -> LocalizedStringKey {
+    switch band {
+    case .upTo15: "Answers for tasks up to 15 min"
+    case .from16To60: "Answers for tasks of 16 to 60 min"
+    case .over60: "Answers for tasks over an hour"
+    }
+  }
+
+  /// A stored percentage, such as coverage, rounded to a whole number.
+  func percent(_ id: String) -> Pair {
+    let text = { (value: Double?) in value.map { "\(Int($0.rounded()))%" } ?? none }
+    return (text(report.value(id)), text(report.previousValue(id)))
+  }
+
+  func minutes(_ id: String) -> Pair {
+    let text = { (value: Double?) in
+      value.map { String(localized: "\(Int($0.rounded())) min") } ?? none
+    }
+    return (text(report.value(id)), text(report.previousValue(id)))
+  }
 
   var none: String { String(localized: "No data") }
 

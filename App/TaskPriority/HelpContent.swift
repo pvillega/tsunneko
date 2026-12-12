@@ -303,10 +303,11 @@ extension HelpTopic {
       ]),
       .heading("Streaks"),
       .bullets([
-        "Below Highlights, **Streaks** shows four habits: **Daily planning**, **Shutdown**, **A task done** (at least one task done that day) and **Weekly Review**. **This run** counts the days (weeks for the Weekly Review) kept in a row so far; **Best run** is the longest so far. The dots show the last two weeks, or eight weeks for the Weekly Review.",
+        "Below Highlights, **Streaks as of today** shows four habits, always as they stand today whichever period you are looking at: **Daily planning**, **Shutdown**, **A task done** (at least one task done that day) and **Weekly Review**. **This run** counts the days (weeks for the Weekly Review) kept in a row so far; **Best run** is the longest so far. The dots show the last two weeks, or eight weeks for the Weekly Review.",
         "Days that are not work days (Settings › General), holidays and calendar time off pause a streak: they neither add to it nor break it. A Weekly Review counts on any day of its week, and a whole week off needs none.",
         "Each week has one **safety net** for the daily habits, and each month one for the Weekly Review (the month the week ends in): the first miss is covered and the run goes on. A later miss ends the run, but keeping the habit three days in a row (two weeks for the Weekly Review) afterwards **heals** it and joins the runs back together. Another miss before then ends that chance, even when a safety net covers it.",
         "Only kept days add to a run; covered, healed and paused days only connect it.",
+        "Streaks show only on this page; they are not in the CSV export or the MCP **stats** tool.",
       ]),
       .heading("Estimates"),
       .text(
@@ -314,7 +315,7 @@ extension HelpTopic {
       ),
       .heading("All stats"),
       .text(
-        "Every number the CSV export and the MCP **stats** tool give, with this period next to the one before, in seven groups:"
+        "Every number the CSV export and the MCP **stats** tool give, with this period next to the one before, in eight groups:"
       ),
       .bullets([
         "**Tasks**: **Done** (completed in Tsunneko or in Reminders; a task marked done and then reopened doesn't count, and marking it Done twice counts once), **Dropped**, **Merged as duplicates**, **Captured**, **Clarified**, **Median days to done** (from capture to Done) and **Median days in the inbox**.",
@@ -323,6 +324,7 @@ extension HelpTopic {
         "**Inbox**: **Inbox at period end** (the inbox size the last time the app ran in the period) and **Days the inbox was empty**.",
         "**Goals**: **Goals achieved**, **Goals dropped** and the **Check-ins** answered On track, Slow and Stuck.",
         "**Rituals**: for each ritual, the times you did it, **Skipped** and **Expired** (the banner ran out with nothing done). Each ritual has at most one outcome a day.",
+        "**Estimates**: **Estimate coverage** (the share of tasks done that had an estimate), **Done without an estimate**, **Done in Reminders, estimate unknown** (completed in Reminders before Tsunneko kept estimates with each Done) and **Average estimate range** (maximum minus minimum). With the estimate question on, or when a period has answers, the answers follow for each task size, as shares of Shorter, About right and Longer; periods before answers were recorded show “No data”.",
         "**Calendar**: **Commitments** starting in the period, **Time in commitments** in hours, **Days off**, **Events marked done** and **Events skipped**.",
         "“No data” means nothing was recorded, which is not the same as 0: for example days the Mac was off, or measures added after that period.",
       ]),
@@ -453,7 +455,7 @@ extension HelpTopic {
         "After work hours end on a work day, a goodbye, unless it already reminded you of Shutdown today.",
       ]),
       .text(
-        "When you click **Done** on Now or Today it may also react, at most once every 10 minutes, and always on your 3rd and 5th task of the day. It says something extra, and skips the 10-minute wait, when that Done reaches a total of 10, 25, 50, 100, 250, 500, 1000, 2500 or 5000 tasks; a streak of 3, 5, 10, 20, 30, 50 or 100 work days in a row with something done (days off don't break it); your best week so far (10 tasks or more); or your best day so far (5 tasks or more). Each total and streak is remarked on once; a best week or day at most once a day."
+        "When you click **Done** on Now or Today it may also react, at most once every 10 minutes, and always on your 3rd and 5th task of the day. It says something extra, and skips the 10-minute wait, when that Done reaches a total of 10, 25, 50, 100, 250, 500, 1000, 2500 or 5000 tasks; a streak of 3, 5, 10, 20, 30, 50 or 100 days in the Stats tab's **A task done** run (with its safety net, healing and days off); your best week so far (10 tasks or more); or your best day so far (5 tasks or more). Each total and streak is remarked on once; a best week or day at most once a day."
       ),
       .heading("When it reacts to what you do"),
       .text(
@@ -536,7 +538,7 @@ extension HelpTopic {
       ),
       .heading("Exporting stats"),
       .text(
-        "Settings › Data › **Export Stats as CSV…** saves every day, week, month and Annual Review year as a CSV file, one row per number, for Numbers, Excel or a script. It holds totals only, never task titles. The columns are period, start, end, metric, group (all, area, project or goal), group id, group name, value, unit and partial; an empty value means no data, and partial is true for a period still under way. Later versions only add columns at the end and never rename a metric, so older files and scripts keep working."
+        "Settings › Data › **Export Stats as CSV…** saves every day, week, month and Annual Review year as a CSV file, one row per number, for Numbers, Excel or a script. It holds totals only, never task titles. The columns are period, start, end, metric, group (all, area, project or goal), group id, group name, value, unit and partial; an empty value means no data, and partial is true for a period still under way or one that data starts partway through. Later versions only add columns at the end and never rename a metric, so older files and scripts keep working."
       ),
       .heading("Snapshots"),
       .text(

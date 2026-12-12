@@ -131,7 +131,10 @@ extension AppModel {
 
     snapshot.isWorkTime = context.isWorkTime
     let day = calendar.startOfDay(for: now)
-    if settings.workDays.contains(calendar.component(.weekday, from: now)) {
+    // A holiday or calendar time off has no work hours, as a non-work day has none.
+    if settings.workDays.contains(calendar.component(.weekday, from: now)),
+      !context.isFullHoliday(now)
+    {
       snapshot.workHoursToday = DateInterval(
         start: day.addingTimeInterval(Double(settings.workStartMinute) * 60),
         end: day.addingTimeInterval(
@@ -207,7 +210,13 @@ extension AppModel {
     let history = allHistory.filter { $0.at >= min(week, day) }
     snapshot.stats = GuideStats(
       doneAt: allHistory.filter { $0.kind == .done }.map(\.at), workDays: settings.workDays,
+      daysOff: Set(
+        daysOff(at: now).filter { !$0.isHalf }.map { calendar.startOfDay(for: $0.day) }),
       now: now, calendar: calendar)
+    // The streak the guide celebrates is the Stats tab's "A task done" run, safety nets included.
+    if let run = streaks(at: now).first(where: { $0.kind == .taskDone }) {
+      snapshot.stats.streakDays = run.current
+    }
     snapshot.daysAway = guideDaysAway
     snapshot.doneToday = history.filter { $0.kind == .done && $0.at >= day }.count
     snapshot.doneThisWeek = history.filter { $0.kind == .done && $0.at >= week }.count
