@@ -167,9 +167,12 @@ extension Store {
       let starts = try Self.dataStart(db, config)
       let startsKey = starts.sorted { $0.key.rawValue < $1.key.rawValue }
         .map { "\($0.key.rawValue):\($0.value.iso)" }.joined(separator: " ")
+      // A cache built past today (the Mac moved to an earlier time zone) holds days that have not
+      // come yet here, so it is rebuilt too.
+      let built = try Self.meta(db, "builtThrough").flatMap(LocalDay.init(iso:))
       let rebuild =
         try Self.meta(db, "fingerprint") != config.fingerprint
-        || Self.meta(db, "dataStarts") != startsKey
+        || Self.meta(db, "dataStarts") != startsKey || built.map { $0 > today } ?? false
       var days = Set<LocalDay>()
       if rebuild {
         try db.execute(sql: "DELETE FROM statBucket")
@@ -187,10 +190,9 @@ extension Store {
             days.insert(day)
           }
         }
-        if let built = try Self.meta(db, "builtThrough").flatMap(LocalDay.init(iso:)), built < today
-        {
+        if let built, built < today {
           days.formUnion((built.ordinal + 1...today.ordinal).map(LocalDay.init(ordinal:)))
-        } else if try Self.meta(db, "builtThrough") == nil {
+        } else if built == nil {
           days.insert(today)
         }
       }
@@ -390,7 +392,14 @@ extension Store {
         "SELECT closedAt AS at FROM goal WHERE closedAt IS NOT NULL AND deletedAt IS NULL ORDER BY closedAt LIMIT 1",
         false
       ),
-      ("SELECT updatedAt AS at FROM occurrenceMark ORDER BY updatedAt LIMIT 1", false),
+      // A mark set later on an earlier occurrence counts on the occurrence's day.
+      (
+        """
+        SELECT MIN(occurrenceDate, updatedAt) AS at FROM occurrenceMark
+        ORDER BY MIN(occurrenceDate, updatedAt) LIMIT 1
+        """,
+        false
+      ),
     ] {
       if let row = try Row.fetchOne(db, sql: sql) {
         firsts.append(config.day(row["at"], offset: offset ? row["utcOffset"] : nil))

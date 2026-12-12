@@ -193,4 +193,50 @@ import Testing
     _ = try Store(writer: queue)
     #expect(try rows(store, .captured) == 2)
   }
+
+  @Test func aMarkSetLaterOnAnEarlierOccurrenceCountsFromThatOccurrence() throws {
+    let store = try Store.inMemory()
+    try store.setMark(
+      .done,
+      for: OccurrenceKey(externalIdentifier: "S1", occurrenceDate: date("2026-12-06T12:00:00Z")),
+      at: date("2026-12-12T12:00:00Z"))
+    let now = date("2026-12-12T13:00:00Z")
+    // Sunday 6 December is in the week before (weeks start on Monday).
+    #expect(try weekValue(store, "2026-12-06", "calendar.marked.done", now: now) == 1)
+    #expect(try weekValue(store, "2026-12-07", "calendar.marked.done", now: now) == 0)
+  }
+
+  @Test func movingToAnEarlierTimeZoneDropsDaysThatHaveNotComeYet() throws {
+    let store = try Store.inMemory()
+    try store.writer.write {
+      try $0.execute(
+        sql: "INSERT OR REPLACE INTO statMeta (key, value) VALUES ('newEventsSince', ?)",
+        arguments: [date("2026-12-10T12:00:00Z")])
+    }
+    // Recorded in UTC+1, so their days do not depend on the reader's time zone.
+    try store.record(
+      HistoryRecord(
+        taskId: nil, projectId: nil, kind: .captured, at: date("2026-12-12T11:00:00Z"),
+        utcOffset: 3600))
+    try store.record(
+      HistoryRecord(
+        taskId: nil, projectId: nil, kind: .done, at: date("2026-12-12T23:30:00Z"),
+        utcOffset: 3600))
+    func config(_ hours: Int) -> StatsConfig {
+      StatsConfig(
+        calendar: StatsCalendar(firstWeekday: 2, yearStart: .newYear),
+        timeZone: TimeZone(secondsFromGMT: hours * 3600)!)
+    }
+    let week = config(1).calendar.period(.week, containing: LocalDay(iso: "2026-12-12")!)
+    func done() throws -> Double? {
+      try store.statValues(week).first { $0.metric == "tasks.done" && $0.group == .all }?.value
+    }
+    // 00:30 on 13 December in UTC+1: the Done counts.
+    try store.refreshStats(config(1), now: date("2026-12-12T23:30:00Z"))
+    #expect(try done() == 1)
+    // An hour later in UTC-5 it is 19:30 on 12 December, and that Done's day has not come.
+    let csv = try store.statsCSV(config: config(-5), now: date("2026-12-13T00:30:00Z"))
+    #expect(try done() == 0)
+    #expect(!csv.contains("day,2026-12-13"))
+  }
 }
