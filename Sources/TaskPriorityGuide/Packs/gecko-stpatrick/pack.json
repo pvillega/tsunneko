@@ -1,0 +1,94 @@
+{
+  "id": "gecko-stpatrick",
+  "name": "Yamo · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A deadpan gecko in a shamrock hat who pretends not to count your little wins.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "gecko-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, in the clover. Pick a new time." },
+      { "id": "gecko-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was in the clover. Try another time." }
+    ],
+    "headsUp": [
+      { "id": "gecko-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the warm soda bread." },
+      { "id": "gecko-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my shamrock hat." },
+      { "id": "gecko-stpatrick.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait in the clover." }
+    ],
+    "ritualDue": [
+      { "id": "gecko-stpatrick.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before the parade. I'll notice." },
+      { "id": "gecko-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the warm soda bread." },
+      { "id": "gecko-stpatrick.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted shamrocks." },
+      { "id": "gecko-stpatrick.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch in the clover. What stays?" }
+    ],
+    "overLimit": [
+      { "id": "gecko-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be in the clover." },
+      { "id": "gecko-stpatrick.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count shamrocks instead. Keep {limit}." },
+      { "id": "gecko-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, in the clover." },
+      { "id": "gecko-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot in the clover. Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "gecko-stpatrick.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting shamrocks. Sort the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "gecko-stpatrick.projectStarving.attention", "mood": "worried", "text": "I see more of my shamrock hat than of {project}. Give it ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "gecko-stpatrick.taskCompleted.done", "mood": "pleased", "text": "Done. Luck? No. I saw how long that took." },
+      { "id": "gecko-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of shamrocks to count them on." },
+      { "id": "gecko-stpatrick.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch in the clover." },
+      { "id": "gecko-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the parade." }
+    ],
+    "freeGap": [
+      { "id": "gecko-stpatrick.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break in the clover." }
+    ],
+    "idle": [
+      { "id": "gecko-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about in the clover? Start small." },
+      { "id": "gecko-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my shamrock hat knows it. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "gecko-stpatrick.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be in the clover tomorrow." },
+      { "id": "gecko-stpatrick.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the warm soda bread." },
+      { "id": "gecko-stpatrick.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the warm soda bread." }
+    ],
+    "statsMilestone": [
+      { "id": "gecko-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of shamrocks. Huh." },
+      { "id": "gecko-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here in the clover. So are you." },
+      { "id": "gecko-stpatrick.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my shamrock hat." },
+      { "id": "gecko-stpatrick.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the warm soda bread." }
+    ],
+    "achievementUnlocked": [
+      { "id": "gecko-stpatrick.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my shamrock hat. Yours, though." }
+    ],
+    "ritualFinished": [
+      { "id": "gecko-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the warm soda bread." },
+      { "id": "gecko-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before the parade." }
+    ],
+    "goalClosed": [
+      { "id": "gecko-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot in the clover." },
+      { "id": "gecko-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the parade. Sensible." }
+    ],
+    "goalCheckedIn": [
+      { "id": "gecko-stpatrick.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot in the clover." },
+      { "id": "gecko-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot in the clover." },
+      { "id": "gecko-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the warm soda bread." }
+    ],
+    "inboxCleared": [
+      { "id": "gecko-stpatrick.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the warm soda bread." }
+    ],
+    "projectSwapped": [
+      { "id": "gecko-stpatrick.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot in the clover." }
+    ],
+    "taskDropped": [
+      { "id": "gecko-stpatrick.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, in the clover. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "gecko-stpatrick.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here in the clover. Check Now." },
+      { "id": "gecko-stpatrick.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot in the clover." }
+    ],
+    "weekRecap": [
+      { "id": "gecko-stpatrick.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot in the clover. Pick one for today." },
+      { "id": "gecko-stpatrick.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted shamrocks instead. Start with one." },
+      { "id": "gecko-stpatrick.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my shamrock hat. Once." }
+    ]
+  }
+}

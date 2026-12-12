@@ -1,0 +1,94 @@
+{
+  "id": "gecko-christmas",
+  "name": "Yamo · Christmas",
+  "theme": "seasonal",
+  "tone": "A deadpan gecko in a Santa hat who pretends not to count your little wins.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "gecko-christmas.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, under the tree. Pick a new time." },
+      { "id": "gecko-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was under the tree. Try another time." }
+    ],
+    "headsUp": [
+      { "id": "gecko-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the gingerbread." },
+      { "id": "gecko-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my Santa hat." },
+      { "id": "gecko-christmas.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait under the tree." }
+    ],
+    "ritualDue": [
+      { "id": "gecko-christmas.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before the festivities. I'll notice." },
+      { "id": "gecko-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the gingerbread." },
+      { "id": "gecko-christmas.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted baubles." },
+      { "id": "gecko-christmas.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch under the tree. What stays?" }
+    ],
+    "overLimit": [
+      { "id": "gecko-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be under the tree." },
+      { "id": "gecko-christmas.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count baubles instead. Keep {limit}." },
+      { "id": "gecko-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, under the tree." },
+      { "id": "gecko-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot under the tree. Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "gecko-christmas.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting baubles. Sort the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "gecko-christmas.projectStarving.attention", "mood": "worried", "text": "I see more of my Santa hat than of {project}. Give it ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "gecko-christmas.taskCompleted.done", "mood": "pleased", "text": "Done. I checked twice. Occupational hazard." },
+      { "id": "gecko-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of baubles to count them on." },
+      { "id": "gecko-christmas.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch under the tree." },
+      { "id": "gecko-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the festivities." }
+    ],
+    "freeGap": [
+      { "id": "gecko-christmas.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break under the tree." }
+    ],
+    "idle": [
+      { "id": "gecko-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about under the tree? Start small." },
+      { "id": "gecko-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my Santa hat knows it. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "gecko-christmas.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be under the tree tomorrow." },
+      { "id": "gecko-christmas.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the gingerbread." },
+      { "id": "gecko-christmas.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the gingerbread." }
+    ],
+    "statsMilestone": [
+      { "id": "gecko-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of baubles. Huh." },
+      { "id": "gecko-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here under the tree. So are you." },
+      { "id": "gecko-christmas.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my Santa hat." },
+      { "id": "gecko-christmas.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the gingerbread." }
+    ],
+    "achievementUnlocked": [
+      { "id": "gecko-christmas.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my Santa hat. Yours, though." }
+    ],
+    "ritualFinished": [
+      { "id": "gecko-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the gingerbread." },
+      { "id": "gecko-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before the festivities." }
+    ],
+    "goalClosed": [
+      { "id": "gecko-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot under the tree." },
+      { "id": "gecko-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the festivities. Sensible." }
+    ],
+    "goalCheckedIn": [
+      { "id": "gecko-christmas.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot under the tree." },
+      { "id": "gecko-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot under the tree." },
+      { "id": "gecko-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the gingerbread." }
+    ],
+    "inboxCleared": [
+      { "id": "gecko-christmas.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the gingerbread." }
+    ],
+    "projectSwapped": [
+      { "id": "gecko-christmas.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot under the tree." }
+    ],
+    "taskDropped": [
+      { "id": "gecko-christmas.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, under the tree. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "gecko-christmas.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here under the tree. Check Now." },
+      { "id": "gecko-christmas.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot under the tree." }
+    ],
+    "weekRecap": [
+      { "id": "gecko-christmas.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot under the tree. Pick one for today." },
+      { "id": "gecko-christmas.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted baubles instead. Start with one." },
+      { "id": "gecko-christmas.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my Santa hat. Once." }
+    ]
+  }
+}

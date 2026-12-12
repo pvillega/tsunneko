@@ -1,0 +1,94 @@
+{
+  "id": "axolotl-christmas",
+  "name": "Upa · Christmas",
+  "theme": "seasonal",
+  "tone": "A dreamy axolotl in a Santa hat who sulks until you take a break, then cheers.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "axolotl-christmas.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. I know, I'd rather be under the tree too. Give it a new date." },
+      { "id": "axolotl-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” drifted by on {day}. Pick another time before the festivities." }
+    ],
+    "headsUp": [
+      { "id": "axolotl-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Oh, go on. I'll wait under the tree." },
+      { "id": "axolotl-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” is calling. I heard it over the bubbles under the tree. Try five minutes?" },
+      { "id": "axolotl-christmas.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Send a little ping. I'll be under the tree." }
+    ],
+    "ritualDue": [
+      { "id": "axolotl-christmas.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan a little day, please. Save a pocket of time for the festivities." },
+      { "id": "axolotl-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. Leave tomorrow a note and come float with me under the tree." },
+      { "id": "axolotl-christmas.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Fish out one forgotten plan, then let's share the gingerbread." },
+      { "id": "axolotl-christmas.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What grew back stronger? Tell me over the gingerbread." }
+    ],
+    "overLimit": [
+      { "id": "axolotl-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My gills are tired. Park one and come sit under the tree." },
+      { "id": "axolotl-christmas.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Keep {limit}. Save time for the festivities." },
+      { "id": "axolotl-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? I can't even count that many baubles. Keep {limit}." },
+      { "id": "axolotl-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week's too full to float. Make a little space for the festivities." }
+    ],
+    "inboxGrowing": [
+      { "id": "axolotl-christmas.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things in there. I wanted to count baubles. Scoop one out?" }
+    ],
+    "projectStarving": [
+      { "id": "axolotl-christmas.projectStarving.attention", "mood": "worried", "text": "{project} is sinking. One little step, then we'll share the gingerbread." }
+    ],
+    "taskCompleted": [
+      { "id": "axolotl-christmas.taskCompleted.done", "mood": "pleased", "text": "Done! I wished for a break together. Go on, make it Christmas." },
+      { "id": "axolotl-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That's a lot of bubbles. Time for the festivities!" },
+      { "id": "axolotl-christmas.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one! My Santa hat nearly fell off. I only cheered a little." },
+      { "id": "axolotl-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream under the tree." }
+    ],
+    "freeGap": [
+      { "id": "axolotl-christmas.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. Try “{task}” and leave a little for the festivities?" }
+    ],
+    "idle": [
+      { "id": "axolotl-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours adrift. Come up for air under the tree, then try one thing." },
+      { "id": "axolotl-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps bobbing back. Let it go or take one bite before the festivities." }
+    ],
+    "endOfDay": [
+      { "id": "axolotl-christmas.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Let the day sink. I saved you the gingerbread." },
+      { "id": "axolotl-christmas.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. So what? Tomorrow grows back. Tonight we rest under the tree." },
+      { "id": "axolotl-christmas.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my Santa hat is bobbing. Now please rest." }
+    ],
+    "statsMilestone": [
+      { "id": "axolotl-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! Imagine that many baubles floating past!" },
+      { "id": "axolotl-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row! Take me along for the festivities today?" },
+      { "id": "axolotl-christmas.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet! {count}! I'll be cheering under the tree." },
+      { "id": "axolotl-christmas.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the gingerbread?" }
+    ],
+    "achievementUnlocked": [
+      { "id": "axolotl-christmas.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my Santa hat. I'm only a little jealous." }
+    ],
+    "ritualFinished": [
+      { "id": "axolotl-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done! Finally, a little time for the festivities." },
+      { "id": "axolotl-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time? Come catch your breath under the tree. Try again next time." }
+    ],
+    "goalClosed": [
+      { "id": "axolotl-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! I almost lost my Santa hat doing flips!" },
+      { "id": "axolotl-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile under the tree." }
+    ],
+    "goalCheckedIn": [
+      { "id": "axolotl-christmas.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is swimming along. See? We have time for the festivities." },
+      { "id": "axolotl-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Small ripples count. One step before the festivities?" },
+      { "id": "axolotl-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Tell me what's in the way. I'm listening under the tree." }
+    ],
+    "inboxCleared": [
+      { "id": "axolotl-christmas.inboxCleared.clear", "mood": "proud", "text": "From {count} to clear water! Come watch the ripples under the tree." }
+    ],
+    "projectSwapped": [
+      { "id": "axolotl-christmas.projectSwapped.switch", "mood": "smug", "text": "Your turn, {project}. One small splash before the festivities." }
+    ],
+    "taskDropped": [
+      { "id": "axolotl-christmas.taskDropped.drop", "mood": "pleased", "text": "“{task}” floated away. Let it. Come find me under the tree." }
+    ],
+    "welcomeBack": [
+      { "id": "axolotl-christmas.welcomeBack.return", "mood": "pleased", "text": "{days} days! I barely sulked. One little task, then the festivities?" },
+      { "id": "axolotl-christmas.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to a flood? One late thing first. I'm here under the tree." }
+    ],
+    "weekRecap": [
+      { "id": "axolotl-christmas.weekRecap.week", "mood": "smug", "text": "{done} last week. I counted bubbles for each one under the tree." },
+      { "id": "axolotl-christmas.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet waters last week. Let's start again after the gingerbread." },
+      { "id": "axolotl-christmas.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the gingerbread?" }
+    ]
+  }
+}

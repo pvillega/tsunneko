@@ -1,0 +1,94 @@
+{
+  "id": "hedgehog-halloween",
+  "name": "Harri · Halloween",
+  "theme": "seasonal",
+  "tone": "A prickly hedgehog in a witch hat who guards your breaks with every quill.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "hedgehog-halloween.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Even my witch hat can't hide “{task}”. Past due. Do it or move it." },
+      { "id": "hedgehog-halloween.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped past on {day}. Rebook it. I'll keep the caramel apple for you." }
+    ],
+    "headsUp": [
+      { "id": "hedgehog-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}. No more tasks! I'll guard the caramel apple." },
+      { "id": "hedgehog-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You asked for “{task}” now. One step, then the caramel apple." },
+      { "id": "hedgehog-halloween.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hanging about? Send a nudge. Then back to trick-or-treating." }
+    ],
+    "ritualDue": [
+      { "id": "hedgehog-halloween.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today. If you leave no room for trick-or-treating, I bristle." },
+      { "id": "hedgehog-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark your place. I've been keeping the caramel apple for you." },
+      { "id": "hedgehog-halloween.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Pick one project to park. I want time for trick-or-treating." },
+      { "id": "hedgehog-halloween.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which goals still fit? Think it over beside the pumpkin." }
+    ],
+    "overLimit": [
+      { "id": "hedgehog-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My witch hat just shifted. Get down to {limit}." },
+      { "id": "hedgehog-halloween.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals! I have fewer candy wrappers. Keep {limit} in this area." },
+      { "id": "hedgehog-halloween.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Cut to {limit}. I'm protecting trick-or-treating." },
+      { "id": "hedgehog-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the breathing room? Free an hour for trick-or-treating." }
+    ],
+    "inboxGrowing": [
+      { "id": "hedgehog-halloween.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things poking out of the inbox. Sort two before trick-or-treating." }
+    ],
+    "projectStarving": [
+      { "id": "hedgehog-halloween.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before trick-or-treating, mind you." }
+    ],
+    "taskCompleted": [
+      { "id": "hedgehog-halloween.taskCompleted.done", "mood": "pleased", "text": "Finished! Hands off the next one or I'll hex it. Have a treat." },
+      { "id": "hedgehog-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done. Enough! Come sit beside the pumpkin. That's good work." },
+      { "id": "hedgehog-halloween.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "One down already. Fine, you get the caramel apple." },
+      { "id": "hedgehog-halloween.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the caramel apple." }
+    ],
+    "freeGap": [
+      { "id": "hedgehog-halloween.freeGap.fits", "mood": "smug", "text": "{minutes} min. Just “{task}”, then trick-or-treating. No sneaking in extras." }
+    ],
+    "idle": [
+      { "id": "hedgehog-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Stuck? One tiny step. I'll wait beside the pumpkin." },
+      { "id": "hedgehog-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? That's poking through my witch hat. Drop it or start." }
+    ],
+    "endOfDay": [
+      { "id": "hedgehog-halloween.endOfDay.stop", "mood": "sleepy", "text": "{time}. That's it. Curl up beside the pumpkin. I've got this." },
+      { "id": "hedgehog-halloween.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Quills down. Come sit beside the pumpkin anyway." },
+      { "id": "hedgehog-halloween.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned trick-or-treating." }
+    ],
+    "statsMilestone": [
+      { "id": "hedgehog-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all! Fine, I tipped my witch hat for you." },
+      { "id": "hedgehog-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Don't forget to rest. Have the caramel apple." },
+      { "id": "hedgehog-halloween.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record. I'm fencing off time for trick-or-treating." },
+      { "id": "hedgehog-halloween.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit beside the pumpkin." }
+    ],
+    "achievementUnlocked": [
+      { "id": "hedgehog-halloween.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off beside the pumpkin." }
+    ],
+    "ritualFinished": [
+      { "id": "hedgehog-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Quills down. I saved you a place beside the pumpkin." },
+      { "id": "hedgehog-halloween.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? At least leave yourself a note. Then take the caramel apple." }
+    ],
+    "goalClosed": [
+      { "id": "hedgehog-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! Sit. I'll bring the caramel apple." },
+      { "id": "hedgehog-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest beside the pumpkin." }
+    ],
+    "goalCheckedIn": [
+      { "id": "hedgehog-halloween.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don't pile on more. Enjoy the caramel apple." },
+      { "id": "hedgehog-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowed. Don't cram. Try ten minutes before trick-or-treating." },
+      { "id": "hedgehog-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” snagged? Name the thorn. I'll listen beside the pumpkin." }
+    ],
+    "inboxCleared": [
+      { "id": "hedgehog-halloween.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the caramel apple." }
+    ],
+    "projectSwapped": [
+      { "id": "hedgehog-halloween.projectSwapped.switch", "mood": "smug", "text": "{project} is in. One task, then back to trick-or-treating." }
+    ],
+    "taskDropped": [
+      { "id": "hedgehog-halloween.taskDropped.drop", "mood": "pleased", "text": "Dropped “{task}”. One less prick. More time for trick-or-treating." }
+    ],
+    "welcomeBack": [
+      { "id": "hedgehog-halloween.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days? Start small. I kept the caramel apple for you." },
+      { "id": "hedgehog-halloween.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A pile waiting? Just the oldest overdue one before trick-or-treating." }
+    ],
+    "weekRecap": [
+      { "id": "hedgehog-halloween.weekRecap.week", "mood": "smug", "text": "{done} last week. Don't try to beat it. Make time for trick-or-treating." },
+      { "id": "hedgehog-halloween.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. No catching up all at once. One step before trick-or-treating." },
+      { "id": "hedgehog-halloween.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate beside the pumpkin." }
+    ]
+  }
+}

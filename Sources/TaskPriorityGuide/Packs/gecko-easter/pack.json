@@ -1,0 +1,94 @@
+{
+  "id": "gecko-easter",
+  "name": "Yamo · Easter",
+  "theme": "seasonal",
+  "tone": "A deadpan gecko in a bunny-ear headband who pretends not to count your little wins.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "gecko-easter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, behind the basket. Pick a new time." },
+      { "id": "gecko-easter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was behind the basket. Try another time." }
+    ],
+    "headsUp": [
+      { "id": "gecko-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the chocolate egg." },
+      { "id": "gecko-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my bunny-ear headband." },
+      { "id": "gecko-easter.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait behind the basket." }
+    ],
+    "ritualDue": [
+      { "id": "gecko-easter.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before the egg hunt. I'll notice." },
+      { "id": "gecko-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the chocolate egg." },
+      { "id": "gecko-easter.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted painted eggs." },
+      { "id": "gecko-easter.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch behind the basket. What stays?" }
+    ],
+    "overLimit": [
+      { "id": "gecko-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be behind the basket." },
+      { "id": "gecko-easter.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count painted eggs instead. Keep {limit}." },
+      { "id": "gecko-easter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, behind the basket." },
+      { "id": "gecko-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot behind the basket. Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "gecko-easter.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting painted eggs. Sort the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "gecko-easter.projectStarving.attention", "mood": "worried", "text": "I see more of my bunny-ear headband than of {project}. Give it ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "gecko-easter.taskCompleted.done", "mood": "pleased", "text": "Found a tick among the eggs. Yours, obviously. Nice." },
+      { "id": "gecko-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of painted eggs to count them on." },
+      { "id": "gecko-easter.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch behind the basket." },
+      { "id": "gecko-easter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the egg hunt." }
+    ],
+    "freeGap": [
+      { "id": "gecko-easter.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break behind the basket." }
+    ],
+    "idle": [
+      { "id": "gecko-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about behind the basket? Start small." },
+      { "id": "gecko-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my bunny-ear headband knows it. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "gecko-easter.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be behind the basket tomorrow." },
+      { "id": "gecko-easter.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the chocolate egg." },
+      { "id": "gecko-easter.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the chocolate egg." }
+    ],
+    "statsMilestone": [
+      { "id": "gecko-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of painted eggs. Huh." },
+      { "id": "gecko-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here behind the basket. So are you." },
+      { "id": "gecko-easter.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my bunny-ear headband." },
+      { "id": "gecko-easter.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the chocolate egg." }
+    ],
+    "achievementUnlocked": [
+      { "id": "gecko-easter.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my bunny-ear headband. Yours, though." }
+    ],
+    "ritualFinished": [
+      { "id": "gecko-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the chocolate egg." },
+      { "id": "gecko-easter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before the egg hunt." }
+    ],
+    "goalClosed": [
+      { "id": "gecko-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot behind the basket." },
+      { "id": "gecko-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the egg hunt. Sensible." }
+    ],
+    "goalCheckedIn": [
+      { "id": "gecko-easter.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot behind the basket." },
+      { "id": "gecko-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot behind the basket." },
+      { "id": "gecko-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the chocolate egg." }
+    ],
+    "inboxCleared": [
+      { "id": "gecko-easter.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the chocolate egg." }
+    ],
+    "projectSwapped": [
+      { "id": "gecko-easter.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot behind the basket." }
+    ],
+    "taskDropped": [
+      { "id": "gecko-easter.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, behind the basket. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "gecko-easter.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here behind the basket. Check Now." },
+      { "id": "gecko-easter.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot behind the basket." }
+    ],
+    "weekRecap": [
+      { "id": "gecko-easter.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot behind the basket. Pick one for today." },
+      { "id": "gecko-easter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted painted eggs instead. Start with one." },
+      { "id": "gecko-easter.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my bunny-ear headband. Once." }
+    ]
+  }
+}

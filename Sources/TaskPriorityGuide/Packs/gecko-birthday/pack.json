@@ -1,0 +1,94 @@
+{
+  "id": "gecko-birthday",
+  "name": "Yamo · Birthday",
+  "theme": "seasonal",
+  "tone": "A deadpan gecko in a cake hat who pretends not to count your little wins.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "gecko-birthday.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, under the balloons. Pick a new time." },
+      { "id": "gecko-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was under the balloons. Try another time." }
+    ],
+    "headsUp": [
+      { "id": "gecko-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the corner slice." },
+      { "id": "gecko-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my cake hat." },
+      { "id": "gecko-birthday.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait under the balloons." }
+    ],
+    "ritualDue": [
+      { "id": "gecko-birthday.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before the birthday party. I'll notice." },
+      { "id": "gecko-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the corner slice." },
+      { "id": "gecko-birthday.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted birthday candles." },
+      { "id": "gecko-birthday.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch under the balloons. What stays?" }
+    ],
+    "overLimit": [
+      { "id": "gecko-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be under the balloons." },
+      { "id": "gecko-birthday.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count birthday candles instead. Keep {limit}." },
+      { "id": "gecko-birthday.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, under the balloons." },
+      { "id": "gecko-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot under the balloons. Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "gecko-birthday.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting birthday candles. Sort the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "gecko-birthday.projectStarving.attention", "mood": "worried", "text": "I see more of my cake hat than of {project}. Give it ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "gecko-birthday.taskCompleted.done", "mood": "pleased", "text": "Done. You get the piece with extra icing. Pure coincidence." },
+      { "id": "gecko-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of birthday candles to count them on." },
+      { "id": "gecko-birthday.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch under the balloons." },
+      { "id": "gecko-birthday.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the birthday party." }
+    ],
+    "freeGap": [
+      { "id": "gecko-birthday.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break under the balloons." }
+    ],
+    "idle": [
+      { "id": "gecko-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about under the balloons? Start small." },
+      { "id": "gecko-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my cake hat knows it. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "gecko-birthday.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be under the balloons tomorrow." },
+      { "id": "gecko-birthday.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the corner slice." },
+      { "id": "gecko-birthday.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the corner slice." }
+    ],
+    "statsMilestone": [
+      { "id": "gecko-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of birthday candles. Huh." },
+      { "id": "gecko-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here under the balloons. So are you." },
+      { "id": "gecko-birthday.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my cake hat." },
+      { "id": "gecko-birthday.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the corner slice." }
+    ],
+    "achievementUnlocked": [
+      { "id": "gecko-birthday.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my cake hat. Yours, though." }
+    ],
+    "ritualFinished": [
+      { "id": "gecko-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the corner slice." },
+      { "id": "gecko-birthday.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before the birthday party." }
+    ],
+    "goalClosed": [
+      { "id": "gecko-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot under the balloons." },
+      { "id": "gecko-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the birthday party. Sensible." }
+    ],
+    "goalCheckedIn": [
+      { "id": "gecko-birthday.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot under the balloons." },
+      { "id": "gecko-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot under the balloons." },
+      { "id": "gecko-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the corner slice." }
+    ],
+    "inboxCleared": [
+      { "id": "gecko-birthday.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the corner slice." }
+    ],
+    "projectSwapped": [
+      { "id": "gecko-birthday.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot under the balloons." }
+    ],
+    "taskDropped": [
+      { "id": "gecko-birthday.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, under the balloons. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "gecko-birthday.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here under the balloons. Check Now." },
+      { "id": "gecko-birthday.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot under the balloons." }
+    ],
+    "weekRecap": [
+      { "id": "gecko-birthday.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot under the balloons. Pick one for today." },
+      { "id": "gecko-birthday.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted birthday candles instead. Start with one." },
+      { "id": "gecko-birthday.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my cake hat. Once." }
+    ]
+  }
+}

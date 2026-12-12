@@ -1,0 +1,94 @@
+{
+  "id": "hedgehog-graduation",
+  "name": "Harri · Graduation",
+  "theme": "seasonal",
+  "tone": "A prickly hedgehog in a mortarboard who guards your breaks with every quill.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "hedgehog-graduation.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Even my mortarboard can't hide “{task}”. Past due. Do it or move it." },
+      { "id": "hedgehog-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped past on {day}. Rebook it. I'll keep the celebration cake for you." }
+    ],
+    "headsUp": [
+      { "id": "hedgehog-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}. No more tasks! I'll guard the celebration cake." },
+      { "id": "hedgehog-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You asked for “{task}” now. One step, then the celebration cake." },
+      { "id": "hedgehog-graduation.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hanging about? Send a nudge. Then back to the ceremony." }
+    ],
+    "ritualDue": [
+      { "id": "hedgehog-graduation.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today. If you leave no room for the ceremony, I bristle." },
+      { "id": "hedgehog-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark your place. I've been keeping the celebration cake for you." },
+      { "id": "hedgehog-graduation.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Pick one project to park. I want time for the ceremony." },
+      { "id": "hedgehog-graduation.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which goals still fit? Think it over beside the stage." }
+    ],
+    "overLimit": [
+      { "id": "hedgehog-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My mortarboard just shifted. Get down to {limit}." },
+      { "id": "hedgehog-graduation.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals! I have fewer tassels. Keep {limit} in this area." },
+      { "id": "hedgehog-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Cut to {limit}. I'm protecting the ceremony." },
+      { "id": "hedgehog-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the breathing room? Free an hour for the ceremony." }
+    ],
+    "inboxGrowing": [
+      { "id": "hedgehog-graduation.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things poking out of the inbox. Sort two before the ceremony." }
+    ],
+    "projectStarving": [
+      { "id": "hedgehog-graduation.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before the ceremony, mind you." }
+    ],
+    "taskCompleted": [
+      { "id": "hedgehog-graduation.taskCompleted.done", "mood": "pleased", "text": "Finished! Mind my quills. Oh, come here, you earned a hug." },
+      { "id": "hedgehog-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done. Enough! Come sit beside the stage. That's good work." },
+      { "id": "hedgehog-graduation.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "One down already. Fine, you get the celebration cake." },
+      { "id": "hedgehog-graduation.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the celebration cake." }
+    ],
+    "freeGap": [
+      { "id": "hedgehog-graduation.freeGap.fits", "mood": "smug", "text": "{minutes} min. Just “{task}”, then the ceremony. No sneaking in extras." }
+    ],
+    "idle": [
+      { "id": "hedgehog-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Stuck? One tiny step. I'll wait beside the stage." },
+      { "id": "hedgehog-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? That's poking through my mortarboard. Drop it or start." }
+    ],
+    "endOfDay": [
+      { "id": "hedgehog-graduation.endOfDay.stop", "mood": "sleepy", "text": "{time}. That's it. Curl up beside the stage. I've got this." },
+      { "id": "hedgehog-graduation.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Quills down. Come sit beside the stage anyway." },
+      { "id": "hedgehog-graduation.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned the ceremony." }
+    ],
+    "statsMilestone": [
+      { "id": "hedgehog-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all! Fine, I tipped my mortarboard for you." },
+      { "id": "hedgehog-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Don't forget to rest. Have the celebration cake." },
+      { "id": "hedgehog-graduation.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record. I'm fencing off time for the ceremony." },
+      { "id": "hedgehog-graduation.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit beside the stage." }
+    ],
+    "achievementUnlocked": [
+      { "id": "hedgehog-graduation.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off beside the stage." }
+    ],
+    "ritualFinished": [
+      { "id": "hedgehog-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Quills down. I saved you a place beside the stage." },
+      { "id": "hedgehog-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? At least leave yourself a note. Then take the celebration cake." }
+    ],
+    "goalClosed": [
+      { "id": "hedgehog-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! Sit. I'll bring the celebration cake." },
+      { "id": "hedgehog-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest beside the stage." }
+    ],
+    "goalCheckedIn": [
+      { "id": "hedgehog-graduation.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don't pile on more. Enjoy the celebration cake." },
+      { "id": "hedgehog-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowed. Don't cram. Try ten minutes before the ceremony." },
+      { "id": "hedgehog-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” snagged? Name the thorn. I'll listen beside the stage." }
+    ],
+    "inboxCleared": [
+      { "id": "hedgehog-graduation.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the celebration cake." }
+    ],
+    "projectSwapped": [
+      { "id": "hedgehog-graduation.projectSwapped.switch", "mood": "smug", "text": "{project} is in. One task, then back to the ceremony." }
+    ],
+    "taskDropped": [
+      { "id": "hedgehog-graduation.taskDropped.drop", "mood": "pleased", "text": "Dropped “{task}”. One less prick. More time for the ceremony." }
+    ],
+    "welcomeBack": [
+      { "id": "hedgehog-graduation.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days? Start small. I kept the celebration cake for you." },
+      { "id": "hedgehog-graduation.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A pile waiting? Just the oldest overdue one before the ceremony." }
+    ],
+    "weekRecap": [
+      { "id": "hedgehog-graduation.weekRecap.week", "mood": "smug", "text": "{done} last week. Don't try to beat it. Make time for the ceremony." },
+      { "id": "hedgehog-graduation.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. No catching up all at once. One step before the ceremony." },
+      { "id": "hedgehog-graduation.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate beside the stage." }
+    ]
+  }
+}

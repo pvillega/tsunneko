@@ -1,0 +1,94 @@
+{
+  "id": "axolotl-newyear",
+  "name": "Upa · New Year",
+  "theme": "seasonal",
+  "tone": "A dreamy axolotl in a striped party hat who sulks until you take a break, then cheers.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "axolotl-newyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. I know, I'd rather be by the countdown clock too. Give it a new date." },
+      { "id": "axolotl-newyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” drifted by on {day}. Pick another time before the countdown." }
+    ],
+    "headsUp": [
+      { "id": "axolotl-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Oh, go on. I'll wait by the countdown clock." },
+      { "id": "axolotl-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” is calling. I heard it over the bubbles by the countdown clock. Try five minutes?" },
+      { "id": "axolotl-newyear.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Send a little ping. I'll be by the countdown clock." }
+    ],
+    "ritualDue": [
+      { "id": "axolotl-newyear.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan a little day, please. Save a pocket of time for the countdown." },
+      { "id": "axolotl-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. Leave tomorrow a note and come float with me by the countdown clock." },
+      { "id": "axolotl-newyear.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Fish out one forgotten plan, then let's share the sparkling juice." },
+      { "id": "axolotl-newyear.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What grew back stronger? Tell me over the sparkling juice." }
+    ],
+    "overLimit": [
+      { "id": "axolotl-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My gills are tired. Park one and come sit by the countdown clock." },
+      { "id": "axolotl-newyear.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Keep {limit}. Save time for the countdown." },
+      { "id": "axolotl-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? I can't even count that many confetti stars. Keep {limit}." },
+      { "id": "axolotl-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week's too full to float. Make a little space for the countdown." }
+    ],
+    "inboxGrowing": [
+      { "id": "axolotl-newyear.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things in there. I wanted to count confetti stars. Scoop one out?" }
+    ],
+    "projectStarving": [
+      { "id": "axolotl-newyear.projectStarving.attention", "mood": "worried", "text": "{project} is sinking. One little step, then we'll share the sparkling juice." }
+    ],
+    "taskCompleted": [
+      { "id": "axolotl-newyear.taskCompleted.done", "mood": "pleased", "text": "Done! My bubbles beat the fireworks to the surface. I cheered first!" },
+      { "id": "axolotl-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That's a lot of bubbles. Time for the countdown!" },
+      { "id": "axolotl-newyear.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one! My striped party hat nearly fell off. I only cheered a little." },
+      { "id": "axolotl-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream by the countdown clock." }
+    ],
+    "freeGap": [
+      { "id": "axolotl-newyear.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. Try “{task}” and leave a little for the countdown?" }
+    ],
+    "idle": [
+      { "id": "axolotl-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours adrift. Come up for air by the countdown clock, then try one thing." },
+      { "id": "axolotl-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps bobbing back. Let it go or take one bite before the countdown." }
+    ],
+    "endOfDay": [
+      { "id": "axolotl-newyear.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Let the day sink. I saved you the sparkling juice." },
+      { "id": "axolotl-newyear.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. So what? Tomorrow grows back. Tonight we rest by the countdown clock." },
+      { "id": "axolotl-newyear.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my striped party hat is bobbing. Now please rest." }
+    ],
+    "statsMilestone": [
+      { "id": "axolotl-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! Imagine that many confetti stars floating past!" },
+      { "id": "axolotl-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row! Take me along for the countdown today?" },
+      { "id": "axolotl-newyear.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet! {count}! I'll be cheering by the countdown clock." },
+      { "id": "axolotl-newyear.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the sparkling juice?" }
+    ],
+    "achievementUnlocked": [
+      { "id": "axolotl-newyear.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my striped party hat. I'm only a little jealous." }
+    ],
+    "ritualFinished": [
+      { "id": "axolotl-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done! Finally, a little time for the countdown." },
+      { "id": "axolotl-newyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time? Come catch your breath by the countdown clock. Try again next time." }
+    ],
+    "goalClosed": [
+      { "id": "axolotl-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! I almost lost my striped party hat doing flips!" },
+      { "id": "axolotl-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile by the countdown clock." }
+    ],
+    "goalCheckedIn": [
+      { "id": "axolotl-newyear.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is swimming along. See? We have time for the countdown." },
+      { "id": "axolotl-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Small ripples count. One step before the countdown?" },
+      { "id": "axolotl-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Tell me what's in the way. I'm listening by the countdown clock." }
+    ],
+    "inboxCleared": [
+      { "id": "axolotl-newyear.inboxCleared.clear", "mood": "proud", "text": "From {count} to clear water! Come watch the ripples by the countdown clock." }
+    ],
+    "projectSwapped": [
+      { "id": "axolotl-newyear.projectSwapped.switch", "mood": "smug", "text": "Your turn, {project}. One small splash before the countdown." }
+    ],
+    "taskDropped": [
+      { "id": "axolotl-newyear.taskDropped.drop", "mood": "pleased", "text": "“{task}” floated away. Let it. Come find me by the countdown clock." }
+    ],
+    "welcomeBack": [
+      { "id": "axolotl-newyear.welcomeBack.return", "mood": "pleased", "text": "{days} days! I barely sulked. One little task, then the countdown?" },
+      { "id": "axolotl-newyear.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to a flood? One late thing first. I'm here by the countdown clock." }
+    ],
+    "weekRecap": [
+      { "id": "axolotl-newyear.weekRecap.week", "mood": "smug", "text": "{done} last week. I counted bubbles for each one by the countdown clock." },
+      { "id": "axolotl-newyear.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet waters last week. Let's start again after the sparkling juice." },
+      { "id": "axolotl-newyear.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the sparkling juice?" }
+    ]
+  }
+}
