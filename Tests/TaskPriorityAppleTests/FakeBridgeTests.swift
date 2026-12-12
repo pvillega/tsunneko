@@ -30,6 +30,18 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     try FakeBridge(fileURL: file, calendar: calendar, clock: { now })
   }
 
+  @Test func fakeLocationsNeverRequestLiveRoutes() throws {
+    let bridge = try open()
+    defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+    let interval = DateInterval(start: now, end: at(2026, 12, 14))
+    let events = bridge.events(in: interval)
+    let workshop = try #require(events.first { $0.key.seriesID == "ev-workshop" })
+    let dentist = try #require(events.first { $0.key.seriesID == "ev-dentist" })
+    #expect(workshop.travelMinutes == 25)
+    #expect(dentist.travelMinutes == nil)
+    #expect(bridge.travelDestinations(in: interval).isEmpty)
+  }
+
   @Test func sampleEventsRepeatByTheirRules() throws {
     let bridge = try open()
     defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }

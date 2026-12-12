@@ -3,7 +3,7 @@
   import Foundation
   import TaskPriorityCore
 
-  extension FakeData {
+  extension EventKitBridge {
     public enum CopyError: Error, CustomStringConvertible {
       case accessDenied
       public var description: String {
@@ -18,45 +18,24 @@
     /// reminders and those completed in the last 30 days, every calendar, and event occurrences
     /// from 30 days back to 90 days ahead (repeating series become single occurrences).
     public static func copyOfRealData(now: Date = Date()) async throws -> FakeData {
-      let store = EKEventStore()
-      guard try await store.requestFullAccessToReminders(),
-        try await store.requestFullAccessToEvents()
+      let source = EventKitBridge()
+      guard try await source.store.requestFullAccessToReminders(),
+        try await source.store.requestFullAccessToEvents()
       else { throw CopyError.accessDenied }
 
-      let lists = store.calendars(for: .reminder)
-      let reminders: [EKReminder] =
-        lists.isEmpty
-        ? []
-        : await withCheckedContinuation { continuation in
-          store.fetchReminders(matching: store.predicateForReminders(in: lists)) { reminders in
-            nonisolated(unsafe) let reminders = reminders ?? []
-            continuation.resume(returning: reminders)
-          }
-        }
+      let reminders = await source.fetchReminders()
       let completedSince = now.addingTimeInterval(-30 * 86400)
-
-      let calendars = store.calendars(for: .event)
-      let events =
-        calendars.isEmpty
-        ? []
-        : store.events(
-          matching: store.predicateForEvents(
-            withStart: now.addingTimeInterval(-30 * 86400),
-            end: now.addingTimeInterval(90 * 86400), calendars: calendars))
+      let events = source.ekEvents(
+        in: DateInterval(start: completedSince, end: now.addingTimeInterval(90 * 86400)))
 
       return FakeData(
-        lists: lists.map {
-          ReminderListInfo(id: $0.calendarIdentifier, title: $0.title, source: $0.source.title)
-        },
-        calendars: calendars.map {
-          ReminderListInfo(id: $0.calendarIdentifier, title: $0.title, source: $0.source.title)
-        },
+        lists: source.reminderLists(), calendars: source.calendars(),
         reminders:
           reminders
           .filter { !$0.isCompleted || ($0.completionDate ?? .distantPast) > completedSince }
           .map { reminder in
             let saved = EventKitBridge.snapshotReminder(reminder)
-            return Reminder(
+            return FakeData.Reminder(
               id: saved.identifier, listID: reminder.calendar.calendarIdentifier,
               title: saved.title, notes: saved.notes ?? "", isCompleted: saved.isCompleted,
               completionDate: saved.completionDate, due: saved.dueDateComponents,
@@ -64,7 +43,7 @@
           },
         events: events.map { event in
           let copy = EventKitBridge.calendarEvent(event)
-          return Event(
+          return FakeData.Event(
             id: "\(copy.key.seriesID)@\(Int(copy.key.occurrenceDate.timeIntervalSince1970))",
             calendarID: copy.calendarID, title: copy.title, start: copy.start, end: copy.end,
             isAllDay: copy.isAllDay, availability: copy.availability,

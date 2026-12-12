@@ -3,8 +3,8 @@ import TaskPriorityApple
 
 /// Where reminders and events come from, fixed at launch.
 ///
-/// Debug builds (running from Xcode) use a fake data set and never read or write the real
-/// Reminders and Calendar. Real data in a Debug build needs `TP_REAL_DATA=1` in the scheme's
+/// Debug builds use fake data by default. Only a confirmed import reads real data in fake mode.
+/// Running on real data in a Debug build needs `TP_REAL_DATA=1` in the scheme's
 /// environment. Release builds use the real data; `TP_FAKE_DATA=1` switches any build to fake.
 enum DataSource {
   case real

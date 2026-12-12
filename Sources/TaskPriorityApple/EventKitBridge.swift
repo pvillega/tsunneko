@@ -9,11 +9,9 @@
   /// There is deliberately no method that saves or removes an event, and no method that removes a
   /// reminder: dropping completes it (Q4).
   public final class EventKitBridge: @unchecked Sendable {
-    public let store: EKEventStore
+    let store = EKEventStore()
 
-    public init(store: EKEventStore = EKEventStore()) {
-      self.store = store
-    }
+    public init() {}
 
     public var hasRemindersAccess: Bool {
       EKEventStore.authorizationStatus(for: .reminder) == .fullAccess
@@ -45,7 +43,7 @@
     }
 
     /// Every reminder in `listIDs` (all lists when nil), open and completed.
-    public func fetchReminders(listIDs: Set<String>? = nil) async -> [EKReminder] {
+    func fetchReminders(listIDs: Set<String>? = nil) async -> [EKReminder] {
       let lists = store.calendars(for: .reminder).filter {
         listIDs?.contains($0.calendarIdentifier) ?? true
       }
@@ -75,26 +73,36 @@
       ComponentsCoding.due(components)
     }
 
-    /// Events overlapping `interval`, as EventKit objects (for travel estimates).
-    public func ekEvents(in interval: DateInterval) -> [EKEvent] {
-      let calendars = store.calendars(for: .event)
-      guard !calendars.isEmpty else { return [] }
-      return store.events(
-        matching: store.predicateForEvents(
-          withStart: interval.start, end: interval.end, calendars: calendars))
-    }
-
-    /// Events overlapping `interval`, as core values.
-    public func events(in interval: DateInterval, calendarIDs: Set<String>?)
-      -> [CalendarEvent]
-    {
+    func ekEvents(in interval: DateInterval, calendarIDs: Set<String>? = nil) -> [EKEvent] {
       let calendars = store.calendars(for: .event).filter {
         calendarIDs?.contains($0.calendarIdentifier) ?? true
       }
       guard !calendars.isEmpty else { return [] }
       let predicate = store.predicateForEvents(
         withStart: interval.start, end: interval.end, calendars: calendars)
-      return store.events(matching: predicate).map(Self.calendarEvent)
+      return store.events(matching: predicate)
+    }
+
+    public func events(in interval: DateInterval, calendarIDs: Set<String>?) -> [CalendarEvent] {
+      ekEvents(in: interval, calendarIDs: calendarIDs).map(Self.calendarEvent)
+    }
+
+    public func travelDestinations(in interval: DateInterval) -> [TravelDestination] {
+      ekEvents(in: interval).compactMap { event in
+        guard !event.isAllDay, event.startDate > interval.start, event.startDate < interval.end,
+          TravelTime.calendarTravelMinutes(event) == nil,
+          let coordinate = event.structuredLocation?.geoLocation?.coordinate
+        else { return nil }
+        return TravelDestination(
+          key: Self.occurrenceKey(event), arrival: event.startDate,
+          latitude: coordinate.latitude, longitude: coordinate.longitude)
+      }
+    }
+
+    static func occurrenceKey(_ event: EKEvent) -> OccurrenceKey {
+      OccurrenceKey(
+        externalIdentifier: event.calendarItemExternalIdentifier ?? event.calendarItemIdentifier,
+        occurrenceDate: event.occurrenceDate ?? event.startDate)
     }
 
     static func calendarEvent(_ event: EKEvent) -> CalendarEvent {
@@ -111,10 +119,8 @@
       let declined =
         event.attendees?.contains { $0.isCurrentUser && $0.participantStatus == .declined }
         ?? false
-      let external = event.calendarItemExternalIdentifier ?? event.calendarItemIdentifier
       return CalendarEvent(
-        key: OccurrenceKey(
-          externalIdentifier: external, occurrenceDate: event.occurrenceDate ?? event.startDate),
+        key: occurrenceKey(event),
         title: event.title ?? "", calendarID: event.calendar.calendarIdentifier,
         start: event.startDate, end: event.endDate, isAllDay: event.isAllDay,
         availability: availability, isCancelled: event.status == .canceled,

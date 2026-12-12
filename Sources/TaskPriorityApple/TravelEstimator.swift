@@ -1,5 +1,4 @@
-#if canImport(MapKit) && canImport(EventKit)
-  import EventKit
+#if canImport(MapKit)
   import Foundation
   import MapKit
   import TaskPriorityCore
@@ -31,21 +30,16 @@
 
     /// Estimates travel for the events that need it. Returns true when any estimate changed.
     @discardableResult
-    public func refresh(_ events: [EKEvent], now: Date = Date()) async -> Bool {
+    public func refresh(_ destinations: [TravelDestination], now: Date = Date()) async -> Bool {
       var changed = false
-      for event in events {
-        guard !event.isAllDay, event.startDate > now,
-          event.startDate.timeIntervalSince(now) < 6 * 3600,
-          TravelTime.calendarTravelMinutes(event) == nil,
-          let location = event.structuredLocation?.geoLocation
-        else { continue }
-        let key = OccurrenceKey(
-          externalIdentifier: event.calendarItemExternalIdentifier ?? event.calendarItemIdentifier,
-          occurrenceDate: event.occurrenceDate ?? event.startDate)
+      for destination in destinations {
+        let key = destination.key
         if let cached = lock.withLock({ cache[key] }), now.timeIntervalSince(cached.at) < 900 {
           continue
         }
-        let minutes = await estimate(to: location.coordinate, arrivingBy: event.startDate)
+        let coordinate = CLLocationCoordinate2D(
+          latitude: destination.latitude, longitude: destination.longitude)
+        let minutes = await estimate(to: coordinate, arrivingBy: destination.arrival)
         lock.withLock {
           if cache[key]?.minutes != minutes { changed = true }
           cache[key] = (minutes, now)
