@@ -56,6 +56,12 @@ final class Counter: @unchecked Sendable {
   init() throws {
     alpha = Project(name: "Alpha", areaID: work.id, share: 0.5)
     store = try Store.inMemory()
+    // Estimate answers are tracked from before the fixed test clock.
+    try store.writer.write {
+      try $0.execute(
+        sql: "UPDATE statMeta SET value = ? WHERE key = 'estimatesSince'",
+        arguments: [Date(timeIntervalSince1970: 1_790_000_000)])
+    }
     try store.save(AreaRecord(work, at: now), at: now)
     try store.save(ProjectRecord(alpha, at: now), at: now)
     let service = TaskService(store: store, reminders: reminders)

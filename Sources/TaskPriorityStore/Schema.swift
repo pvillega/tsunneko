@@ -251,7 +251,7 @@ enum Schema {
       // Legacy minutes conflated missing estimates with zero. Only positive values are known.
       try db.execute(
         sql: "UPDATE history SET estimateLikely = minutes WHERE kind = 'done' AND minutes > 0")
-      // Reminders completions logged before this kept no snapshot: 0 minutes there is unknown.
+      // Answers exist only from here on; earlier periods have no data for them.
       try db.execute(
         sql: "INSERT OR REPLACE INTO statMeta (key, value) VALUES ('estimatesSince', ?)",
         arguments: [Date()])
@@ -259,6 +259,19 @@ enum Schema {
         sql: """
           CREATE TRIGGER statDirty_feedback AFTER UPDATE OF feedback ON history
           BEGIN INSERT INTO statDirty (at) VALUES (NEW.at); END;
+          """)
+    }
+    migrator.registerMigration("v9: unknown estimates by row") { db in
+      // Reminders completions logged before v8 kept no snapshot, so 0 minutes there does not say
+      // whether the task had an estimate. Marked by row: a completion logged after v8 keeps its
+      // snapshot even when Reminders dates it earlier. A database that already ran v8 cannot tell
+      // its unestimated Reminders completions since then from older ones; v8 never shipped.
+      try db.alter(table: "history") { t in t.add(column: "estimateUnknown", .boolean) }
+      try db.execute(
+        sql: """
+          UPDATE history SET estimateUnknown = 1
+          WHERE kind = 'done' AND minutes = 0 AND detail = 'completed in Reminders'
+            AND estimateLikely IS NULL
           """)
     }
     return migrator

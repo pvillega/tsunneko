@@ -412,6 +412,11 @@ extension Store {
       {
         result[.newEvents] = max(config.day(since), first)
       }
+      if let since = try Date.fetchOne(
+        db, sql: "SELECT value FROM statMeta WHERE key = 'estimatesSince'")
+      {
+        result[.feedback] = max(config.day(since), first)
+      }
     }
     for (source, metric) in [
       (StatMetric.Source.samples, StatMetric.inboxSample),
@@ -466,10 +471,6 @@ extension Store {
     let cancelled = try cancelled(db)
     // Before v6 a merge logged two drops for the duplicate at the same moment: the status change
     // and the merge. Only the merge counts.
-    // Reminders completions before v8 kept no estimate snapshot, so their 0 minutes is unknown.
-    let estimatesSince =
-      try Date.fetchOne(db, sql: "SELECT value FROM statMeta WHERE key = 'estimatesSince'")
-      ?? .distantPast
     let merges = Set(
       try Row.fetchAll(
         db,
@@ -484,7 +485,7 @@ extension Store {
       db,
       sql: """
         SELECT h.id, h.taskId, h.projectId, h.areaId, h.goalId, h.kind, h.at, h.utcOffset,
-          h.detail, h.minutes, h.estimateLikely, h.estimateWidth, h.feedback, t.createdAt AS taskCreatedAt
+          h.detail, h.estimateUnknown, h.estimateLikely, h.estimateWidth, h.feedback, t.createdAt AS taskCreatedAt
         FROM history h LEFT JOIN task t ON t.id = h.taskId
         WHERE h.at >= ? AND h.at < ?
         """, arguments: [from, to])
@@ -522,8 +523,7 @@ extension Store {
           tag: kind == .pickShown ? detail : nil,
           taskCreatedAt: kind == .done || kind == .clarified ? row["taskCreatedAt"] : nil,
           estimateLikely: row["estimateLikely"], estimateWidth: row["estimateWidth"],
-          estimateUnknown: detail == "completed in Reminders" && row["minutes"] as Int == 0
-            && at < estimatesSince,
+          estimateUnknown: (row["estimateUnknown"] as Bool?) ?? false,
           feedback: (row["feedback"] as String?).flatMap(EstimateFeedback.init(rawValue:))))
     }
     // Before v7 a ritual moved to another time could get a second expiry for a day already

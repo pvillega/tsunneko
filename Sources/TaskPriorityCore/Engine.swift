@@ -147,7 +147,7 @@ extension EngineContext {
     }
   }
 
-  func isFullHoliday(_ date: Date) -> Bool { holiday(on: date).map { !$0.isHalf } ?? false }
+  public func isFullHoliday(_ date: Date) -> Bool { holiday(on: date).map { !$0.isHalf } ?? false }
 
   func isWorkDay(_ date: Date) -> Bool {
     let weekday = calendar.component(.weekday, from: date)

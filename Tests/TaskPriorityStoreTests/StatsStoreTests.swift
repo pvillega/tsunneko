@@ -18,6 +18,12 @@ import Testing
 
   func seeded() throws -> Store {
     let store = try Store.inMemory()
+    // These tests answer estimates in December 2026, after feedback tracking starts.
+    try store.writer.write {
+      try $0.execute(
+        sql: "UPDATE statMeta SET value = ? WHERE key = 'estimatesSince'",
+        arguments: [date("2026-11-01T00:00:00Z")])
+    }
     let now = date("2026-12-01T09:00:00Z")
     try store.save(AreaRecord(work, at: now), at: now)
     var record = TaskRecord(inbox: "Write report", at: now)
@@ -150,6 +156,48 @@ import Testing
     #expect(report.value("estimates.unknown") == 0)
     #expect(report.value("estimates.missing") == 1)
     #expect(report.value("estimates.coverage") == 0)
+  }
+
+  @Test func aBackdatedReminderCompletionLoggedAfterV8KeepsItsSnapshot() throws {
+    // Real clock: the v8 migration stamps estimatesSince with it.
+    let store = try Store.inMemory()
+    let now = Date()
+    let yesterday = now.addingTimeInterval(-86400)
+    let area = Area(name: "Work", kind: .work, weeklyHours: 40)
+    try store.save(AreaRecord(area, at: now), at: now)
+    func task(_ reminder: String, estimate: Bool) throws {
+      var record = TaskRecord(
+        inbox: reminder, reminderID: reminder, at: now.addingTimeInterval(-2 * 86400))
+      record.areaId = area.id
+      record.status = .next
+      record.listID = "L1"
+      if estimate {
+        record.estimateMin = 0
+        record.estimateLikely = 0
+        record.estimateMax = 5
+      }
+      try store.save(record, at: record.createdAt)
+    }
+    try task("R1", estimate: true)
+    try task("R2", estimate: false)
+    let result = try store.reconcile(
+      reminders: ["R1", "R2"].map {
+        ReminderEntry(
+          id: $0, listID: "L1", title: $0, isCompleted: true, completionDate: yesterday)
+      }, roles: [:], projectAreas: [:], now: now)
+    try store.apply(result, at: now)
+    let report = try store.statsReport(.day, offset: -1, config: config(), now: now)
+    // Dated before v8 but logged after it: the snapshot says which had an estimate.
+    #expect(report.value("estimates.unknown") == 0)
+    #expect(report.value("estimates.missing") == 1)
+    #expect(report.value("estimates.coverage") == 50)
+    // Answers are tracked from the migration on, so the day before it has no data for them.
+    let before = try store.statsReport(.day, offset: -2, config: config(), now: now)
+    #expect(before.value("estimates.upTo15.answered") == nil)
+    #expect(report.value("estimates.upTo15.answered") == nil)
+    #expect(
+      try store.statsReport(.day, config: config(), now: now)
+        .value("estimates.upTo15.answered") == 0)
   }
 
   @Test func feedbackRequiresAnEstimateAndAnAppCompletion() throws {

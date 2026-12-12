@@ -89,7 +89,8 @@ private func utc(_ text: String) -> Date { ISO8601DateFormatter().date(from: tex
     }
     func stats(_ events: [StatEvent]) -> [StatValue] {
       StatsEngine.compute(
-        StatsInput(events: events, dataStart: [.log: today]), range: today...today)
+        StatsInput(events: events, dataStart: [.log: today, .feedback: today]), range: today...today
+      )
     }
     let values = stats([
       done(0, .shorter, width: 0), done(15, .longer, width: 15), done(16, .aboutRight),

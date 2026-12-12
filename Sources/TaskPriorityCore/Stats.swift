@@ -310,6 +310,8 @@ public struct StatMetric: Hashable, Sendable {
     case samples
     /// Calendar days sampled once they ended.
     case calendar
+    /// Estimate answers, recorded only since the estimate question shipped.
+    case feedback
   }
 
   public var id: String
@@ -361,8 +363,10 @@ public struct StatMetric: Hashable, Sendable {
     ]
     for band in EstimateBand.allCases {
       let prefix = "estimates.\(band.rawValue)"
-      metrics.append(StatMetric("\(prefix).answered"))
-      metrics += EstimateFeedback.allCases.map { StatMetric("\(prefix).\($0.rawValue)", .percent) }
+      metrics.append(StatMetric("\(prefix).answered", .count, .feedback))
+      metrics += EstimateFeedback.allCases.map {
+        StatMetric("\(prefix).\($0.rawValue)", .percent, .feedback)
+      }
     }
     metrics.append(StatMetric("estimates.unknown"))
     return metrics

@@ -259,8 +259,12 @@ public struct GuideStats: Equatable, Sendable {
 
   public init() {}
 
-  /// `workDays` are `Calendar` weekdays (1 = Sunday).
-  public init(doneAt dates: [Date], workDays: Set<Int>, now: Date, calendar: Calendar) {
+  /// `workDays` are `Calendar` weekdays (1 = Sunday). `daysOff` are full days off (holidays and
+  /// calendar time off), as the start of each day: like non-work days, they pause the streak.
+  public init(
+    doneAt dates: [Date], workDays: Set<Int>, daysOff: Set<Date> = [], now: Date,
+    calendar: Calendar
+  ) {
     doneTotal = dates.count
     let today = calendar.startOfDay(for: now)
     let perDay = Dictionary(grouping: dates) { calendar.startOfDay(for: $0) }.mapValues(\.count)
@@ -268,7 +272,7 @@ public struct GuideStats: Equatable, Sendable {
     let first = perDay.keys.min() ?? today
     var day = today
     while day >= first {
-      if workDays.contains(calendar.component(.weekday, from: day)) {
+      if workDays.contains(calendar.component(.weekday, from: day)) && !daysOff.contains(day) {
         if perDay[day] != nil {
           streakDays += 1
         } else if day < today {

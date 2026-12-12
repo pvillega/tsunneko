@@ -694,6 +694,13 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     #expect(stats.bestWeekBeforeLast == 2)
     // Tue and Mon had Done; the weekend is skipped; Fri and Thu had Done; Wed did not.
     #expect(stats.streakDays == 4)
+
+    // A holiday on Wednesday pauses the streak instead of ending it, as Stats streaks do.
+    let holiday = calendar.startOfDay(for: at(-5, 9))
+    let paused = GuideStats(
+      doneAt: dates + [at(-6, 9)], workDays: [2, 3, 4, 5, 6], daysOff: [holiday], now: now,
+      calendar: calendar)
+    #expect(paused.streakDays == 5)
   }
 }
 
