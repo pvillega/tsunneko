@@ -2,6 +2,18 @@ import AppKit
 import SwiftUI
 import TaskPriorityGuide
 
+struct GuidePortrait: View {
+  let pack: GuidePack
+  var mood: GuideMood?
+
+  var body: some View {
+    Image(pack.image(mood))
+      .resizable().scaledToFit()
+      .frame(width: 88, height: 88)
+      .accessibilityHidden(true)
+  }
+}
+
 /// The guide's speech bubble, at the top of the menu. It goes away after 8 seconds, when closed,
 /// or with Not today, which keeps that kind of remark quiet until tomorrow.
 struct GuideBubbleRow: View {
@@ -9,10 +21,9 @@ struct GuideBubbleRow: View {
   let bubble: GuideBubble
 
   var body: some View {
-    HStack(alignment: .top, spacing: 10) {
+    HStack(alignment: .top, spacing: 6) {
       if let pack = model.guidePack {
-        Image(pack.image(bubble.mood)).resizable().scaledToFit().frame(width: 56, height: 56)
-          .accessibilityHidden(true)
+        GuidePortrait(pack: pack, mood: bubble.mood)
       }
       VStack(alignment: .leading, spacing: 6) {
         Text(verbatim: bubble.text)
@@ -21,6 +32,7 @@ struct GuideBubbleRow: View {
         Button("Not today") { model.guideMuteToday() }
           .capsuleButton().controlSize(.small)
       }
+      .frame(minHeight: 88)
       Spacer(minLength: 0)
       Button {
         model.guideBubble = nil

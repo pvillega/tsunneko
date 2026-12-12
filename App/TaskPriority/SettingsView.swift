@@ -371,8 +371,7 @@ struct GuideSettingsTab: View {
         }
         if let pack = model.guidePack {
           HStack(spacing: 12) {
-            Image(pack.image(nil)).resizable().scaledToFit().frame(width: 64, height: 64)
-              .accessibilityHidden(true)
+            GuidePortrait(pack: pack)
             Text(verbatim: pack.tone).font(.caption).foregroundStyle(.secondary)
           }
         }

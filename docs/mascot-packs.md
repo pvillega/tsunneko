@@ -10,7 +10,7 @@ Sources/TaskPriorityGuide/Packs/
   <id>/pack.json        one mascot: who it is and its own lines
 design/mascot/
   siblings/<id>.png             full-body art (Tsunneko's is reference/cat.png)
-  expressions/<id>-<mood>.png   the six mood busts
+  expressions/<id>-<mood>.png   six full-body expressions (cat-<mood> for Tsunneko)
 App/TaskPriority/Assets.xcassets/
   <id>-idle.imageset            full body, shown when there is no mood
   <id>-<mood>.imageset          one per mood
@@ -117,4 +117,4 @@ Settings › Guide has a Guide picker listing the bundled mascots by theme (Clas
 
 ## Art delivery
 
-Follow `design/mascot/README.md`: full body in `siblings/<id>.png`, mood busts in `expressions/<id>-<mood>.png`, transparent PNG, about 512 px. `design/mascot/export-app-art.sh <id>` writes the app's image sets from those files.
+Follow `design/mascot/README.md`. Deliver seven tightly trimmed transparent RGBA PNGs, about 400–512 px on the long side or larger. Keep the whole guide in every pose, including hats, ears, tail and feet. Run `design/mascot/export-app-art.sh <id>` to fit each figure inside 448 × 448 px, centered horizontally in a transparent 512 × 512 px cell with its feet at y=472.

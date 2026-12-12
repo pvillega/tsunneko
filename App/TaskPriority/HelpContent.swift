@@ -159,7 +159,7 @@ extension HelpTopic {
         "Click the Tsunneko icon in the menu bar to open Tsunneko. From top to bottom:"
       ),
       .bullets([
-        "**The guide's bubble**, when the cat has something to say, with **Not today**. See *The guide*.",
+        "**The guide's bubble**, when your guide has something to say, with **Not today**. See *The guide*.",
         "**Banners** for setup and for rituals that are due, each with **Start** and, for rituals, **Skip**.",
         "**Capture field** (with the blue plus): type and press Return to add to the inbox. See *Inbox and Clarify* for what it understands.",
         "**Now**, **Today** and **Inbox** panes, also on ⌘1 to ⌘3. The Inbox tab shows how many items wait.",
@@ -387,7 +387,7 @@ extension HelpTopic {
     id: .guide, title: "The guide", symbol: "cat",
     blocks: [
       .text(
-        "The guide is the cat the app is named after: a strict cat who is harsh first and sweet after, and always tells you the next step. It speaks in a bubble at the top of the menu. It never pops up while the menu is closed; Reminders and Calendar still send every alert."
+        "Tsunneko, the cat the app is named after, speaks in a bubble at the top of the menu. Choose another cat or animal in Settings › Guide. Each guide has its own lines and changes expression to match the remark. The guide stays quiet while the menu is closed. Reminders and Calendar still send every alert."
       ),
       .heading("When it speaks"),
       .text(
@@ -537,7 +537,7 @@ extension HelpTopic {
       ),
       .term(
         "Guide",
-        "The cat the app is named after, who comments on what you do while the menu is open: deadlines, rituals, limits, a full inbox, and tasks you finish. Chosen and turned off in Settings › Guide."
+        "The mascot who comments on deadlines, rituals, limits, a full inbox and tasks you finish while the menu is open. Choose one or turn it off in Settings › Guide."
       ),
       .term(
         "Main window",

@@ -19,9 +19,9 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - Same chibi proportions as the cat: big round head, small floating body with no ground, small paws, same eye size and placement.
 - Same render: soft matte vinyl toy, soft studio lighting, subtle rim light, transparent background, no text.
 - Shared brand detail: a collar with a frosted glass checkmark tag. Only the collar colour changes.
-- Faces three-quarters to the viewer's left. The app mirrors the sprite when the panel flips sides, so the tag must still read when mirrored.
-- Every guide ships the same states: smug, pleased, annoyed, worried, sleepy, proud, plus an idle loop. The pack test fails a guide that lacks one.
-- Sprite frame: a 256 × 256 point cell (512 px at @2x). Head centre at 38% from the top, feet at 92%. Ears may reach into the top 8%; tails stay inside the cell. That keeps the speech bubble anchored in the same place for every guide.
+- Match the three-quarter pose in `reference/cat.png`. The guide sits to the left of the text and looks toward it.
+- Every guide ships seven full-body stills: idle, smug, pleased, annoyed, worried, sleepy and proud. Keep the camera and proportions consistent across all seven.
+- Deliver tightly trimmed transparent RGBA PNGs, about 400–512 px on the long side or larger. Include the whole silhouette, even tall hats, ears and tails. The exporter fits it inside 448 × 448 px, centered horizontally in a transparent 512 × 512 px cell (256 pt at @2x). Feet sit at y=472 so the guide stays level beside its speech.
 - Palette anchors: the app icon's indigo `#4B3FE0` to violet `#A23BE8`. Cat fur `#EEEAFB`, the animal guides as in their table; colour cats red `#E8676B`, yellow `#F5D565`, green `#A9D49B`, blue `#86BDF0`, pink `#F5A3C7`, slate `#7A809C`. A new guide picks a fur colour that differs clearly from these and reads on light and dark menus.
 - Each guide has one personality line (the cat is a tsundere: harsh, then sweet, always useful) that its pack's lines follow.
 
@@ -44,8 +44,7 @@ Every sibling is still a tsundere (harsh, then sweet, always useful); the line s
 2. Paint the full-body concept with the "new sibling" template below, passing `reference/cat.png`. Show it to the owner next to `reference/cat.png` before going on.
 3. Paint its expression sheet with the "expression sheet" template, passing the new full-body image. Cut it into six files with the command below and name them `<id>-<mood>.png`.
 4. Inspect every cut at 120 points wide on a light and a dark background. Redo any mood that drifts off-model (wrong colours, missing collar tag, different proportions) instead of keeping it.
-5. Optional idle loop: add the guide to `SPECS` and `EARS` in `rig/mascot.py`, render `idle` with `MASCOT=<id>`, and build its sheet (below). Otherwise the app falls back to a still with its SwiftUI bob.
-6. Put the full-body image in `siblings/` (or `reference/` once it ships) and the cuts in `expressions/`. Then run `design/mascot/export-app-art.sh <id>` to write the app's image sets, and add the pack's `pack.json` with its lines, as `docs/mascot-packs.md` describes.
+5. Put the idle image in `siblings/<id>.png` and the cuts in `expressions/`. Run `design/mascot/export-app-art.sh <id>` to write the app's image sets, then add the pack's `pack.json` with its lines as `docs/mascot-packs.md` describes. The exporter reads Tsunneko's idle from `reference/cat.png` and its moods from `expressions/cat-<mood>.png`.
 
 Use Amp's painter tool or another image model that takes reference images, always with a transparent background. Painter prompts are not deterministic: generate, inspect, and regenerate rather than editing pixels by hand.
 
@@ -63,14 +62,14 @@ References: `reference/cat.png`.
 
 References: the guide's full-body image.
 
-> Character expression sheet for the {species} mascot in the reference image. Keep the character identical: {fur colour and markings}, {ears and tail}, {eye colour}, {collar colour} collar with frosted glass checkmark tag, same soft Apple-style 3D render and lighting. Show six head-and-shoulders busts in a 3 by 2 grid, evenly spaced, same size and same camera angle, each clearly separated with empty space: top row left to right: SMUG (half-lidded eyes, one brow raised, sly closed-mouth smirk), PLEASED (eyes closed in happy upturned arcs, small smile, blush, ears perky), ANNOYED (narrowed eyes glaring sideways, furrowed brows, puffed cheek, ears flattened back, small anger cross mark). Bottom row: WORRIED (big glossy eyes, brows tilted up, wobbly mouth, ears drooping, small sweat drop), SLEEPY (eyes nearly shut, yawning mouth, ears relaxed, tiny 'z' bubble shape), PROUD (chin up, eyes closed, confident grin, paw on chest, tiny sparkle). No text labels. Transparent background.
+> Paint six complete floating {species} figures in a 3 × 2 grid on a transparent 1536 × 1024 sheet. Match the reference's {markings, eyes, collar and accessories}, frosted glass checkmark tag, soft vinyl finish, lighting and camera angle. Center one full body per square with clear space around ears, hat, tail and both feet. Top row: smug (half-lidded eyes, one brow raised, sly smirk), pleased (happy closed eyes, smile, blush, perky ears), annoyed (narrowed eyes, furrowed brows, frown). Bottom row: worried (big glossy eyes, raised inner brows, wobbly mouth), sleepy (eyes shut, yawning), proud (chin up, confident grin, paw on chest). No ground, shadows beneath the feet, symbols or labels.
 
 Cut a 1536 × 1024 sheet into six cells, left to right then top to bottom:
 
 ```sh
 i=0
 for m in smug pleased annoyed worried sleepy proud; do
-  magick sheet.png -crop 512x512+$(( (i%3)*512 ))+$(( (i/3)*512 )) -trim +repage "<id>-$m.png"
+  magick sheet.png -crop 512x512+$(( (i%3)*512 ))+$(( (i/3)*512 )) +repage -trim +repage "<id>-$m.png"
   i=$((i+1))
 done
 ```
@@ -79,7 +78,7 @@ done
 
 References: the guide's full-body image and its expression sheet.
 
-> Single head-and-shoulders bust of the {species} mascot in the reference images. Keep the character identical: {fur, ears, tail, eyes, collar}, same soft Apple-style 3D render, lighting and camera angle as the expression sheet. Expression: {MOOD IN CAPITALS} ({eyes}, {brows}, {mouth}, {ears}, {optional small overlay such as a sparkle or sweat drop}). No text. Transparent background.
+> Single full-body portrait of the floating {species} mascot in the reference images. Keep the character identical: {fur, ears, tail, eyes, collar and accessories}, same soft vinyl render, lighting and camera angle as the expression sheet. Expression: {mood, eyes, brows, mouth, ears}. Leave clear space around the entire figure. No text. Transparent background.
 
 ### An outfit or accessory
 
