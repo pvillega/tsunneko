@@ -1,0 +1,90 @@
+{
+  "id": "fox-easter",
+  "name": "Kitsu · Easter",
+  "theme": "seasonal",
+  "tone": "A sly fox in a bunny headband who teases you about your plan and sneaks you a shortcut.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "fox-easter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the willow tree won’t help. Try five minutes." },
+      { "id": "fox-easter.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the bunny headband if you must. Pick a new time." }
+    ],
+    "headsUp": [
+      { "id": "fox-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the willow tree. Go." },
+      { "id": "fox-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my bunny headband." },
+      { "id": "fox-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting painted eggs." }
+    ],
+    "ritualDue": [
+      { "id": "fox-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also hunt for eggs." },
+      { "id": "fox-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to hunt for eggs." },
+      { "id": "fox-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the willow tree." },
+      { "id": "fox-easter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a chocolate egg this year?" }
+    ],
+    "overLimit": [
+      { "id": "fox-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect painted eggs instead. Park one." },
+      { "id": "fox-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the willow tree." },
+      { "id": "fox-easter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can hunt for eggs." },
+      { "id": "fox-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the egg hunt." }
+    ],
+    "inboxGrowing": [
+      { "id": "fox-easter.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing painted eggs in there too? Sort three." }
+    ],
+    "projectStarving": [
+      { "id": "fox-easter.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the willow tree. “{project}”. Give it one task." }
+    ],
+    "taskCompleted": [
+      { "id": "fox-easter.taskCompleted.main", "mood": "pleased", "text": "Found the finish line. These spare ears do pick up clues." },
+      { "id": "fox-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my bunny headband, but you’d think I was impressed." },
+      { "id": "fox-easter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to hunt for eggs. Quick, before anyone notices." }
+    ],
+    "freeGap": [
+      { "id": "fox-easter.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a chocolate egg you can." }
+    ],
+    "idle": [
+      { "id": "fox-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the egg hunt? Try one tiny task first." },
+      { "id": "fox-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the willow tree. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "fox-easter.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a chocolate egg there for you." },
+      { "id": "fox-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s hunt for eggs and start fresh tomorrow." }
+    ],
+    "statsMilestone": [
+      { "id": "fox-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the willow tree. Nice work." },
+      { "id": "fox-easter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My bunny headband and I salute you." },
+      { "id": "fox-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go hunt for eggs." },
+      { "id": "fox-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a chocolate egg." }
+    ],
+    "achievementUnlocked": [
+      { "id": "fox-easter.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my bunny headband. Yours, I mean." }
+    ],
+    "ritualFinished": [
+      { "id": "fox-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to hunt for eggs." },
+      { "id": "fox-easter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my bunny headband." }
+    ],
+    "goalClosed": [
+      { "id": "fox-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the egg hunt." },
+      { "id": "fox-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to hunt for eggs." }
+    ],
+    "goalCheckedIn": [
+      { "id": "fox-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a chocolate egg." },
+      { "id": "fox-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the egg hunt." },
+      { "id": "fox-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one bunny headband, we’ll manage." }
+    ],
+    "inboxCleared": [
+      { "id": "fox-easter.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the willow tree now. Nicely done." }
+    ],
+    "projectSwapped": [
+      { "id": "fox-easter.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we hunt for eggs." }
+    ],
+    "taskDropped": [
+      { "id": "fox-easter.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to hunt for eggs." }
+    ],
+    "welcomeBack": [
+      { "id": "fox-easter.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the willow tree. Open Now." }
+    ],
+    "weekRecap": [
+      { "id": "fox-easter.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the willow tree." },
+      { "id": "fox-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a chocolate egg." }
+    ]
+  }
+}

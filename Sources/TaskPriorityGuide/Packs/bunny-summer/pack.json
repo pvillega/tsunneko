@@ -1,0 +1,90 @@
+{
+  "id": "bunny-summer",
+  "name": "Usami · Summer",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her straw hat at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-summer.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the beach trip, set a new time!" },
+      { "id": "bunny-summer.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My straw hat nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the seashells!" },
+      { "id": "bunny-summer.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my straw hat is nodding at you." },
+      { "id": "bunny-summer.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go wading in the sea." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-summer.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to dip your toes in the sea, or else!" },
+      { "id": "bunny-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a lemon ice." },
+      { "id": "bunny-summer.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my straw hat!" },
+      { "id": "bunny-summer.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a lemon ice." }
+    ],
+    "overLimit": [
+      { "id": "bunny-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this straw hat! Pause one!" },
+      { "id": "bunny-summer.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to dip your toes in the sea!" },
+      { "id": "bunny-summer.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the beach umbrella!" },
+      { "id": "bunny-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to go wading with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-summer.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than seashells! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-summer.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the beach trip, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-summer.taskCompleted.main", "mood": "pleased", "text": "Finished! Now shade! Water! I did NOT pack all this sun cream for nothing!" },
+      { "id": "bunny-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a lemon ice!" },
+      { "id": "bunny-summer.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go dip your toes in the sea!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-summer.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the beach umbrella!" }
+    ],
+    "idle": [
+      { "id": "bunny-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a lemon ice, then try one task." },
+      { "id": "bunny-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the beach trip or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-summer.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a lemon ice and I won’t hear another word!" },
+      { "id": "bunny-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the beach umbrella with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My straw hat is bouncing!" },
+      { "id": "bunny-summer.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still dip your toes in the sea!" },
+      { "id": "bunny-summer.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the beach trip!" },
+      { "id": "bunny-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the beach umbrella!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-summer.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the seashells!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My straw hat can stop wobbling!" },
+      { "id": "bunny-summer.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we take a dip in the sea!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the seashells!" },
+      { "id": "bunny-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the beach trip." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-summer.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to dip your toes in the sea!" },
+      { "id": "bunny-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the beach umbrella." },
+      { "id": "bunny-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the seashells!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-summer.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my straw hat!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-summer.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my straw hat!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-summer.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of seashells!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-summer.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a lemon ice. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-summer.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to dip your toes in the sea first!" },
+      { "id": "bunny-summer.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can take a dip in the sea." }
+    ]
+  }
+}

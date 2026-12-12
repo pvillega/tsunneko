@@ -1,0 +1,90 @@
+{
+  "id": "bunny-autumn",
+  "name": "Usami · Autumn",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her maple beret at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-autumn.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the harvest supper, set a new time!" },
+      { "id": "bunny-autumn.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My maple beret nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-autumn.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the leaves!" },
+      { "id": "bunny-autumn.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my maple beret is nodding at you." },
+      { "id": "bunny-autumn.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go hear the leaves crunch." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-autumn.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to hear the leaves crunch, or else!" },
+      { "id": "bunny-autumn.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a baked apple." },
+      { "id": "bunny-autumn.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my maple beret!" },
+      { "id": "bunny-autumn.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a baked apple." }
+    ],
+    "overLimit": [
+      { "id": "bunny-autumn.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this maple beret! Pause one!" },
+      { "id": "bunny-autumn.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to hear the leaves crunch!" },
+      { "id": "bunny-autumn.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the maple tree!" },
+      { "id": "bunny-autumn.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to hear the leaves crunch with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-autumn.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than leaves! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-autumn.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the harvest supper, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-autumn.taskCompleted.main", "mood": "pleased", "text": "You finished! Here, warm your paws. I made too much cider. Again." },
+      { "id": "bunny-autumn.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a baked apple!" },
+      { "id": "bunny-autumn.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go hear the leaves crunch!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-autumn.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the maple tree!" }
+    ],
+    "idle": [
+      { "id": "bunny-autumn.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a baked apple, then try one task." },
+      { "id": "bunny-autumn.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the harvest supper or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-autumn.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a baked apple and I won’t hear another word!" },
+      { "id": "bunny-autumn.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the maple tree with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-autumn.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My maple beret is bouncing!" },
+      { "id": "bunny-autumn.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still hear the leaves crunch!" },
+      { "id": "bunny-autumn.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the harvest supper!" },
+      { "id": "bunny-autumn.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the maple tree!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-autumn.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the leaves!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-autumn.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My maple beret can stop wobbling!" },
+      { "id": "bunny-autumn.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we hear the leaves crunch!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-autumn.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the leaves!" },
+      { "id": "bunny-autumn.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the harvest supper." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-autumn.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to hear the leaves crunch!" },
+      { "id": "bunny-autumn.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the maple tree." },
+      { "id": "bunny-autumn.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the leaves!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-autumn.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my maple beret!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-autumn.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my maple beret!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-autumn.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of leaves!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-autumn.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a baked apple. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-autumn.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to hear the leaves crunch first!" },
+      { "id": "bunny-autumn.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can hear the leaves crunch." }
+    ]
+  }
+}

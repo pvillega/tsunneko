@@ -1,0 +1,90 @@
+{
+  "id": "bunny-halloween",
+  "name": "Usami · Halloween",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her witch hat at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-halloween.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the costume party, set a new time!" },
+      { "id": "bunny-halloween.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My witch hat nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the pumpkins!" },
+      { "id": "bunny-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my witch hat is nodding at you." },
+      { "id": "bunny-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go carve a pumpkin." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to carve a pumpkin, or else!" },
+      { "id": "bunny-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a caramel apple." },
+      { "id": "bunny-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my witch hat!" },
+      { "id": "bunny-halloween.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a caramel apple." }
+    ],
+    "overLimit": [
+      { "id": "bunny-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this witch hat! Pause one!" },
+      { "id": "bunny-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to carve a pumpkin!" },
+      { "id": "bunny-halloween.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the pumpkin patch!" },
+      { "id": "bunny-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to carve a pumpkin with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-halloween.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than pumpkins! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-halloween.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the costume party, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-halloween.taskCompleted.main", "mood": "pleased", "text": "It’s done! You scared me! I was still working up a good BOO!" },
+      { "id": "bunny-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a caramel apple!" },
+      { "id": "bunny-halloween.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go carve a pumpkin!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-halloween.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the pumpkin patch!" }
+    ],
+    "idle": [
+      { "id": "bunny-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a caramel apple, then try one task." },
+      { "id": "bunny-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the costume party or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-halloween.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a caramel apple and I won’t hear another word!" },
+      { "id": "bunny-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the pumpkin patch with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My witch hat is bouncing!" },
+      { "id": "bunny-halloween.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still carve a pumpkin!" },
+      { "id": "bunny-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the costume party!" },
+      { "id": "bunny-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the pumpkin patch!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-halloween.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the pumpkins!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My witch hat can stop wobbling!" },
+      { "id": "bunny-halloween.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we carve a pumpkin!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the pumpkins!" },
+      { "id": "bunny-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the costume party." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-halloween.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to carve a pumpkin!" },
+      { "id": "bunny-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the pumpkin patch." },
+      { "id": "bunny-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the pumpkins!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-halloween.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my witch hat!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-halloween.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my witch hat!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-halloween.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of pumpkins!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-halloween.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a caramel apple. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-halloween.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to carve a pumpkin first!" },
+      { "id": "bunny-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can carve a pumpkin." }
+    ]
+  }
+}

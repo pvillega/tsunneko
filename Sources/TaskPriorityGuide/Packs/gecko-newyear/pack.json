@@ -1,0 +1,94 @@
+{
+  "id": "gecko-newyear",
+  "name": "Yamo · New Year",
+  "theme": "seasonal",
+  "tone": "A deadpan gecko in a striped party hat who pretends not to count your little wins.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "gecko-newyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, by the countdown clock. Pick a new time." },
+      { "id": "gecko-newyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was by the countdown clock. Try another time." }
+    ],
+    "headsUp": [
+      { "id": "gecko-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the sparkling juice." },
+      { "id": "gecko-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my striped party hat." },
+      { "id": "gecko-newyear.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait by the countdown clock." }
+    ],
+    "ritualDue": [
+      { "id": "gecko-newyear.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before the countdown. I'll notice." },
+      { "id": "gecko-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the sparkling juice." },
+      { "id": "gecko-newyear.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted confetti stars." },
+      { "id": "gecko-newyear.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch by the countdown clock. What stays?" }
+    ],
+    "overLimit": [
+      { "id": "gecko-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be by the countdown clock." },
+      { "id": "gecko-newyear.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count confetti stars instead. Keep {limit}." },
+      { "id": "gecko-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, by the countdown clock." },
+      { "id": "gecko-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot by the countdown clock. Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "gecko-newyear.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting confetti stars. Sort the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "gecko-newyear.projectStarving.attention", "mood": "worried", "text": "I see more of my striped party hat than of {project}. Give it ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "gecko-newyear.taskCompleted.done", "mood": "pleased", "text": "Done. That deserved a countdown. Three, two, fine." },
+      { "id": "gecko-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of confetti stars to count them on." },
+      { "id": "gecko-newyear.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch by the countdown clock." },
+      { "id": "gecko-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the countdown." }
+    ],
+    "freeGap": [
+      { "id": "gecko-newyear.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break by the countdown clock." }
+    ],
+    "idle": [
+      { "id": "gecko-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about by the countdown clock? Start small." },
+      { "id": "gecko-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my striped party hat knows it. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "gecko-newyear.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be by the countdown clock tomorrow." },
+      { "id": "gecko-newyear.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the sparkling juice." },
+      { "id": "gecko-newyear.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the sparkling juice." }
+    ],
+    "statsMilestone": [
+      { "id": "gecko-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of confetti stars. Huh." },
+      { "id": "gecko-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here by the countdown clock. So are you." },
+      { "id": "gecko-newyear.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my striped party hat." },
+      { "id": "gecko-newyear.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the sparkling juice." }
+    ],
+    "achievementUnlocked": [
+      { "id": "gecko-newyear.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my striped party hat. Yours, though." }
+    ],
+    "ritualFinished": [
+      { "id": "gecko-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the sparkling juice." },
+      { "id": "gecko-newyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before the countdown." }
+    ],
+    "goalClosed": [
+      { "id": "gecko-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot by the countdown clock." },
+      { "id": "gecko-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the countdown. Sensible." }
+    ],
+    "goalCheckedIn": [
+      { "id": "gecko-newyear.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot by the countdown clock." },
+      { "id": "gecko-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot by the countdown clock." },
+      { "id": "gecko-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the sparkling juice." }
+    ],
+    "inboxCleared": [
+      { "id": "gecko-newyear.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the sparkling juice." }
+    ],
+    "projectSwapped": [
+      { "id": "gecko-newyear.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot by the countdown clock." }
+    ],
+    "taskDropped": [
+      { "id": "gecko-newyear.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, by the countdown clock. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "gecko-newyear.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here by the countdown clock. Check Now." },
+      { "id": "gecko-newyear.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot by the countdown clock." }
+    ],
+    "weekRecap": [
+      { "id": "gecko-newyear.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot by the countdown clock. Pick one for today." },
+      { "id": "gecko-newyear.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted confetti stars instead. Start with one." },
+      { "id": "gecko-newyear.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my striped party hat. Once." }
+    ]
+  }
+}

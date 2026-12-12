@@ -18,6 +18,31 @@ App/TaskPriority/Assets.xcassets/
 
 A mascot is a folder; the folder name is its id. Adding one needs its folder, its seven image sets and nothing else.
 
+## Shared occasions
+
+Use `<guide>-<suffix>` (for example, `fox-lunarnewyear`) and theme `seasonal`. Name animal variants after the guide and occasion (Kitsu · Lunar New Year). Earlier seasonal cats keep their own names, such as Noel. The owner can choose any occasion year-round.
+
+Keep the guide's voice, markings and frosted checkmark tag. Fit the accessory to the animal: Usami already has long ears, so give her an egg clip for Easter.
+
+| Occasion | Suffix | Accessory | Collar |
+|---|---|---|---|
+| Spring | `spring` | Cherry blossom wreath | Pink |
+| Summer | `summer` | Straw hat with sunglasses | Turquoise |
+| Autumn | `autumn` | Beret with a maple leaf | Ochre |
+| Winter | `winter` | Snowflake pompom beanie | Ice blue |
+| New Year | `newyear` | Gold and violet striped party hat | Gold |
+| Lunar New Year | `lunarnewyear` | Red and gold cap or lantern clip | Red |
+| Valentine's Day | `valentine` | Red heart clip | Rose |
+| St Patrick's Day | `stpatrick` | Green shamrock hat | Emerald |
+| Easter | `easter` | Bunny ears or painted egg clip | Mint |
+| Halloween | `halloween` | Purple witch hat | Pumpkin orange |
+| Christmas | `christmas` | Santa hat | Red |
+| Diwali | `diwali` | Marigold headband with a gold diya charm | Fuchsia |
+| Eid al-Fitr | `eid` | Gold crescent and star clip | Deep teal |
+| Hanukkah | `hanukkah` | Blue and silver dreidel clip | Royal blue |
+| Birthday | `birthday` | Cake hat or polka-dot party cone | Pink |
+| Graduation | `graduation` | Mortarboard with a gold tassel | Burgundy or royal blue |
+
 ## A mascot: `<id>/pack.json`
 
 ```json

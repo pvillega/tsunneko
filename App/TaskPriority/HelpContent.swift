@@ -387,7 +387,10 @@ extension HelpTopic {
     id: .guide, title: "The guide", symbol: "cat",
     blocks: [
       .text(
-        "Tsunneko, the cat the app is named after, speaks in a bubble at the top of the menu. Choose another cat or animal in Settings › Guide. Each guide has its own lines and changes expression to match the remark. The guide stays quiet while the menu is closed. Reminders and Calendar still send every alert."
+        "Tsunneko is the default guide. Choose another guide in Settings › Guide, or look under Seasonal for an outfit and matching remarks. You can keep a favourite all year."
+      ),
+      .text(
+        "Your guide speaks in a bubble at the top of the menu and changes expression to match the remark. The guide stays quiet while the menu is closed. Reminders and Calendar still send every alert."
       ),
       .heading("When it speaks"),
       .text(
@@ -537,7 +540,7 @@ extension HelpTopic {
       ),
       .term(
         "Guide",
-        "The mascot who comments on deadlines, rituals, limits, a full inbox and tasks you finish while the menu is open. Choose one or turn it off in Settings › Guide."
+        "The mascot who comments on deadlines, rituals, limits, a full inbox and tasks you finish while the menu is open. Choose a guide or turn it off in Settings › Guide."
       ),
       .term(
         "Main window",

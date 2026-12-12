@@ -1,0 +1,92 @@
+{
+  "id": "tsunneko-hanukkah",
+  "name": "Tsunneko · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A competitive cat who hates to lose at dreidel but slips you a chocolate coin for every win.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-hanukkah.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Stop spinning. Do it or set a real date." },
+      { "id": "tsunneko-hanukkah.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}”, {day}. You missed it. Give it another turn in Missed." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. No time for another round. Go!" },
+      { "id": "tsunneko-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your turn. Start “{task}” before I take over." },
+      { "id": "tsunneko-hanukkah.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” again? Give them a nudge so you can stop watching for it." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-hanukkah.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. One real priority. You can put the dreidel away." },
+      { "id": "tsunneko-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Mark your place. I want to watch the candles with you." },
+      { "id": "tsunneko-hanukkah.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which tasks keep coming round? Give one a date." },
+      { "id": "tsunneko-hanukkah.ritualDue.annualReview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Pick one bright spot to carry into next year. Yes, it counts." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects, limit {limit}. Take one out of rotation." },
+      { "id": "tsunneko-hanukkah.overLimit.goals", "mood": "smug", "when": ["goals"], "text": "You have {goals} goals in {area}. Pick your favourite {limit}. I'll look away." },
+      { "id": "tsunneko-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks, limit {limit}. It's one day, not eight nights. Cut a few." },
+      { "id": "tsunneko-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week won't stretch that far. Move something. You need sleep." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-hanukkah.inboxGrowing.main", "mood": "annoyed", "text": "{count} things in there. Pick one to clarify. No spinning for it." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-hanukkah.projectStarving.main", "mood": "worried", "text": "“{project}” keeps missing its turn. Put one step on today's list." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-hanukkah.taskCompleted.main", "mood": "pleased", "text": "Done. One chocolate coin. No, I didn't count how many you have." },
+      { "id": "tsunneko-hanukkah.taskCompleted.firstOfDay", "mood": "smug", "when": ["firstOfDay"], "text": "First one! I suppose you can have the first spin, too." },
+      { "id": "tsunneko-hanukkah.taskCompleted.clear", "mood": "proud", "when": ["clear"], "text": "Nothing left on Now. Come play. I might even let you win." },
+      { "id": "tsunneko-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That's a pile of gelt. Save some for later." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-hanukkah.freeGap.main", "mood": "smug", "text": "Got {minutes} min? Give “{task}” a turn. Stop when time's up." }
+    ],
+    "idle": [
+      { "id": "tsunneko-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "I'm getting dizzy watching you circle that list. Start with two minutes." },
+      { "id": "tsunneko-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another spin for “{task}”? Break off a smaller piece." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-hanukkah.endOfDay.main", "mood": "sleepy", "text": "It's {time}. Last round was the last round. Go rest." },
+      { "id": "tsunneko-hanukkah.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No checkmarks. Hmph. You still get a latke. Try again tomorrow." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks so far! I'd count them myself but I ran out of coins." },
+      { "id": "tsunneko-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. I checked twice. That's quite a streak." },
+      { "id": "tsunneko-hanukkah.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! New record. All right, you win this round." },
+      { "id": "tsunneko-hanukkah.statsMilestone.dayRecord", "mood": "worried", "when": ["dayRecord"], "text": "Day record: {count}. Now quit while you're ahead, please." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-hanukkah.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! Put it where everyone can see. Especially me." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished properly. Fine, I'll admit it. I like your routine." },
+      { "id": "tsunneko-hanukkah.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this turn. Leave a note so the next one's easier." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! And you said you needed luck." },
+      { "id": "tsunneko-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is out. Good. You get to decide when to stop playing." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-hanukkah.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. See? A steady hand helps." },
+      { "id": "tsunneko-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Try a smaller move this time." },
+      { "id": "tsunneko-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won't budge. Write down what you're waiting for." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-hanukkah.inboxCleared.main", "mood": "proud", "text": "No more inbox. Even the crumbs are gone. Suspiciously neat." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-hanukkah.projectSwapped.main", "mood": "smug", "text": "“{project}” gets the next turn. Pick a move." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-hanukkah.taskDropped.main", "mood": "pleased", "text": "“{task}” is out of the game. Don't sneak it back in." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-hanukkah.welcomeBack.main", "mood": "smug", "text": "Finally. I kept your place. Look at Now before you dive in." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-hanukkah.weekRecap.main", "mood": "pleased", "text": "A fresh week. Choose who gets the first turn on your list." },
+      { "id": "tsunneko-hanukkah.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Last week's {done} set a record. Try resting on your winnings." },
+      { "id": "tsunneko-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Slow week? Your turn comes round again. Pick something easy." }
+    ]
+  }
+}

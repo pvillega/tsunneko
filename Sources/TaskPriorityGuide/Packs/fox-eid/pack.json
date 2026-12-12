@@ -1,0 +1,90 @@
+{
+  "id": "fox-eid",
+  "name": "Kitsu · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A sly fox in a crescent clip who teases you about your plan and sneaks you a shortcut.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "fox-eid.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the crescent moon won’t help. Try five minutes." },
+      { "id": "fox-eid.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the crescent clip if you must. Pick a new time." }
+    ],
+    "headsUp": [
+      { "id": "fox-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the crescent moon. Go." },
+      { "id": "fox-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my crescent clip." },
+      { "id": "fox-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting stars." }
+    ],
+    "ritualDue": [
+      { "id": "fox-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also visit someone dear." },
+      { "id": "fox-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to visit someone dear." },
+      { "id": "fox-eid.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the crescent moon." },
+      { "id": "fox-eid.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a date biscuit this year?" }
+    ],
+    "overLimit": [
+      { "id": "fox-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect stars instead. Park one." },
+      { "id": "fox-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the crescent moon." },
+      { "id": "fox-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can visit someone dear." },
+      { "id": "fox-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the Eid gathering." }
+    ],
+    "inboxGrowing": [
+      { "id": "fox-eid.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing stars in there too? Sort three." }
+    ],
+    "projectStarving": [
+      { "id": "fox-eid.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the crescent moon. “{project}”. Give it one task." }
+    ],
+    "taskCompleted": [
+      { "id": "fox-eid.taskCompleted.main", "mood": "pleased", "text": "Done. Go on, take the last biscuit. Before I remember how good it is." },
+      { "id": "fox-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my crescent clip, but you’d think I was impressed." },
+      { "id": "fox-eid.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to visit someone dear. Quick, before anyone notices." }
+    ],
+    "freeGap": [
+      { "id": "fox-eid.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a date biscuit you can." }
+    ],
+    "idle": [
+      { "id": "fox-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the Eid gathering? Try one tiny task first." },
+      { "id": "fox-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the crescent moon. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "fox-eid.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a date biscuit there for you." },
+      { "id": "fox-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s visit someone dear and start fresh tomorrow." }
+    ],
+    "statsMilestone": [
+      { "id": "fox-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the crescent moon. Nice work." },
+      { "id": "fox-eid.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My crescent clip and I salute you." },
+      { "id": "fox-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go visit someone dear." },
+      { "id": "fox-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a date biscuit." }
+    ],
+    "achievementUnlocked": [
+      { "id": "fox-eid.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my crescent clip. Yours, I mean." }
+    ],
+    "ritualFinished": [
+      { "id": "fox-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to visit someone dear." },
+      { "id": "fox-eid.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my crescent clip." }
+    ],
+    "goalClosed": [
+      { "id": "fox-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the Eid gathering." },
+      { "id": "fox-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to visit someone dear." }
+    ],
+    "goalCheckedIn": [
+      { "id": "fox-eid.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a date biscuit." },
+      { "id": "fox-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the Eid gathering." },
+      { "id": "fox-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one crescent clip, we’ll manage." }
+    ],
+    "inboxCleared": [
+      { "id": "fox-eid.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the crescent moon now. Nicely done." }
+    ],
+    "projectSwapped": [
+      { "id": "fox-eid.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we visit someone dear." }
+    ],
+    "taskDropped": [
+      { "id": "fox-eid.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to visit someone dear." }
+    ],
+    "welcomeBack": [
+      { "id": "fox-eid.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the crescent moon. Open Now." }
+    ],
+    "weekRecap": [
+      { "id": "fox-eid.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the crescent moon." },
+      { "id": "fox-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a date biscuit." }
+    ]
+  }
+}

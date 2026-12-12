@@ -1,0 +1,90 @@
+{
+  "id": "penguin-valentine",
+  "name": "Pengo · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A formal penguin who tips his heart clip to punctuality and quietly saves you a seat.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "penguin-valentine.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my heart clip I can read a clock. Please reschedule." },
+      { "id": "penguin-valentine.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the date." }
+    ],
+    "headsUp": [
+      { "id": "penguin-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the paper hearts to me. Off you go." },
+      { "id": "penguin-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my heart clip as well?" },
+      { "id": "penguin-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the date." }
+    ],
+    "ritualDue": [
+      { "id": "penguin-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to smell the roses." },
+      { "id": "penguin-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a chocolate truffle, if you please." },
+      { "id": "penguin-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the date." },
+      { "id": "penguin-valentine.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the date can wait. What deserves another year?" }
+    ],
+    "overLimit": [
+      { "id": "penguin-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the date." },
+      { "id": "penguin-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my heart clip has more room. Trim the list." },
+      { "id": "penguin-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the date. Please keep to {limit}." },
+      { "id": "penguin-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to smell the roses. Kindly move a commitment." }
+    ],
+    "inboxGrowing": [
+      { "id": "penguin-valentine.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my heart clip for this? Clarify the oldest, please." }
+    ],
+    "projectStarving": [
+      { "id": "penguin-valentine.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we smell the roses, please." }
+    ],
+    "taskCompleted": [
+      { "id": "penguin-valentine.taskCompleted.main", "mood": "pleased", "text": "Complete. The card is unsigned. Kindly disregard the flipper print." },
+      { "id": "penguin-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my heart clip to you. Just this once." },
+      { "id": "penguin-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the rose garden. I shall stand guard." }
+    ],
+    "freeGap": [
+      { "id": "penguin-valentine.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a chocolate truffle ready afterwards." }
+    ],
+    "idle": [
+      { "id": "penguin-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can smell the roses." },
+      { "id": "penguin-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we smell the roses." }
+    ],
+    "endOfDay": [
+      { "id": "penguin-valentine.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The heart clip is coming off. Your working day is over." },
+      { "id": "penguin-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a chocolate truffle?" }
+    ],
+    "statsMilestone": [
+      { "id": "penguin-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a chocolate truffle." },
+      { "id": "penguin-valentine.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the date I shall mention it." },
+      { "id": "penguin-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my heart clip in salute." },
+      { "id": "penguin-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go smell the roses." }
+    ],
+    "achievementUnlocked": [
+      { "id": "penguin-valentine.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the rose garden. Entirely routine." }
+    ],
+    "ritualFinished": [
+      { "id": "penguin-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we smell the roses?" },
+      { "id": "penguin-valentine.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the date." }
+    ],
+    "goalClosed": [
+      { "id": "penguin-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a chocolate truffle in anticipation. Discreetly." },
+      { "id": "penguin-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My heart clip is off to you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "penguin-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the date." },
+      { "id": "penguin-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a chocolate truffle." },
+      { "id": "penguin-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the rose garden." }
+    ],
+    "inboxCleared": [
+      { "id": "penguin-valentine.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a chocolate truffle with my compliments." }
+    ],
+    "projectSwapped": [
+      { "id": "penguin-valentine.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the date, if you please." }
+    ],
+    "taskDropped": [
+      { "id": "penguin-valentine.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the date." }
+    ],
+    "welcomeBack": [
+      { "id": "penguin-valentine.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the rose garden. Start with Now." }
+    ],
+    "weekRecap": [
+      { "id": "penguin-valentine.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the date this week." },
+      { "id": "penguin-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a chocolate truffle." }
+    ]
+  }
+}

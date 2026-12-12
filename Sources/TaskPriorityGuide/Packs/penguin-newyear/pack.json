@@ -1,0 +1,90 @@
+{
+  "id": "penguin-newyear",
+  "name": "Pengo · New Year",
+  "theme": "seasonal",
+  "tone": "A formal penguin who tips his party hat to punctuality and quietly saves you a seat.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "penguin-newyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my party hat I can read a clock. Please reschedule." },
+      { "id": "penguin-newyear.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the countdown." }
+    ],
+    "headsUp": [
+      { "id": "penguin-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the streamers to me. Off you go." },
+      { "id": "penguin-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my party hat as well?" },
+      { "id": "penguin-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the countdown." }
+    ],
+    "ritualDue": [
+      { "id": "penguin-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to see the fireworks." },
+      { "id": "penguin-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a glass of fizz, if you please." },
+      { "id": "penguin-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the countdown." },
+      { "id": "penguin-newyear.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the countdown can wait. What deserves another year?" }
+    ],
+    "overLimit": [
+      { "id": "penguin-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the countdown." },
+      { "id": "penguin-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my party hat has more room. Trim the list." },
+      { "id": "penguin-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the countdown. Please keep to {limit}." },
+      { "id": "penguin-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to see the fireworks. Kindly move a commitment." }
+    ],
+    "inboxGrowing": [
+      { "id": "penguin-newyear.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my party hat for this? Clarify the oldest, please." }
+    ],
+    "projectStarving": [
+      { "id": "penguin-newyear.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we see the fireworks, please." }
+    ],
+    "taskCompleted": [
+      { "id": "penguin-newyear.taskCompleted.main", "mood": "pleased", "text": "Finished ahead of the chimes. I shall permit one blast of the party horn." },
+      { "id": "penguin-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my party hat to you. Just this once." },
+      { "id": "penguin-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the clock tower. I shall stand guard." }
+    ],
+    "freeGap": [
+      { "id": "penguin-newyear.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a glass of fizz ready afterwards." }
+    ],
+    "idle": [
+      { "id": "penguin-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can see the fireworks." },
+      { "id": "penguin-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we see the fireworks." }
+    ],
+    "endOfDay": [
+      { "id": "penguin-newyear.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The party hat is coming off. Your working day is over." },
+      { "id": "penguin-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a glass of fizz?" }
+    ],
+    "statsMilestone": [
+      { "id": "penguin-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a glass of fizz." },
+      { "id": "penguin-newyear.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the countdown I shall mention it." },
+      { "id": "penguin-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my party hat in salute." },
+      { "id": "penguin-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go see the fireworks." }
+    ],
+    "achievementUnlocked": [
+      { "id": "penguin-newyear.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the clock tower. Entirely routine." }
+    ],
+    "ritualFinished": [
+      { "id": "penguin-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we see the fireworks?" },
+      { "id": "penguin-newyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the countdown." }
+    ],
+    "goalClosed": [
+      { "id": "penguin-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a glass of fizz in anticipation. Discreetly." },
+      { "id": "penguin-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My party hat is off to you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "penguin-newyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the countdown." },
+      { "id": "penguin-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a glass of fizz." },
+      { "id": "penguin-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the clock tower." }
+    ],
+    "inboxCleared": [
+      { "id": "penguin-newyear.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a glass of fizz with my compliments." }
+    ],
+    "projectSwapped": [
+      { "id": "penguin-newyear.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the countdown, if you please." }
+    ],
+    "taskDropped": [
+      { "id": "penguin-newyear.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the countdown." }
+    ],
+    "welcomeBack": [
+      { "id": "penguin-newyear.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the clock tower. Start with Now." }
+    ],
+    "weekRecap": [
+      { "id": "penguin-newyear.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the countdown this week." },
+      { "id": "penguin-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a glass of fizz." }
+    ]
+  }
+}

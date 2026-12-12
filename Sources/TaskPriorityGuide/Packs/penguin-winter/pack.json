@@ -1,0 +1,90 @@
+{
+  "id": "penguin-winter",
+  "name": "Pengo · Winter",
+  "theme": "seasonal",
+  "tone": "A formal penguin who tips his snowflake beanie to punctuality and quietly saves you a seat.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "penguin-winter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my snowflake beanie I can read a clock. Please reschedule." },
+      { "id": "penguin-winter.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the snowball fight." }
+    ],
+    "headsUp": [
+      { "id": "penguin-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the snowflakes to me. Off you go." },
+      { "id": "penguin-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my snowflake beanie as well?" },
+      { "id": "penguin-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the snowball fight." }
+    ],
+    "ritualDue": [
+      { "id": "penguin-winter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to watch the snow fall." },
+      { "id": "penguin-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a mug of cocoa, if you please." },
+      { "id": "penguin-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the snowball fight." },
+      { "id": "penguin-winter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the snowball fight can wait. What deserves another year?" }
+    ],
+    "overLimit": [
+      { "id": "penguin-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the snowball fight." },
+      { "id": "penguin-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my snowflake beanie has more room. Trim the list." },
+      { "id": "penguin-winter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the snowball fight. Please keep to {limit}." },
+      { "id": "penguin-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to watch the snow fall. Kindly move a commitment." }
+    ],
+    "inboxGrowing": [
+      { "id": "penguin-winter.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my snowflake beanie for this? Clarify the oldest, please." }
+    ],
+    "projectStarving": [
+      { "id": "penguin-winter.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we watch the snow fall, please." }
+    ],
+    "taskCompleted": [
+      { "id": "penguin-winter.taskCompleted.main", "mood": "pleased", "text": "Complete. Kindly accept these mittens. Your hands were distracting me." },
+      { "id": "penguin-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my snowflake beanie to you. Just this once." },
+      { "id": "penguin-winter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the snow fort. I shall stand guard." }
+    ],
+    "freeGap": [
+      { "id": "penguin-winter.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a mug of cocoa ready afterwards." }
+    ],
+    "idle": [
+      { "id": "penguin-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can watch the snow fall." },
+      { "id": "penguin-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we watch the snow fall." }
+    ],
+    "endOfDay": [
+      { "id": "penguin-winter.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The snowflake beanie is coming off. Your working day is over." },
+      { "id": "penguin-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a mug of cocoa?" }
+    ],
+    "statsMilestone": [
+      { "id": "penguin-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a mug of cocoa." },
+      { "id": "penguin-winter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the snowball fight I shall mention it." },
+      { "id": "penguin-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my snowflake beanie in salute." },
+      { "id": "penguin-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go watch the snow fall." }
+    ],
+    "achievementUnlocked": [
+      { "id": "penguin-winter.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the snow fort. Entirely routine." }
+    ],
+    "ritualFinished": [
+      { "id": "penguin-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we watch the snow fall?" },
+      { "id": "penguin-winter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the snowball fight." }
+    ],
+    "goalClosed": [
+      { "id": "penguin-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a mug of cocoa in anticipation. Discreetly." },
+      { "id": "penguin-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My snowflake beanie is off to you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "penguin-winter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the snowball fight." },
+      { "id": "penguin-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a mug of cocoa." },
+      { "id": "penguin-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the snow fort." }
+    ],
+    "inboxCleared": [
+      { "id": "penguin-winter.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a mug of cocoa with my compliments." }
+    ],
+    "projectSwapped": [
+      { "id": "penguin-winter.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the snowball fight, if you please." }
+    ],
+    "taskDropped": [
+      { "id": "penguin-winter.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the snowball fight." }
+    ],
+    "welcomeBack": [
+      { "id": "penguin-winter.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the snow fort. Start with Now." }
+    ],
+    "weekRecap": [
+      { "id": "penguin-winter.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the snowball fight this week." },
+      { "id": "penguin-winter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a mug of cocoa." }
+    ]
+  }
+}

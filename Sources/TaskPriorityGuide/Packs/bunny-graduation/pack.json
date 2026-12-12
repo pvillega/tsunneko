@@ -1,0 +1,90 @@
+{
+  "id": "bunny-graduation",
+  "name": "Usami · Graduation",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her mortarboard at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-graduation.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the ceremony, set a new time!" },
+      { "id": "bunny-graduation.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My mortarboard nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the diplomas!" },
+      { "id": "bunny-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my mortarboard is nodding at you." },
+      { "id": "bunny-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go toss your cap." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to toss your cap, or else!" },
+      { "id": "bunny-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a celebratory cupcake." },
+      { "id": "bunny-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my mortarboard!" },
+      { "id": "bunny-graduation.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a celebratory cupcake." }
+    ],
+    "overLimit": [
+      { "id": "bunny-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this mortarboard! Pause one!" },
+      { "id": "bunny-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to toss your cap!" },
+      { "id": "bunny-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the campus oak!" },
+      { "id": "bunny-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to toss your cap with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-graduation.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than diplomas! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-graduation.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the ceremony, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-graduation.taskCompleted.main", "mood": "pleased", "text": "Finished! I threw my cap! Did you see where it landed?!" },
+      { "id": "bunny-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a celebratory cupcake!" },
+      { "id": "bunny-graduation.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go toss your cap!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-graduation.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the campus oak!" }
+    ],
+    "idle": [
+      { "id": "bunny-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a celebratory cupcake, then try one task." },
+      { "id": "bunny-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the ceremony or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-graduation.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a celebratory cupcake and I won’t hear another word!" },
+      { "id": "bunny-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the campus oak with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My mortarboard is bouncing!" },
+      { "id": "bunny-graduation.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still toss your cap!" },
+      { "id": "bunny-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the ceremony!" },
+      { "id": "bunny-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the campus oak!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-graduation.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the diplomas!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My mortarboard can stop wobbling!" },
+      { "id": "bunny-graduation.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we toss your cap!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the diplomas!" },
+      { "id": "bunny-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the ceremony." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-graduation.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to toss your cap!" },
+      { "id": "bunny-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the campus oak." },
+      { "id": "bunny-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the diplomas!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-graduation.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my mortarboard!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-graduation.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my mortarboard!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-graduation.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of diplomas!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-graduation.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a celebratory cupcake. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-graduation.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to toss your cap first!" },
+      { "id": "bunny-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can toss your cap." }
+    ]
+  }
+}

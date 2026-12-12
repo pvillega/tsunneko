@@ -1,0 +1,90 @@
+{
+  "id": "penguin-birthday",
+  "name": "Pengo · Birthday",
+  "theme": "seasonal",
+  "tone": "A formal penguin who tips his cake hat to punctuality and quietly saves you a seat.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "penguin-birthday.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my cake hat I can read a clock. Please reschedule." },
+      { "id": "penguin-birthday.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the birthday party." }
+    ],
+    "headsUp": [
+      { "id": "penguin-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the balloons to me. Off you go." },
+      { "id": "penguin-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my cake hat as well?" },
+      { "id": "penguin-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the birthday party." }
+    ],
+    "ritualDue": [
+      { "id": "penguin-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to make a wish." },
+      { "id": "penguin-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a slice of cake, if you please." },
+      { "id": "penguin-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the birthday party." },
+      { "id": "penguin-birthday.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the birthday party can wait. What deserves another year?" }
+    ],
+    "overLimit": [
+      { "id": "penguin-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the birthday party." },
+      { "id": "penguin-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my cake hat has more room. Trim the list." },
+      { "id": "penguin-birthday.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the birthday party. Please keep to {limit}." },
+      { "id": "penguin-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to make a wish. Kindly move a commitment." }
+    ],
+    "inboxGrowing": [
+      { "id": "penguin-birthday.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my cake hat for this? Clarify the oldest, please." }
+    ],
+    "projectStarving": [
+      { "id": "penguin-birthday.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we make a wish, please." }
+    ],
+    "taskCompleted": [
+      { "id": "penguin-birthday.taskCompleted.main", "mood": "pleased", "text": "Complete. I shall sing precisely one verse. Unless you request another." },
+      { "id": "penguin-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my cake hat to you. Just this once." },
+      { "id": "penguin-birthday.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the balloon arch. I shall stand guard." }
+    ],
+    "freeGap": [
+      { "id": "penguin-birthday.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a slice of cake ready afterwards." }
+    ],
+    "idle": [
+      { "id": "penguin-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can make a wish." },
+      { "id": "penguin-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we make a wish." }
+    ],
+    "endOfDay": [
+      { "id": "penguin-birthday.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The cake hat is coming off. Your working day is over." },
+      { "id": "penguin-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a slice of cake?" }
+    ],
+    "statsMilestone": [
+      { "id": "penguin-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a slice of cake." },
+      { "id": "penguin-birthday.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the birthday party I shall mention it." },
+      { "id": "penguin-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my cake hat in salute." },
+      { "id": "penguin-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go make a wish." }
+    ],
+    "achievementUnlocked": [
+      { "id": "penguin-birthday.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the balloon arch. Entirely routine." }
+    ],
+    "ritualFinished": [
+      { "id": "penguin-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we make a wish?" },
+      { "id": "penguin-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the birthday party." }
+    ],
+    "goalClosed": [
+      { "id": "penguin-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a slice of cake in anticipation. Discreetly." },
+      { "id": "penguin-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My cake hat is off to you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "penguin-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the birthday party." },
+      { "id": "penguin-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a slice of cake." },
+      { "id": "penguin-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the balloon arch." }
+    ],
+    "inboxCleared": [
+      { "id": "penguin-birthday.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a slice of cake with my compliments." }
+    ],
+    "projectSwapped": [
+      { "id": "penguin-birthday.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the birthday party, if you please." }
+    ],
+    "taskDropped": [
+      { "id": "penguin-birthday.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the birthday party." }
+    ],
+    "welcomeBack": [
+      { "id": "penguin-birthday.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the balloon arch. Start with Now." }
+    ],
+    "weekRecap": [
+      { "id": "penguin-birthday.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the birthday party this week." },
+      { "id": "penguin-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a slice of cake." }
+    ]
+  }
+}
