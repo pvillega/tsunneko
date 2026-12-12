@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "hedgehog-summer.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Even my straw hat can't hide “{task}”. Past due. Do it or move it." },
-      { "id": "hedgehog-summer.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped past on {day}. Rebook it. I'll keep the cold watermelon for you." }
+      { "id": "hedgehog-summer.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Give it five minutes, then breathe." },
+      { "id": "hedgehog-summer.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Remember “{appointment}” on {day}? Mark it Done if you went. I'll hush." },
+      { "id": "hedgehog-summer.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is on the late list. Let me see what's snagged." },
+      { "id": "hedgehog-summer.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I still have a question mark next to “{appointment}”. Done or Drop? No barbs from me." }
     ],
     "headsUp": [
-      { "id": "hedgehog-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}. No more tasks! I'll guard the cold watermelon." },
+      { "id": "hedgehog-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Time to wind down. {event} in {minutes} min. Hands off that next task." },
       { "id": "hedgehog-summer.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You asked for “{task}” now. One step, then the cold watermelon." },
-      { "id": "hedgehog-summer.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hanging about? Send a nudge. Then back to a swim." }
+      { "id": "hedgehog-summer.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "About “{waiting}”… No need to bristle. Just ask." },
+      { "id": "hedgehog-summer.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” gets your attention in {minutes} min. I'll fend off any last requests." },
+      { "id": "hedgehog-summer.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "You asked me to mention “{task}” now. One poke. I put the quills away." },
+      { "id": "hedgehog-summer.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask once if you need to. Then let it rest." }
     ],
     "ritualDue": [
       { "id": "hedgehog-summer.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today. If you leave no room for a swim, I bristle." },
-      { "id": "hedgehog-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark your place. I've been keeping the cold watermelon for you." },
-      { "id": "hedgehog-summer.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Pick one project to park. I want time for a swim." },
-      { "id": "hedgehog-summer.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which goals still fit? Think it over under the parasol." }
+      { "id": "hedgehog-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. One line. Then hands off the list." },
+      { "id": "hedgehog-summer.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Time for the Weekly Review. Check the crowded days first." },
+      { "id": "hedgehog-summer.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "One look back at the year. Which commitments can we shed?" },
+      { "id": "hedgehog-summer.ritualDue.second", "mood": "smug", "text": "Ritual time again. Open it. I can wait without bristling." }
     ],
     "overLimit": [
-      { "id": "hedgehog-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My straw hat just shifted. Get down to {limit}." },
-      { "id": "hedgehog-summer.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals! I have fewer seashells. Keep {limit} in this area." },
+      { "id": "hedgehog-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects and a limit of {limit}. Rest one before I curl up." },
+      { "id": "hedgehog-summer.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals competing for time. My spines vote for fewer." },
       { "id": "hedgehog-summer.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Cut to {limit}. I'm protecting a swim." },
-      { "id": "hedgehog-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the breathing room? Free an hour for a swim." }
+      { "id": "hedgehog-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the spare time? Trim the hours. Even I need space." },
+      { "id": "hedgehog-summer.overLimit.second", "mood": "worried", "text": "This is getting rather full. Leave a little space to curl up." }
     ],
     "inboxGrowing": [
-      { "id": "hedgehog-summer.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things poking out of the inbox. Sort two before a swim." }
+      { "id": "hedgehog-summer.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. One's poking out. Clarify it." },
+      { "id": "hedgehog-summer.inboxGrowing.second", "mood": "smug", "text": "Inbox count: {count}. Take the sharpest one first. I'll help." }
     ],
     "projectStarving": [
-      { "id": "hedgehog-summer.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before a swim, mind you." }
+      { "id": "hedgehog-summer.projectStarving.attention", "mood": "worried", "text": "What about “{project}”? Make space for it by moving another." },
+      { "id": "hedgehog-summer.projectStarving.second", "mood": "worried", "text": "There's been little time for “{project}”. A gentle poke. Nothing sharp." }
     ],
     "taskCompleted": [
       { "id": "hedgehog-summer.taskCompleted.done", "mood": "pleased", "text": "Done? Get out of the sun. Here, take my shady spot." },
       { "id": "hedgehog-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done. Enough! Come sit under the parasol. That's good work." },
       { "id": "hedgehog-summer.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "One down already. Fine, you get the cold watermelon." },
-      { "id": "hedgehog-summer.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the cold watermelon." }
+      { "id": "hedgehog-summer.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the cold watermelon." },
+      { "id": "hedgehog-summer.taskCompleted.aside", "mood": "pleased", "text": "Done. Let the list bake in the sun. You're staying here in the shade." }
     ],
     "freeGap": [
-      { "id": "hedgehog-summer.freeGap.fits", "mood": "smug", "text": "{minutes} min. Just “{task}”, then a swim. No sneaking in extras." }
+      { "id": "hedgehog-summer.freeGap.fits", "mood": "smug", "text": "{minutes} min for “{task}”. Just that one. I'm guarding the rest." },
+      { "id": "hedgehog-summer.freeGap.second", "mood": "pleased", "text": "“{task}” could go here. {minutes} min free. I'll keep the rest from crowding in." }
     ],
     "idle": [
-      { "id": "hedgehog-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Stuck? One tiny step. I'll wait under the parasol." },
-      { "id": "hedgehog-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? That's poking through my straw hat. Drop it or start." }
+      { "id": "hedgehog-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "No ticks in {hours} hours. Uncurl a bit. I'll go first." },
+      { "id": "hedgehog-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. Trim off the prickly part. Start there." },
+      { "id": "hedgehog-summer.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It's been quiet for {hours} hours. Uncurl for a minute, will you?" },
+      { "id": "hedgehog-summer.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has slept through several nudges. Trim the pointy end and try again." }
     ],
     "endOfDay": [
       { "id": "hedgehog-summer.endOfDay.stop", "mood": "sleepy", "text": "{time}. That's it. Curl up under the parasol. I've got this." },
-      { "id": "hedgehog-summer.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Quills down. Come sit under the parasol anyway." },
-      { "id": "hedgehog-summer.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned a swim." }
+      { "id": "hedgehog-summer.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No checkmarks. Don't bring it to the nest. Curl up." },
+      { "id": "hedgehog-summer.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned a swim." },
+      { "id": "hedgehog-summer.endOfDay.second", "mood": "sleepy", "text": "Work stops here. Come sit by the beach umbrella. I'll keep work away." }
     ],
     "statsMilestone": [
       { "id": "hedgehog-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all! Fine, I tipped my straw hat for you." },
-      { "id": "hedgehog-summer.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Don't forget to rest. Have the cold watermelon." },
+      { "id": "hedgehog-summer.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "Look at that streak. {days} workdays. That's enough to soften a spine." },
       { "id": "hedgehog-summer.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record. I'm fencing off time for a swim." },
-      { "id": "hedgehog-summer.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit under the parasol." }
+      { "id": "hedgehog-summer.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit under the parasol." },
+      { "id": "hedgehog-summer.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks since you started! I started counting on my quills. I got distracted." },
+      { "id": "hedgehog-summer.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without a gap! Let the days off stay soft." },
+      { "id": "hedgehog-summer.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "A new weekly high: {count}! I can feel my quills trying to clap." },
+      { "id": "hedgehog-summer.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You've set a daily record with {count}. I'm impressed. Now take care of yourself." }
     ],
     "achievementUnlocked": [
-      { "id": "hedgehog-summer.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off under the parasol." }
+      { "id": "hedgehog-summer.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off under the parasol." },
+      { "id": "hedgehog-summer.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! Sit down. That shady patch has your name on it." }
     ],
     "ritualFinished": [
-      { "id": "hedgehog-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Quills down. I saved you a place under the parasol." },
-      { "id": "hedgehog-summer.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? At least leave yourself a note. Then take the cold watermelon." }
+      { "id": "hedgehog-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That takes care of the ritual. You can put the list down a moment." },
+      { "id": "hedgehog-summer.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Taking a pass? A short note will do. No fuss." },
+      { "id": "hedgehog-summer.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual done and dusted. Good. I can put the sharp bits away." },
+      { "id": "hedgehog-summer.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this round? It's fine. Don't curl up over it." }
     ],
     "goalClosed": [
       { "id": "hedgehog-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! Sit. I'll bring the cold watermelon." },
-      { "id": "hedgehog-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest under the parasol." }
+      { "id": "hedgehog-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest under the parasol." },
+      { "id": "hedgehog-summer.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is yours! My soft side seems to be showing." },
+      { "id": "hedgehog-summer.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You chose to leave “{goal}” behind. Keep the space. I'll guard it." }
     ],
     "goalCheckedIn": [
       { "id": "hedgehog-summer.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don't pile on more. Enjoy the cold watermelon." },
-      { "id": "hedgehog-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowed. Don't cram. Try ten minutes before a swim." },
-      { "id": "hedgehog-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” snagged? Name the thorn. I'll listen under the parasol." }
+      { "id": "hedgehog-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking a while. Trim the next bit down to size." },
+      { "id": "hedgehog-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has hit a wall. Show me the thorn. Gently." },
+      { "id": "hedgehog-summer.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Steady progress on “{goal}”. I won't have you piling more on top." },
+      { "id": "hedgehog-summer.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking the scenic route. Make the next bit gentle on yourself." },
+      { "id": "hedgehog-summer.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "Something's in the way of “{goal}”. Don't push into the thorns. What's missing?" }
     ],
     "inboxCleared": [
-      { "id": "hedgehog-summer.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the cold watermelon." }
+      { "id": "hedgehog-summer.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the cold watermelon." },
+      { "id": "hedgehog-summer.inboxCleared.second", "mood": "proud", "text": "You cleared the last inbox item! I'll keep the next thing from poking you." }
     ],
     "projectSwapped": [
-      { "id": "hedgehog-summer.projectSwapped.switch", "mood": "smug", "text": "{project} is in. One task, then back to a swim." }
+      { "id": "hedgehog-summer.projectSwapped.switch", "mood": "smug", "text": "“{project}” it is. Give it one task. No piling on." },
+      { "id": "hedgehog-summer.projectSwapped.second", "mood": "smug", "text": "So we're working on “{project}” now. Take the softest way in." }
     ],
     "taskDropped": [
-      { "id": "hedgehog-summer.taskDropped.drop", "mood": "pleased", "text": "Dropped “{task}”. One less prick. More time for a swim." }
+      { "id": "hedgehog-summer.taskDropped.drop", "mood": "pleased", "text": "Goodbye, “{task}”. My spines just settled. Good." },
+      { "id": "hedgehog-summer.taskDropped.second", "mood": "pleased", "text": "After {days} days you've put “{task}” down. Good riddance. Have the soft seat." }
     ],
     "welcomeBack": [
-      { "id": "hedgehog-summer.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days? Start small. I kept the cold watermelon for you." },
-      { "id": "hedgehog-summer.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A pile waiting? Just the oldest overdue one before a swim." }
+      { "id": "hedgehog-summer.welcomeBack.return", "mood": "pleased", "text": "You're back. I've been defending this patch of shade. Don't waste it rushing." },
+      { "id": "hedgehog-summer.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "There's a loose end. One at a time. I'll guard the rest." },
+      { "id": "hedgehog-summer.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days! Uncurl slowly. I'll keep the rush away." }
     ],
     "weekRecap": [
-      { "id": "hedgehog-summer.weekRecap.week", "mood": "smug", "text": "{done} last week. Don't try to beat it. Make time for a swim." },
-      { "id": "hedgehog-summer.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. No catching up all at once. One step before a swim." },
-      { "id": "hedgehog-summer.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate under the parasol." }
+      { "id": "hedgehog-summer.weekRecap.week", "mood": "smug", "text": "{done} last week. Leave some room to uncurl this time." },
+      { "id": "hedgehog-summer.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet last week, then. Uncurl slowly. One step today." },
+      { "id": "hedgehog-summer.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate under the parasol." },
+      { "id": "hedgehog-summer.weekRecap.second", "mood": "smug", "text": "Looking back at last week… Where would you like a softer landing?" }
     ]
   }
 }

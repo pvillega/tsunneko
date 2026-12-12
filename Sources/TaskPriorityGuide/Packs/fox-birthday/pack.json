@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "fox-birthday.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the balloon arch won’t help. Try five minutes." },
-      { "id": "fox-birthday.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the cake hat if you must. Pick a new time." }
+      { "id": "fox-birthday.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” went past {when}. Try five minutes. Sneaky, but it works." },
+      { "id": "fox-birthday.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Remember “{appointment}” on {day}? If you went, mark it Done. Easy escape." },
+      { "id": "fox-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Look what went past due. “{task}”! I know a way in. Start in the middle." },
+      { "id": "fox-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "How did “{appointment}” turn out? Done or Drop? No trick option." }
     ],
     "headsUp": [
-      { "id": "fox-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the balloon arch. Go." },
+      { "id": "fox-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before {event} takes over. Leave yourself a clue." },
       { "id": "fox-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my cake hat." },
-      { "id": "fox-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting balloons." }
+      { "id": "fox-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Any word on “{waiting}”? Ask for an update. Smile first." },
+      { "id": "fox-birthday.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” takes priority in {minutes} min. Make a clean getaway." },
+      { "id": "fox-birthday.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Here’s your reminder about “{task}”. Past you has excellent timing." },
+      { "id": "fox-birthday.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still waiting on “{waiting}”? One innocent little question should do it." }
     ],
     "ritualDue": [
-      { "id": "fox-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also make a wish." },
-      { "id": "fox-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to make a wish." },
-      { "id": "fox-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the balloon arch." },
-      { "id": "fox-birthday.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a slice of cake this year?" }
+      { "id": "fox-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Let’s see today’s plan. Pick one clever move. Hide the rest." },
+      { "id": "fox-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. One note and we vanish. Deal?" },
+      { "id": "fox-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "A moment for the Weekly Review. Find the commitment you can dodge." },
+      { "id": "fox-birthday.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "One look back at the year. What would you do again, only smarter?" },
+      { "id": "fox-birthday.ritualDue.second", "mood": "smug", "text": "Ritual time again. Shall we get a head start for once?" }
     ],
     "overLimit": [
       { "id": "fox-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect balloons instead. Park one." },
-      { "id": "fox-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the balloon arch." },
+      { "id": "fox-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals competing for time. Let the least tempting one wait." },
       { "id": "fox-birthday.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can make a wish." },
-      { "id": "fox-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the birthday party." }
+      { "id": "fox-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where’s the spare time? Leave an escape route. Move a task." },
+      { "id": "fox-birthday.overLimit.second", "mood": "worried", "text": "What if something takes longer than you think? My favourite shortcut here is a polite no." }
     ],
     "inboxGrowing": [
-      { "id": "fox-birthday.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing balloons in there too? Sort three." }
+      { "id": "fox-birthday.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Start with the easiest decision. Sneaky." },
+      { "id": "fox-birthday.inboxGrowing.second", "mood": "smug", "text": "A little inbox business awaits. Pick the one you can dismiss fastest." }
     ],
     "projectStarving": [
-      { "id": "fox-birthday.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the balloon arch. “{project}”. Give it one task." }
+      { "id": "fox-birthday.projectStarving.main", "mood": "worried", "text": "What about “{project}”? One move should warm up that trail." },
+      { "id": "fox-birthday.projectStarving.second", "mood": "worried", "text": "“{project}” is getting left out. Leave a fresh track. One task." }
     ],
     "taskCompleted": [
       { "id": "fox-birthday.taskCompleted.main", "mood": "pleased", "text": "Done. You get the corner slice. No, I didn’t measure which had more icing." },
-      { "id": "fox-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my cake hat, but you’d think I was impressed." },
-      { "id": "fox-birthday.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to make a wish. Quick, before anyone notices." }
+      { "id": "fox-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} finished today. At this rate I’ll have to admit I’m impressed." },
+      { "id": "fox-birthday.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to make a wish. Quick, before anyone notices." },
+      { "id": "fox-birthday.taskCompleted.aside", "mood": "pleased", "text": "You finished. That gets you my wish. I think you’ll like the afternoon off." }
     ],
     "freeGap": [
-      { "id": "fox-birthday.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a slice of cake you can." }
+      { "id": "fox-birthday.freeGap.main", "mood": "smug", "text": "{minutes} min to try “{task}”. A neat little opening. Take it." },
+      { "id": "fox-birthday.freeGap.second", "mood": "pleased", "text": "“{task}” could go here. {minutes} min free. A neat fit, even by my standards." }
     ],
     "idle": [
-      { "id": "fox-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the birthday party? Try one tiny task first." },
-      { "id": "fox-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the balloon arch. Do it or drop it." }
+      { "id": "fox-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "No ticks in {hours} hours. Lost the trail? Back up one step." },
+      { "id": "fox-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps coming back. Try the bit you’ve been tiptoeing around." },
+      { "id": "fox-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "I haven’t seen a tick for a while. Stuck? Try looking for the back door." },
+      { "id": "fox-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” wants another nap. Would a smaller trap catch it?" }
     ],
     "endOfDay": [
       { "id": "fox-birthday.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a slice of cake there for you." },
-      { "id": "fox-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s make a wish and start fresh tomorrow." }
+      { "id": "fox-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s make a wish and start fresh tomorrow." },
+      { "id": "fox-birthday.endOfDay.second", "mood": "sleepy", "text": "It’s {time}. We’re finished here. Come see the balloons before work finds you again." }
     ],
     "statsMilestone": [
       { "id": "fox-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the balloon arch. Nice work." },
-      { "id": "fox-birthday.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My cake hat and I salute you." },
+      { "id": "fox-birthday.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "Look at that streak. {days} workdays. Consistent. How very sneaky." },
       { "id": "fox-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go make a wish." },
-      { "id": "fox-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a slice of cake." }
+      { "id": "fox-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a slice of cake." },
+      { "id": "fox-birthday.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "Look how far you’ve come. {count} done! I couldn’t have faked a haul like that." },
+      { "id": "fox-birthday.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the trot! Same trick every day. Showing up." },
+      { "id": "fox-birthday.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} puts this week in first place. My tail gave away how pleased I am." },
+      { "id": "fox-birthday.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "That’s a new daily high of {count}! I’m quietly taking notes on your method." }
     ],
     "achievementUnlocked": [
-      { "id": "fox-birthday.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my cake hat. Yours, I mean." }
+      { "id": "fox-birthday.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! A second reason for cake. Very good planning on your part." },
+      { "id": "fox-birthday.achievementUnlocked.second", "mood": "proud", "text": "You got “{achievement}”! I was going to jump out of a cake. Too undignified." }
     ],
     "ritualFinished": [
-      { "id": "fox-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to make a wish." },
-      { "id": "fox-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my cake hat." }
+      { "id": "fox-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All wrapped up. A tidy little manoeuvre." },
+      { "id": "fox-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "No ritual this time? Sly. What’s the one bit worth keeping?" },
+      { "id": "fox-birthday.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You finished that ritual. I can retire my backup plan." },
+      { "id": "fox-birthday.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "The ritual can sit this one out. I won’t tell. Check what can’t wait." }
     ],
     "goalClosed": [
       { "id": "fox-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the birthday party." },
-      { "id": "fox-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to make a wish." }
+      { "id": "fox-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to make a wish." },
+      { "id": "fox-birthday.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is a goal you can call done. Even my tail can’t play it cool." },
+      { "id": "fox-birthday.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You called time on “{goal}”. One less trail to get lost on." }
     ],
     "goalCheckedIn": [
       { "id": "fox-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a slice of cake." },
-      { "id": "fox-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the birthday party." },
-      { "id": "fox-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one cake hat, we’ll manage." }
+      { "id": "fox-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Not much speed on “{goal}”. Sneak in five minutes today." },
+      { "id": "fox-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "A snag with “{goal}”? Find the weak spot in the problem." },
+      { "id": "fox-birthday.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "No trouble with “{goal}” so far. Stick to the trick that’s working." },
+      { "id": "fox-birthday.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is inching along. Would a tiny shortcut help?" },
+      { "id": "fox-birthday.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has ground to a halt. Which way haven’t you tried yet?" }
     ],
     "inboxCleared": [
-      { "id": "fox-birthday.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the balloon arch now. Nicely done." }
+      { "id": "fox-birthday.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the balloon arch now. Nicely done." },
+      { "id": "fox-birthday.inboxCleared.second", "mood": "proud", "text": "Look at that empty inbox. I thought you’d hidden the last one." }
     ],
     "projectSwapped": [
-      { "id": "fox-birthday.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we make a wish." }
+      { "id": "fox-birthday.projectSwapped.main", "mood": "pleased", "text": "Swapped to “{project}”. One clever step should do it." },
+      { "id": "fox-birthday.projectSwapped.second", "mood": "smug", "text": "Back to business with “{project}”. Good switch. Lose the other trails." }
     ],
     "taskDropped": [
-      { "id": "fox-birthday.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to make a wish." }
+      { "id": "fox-birthday.taskDropped.main", "mood": "smug", "text": "Goodbye, “{task}”. Clever. You bought yourself some time." },
+      { "id": "fox-birthday.taskDropped.second", "mood": "pleased", "text": "You decided to drop “{task}”. Sometimes the shortest way is out." }
     ],
     "welcomeBack": [
-      { "id": "fox-birthday.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the balloon arch. Open Now." }
+      { "id": "fox-birthday.welcomeBack.main", "mood": "pleased", "text": "Look who sniffed out the cake. Sit. I made sure the best bit survived." },
+      { "id": "fox-birthday.welcomeBack.second", "mood": "pleased", "text": "It’s been {days} days. Hello again. I kept your trail warm. By accident." }
     ],
     "weekRecap": [
       { "id": "fox-birthday.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the balloon arch." },
-      { "id": "fox-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a slice of cake." }
+      { "id": "fox-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet last week, then. Leave it behind. Find an easy win." },
+      { "id": "fox-birthday.weekRecap.second", "mood": "smug", "text": "About last week… Which shortcut is worth trying this week?" }
     ]
   }
 }

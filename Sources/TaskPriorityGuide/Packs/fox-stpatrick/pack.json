@@ -7,84 +7,115 @@
   "lines": {
     "overdue": [
       { "id": "fox-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the rainbow won’t help. Try five minutes." },
-      { "id": "fox-stpatrick.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the shamrock hat if you must. Pick a new time." }
+      { "id": "fox-stpatrick.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}”, {day}. Done or Drop? No alibi needed." },
+      { "id": "fox-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The date on “{task}” has come and gone. Try the part you already know how to do." },
+      { "id": "fox-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "One thing left to settle from {day}. “{appointment}”. Settle it in Missed. No witnesses needed." }
     ],
     "headsUp": [
-      { "id": "fox-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the rainbow. Go." },
-      { "id": "fox-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my shamrock hat." },
-      { "id": "fox-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting shamrocks." }
+      { "id": "fox-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to wrap up for {event}. Here’s a trick. Stop early." },
+      { "id": "fox-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Time for “{task}”. One move. Nobody needs to know." },
+      { "id": "fox-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask for an update. Smile first." },
+      { "id": "fox-stpatrick.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}” needs you. Leave now and they’ll wonder how you did it." },
+      { "id": "fox-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” gets a tap on the shoulder. Right on cue. Clever of you to set it." },
+      { "id": "fox-stpatrick.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Has anyone got back to you on “{waiting}”? A polite prod can be quite a shortcut." }
     ],
     "ritualDue": [
-      { "id": "fox-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also hear the fiddles." },
-      { "id": "fox-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to hear the fiddles." },
-      { "id": "fox-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the rainbow." },
-      { "id": "fox-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a slice of soda bread this year?" }
+      { "id": "fox-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Before the day fills up… What’s the shortest route to a win?" },
+      { "id": "fox-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Let’s shut down. One note and we vanish. Deal?" },
+      { "id": "fox-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "This week’s review awaits. Which plan needs a better escape route?" },
+      { "id": "fox-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a slice of soda bread this year?" },
+      { "id": "fox-stpatrick.ritualDue.second", "mood": "smug", "text": "There’s a ritual due. An excellent excuse to avoid other work." }
     ],
     "overLimit": [
-      { "id": "fox-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect shamrocks instead. Park one." },
+      { "id": "fox-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit: {limit}. Park one. They can’t all be favourites." },
       { "id": "fox-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the rainbow." },
-      { "id": "fox-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can hear the fiddles." },
-      { "id": "fox-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the parade." }
+      { "id": "fox-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Keep {limit}. My favourite shortcut." },
+      { "id": "fox-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Tight week. Steal an hour back before anyone notices." },
+      { "id": "fox-stpatrick.overLimit.second", "mood": "worried", "text": "That’s a lot to squeeze in. My favourite shortcut here is a polite no." }
     ],
     "inboxGrowing": [
-      { "id": "fox-stpatrick.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing shamrocks in there too? Sort three." }
+      { "id": "fox-stpatrick.inboxGrowing.main", "mood": "annoyed", "text": "{count} waiting in there. Dig out one thing worth keeping." },
+      { "id": "fox-stpatrick.inboxGrowing.second", "mood": "smug", "text": "The inbox wants your attention. Can you spot anything you no longer need?" }
     ],
     "projectStarving": [
-      { "id": "fox-stpatrick.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the rainbow. “{project}”. Give it one task." }
+      { "id": "fox-stpatrick.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn. One move should warm up that trail." },
+      { "id": "fox-stpatrick.projectStarving.second", "mood": "worried", "text": "“{project}” could do with a visit. Slip it in before the others notice." }
     ],
     "taskCompleted": [
       { "id": "fox-stpatrick.taskCompleted.main", "mood": "pleased", "text": "Done. I checked the clover. Three leaves. Must have been skill." },
       { "id": "fox-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my shamrock hat, but you’d think I was impressed." },
-      { "id": "fox-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to hear the fiddles. Quick, before anyone notices." }
+      { "id": "fox-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to hear the fiddles. Quick, before anyone notices." },
+      { "id": "fox-stpatrick.taskCompleted.aside", "mood": "pleased", "text": "You did it. I could sell that clover as lucky now. Our little secret." }
     ],
     "freeGap": [
-      { "id": "fox-stpatrick.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a slice of soda bread you can." }
+      { "id": "fox-stpatrick.freeGap.main", "mood": "smug", "text": "A gap for “{task}”: {minutes} min. Slip in while the coast is clear." },
+      { "id": "fox-stpatrick.freeGap.second", "mood": "pleased", "text": "With {minutes} min open, “{task}” should fit. A neat fit, even by my standards." }
     ],
     "idle": [
-      { "id": "fox-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the parade? Try one tiny task first." },
-      { "id": "fox-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the rainbow. Do it or drop it." }
+      { "id": "fox-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Try a smaller move. I won’t tell." },
+      { "id": "fox-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the rainbow. Do it or drop it." },
+      { "id": "fox-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been {hours} hours without a tick. Lost the trail? Retrace one step." },
+      { "id": "fox-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” is back for another snooze. Try sneaking in through the easy bit." }
     ],
     "endOfDay": [
       { "id": "fox-stpatrick.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a slice of soda bread there for you." },
-      { "id": "fox-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s hear the fiddles and start fresh tomorrow." }
+      { "id": "fox-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A day without ticks. Even a good fox loses the trail. Rest." },
+      { "id": "fox-stpatrick.endOfDay.second", "mood": "sleepy", "text": "That’s the end of your working day. I’ve hidden your next task. Go enjoy the parade." }
     ],
     "statsMilestone": [
       { "id": "fox-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the rainbow. Nice work." },
-      { "id": "fox-stpatrick.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My shamrock hat and I salute you." },
+      { "id": "fox-stpatrick.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays running. Consistent. How very sneaky." },
       { "id": "fox-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go hear the fiddles." },
-      { "id": "fox-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a slice of soda bread." }
+      { "id": "fox-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a slice of soda bread." },
+      { "id": "fox-stpatrick.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks down so far! So that’s what you were plotting." },
+      { "id": "fox-stpatrick.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "Your streak’s up to {days} workdays. Same trick every day. Showing up." },
+      { "id": "fox-stpatrick.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Your best week so far. {count} done! We can sneak off to see the parade now." },
+      { "id": "fox-stpatrick.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "That’s a new daily high of {count}! A fine place to make your escape." }
     ],
     "achievementUnlocked": [
-      { "id": "fox-stpatrick.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my shamrock hat. Yours, I mean." }
+      { "id": "fox-stpatrick.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. Lucky charm for sale. Previous owner clearly doesn’t need it." },
+      { "id": "fox-stpatrick.achievementUnlocked.second", "mood": "proud", "text": "“{achievement}”! Tell them it was luck. Keeps them off the scent." }
     ],
     "ritualFinished": [
       { "id": "fox-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to hear the fiddles." },
-      { "id": "fox-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my shamrock hat." }
+      { "id": "fox-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my shamrock hat." },
+      { "id": "fox-stpatrick.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual taken care of. You made that look suspiciously painless." },
+      { "id": "fox-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "The ritual can sit this one out. A tidy escape. Any loose ends?" }
     ],
     "goalClosed": [
       { "id": "fox-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the parade." },
-      { "id": "fox-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to hear the fiddles." }
+      { "id": "fox-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to hear the fiddles." },
+      { "id": "fox-stpatrick.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You got all the way to “{goal}”! Even my tail can’t play it cool." },
+      { "id": "fox-stpatrick.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is off your list of goals. Knowing when to go home is half the trick." }
     ],
     "goalCheckedIn": [
-      { "id": "fox-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a slice of soda bread." },
-      { "id": "fox-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the parade." },
-      { "id": "fox-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one shamrock hat, we’ll manage." }
+      { "id": "fox-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Don’t get clever. Same move again." },
+      { "id": "fox-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Sneak in five minutes today." },
+      { "id": "fox-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Change the angle. What’s missing?" },
+      { "id": "fox-stpatrick.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along well. Don’t let a shiny detour spoil it." },
+      { "id": "fox-stpatrick.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Only a little movement on “{goal}”. Trim the next step until it’s easy." },
+      { "id": "fox-stpatrick.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” seems to have jammed. Try a detour. What can you do without it?" }
     ],
     "inboxCleared": [
-      { "id": "fox-stpatrick.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the rainbow now. Nicely done." }
+      { "id": "fox-stpatrick.inboxCleared.main", "mood": "smug", "text": "Inbox clear. And I thought I knew how to make things vanish." },
+      { "id": "fox-stpatrick.inboxCleared.second", "mood": "proud", "text": "That’s the inbox sorted. All of it. I thought you’d hidden the last one." }
     ],
     "projectSwapped": [
-      { "id": "fox-stpatrick.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we hear the fiddles." }
+      { "id": "fox-stpatrick.projectSwapped.main", "mood": "pleased", "text": "A turn for “{project}”. A cunning swap. What’s the opening move?" },
+      { "id": "fox-stpatrick.projectSwapped.second", "mood": "smug", "text": "“{project}” gets a turn at last. Now sneak in one small win." }
     ],
     "taskDropped": [
-      { "id": "fox-stpatrick.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to hear the fiddles." }
+      { "id": "fox-stpatrick.taskDropped.main", "mood": "smug", "text": "“{task}” is off the list. A neat escape. Don’t double back." },
+      { "id": "fox-stpatrick.taskDropped.second", "mood": "pleased", "text": "You finally parted with “{task}”. I’ll hide the trail back to it." }
     ],
     "welcomeBack": [
-      { "id": "fox-stpatrick.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the rainbow. Open Now." }
+      { "id": "fox-stpatrick.welcomeBack.main", "mood": "pleased", "text": "There you are! Luck? I left a trail of shiny pennies all the way to Now." },
+      { "id": "fox-stpatrick.welcomeBack.second", "mood": "pleased", "text": "You’re here again! Start with one easy win. Our little secret." }
     ],
     "weekRecap": [
-      { "id": "fox-stpatrick.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the rainbow." },
-      { "id": "fox-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a slice of soda bread." }
+      { "id": "fox-stpatrick.weekRecap.main", "mood": "pleased", "text": "Last week: {done} done. I bet you know a shortcut now." },
+      { "id": "fox-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a slice of soda bread." },
+      { "id": "fox-stpatrick.weekRecap.second", "mood": "smug", "text": "Last week had its own pace. What would you do the easy way this time?" }
     ]
   }
 }

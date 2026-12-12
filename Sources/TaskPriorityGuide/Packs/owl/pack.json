@@ -7,27 +7,34 @@
   "lines": {
     "overdue": [
       { "id": "owl.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Overdue: “{task}”. Your fine is five minutes spent starting it. Pay here." },
-      { "id": "owl.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You missed “{appointment}” on {day}. Book a new slot. I’ll waive the fine." }
+      { "id": "owl.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is filed under Missed. Done or Drop? No late fee this time." },
+      { "id": "owl.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. No lecture. Just show me where you left off." },
+      { "id": "owl.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Kindly close the entry in Missed. No fine for honesty." }
     ],
     "headsUp": [
       { "id": "owl.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Bookmark your place before you go." },
       { "id": "owl.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. You left yourself this note. Excellent source. Follow it." },
-      { "id": "owl.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Send a polite inquiry. One sentence will do." }
+      { "id": "owl.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Send a polite inquiry. One sentence will do." },
+      { "id": "owl.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Close the book. The ending will keep." },
+      { "id": "owl.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "A quiet reminder about “{task}”. Do I need to stamp the date twice?" },
+      { "id": "owl.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Time to enquire about “{waiting}”. Keep the correspondence brief." }
     ],
     "ritualDue": [
       { "id": "owl.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Spare me the whole catalogue. What comes first?" },
       { "id": "owl.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write down your page number, so to speak. Then close up." },
       { "id": "owl.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which project hasn’t left the shelf lately?" },
-      { "id": "owl.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole volume! Show me the bit you’d read again." }
+      { "id": "owl.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole volume! Show me the bit you’d read again." },
+      { "id": "owl.ritualDue.second", "mood": "smug", "text": "Your ritual is due. I’ve kept the reading room quiet for you." }
     ],
     "overLimit": [
       { "id": "owl.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? The limit is {limit}. Put the least urgent on hold." },
       { "id": "owl.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "You’ve checked out {projects} projects. Return one. Others can wait." },
       { "id": "owl.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? A little editing, please. Keep {limit}." },
-      { "id": "owl.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week is full. Cross something out. Lunch stays." }
+      { "id": "owl.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week is full. Cross something out. Lunch stays." },
+      { "id": "owl.overLimit.second", "mood": "worried", "text": "Even libraries have lending limits. Which one can you put back?" }
     ],
     "inboxGrowing": [
-      { "id": "owl.inboxGrowing.pile", "mood": "annoyed", "text": "{count} unsorted items. Even a librarian starts with one. Top of the pile." },
+      { "id": "owl.inboxGrowing.pile", "mood": "annoyed", "text": "Inbox: {count}. Kindly file one before I get the stamp out." },
       { "id": "owl.inboxGrowing.sort", "mood": "smug", "text": "Your inbox needs an index. Oh, fine. Just clarify the oldest item." }
     ],
     "projectStarving": [
@@ -38,30 +45,40 @@
       { "id": "owl.taskCompleted.done", "mood": "smug", "text": "Done. I’ll make a note in the margin. A favorable one." },
       { "id": "owl.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First of the day! Shh. Sorry. Good start." },
       { "id": "owl.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That merits a gold star. Strictly off the record." },
-      { "id": "owl.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Reading for pleasure is permitted." }
+      { "id": "owl.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Reading for pleasure is permitted." },
+      { "id": "owl.taskCompleted.aside", "mood": "pleased", "text": "Closed that volume, did you? I saved you the chair by the window." }
     ],
     "freeGap": [
       { "id": "owl.freeGap.fits", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. I checked twice." },
       { "id": "owl.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long quiet spell. Give “{task}” the good desk by the window." },
-      { "id": "owl.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short loan: {minutes} minutes. Start “{task}” and leave room to stop." }
+      { "id": "owl.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short loan: {minutes} minutes. Start “{task}” and leave room to stop." },
+      { "id": "owl.freeGap.second", "mood": "pleased", "text": "{minutes} min for “{task}”. The quiet desk is yours, if you get to it." }
     ],
     "idle": [
-      { "id": "owl.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of silence. Usually I approve. Need a smaller first step?" },
-      { "id": "owl.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another renewal for “{task}”? Decide if you still need it." }
+      { "id": "owl.idle.idle", "mood": "worried", "when": ["idle"], "text": "Silence for {hours} hours. Normally ideal. If you're stuck, try one paragraph." },
+      { "id": "owl.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another renewal for “{task}”? Decide if you still need it." },
+      { "id": "owl.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Researching? Carry on. Stuck? Try the first sentence in your own words." },
+      { "id": "owl.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” can’t renew itself forever. Do you still want it on loan?" }
     ],
     "endOfDay": [
       { "id": "owl.endOfDay.rest", "mood": "sleepy", "text": "It’s {time}. The library is closed. Off you go, dear." },
       { "id": "owl.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No checkmarks. That page can stay blank. Get some sleep." },
-      { "id": "owl.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. An excellent chapter. Don’t ruin the ending with more work." }
+      { "id": "owl.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. An excellent chapter. Don’t ruin the ending with more work." },
+      { "id": "owl.endOfDay.second", "mood": "sleepy", "text": "The workroom is closed. Take a book home, not the entire desk." }
     ],
     "statsMilestone": [
       { "id": "owl.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in the archive. I may need a bigger shelf." },
-      { "id": "owl.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Such regular attendance. I do notice." },
+      { "id": "owl.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays running. Such regular attendance. I do notice." },
       { "id": "owl.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "New weekly record: {count}. Yes, you may make a little noise." },
-      { "id": "owl.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A daily record. Put the pen down while I applaud." }
+      { "id": "owl.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A daily record. Put the pen down while I applaud." },
+      { "id": "owl.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} entries in the finished column. A collection worth keeping." },
+      { "id": "owl.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} consecutive workdays. Your reading card is a pleasure to stamp." },
+      { "id": "owl.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "A record week, {count}. I moved the old record to the archives." },
+      { "id": "owl.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. A record. I shall waive the noise rule briefly." }
     ],
     "achievementUnlocked": [
-      { "id": "owl.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. I suppose we’ll need a display case." }
+      { "id": "owl.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. I suppose we’ll need a display case." },
+      { "id": "owl.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Quiet, please. That was me cheering. My apologies." }
     ],
     "ritualFinished": [
       { "id": "owl.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "A plan I can actually read. Begin at the top." },
@@ -71,36 +88,48 @@
       { "id": "owl.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Everything in its place. My favorite sight." },
       { "id": "owl.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "No review? Check next week’s dates. I dislike nasty surprises." },
       { "id": "owl.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. I’ve put a ribbon in the best part." },
-      { "id": "owl.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "Skipping a whole year’s review? Name one lesson to keep." }
+      { "id": "owl.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "Skipping a whole year’s review? Name one lesson to keep." },
+      { "id": "owl.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual filed. You may borrow my favourite pencil again." },
+      { "id": "owl.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped the ritual? Leave a bookmark where you need to return." }
     ],
     "goalClosed": [
       { "id": "owl.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. That goes in the rare books room." },
-      { "id": "owl.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Retired “{goal}”. Sensible. Shelf space is precious." }
+      { "id": "owl.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Retired “{goal}”. Sensible. Shelf space is precious." },
+      { "id": "owl.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” complete. I’m recommending this volume to everyone." },
+      { "id": "owl.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” withdrawn. Making room on the shelf takes judgment too." }
     ],
     "goalCheckedIn": [
       { "id": "owl.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. I found no errors. Rather a nice surprise." },
       { "id": "owl.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow going. A paragraph a day still fills a book." },
-      { "id": "owl.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stuck on “{goal}”? Write the question down. Now who could answer it?" }
+      { "id": "owl.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stuck on “{goal}”? Write the question down. Now who could answer it?" },
+      { "id": "owl.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on schedule. I shall put the fine book away." },
+      { "id": "owl.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” taking a while? Mark the tricky passage. We can read it together." },
+      { "id": "owl.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stalled? Bring me the question you can’t answer yet." }
     ],
     "inboxCleared": [
-      { "id": "owl.inboxCleared.empty", "mood": "proud", "text": "From {count} to an empty inbox. Oh, that’s beautiful. Quietly beautiful." }
+      { "id": "owl.inboxCleared.empty", "mood": "proud", "text": "From {count} to an empty inbox. Oh, that’s beautiful. Quietly beautiful." },
+      { "id": "owl.inboxCleared.second", "mood": "proud", "text": "From {count} to an empty tray. Everything in its place. Including my smile." }
     ],
     "projectSwapped": [
-      { "id": "owl.projectSwapped.swap", "mood": "pleased", "text": "“{project}” is back on your desk. Find your bookmark." }
+      { "id": "owl.projectSwapped.swap", "mood": "pleased", "text": "“{project}” is back on your desk. Find your bookmark." },
+      { "id": "owl.projectSwapped.second", "mood": "smug", "text": "Open “{project}” where you left the bookmark. Just one page." }
     ],
     "taskDropped": [
-      { "id": "owl.taskDropped.release", "mood": "smug", "text": "“{task}” withdrawn after {days} days. No late fee. Good call." }
+      { "id": "owl.taskDropped.release", "mood": "smug", "text": "“{task}” withdrawn after {days} days. No late fee. Good call." },
+      { "id": "owl.taskDropped.second", "mood": "pleased", "text": "No more renewals for “{task}”. You’ve made room on the shelf. Wise." }
     ],
     "welcomeBack": [
       { "id": "owl.welcomeBack.back", "mood": "pleased", "text": "{days} days away. Your usual seat is vacant. Start with Now." },
       { "id": "owl.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "You’ve been gone a while. Skim the inbox before you dive in." },
-      { "id": "owl.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Welcome back. A few things slipped past you. Check Missed first." }
+      { "id": "owl.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Welcome back. A few things slipped past you. Check Missed first." },
+      { "id": "owl.welcomeBack.second", "mood": "pleased", "text": "{days} days. Your chair was in demand. I may have put a book on it." }
     ],
     "weekRecap": [
       { "id": "owl.weekRecap.recap", "mood": "smug", "text": "Last week’s tally: {done}. Which one would you underline?" },
       { "id": "owl.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! A record. I used ink for that entry." },
       { "id": "owl.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "From {before} to {done} last week. My compliments. Once." },
-      { "id": "owl.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Turn the page. One little task will do." }
+      { "id": "owl.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Turn the page. One little task will do." },
+      { "id": "owl.weekRecap.second", "mood": "smug", "text": "What belongs in the margin of last week? One note to keep will do." }
     ]
   }
 }

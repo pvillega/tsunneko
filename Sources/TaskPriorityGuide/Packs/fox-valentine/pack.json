@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "fox-valentine.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the rose garden won’t help. Try five minutes." },
-      { "id": "fox-valentine.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the heart clip if you must. Pick a new time." }
+      { "id": "fox-valentine.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late. Skip the grand plan. Open it." },
+      { "id": "fox-valentine.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}”, {day}. Tell the truth. Did it happen?" },
+      { "id": "fox-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Past the deadline on “{task}”. I know a way in. Start in the middle." },
+      { "id": "fox-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "One thing left to settle from {day}. “{appointment}”. Settle it in Missed before the trail goes cold." }
     ],
     "headsUp": [
-      { "id": "fox-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the rose garden. Go." },
-      { "id": "fox-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my heart clip." },
-      { "id": "fox-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting paper hearts." }
+      { "id": "fox-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} soon. {minutes} min. Here’s a trick. Stop early." },
+      { "id": "fox-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "A note from a secret admirer: “{task}”. All right, you wrote it." },
+      { "id": "fox-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Try a friendly nudge. Works wonders." },
+      { "id": "fox-valentine.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Nearly time for “{event}”. {minutes} min to go. Quick, before anyone asks for a favour." },
+      { "id": "fox-valentine.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” is due a nudge. Right on cue. Clever of you to set it." },
+      { "id": "fox-valentine.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Try asking. Disarmingly effective." }
     ],
     "ritualDue": [
-      { "id": "fox-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also smell the roses." },
-      { "id": "fox-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to smell the roses." },
-      { "id": "fox-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the rose garden." },
-      { "id": "fox-valentine.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a chocolate truffle this year?" }
+      { "id": "fox-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Time to plan. What’s the shortest route to a win?" },
+      { "id": "fox-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Let’s shut down. Leave a clue. Future you will feel clever." },
+      { "id": "fox-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "This week’s review awaits. Sniff out one loose end." },
+      { "id": "fox-valentine.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. What would you do again, only smarter?" },
+      { "id": "fox-valentine.ritualDue.second", "mood": "smug", "text": "Time to open that ritual. Shall we get a head start for once?" }
     ],
     "overLimit": [
-      { "id": "fox-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect paper hearts instead. Park one." },
-      { "id": "fox-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the rose garden." },
+      { "id": "fox-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit: {limit}. Tuck one away in Someday." },
+      { "id": "fox-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in one area? Which one would you chase first?" },
       { "id": "fox-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can smell the roses." },
-      { "id": "fox-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the date." }
+      { "id": "fox-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Tight week. Leave an escape route. Move a task." },
+      { "id": "fox-valentine.overLimit.second", "mood": "worried", "text": "This is getting rather full. My favourite shortcut here is a polite no." }
     ],
     "inboxGrowing": [
-      { "id": "fox-valentine.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing paper hearts in there too? Sort three." }
+      { "id": "fox-valentine.inboxGrowing.main", "mood": "annoyed", "text": "{count} waiting in there. Clever hiding spot. Open one." },
+      { "id": "fox-valentine.inboxGrowing.second", "mood": "smug", "text": "The inbox wants your attention. Pick the one you can dismiss fastest." }
     ],
     "projectStarving": [
-      { "id": "fox-valentine.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the rose garden. “{project}”. Give it one task." }
+      { "id": "fox-valentine.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn. Sneak it to the front." },
+      { "id": "fox-valentine.projectStarving.second", "mood": "worried", "text": "Who’s looking after “{project}”? Leave a fresh track. One task." }
     ],
     "taskCompleted": [
       { "id": "fox-valentine.taskCompleted.main", "mood": "pleased", "text": "Done. A secret admirer left a note. Lots of foxes write like that." },
-      { "id": "fox-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my heart clip, but you’d think I was impressed." },
-      { "id": "fox-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to smell the roses. Quick, before anyone notices." }
+      { "id": "fox-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Someone drew a heart around the tally. Must be a fan." },
+      { "id": "fox-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to smell the roses. Quick, before anyone notices." },
+      { "id": "fox-valentine.taskCompleted.aside", "mood": "pleased", "text": "Done. That heart by your name is a perfectly ordinary fox track." }
     ],
     "freeGap": [
-      { "id": "fox-valentine.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a chocolate truffle you can." }
+      { "id": "fox-valentine.freeGap.main", "mood": "smug", "text": "Time for “{task}”. {minutes} min. Slip in while the coast is clear." },
+      { "id": "fox-valentine.freeGap.second", "mood": "pleased", "text": "How about “{task}” for this {minutes} min gap? A neat fit, even by my standards." }
     ],
     "idle": [
-      { "id": "fox-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the date? Try one tiny task first." },
-      { "id": "fox-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the rose garden. Do it or drop it." }
+      { "id": "fox-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Lost the trail? Back up one step." },
+      { "id": "fox-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Still putting off “{task}”? Outfox it. What’s the easy way in?" },
+      { "id": "fox-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "You haven’t marked anything done in a while. If you’re plotting, I won’t interrupt." },
+      { "id": "fox-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has seen that snooze button before. Try sneaking in through the easy bit." }
     ],
     "endOfDay": [
       { "id": "fox-valentine.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a chocolate truffle there for you." },
-      { "id": "fox-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s smell the roses and start fresh tomorrow." }
+      { "id": "fox-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A day without ticks. My advice? Steal the evening back." },
+      { "id": "fox-valentine.endOfDay.second", "mood": "sleepy", "text": "Time to put the list away. Slip out with me. I know a way past the rose garden." }
     ],
     "statsMilestone": [
       { "id": "fox-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the rose garden. Nice work." },
-      { "id": "fox-valentine.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My heart clip and I salute you." },
+      { "id": "fox-valentine.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays running. My tail’s giving me away, isn’t it?" },
       { "id": "fox-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go smell the roses." },
-      { "id": "fox-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a chocolate truffle." }
+      { "id": "fox-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a chocolate truffle." },
+      { "id": "fox-valentine.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks down so far! I couldn’t have faked a haul like that." },
+      { "id": "fox-valentine.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row with a tick. So much for a lucky fluke." },
+      { "id": "fox-valentine.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} beats your best week! My tail gave away how pleased I am." },
+      { "id": "fox-valentine.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today tops every other day. I’m quietly taking notes on your method." }
     ],
     "achievementUnlocked": [
-      { "id": "fox-valentine.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my heart clip. Yours, I mean." }
+      { "id": "fox-valentine.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I signed the card with a paw print. Could’ve been anyone." },
+      { "id": "fox-valentine.achievementUnlocked.second", "mood": "proud", "text": "“{achievement}”! That heart next to your name? A very unfortunate ink spill." }
     ],
     "ritualFinished": [
-      { "id": "fox-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to smell the roses." },
-      { "id": "fox-valentine.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my heart clip." }
+      { "id": "fox-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Don’t look now, I’m impressed." },
+      { "id": "fox-valentine.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipping this one? Fine. Keep an eye on your next move." },
+      { "id": "fox-valentine.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Another ritual put to bed. And here I was planning a rescue." },
+      { "id": "fox-valentine.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You gave the ritual a miss. I won’t tell. Check what can’t wait." }
     ],
     "goalClosed": [
       { "id": "fox-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the date." },
-      { "id": "fox-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to smell the roses." }
+      { "id": "fox-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to smell the roses." },
+      { "id": "fox-valentine.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is across the finish line! Even my tail can’t play it cool." },
+      { "id": "fox-valentine.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You called time on “{goal}”. Knowing when to go home is half the trick." }
     ],
     "goalCheckedIn": [
       { "id": "fox-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a chocolate truffle." },
-      { "id": "fox-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the date." },
-      { "id": "fox-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one heart clip, we’ll manage." }
+      { "id": "fox-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. A small move beats a grand scheme." },
+      { "id": "fox-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Who knows a way around it?" },
+      { "id": "fox-valentine.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where it should be. Stick to the trick that’s working." },
+      { "id": "fox-valentine.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. Trim the next step until it’s easy." },
+      { "id": "fox-valentine.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No movement on “{goal}”. Any chance of slipping round the side?" }
     ],
     "inboxCleared": [
-      { "id": "fox-valentine.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the rose garden now. Nicely done." }
+      { "id": "fox-valentine.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the rose garden now. Nicely done." },
+      { "id": "fox-valentine.inboxCleared.second", "mood": "proud", "text": "{count} in the inbox once. Zero now. I know an exit. Quick, while it’s empty." }
     ],
     "projectSwapped": [
-      { "id": "fox-valentine.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we smell the roses." }
+      { "id": "fox-valentine.projectSwapped.main", "mood": "pleased", "text": "A turn for “{project}”. Follow that trail for ten minutes." },
+      { "id": "fox-valentine.projectSwapped.second", "mood": "smug", "text": "Back to business with “{project}”. What’s your opening gambit?" }
     ],
     "taskDropped": [
-      { "id": "fox-valentine.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to smell the roses." }
+      { "id": "fox-valentine.taskDropped.main", "mood": "smug", "text": "You dropped “{task}”. A neat escape. Don’t double back." },
+      { "id": "fox-valentine.taskDropped.second", "mood": "pleased", "text": "That’s {days} days of “{task}” behind you. I won’t go sniffing around for it." }
     ],
     "welcomeBack": [
-      { "id": "fox-valentine.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the rose garden. Open Now." }
+      { "id": "fox-valentine.welcomeBack.main", "mood": "pleased", "text": "{days} days. Nobody sent a card? Check under my tail. How did that get there?" },
+      { "id": "fox-valentine.welcomeBack.second", "mood": "pleased", "text": "Well, look who’s back. Start with one easy win. Our little secret." }
     ],
     "weekRecap": [
-      { "id": "fox-valentine.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the rose garden." },
-      { "id": "fox-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a chocolate truffle." }
+      { "id": "fox-valentine.weekRecap.main", "mood": "pleased", "text": "Last week: {done} done. Steal one good idea from yourself." },
+      { "id": "fox-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week went by quietly. Fresh tracks. Start with one." },
+      { "id": "fox-valentine.weekRecap.second", "mood": "smug", "text": "A new week already. Which shortcut is worth trying this week?" }
     ]
   }
 }

@@ -7,27 +7,34 @@
   "lines": {
     "overdue": [
       { "id": "ladybug.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Spotted a late one. “{task}”, due {when}. Give it five minutes now." },
-      { "id": "ladybug.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You missed “{appointment}”. Find a blank spot for it in Missed." }
+      { "id": "ladybug.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Spotted “{appointment}” in Missed. Done or Drop? One little detail to settle." },
+      { "id": "ladybug.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I spotted a date we passed. {when}, for “{task}”. What’s left?" },
+      { "id": "ladybug.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I kept a place for “{appointment}” on {day}. If you went, mark it Done in Missed." }
     ],
     "headsUp": [
       { "id": "ladybug.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. One last check. Got what you need?" },
       { "id": "ladybug.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. See? Right where you said it would be. Start there." },
-      { "id": "ladybug.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting for “{waiting}”? A little nudge, please. Little." }
+      { "id": "ladybug.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting for “{waiting}”? A little nudge, please. Little." },
+      { "id": "ladybug.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min for the changeover to “{event}”. Check your little odds and ends." },
+      { "id": "ladybug.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "See that dot by “{task}”? Oh, fine. It’s me reminding you." },
+      { "id": "ladybug.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "One little question about “{waiting}” could settle it. Ask." }
     ],
     "ritualDue": [
       { "id": "ladybug.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Mark the one thing you’d hate to miss." },
       { "id": "ladybug.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Dot the last i. The rest can wait." },
       { "id": "ladybug.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s spot the one thing that slipped through." },
-      { "id": "ladybug.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Pick the bright spots first. Yes, I have a list." }
+      { "id": "ladybug.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Pick the bright spots first. Yes, I have a list." },
+      { "id": "ladybug.ritualDue.second", "mood": "smug", "text": "A ritual is due. Yes, I notice even tiny banners. Open it." }
     ],
     "overLimit": [
       { "id": "ladybug.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? Circle {limit}. Make the circles count." },
       { "id": "ladybug.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. A spot too many. Which one can wait?" },
       { "id": "ladybug.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? I count {limit} places. Trim the list." },
-      { "id": "ladybug.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "I can’t spot a break in that week. Make one. I’ll check again." }
+      { "id": "ladybug.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "I can’t spot a break in that week. Make one. I’ll check again." },
+      { "id": "ladybug.overLimit.second", "mood": "worried", "text": "I can’t spot a single good reason to squeeze in more. What can wait?" }
     ],
     "inboxGrowing": [
-      { "id": "ladybug.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox. Tiny detail: you have to sort them too." },
+      { "id": "ladybug.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox. A tiny flaw in the collection: it needs sorting. Pick one." },
       { "id": "ladybug.inboxGrowing.sort", "mood": "smug", "text": "Here’s a game. Spot the oldest inbox item. Now clarify it." }
     ],
     "projectStarving": [
@@ -38,30 +45,40 @@
       { "id": "ladybug.taskCompleted.done", "mood": "smug", "text": "Another little tick. I saw it. Of course I saw it." },
       { "id": "ladybug.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First mark of the day. I put a dot beside it. A red one." },
       { "id": "ladybug.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! No, I haven’t been counting. Well, maybe." },
-      { "id": "ladybug.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is spotless. Don’t touch a thing." }
+      { "id": "ladybug.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is spotless. Don’t touch a thing." },
+      { "id": "ladybug.taskCompleted.aside", "mood": "pleased", "text": "Tick! I put a dot beside it. No, you can't see my tally." }
     ],
     "freeGap": [
       { "id": "ladybug.freeGap.fits", "mood": "smug", "text": "I found a spot for “{task}”. {minutes} minutes. You’re welcome." },
       { "id": "ladybug.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A lovely blank stretch. Save it for “{task}”." },
-      { "id": "ladybug.freeGap.short", "mood": "smug", "when": ["short"], "text": "A small spot for “{task}”. Mind the clock." }
+      { "id": "ladybug.freeGap.short", "mood": "smug", "when": ["short"], "text": "A small spot for “{task}”. Mind the clock." },
+      { "id": "ladybug.freeGap.second", "mood": "pleased", "text": "I spotted a gap. {minutes} min to try “{task}”. No, that isn’t an invitation to add three more." }
     ],
     "idle": [
-      { "id": "ladybug.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours and no new ticks. Find one tiny thing to finish." },
-      { "id": "ladybug.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. You know I notice. Split it up?" }
+      { "id": "ladybug.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a tick. Is there one small bit you could finish?" },
+      { "id": "ladybug.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. You know I notice. Split it up?" },
+      { "id": "ladybug.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "If you’ve lost your place, look for the smallest bit you recognise." },
+      { "id": "ladybug.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another snooze for “{task}”. What’s the detail that keeps tripping you up?" }
     ],
     "endOfDay": [
       { "id": "ladybug.endOfDay.rest", "mood": "sleepy", "text": "It’s {time}. Pencils down. Yes, even the red one." },
       { "id": "ladybug.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. I’m leaving the page clean for tomorrow." },
-      { "id": "ladybug.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. I checked every one. Lovely. Go rest." }
+      { "id": "ladybug.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. I checked every one. Lovely. Go rest." },
+      { "id": "ladybug.endOfDay.second", "mood": "sleepy", "text": "That’s the end of work. I’m putting a very firm little dot here." }
     ],
     "statsMilestone": [
       { "id": "ladybug.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks! More than I have spots. By quite a bit." },
-      { "id": "ladybug.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days without a gap. Look at that neat row!" },
+      { "id": "ladybug.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without a gap. Look at that neat row!" },
       { "id": "ladybug.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Record. I put two dots by it." },
-      { "id": "ladybug.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "Best day yet, {count}. No need to add another mark." }
+      { "id": "ladybug.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "Best day yet, {count}. No need to add another mark." },
+      { "id": "ladybug.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} in all! Good thing I keep a second tally under my wing." },
+      { "id": "ladybug.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} straight workdays. The dots line up beautifully." },
+      { "id": "ladybug.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "New best week, {count}. I checked for counting errors. None, of course." },
+      { "id": "ladybug.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A daily record deserves a double underline." }
     ],
     "achievementUnlocked": [
-      { "id": "ladybug.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. Perfect spot for a little red seal." }
+      { "id": "ladybug.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. Perfect spot for a little red seal." },
+      { "id": "ladybug.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}” earned. I may have drawn a very small star beside your name." }
     ],
     "ritualFinished": [
       { "id": "ladybug.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan checked. I can’t find a single excuse to delay starting." },
@@ -71,36 +88,48 @@
       { "id": "ladybug.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. You noticed things I missed. How annoying. Well done." },
       { "id": "ladybug.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "Skipped the review? Scan for dates in small print, at least." },
       { "id": "ladybug.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. My secret tally looks rather good." },
-      { "id": "ladybug.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "No annual review? Name a bright spot. I’ll take one." }
+      { "id": "ladybug.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "No annual review? Name a bright spot. I’ll take one." },
+      { "id": "ladybug.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. One neat little tick. I approve." },
+      { "id": "ladybug.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped? I’ll leave a tiny blank for it. You needn’t fill it in." }
     ],
     "goalClosed": [
       { "id": "ladybug.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Biggest checkmark I’ve ever drawn." },
-      { "id": "ladybug.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Crossed out “{goal}”. A clean line. Good decision." }
+      { "id": "ladybug.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Crossed out “{goal}”. A clean line. Good decision." },
+      { "id": "ladybug.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I’m putting my best red dot on that one." },
+      { "id": "ladybug.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the page. A difficult little decision. Nicely done." }
     ],
     "goalCheckedIn": [
       { "id": "ladybug.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” looks right on track. Yes, I checked the details." },
       { "id": "ladybug.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is inching along. Mark a smaller target for this week." },
-      { "id": "ladybug.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Point to the exact snag. Start there." }
+      { "id": "ladybug.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Point to the exact snag. Start there." },
+      { "id": "ladybug.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” lines up nicely. I can’t find a fault. I tried." },
+      { "id": "ladybug.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” moving slowly? Mark the next tiny step so you can see it." },
+      { "id": "ladybug.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” snagged somewhere. Circle the part that needs help." }
     ],
     "inboxCleared": [
-      { "id": "ladybug.inboxCleared.empty", "mood": "proud", "text": "{count} items gone. Spotless inbox. I could stare at it all day." }
+      { "id": "ladybug.inboxCleared.empty", "mood": "proud", "text": "{count} items gone. Spotless inbox. I could stare at it all day." },
+      { "id": "ladybug.inboxCleared.second", "mood": "proud", "text": "I looked for a stray inbox item. Nothing. You got the last one too!" }
     ],
     "projectSwapped": [
-      { "id": "ladybug.projectSwapped.swap", "mood": "pleased", "text": "“{project}” back in focus. Let’s spot the next step." }
+      { "id": "ladybug.projectSwapped.swap", "mood": "pleased", "text": "“{project}” back in focus. Let’s spot the next step." },
+      { "id": "ladybug.projectSwapped.second", "mood": "smug", "text": "My eye’s on “{project}”. Yours too, for one little task?" }
     ],
     "taskDropped": [
-      { "id": "ladybug.taskDropped.release", "mood": "smug", "text": "“{task}” sat there {days} days. Glad to see that spot clear." }
+      { "id": "ladybug.taskDropped.release", "mood": "smug", "text": "“{task}” sat there {days} days. Glad to see that spot clear." },
+      { "id": "ladybug.taskDropped.second", "mood": "pleased", "text": "“{task}” dropped. Nice clean margin where that used to be." }
     ],
     "welcomeBack": [
       { "id": "ladybug.welcomeBack.back", "mood": "pleased", "text": "{days} days away. I noticed a little gap. Welcome back to Now." },
       { "id": "ladybug.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "It’s been a while. Scan your list for one familiar face." },
-      { "id": "ladybug.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "There you are. A few red flags to check. Take them singly." }
+      { "id": "ladybug.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "There you are. A few red flags to check. Take them singly." },
+      { "id": "ladybug.welcomeBack.second", "mood": "pleased", "text": "Oh! There you are. I counted {days} days. You can check the dots if you like." }
     ],
     "weekRecap": [
       { "id": "ladybug.weekRecap.recap", "mood": "smug", "text": "{done} last week. Pick one tiny win you nearly forgot." },
       { "id": "ladybug.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! I had to redraw the top of my chart." },
       { "id": "ladybug.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "Last week went from {before} to {done}. Yes, I noticed." },
-      { "id": "ladybug.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. One dot starts a whole new row." }
+      { "id": "ladybug.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. One dot starts a whole new row." },
+      { "id": "ladybug.weekRecap.second", "mood": "smug", "text": "Look closely at last week. Spot anything you’d like to change?" }
     ]
   }
 }

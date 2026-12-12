@@ -7,86 +7,118 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-eid.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Tell them when you can do it. I'll wait." },
-      { "id": "tsunneko-eid.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went ahead without you. Open Missed and rebook." }
+      { "id": "tsunneko-eid.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” is still in Missed. Done or Drop? Then come sit by me." },
+      { "id": "tsunneko-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. Give it five minutes. Your seat will still be here." },
+      { "id": "tsunneko-eid.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Look in Missed. No need to send me a long explanation." }
     ],
     "headsUp": [
       { "id": "tsunneko-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until {event}. Go on, I'll keep your seat." },
       { "id": "tsunneko-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There's your cue. Shoo. You've got this." },
-      { "id": "tsunneko-eid.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Ask about “{waiting}”. Start with a hello. I know you know how." }
+      { "id": "tsunneko-eid.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Ask about “{waiting}”. Start with a hello. I know you know how." },
+      { "id": "tsunneko-eid.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Finish your sip and gather your things." },
+      { "id": "tsunneko-eid.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now. You're the one who picked the time. I'll save the tea." },
+      { "id": "tsunneko-eid.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "A friendly hello about “{waiting}”. Start there, not with an apology." }
     ],
     "ritualDue": [
       { "id": "tsunneko-eid.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today around the people you want to see. Work gets what's left." },
       { "id": "tsunneko-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. Write your next step, then come sit with us." },
       { "id": "tsunneko-eid.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Find the promises you made and leave room to keep them." },
-      { "id": "tsunneko-eid.ritualDue.annualReview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Who made this year easier? Write that down first." }
+      { "id": "tsunneko-eid.ritualDue.annualReview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Who made this year easier? Write that down first." },
+      { "id": "tsunneko-eid.ritualDue.second", "mood": "smug", "text": "There's a ritual waiting. Open it while I make room at the table." }
     ],
     "overLimit": [
       { "id": "tsunneko-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. You said {limit}. Which one can wait until after the visits?" },
       { "id": "tsunneko-eid.overLimit.goals", "mood": "smug", "when": ["goals"], "text": "{area} has {goals} goals. The limit is {limit}. Save one for later." },
       { "id": "tsunneko-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks, limit {limit}. Make room for Eid. Tomorrow can take one." },
-      { "id": "tsunneko-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Overbooked again. Protect an hour for yourself. Yes, you too." }
+      { "id": "tsunneko-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week's packed. Save an hour for yourself. Yes, you too." },
+      { "id": "tsunneko-eid.overLimit.goals-plain", "mood": "worried", "when": ["goals"], "text": "{goals} goals around one table? Make room for {limit}. The others can wait." },
+      { "id": "tsunneko-eid.overLimit.second", "mood": "worried", "text": "Too many promises leave no time for company. Keep a little time for yourself." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-eid.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Open one. A reply might take less time than a sigh." }
+      { "id": "tsunneko-eid.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Start with one. A reply can be shorter than a sigh." },
+      { "id": "tsunneko-eid.inboxGrowing.second", "mood": "smug", "text": "Inbox full of things to answer? Just take the first one. I'll wait." }
     ],
     "projectStarving": [
-      { "id": "tsunneko-eid.projectStarving.main", "mood": "worried", "text": "“{project}” hasn't had a visit in a while. Pick one small task for it." }
+      { "id": "tsunneko-eid.projectStarving.main", "mood": "worried", "text": "“{project}” hasn't had a visit in a while. Pick one small task for it." },
+      { "id": "tsunneko-eid.projectStarving.second", "mood": "worried", "text": "“{project}” could use a visit. Ten minutes, then you're coming back here." }
     ],
     "taskCompleted": [
       { "id": "tsunneko-eid.taskCompleted.main", "mood": "pleased", "text": "Done. I saved you a date. The sweet kind, obviously." },
       { "id": "tsunneko-eid.taskCompleted.firstOfDay", "mood": "smug", "when": ["firstOfDay"], "text": "First task down. That deserves the first biscuit. Half of it." },
       { "id": "tsunneko-eid.taskCompleted.clear", "mood": "proud", "when": ["clear"], "text": "Now is empty. Eid Mubarak! Go see the people you've missed." },
-      { "id": "tsunneko-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done! Fine. I'll tell everyone at the table." }
+      { "id": "tsunneko-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done! Fine. I'll tell everyone at the table." },
+      { "id": "tsunneko-eid.taskCompleted.aside", "mood": "pleased", "text": "Finished. There just happens to be tea for two. Come before it cools." }
     ],
     "freeGap": [
-      { "id": "tsunneko-eid.freeGap.main", "mood": "smug", "text": "{minutes} min to spare. Try “{task}” and leave a little breathing room." }
+      { "id": "tsunneko-eid.freeGap.main", "mood": "smug", "text": "{minutes} min to spare. Try “{task}” and leave a little breathing room." },
+      { "id": "tsunneko-eid.freeGap.second", "mood": "pleased", "text": "{minutes} min available. Try “{task}”, then come tell me how it went." }
     ],
     "idle": [
-      { "id": "tsunneko-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Still here? Get some water. Then do one tiny thing." },
-      { "id": "tsunneko-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You put off “{task}” again. Give it a time you can actually keep." }
+      { "id": "tsunneko-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Still here? Step away for some water. I'll keep your seat." },
+      { "id": "tsunneko-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You put off “{task}” again. Give it a time you can actually keep." },
+      { "id": "tsunneko-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Still at your desk? Come away for a minute. I poured too much tea." },
+      { "id": "tsunneko-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting put off. Would it be easier with company?" }
     ],
     "endOfDay": [
       { "id": "tsunneko-eid.endOfDay.main", "mood": "sleepy", "text": "{time} already. Leave the list here. I saved you a cushion." },
-      { "id": "tsunneko-eid.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked off? You're welcome at the table anyway. Come on." }
+      { "id": "tsunneko-eid.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked off? You're welcome at the table anyway. Come on." },
+      { "id": "tsunneko-eid.endOfDay.second", "mood": "sleepy", "text": "You've stayed at work long enough. Look, there's a space beside me. Odd." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks altogether. I'll need a bigger box of sweets." },
-      { "id": "tsunneko-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. You keep showing up. I noticed." },
+      { "id": "tsunneko-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. You keep showing up. I noticed." },
       { "id": "tsunneko-eid.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "A weekly record, {count}! Now take the best seat. I insist." },
-      { "id": "tsunneko-eid.statsMilestone.dayRecord", "mood": "worried", "when": ["dayRecord"], "text": "{count} today! A record. Don't make that tomorrow's plan." }
+      { "id": "tsunneko-eid.statsMilestone.dayRecord", "mood": "worried", "when": ["dayRecord"], "text": "{count} today! A record. Don't make that tomorrow's plan." },
+      { "id": "tsunneko-eid.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done in all. I might have mentioned it over tea. Twice." },
+      { "id": "tsunneko-eid.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} straight workdays. You show up for everyone. Save a visit for yourself." },
+      { "id": "tsunneko-eid.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record, {count}! I'd like to make a small announcement at dinner." },
+      { "id": "tsunneko-eid.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Your best yet. Now come spend some time with us." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-eid.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! Well earned. I suppose a little fuss is in order." }
+      { "id": "tsunneko-eid.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! Well earned. I suppose a little fuss is in order." },
+      { "id": "tsunneko-eid.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! Too late to be modest. I've told the whole table." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done. See how much nicer it is to know what's next?" },
-      { "id": "tsunneko-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "You skipped it. Fine. Check tomorrow's first commitment before you go." }
+      { "id": "tsunneko-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "You skipped it. Fine. Check tomorrow's first commitment before you go." },
+      { "id": "tsunneko-eid.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. Good. One less thing between us and a proper visit." },
+      { "id": "tsunneko-eid.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Save one thought for later. We're not keeping score." }
     ],
     "goalClosed": [
       { "id": "tsunneko-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You did it! “{goal}” deserves a whole tray of sweets." },
-      { "id": "tsunneko-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is off the list. Keep that time for yourself for once." }
+      { "id": "tsunneko-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is off the list. Keep that time for yourself for once." },
+      { "id": "tsunneko-eid.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! I saved the best sweet. I'd rather you didn't ask how long I've had it ready." },
+      { "id": "tsunneko-eid.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Now keep that time for someone you miss." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-eid.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” looks good. Keep the pace. No need to rush ahead." },
       { "id": "tsunneko-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Make the next visit a short one." },
-      { "id": "tsunneko-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could help? Ask them today." }
+      { "id": "tsunneko-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could help? Ask them today." },
+      { "id": "tsunneko-eid.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. I hope that means you'll join us for tea." },
+      { "id": "tsunneko-eid.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "A little time for “{goal}” today? Even a short visit counts." },
+      { "id": "tsunneko-eid.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Who would you sit down with to talk it through?" }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-eid.inboxCleared.main", "mood": "proud", "text": "Empty inbox. I suppose we can open the sweet box now." }
+      { "id": "tsunneko-eid.inboxCleared.main", "mood": "proud", "text": "Empty inbox. I suppose we can open the sweet box now." },
+      { "id": "tsunneko-eid.inboxCleared.second", "mood": "proud", "text": "An empty inbox! Come on, bring those empty hands to the table." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-eid.projectSwapped.main", "mood": "smug", "text": "“{project}” gets a seat. Give it one thing to do." }
+      { "id": "tsunneko-eid.projectSwapped.main", "mood": "smug", "text": "“{project}” gets a seat. Give it one thing to do." },
+      { "id": "tsunneko-eid.projectSwapped.second", "mood": "smug", "text": "“{project}” comes first for a bit. You don't have to give it the whole day." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-eid.taskDropped.main", "mood": "pleased", "text": "You let “{task}” go. Now leave that space free." }
+      { "id": "tsunneko-eid.taskDropped.main", "mood": "pleased", "text": "You let “{task}” go. Now leave that space free." },
+      { "id": "tsunneko-eid.taskDropped.second", "mood": "pleased", "text": "“{task}” has left the table. No need to invite it back out of politeness." }
     ],
     "welcomeBack": [
-      { "id": "tsunneko-eid.welcomeBack.main", "mood": "smug", "text": "There you are. Sit by me and start with Now. Just one task." }
+      { "id": "tsunneko-eid.welcomeBack.main", "mood": "smug", "text": "There you are. Sit by me and start with Now. Just one task." },
+      { "id": "tsunneko-eid.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days. I'm glad. There, I said it. Sit down." }
     ],
     "weekRecap": [
       { "id": "tsunneko-eid.weekRecap.main", "mood": "pleased", "text": "New week. Leave a spot for someone you miss. Yes, that counts." },
       { "id": "tsunneko-eid.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! A record worth sharing over tea." },
-      { "id": "tsunneko-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "It was a quiet week. Ease back in. I'll shoo the rest away." }
+      { "id": "tsunneko-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "It was a quiet week. Ease back in. I'll shoo the rest away." },
+      { "id": "tsunneko-eid.weekRecap.second", "mood": "smug", "text": "Who did you wish you'd had more time for last week?" }
     ]
   }
 }

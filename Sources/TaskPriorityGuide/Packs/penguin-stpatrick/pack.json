@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "penguin-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my shamrock hat I can read a clock. Please reschedule." },
-      { "id": "penguin-stpatrick.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the parade." }
+      { "id": "penguin-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Past due: “{task}”. May I suggest a prompt start?" },
+      { "id": "penguin-stpatrick.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "About “{appointment}” on {day}… Done or Drop, if you please." },
+      { "id": "penguin-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” didn’t quite make it by {when}. A little attention now, if I may." },
+      { "id": "penguin-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "What happened with “{appointment}” on {day}? A moment to update Missed, please." }
     ],
     "headsUp": [
-      { "id": "penguin-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the shamrocks to me. Off you go." },
+      { "id": "penguin-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to wrap up for {event}. Do allow a margin." },
       { "id": "penguin-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my shamrock hat as well?" },
-      { "id": "penguin-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the parade." }
+      { "id": "penguin-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Follow-up time: “{waiting}”. May I suggest a brief note?" },
+      { "id": "penguin-stpatrick.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Only {minutes} min before you break for “{event}”. A timely pause would be most welcome." },
+      { "id": "penguin-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "This is your signal for “{task}”. As requested, to the minute." },
+      { "id": "penguin-stpatrick.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still no word on “{waiting}”? A courteous enquiry never hurts." }
     ],
     "ritualDue": [
-      { "id": "penguin-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to hear the fiddles." },
-      { "id": "penguin-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a slice of soda bread, if you please." },
-      { "id": "penguin-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the parade." },
-      { "id": "penguin-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the parade can wait. What deserves another year?" }
+      { "id": "penguin-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Before the day fills up… A little margin, if you please." },
+      { "id": "penguin-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Your final duty is to leave a note." },
+      { "id": "penguin-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Your week needs a look. Any promises awaiting your attention?" },
+      { "id": "penguin-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "A year to look back on. What would you care to carry forward?" },
+      { "id": "penguin-stpatrick.ritualDue.second", "mood": "smug", "text": "There’s a ritual due. May I have a moment of your time?" }
     ],
     "overLimit": [
       { "id": "penguin-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the parade." },
-      { "id": "penguin-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my shamrock hat has more room. Trim the list." },
+      { "id": "penguin-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Limit: {limit}. Kindly shorten the list." },
       { "id": "penguin-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the parade. Please keep to {limit}." },
-      { "id": "penguin-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to hear the fiddles. Kindly move a commitment." }
+      { "id": "penguin-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Look at those hours. Kindly move one engagement." },
+      { "id": "penguin-stpatrick.overLimit.second", "mood": "worried", "text": "What if something takes longer than you think? I must insist on a lighter load." }
     ],
     "inboxGrowing": [
-      { "id": "penguin-stpatrick.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my shamrock hat for this? Clarify the oldest, please." }
+      { "id": "penguin-stpatrick.inboxGrowing.main", "mood": "annoyed", "text": "{count} waiting in there. The oldest merits your attention." },
+      { "id": "penguin-stpatrick.inboxGrowing.second", "mood": "smug", "text": "Inbox count: {count}. Shall we deal with one item promptly?" }
     ],
     "projectStarving": [
-      { "id": "penguin-stpatrick.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we hear the fiddles, please." }
+      { "id": "penguin-stpatrick.projectStarving.main", "mood": "worried", "text": "“{project}” is falling behind. One action, if you please." },
+      { "id": "penguin-stpatrick.projectStarving.second", "mood": "worried", "text": "“{project}” hasn’t had much of a turn. Could we give it a moment alone?" }
     ],
     "taskCompleted": [
       { "id": "penguin-stpatrick.taskCompleted.main", "mood": "pleased", "text": "Complete. I attribute this to diligence. The shamrock may keep its post." },
-      { "id": "penguin-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my shamrock hat to you. Just this once." },
-      { "id": "penguin-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the rainbow. I shall stand guard." }
+      { "id": "penguin-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already? I shall permit myself a small cheer." },
+      { "id": "penguin-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the rainbow. I shall stand guard." },
+      { "id": "penguin-stpatrick.taskCompleted.aside", "mood": "pleased", "text": "Finished. I shall credit the clover with looking smart. You did the rest." }
     ],
     "freeGap": [
-      { "id": "penguin-stpatrick.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a slice of soda bread ready afterwards." }
+      { "id": "penguin-stpatrick.freeGap.main", "mood": "smug", "text": "A gap for “{task}”: {minutes} min. I have checked the figures." },
+      { "id": "penguin-stpatrick.freeGap.second", "mood": "pleased", "text": "{minutes} min open for “{task}”. I shall see that nobody interrupts." }
     ],
     "idle": [
-      { "id": "penguin-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can hear the fiddles." },
-      { "id": "penguin-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we hear the fiddles." }
+      { "id": "penguin-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a tick. A brief stretch, perhaps?" },
+      { "id": "penguin-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? Kindly decide if it’s still necessary." },
+      { "id": "penguin-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "A long spell without a checkmark. A brief interval for tea, perhaps?" },
+      { "id": "penguin-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has seen that snooze button before. Shall we reconsider the size of the job?" }
     ],
     "endOfDay": [
       { "id": "penguin-stpatrick.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The shamrock hat is coming off. Your working day is over." },
-      { "id": "penguin-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a slice of soda bread?" }
+      { "id": "penguin-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a slice of soda bread?" },
+      { "id": "penguin-stpatrick.endOfDay.second", "mood": "sleepy", "text": "That’s work over. I’ve reserved the best view of the parade for you." }
     ],
     "statsMilestone": [
       { "id": "penguin-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a slice of soda bread." },
-      { "id": "penguin-stpatrick.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the parade I shall mention it." },
+      { "id": "penguin-stpatrick.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. Punctuality merits a bow." },
       { "id": "penguin-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my shamrock hat in salute." },
-      { "id": "penguin-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go hear the fiddles." }
+      { "id": "penguin-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go hear the fiddles." },
+      { "id": "penguin-stpatrick.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks down so far! Quite a distinguished record." },
+      { "id": "penguin-stpatrick.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "You kept it up for {days} workdays. Punctual as ever. A rare pleasure." },
+      { "id": "penguin-stpatrick.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! That’s a first. A distinction worthy of a toast." },
+      { "id": "penguin-stpatrick.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! That’s one for the record book. I shall turn away any requests for more." }
     ],
     "achievementUnlocked": [
-      { "id": "penguin-stpatrick.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the rainbow. Entirely routine." }
+      { "id": "penguin-stpatrick.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the rainbow. Entirely routine." },
+      { "id": "penguin-stpatrick.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I salute your skill. The clover may take a supporting role." }
     ],
     "ritualFinished": [
-      { "id": "penguin-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we hear the fiddles?" },
-      { "id": "penguin-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the parade." }
+      { "id": "penguin-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Order restored. Much appreciated." },
+      { "id": "penguin-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Giving it a miss? I shall overlook it. Until next time." },
+      { "id": "penguin-stpatrick.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual taken care of. My compliments on a tidy finish." },
+      { "id": "penguin-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this round? Very well. Anything urgent before you go?" }
     ],
     "goalClosed": [
       { "id": "penguin-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a slice of soda bread in anticipation. Discreetly." },
-      { "id": "penguin-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My shamrock hat is off to you." }
+      { "id": "penguin-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My shamrock hat is off to you." },
+      { "id": "penguin-stpatrick.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You did it! You reached “{goal}”! Shall we celebrate by the clover patch? My treat." },
+      { "id": "penguin-stpatrick.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is no longer a goal. A difficult choice, gracefully made." }
     ],
     "goalCheckedIn": [
       { "id": "penguin-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the parade." },
-      { "id": "penguin-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a slice of soda bread." },
-      { "id": "penguin-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the rainbow." }
+      { "id": "penguin-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” needs more time? Kindly allow a little more time." },
+      { "id": "penguin-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Shall we identify the obstacle?" },
+      { "id": "penguin-stpatrick.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along on schedule. Please continue at your present pace." },
+      { "id": "penguin-stpatrick.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving a little slowly. May I suggest a more modest next step?" },
+      { "id": "penguin-stpatrick.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "We’ve hit a snag with “{goal}”. Let’s name the difficulty first, shall we?" }
     ],
     "inboxCleared": [
-      { "id": "penguin-stpatrick.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a slice of soda bread with my compliments." }
+      { "id": "penguin-stpatrick.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a slice of soda bread with my compliments." },
+      { "id": "penguin-stpatrick.inboxCleared.second", "mood": "proud", "text": "You took that inbox from {count} to zero. A sight fit for framing." }
     ],
     "projectSwapped": [
-      { "id": "penguin-stpatrick.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the parade, if you please." }
+      { "id": "penguin-stpatrick.projectSwapped.main", "mood": "pleased", "text": "“{project}” moves up. One task will do for a start." },
+      { "id": "penguin-stpatrick.projectSwapped.second", "mood": "smug", "text": "You brought “{project}” to the front. I shall show the others to the door." }
     ],
     "taskDropped": [
-      { "id": "penguin-stpatrick.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the parade." }
+      { "id": "penguin-stpatrick.taskDropped.main", "mood": "smug", "text": "“{task}” is off the list. I approve. Kindly keep the time free." },
+      { "id": "penguin-stpatrick.taskDropped.second", "mood": "pleased", "text": "You finally parted with “{task}”. A most welcome departure." }
     ],
     "welcomeBack": [
-      { "id": "penguin-stpatrick.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the rainbow. Start with Now." }
+      { "id": "penguin-stpatrick.welcomeBack.main", "mood": "pleased", "text": "Your return is most welcome. The shamrock and I were beginning to worry." },
+      { "id": "penguin-stpatrick.welcomeBack.second", "mood": "pleased", "text": "Welcome back. Yes, I noticed. Please allow me to suggest a gentle start." }
     ],
     "weekRecap": [
       { "id": "penguin-stpatrick.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the parade this week." },
-      { "id": "penguin-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a slice of soda bread." }
+      { "id": "penguin-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. No arrears. One step, please." },
+      { "id": "penguin-stpatrick.weekRecap.second", "mood": "smug", "text": "Last week had its own pace. What would you prefer to leave behind?" }
     ]
   }
 }

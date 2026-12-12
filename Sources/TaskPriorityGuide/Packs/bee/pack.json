@@ -7,27 +7,34 @@
   "lines": {
     "overdue": [
       { "id": "bee.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is past due. Quit buzzing around it. Land." },
-      { "id": "bee.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You missed “{appointment}”. Find a new slot. I’ll stop buzzing." }
+      { "id": "bee.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is in Missed. Done or Drop? Save yourself a second trip." },
+      { "id": "bee.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. What’s the shortest flight that would fix it?" },
+      { "id": "bee.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Buzz back to Missed. Did “{appointment}” happen on {day}?" }
     ],
     "headsUp": [
       { "id": "bee.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Back to the hive! Give yourself time." },
       { "id": "bee.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. You asked me to buzz. Buzz. Go on." },
-      { "id": "bee.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "No word on “{waiting}”? Send one tiny reminder. No sting." }
+      { "id": "bee.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "No word on “{waiting}”? Send one tiny reminder. No sting." },
+      { "id": "bee.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Finish this trip, not another." },
+      { "id": "bee.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”! A very punctual buzz, as requested." },
+      { "id": "bee.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Fly one short message over about “{waiting}”. Then leave them to it." }
     ],
     "ritualDue": [
       { "id": "bee.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Which flower first? You get one answer." },
       { "id": "bee.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Report back, fold your wings and rest." },
       { "id": "bee.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which trips were worth the flight?" },
-      { "id": "bee.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A year of work. Where did the honey come from?" }
+      { "id": "bee.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A year of work. Where did the honey come from?" },
+      { "id": "bee.ritualDue.second", "mood": "smug", "text": "Ritual due. In and out, no circling the banner." }
     ],
     "overLimit": [
       { "id": "bee.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in bloom. Choose {limit}. The rest can wait." },
       { "id": "bee.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? I have a whole hive. You don’t. Park one." },
       { "id": "bee.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} stops today? Trim the route to {limit}. Save your wings." },
-      { "id": "bee.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You booked every hour. Make room for a honey break. Mandatory." }
+      { "id": "bee.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Leave room for a honey break this week. Yes, that's an order." },
+      { "id": "bee.overLimit.second", "mood": "worried", "text": "Even I can’t visit every flower. Shorten the route, please." }
     ],
     "inboxGrowing": [
-      { "id": "bee.inboxGrowing.pile", "mood": "annoyed", "text": "{count} items in the inbox. Sort a few before the swarm grows." },
+      { "id": "bee.inboxGrowing.pile", "mood": "annoyed", "text": "Inbox buzzing again? {count} waiting. Land on the oldest one first." },
       { "id": "bee.inboxGrowing.sort", "mood": "smug", "text": "Busy collecting, are we? Turn one inbox item into a task." }
     ],
     "projectStarving": [
@@ -38,30 +45,40 @@
       { "id": "bee.taskCompleted.done", "mood": "smug", "text": "Done. Efficient little flight. Almost as good as mine." },
       { "id": "bee.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First drop of honey today. Sweet. You, too, I suppose." },
       { "id": "bee.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. The hive will hear about this." },
-      { "id": "bee.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Wings down. Here’s the good honey." }
+      { "id": "bee.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Wings down. Here’s the good honey." },
+      { "id": "bee.taskCompleted.aside", "mood": "pleased", "text": "One trip, one tick. Here's a spoonful from my private jar. Don't ask twice." }
     ],
     "freeGap": [
       { "id": "bee.freeGap.fits", "mood": "smug", "text": "{minutes} minutes to spare. Fly straight to “{task}”." },
       { "id": "bee.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long clear run for “{task}”. Take a nectar break halfway." },
-      { "id": "bee.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short flight. “{task}” and back. No detours." }
+      { "id": "bee.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short flight. “{task}” and back. No detours." },
+      { "id": "bee.freeGap.second", "mood": "pleased", "text": "“{task}” fits in {minutes} min. Make one trip of it." }
     ],
     "idle": [
-      { "id": "bee.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours on the same flower? Try one quick task." },
-      { "id": "bee.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. Change the route or drop the stop." }
+      { "id": "bee.idle.idle", "mood": "worried", "when": ["idle"], "text": "Quiet for {hours} hours. Still gathering? Come back for a sip first." },
+      { "id": "bee.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. Change the route or drop the stop." },
+      { "id": "bee.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Long flight? Settle here a moment. I’ve got something sweet." },
+      { "id": "bee.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” costs you a trip every time. Worth the nectar?" }
     ],
     "endOfDay": [
       { "id": "bee.endOfDay.rest", "mood": "sleepy", "text": "It’s {time}. Even worker bees come home. Off you go." },
       { "id": "bee.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No honey today? We’ve got stores for a reason. Rest." },
-      { "id": "bee.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Enough work. I saved the sweetest bit for you." }
+      { "id": "bee.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Enough work. I saved the sweetest bit for you." },
+      { "id": "bee.endOfDay.second", "mood": "sleepy", "text": "Back to the hive. You can have the first spoonful if you fold those wings now." }
     ],
     "statsMilestone": [
       { "id": "bee.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all. You’ve filled a whole comb!" },
-      { "id": "bee.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row. I know your flight path by heart." },
+      { "id": "bee.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. I know your flight path by heart." },
       { "id": "bee.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record! I’m doing the dance." },
-      { "id": "bee.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "Daily record of {count}. No more flights. Queen’s orders." }
+      { "id": "bee.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "Daily record of {count}. No more flights. Queen’s orders." },
+      { "id": "bee.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done! I know what tiny drops add up to. So do you now." },
+      { "id": "bee.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. I could set my hive clock by you." },
+      { "id": "bee.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet at {count}. That’s quite a harvest. Keep a little for yourself." },
+      { "id": "bee.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record. No, we aren’t raising the daily quota." }
     ],
     "achievementUnlocked": [
-      { "id": "bee.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. Oh, fine. You get the royal jelly." }
+      { "id": "bee.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. Oh, fine. You get the royal jelly." },
+      { "id": "bee.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! Yes, I'm doing a little dance. It's how we give directions." }
     ],
     "ritualFinished": [
       { "id": "bee.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Route planned. First stop, please. I’m right behind you." },
@@ -71,36 +88,48 @@
       { "id": "bee.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Nice to see where all that buzzing got us." },
       { "id": "bee.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "No review? Check next week for double bookings. Please." },
       { "id": "bee.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. You made a lot from tiny drops." },
-      { "id": "bee.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "Skipped the year’s review? Name one trip worth repeating." }
+      { "id": "bee.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review? Name one trip worth repeating." },
+      { "id": "bee.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. That was worth the trip, I suppose." },
+      { "id": "bee.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped the ritual? At least check where you’re headed before you fly off." }
     ],
     "goalClosed": [
       { "id": "bee.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I could dance about this all afternoon." },
-      { "id": "bee.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Fewer flights. Your wings will thank you." }
+      { "id": "bee.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Fewer flights. Your wings will thank you." },
+      { "id": "bee.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You brought “{goal}” home! The good honey’s in the back. Help yourself." },
+      { "id": "bee.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the route. Good. Save the trip for something sweeter." }
     ],
     "goalCheckedIn": [
       { "id": "bee.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on schedule. My nagging worked. You helped." },
       { "id": "bee.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Give it a short visit every morning." },
-      { "id": "bee.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Ask the hive. Who can lend a wing?" }
+      { "id": "bee.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Ask the hive. Who can lend a wing?" },
+      { "id": "bee.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is humming along nicely. Leave it at that speed." },
+      { "id": "bee.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow season for “{goal}”? Come back to it for one small trip." },
+      { "id": "bee.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” needs help. Who else knows that patch of flowers?" }
     ],
     "inboxCleared": [
-      { "id": "bee.inboxCleared.empty", "mood": "proud", "text": "Inbox clear from {count}! That’s how you settle a swarm." }
+      { "id": "bee.inboxCleared.empty", "mood": "proud", "text": "Inbox clear from {count}! That’s how you settle a swarm." },
+      { "id": "bee.inboxCleared.second", "mood": "proud", "text": "You cleared the whole inbox. Can’t hear a single buzz. Except mine." }
     ],
     "projectSwapped": [
-      { "id": "bee.projectSwapped.swap", "mood": "pleased", "text": "“{project}” back on the route. What’s the first stop?" }
+      { "id": "bee.projectSwapped.swap", "mood": "pleased", "text": "“{project}” back on the route. What’s the first stop?" },
+      { "id": "bee.projectSwapped.second", "mood": "smug", "text": "Make the next flight count for “{project}”. What’s close by?" }
     ],
     "taskDropped": [
-      { "id": "bee.taskDropped.release", "mood": "smug", "text": "“{task}” dropped after {days} days. One less wasted trip." }
+      { "id": "bee.taskDropped.release", "mood": "smug", "text": "“{task}” dropped after {days} days. One less wasted trip." },
+      { "id": "bee.taskDropped.second", "mood": "pleased", "text": "{days} days circling “{task}”. Good choice to leave it be." }
     ],
     "welcomeBack": [
       { "id": "bee.welcomeBack.back", "mood": "pleased", "text": "{days} days! The hive was too quiet. Check Now." },
       { "id": "bee.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Long flight home? Have some honey before you get started." },
-      { "id": "bee.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "You’re back. A few things went overdue. Oldest first, please." }
+      { "id": "bee.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "You’re back. A few things went overdue. Oldest first, please." },
+      { "id": "bee.welcomeBack.second", "mood": "pleased", "text": "There you are! I’ve been buzzing round the entrance for absolutely no reason." }
     ],
     "weekRecap": [
       { "id": "bee.weekRecap.recap", "mood": "smug", "text": "Last week, {done} done. Which trips paid off?" },
       { "id": "bee.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. New record! I’m buzzing loud enough for two." },
       { "id": "bee.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{before} to {done} last week. Now we’re making honey." },
-      { "id": "bee.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One flower today. We can build from there." }
+      { "id": "bee.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One flower today. We can build from there." },
+      { "id": "bee.weekRecap.second", "mood": "smug", "text": "Was there time to stop for nectar last week? I’d like a little more, please." }
     ]
   }
 }

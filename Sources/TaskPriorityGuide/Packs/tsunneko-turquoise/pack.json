@@ -7,61 +7,80 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-turquoise.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” sailed past its deadline. Easy now. Set a new course today." },
-      { "id": "tsunneko-turquoise.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}”? Don’t drift off. Signal them for another time." }
+      { "id": "tsunneko-turquoise.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” in Missed. Done or Drop, skipper? Clear the deck." },
+      { "id": "tsunneko-turquoise.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” fell astern at {when}. Come about and check what’s left." },
+      { "id": "tsunneko-turquoise.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Check the log in Missed. Did we make port?" }
     ],
     "headsUp": [
       { "id": "tsunneko-turquoise.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” off the bow. {minutes} min to wrap up. Save your work." },
       { "id": "tsunneko-turquoise.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Tide’s turning. “{task}” now, just as you asked. Steady." },
-      { "id": "tsunneko-turquoise.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "Radio silence on “{waiting}”. Send one short signal, then carry on." }
+      { "id": "tsunneko-turquoise.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "Radio silence on “{waiting}”. Send one short signal, then carry on." },
+      { "id": "tsunneko-turquoise.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min till we turn for “{event}”. Secure the loose ends." },
+      { "id": "tsunneko-turquoise.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” off the bow! There’s the signal you asked for." },
+      { "id": "tsunneko-turquoise.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Signal for news of “{waiting}”. One short message across the water." }
     ],
     "ritualDue": [
       { "id": "tsunneko-turquoise.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "No sailing blind. Check the calendar and chart today’s first stop." },
       { "id": "tsunneko-turquoise.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Drop anchor. Write down where to start tomorrow. Then sleep." },
       { "id": "tsunneko-turquoise.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check the log for projects drifting off course." },
-      { "id": "tsunneko-turquoise.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Before you plot another year, check how far you came." }
+      { "id": "tsunneko-turquoise.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Before you plot another year, check how far you came." },
+      { "id": "tsunneko-turquoise.ritualDue.second", "mood": "smug", "text": "Ritual due. Let’s check the charts before we sail on." }
     ],
     "overLimit": [
       { "id": "tsunneko-turquoise.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} destinations at once? Pick {limit} and we’ll get somewhere." },
       { "id": "tsunneko-turquoise.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects aboard? We’re rated for {limit}. Unload one." },
       { "id": "tsunneko-turquoise.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} stops today? Trim the route to {limit}." },
-      { "id": "tsunneko-turquoise.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Too little water under the keel. Lighten this week by one task." }
+      { "id": "tsunneko-turquoise.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Too little water under the keel. Lighten this week by one task." },
+      { "id": "tsunneko-turquoise.overLimit.second", "mood": "worried", "text": "We’re riding low. Pick one thing to leave on the quay." }
     ],
     "inboxGrowing": [
       { "id": "tsunneko-turquoise.inboxGrowing.pile", "mood": "annoyed", "text": "Inbox taking on water. {count} aboard. Bail out one item." },
-      { "id": "tsunneko-turquoise.inboxGrowing.age", "mood": "worried", "text": "Adrift for {days} days. Fish that old item out of the inbox." }
+      { "id": "tsunneko-turquoise.inboxGrowing.age", "mood": "worried", "text": "Adrift for {days} days. Fish that old item out of the inbox." },
+      { "id": "tsunneko-turquoise.inboxGrowing.second", "mood": "smug", "text": "Inbox rising. Get one item over the side or safely stowed." }
     ],
     "projectStarving": [
       { "id": "tsunneko-turquoise.projectStarving.turn", "mood": "worried", "text": "“{project}” is falling astern. Turn back for one task." },
-      { "id": "tsunneko-turquoise.projectStarving.absence", "mood": "annoyed", "text": "“{project}” out of sight for {days} days. Bring it alongside." }
+      { "id": "tsunneko-turquoise.projectStarving.absence", "mood": "annoyed", "text": "“{project}” out of sight for {days} days. Bring it alongside." },
+      { "id": "tsunneko-turquoise.projectStarving.second", "mood": "worried", "text": "“{project}” is trailing behind. Give it ten minutes at the helm." }
     ],
     "taskCompleted": [
       { "id": "tsunneko-turquoise.taskCompleted.done", "mood": "pleased", "text": "Took the scenic route, did we? Nicely docked." },
       { "id": "tsunneko-turquoise.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "First port reached. See? You can steer after all." },
       { "id": "tsunneko-turquoise.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. You’ve earned a spell off watch." },
-      { "id": "tsunneko-turquoise.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Clear waters in Now. Hands off the wheel for a minute." }
+      { "id": "tsunneko-turquoise.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Clear waters in Now. Hands off the wheel for a minute." },
+      { "id": "tsunneko-turquoise.taskCompleted.aside", "mood": "pleased", "text": "In port. Nice work at the helm. No, I'm not giving you my hat." }
     ],
     "freeGap": [
       { "id": "tsunneko-turquoise.freeGap.fits", "mood": "smug", "text": "Clear sailing for {minutes} min. Set a course for “{task}”." },
       { "id": "tsunneko-turquoise.freeGap.short", "mood": "worried", "when": ["short"], "text": "Small window before the tide turns. Try “{task}”, then stop." },
-      { "id": "tsunneko-turquoise.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Open sea ahead. Settle into “{task}” and take a break halfway." }
+      { "id": "tsunneko-turquoise.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Open sea ahead. Settle into “{task}” and take a break halfway." },
+      { "id": "tsunneko-turquoise.freeGap.second", "mood": "pleased", "text": "Fair wind for “{task}”. You’ve got {minutes} min before the tide turns." }
     ],
     "idle": [
-      { "id": "tsunneko-turquoise.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours becalmed? One stroke will get us moving." },
-      { "id": "tsunneko-turquoise.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps drifting. Give it a real time or let it go." }
+      { "id": "tsunneko-turquoise.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours becalmed? Let's try one stroke together." },
+      { "id": "tsunneko-turquoise.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps drifting. Give it a real time or let it go." },
+      { "id": "tsunneko-turquoise.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Becalmed? Rest your arms. Then point us at something close." },
+      { "id": "tsunneko-turquoise.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "We keep sailing past “{task}”. A smaller landing point, perhaps?" }
     ],
     "endOfDay": [
       { "id": "tsunneko-turquoise.endOfDay.close", "mood": "sleepy", "text": "{time}. Your watch is over. Hand me the wheel." },
       { "id": "tsunneko-turquoise.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No port reached today. We still need to anchor. Sleep." },
-      { "id": "tsunneko-turquoise.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Fine work, skipper. Below deck with you." }
+      { "id": "tsunneko-turquoise.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Fine work, skipper. Below deck with you." },
+      { "id": "tsunneko-turquoise.endOfDay.second", "mood": "sleepy", "text": "Drop anchor. The day’s watch is over. Get below and rest." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-turquoise.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks logged as done. You’ve come a long way, skipper." },
-      { "id": "tsunneko-turquoise.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days on course. Steady hand you’ve got there." },
+      { "id": "tsunneko-turquoise.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on course. Steady hand you’ve got there." },
       { "id": "tsunneko-turquoise.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. New speed record. Ease off the throttle now." },
-      { "id": "tsunneko-turquoise.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Best day in the log. Let’s head for shore." }
+      { "id": "tsunneko-turquoise.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Best day in the log. Let’s head for shore." },
+      { "id": "tsunneko-turquoise.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done in all. Quite a wake you’ve left behind you." },
+      { "id": "tsunneko-turquoise.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on course. Almost ready for my hat. Almost." },
+      { "id": "tsunneko-turquoise.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Weekly best, {count}! Raise a flag where everyone can see it." },
+      { "id": "tsunneko-turquoise.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. Tie up before you go chasing another." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-turquoise.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Another stripe for your sleeve. Wear it well." }
+      { "id": "tsunneko-turquoise.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Another stripe for your sleeve. Wear it well." },
+      { "id": "tsunneko-turquoise.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! Hoist the flags. For navigation, naturally." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-turquoise.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Course plotted. Fine, I’ll trust you with the wheel." },
@@ -71,36 +90,48 @@
       { "id": "tsunneko-turquoise.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Log checked. A fine bit of navigation this week." },
       { "id": "tsunneko-turquoise.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No weekly log check? Scan next week’s calendar for rocks." },
       { "id": "tsunneko-turquoise.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "A year in the log. Look how far you took us." },
-      { "id": "tsunneko-turquoise.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Year’s chart unchecked? Choose one bearing for next year." }
+      { "id": "tsunneko-turquoise.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Year’s chart unchecked? Choose one bearing for next year." },
+      { "id": "tsunneko-turquoise.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. The deck looks shipshape. Well done, skipper." },
+      { "id": "tsunneko-turquoise.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Make one mark on the chart so we know where we are." }
     ],
     "goalClosed": [
       { "id": "tsunneko-turquoise.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached! Fine. I’ll let you ring the bell." },
-      { "id": "tsunneko-turquoise.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Changed course on “{goal}”? Good call. You saw the rocks." }
+      { "id": "tsunneko-turquoise.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Changed course on “{goal}”? Good call. You saw the rocks." },
+      { "id": "tsunneko-turquoise.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "Land ho! There’s “{goal}”. You got us here. I’ll put that in the log." },
+      { "id": "tsunneko-turquoise.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the chart. I like a captain who can change course." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-turquoise.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” dead ahead. Hold this course. Nice steering." },
       { "id": "tsunneko-turquoise.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Light winds for “{goal}”. Try one small tack today." },
-      { "id": "tsunneko-turquoise.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” aground? Stop rowing. Who can give you a tow?" }
+      { "id": "tsunneko-turquoise.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” aground? Stop rowing. Who can give you a tow?" },
+      { "id": "tsunneko-turquoise.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is steady as she goes. Hands light on the wheel." },
+      { "id": "tsunneko-turquoise.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” making slow headway? Tack a little closer today." },
+      { "id": "tsunneko-turquoise.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” on the rocks? Stop pushing. Where’s the deeper water?" }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-turquoise.inboxCleared.empty", "mood": "proud", "text": "Inbox bailed out! From {count} to zero. Good crew, you." }
+      { "id": "tsunneko-turquoise.inboxCleared.empty", "mood": "proud", "text": "Inbox bailed out! From {count} to zero. Good crew, you." },
+      { "id": "tsunneko-turquoise.inboxCleared.second", "mood": "proud", "text": "Inbox bailed dry. You can put that bucket down now." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-turquoise.projectSwapped.swap", "mood": "pleased", "text": "Heading for “{project}”. Nice turn. Steady now." }
+      { "id": "tsunneko-turquoise.projectSwapped.swap", "mood": "pleased", "text": "Heading for “{project}”. Nice turn. Steady now." },
+      { "id": "tsunneko-turquoise.projectSwapped.second", "mood": "smug", "text": "Course set for “{project}”. Take the helm. I’ll keep watch." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-turquoise.taskDropped.drop", "mood": "smug", "text": "“{task}” overboard after {days} days. Easier sailing now." }
+      { "id": "tsunneko-turquoise.taskDropped.drop", "mood": "smug", "text": "“{task}” overboard after {days} days. Easier sailing now." },
+      { "id": "tsunneko-turquoise.taskDropped.second", "mood": "pleased", "text": "“{task}” cut loose after {days} days. Feel how she lifts?" }
     ],
     "welcomeBack": [
       { "id": "tsunneko-turquoise.welcomeBack.return", "mood": "pleased", "text": "{days} days ashore? Welcome aboard. Check the course first." },
       { "id": "tsunneko-turquoise.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Long voyage home? Get your bearings. Check today’s calendar." },
-      { "id": "tsunneko-turquoise.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Overdue cargo aboard. Check the deadlines before we set off." }
+      { "id": "tsunneko-turquoise.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Overdue cargo aboard. Check the deadlines before we set off." },
+      { "id": "tsunneko-turquoise.welcomeBack.second", "mood": "pleased", "text": "{days} days away. I’d recognise that step on my deck anywhere. Take the helm." }
     ],
     "weekRecap": [
       { "id": "tsunneko-turquoise.weekRecap.recap", "mood": "smug", "text": "{done} in last week’s log. Check the weather before you match that pace." },
       { "id": "tsunneko-turquoise.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Last week’s {done} broke the record. No need to outrun the wind again." },
       { "id": "tsunneko-turquoise.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "From {before} to {done} last week. You caught the wind." },
-      { "id": "tsunneko-turquoise.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No wind last week? Take one small stroke today." }
+      { "id": "tsunneko-turquoise.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No wind last week? Take one small stroke today." },
+      { "id": "tsunneko-turquoise.weekRecap.second", "mood": "smug", "text": "Check last week’s log. Where did we row against the tide?" }
     ]
   }
 }

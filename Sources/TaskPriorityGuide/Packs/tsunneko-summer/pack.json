@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-summer.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Get it done, then go swim." },
-      { "id": "tsunneko-summer.overdue.missed", "mood": "sleepy", "when": ["missed"], "text": "“{appointment}” on {day}. Missed. Heat stroke? New time, in Missed." }
+      { "id": "tsunneko-summer.overdue.missed", "mood": "sleepy", "when": ["missed"], "text": "“{appointment}” is in Missed. Done or Drop? Then back to the shade." },
+      { "id": "tsunneko-summer.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. Five minutes in the shade. That's all I'm asking." },
+      { "id": "tsunneko-summer.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. A quick check in Missed and we can both cool off." }
     ],
     "headsUp": [
       { "id": "tsunneko-summer.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min. Drink water. Then go." },
       { "id": "tsunneko-summer.headsUp.cue", "mood": "sleepy", "when": ["cue"], "text": "“{task}”. Now. Then a cold drink." },
-      { "id": "tsunneko-summer.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Ask. They're probably at the beach." }
+      { "id": "tsunneko-summer.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Ask. They're probably at the beach." },
+      { "id": "tsunneko-summer.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Get ready slowly. It's too hot to rush." },
+      { "id": "tsunneko-summer.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now. That's the cue. I'm putting my shades back on." },
+      { "id": "tsunneko-summer.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Send a quick note about “{waiting}”. Short enough to type with a cold drink in hand." }
     ],
     "ritualDue": [
       { "id": "tsunneko-summer.ritualDue.daily", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. Plan the day around a break outside." },
       { "id": "tsunneko-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The sun's still out. Go use it." },
       { "id": "tsunneko-summer.ritualDue.weekly", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Twenty minutes. Then sunset." },
-      { "id": "tsunneko-summer.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Look back at the year. Then plan more summers." }
+      { "id": "tsunneko-summer.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Look back at the year. Then plan more summers." },
+      { "id": "tsunneko-summer.ritualDue.second", "mood": "smug", "text": "Ritual time. Take it into the shade if you have to. I'll be there." }
     ],
     "overLimit": [
       { "id": "tsunneko-summer.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. In summer? Pick a few. Enjoy the rest." },
       { "id": "tsunneko-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Too hot for that many. Park one." },
       { "id": "tsunneko-summer.overLimit.plan", "mood": "sleepy", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. I'm sweating just reading it. Cut it." },
-      { "id": "tsunneko-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overbooked. Where's the beach time? Move something." }
+      { "id": "tsunneko-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Look at that week. Where's my beach time? I mean yours. Clear a space." },
+      { "id": "tsunneko-summer.overLimit.second", "mood": "worried", "text": "That much work in this heat? Take something off. Preferably a whole afternoon." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-summer.inboxGrowing.melting", "mood": "sleepy", "text": "{count} things melting in the inbox. Too hot to care. …Clarify a few." },
-      { "id": "tsunneko-summer.inboxGrowing.sand", "mood": "annoyed", "text": "{count} items. It's like sand. Gets everywhere. Clean some up." }
+      { "id": "tsunneko-summer.inboxGrowing.melting", "mood": "sleepy", "text": "{count} in the inbox. Too hot for the lot. Clarify one and get some water." },
+      { "id": "tsunneko-summer.inboxGrowing.sand", "mood": "annoyed", "text": "That inbox is like sand. Gets everywhere. Shake one thing out." }
     ],
     "projectStarving": [
       { "id": "tsunneko-summer.projectStarving.wilting", "mood": "sleepy", "text": "{project} is wilting in the heat. Water it. One task." },
@@ -38,29 +45,39 @@
       { "id": "tsunneko-summer.taskCompleted.hot", "mood": "sleepy", "text": "Done. Cool. Too hot to clap. Now go outside for five minutes." },
       { "id": "tsunneko-summer.taskCompleted.shade", "mood": "smug", "text": "Finished. Fine. Go stand in the shade. Then the next one." },
       { "id": "tsunneko-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Even in this heat. Okay. Impressive." },
-      { "id": "tsunneko-summer.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. Beach mode. Go. Seriously, go outside." }
+      { "id": "tsunneko-summer.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. Beach mode. Go. Seriously, go outside." },
+      { "id": "tsunneko-summer.taskCompleted.aside", "mood": "pleased", "text": "Finished. I'm not moving. There's room in the shade next to me, though." }
     ],
     "freeGap": [
       { "id": "tsunneko-summer.freeGap.outside", "mood": "smug", "text": "{minutes} free minutes. “{task}”, then outside. Deal?" },
-      { "id": "tsunneko-summer.freeGap.long", "mood": "sleepy", "when": ["long"], "text": "A long gap. Do “{task}” first. Then the hammock." }
+      { "id": "tsunneko-summer.freeGap.long", "mood": "sleepy", "when": ["long"], "text": "A long gap. Do “{task}” first. Then the hammock." },
+      { "id": "tsunneko-summer.freeGap.second", "mood": "pleased", "text": "{minutes} min free. Try “{task}” before the sunny patch moves." }
     ],
     "idle": [
-      { "id": "tsunneko-summer.idle.hours", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, nothing done. Heat does that. One small thing, then ice cream." },
-      { "id": "tsunneko-summer.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. Melting it won't work. Do it or drop it." }
+      { "id": "tsunneko-summer.idle.hours", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Feeling the heat? Water first. Then one little thing." },
+      { "id": "tsunneko-summer.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again? Try five minutes in the shade. Then decide." },
+      { "id": "tsunneko-summer.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Don't tell me you've forgotten water again. A sip before you carry on." },
+      { "id": "tsunneko-summer.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” snoozed again. Try a smaller portion before it melts." }
     ],
     "endOfDay": [
       { "id": "tsunneko-summer.endOfDay.sunset", "mood": "sleepy", "text": "It's {time}. Close the lid. Go catch the sunset." },
       { "id": "tsunneko-summer.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. It's summer. Tomorrow, one task, then go out." },
-      { "id": "tsunneko-summer.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good day. Go outside. You've earned it." }
+      { "id": "tsunneko-summer.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good day. Go outside. You've earned it." },
+      { "id": "tsunneko-summer.endOfDay.second", "mood": "sleepy", "text": "Work's done. The sun lounger isn't going to occupy itself." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. Cool. Take the afternoon off. Well, an hour." },
-      { "id": "tsunneko-summer.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} days in a row. Even in this heat. Keep it." },
+      { "id": "tsunneko-summer.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} workdays in a row. Even in this heat. Keep it." },
       { "id": "tsunneko-summer.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever. Beach day earned." },
-      { "id": "tsunneko-summer.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. Now stop. Water. Shade. Rest." }
+      { "id": "tsunneko-summer.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. Now stop. Water. Shade. Rest." },
+      { "id": "tsunneko-summer.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} finished so far. Quite a sandcastle, grain by grain." },
+      { "id": "tsunneko-summer.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} straight workdays. Tell me you've been getting some air too." },
+      { "id": "tsunneko-summer.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. I'm impressed enough to share my umbrella." },
+      { "id": "tsunneko-summer.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Best yet. Put the list on ice." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-summer.achievementUnlocked.shades", "mood": "smug", "text": "“{achievement}”. Nice. I'd take off my sunglasses for that. Almost." }
+      { "id": "tsunneko-summer.achievementUnlocked.shades", "mood": "smug", "text": "“{achievement}”. Nice. I'd take off my sunglasses for that. Almost." },
+      { "id": "tsunneko-summer.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! I'm taking my shades off for that. Briefly." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-summer.ritualFinished.daily", "mood": "sleepy", "when": ["dailyPlanning", "finished"], "text": "Planned. Did you put a break outside in it? Good." },
@@ -68,38 +85,50 @@
       { "id": "tsunneko-summer.ritualFinished.shutdown", "mood": "pleased", "when": ["shutdown", "finished"], "text": "Shut down. The evening's yours. Go." },
       { "id": "tsunneko-summer.ritualFinished.shutdown-skip", "mood": "sleepy", "when": ["shutdown", "skipped"], "text": "No shutdown. Just leave, then. It's too nice out." },
       { "id": "tsunneko-summer.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. Now go enjoy the weather." },
-      { "id": "tsunneko-summer.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Too hot? Clear the inbox, at least." },
+      { "id": "tsunneko-summer.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "No review? One look at the calendar. You can do it from the shade." },
       { "id": "tsunneko-summer.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Good. Plan a holiday into the next one." },
-      { "id": "tsunneko-summer.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. One goal for next year. Then go outside." }
+      { "id": "tsunneko-summer.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review. One goal for next year. Then go outside." },
+      { "id": "tsunneko-summer.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. A cold drink might just happen to be waiting." },
+      { "id": "tsunneko-summer.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Fine. Write one thing down before it evaporates." }
     ],
     "goalClosed": [
       { "id": "tsunneko-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. Cool. Celebrate with something cold." },
-      { "id": "tsunneko-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Lighter. Good. More beach time." }
+      { "id": "tsunneko-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Lighter. Good. More beach time." },
+      { "id": "tsunneko-summer.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I'll clap as soon as I put down this ice cream." },
+      { "id": "tsunneko-summer.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. I can feel the breeze already." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-summer.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Cool. Keep cruising." },
       { "id": "tsunneko-summer.goalCheckedIn.slow", "mood": "sleepy", "when": ["slow"], "text": "“{goal}” is slow. Summer slow. One task this week." },
-      { "id": "tsunneko-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Take a walk. Then a smaller step." }
+      { "id": "tsunneko-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Take a walk. Then a smaller step." },
+      { "id": "tsunneko-summer.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is cruising. No point breaking a sweat to go faster." },
+      { "id": "tsunneko-summer.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. Try a little when it's cooler." },
+      { "id": "tsunneko-summer.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won't budge. Tell me what's in the way before I blame the heat." }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-summer.inboxCleared.clear", "mood": "proud", "text": "All {count} items gone. Clear skies. Go outside." }
+      { "id": "tsunneko-summer.inboxCleared.clear", "mood": "proud", "text": "All {count} items gone. Clear skies. Go outside." },
+      { "id": "tsunneko-summer.inboxCleared.second", "mood": "proud", "text": "Empty inbox! Quick, get outside before something washes in." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-summer.projectSwapped.okay", "mood": "sleepy", "text": "{project}. Okay. Then outside." }
+      { "id": "tsunneko-summer.projectSwapped.okay", "mood": "sleepy", "text": "{project}. Okay. Then outside." },
+      { "id": "tsunneko-summer.projectSwapped.second", "mood": "smug", "text": "“{project}” first. A short dip, not the whole afternoon." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-summer.taskDropped.melted", "mood": "smug", "text": "“{task}”, {days} days old. Melted away. Good." }
+      { "id": "tsunneko-summer.taskDropped.melted", "mood": "smug", "text": "“{task}”, {days} days old. Melted away. Good." },
+      { "id": "tsunneko-summer.taskDropped.second", "mood": "pleased", "text": "“{task}” dropped after {days} days. That's a towel off your shoulders." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-summer.welcomeBack.holiday", "mood": "sleepy", "text": "{days} days. Holiday? Good. Let's look at Now. Slowly." },
-      { "id": "tsunneko-summer.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week away. Ease back in. Inbox first." },
-      { "id": "tsunneko-summer.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Late things piled up. Those first. Then a break." }
+      { "id": "tsunneko-summer.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "After {days} days away? Ease in. Inbox first, cold drink in hand." },
+      { "id": "tsunneko-summer.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Late things piled up. Those first. Then a break." },
+      { "id": "tsunneko-summer.welcomeBack.second", "mood": "pleased", "text": "You came back! I hardly noticed. Move over and share the shade." }
     ],
     "weekRecap": [
-      { "id": "tsunneko-summer.weekRecap.week", "mood": "sleepy", "text": "New week. {done} done last week. Fine. Plan this one with breaks." },
+      { "id": "tsunneko-summer.weekRecap.week", "mood": "sleepy", "text": "{done} last week. Too hot to race that. Plan a break instead." },
       { "id": "tsunneko-summer.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record. Take a long lunch. You've earned it." },
       { "id": "tsunneko-summer.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done}, up from {before}. Better. Cool." },
-      { "id": "tsunneko-summer.weekRecap.quiet", "mood": "pleased", "when": ["quiet"], "text": "Quiet week. Summer. Start with one small thing." }
+      { "id": "tsunneko-summer.weekRecap.quiet", "mood": "pleased", "when": ["quiet"], "text": "Quiet week. Summer. Start with one small thing." },
+      { "id": "tsunneko-summer.weekRecap.second", "mood": "smug", "text": "What did you miss out on last week? Leave a sunny gap for it." }
     ]
   }
 }

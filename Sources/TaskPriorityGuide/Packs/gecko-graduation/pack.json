@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "gecko-graduation.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, beside the stage. Pick a new time." },
-      { "id": "gecko-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was beside the stage. Try another time." }
+      { "id": "gecko-graduation.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Past due: “{task}”. Start small. I'll watch the clock." },
+      { "id": "gecko-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is in Missed. You'd know better than me. Did it happen?" },
+      { "id": "gecko-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” didn't quite make it by {when}. Still legible from here. What's left?" },
+      { "id": "gecko-graduation.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "What happened with “{appointment}” on {day}? Mark the result in Missed. That's all." }
     ],
     "headsUp": [
-      { "id": "gecko-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the celebration cake." },
-      { "id": "gecko-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my mortarboard." },
-      { "id": "gecko-graduation.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait beside the stage." }
+      { "id": "gecko-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to wrap up for {event}. I checked twice. Go." },
+      { "id": "gecko-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There's your cue. There. Reminded. Carry on." },
+      { "id": "gecko-graduation.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait beside the stage." },
+      { "id": "gecko-graduation.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Nearly time for “{event}”. {minutes} min to go. I'd mark my place. I like this one." },
+      { "id": "gecko-graduation.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "You asked me to mention “{task}” now. There. One blink, as agreed." },
+      { "id": "gecko-graduation.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Time to check back on “{waiting}”. One nudge. I saw you typing a second." }
     ],
     "ritualDue": [
-      { "id": "gecko-graduation.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before the ceremony. I'll notice." },
+      { "id": "gecko-graduation.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Time to plan. I can see a spot for a break." },
       { "id": "gecko-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the celebration cake." },
       { "id": "gecko-graduation.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted tassels." },
-      { "id": "gecko-graduation.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch beside the stage. What stays?" }
+      { "id": "gecko-graduation.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Name a small win. I remember mine." },
+      { "id": "gecko-graduation.ritualDue.second", "mood": "smug", "text": "I see a ritual waiting. It's blocking my view. Go on." }
     ],
     "overLimit": [
-      { "id": "gecko-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be beside the stage." },
-      { "id": "gecko-graduation.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count tassels instead. Keep {limit}." },
-      { "id": "gecko-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, beside the stage." },
-      { "id": "gecko-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot beside the stage. Move something." }
+      { "id": "gecko-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit: {limit}. One could stick around in Someday." },
+      { "id": "gecko-graduation.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Leave one for later. Just saying." },
+      { "id": "gecko-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Stick to {limit}. I can count." },
+      { "id": "gecko-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Tight week. Move something. Yes, I checked." },
+      { "id": "gecko-graduation.overLimit.second", "mood": "worried", "text": "Can you carry all that? Drop one demand. I'll notice the gap." }
     ],
     "inboxGrowing": [
-      { "id": "gecko-graduation.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting tassels. Sort the oldest." }
+      { "id": "gecko-graduation.inboxGrowing.sort", "mood": "annoyed", "text": "{count} waiting in there. I see the top one. Decide on it." },
+      { "id": "gecko-graduation.inboxGrowing.second", "mood": "smug", "text": "The inbox could use a look. Look at the top item. I already did." }
     ],
     "projectStarving": [
-      { "id": "gecko-graduation.projectStarving.attention", "mood": "worried", "text": "I see more of my mortarboard than of {project}. Give it ten minutes." }
+      { "id": "gecko-graduation.projectStarving.attention", "mood": "worried", "text": "I see more of my mortarboard than of {project}. Give it ten minutes." },
+      { "id": "gecko-graduation.projectStarving.second", "mood": "worried", "text": "“{project}” is going quiet over there. Give it a minute in the light." }
     ],
     "taskCompleted": [
       { "id": "gecko-graduation.taskCompleted.done", "mood": "pleased", "text": "Done. That cap in the air isn't mine. All right, it is." },
-      { "id": "gecko-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of tassels to count them on." },
+      { "id": "gecko-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already? Correct. I checked twice." },
       { "id": "gecko-graduation.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch beside the stage." },
-      { "id": "gecko-graduation.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the ceremony." }
+      { "id": "gecko-graduation.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the ceremony." },
+      { "id": "gecko-graduation.taskCompleted.aside", "mood": "pleased", "text": "Finished. Gold star. No, that's not where I usually put them. It's higher." }
     ],
     "freeGap": [
-      { "id": "gecko-graduation.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break beside the stage." }
+      { "id": "gecko-graduation.freeGap.fits", "mood": "smug", "text": "A gap for “{task}”: {minutes} min. I measured. I was bored." },
+      { "id": "gecko-graduation.freeGap.second", "mood": "pleased", "text": "A gap of {minutes} min just right for “{task}”. I might even come down to watch." }
     ],
     "idle": [
       { "id": "gecko-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about beside the stage? Start small." },
-      { "id": "gecko-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my mortarboard knows it. Do it or drop it." }
+      { "id": "gecko-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? I'm counting. Do you still want it?" },
+      { "id": "gecko-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "I haven't seen a tick for a while. Did we start a staring contest? Blink." },
+      { "id": "gecko-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "We've put “{task}” off a few times. I noticed a pattern. What's in the way?" }
     ],
     "endOfDay": [
       { "id": "gecko-graduation.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be beside the stage tomorrow." },
       { "id": "gecko-graduation.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the celebration cake." },
-      { "id": "gecko-graduation.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the celebration cake." }
+      { "id": "gecko-graduation.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the celebration cake." },
+      { "id": "gecko-graduation.endOfDay.second", "mood": "sleepy", "text": "Work stops here. Good view of the caps flying from this wall. Just saying." }
     ],
     "statsMilestone": [
       { "id": "gecko-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of tassels. Huh." },
-      { "id": "gecko-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here beside the stage. So are you." },
+      { "id": "gecko-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row! I counted. Twice." },
       { "id": "gecko-graduation.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my mortarboard." },
-      { "id": "gecko-graduation.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the celebration cake." }
+      { "id": "gecko-graduation.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the celebration cake." },
+      { "id": "gecko-graduation.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "That's {count} completions all told. No, that tally on the wall isn't mine." },
+      { "id": "gecko-graduation.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "A run of {days} workdays! The little marks line up perfectly." },
+      { "id": "gecko-graduation.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} beats your best week! I've got a clear view of the winner." },
+      { "id": "gecko-graduation.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You've set a daily record with {count}. Did you see me nod? Good." }
     ],
     "achievementUnlocked": [
-      { "id": "gecko-graduation.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my mortarboard. Yours, though." }
+      { "id": "gecko-graduation.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my mortarboard. Yours, though." },
+      { "id": "gecko-graduation.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Stood up for that. Hard to tell on a wall." }
     ],
     "ritualFinished": [
-      { "id": "gecko-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the celebration cake." },
-      { "id": "gecko-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before the ceremony." }
+      { "id": "gecko-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Noticed. I can blink now." },
+      { "id": "gecko-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Giving it a miss? Write down anything you'd miss." },
+      { "id": "gecko-graduation.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That's the ritual taken care of. No loose corner that I can see." },
+      { "id": "gecko-graduation.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipping this one? Note what matters. Walls forget too." }
     ],
     "goalClosed": [
       { "id": "gecko-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot beside the stage." },
-      { "id": "gecko-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the ceremony. Sensible." }
+      { "id": "gecko-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the ceremony. Sensible." },
+      { "id": "gecko-graduation.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is a goal you can call done. I saw the last inch. It counts double." },
+      { "id": "gecko-graduation.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You've decided to let “{goal}” go. There. The wall holds up without it." }
     ],
     "goalCheckedIn": [
-      { "id": "gecko-graduation.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot beside the stage." },
-      { "id": "gecko-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot beside the stage." },
-      { "id": "gecko-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the celebration cake." }
+      { "id": "gecko-graduation.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” looks good. Saw that coming. Keep it steady." },
+      { "id": "gecko-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” needs more time? Try five minutes. I'll notice." },
+      { "id": "gecko-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Ask for another pair of eyes." },
+      { "id": "gecko-graduation.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "No trouble with “{goal}” so far. Hard to see it move up close. I can." },
+      { "id": "gecko-graduation.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving a little slowly. A little further tomorrow will do." },
+      { "id": "gecko-graduation.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has ground to a halt. Point to the obstacle. I'll stare too." }
     ],
     "inboxCleared": [
-      { "id": "gecko-graduation.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the celebration cake." }
+      { "id": "gecko-graduation.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the celebration cake." },
+      { "id": "gecko-graduation.inboxCleared.second", "mood": "proud", "text": "Not a single thing in the inbox. I could get used to this view." }
     ],
     "projectSwapped": [
-      { "id": "gecko-graduation.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot beside the stage." }
+      { "id": "gecko-graduation.projectSwapped.switch", "mood": "smug", "text": "“{project}” moves up. Start small. I'm watching. Casually." },
+      { "id": "gecko-graduation.projectSwapped.second", "mood": "smug", "text": "“{project}” gets a turn at last. I saw you switch. I agree, oddly enough." }
     ],
     "taskDropped": [
-      { "id": "gecko-graduation.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, beside the stage. Good." }
+      { "id": "gecko-graduation.taskDropped.drop", "mood": "pleased", "text": "You dropped “{task}”. I noticed the space it left. Keep it." },
+      { "id": "gecko-graduation.taskDropped.second", "mood": "pleased", "text": "No more “{task}” hanging over you. The wall's a little lighter now." }
     ],
     "welcomeBack": [
-      { "id": "gecko-graduation.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here beside the stage. Check Now." },
-      { "id": "gecko-graduation.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot beside the stage." }
+      { "id": "gecko-graduation.welcomeBack.return", "mood": "pleased", "text": "{days} days away. Your seat's still free. I kept the cap on it. Sit." },
+      { "id": "gecko-graduation.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to unfinished business? I noticed. Start small." },
+      { "id": "gecko-graduation.welcomeBack.second", "mood": "pleased", "text": "Welcome back. Yes, I noticed. I'm still here. I moved a toe." }
     ],
     "weekRecap": [
-      { "id": "gecko-graduation.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot beside the stage. Pick one for today." },
+      { "id": "gecko-graduation.weekRecap.week", "mood": "smug", "text": "Last week: {done} done. I noticed. Pick one for today." },
       { "id": "gecko-graduation.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted tassels instead. Start with one." },
-      { "id": "gecko-graduation.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my mortarboard. Once." }
+      { "id": "gecko-graduation.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my mortarboard. Once." },
+      { "id": "gecko-graduation.weekRecap.second", "mood": "smug", "text": "Looking back at last week… What looks different from here?" }
     ]
   }
 }

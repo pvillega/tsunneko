@@ -7,61 +7,80 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. No sad party hats. Pick a new time you can keep." },
-      { "id": "tsunneko-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You missed “{appointment}”! Skip the excuses. Send a fresh invite." }
+      { "id": "tsunneko-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is sitting in Missed. Check the guest list. Done or Drop?" },
+      { "id": "tsunneko-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late to the party. Can you get it started before I cut the cake?" },
+      { "id": "tsunneko-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Check Missed before we count the guests again." }
     ],
     "headsUp": [
       { "id": "tsunneko-birthday.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in sight! {minutes} min to wrap up. Ribbon optional." },
       { "id": "tsunneko-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Surprise! “{task}”. Fine, you picked the time. Open it up." },
-      { "id": "tsunneko-birthday.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "No RSVP on “{waiting}”? One friendly nudge. No air horn." }
+      { "id": "tsunneko-birthday.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "No RSVP on “{waiting}”? One friendly nudge. No air horn." },
+      { "id": "tsunneko-birthday.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Put a ribbon round what you’re doing and leave it." },
+      { "id": "tsunneko-birthday.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "It’s time for “{task}”! No singing until you’ve started." },
+      { "id": "tsunneko-birthday.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Send a little note about “{waiting}”. The polite kind, not the glitter kind." }
     ],
     "ritualDue": [
       { "id": "tsunneko-birthday.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "You forgot the guest list. Which tasks actually get into today?" },
       { "id": "tsunneko-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Party’s over. Leave a note for tomorrow and let me clean up." },
       { "id": "tsunneko-birthday.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Sort the leftovers before we invite more in." },
-      { "id": "tsunneko-birthday.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "A whole year! Before cake, review which goals deserve another candle." }
+      { "id": "tsunneko-birthday.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "A whole year! Before cake, review which goals deserve another candle." },
+      { "id": "tsunneko-birthday.ritualDue.second", "mood": "smug", "text": "Time for the ritual! I promise there’s no surprise speech. Open it." }
     ],
     "overLimit": [
       { "id": "tsunneko-birthday.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} wishes? Easy there. Pick your favourite {limit}." },
       { "id": "tsunneko-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects crashed a party for {limit}. Uninvite one." },
       { "id": "tsunneko-birthday.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} games in one afternoon? Fine, tasks. Pick {limit} for today." },
-      { "id": "tsunneko-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week barely fits. Cut one job before you cut into cake time." }
+      { "id": "tsunneko-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week barely fits. Cut one job before you cut into cake time." },
+      { "id": "tsunneko-birthday.overLimit.second", "mood": "worried", "text": "There’s no room left for you at your own party. Take something off the list." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-birthday.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox? Stop shaking the boxes. Open one." },
-      { "id": "tsunneko-birthday.inboxGrowing.age", "mood": "worried", "text": "{days} days unopened? Start with the oldest parcel, please." }
+      { "id": "tsunneko-birthday.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox? Quit shaking the boxes. Open just one." },
+      { "id": "tsunneko-birthday.inboxGrowing.age", "mood": "worried", "text": "{days} days unopened? Start with the oldest parcel, please." },
+      { "id": "tsunneko-birthday.inboxGrowing.second", "mood": "smug", "text": "The inbox is getting crowded. Ask the oldest guest what it needs." }
     ],
     "projectStarving": [
       { "id": "tsunneko-birthday.projectStarving.turn", "mood": "worried", "text": "“{project}” got left off the list. Squeeze in one little task." },
-      { "id": "tsunneko-birthday.projectStarving.absence", "mood": "annoyed", "text": "“{project}” has waited {days} days. Let it go first for once." }
+      { "id": "tsunneko-birthday.projectStarving.absence", "mood": "annoyed", "text": "“{project}” has waited {days} days. Let it go first for once." },
+      { "id": "tsunneko-birthday.projectStarving.second", "mood": "worried", "text": "“{project}” hasn’t had a slice of your time. Just a small one today?" }
     ],
     "taskCompleted": [
       { "id": "tsunneko-birthday.taskCompleted.done", "mood": "pleased", "text": "Just one task. Why am I throwing confetti?" },
       { "id": "tsunneko-birthday.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "First one today! No singing, I promised. Just a little cheer." },
       { "id": "tsunneko-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That’s it. I’m bringing out the good plates." },
-      { "id": "tsunneko-birthday.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s clear! Nobody refill it. This bit’s for cake." }
+      { "id": "tsunneko-birthday.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s clear! Nobody refill it. This bit’s for cake." },
+      { "id": "tsunneko-birthday.taskCompleted.aside", "mood": "pleased", "text": "Done! No, there's no party. Don't look behind that door." }
     ],
     "freeGap": [
       { "id": "tsunneko-birthday.freeGap.fits", "mood": "smug", "text": "{minutes} min to play with! Unwrap “{task}” first." },
       { "id": "tsunneko-birthday.freeGap.short", "mood": "worried", "when": ["short"], "text": "Short party game: how far can you get on “{task}”? No prizes for overtime." },
-      { "id": "tsunneko-birthday.freeGap.long", "mood": "pleased", "when": ["long"], "text": "The big present! A long stretch for “{task}”. Save a slice for yourself." }
+      { "id": "tsunneko-birthday.freeGap.long", "mood": "pleased", "when": ["long"], "text": "The big present! A long stretch for “{task}”. Save a slice for yourself." },
+      { "id": "tsunneko-birthday.freeGap.second", "mood": "pleased", "text": "{minutes} min free! “{task}” fits. I checked before I blew up the balloons." }
     ],
     "idle": [
       { "id": "tsunneko-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of musical chairs? Sit down with one tiny task." },
-      { "id": "tsunneko-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” isn’t a piñata. Stop hitting snooze. Try one little piece." }
+      { "id": "tsunneko-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” isn’t a piñata. Stop hitting snooze. Try one little piece." },
+      { "id": "tsunneko-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet party. Need a glass of water before we try again?" },
+      { "id": "tsunneko-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another rain check for “{task}”? Make the invitation a little easier to accept." }
     ],
     "endOfDay": [
       { "id": "tsunneko-birthday.endOfDay.close", "mood": "sleepy", "text": "{time}! No more work guests. Just us and the leftovers." },
       { "id": "tsunneko-birthday.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No finishes? You still get cake. Don’t argue." },
-      { "id": "tsunneko-birthday.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Make a wish. If it’s more work, try again." }
+      { "id": "tsunneko-birthday.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Make a wish. If it’s more work, try again." },
+      { "id": "tsunneko-birthday.endOfDay.second", "mood": "sleepy", "text": "Party rule number one. Work ends on time. Go on, I saved your slice." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done in all! We’re going to need a bigger cake." },
-      { "id": "tsunneko-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row. The bunting stays up, I suppose." },
+      { "id": "tsunneko-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. The bunting stays up, I suppose." },
       { "id": "tsunneko-birthday.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! New record. Fine, two slices." },
-      { "id": "tsunneko-birthday.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Record day. Who let off that party popper? Oh. Me." }
+      { "id": "tsunneko-birthday.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Record day. Who let off that party popper? Oh. Me." },
+      { "id": "tsunneko-birthday.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done! Who ordered this many candles? Oh. Me." },
+      { "id": "tsunneko-birthday.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. That’s a lot of tiny celebrations you owe yourself." },
+      { "id": "tsunneko-birthday.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! Now I can bring out the big cake." },
+      { "id": "tsunneko-birthday.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record and a perfectly good reason to put the list away." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-birthday.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Who wrapped that? Never mind. It’s yours." }
+      { "id": "tsunneko-birthday.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Who wrapped that? Never mind. It’s yours." },
+      { "id": "tsunneko-birthday.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! That banner was on sale. With your name on it. Lucky, huh?" }
     ],
     "ritualFinished": [
       { "id": "tsunneko-birthday.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Guest list closed. Nice plan. Let the first one in." },
@@ -71,36 +90,48 @@
       { "id": "tsunneko-birthday.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly clean-up done. Fine, you get to pick the music." },
       { "id": "tsunneko-birthday.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the weekly tidy? Pick up one loose end. Just one." },
       { "id": "tsunneko-birthday.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "A year reviewed! Now make a wish. A good one, for you." },
-      { "id": "tsunneko-birthday.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year in pictures? Pick one memory for the album." }
+      { "id": "tsunneko-birthday.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year in pictures? Pick one memory for the album." },
+      { "id": "tsunneko-birthday.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual done! Cue the tiny trumpet. I said tiny!" },
+      { "id": "tsunneko-birthday.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped it? No party foul. Leave one reminder and enjoy the rest." }
     ],
     "goalClosed": [
       { "id": "tsunneko-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! I promised no fuss. How do you feel about a small parade?" },
-      { "id": "tsunneko-birthday.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Cancelled “{goal}”? I’ll put away the banners. You chose well." }
+      { "id": "tsunneko-birthday.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Cancelled “{goal}”? I’ll put away the banners. You chose well." },
+      { "id": "tsunneko-birthday.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I may have gone a little overboard with the balloons." },
+      { "id": "tsunneko-birthday.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the guest list. Good. You looked squeezed in there." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-birthday.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on schedule! Fine, I’ll keep the cake on order." },
       { "id": "tsunneko-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” running late? Shrink the next slice. It still counts." },
-      { "id": "tsunneko-birthday.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? Quit tugging the ribbon. Find the knot first." }
+      { "id": "tsunneko-birthday.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? Quit tugging the ribbon. Find the knot first." },
+      { "id": "tsunneko-birthday.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on time. I can relax about that one. Almost." },
+      { "id": "tsunneko-birthday.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow on “{goal}”? Let’s cut a piece small enough for today." },
+      { "id": "tsunneko-birthday.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "What’s holding up “{goal}”? Do we need another pair of hands?" }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-birthday.inboxCleared.empty", "mood": "proud", "text": "Inbox empty! It got to {count}. Yes, I counted. Yes, I’m impressed." }
+      { "id": "tsunneko-birthday.inboxCleared.empty", "mood": "proud", "text": "Inbox empty! It got to {count}. Yes, I counted. Yes, I’m impressed." },
+      { "id": "tsunneko-birthday.inboxCleared.second", "mood": "proud", "text": "Empty inbox! Now where am I supposed to put this confetti?" }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-birthday.projectSwapped.swap", "mood": "pleased", "text": "“{project}” up next! Finally. Hand it the first slice." }
+      { "id": "tsunneko-birthday.projectSwapped.swap", "mood": "pleased", "text": "“{project}” up next! Finally. Hand it the first slice." },
+      { "id": "tsunneko-birthday.projectSwapped.second", "mood": "smug", "text": "“{project}” gets the first dance. One song, please." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-birthday.taskDropped.drop", "mood": "smug", "text": "“{task}” hung around for {days} days! Good. More cake for us." }
+      { "id": "tsunneko-birthday.taskDropped.drop", "mood": "smug", "text": "“{task}” hung around for {days} days! Good. More cake for us." },
+      { "id": "tsunneko-birthday.taskDropped.second", "mood": "pleased", "text": "“{task}” is off the list. That calls for the good icing." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-birthday.welcomeBack.return", "mood": "pleased", "text": "{days} days! You missed the entrance music. Come in anyway. One task first." },
       { "id": "tsunneko-birthday.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "The balloons went flat waiting. Never mind. Let’s pick one tiny win." },
-      { "id": "tsunneko-birthday.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Overdue guests at the door. One at a time, please. Start there." }
+      { "id": "tsunneko-birthday.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Overdue guests at the door. One at a time, please. Start there." },
+      { "id": "tsunneko-birthday.welcomeBack.second", "mood": "pleased", "text": "There you are! This seat’s free. Ignore the little card with your name on it." }
     ],
     "weekRecap": [
       { "id": "tsunneko-birthday.weekRecap.recap", "mood": "smug", "text": "{done} last week! Pick a favourite. I’ll save it a candle." },
       { "id": "tsunneko-birthday.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! A record. I’ve already ordered the cake." },
       { "id": "tsunneko-birthday.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "From {before} to {done} last week! Fine, a little confetti." },
-      { "id": "tsunneko-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet last week? No need to make up a whole party. One candle today." }
+      { "id": "tsunneko-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet last week? No need to make up a whole party. One candle today." },
+      { "id": "tsunneko-birthday.weekRecap.second", "mood": "smug", "text": "Looking back at last week, what deserved a little more celebration?" }
     ]
   }
 }

@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "axolotl-easter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. I know, I'd rather be behind the basket too. Give it a new date." },
-      { "id": "axolotl-easter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” drifted by on {day}. Pick another time before the egg hunt." }
+      { "id": "axolotl-easter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Past due: “{task}”. Don't sink with it. Try five minutes." },
+      { "id": "axolotl-easter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is in Missed. Did it happen? Mark it Done if so. Breathe." },
+      { "id": "axolotl-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The date on “{task}” has come and gone. One kick will get us moving." },
+      { "id": "axolotl-easter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "About “{appointment}” on {day}… Done or Drop? Take a breath first." }
     ],
     "headsUp": [
-      { "id": "axolotl-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Oh, go on. I'll wait behind the basket." },
-      { "id": "axolotl-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” is calling. I heard it over the bubbles behind the basket. Try five minutes?" },
-      { "id": "axolotl-easter.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Send a little ping. I'll be behind the basket." }
+      { "id": "axolotl-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to wrap up for {event}. Save your place. I'll float here." },
+      { "id": "axolotl-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There's your cue. I'm pouting till you start." },
+      { "id": "axolotl-easter.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Send a little ping. I'll be behind the basket." },
+      { "id": "axolotl-easter.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}” needs you. Don't get pulled into anything deep." },
+      { "id": "axolotl-easter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "You asked me to mention “{task}” now. I remembered, even with my eyes shut." },
+      { "id": "axolotl-easter.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Is “{waiting}” still up in the air? Try a nudge. No need to lurk by the shore." }
     ],
     "ritualDue": [
-      { "id": "axolotl-easter.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan a little day, please. Save a pocket of time for the egg hunt." },
+      { "id": "axolotl-easter.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Time to plan. Leave me a floating break or I'll sulk." },
       { "id": "axolotl-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. Leave tomorrow a note and come float with me behind the basket." },
-      { "id": "axolotl-easter.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Fish out one forgotten plan, then let's share the chocolate egg." },
-      { "id": "axolotl-easter.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What grew back stronger? Tell me over the chocolate egg." }
+      { "id": "axolotl-easter.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "This week's review awaits. Fish out one thing worth keeping." },
+      { "id": "axolotl-easter.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What grew back when you gave it time?" },
+      { "id": "axolotl-easter.ritualDue.second", "mood": "smug", "text": "Time to open that ritual. I could sulk until you start it." }
     ],
     "overLimit": [
-      { "id": "axolotl-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My gills are tired. Park one and come sit behind the basket." },
+      { "id": "axolotl-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit: {limit}. Which can float on its own for a bit?" },
       { "id": "axolotl-easter.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Keep {limit}. Save time for the egg hunt." },
-      { "id": "axolotl-easter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? I can't even count that many painted eggs. Keep {limit}." },
-      { "id": "axolotl-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week's too full to float. Make a little space for the egg hunt." }
+      { "id": "axolotl-easter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? {limit} will do. Save some air." },
+      { "id": "axolotl-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week's too full to float. Make a little space for the egg hunt." },
+      { "id": "axolotl-easter.overLimit.second", "mood": "worried", "text": "Where's the room to breathe? Save me a patch of quiet water." }
     ],
     "inboxGrowing": [
-      { "id": "axolotl-easter.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things in there. I wanted to count painted eggs. Scoop one out?" }
+      { "id": "axolotl-easter.inboxGrowing.sort", "mood": "annoyed", "text": "{count} waiting in there. One decision. Then I get my break." },
+      { "id": "axolotl-easter.inboxGrowing.second", "mood": "smug", "text": "I took a peek in the inbox. What's floating on top?" }
     ],
     "projectStarving": [
-      { "id": "axolotl-easter.projectStarving.attention", "mood": "worried", "text": "{project} is sinking. One little step, then we'll share the chocolate egg." }
+      { "id": "axolotl-easter.projectStarving.attention", "mood": "worried", "text": "“{project}” could use you. One small ripple. That's all I ask." },
+      { "id": "axolotl-easter.projectStarving.second", "mood": "worried", "text": "“{project}” could use some attention. Just dip a toe back in." }
     ],
     "taskCompleted": [
       { "id": "axolotl-easter.taskCompleted.done", "mood": "pleased", "text": "Finished! My ears just bounced. Don't laugh. Do it again!" },
-      { "id": "axolotl-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That's a lot of bubbles. Time for the egg hunt!" },
+      { "id": "axolotl-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already? Even I need a break from cheering." },
       { "id": "axolotl-easter.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one! My bunny-ear headband nearly fell off. I only cheered a little." },
-      { "id": "axolotl-easter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream behind the basket." }
+      { "id": "axolotl-easter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream behind the basket." },
+      { "id": "axolotl-easter.taskCompleted.aside", "mood": "pleased", "text": "Done? Good. You can help me look for the egg I dropped in the pond." }
     ],
     "freeGap": [
-      { "id": "axolotl-easter.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. Try “{task}” and leave a little for the egg hunt?" }
+      { "id": "axolotl-easter.freeGap.fits", "mood": "smug", "text": "A gap for “{task}”: {minutes} min. One gentle push, then come up for air." },
+      { "id": "axolotl-easter.freeGap.second", "mood": "pleased", "text": "How about “{task}” for this {minutes} min gap? If you finish early, we float." }
     ],
     "idle": [
-      { "id": "axolotl-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours adrift. Come up for air behind the basket, then try one thing." },
-      { "id": "axolotl-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps bobbing back. Let it go or take one bite before the egg hunt." }
+      { "id": "axolotl-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Quiet in here. Still swimming? Come up for air." },
+      { "id": "axolotl-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? Keeps bobbing up. Try a smaller piece." },
+      { "id": "axolotl-easter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "You haven't marked anything done in a while. I'd like some company on my break. Hint, hint." },
+      { "id": "axolotl-easter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another reprieve for “{task}”. What's dragging it under?" }
     ],
     "endOfDay": [
       { "id": "axolotl-easter.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Let the day sink. I saved you the chocolate egg." },
-      { "id": "axolotl-easter.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. So what? Tomorrow grows back. Tonight we rest behind the basket." },
-      { "id": "axolotl-easter.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my bunny-ear headband is bobbing. Now please rest." }
+      { "id": "axolotl-easter.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing marked Done? Tomorrow grows back. Rest with me." },
+      { "id": "axolotl-easter.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my bunny-ear headband is bobbing. Now please rest." },
+      { "id": "axolotl-easter.endOfDay.second", "mood": "sleepy", "text": "You're off duty. I'm daydreaming about the egg hunt. Join me?" }
     ],
     "statsMilestone": [
       { "id": "axolotl-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! Imagine that many painted eggs floating past!" },
-      { "id": "axolotl-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row! Take me along for the egg hunt today?" },
+      { "id": "axolotl-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row! I blew a bubble for each." },
       { "id": "axolotl-easter.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet! {count}! I'll be cheering behind the basket." },
-      { "id": "axolotl-easter.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the chocolate egg?" }
+      { "id": "axolotl-easter.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the chocolate egg?" },
+      { "id": "axolotl-easter.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "Your grand total just reached {count}. I'd forgotten the little ones add up too." },
+      { "id": "axolotl-easter.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row with a tick. That's a nice steady current." },
+      { "id": "axolotl-easter.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "This week's already your best at {count}. Now to set a record for floating." },
+      { "id": "axolotl-easter.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Today takes the prize at {count}. I made my proudest bubble. Look up." }
     ],
     "achievementUnlocked": [
-      { "id": "axolotl-easter.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my bunny-ear headband. I'm only a little jealous." }
+      { "id": "axolotl-easter.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my bunny-ear headband. I'm only a little jealous." },
+      { "id": "axolotl-easter.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! I checked the whole basket. You found the best one." }
     ],
     "ritualFinished": [
       { "id": "axolotl-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done! Finally, a little time for the egg hunt." },
-      { "id": "axolotl-easter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time? Come catch your breath behind the basket. Try again next time." }
+      { "id": "axolotl-easter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time? Come catch your breath behind the basket. Try again next time." },
+      { "id": "axolotl-easter.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual complete! Can I stop pouting yet? Good." },
+      { "id": "axolotl-easter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "A pass on the ritual today. Anything worth fishing out first?" }
     ],
     "goalClosed": [
       { "id": "axolotl-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! I almost lost my bunny-ear headband doing flips!" },
-      { "id": "axolotl-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile behind the basket." }
+      { "id": "axolotl-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile behind the basket." },
+      { "id": "axolotl-easter.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You did it! You reached “{goal}”! I forgot how to sulk for a minute." },
+      { "id": "axolotl-easter.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You've decided to let “{goal}” go. Some things feel better once they drift off." }
     ],
     "goalCheckedIn": [
-      { "id": "axolotl-easter.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is swimming along. See? We have time for the egg hunt." },
-      { "id": "axolotl-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Small ripples count. One step before the egg hunt?" },
-      { "id": "axolotl-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Tell me what's in the way. I'm listening behind the basket." }
+      { "id": "axolotl-easter.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” looks good. Easy strokes. Don't wear yourself out." },
+      { "id": "axolotl-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” needs more time? Small ripples count. Try one." },
+      { "id": "axolotl-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Ask for a hand. I'll offer a fin." },
+      { "id": "axolotl-easter.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where it should be. So we can take a floating break, yes?" },
+      { "id": "axolotl-easter.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving a little slowly. Little kicks count. Try one." },
+      { "id": "axolotl-easter.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "Something's in the way of “{goal}”. Can we float around the hard bit?" }
     ],
     "inboxCleared": [
-      { "id": "axolotl-easter.inboxCleared.clear", "mood": "proud", "text": "From {count} to clear water! Come watch the ripples behind the basket." }
+      { "id": "axolotl-easter.inboxCleared.clear", "mood": "proud", "text": "Nothing in the inbox! I can see the bottom! Come look." },
+      { "id": "axolotl-easter.inboxCleared.second", "mood": "proud", "text": "You got to the bottom of the inbox! It's as still as my pond at dawn." }
     ],
     "projectSwapped": [
-      { "id": "axolotl-easter.projectSwapped.switch", "mood": "smug", "text": "Your turn, {project}. One small splash before the egg hunt." }
+      { "id": "axolotl-easter.projectSwapped.switch", "mood": "smug", "text": "A turn for “{project}”. An easy stroke to start, please." },
+      { "id": "axolotl-easter.projectSwapped.second", "mood": "smug", "text": "You brought “{project}” to the front. Start near the surface. I'll wait." }
     ],
     "taskDropped": [
-      { "id": "axolotl-easter.taskDropped.drop", "mood": "pleased", "text": "“{task}” floated away. Let it. Come find me behind the basket." }
+      { "id": "axolotl-easter.taskDropped.drop", "mood": "pleased", "text": "You dropped “{task}”. A little less to pull you under." },
+      { "id": "axolotl-easter.taskDropped.second", "mood": "pleased", "text": "You took “{task}” off the list. I feel lighter just seeing it go." }
     ],
     "welcomeBack": [
-      { "id": "axolotl-easter.welcomeBack.return", "mood": "pleased", "text": "{days} days! I barely sulked. One little task, then the egg hunt?" },
-      { "id": "axolotl-easter.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to a flood? One late thing first. I'm here behind the basket." }
+      { "id": "axolotl-easter.welcomeBack.return", "mood": "pleased", "text": "{days} days! I searched every little hiding place. Start with Now, okay?" },
+      { "id": "axolotl-easter.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to unfinished business? Tread water with me. Pick just one." },
+      { "id": "axolotl-easter.welcomeBack.second", "mood": "pleased", "text": "You're here again! Come float a minute before you dive in." }
     ],
     "weekRecap": [
-      { "id": "axolotl-easter.weekRecap.week", "mood": "smug", "text": "{done} last week. I counted bubbles for each one behind the basket." },
+      { "id": "axolotl-easter.weekRecap.week", "mood": "smug", "text": "Last week: {done} done. A bubble for each. Pick today's first." },
       { "id": "axolotl-easter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet waters last week. Let's start again after the chocolate egg." },
-      { "id": "axolotl-easter.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the chocolate egg?" }
+      { "id": "axolotl-easter.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the chocolate egg?" },
+      { "id": "axolotl-easter.weekRecap.second", "mood": "smug", "text": "A new week already. What would you let sink this time?" }
     ]
   }
 }

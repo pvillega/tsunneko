@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "axolotl-graduation.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. I know, I'd rather be beside the stage too. Give it a new date." },
-      { "id": "axolotl-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” drifted by on {day}. Pick another time before the ceremony." }
+      { "id": "axolotl-graduation.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late. One little push. I'll float here." },
+      { "id": "axolotl-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is in Missed. Done or Drop? I'll wait up here." },
+      { "id": "axolotl-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is on the late list. Let's take a breath and look." },
+      { "id": "axolotl-graduation.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Were you there for “{appointment}”? Mark the outcome in Missed. I'll go back to floating." }
     ],
     "headsUp": [
-      { "id": "axolotl-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Oh, go on. I'll wait beside the stage." },
+      { "id": "axolotl-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} soon. {minutes} min. Save your place. I'll float here." },
       { "id": "axolotl-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” is calling. I heard it over the bubbles beside the stage. Try five minutes?" },
-      { "id": "axolotl-graduation.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Send a little ping. I'll be beside the stage." }
+      { "id": "axolotl-graduation.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A little ping, then let it drift." },
+      { "id": "axolotl-graduation.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Only {minutes} min before you break for “{event}”. Don't get pulled into anything deep." },
+      { "id": "axolotl-graduation.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "You wanted a cue for “{task}”. I sent bubbles first. Did you see them?" },
+      { "id": "axolotl-graduation.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Time to check back on “{waiting}”. Send one bubble of a message. I'll wait." }
     ],
     "ritualDue": [
       { "id": "axolotl-graduation.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan a little day, please. Save a pocket of time for the ceremony." },
-      { "id": "axolotl-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. Leave tomorrow a note and come float with me beside the stage." },
-      { "id": "axolotl-graduation.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Fish out one forgotten plan, then let's share the celebration cake." },
-      { "id": "axolotl-graduation.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What grew back stronger? Tell me over the celebration cake." }
+      { "id": "axolotl-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "End of the workday. Write where you stopped. No sinking back in." },
+      { "id": "axolotl-graduation.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "This week's review awaits. What sank to the bottom of the inbox?" },
+      { "id": "axolotl-graduation.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Before you plan another year… What grew back when you gave it time?" },
+      { "id": "axolotl-graduation.ritualDue.second", "mood": "smug", "text": "Time to open that ritual. Just dip a toe in. For me?" }
     ],
     "overLimit": [
-      { "id": "axolotl-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My gills are tired. Park one and come sit beside the stage." },
-      { "id": "axolotl-graduation.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Keep {limit}. Save time for the ceremony." },
-      { "id": "axolotl-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? I can't even count that many tassels. Keep {limit}." },
-      { "id": "axolotl-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week's too full to float. Make a little space for the ceremony." }
+      { "id": "axolotl-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit: {limit}. Let one drift into Someday." },
+      { "id": "axolotl-graduation.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "That area has {goals} goals. Let one float away for now." },
+      { "id": "axolotl-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Keep {limit}. I want my floating time." },
+      { "id": "axolotl-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "A bit much for one week. Move something. I want a floating break." },
+      { "id": "axolotl-graduation.overLimit.second", "mood": "worried", "text": "You're leaving very little wiggle room. Let one thing go before it pulls you under." }
     ],
     "inboxGrowing": [
-      { "id": "axolotl-graduation.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things in there. I wanted to count tassels. Scoop one out?" }
+      { "id": "axolotl-graduation.inboxGrowing.sort", "mood": "annoyed", "text": "{count} waiting in there. Fish out the oldest one. I'll wait." },
+      { "id": "axolotl-graduation.inboxGrowing.second", "mood": "smug", "text": "A little inbox business awaits. Fish one thing out. Just one." }
     ],
     "projectStarving": [
-      { "id": "axolotl-graduation.projectStarving.attention", "mood": "worried", "text": "{project} is sinking. One little step, then we'll share the celebration cake." }
+      { "id": "axolotl-graduation.projectStarving.attention", "mood": "worried", "text": "“{project}” could use you. Bring it up for air. One step." },
+      { "id": "axolotl-graduation.projectStarving.second", "mood": "worried", "text": "Who's looking after “{project}”? One small splash to wake it up?" }
     ],
     "taskCompleted": [
       { "id": "axolotl-graduation.taskCompleted.done", "mood": "pleased", "text": "You did it! I flipped my tassel so hard I splashed the front row." },
       { "id": "axolotl-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That's a lot of bubbles. Time for the ceremony!" },
       { "id": "axolotl-graduation.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one! My mortarboard nearly fell off. I only cheered a little." },
-      { "id": "axolotl-graduation.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream beside the stage." }
+      { "id": "axolotl-graduation.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream beside the stage." },
+      { "id": "axolotl-graduation.taskCompleted.aside", "mood": "pleased", "text": "Done! Permission to throw my cap? Too late. Can you reach that branch?" }
     ],
     "freeGap": [
-      { "id": "axolotl-graduation.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. Try “{task}” and leave a little for the ceremony?" }
+      { "id": "axolotl-graduation.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. Try “{task}” and leave a little for the ceremony?" },
+      { "id": "axolotl-graduation.freeGap.second", "mood": "pleased", "text": "With {minutes} min open, “{task}” should fit. If you finish early, we float." }
     ],
     "idle": [
-      { "id": "axolotl-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours adrift. Come up for air beside the stage, then try one thing." },
-      { "id": "axolotl-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps bobbing back. Let it go or take one bite before the ceremony." }
+      { "id": "axolotl-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Quiet in here. One little ripple when you're ready." },
+      { "id": "axolotl-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Still putting off “{task}”? Too heavy? Split it. I'll float here." },
+      { "id": "axolotl-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It's been quiet for {hours} hours. Deep in thought? Come up for air." },
+      { "id": "axolotl-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has slept through several nudges. What's dragging it under?" }
     ],
     "endOfDay": [
       { "id": "axolotl-graduation.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Let the day sink. I saved you the celebration cake." },
-      { "id": "axolotl-graduation.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. So what? Tomorrow grows back. Tonight we rest beside the stage." },
-      { "id": "axolotl-graduation.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my mortarboard is bobbing. Now please rest." }
+      { "id": "axolotl-graduation.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing marked Done? You still get to float. Come on." },
+      { "id": "axolotl-graduation.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my mortarboard is bobbing. Now please rest." },
+      { "id": "axolotl-graduation.endOfDay.second", "mood": "sleepy", "text": "That's the end of your working day. I'm daydreaming about the caps flying. Join me?" }
     ],
     "statsMilestone": [
       { "id": "axolotl-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! Imagine that many tassels floating past!" },
-      { "id": "axolotl-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row! Take me along for the ceremony today?" },
+      { "id": "axolotl-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row! I'm saving up a very big cheer." },
       { "id": "axolotl-graduation.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet! {count}! I'll be cheering beside the stage." },
-      { "id": "axolotl-graduation.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the celebration cake?" }
+      { "id": "axolotl-graduation.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the celebration cake?" },
+      { "id": "axolotl-graduation.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks down so far! I'd forgotten the little ones add up too." },
+      { "id": "axolotl-graduation.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "You kept it up for {days} workdays. You kept swimming. I may have dozed off." },
+      { "id": "axolotl-graduation.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} so far this week! A new high! Now to set a record for floating." },
+      { "id": "axolotl-graduation.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You've set a daily record with {count}. Leave a little energy for doing nothing." }
     ],
     "achievementUnlocked": [
-      { "id": "axolotl-graduation.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my mortarboard. I'm only a little jealous." }
+      { "id": "axolotl-graduation.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my mortarboard. I'm only a little jealous." },
+      { "id": "axolotl-graduation.achievementUnlocked.pride", "mood": "proud", "text": "An extra honour for “{achievement}”. I practised the little bow. Did you see?" }
     ],
     "ritualFinished": [
       { "id": "axolotl-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done! Finally, a little time for the ceremony." },
-      { "id": "axolotl-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time? Come catch your breath beside the stage. Try again next time." }
+      { "id": "axolotl-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipping this one? No sulking. That's my job. Try next time." },
+      { "id": "axolotl-graduation.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual complete! One small victory lap around the pond." },
+      { "id": "axolotl-graduation.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipping this one? Anything worth fishing out first?" }
     ],
     "goalClosed": [
       { "id": "axolotl-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! I almost lost my mortarboard doing flips!" },
-      { "id": "axolotl-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile beside the stage." }
+      { "id": "axolotl-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile beside the stage." },
+      { "id": "axolotl-graduation.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is across the finish line! I was saving that splash for you." },
+      { "id": "axolotl-graduation.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You chose to leave “{goal}” behind. Good. That one was pulling at you." }
     ],
     "goalCheckedIn": [
       { "id": "axolotl-graduation.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is swimming along. See? We have time for the ceremony." },
-      { "id": "axolotl-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Small ripples count. One step before the ceremony?" },
-      { "id": "axolotl-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Tell me what's in the way. I'm listening beside the stage." }
+      { "id": "axolotl-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Give it a few minutes, then drift." },
+      { "id": "axolotl-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Come up for air. What's in the way?" },
+      { "id": "axolotl-graduation.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "No trouble with “{goal}” so far. No splashing required. I like this pace." },
+      { "id": "axolotl-graduation.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Progress on “{goal}” feels slow. Even a tiny fin takes time to grow." },
+      { "id": "axolotl-graduation.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” seems to have jammed. Tell me what's holding it down." }
     ],
     "inboxCleared": [
-      { "id": "axolotl-graduation.inboxCleared.clear", "mood": "proud", "text": "From {count} to clear water! Come watch the ripples beside the stage." }
+      { "id": "axolotl-graduation.inboxCleared.clear", "mood": "proud", "text": "Nothing in the inbox! Look at all that space to float." },
+      { "id": "axolotl-graduation.inboxCleared.second", "mood": "proud", "text": "You got to the bottom of the inbox! I could watch that lovely nothing all day." }
     ],
     "projectSwapped": [
-      { "id": "axolotl-graduation.projectSwapped.switch", "mood": "smug", "text": "Your turn, {project}. One small splash before the ceremony." }
+      { "id": "axolotl-graduation.projectSwapped.switch", "mood": "smug", "text": "A turn for “{project}”. One splash. Then I get you back." },
+      { "id": "axolotl-graduation.projectSwapped.second", "mood": "smug", "text": "You're giving “{project}” the lead. Start near the surface. I'll wait." }
     ],
     "taskDropped": [
-      { "id": "axolotl-graduation.taskDropped.drop", "mood": "pleased", "text": "“{task}” floated away. Let it. Come find me beside the stage." }
+      { "id": "axolotl-graduation.taskDropped.drop", "mood": "pleased", "text": "“{task}” dropped after {days} days. Let it drift. You look lighter." },
+      { "id": "axolotl-graduation.taskDropped.second", "mood": "pleased", "text": "That's {days} days of “{task}” behind you. Leave it on the bottom, please." }
     ],
     "welcomeBack": [
-      { "id": "axolotl-graduation.welcomeBack.return", "mood": "pleased", "text": "{days} days! I barely sulked. One little task, then the ceremony?" },
-      { "id": "axolotl-graduation.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to a flood? One late thing first. I'm here beside the stage." }
+      { "id": "axolotl-graduation.welcomeBack.return", "mood": "pleased", "text": "{days} days away. No make-up exam, promise. Let's try one easy question." },
+      { "id": "axolotl-graduation.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to unfinished business? One at a time. I'll float here." },
+      { "id": "axolotl-graduation.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days! Come float a minute before you dive in." }
     ],
     "weekRecap": [
-      { "id": "axolotl-graduation.weekRecap.week", "mood": "smug", "text": "{done} last week. I counted bubbles for each one beside the stage." },
-      { "id": "axolotl-graduation.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet waters last week. Let's start again after the celebration cake." },
-      { "id": "axolotl-graduation.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the celebration cake?" }
+      { "id": "axolotl-graduation.weekRecap.week", "mood": "smug", "text": "Last week: {done} done. This week, put floating time in first." },
+      { "id": "axolotl-graduation.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week was quiet. We'll drift back in together." },
+      { "id": "axolotl-graduation.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the celebration cake?" },
+      { "id": "axolotl-graduation.weekRecap.second", "mood": "smug", "text": "Looking back at last week… What would you let sink this time?" }
     ]
   }
 }

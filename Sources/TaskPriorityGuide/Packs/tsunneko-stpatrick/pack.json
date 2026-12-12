@@ -7,61 +7,80 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is late. Wish harder? Kidding. Give it ten minutes now." },
-      { "id": "tsunneko-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}”? Rotten luck. Ask when they’re free again." }
+      { "id": "tsunneko-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” turned up in Missed. Done or Drop? No coin toss." },
+      { "id": "tsunneko-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Don’t wait for a lucky break. Open it." },
+      { "id": "tsunneko-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Check Missed. The coin isn’t answering this one." }
     ],
     "headsUp": [
       { "id": "tsunneko-stpatrick.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min till you need to switch to “{event}”. Don’t chance it. Get ready." },
       { "id": "tsunneko-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” now. Funny how reminders work better than charms. Off you go." },
-      { "id": "tsunneko-stpatrick.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” won’t answer a lucky penny. Try a quick message." }
+      { "id": "tsunneko-stpatrick.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” won’t answer a lucky penny. Try a quick message." },
+      { "id": "tsunneko-stpatrick.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Give yourself a head start. Better odds." },
+      { "id": "tsunneko-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now. You set that reminder. Save the credit for yourself." },
+      { "id": "tsunneko-stpatrick.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Don’t rely on telepathy for “{waiting}”. A short question improves your odds." }
     ],
     "ritualDue": [
       { "id": "tsunneko-stpatrick.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Trusting luck with today? Pick your first task and prove me wrong." },
       { "id": "tsunneko-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Pushing your luck again? Save a note for morning and call it." },
       { "id": "tsunneko-stpatrick.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which wins were luck? Go on, show me the work." },
-      { "id": "tsunneko-stpatrick.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Name one thing you made happen without a charm." }
+      { "id": "tsunneko-stpatrick.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Name one thing you made happen without a charm." },
+      { "id": "tsunneko-stpatrick.ritualDue.second", "mood": "smug", "text": "Ritual due. It’s no good rubbing the clover. Open the banner." }
     ],
     "overLimit": [
       { "id": "tsunneko-stpatrick.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? Even a clover runs out of leaves. Choose {limit}." },
       { "id": "tsunneko-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "Juggling {projects} projects? Don’t tempt fate. Get back to {limit}." },
       { "id": "tsunneko-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Planning on a miracle? Choose {limit} instead." },
-      { "id": "tsunneko-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Counting on perfect timing this week? Give yourself a spare hour." }
+      { "id": "tsunneko-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Counting on perfect timing this week? Give yourself a spare hour." },
+      { "id": "tsunneko-stpatrick.overLimit.second", "mood": "worried", "text": "Counting on everything going right? Hedge your bets. Leave something out." }
     ],
     "inboxGrowing": [
       { "id": "tsunneko-stpatrick.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox. No charm for that. Clarify one and surprise me." },
-      { "id": "tsunneko-stpatrick.inboxGrowing.age", "mood": "worried", "text": "{days} days in there? The oldest item could use a change of fortune. Sort it." }
+      { "id": "tsunneko-stpatrick.inboxGrowing.age", "mood": "worried", "text": "{days} days in there? The oldest item could use a change of fortune. Sort it." },
+      { "id": "tsunneko-stpatrick.inboxGrowing.second", "mood": "smug", "text": "Your inbox won’t sort itself by magic. Give one item a fair hearing." }
     ],
     "projectStarving": [
       { "id": "tsunneko-stpatrick.projectStarving.turn", "mood": "worried", "text": "“{project}” drew the short straw. Give it the next turn." },
-      { "id": "tsunneko-stpatrick.projectStarving.absence", "mood": "annoyed", "text": "{days} days without a turn for “{project}”. Change the odds. Swap it in." }
+      { "id": "tsunneko-stpatrick.projectStarving.absence", "mood": "annoyed", "text": "{days} days without a turn for “{project}”. Change the odds. Swap it in." },
+      { "id": "tsunneko-stpatrick.projectStarving.second", "mood": "worried", "text": "“{project}” is overdue a bit of good fortune. Give it ten minutes instead." }
     ],
     "taskCompleted": [
       { "id": "tsunneko-stpatrick.taskCompleted.done", "mood": "pleased", "text": "Lucky break? Oh, all right. You earned that one." },
       { "id": "tsunneko-stpatrick.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "One down already? That’s how you make your own luck." },
       { "id": "tsunneko-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Too many to call it luck anymore." },
-      { "id": "tsunneko-stpatrick.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s empty. Don’t push your luck. Take the break." }
+      { "id": "tsunneko-stpatrick.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s empty. Don’t push your luck. Take the break." },
+      { "id": "tsunneko-stpatrick.taskCompleted.aside", "mood": "pleased", "text": "Done. That clover just sat there. You did the work." }
     ],
     "freeGap": [
       { "id": "tsunneko-stpatrick.freeGap.fits", "mood": "smug", "text": "Lucky you, {minutes} min free. Better still, “{task}” fits." },
       { "id": "tsunneko-stpatrick.freeGap.short", "mood": "worried", "when": ["short"], "text": "Less than an hour. Don’t gamble on two. Try “{task}”." },
-      { "id": "tsunneko-stpatrick.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long gap like this? Don’t waste it tossing coins. Start “{task}”." }
+      { "id": "tsunneko-stpatrick.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long gap like this? Don’t waste it tossing coins. Start “{task}”." },
+      { "id": "tsunneko-stpatrick.freeGap.second", "mood": "pleased", "text": "{minutes} min for “{task}”. No lucky guess. I checked the time." }
     ],
     "idle": [
       { "id": "tsunneko-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours waiting for a sign? Here. Pick the easiest job." },
-      { "id": "tsunneko-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozing “{task}” again won’t change the odds. Try half of it." }
+      { "id": "tsunneko-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozing “{task}” again won’t change the odds. Try half of it." },
+      { "id": "tsunneko-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet spell. If you’re waiting for inspiration, give it a walk to catch up." },
+      { "id": "tsunneko-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. What would shorten the odds of starting it?" }
     ],
     "endOfDay": [
       { "id": "tsunneko-stpatrick.endOfDay.close", "mood": "sleepy", "text": "{time}. Don’t chance another job. Put your feet up." },
       { "id": "tsunneko-stpatrick.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing landed? One dry day doesn’t decide tomorrow. Bed." },
-      { "id": "tsunneko-stpatrick.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Hard to argue with that. Rest your lucky feet." }
+      { "id": "tsunneko-stpatrick.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Hard to argue with that. Rest your lucky feet." },
+      { "id": "tsunneko-stpatrick.endOfDay.second", "mood": "sleepy", "text": "Work’s over. Lucky you. Actually, no. You set those hours for a reason." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} total. Try blaming that on luck. I dare you." },
-      { "id": "tsunneko-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. My clover’s out of a job. Good." },
+      { "id": "tsunneko-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. My clover’s out of a job. Good." },
       { "id": "tsunneko-stpatrick.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record! And the clover was in my pocket." },
-      { "id": "tsunneko-stpatrick.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New best. If you say luck, I’ll hiss." }
+      { "id": "tsunneko-stpatrick.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New best. If you say luck, I’ll hiss." },
+      { "id": "tsunneko-stpatrick.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} in all. I’d like to see a lucky penny manage that." },
+      { "id": "tsunneko-stpatrick.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} steady workdays. Luck doesn’t show up that reliably." },
+      { "id": "tsunneko-stpatrick.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet, {count}. Go on, take the credit before the clover does." },
+      { "id": "tsunneko-stpatrick.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record. Don’t push your luck. Enjoy it." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-stpatrick.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Better than a lucky charm. You earned it." }
+      { "id": "tsunneko-stpatrick.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Better than a lucky charm. You earned it." },
+      { "id": "tsunneko-stpatrick.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! Lucky? I saw the work. Take the credit." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-stpatrick.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "A plan! There goes my chance to lecture you on luck." },
@@ -71,36 +90,48 @@
       { "id": "tsunneko-stpatrick.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Harder than finding a four-leaf clover. Well done." },
       { "id": "tsunneko-stpatrick.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Trusting next week to luck? Check Monday’s calendar at least." },
       { "id": "tsunneko-stpatrick.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. See how much you did without a lucky break?" },
-      { "id": "tsunneko-stpatrick.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No yearly look back? Name one win you earned fair and square." }
+      { "id": "tsunneko-stpatrick.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No yearly look back? Name one win you earned fair and square." },
+      { "id": "tsunneko-stpatrick.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual done. No charms necessary. Just you, as usual." },
+      { "id": "tsunneko-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped the ritual? Don’t gamble on remembering the important bit. Note it." }
     ],
     "goalClosed": [
       { "id": "tsunneko-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Don’t thank the clover. Thank yourself." },
-      { "id": "tsunneko-stpatrick.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Walked away from “{goal}”? Good judgement beats a lucky break." }
+      { "id": "tsunneko-stpatrick.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Walked away from “{goal}”? Good judgement beats a lucky break." },
+      { "id": "tsunneko-stpatrick.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I suppose I owe you a whole field of clover." },
+      { "id": "tsunneko-stpatrick.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is out. Smart. You knew when to leave the table." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-stpatrick.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Same trick next week, please. The work one." },
       { "id": "tsunneko-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowing down? Tip the odds. Book ten minutes." },
-      { "id": "tsunneko-stpatrick.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck. Put that penny away. Who could help?" }
+      { "id": "tsunneko-stpatrick.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck. Put that penny away. Who could help?" },
+      { "id": "tsunneko-stpatrick.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” looks good. Stick with what you’re doing. It’s clearly more than luck." },
+      { "id": "tsunneko-stpatrick.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” moving slowly? A little practice today will do more than a wish." },
+      { "id": "tsunneko-stpatrick.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Change one thing and see if your luck changes too." }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-stpatrick.inboxCleared.empty", "mood": "proud", "text": "From {count} to zero. That took more than crossed fingers. Nicely done." }
+      { "id": "tsunneko-stpatrick.inboxCleared.empty", "mood": "proud", "text": "From {count} to zero. That took more than crossed fingers. Nicely done." },
+      { "id": "tsunneko-stpatrick.inboxCleared.second", "mood": "proud", "text": "The inbox is empty! Check the bottom. I may have left a little gold." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-stpatrick.projectSwapped.swap", "mood": "pleased", "text": "“{project}” gets a turn. See? You can change its luck." }
+      { "id": "tsunneko-stpatrick.projectSwapped.swap", "mood": "pleased", "text": "“{project}” gets a turn. See? You can change its luck." },
+      { "id": "tsunneko-stpatrick.projectSwapped.second", "mood": "smug", "text": "“{project}” gets a chance. You picked it. Now give it a little time." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-stpatrick.taskDropped.drop", "mood": "smug", "text": "“{task}” got {days} days to turn lucky. Good call letting go." }
+      { "id": "tsunneko-stpatrick.taskDropped.drop", "mood": "smug", "text": "“{task}” got {days} days to turn lucky. Good call letting go." },
+      { "id": "tsunneko-stpatrick.taskDropped.second", "mood": "pleased", "text": "You let “{task}” go. I like your odds better already." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-stpatrick.welcomeBack.return", "mood": "pleased", "text": "{days} days gone. Lucky me, you’re back. Pick one easy job." },
       { "id": "tsunneko-stpatrick.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Long time away. I almost bought a charm. Just ease back in." },
-      { "id": "tsunneko-stpatrick.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late tasks waiting? No dice rolling. Check the earliest deadline." }
+      { "id": "tsunneko-stpatrick.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late tasks waiting? No dice rolling. Check the earliest deadline." },
+      { "id": "tsunneko-stpatrick.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days! The penny in my pocket wasn’t a wish for you. Probably." }
     ],
     "weekRecap": [
       { "id": "tsunneko-stpatrick.weekRecap.recap", "mood": "smug", "text": "{done} last week. Pick one thing that worked and try it again." },
       { "id": "tsunneko-stpatrick.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. A record. I’ll let you rub my hat for luck now." },
       { "id": "tsunneko-stpatrick.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done} last week, up from {before}. Lucky streak? I doubt it." },
-      { "id": "tsunneko-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Dry spell last week? Don’t hunt for clovers. Pick one tiny win." }
+      { "id": "tsunneko-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Dry spell last week? Don’t hunt for clovers. Pick one tiny win." },
+      { "id": "tsunneko-stpatrick.weekRecap.second", "mood": "smug", "text": "What went right last week that you could repeat without relying on luck?" }
     ]
   }
 }

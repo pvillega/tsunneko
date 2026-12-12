@@ -66,8 +66,8 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
 }
 
 @Suite struct GuideEngineTests {
-  /// Every mascot needs an own line and the generic pool a line for every situation, so a bubble
-  /// can always mix both.
+  /// Each situation needs a second distinct line in the mascot's voice, even when optional
+  /// values are missing. The shared pool must also have a line that fits.
   @Test func everySituationHasAnOwnLineForEveryMascotAndAGenericLine() {
     let now = at(0, 12, 30)
     let area = UUID()
@@ -91,7 +91,12 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
           $0.areaNames = [area: "Work"]
         }
       ),
+      (
+        .overLimit, "goals without an area name",
+        { $0.limitWarnings = [.goals(areaID: area, count: 3, limit: 2)] }
+      ),
       (.overLimit, "hours", { $0.limitWarnings = [.plannedHours(load: 1.2, limit: 1)] }),
+      (.overLimit, "no capacity", { $0.capacityLoad = .infinity }),
       (.overLimit, "plan", { $0.limitWarnings = [.dailyPlan(count: 7, limit: 5)] }),
       (.overLimit, "amber", { $0.capacityLoad = 0.9 }),
       (.inboxGrowing, "count", fullInbox),
@@ -267,8 +272,10 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
         ).first
         #expect(candidate?.trigger == trigger, "\(name)")
         guard let candidate else { continue }
+        let own = engine.eligible(pack.lines, for: candidate)
         #expect(
-          !engine.eligible(pack.lines, for: candidate).isEmpty, "\(pack.id) has no line for \(name)"
+          Set(own.map { $0.filled(with: candidate.values) }).count >= 2,
+          "\(pack.id) needs two different lines for \(name)"
         )
         #expect(
           !engine.eligible(generic, for: candidate).isEmpty, "generic has no line for \(name)")

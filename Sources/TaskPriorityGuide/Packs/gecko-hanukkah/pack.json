@@ -7,88 +7,119 @@
   "lines": {
     "overdue": [
       { "id": "gecko-hanukkah.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, by the menorah. Pick a new time." },
-      { "id": "gecko-hanukkah.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was by the menorah. Try another time." }
+      { "id": "gecko-hanukkah.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is in Missed. I wasn't there. Done or Drop?" },
+      { "id": "gecko-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Look what went past due. “{task}”! Still legible from here. What's left?" },
+      { "id": "gecko-hanukkah.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Did you make it to “{appointment}” on {day}? Give Missed a nod if so." }
     ],
     "headsUp": [
-      { "id": "gecko-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the last latke." },
-      { "id": "gecko-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my dreidel clip." },
-      { "id": "gecko-hanukkah.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait by the menorah." }
+      { "id": "gecko-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} soon. {minutes} min. I checked twice. Go." },
+      { "id": "gecko-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. I stopped spinning the dreidel. You can start." },
+      { "id": "gecko-hanukkah.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask once. Then let them answer." },
+      { "id": "gecko-hanukkah.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” is coming up. {minutes} min to spare. My tail's pointing at the clock." },
+      { "id": "gecko-hanukkah.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "This is your signal for “{task}”. Yes, I kept track. It's a quiet wall." },
+      { "id": "gecko-hanukkah.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Check for a reply before you prod." }
     ],
     "ritualDue": [
-      { "id": "gecko-hanukkah.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before a game of dreidel. I'll notice." },
-      { "id": "gecko-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the last latke." },
-      { "id": "gecko-hanukkah.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted gelt coins." },
-      { "id": "gecko-hanukkah.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch by the menorah. What stays?" }
+      { "id": "gecko-hanukkah.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Time to plan. Keep it short. Better view that way." },
+      { "id": "gecko-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "End of the workday. One line about tomorrow. Then go." },
+      { "id": "gecko-hanukkah.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "This week's review awaits. Start with the inbox. I can see it." },
+      { "id": "gecko-hanukkah.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch by the menorah. What stays?" },
+      { "id": "gecko-hanukkah.ritualDue.second", "mood": "smug", "text": "There's a ritual due. Tap it. Save us both some blinking." }
     ],
     "overLimit": [
-      { "id": "gecko-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be by the menorah." },
+      { "id": "gecko-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit: {limit}. Set one aside. I'll remember it." },
       { "id": "gecko-hanukkah.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count gelt coins instead. Keep {limit}." },
-      { "id": "gecko-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, by the menorah." },
-      { "id": "gecko-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot by the menorah. Move something." }
+      { "id": "gecko-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Trim to {limit}. I'll notice." },
+      { "id": "gecko-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "A bit much for one week. Move something. Yes, I checked." },
+      { "id": "gecko-hanukkah.overLimit.second", "mood": "worried", "text": "I don't see much space for you in there. Clear a corner. This one's taken." }
     ],
     "inboxGrowing": [
-      { "id": "gecko-hanukkah.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting gelt coins. Sort the oldest." }
+      { "id": "gecko-hanukkah.inboxGrowing.sort", "mood": "annoyed", "text": "{count} waiting in there. Pick one. I'll notice the difference." },
+      { "id": "gecko-hanukkah.inboxGrowing.second", "mood": "smug", "text": "{count} waiting in the inbox. I'd start with the oldest. It's been staring." }
     ],
     "projectStarving": [
-      { "id": "gecko-hanukkah.projectStarving.attention", "mood": "worried", "text": "I see more of my dreidel clip than of {project}. Give it ten minutes." }
+      { "id": "gecko-hanukkah.projectStarving.attention", "mood": "worried", "text": "“{project}” could use you. One task. I'll see it from here." },
+      { "id": "gecko-hanukkah.projectStarving.second", "mood": "worried", "text": "“{project}” is going quiet over there. I noticed. Try one small move." }
     ],
     "taskCompleted": [
       { "id": "gecko-hanukkah.taskCompleted.done", "mood": "pleased", "text": "Done. My dreidel's still spinning. Quick work." },
       { "id": "gecko-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of gelt coins to count them on." },
       { "id": "gecko-hanukkah.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch by the menorah." },
-      { "id": "gecko-hanukkah.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy a game of dreidel." }
+      { "id": "gecko-hanukkah.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy a game of dreidel." },
+      { "id": "gecko-hanukkah.taskCompleted.aside", "mood": "pleased", "text": "Finished. Put a coin on your side. I wasn't keeping score. Officially." }
     ],
     "freeGap": [
-      { "id": "gecko-hanukkah.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break by the menorah." }
+      { "id": "gecko-hanukkah.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break by the menorah." },
+      { "id": "gecko-hanukkah.freeGap.second", "mood": "pleased", "text": "I found {minutes} min that could fit “{task}”. Try it. I'll keep one eye on the time." }
     ],
     "idle": [
-      { "id": "gecko-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about by the menorah? Start small." },
-      { "id": "gecko-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my dreidel clip knows it. Do it or drop it." }
+      { "id": "gecko-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Quiet in here. Try one small step. I'll spot it." },
+      { "id": "gecko-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my dreidel clip knows it. Do it or drop it." },
+      { "id": "gecko-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "A long spell without a checkmark. Did we start a staring contest? Blink." },
+      { "id": "gecko-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Still not quite time for “{task}”? I'd start by peeling off one corner." }
     ],
     "endOfDay": [
       { "id": "gecko-hanukkah.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be by the menorah tomorrow." },
-      { "id": "gecko-hanukkah.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the last latke." },
-      { "id": "gecko-hanukkah.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the last latke." }
+      { "id": "gecko-hanukkah.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing marked Done? Doesn't mean you didn't work. Rest." },
+      { "id": "gecko-hanukkah.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the last latke." },
+      { "id": "gecko-hanukkah.endOfDay.second", "mood": "sleepy", "text": "The rest can wait till tomorrow. I can see the candlelight. There's room for two." }
     ],
     "statsMilestone": [
       { "id": "gecko-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of gelt coins. Huh." },
-      { "id": "gecko-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here by the menorah. So are you." },
+      { "id": "gecko-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row! I saw every one." },
       { "id": "gecko-hanukkah.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my dreidel clip." },
-      { "id": "gecko-hanukkah.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the last latke." }
+      { "id": "gecko-hanukkah.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the last latke." },
+      { "id": "gecko-hanukkah.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "You've finished {count} altogether! I kept a tally under my tail. For balance." },
+      { "id": "gecko-hanukkah.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "That's {days} workdays back to back. The little marks line up perfectly." },
+      { "id": "gecko-hanukkah.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} beats your best week! I nearly slipped off the wall." },
+      { "id": "gecko-hanukkah.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Daily record broken. {count} done! I moved closer. To check the figure." }
     ],
     "achievementUnlocked": [
-      { "id": "gecko-hanukkah.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my dreidel clip. Yours, though." }
+      { "id": "gecko-hanukkah.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my dreidel clip. Yours, though." },
+      { "id": "gecko-hanukkah.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I stopped watching the dreidel for that. Worth it." }
     ],
     "ritualFinished": [
       { "id": "gecko-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the last latke." },
-      { "id": "gecko-hanukkah.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before a game of dreidel." }
+      { "id": "gecko-hanukkah.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipping this one? Noticed. Save a note for later." },
+      { "id": "gecko-hanukkah.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Another ritual put to bed. No loose corner that I can see." },
+      { "id": "gecko-hanukkah.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "We'll leave this ritual here. A blank spot. I can live with that." }
     ],
     "goalClosed": [
       { "id": "gecko-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot by the menorah." },
-      { "id": "gecko-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for a game of dreidel. Sensible." }
+      { "id": "gecko-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for a game of dreidel. Sensible." },
+      { "id": "gecko-hanukkah.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is yours! Best thing I've seen since the candlelight." },
+      { "id": "gecko-hanukkah.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You called time on “{goal}”. There. The wall holds up without it." }
     ],
     "goalCheckedIn": [
-      { "id": "gecko-hanukkah.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot by the menorah." },
-      { "id": "gecko-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot by the menorah." },
-      { "id": "gecko-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the last latke." }
+      { "id": "gecko-hanukkah.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” looks good. I knew. I have a good view." },
+      { "id": "gecko-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. An inch counts from here." },
+      { "id": "gecko-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Look from up here. What's in the way?" },
+      { "id": "gecko-hanukkah.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along on schedule. I give it a small nod. That's a lot." },
+      { "id": "gecko-hanukkah.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” could use a bit of help. Move one toe. I'll notice." },
+      { "id": "gecko-hanukkah.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No way forward on “{goal}” yet? Try changing your grip. Just one toe." }
     ],
     "inboxCleared": [
-      { "id": "gecko-hanukkah.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the last latke." }
+      { "id": "gecko-hanukkah.inboxCleared.clear", "mood": "proud", "text": "Nothing in the inbox! Even from up here. Well done." },
+      { "id": "gecko-hanukkah.inboxCleared.second", "mood": "proud", "text": "The inbox is empty again. I suppose that's worth coming down for." }
     ],
     "projectSwapped": [
-      { "id": "gecko-hanukkah.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot by the menorah." }
+      { "id": "gecko-hanukkah.projectSwapped.switch", "mood": "smug", "text": "A turn for “{project}”. Start small. I'm watching. Casually." },
+      { "id": "gecko-hanukkah.projectSwapped.second", "mood": "smug", "text": "“{project}” gets your attention now. I'm facing that way already." }
     ],
     "taskDropped": [
-      { "id": "gecko-hanukkah.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, by the menorah. Good." }
+      { "id": "gecko-hanukkah.taskDropped.drop", "mood": "pleased", "text": "You dropped “{task}”. That's one less thing stuck to you." },
+      { "id": "gecko-hanukkah.taskDropped.second", "mood": "pleased", "text": "No more “{task}” hanging over you. I was wondering when you'd peel it off." }
     ],
     "welcomeBack": [
-      { "id": "gecko-hanukkah.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here by the menorah. Check Now." },
-      { "id": "gecko-hanukkah.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot by the menorah." }
+      { "id": "gecko-hanukkah.welcomeBack.return", "mood": "pleased", "text": "{days} days. Kept a spot near the lights. No, the wall isn't full. Come over." },
+      { "id": "gecko-hanukkah.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to unfinished business? Start with one. I'll stick around." },
+      { "id": "gecko-hanukkah.welcomeBack.second", "mood": "pleased", "text": "It's been {days} days. Hello again. I'm still here. I moved a toe." }
     ],
     "weekRecap": [
-      { "id": "gecko-hanukkah.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot by the menorah. Pick one for today." },
+      { "id": "gecko-hanukkah.weekRecap.week", "mood": "smug", "text": "Last week: {done} done. I remember. Which one mattered?" },
       { "id": "gecko-hanukkah.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted gelt coins instead. Start with one." },
-      { "id": "gecko-hanukkah.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my dreidel clip. Once." }
+      { "id": "gecko-hanukkah.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. New record. Lost count of the coins. Not the ticks." },
+      { "id": "gecko-hanukkah.weekRecap.second", "mood": "smug", "text": "Before you put last week away… Which little thing did you notice?" }
     ]
   }
 }

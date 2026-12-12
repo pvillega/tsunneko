@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "bunny-newyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the countdown, set a new time!" },
-      { "id": "bunny-newyear.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My party hat nearly fell off! Look in Missed." }
+      { "id": "bunny-newyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. Five minutes! I’ll stand guard!" },
+      { "id": "bunny-newyear.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” is in Missed. Did you go? Tick it off if you did!" },
+      { "id": "bunny-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Past the deadline on “{task}”! No sprinting to catch up!" },
+      { "id": "bunny-newyear.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Did “{appointment}” happen on {day}? Done or Drop? No essay! I checked!" }
     ],
     "headsUp": [
-      { "id": "bunny-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the streamers!" },
-      { "id": "bunny-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my party hat is nodding at you." },
-      { "id": "bunny-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go see the fireworks." }
+      { "id": "bunny-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} next. {minutes} min to spare. Grab your things! Carefully!" },
+      { "id": "bunny-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There’s your cue. Start small! I’ll mind the clock!" },
+      { "id": "bunny-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go see the fireworks." },
+      { "id": "bunny-newyear.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "In {minutes} min it’s time to turn to “{event}”! Don’t make me chase you out the door!" },
+      { "id": "bunny-newyear.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Time for “{task}”! Both ears up! Yours too!" },
+      { "id": "bunny-newyear.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Time to check back on “{waiting}”. One line will do! Don’t rewrite it ten times!" }
     ],
     "ritualDue": [
-      { "id": "bunny-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to see the fireworks, or else!" },
+      { "id": "bunny-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Time to plan. No packing every minute! I mean it!" },
       { "id": "bunny-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a glass of fizz." },
-      { "id": "bunny-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my party hat!" },
-      { "id": "bunny-newyear.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a glass of fizz." }
+      { "id": "bunny-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Your week needs a look. Where did the breaks go? Put them back!" },
+      { "id": "bunny-newyear.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which bit made you hop for joy?" },
+      { "id": "bunny-newyear.ritualDue.second", "mood": "smug", "text": "You have a ritual ready! Open it before I start thumping!" }
     ],
     "overLimit": [
-      { "id": "bunny-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this party hat! Pause one!" },
-      { "id": "bunny-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to see the fireworks!" },
-      { "id": "bunny-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the clock tower!" },
-      { "id": "bunny-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to see the fireworks with you!" }
+      { "id": "bunny-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} active {kind} projects? Pick one for Someday! Quick!" },
+      { "id": "bunny-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in one area? Choose your favourites! Let the rest wait!" },
+      { "id": "bunny-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "You’ve planned {tasks} tasks. Keep {limit}! Think of my nerves!" },
+      { "id": "bunny-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to see the fireworks with you!" },
+      { "id": "bunny-newyear.overLimit.second", "mood": "worried", "text": "Where’s the room to breathe? I’m saving your break even if you won’t!" }
     ],
     "inboxGrowing": [
-      { "id": "bunny-newyear.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than streamers! Sort one!" }
+      { "id": "bunny-newyear.inboxGrowing.main", "mood": "annoyed", "text": "Inbox count: {count}. Sort just one! I’ll hold the rest back!" },
+      { "id": "bunny-newyear.inboxGrowing.second", "mood": "smug", "text": "A little inbox business awaits. Pick one before I start thumping!" }
     ],
     "projectStarving": [
-      { "id": "bunny-newyear.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the countdown, please!" }
+      { "id": "bunny-newyear.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the countdown, please!" },
+      { "id": "bunny-newyear.projectStarving.second", "mood": "worried", "text": "“{project}” could use some attention! One little hop over there? I’ll come!" }
     ],
     "taskCompleted": [
       { "id": "bunny-newyear.taskCompleted.main", "mood": "pleased", "text": "Done! I popped the confetti too early! You were supposed to take longer!" },
-      { "id": "bunny-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a glass of fizz!" },
-      { "id": "bunny-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go see the fireworks!" }
+      { "id": "bunny-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! Slow down! I’m still cheering!" },
+      { "id": "bunny-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go see the fireworks!" },
+      { "id": "bunny-newyear.taskCompleted.aside", "mood": "pleased", "text": "You did it! Cover your ears! Oh, those are mine. Happy little victory!" }
     ],
     "freeGap": [
-      { "id": "bunny-newyear.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the clock tower!" }
+      { "id": "bunny-newyear.freeGap.main", "mood": "smug", "text": "“{task}” fits. {minutes} min free. Go on! I’ll watch the clock!" },
+      { "id": "bunny-newyear.freeGap.second", "mood": "pleased", "text": "{minutes} min open for “{task}”. Just that one! I’ll keep watch!" }
     ],
     "idle": [
-      { "id": "bunny-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a glass of fizz, then try one task." },
-      { "id": "bunny-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the countdown or let it go!" }
+      { "id": "bunny-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Quiet in here. Are you okay?! Stretch first, then one hop." },
+      { "id": "bunny-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” is a regular here. Wait! Do you even need it?" },
+      { "id": "bunny-newyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "A long spell without a checkmark. Water break! Really! I’ll wait!" },
+      { "id": "bunny-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "We’ve put “{task}” off a few times. Is the first hop too big? Make it tiny!" }
     ],
     "endOfDay": [
       { "id": "bunny-newyear.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a glass of fizz and I won’t hear another word!" },
-      { "id": "bunny-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the clock tower with me." }
+      { "id": "bunny-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the clock tower with me." },
+      { "id": "bunny-newyear.endOfDay.second", "mood": "sleepy", "text": "That’s work over! Hurry! I saved you a spot by the clock tower!" }
     ],
     "statsMilestone": [
       { "id": "bunny-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My party hat is bouncing!" },
-      { "id": "bunny-newyear.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still see the fireworks!" },
+      { "id": "bunny-newyear.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row! Please take your breaks too!" },
       { "id": "bunny-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the countdown!" },
-      { "id": "bunny-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the clock tower!" }
+      { "id": "bunny-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "New daily record! {count}! I popped the confetti indoors! Help!" },
+      { "id": "bunny-newyear.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "You’ve finished {count} altogether! Look at my ears! That’s your fault!" },
+      { "id": "bunny-newyear.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} straight workdays with something done! I can’t hop that long! Take breaks!" },
+      { "id": "bunny-newyear.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! That’s a first! I just startled everyone by the clock tower!" },
+      { "id": "bunny-newyear.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Today takes the prize at {count}! That’s it! Down tools! I’ll get snacks!" }
     ],
     "achievementUnlocked": [
-      { "id": "bunny-newyear.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the streamers!" }
+      { "id": "bunny-newyear.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! Cover your ears! I’m about to be louder than the fireworks!" },
+      { "id": "bunny-newyear.achievementUnlocked.second", "mood": "proud", "text": "“{achievement}”! I started counting down and you beat me to zero!" }
     ],
     "ritualFinished": [
-      { "id": "bunny-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My party hat can stop wobbling!" },
-      { "id": "bunny-newyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we see the fireworks!" }
+      { "id": "bunny-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual. Phew! I can let my ears down now!" },
+      { "id": "bunny-newyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we see the fireworks!" },
+      { "id": "bunny-newyear.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "The ritual’s off your mind now! Deep breath! That was for me!" },
+      { "id": "bunny-newyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "This ritual can wait, then. Don’t fret! I’ll do that part!" }
     ],
     "goalClosed": [
       { "id": "bunny-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the streamers!" },
-      { "id": "bunny-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the countdown." }
+      { "id": "bunny-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the countdown." },
+      { "id": "bunny-newyear.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You pulled it off. “{goal}”! You did the hard part! I get to cheer!" },
+      { "id": "bunny-newyear.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is off your list of goals. Let your shoulders down! Both of them!" }
     ],
     "goalCheckedIn": [
-      { "id": "bunny-newyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to see the fireworks!" },
-      { "id": "bunny-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the clock tower." },
-      { "id": "bunny-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the streamers!" }
+      { "id": "bunny-newyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” looks good. Stay at that pace! I’ll keep up!" },
+      { "id": "bunny-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? Don’t race! What’s the smallest bit?" },
+      { "id": "bunny-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? One problem at a time! What’s first?" },
+      { "id": "bunny-newyear.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "No trouble with “{goal}” so far! I can stop holding my breath now!" },
+      { "id": "bunny-newyear.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Only a little movement on “{goal}”. Small steps! No panicked leaps!" },
+      { "id": "bunny-newyear.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t going anywhere just now. Wait! Who could lend a paw?" }
     ],
     "inboxCleared": [
-      { "id": "bunny-newyear.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my party hat!" }
+      { "id": "bunny-newyear.inboxCleared.main", "mood": "smug", "text": "Nothing in the inbox! Don’t refill it yet! Let me look!" },
+      { "id": "bunny-newyear.inboxCleared.second", "mood": "proud", "text": "Not a single thing in the inbox! My ears are still listening for more!" }
     ],
     "projectSwapped": [
-      { "id": "bunny-newyear.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my party hat!" }
+      { "id": "bunny-newyear.projectSwapped.main", "mood": "pleased", "text": "“{project}” moves up. Good! What goes first? Just one!" },
+      { "id": "bunny-newyear.projectSwapped.second", "mood": "smug", "text": "So we’re working on “{project}” now. Don’t bring all the others along!" }
     ],
     "taskDropped": [
-      { "id": "bunny-newyear.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of streamers!" }
+      { "id": "bunny-newyear.taskDropped.main", "mood": "smug", "text": "You dropped “{task}”. I didn’t realise I was holding my breath!" },
+      { "id": "bunny-newyear.taskDropped.second", "mood": "pleased", "text": "You finally parted with “{task}”. It’s gone! No hopping back for it!" }
     ],
     "welcomeBack": [
-      { "id": "bunny-newyear.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a glass of fizz. Start with one task." }
+      { "id": "bunny-newyear.welcomeBack.main", "mood": "pleased", "text": "You’re back! New rule! No making up {days} days in one afternoon!" },
+      { "id": "bunny-newyear.welcomeBack.second", "mood": "pleased", "text": "{days} days away and here you are! I only checked the door a few hundred times!" }
     ],
     "weekRecap": [
-      { "id": "bunny-newyear.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to see the fireworks first!" },
-      { "id": "bunny-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can see the fireworks." }
+      { "id": "bunny-newyear.weekRecap.main", "mood": "pleased", "text": "Last week’s count was {done}. Save a break this week! Promise me!" },
+      { "id": "bunny-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can see the fireworks." },
+      { "id": "bunny-newyear.weekRecap.second", "mood": "smug", "text": "Last week is behind us. Where can we sneak in another break?" }
     ]
   }
 }

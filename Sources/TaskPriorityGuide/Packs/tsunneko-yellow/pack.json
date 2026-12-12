@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-yellow.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}! Up! Do it, move it or drop it! Go!" },
-      { "id": "tsunneko-yellow.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "You missed “{appointment}” on {day}! Missed list, new time. Quick quick!" }
+      { "id": "tsunneko-yellow.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” in Missed! Done or Drop? Go on! I'll cheer either way!" },
+      { "id": "tsunneko-yellow.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Bright side, you can start with one tiny bit right now!" },
+      { "id": "tsunneko-yellow.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Check “{appointment}” in Missed! If you did it, I get to cheer! I mean, mark it Done!" }
     ],
     "headsUp": [
       { "id": "tsunneko-yellow.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min! Wrap it up! Off you go!" },
       { "id": "tsunneko-yellow.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "It's time for “{task}”! You've got this! …I said nothing." },
-      { "id": "tsunneko-yellow.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still missing? Ask today! Be brave! …Or bossy, like me." }
+      { "id": "tsunneko-yellow.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still missing? Ask today! Be brave! …Or bossy, like me." },
+      { "id": "tsunneko-yellow.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”! A head start! Go on, I'll keep your place!" },
+      { "id": "tsunneko-yellow.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Ready? “{task}”! That's your cue! The little fanfare was extra!" },
+      { "id": "tsunneko-yellow.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "A bright little hello about “{waiting}”! Try it, it works for me!" }
     ],
     "ritualDue": [
       { "id": "tsunneko-yellow.ritualDue.daily", "mood": "smug", "when": ["dailyPlanning"], "text": "Rise and shine! Plan the day! It's a lovely day to be organized! …Ugh, I sound cheerful." },
       { "id": "tsunneko-yellow.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time! Note where you stopped, then go have fun. That's an order!" },
       { "id": "tsunneko-yellow.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Come on, come on! Inbox to zero! You'll feel great! …Whatever." },
-      { "id": "tsunneko-yellow.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! A whole year to look back on! Go, go! …I'm only excited about the sunbeam." }
+      { "id": "tsunneko-yellow.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! A whole year to look back on! Go, go! …I'm only excited about the sunbeam." },
+      { "id": "tsunneko-yellow.ritualDue.second", "mood": "smug", "text": "Ritual ready! Up you get! No, I wasn't waving a flag for you!" }
     ],
     "overLimit": [
       { "id": "tsunneko-yellow.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? Limit {limit}! Pick your best ones. I believe in… I mean, hurry." },
       { "id": "tsunneko-yellow.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Park one in Someday. Chop chop!" },
       { "id": "tsunneko-yellow.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Keep {limit}. A short list you finish beats a long one you don't!" },
-      { "id": "tsunneko-yellow.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's stuffed! Where's the sunbeam time? Move something. Now!" }
+      { "id": "tsunneko-yellow.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's stuffed! Where's the sunbeam time? Move something. Now!" },
+      { "id": "tsunneko-yellow.overLimit.second", "mood": "worried", "text": "Whoa, that's a crowd! Pick one to sit out! I'll cheer it on later!" }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-yellow.inboxGrowing.bossing", "mood": "annoyed", "text": "{count} items! Up, up! Clarify them! I'm bossing, not cheering." },
-      { "id": "tsunneko-yellow.inboxGrowing.slipped", "mood": "pleased", "text": "{count} things in the inbox. You can do it! …That slipped out. Do it anyway." }
+      { "id": "tsunneko-yellow.inboxGrowing.bossing", "mood": "annoyed", "text": "{count} in the inbox! First one! You can do it! I mean, hurry up!" },
+      { "id": "tsunneko-yellow.inboxGrowing.slipped", "mood": "pleased", "text": "One inbox decision! You can do it! …That slipped out. Do it anyway!" }
     ],
     "projectStarving": [
       { "id": "tsunneko-yellow.projectStarving.love", "mood": "annoyed", "text": "{project} needs love! Swap to it! Go!" },
@@ -39,29 +46,39 @@
       { "id": "tsunneko-yellow.taskCompleted.gogo", "mood": "proud", "text": "Done! Go, go… I mean, about time. Next!" },
       { "id": "tsunneko-yellow.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! Woo… that was a yawn. Keep going!" },
       { "id": "tsunneko-yellow.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty! Hooray! …My tail did that on its own. Go play." },
-      { "id": "tsunneko-yellow.taskCompleted.first", "mood": "pleased", "when": ["firstOfDay"], "text": "First one today! Good start! …Not that I was waiting for it." }
+      { "id": "tsunneko-yellow.taskCompleted.first", "mood": "pleased", "when": ["firstOfDay"], "text": "First one today! Good start! …Not that I was waiting for it." },
+      { "id": "tsunneko-yellow.taskCompleted.aside", "mood": "pleased", "text": "Finished! That little dance was a warm-up. For sitting. Quietly." }
     ],
     "freeGap": [
       { "id": "tsunneko-yellow.freeGap.ready", "mood": "smug", "text": "{minutes} free minutes! “{task}” fits! Ready, set… go! …Just go." },
-      { "id": "tsunneko-yellow.freeGap.long", "mood": "proud", "when": ["long"], "text": "A big free stretch! Perfect for “{task}”! Do your best! …Accidental cheer. Ignore it." }
+      { "id": "tsunneko-yellow.freeGap.long", "mood": "proud", "when": ["long"], "text": "A big free stretch! Perfect for “{task}”! Do your best! …Accidental cheer. Ignore it." },
+      { "id": "tsunneko-yellow.freeGap.second", "mood": "pleased", "text": "{minutes} min for “{task}”! Fits perfectly! I mean, well enough. Go!" }
     ],
     "idle": [
-      { "id": "tsunneko-yellow.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours and nothing done? Up! Small task! Go go go!" },
-      { "id": "tsunneko-yellow.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again? Nope! Do it or drop it! Pick!" }
+      { "id": "tsunneko-yellow.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} quiet hours! Need a stretch? Up, up! I'll do it with you!" },
+      { "id": "tsunneko-yellow.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}” snoozed again? One tiny step! I promise not to cheer too loudly!" },
+      { "id": "tsunneko-yellow.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "All quiet! Deep in thought? I'll cheer silently. Stretch a little!" },
+      { "id": "tsunneko-yellow.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps snoozing! Wake up just the easy part. I'll count you in!" }
     ],
     "endOfDay": [
       { "id": "tsunneko-yellow.endOfDay.sunny", "mood": "sleepy", "text": "It's {time}! Day's over! Go do something sunny!" },
       { "id": "tsunneko-yellow.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing today? That's okay! Tomorrow's a new day! …Don't quote me." },
-      { "id": "tsunneko-yellow.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done! What a day! …I'm not cheering, I'm stretching." }
+      { "id": "tsunneko-yellow.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done! What a day! …I'm not cheering, I'm stretching." },
+      { "id": "tsunneko-yellow.endOfDay.second", "mood": "sleepy", "text": "Work's over! You're free! I mean, shoo! Go do something you like!" }
     ],
     "statsMilestone": [
       { "id": "tsunneko-yellow.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done! Hooray! …It slipped out. Don't count on it again." },
-      { "id": "tsunneko-yellow.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days in a row! Keep it going! Go, go! …I'm just warming up my voice." },
+      { "id": "tsunneko-yellow.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row! Keep it going! Go, go! …I'm just warming up my voice." },
       { "id": "tsunneko-yellow.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Best ever! Confetti! …There's no confetti. Keep going." },
-      { "id": "tsunneko-yellow.statsMilestone.day", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Yay! …I said “hey”. Hey. Rest a bit." }
+      { "id": "tsunneko-yellow.statsMilestone.day", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Yay! …I said “hey”. Hey. Rest a bit." },
+      { "id": "tsunneko-yellow.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done in all! That's a whole lot of reasons to cheer! For someone else, obviously!" },
+      { "id": "tsunneko-yellow.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays! I've got a chant for that! No, you can't hear it!" },
+      { "id": "tsunneko-yellow.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! Who's cheering? Must be the neighbours!" },
+      { "id": "tsunneko-yellow.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Best day yet! {count}! Now give that smile a little time in the sun!" }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-yellow.achievementUnlocked.did", "mood": "pleased", "text": "“{achievement}” unlocked! You did it! …I mean, obviously. Next!" }
+      { "id": "tsunneko-yellow.achievementUnlocked.did", "mood": "pleased", "text": "“{achievement}” unlocked! You did it! …I mean, obviously. Next!" },
+      { "id": "tsunneko-yellow.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! Did I just cheer your name? Must've been the echo!" }
     ],
     "ritualFinished": [
       { "id": "tsunneko-yellow.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Day planned! Off you go! Have a great… I mean, get to work!" },
@@ -69,38 +86,50 @@
       { "id": "tsunneko-yellow.ritualFinished.shutdown", "mood": "pleased", "when": ["shutdown", "finished"], "text": "All shut down! Go have fun! …That's an order, not a wish." },
       { "id": "tsunneko-yellow.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown? Leave a one-line note at least! Quick!" },
       { "id": "tsunneko-yellow.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done! Yay! …Ahem. Acceptable. Go enjoy your break!" },
-      { "id": "tsunneko-yellow.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "You skipped the review? Boo! Clear the inbox, at least!" },
+      { "id": "tsunneko-yellow.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review? Find one good thing to carry forward! I'll give you a hint: you did it!" },
       { "id": "tsunneko-yellow.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "A whole year reviewed! Amazing! …Fine, I'm cheering. Just this once." },
-      { "id": "tsunneko-yellow.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review? Pick one goal for next year, at least! Please!" }
+      { "id": "tsunneko-yellow.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review? Pick one goal for next year, at least! Please!" },
+      { "id": "tsunneko-yellow.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual done! Look at you go! I was talking to my tail!" },
+      { "id": "tsunneko-yellow.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Fine! One little reminder for later, then off you go!" }
     ],
     "goalClosed": [
       { "id": "tsunneko-yellow.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved! Woohoo! …I never said woohoo." },
-      { "id": "tsunneko-yellow.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”? Good! More room for sunny things!" }
+      { "id": "tsunneko-yellow.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”? Good! More room for sunny things!" },
+      { "id": "tsunneko-yellow.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}”! You made it! I've been saving that cheer for… somebody!" },
+      { "id": "tsunneko-yellow.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list! Good! More sunshine for the rest!" }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-yellow.goalCheckedIn.ontrack", "mood": "proud", "when": ["onTrack"], "text": "“{goal}” is on track! Go, go! …Bossing, not cheering." },
       { "id": "tsunneko-yellow.goalCheckedIn.slow", "mood": "smug", "when": ["slow"], "text": "“{goal}” is slow! Give it a push this week! One task! Go!" },
-      { "id": "tsunneko-yellow.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck? Tiny next step! You can… just do it!" }
+      { "id": "tsunneko-yellow.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck? Tiny next step! You can… just do it!" },
+      { "id": "tsunneko-yellow.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is shining! Keep that pace! I'll keep quiet! Probably!" },
+      { "id": "tsunneko-yellow.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” needs a nudge? One tiny push today! Ready? Together!" },
+      { "id": "tsunneko-yellow.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Call in a friend! Even I need a chorus sometimes!" }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-yellow.inboxCleared.zero", "mood": "proud", "text": "All {count} gone! Inbox zero! Yay… hmph. Fine. Good job." }
+      { "id": "tsunneko-yellow.inboxCleared.zero", "mood": "proud", "text": "All {count} gone! Inbox zero! Yay… hmph. Fine. Good job." },
+      { "id": "tsunneko-yellow.inboxCleared.second", "mood": "proud", "text": "Inbox zero! My paws started clapping by themselves!" }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-yellow.projectSwapped.yay", "mood": "pleased", "text": "{project}, yay! …I mean, about time. Go!" }
+      { "id": "tsunneko-yellow.projectSwapped.yay", "mood": "pleased", "text": "{project}, yay! …I mean, about time. Go!" },
+      { "id": "tsunneko-yellow.projectSwapped.second", "mood": "smug", "text": "“{project}” gets a turn! Let's see that first little step!" }
     ],
     "taskDropped": [
-      { "id": "tsunneko-yellow.taskDropped.byebye", "mood": "pleased", "text": "Bye-bye, “{task}”! {days} days was long enough! Good call!" }
+      { "id": "tsunneko-yellow.taskDropped.byebye", "mood": "pleased", "text": "Bye-bye, “{task}”! {days} days was long enough! Good call!" },
+      { "id": "tsunneko-yellow.taskDropped.second", "mood": "pleased", "text": "No more “{task}”! That's a weight off! I can see you stand taller!" }
     ],
     "welcomeBack": [
       { "id": "tsunneko-yellow.welcomeBack.window", "mood": "pleased", "text": "You're back! After {days} days! …I wasn't waiting by the window. Let's go!" },
       { "id": "tsunneko-yellow.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "More than a week! Okay, okay, start small! Inbox first!" },
-      { "id": "tsunneko-yellow.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back! Some things went late! Those first! Go go!" }
+      { "id": "tsunneko-yellow.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back! Some things went late! Those first! Go go!" },
+      { "id": "tsunneko-yellow.welcomeBack.second", "mood": "pleased", "text": "Back at last! My sunny spot's big enough for two. Just saying!" }
     ],
     "weekRecap": [
-      { "id": "tsunneko-yellow.weekRecap.beat", "mood": "pleased", "text": "New week! {done} done last week! Let's beat it! …For you, not me." },
+      { "id": "tsunneko-yellow.weekRecap.beat", "mood": "pleased", "text": "{done} last week! My voice is still hoarse! …From something else. Pick today's first." },
       { "id": "tsunneko-yellow.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! Record! Hooray! …Hm? Didn't hear anything." },
       { "id": "tsunneko-yellow.weekRecap.better", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}! Better and better! …Keep up, then!" },
-      { "id": "tsunneko-yellow.weekRecap.quiet", "mood": "pleased", "when": ["quiet"], "text": "Quiet week? New week! Fresh start! One small thing today! Go!" }
+      { "id": "tsunneko-yellow.weekRecap.quiet", "mood": "pleased", "when": ["quiet"], "text": "Quiet week? New week! Fresh start! One small thing today! Go!" },
+      { "id": "tsunneko-yellow.weekRecap.second", "mood": "smug", "text": "One thing from last week you want to try again? I'll get the flags!" }
     ]
   }
 }

@@ -7,61 +7,80 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-orange.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is past due! Quit staring at the whole thing. Peel off five minutes." },
-      { "id": "tsunneko-orange.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You missed “{appointment}”. No penalty laps. Ask for a new time." }
+      { "id": "tsunneko-orange.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” in Missed. Done or Drop? No penalty laps." },
+      { "id": "tsunneko-orange.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. No victory lap. Just peel off the first little bit." },
+      { "id": "tsunneko-orange.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Quick check of Missed before the next lap." }
     ],
     "headsUp": [
       { "id": "tsunneko-orange.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until it’s time for “{event}”. No last sprint! Get ready." },
       { "id": "tsunneko-orange.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "There’s your whistle for “{task}”. Just the first lap, come on." },
-      { "id": "tsunneko-orange.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Nudge once. Save your energy." }
+      { "id": "tsunneko-orange.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Nudge once. Save your energy." },
+      { "id": "tsunneko-orange.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Cool down now instead of sprinting out the door." },
+      { "id": "tsunneko-orange.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "On your marks. “{task}”. And I mean a short run." },
+      { "id": "tsunneko-orange.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Follow up on “{waiting}”. One sentence, not a marathon." }
     ],
     "ritualDue": [
       { "id": "tsunneko-orange.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning first, speedster. Pick one juicy win for today." },
       { "id": "tsunneko-orange.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time! Note your next move. I’m confiscating the stopwatch." },
       { "id": "tsunneko-orange.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Don’t sprint past it. Check what’s still worth chasing." },
-      { "id": "tsunneko-orange.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "A year’s a lot to swallow. Start the review with one win." }
+      { "id": "tsunneko-orange.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "A year’s a lot to swallow. Start the review with one win." },
+      { "id": "tsunneko-orange.ritualDue.second", "mood": "smug", "text": "Ritual time. Get to the starting line. I’ll handle the whistle." }
     ],
     "overLimit": [
       { "id": "tsunneko-orange.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? You’ve only got two paws. Keep your best {limit}." },
       { "id": "tsunneko-orange.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects running! Bench one until you’re back at {limit}." },
       { "id": "tsunneko-orange.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today? Don’t squeeze that hard. Keep {limit}." },
-      { "id": "tsunneko-orange.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You’re squeezing the week dry. Ease up. Move one job out." }
+      { "id": "tsunneko-orange.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You’re squeezing the week dry. Ease up. Move one job out." },
+      { "id": "tsunneko-orange.overLimit.second", "mood": "worried", "text": "You signed up for how many races? Scratch one. You’re keeping the water break." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-orange.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox. Don’t wait for a full crate. Sort one now." },
-      { "id": "tsunneko-orange.inboxGrowing.age", "mood": "worried", "text": "{days} days in the inbox? That one’s going soft. Sort it first." }
+      { "id": "tsunneko-orange.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox. Don't wait for a full crate. Peel off one." },
+      { "id": "tsunneko-orange.inboxGrowing.age", "mood": "worried", "text": "{days} days in the inbox? That one’s going soft. Sort it first." },
+      { "id": "tsunneko-orange.inboxGrowing.second", "mood": "smug", "text": "The inbox isn’t a training weight. Settle one item and lighten up." }
     ],
     "projectStarving": [
       { "id": "tsunneko-orange.projectStarving.turn", "mood": "worried", "text": "“{project}” barely gets a slice. Give it the next ten minutes." },
-      { "id": "tsunneko-orange.projectStarving.absence", "mood": "annoyed", "text": "{days} days on the bench for “{project}”? Swap it in." }
+      { "id": "tsunneko-orange.projectStarving.absence", "mood": "annoyed", "text": "{days} days on the bench for “{project}”? Swap it in." },
+      { "id": "tsunneko-orange.projectStarving.second", "mood": "worried", "text": "“{project}” is falling off the pace. One short lap with it, please." }
     ],
     "taskCompleted": [
       { "id": "tsunneko-orange.taskCompleted.done", "mood": "pleased", "text": "About time. Here, you get the sweetest slice." },
       { "id": "tsunneko-orange.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "First one peeled! Don’t rush. Enjoy it." },
       { "id": "tsunneko-orange.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! Who said you could outrun me? Water break." },
-      { "id": "tsunneko-orange.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s empty. Don’t go hunting for another lap. Cool down." }
+      { "id": "tsunneko-orange.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s empty. Don’t go hunting for another lap. Cool down." },
+      { "id": "tsunneko-orange.taskCompleted.aside", "mood": "pleased", "text": "Done! Walk it off, champ. I said walk. I'm saving your legs." }
     ],
     "freeGap": [
       { "id": "tsunneko-orange.freeGap.fits", "mood": "smug", "text": "{minutes} min free. No marathon. “{task}” fits at an easy pace." },
       { "id": "tsunneko-orange.freeGap.short", "mood": "worried", "when": ["short"], "text": "Short gap. Don’t cram in a relay. “{task}” alone will do." },
-      { "id": "tsunneko-orange.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long stretch! Pace yourself on “{task}”. Water breaks count." }
+      { "id": "tsunneko-orange.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long stretch! Pace yourself on “{task}”. Water breaks count." },
+      { "id": "tsunneko-orange.freeGap.second", "mood": "pleased", "text": "{minutes} min for “{task}”. Try a short burst and see how far you get." }
     ],
     "idle": [
-      { "id": "tsunneko-orange.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours off the track? Stretch first. Then one easy lap." },
-      { "id": "tsunneko-orange.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? Slice it smaller. I’ll time two minutes." }
+      { "id": "tsunneko-orange.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours? Stretch first. Then one easy lap." },
+      { "id": "tsunneko-orange.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? Slice it smaller. I’ll time two minutes." },
+      { "id": "tsunneko-orange.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Coach’s check. If you’ve been pushing hard, take a water break." },
+      { "id": "tsunneko-orange.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” is waiting at the starting line again. Shorten the course." }
     ],
     "endOfDay": [
       { "id": "tsunneko-orange.endOfDay.close", "mood": "sleepy", "text": "It’s {time}. Stop racing the clock. Cool down with me." },
       { "id": "tsunneko-orange.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Don’t try to sprint at bedtime. Rest." },
-      { "id": "tsunneko-orange.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Quit while you’ve still got juice. Nice pace." }
+      { "id": "tsunneko-orange.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Quit while you’ve still got juice. Nice pace." },
+      { "id": "tsunneko-orange.endOfDay.second", "mood": "sleepy", "text": "Finish line. Walk it off. No, the walk isn’t another task." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-orange.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! And you said little sprints wouldn’t add up." },
-      { "id": "tsunneko-orange.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Show-off. Keep the next lap gentle." },
+      { "id": "tsunneko-orange.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays running. Show-off. Keep the next lap gentle." },
       { "id": "tsunneko-orange.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! New best. That’s a record, not next week’s target." },
-      { "id": "tsunneko-orange.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Personal best! No victory lap. Have an orange." }
+      { "id": "tsunneko-orange.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Personal best! No victory lap. Have an orange." },
+      { "id": "tsunneko-orange.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done! See what happens when you take it slice by slice?" },
+      { "id": "tsunneko-orange.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays and still going. Easy on the turns, champ." },
+      { "id": "tsunneko-orange.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "A week at {count}! Personal best. Plenty of time for a cool-down now." },
+      { "id": "tsunneko-orange.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today sets a record. Don’t go trying to lap yourself." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-orange.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Fine, you can wear the medal all day." }
+      { "id": "tsunneko-orange.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Fine, you can wear the medal all day." },
+      { "id": "tsunneko-orange.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! Medal first, then the sweetest slice. Coach's orders." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-orange.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan’s set. No sneaking in extra laps. Start easy." },
@@ -71,36 +90,48 @@
       { "id": "tsunneko-orange.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. See? A breather was worth it." },
       { "id": "tsunneko-orange.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Dodged the weekly check? Look at one stalled project, then go." },
       { "id": "tsunneko-orange.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "A whole year reviewed. Admit it, those little laps added up." },
-      { "id": "tsunneko-orange.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year’s replay? Keep one win in mind at least." }
+      { "id": "tsunneko-orange.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year’s replay? Keep one win in mind at least." },
+      { "id": "tsunneko-orange.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Good form. Don’t let the praise slow you down." },
+      { "id": "tsunneko-orange.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped this round? Catch your breath. No penalty laps." }
     ],
     "goalClosed": [
       { "id": "tsunneko-orange.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” across the line! I got orange juice in my eyes, that’s all." },
-      { "id": "tsunneko-orange.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” off the track? Good. More juice for what matters." }
+      { "id": "tsunneko-orange.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” off the track? Good. More juice for what matters." },
+      { "id": "tsunneko-orange.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You crossed the line on “{goal}”! Take a slice. Fine, take two." },
+      { "id": "tsunneko-orange.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You dropped “{goal}”. Smart runners know when to leave a race." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-orange.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on pace. Don’t speed up just to impress me. You already did." },
       { "id": "tsunneko-orange.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” losing speed? Shorten the stride. Five minutes today." },
-      { "id": "tsunneko-orange.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? Stop pushing the whole thing. Peel off one step." }
+      { "id": "tsunneko-orange.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? Stop pushing the whole thing. Peel off one step." },
+      { "id": "tsunneko-orange.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is at a good pace. Hold it. No showing off." },
+      { "id": "tsunneko-orange.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow lap for “{goal}”? Cut the distance, keep the habit." },
+      { "id": "tsunneko-orange.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Tell me where it hurts. We’ll change the drill." }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-orange.inboxCleared.empty", "mood": "proud", "text": "From {count} to zero! Was that a sprint or did I blink?" }
+      { "id": "tsunneko-orange.inboxCleared.empty", "mood": "proud", "text": "From {count} to zero! Was that a sprint or did I blink?" },
+      { "id": "tsunneko-orange.inboxCleared.second", "mood": "proud", "text": "From {count} to zero. You peeled through that inbox!" }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-orange.projectSwapped.swap", "mood": "pleased", "text": "“{project}” gets the baton. About time. Take it easy at first." }
+      { "id": "tsunneko-orange.projectSwapped.swap", "mood": "pleased", "text": "“{project}” gets the baton. About time. Take it easy at first." },
+      { "id": "tsunneko-orange.projectSwapped.second", "mood": "smug", "text": "“{project}” has the lane. Start easy and find your stride." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-orange.taskDropped.drop", "mood": "smug", "text": "Carried “{task}” for {days} days? Bet you’re lighter now." }
+      { "id": "tsunneko-orange.taskDropped.drop", "mood": "smug", "text": "Carried “{task}” for {days} days? Bet you’re lighter now." },
+      { "id": "tsunneko-orange.taskDropped.second", "mood": "pleased", "text": "{days} days carrying “{task}”. Much easier running without it, right?" }
     ],
     "welcomeBack": [
       { "id": "tsunneko-orange.welcomeBack.return", "mood": "pleased", "text": "{days} days away! No catch-up laps. Just a warm-up with me." },
       { "id": "tsunneko-orange.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "That was quite a break. Don’t race back. Stretch, then check Now." },
-      { "id": "tsunneko-orange.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late jobs waiting? No sprint finish. Take the oldest deadline first." }
+      { "id": "tsunneko-orange.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late jobs waiting? No sprint finish. Take the oldest deadline first." },
+      { "id": "tsunneko-orange.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days. No stopwatch today. Let’s warm up first." }
     ],
     "weekRecap": [
       { "id": "tsunneko-orange.weekRecap.recap", "mood": "smug", "text": "{done} last week. Don’t race the score. Pick a pace you like." },
       { "id": "tsunneko-orange.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. New best! Don’t chase it. Recover first." },
       { "id": "tsunneko-orange.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done} last week, up from {before}. See? Small strides." },
-      { "id": "tsunneko-orange.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Don’t double the distance. One easy start today." }
+      { "id": "tsunneko-orange.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Don’t double the distance. One easy start today." },
+      { "id": "tsunneko-orange.weekRecap.second", "mood": "smug", "text": "Which part of last week’s pace could you keep without running out of juice?" }
     ]
   }
 }

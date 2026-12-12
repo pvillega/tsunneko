@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "axolotl-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. I know, I'd rather be in the clover too. Give it a new date." },
-      { "id": "axolotl-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” drifted by on {day}. Pick another time before the parade." }
+      { "id": "axolotl-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. Come up for air. What's left?" },
+      { "id": "axolotl-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "About “{appointment}” on {day}… Done or Drop? I'll wait up here." },
+      { "id": "axolotl-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The deadline for “{task}” was {when}. One kick will get us moving." },
+      { "id": "axolotl-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I still have a question mark next to “{appointment}”. One tap in Missed, then we drift." }
     ],
     "headsUp": [
-      { "id": "axolotl-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Oh, go on. I'll wait in the clover." },
+      { "id": "axolotl-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} next. {minutes} min to spare. Up for air, please." },
       { "id": "axolotl-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” is calling. I heard it over the bubbles in the clover. Try five minutes?" },
-      { "id": "axolotl-stpatrick.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Send a little ping. I'll be in the clover." }
+      { "id": "axolotl-stpatrick.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Time to check on “{waiting}”. Ask once. No holding your breath." },
+      { "id": "axolotl-stpatrick.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "In {minutes} min it's time to turn to “{event}”. Time to surface, sleepyhead." },
+      { "id": "axolotl-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Here's your reminder about “{task}”. I remembered, even with my eyes shut." },
+      { "id": "axolotl-stpatrick.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Any news about “{waiting}”? If it's quiet, send a little ripple." }
     ],
     "ritualDue": [
-      { "id": "axolotl-stpatrick.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan a little day, please. Save a pocket of time for the parade." },
-      { "id": "axolotl-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. Leave tomorrow a note and come float with me in the clover." },
-      { "id": "axolotl-stpatrick.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Fish out one forgotten plan, then let's share the warm soda bread." },
-      { "id": "axolotl-stpatrick.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What grew back stronger? Tell me over the warm soda bread." }
+      { "id": "axolotl-stpatrick.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Before the day fills up… Leave me a floating break or I'll sulk." },
+      { "id": "axolotl-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Leave a little note and float off with me." },
+      { "id": "axolotl-stpatrick.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. What sank to the bottom of the inbox?" },
+      { "id": "axolotl-stpatrick.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "A year to look back on. What can we let drift off?" },
+      { "id": "axolotl-stpatrick.ritualDue.second", "mood": "smug", "text": "The banner says it's ritual time. Go on. I'll practise looking patient." }
     ],
     "overLimit": [
-      { "id": "axolotl-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My gills are tired. Park one and come sit in the clover." },
-      { "id": "axolotl-stpatrick.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Keep {limit}. Save time for the parade." },
+      { "id": "axolotl-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Really? Park one before my gills give out." },
+      { "id": "axolotl-stpatrick.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals. Limit: {limit}. Which can wait while we catch our breath?" },
       { "id": "axolotl-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? I can't even count that many shamrocks. Keep {limit}." },
-      { "id": "axolotl-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week's too full to float. Make a little space for the parade." }
+      { "id": "axolotl-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Look at those hours. Free up a little pool of quiet." },
+      { "id": "axolotl-stpatrick.overLimit.second", "mood": "worried", "text": "What if something takes longer than you think? Let one thing go before it pulls you under." }
     ],
     "inboxGrowing": [
-      { "id": "axolotl-stpatrick.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things in there. I wanted to count shamrocks. Scoop one out?" }
+      { "id": "axolotl-stpatrick.inboxGrowing.sort", "mood": "annoyed", "text": "Inbox: {count}. One decision. Then I get my break." },
+      { "id": "axolotl-stpatrick.inboxGrowing.second", "mood": "smug", "text": "The inbox could use a look. Fish one thing out. Just one." }
     ],
     "projectStarving": [
-      { "id": "axolotl-stpatrick.projectStarving.attention", "mood": "worried", "text": "{project} is sinking. One little step, then we'll share the warm soda bread." }
+      { "id": "axolotl-stpatrick.projectStarving.attention", "mood": "worried", "text": "“{project}” is falling behind. One small ripple. That's all I ask." },
+      { "id": "axolotl-stpatrick.projectStarving.second", "mood": "worried", "text": "“{project}” is going quiet over there. One small splash to wake it up?" }
     ],
     "taskCompleted": [
       { "id": "axolotl-stpatrick.taskCompleted.done", "mood": "pleased", "text": "You did it! I looked for luck in the pond. Turns out you made your own." },
       { "id": "axolotl-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That's a lot of bubbles. Time for the parade!" },
       { "id": "axolotl-stpatrick.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one! My shamrock hat nearly fell off. I only cheered a little." },
-      { "id": "axolotl-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream in the clover." }
+      { "id": "axolotl-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream in the clover." },
+      { "id": "axolotl-stpatrick.taskCompleted.aside", "mood": "pleased", "text": "Done! Take my clover. I was only using it as a very small umbrella." }
     ],
     "freeGap": [
-      { "id": "axolotl-stpatrick.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. Try “{task}” and leave a little for the parade?" }
+      { "id": "axolotl-stpatrick.freeGap.fits", "mood": "smug", "text": "“{task}” fits. {minutes} min free. One gentle push, then come up for air." },
+      { "id": "axolotl-stpatrick.freeGap.second", "mood": "pleased", "text": "I found {minutes} min that could fit “{task}”. Keep a bit for daydreams if you can." }
     ],
     "idle": [
-      { "id": "axolotl-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours adrift. Come up for air in the clover, then try one thing." },
-      { "id": "axolotl-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps bobbing back. Let it go or take one bite before the parade." }
+      { "id": "axolotl-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a tick. Time to float, if you ask me." },
+      { "id": "axolotl-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” is a regular here. Keeps bobbing up. Try a smaller piece." },
+      { "id": "axolotl-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No checkmarks for {hours} hours. Deep in thought? Come up for air." },
+      { "id": "axolotl-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Still not quite time for “{task}”? Is it too heavy? Break a bit off." }
     ],
     "endOfDay": [
       { "id": "axolotl-stpatrick.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Let the day sink. I saved you the warm soda bread." },
-      { "id": "axolotl-stpatrick.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. So what? Tomorrow grows back. Tonight we rest in the clover." },
-      { "id": "axolotl-stpatrick.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my shamrock hat is bobbing. Now please rest." }
+      { "id": "axolotl-stpatrick.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Tomorrow grows back. Rest with me." },
+      { "id": "axolotl-stpatrick.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my shamrock hat is bobbing. Now please rest." },
+      { "id": "axolotl-stpatrick.endOfDay.second", "mood": "sleepy", "text": "That's work over. Come float and watch the parade with me." }
     ],
     "statsMilestone": [
       { "id": "axolotl-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! Imagine that many shamrocks floating past!" },
-      { "id": "axolotl-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row! Take me along for the parade today?" },
+      { "id": "axolotl-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. I blew a bubble for each." },
       { "id": "axolotl-stpatrick.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet! {count}! I'll be cheering in the clover." },
-      { "id": "axolotl-stpatrick.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the warm soda bread?" }
+      { "id": "axolotl-stpatrick.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the warm soda bread?" },
+      { "id": "axolotl-stpatrick.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "That makes {count} in total! I think my gills just applauded." },
+      { "id": "axolotl-stpatrick.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row with a tick. You kept swimming. I may have dozed off." },
+      { "id": "axolotl-stpatrick.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "You broke the weekly record with {count}. I splashed. A little. Sorry about your sleeves." },
+      { "id": "axolotl-stpatrick.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! A personal best. You can stop swimming now. Please." }
     ],
     "achievementUnlocked": [
-      { "id": "axolotl-stpatrick.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my shamrock hat. I'm only a little jealous." }
+      { "id": "axolotl-stpatrick.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my shamrock hat. I'm only a little jealous." },
+      { "id": "axolotl-stpatrick.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}” was all you. The clover was busy keeping my head dry." }
     ],
     "ritualFinished": [
-      { "id": "axolotl-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done! Finally, a little time for the parade." },
-      { "id": "axolotl-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time? Come catch your breath in the clover. Try again next time." }
+      { "id": "axolotl-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual. Finally. Can we drift a minute?" },
+      { "id": "axolotl-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Ritual skipped. Leave one little note, then float." },
+      { "id": "axolotl-stpatrick.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That's the ritual taken care of. Can I stop pouting yet? Good." },
+      { "id": "axolotl-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this round? Anything worth fishing out first?" }
     ],
     "goalClosed": [
       { "id": "axolotl-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! I almost lost my shamrock hat doing flips!" },
-      { "id": "axolotl-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile in the clover." }
+      { "id": "axolotl-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile in the clover." },
+      { "id": "axolotl-stpatrick.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is a goal you can call done. Come see the parade. I want to celebrate." },
+      { "id": "axolotl-stpatrick.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You called time on “{goal}”. Some things feel better once they drift off." }
     ],
     "goalCheckedIn": [
       { "id": "axolotl-stpatrick.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is swimming along. See? We have time for the parade." },
-      { "id": "axolotl-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Small ripples count. One step before the parade?" },
-      { "id": "axolotl-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Tell me what's in the way. I'm listening in the clover." }
+      { "id": "axolotl-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? No sprinting underwater. One stroke." },
+      { "id": "axolotl-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Tell me what caught you. I'll listen." },
+      { "id": "axolotl-stpatrick.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Steady progress on “{goal}”. So we can take a floating break, yes?" },
+      { "id": "axolotl-stpatrick.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Progress on “{goal}” feels slow. Give it a gentle push and let it glide." },
+      { "id": "axolotl-stpatrick.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "We've hit a snag with “{goal}”. What's tangled round it?" }
     ],
     "inboxCleared": [
-      { "id": "axolotl-stpatrick.inboxCleared.clear", "mood": "proud", "text": "From {count} to clear water! Come watch the ripples in the clover." }
+      { "id": "axolotl-stpatrick.inboxCleared.clear", "mood": "proud", "text": "From {count} to clear water! Come watch the ripples in the clover." },
+      { "id": "axolotl-stpatrick.inboxCleared.second", "mood": "proud", "text": "Not a single thing in the inbox. I could watch that lovely nothing all day." }
     ],
     "projectSwapped": [
-      { "id": "axolotl-stpatrick.projectSwapped.switch", "mood": "smug", "text": "Your turn, {project}. One small splash before the parade." }
+      { "id": "axolotl-stpatrick.projectSwapped.switch", "mood": "smug", "text": "“{project}” gets priority. An easy stroke to start, please." },
+      { "id": "axolotl-stpatrick.projectSwapped.second", "mood": "smug", "text": "“{project}” gets your attention now. One ripple to get it going?" }
     ],
     "taskDropped": [
-      { "id": "axolotl-stpatrick.taskDropped.drop", "mood": "pleased", "text": "“{task}” floated away. Let it. Come find me in the clover." }
+      { "id": "axolotl-stpatrick.taskDropped.drop", "mood": "pleased", "text": "“{task}” is off the list. A little less to pull you under." },
+      { "id": "axolotl-stpatrick.taskDropped.second", "mood": "pleased", "text": "“{task}” lasted {days} days on the list. I feel lighter just seeing it go." }
     ],
     "welcomeBack": [
-      { "id": "axolotl-stpatrick.welcomeBack.return", "mood": "pleased", "text": "{days} days! I barely sulked. One little task, then the parade?" },
-      { "id": "axolotl-stpatrick.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to a flood? One late thing first. I'm here in the clover." }
+      { "id": "axolotl-stpatrick.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days! My clover worked. I mean, welcome. Start small." },
+      { "id": "axolotl-stpatrick.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Something's past due. One at a time. I'll float here." },
+      { "id": "axolotl-stpatrick.welcomeBack.second", "mood": "pleased", "text": "You came back! Come float a minute before you dive in." }
     ],
     "weekRecap": [
-      { "id": "axolotl-stpatrick.weekRecap.week", "mood": "smug", "text": "{done} last week. I counted bubbles for each one in the clover." },
-      { "id": "axolotl-stpatrick.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet waters last week. Let's start again after the warm soda bread." },
-      { "id": "axolotl-stpatrick.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the warm soda bread?" }
+      { "id": "axolotl-stpatrick.weekRecap.week", "mood": "smug", "text": "Your tally last week: {done}. Which bit made you feel lightest?" },
+      { "id": "axolotl-stpatrick.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "A quiet week. Rest counts. One little step today." },
+      { "id": "axolotl-stpatrick.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the warm soda bread?" },
+      { "id": "axolotl-stpatrick.weekRecap.second", "mood": "smug", "text": "Last week had its own pace. When did you get to drift a little?" }
     ]
   }
 }

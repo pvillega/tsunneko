@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "gecko.overdue.deadline", "mood": "smug", "when": ["deadline"], "text": "“{task}”, due {when}. Still there. I'm still here. Decide." },
-      { "id": "gecko.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Missed. I saw. New time, in Missed." }
+      { "id": "gecko.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” is in Missed. Did you go? I only see this wall. Mark it Done if so." },
+      { "id": "gecko.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late. Yes, even if I look the other way. Try opening it." },
+      { "id": "gecko.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. I can see the entry in Missed. You know how it ended." }
     ],
     "headsUp": [
       { "id": "gecko.headsUp.event", "mood": "smug", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll stay stuck to the wall." },
       { "id": "gecko.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Now. Whatever. You set it." },
-      { "id": "gecko.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” hasn't come. Ask. Or don't. …Ask." }
+      { "id": "gecko.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” hasn't come. Ask. Or don't. …Ask." },
+      { "id": "gecko.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to switch to “{event}”. I'd get moving. If I were you." },
+      { "id": "gecko.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now. I moved my tail in case you missed the cue." },
+      { "id": "gecko.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” is due a follow-up. A short message. About as long as this." }
     ],
     "ritualDue": [
       { "id": "gecko.ritualDue.daily", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. Whatever. Five minutes. I'll watch." },
       { "id": "gecko.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped. Lights off. I like the dark." },
       { "id": "gecko.ritualDue.weekly", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. I'm just on the wall. Do it anyway." },
-      { "id": "gecko.ritualDue.annual", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A year. I watched all of it. Your turn." }
+      { "id": "gecko.ritualDue.annual", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A year. I watched all of it. Your turn." },
+      { "id": "gecko.ritualDue.second", "mood": "smug", "text": "I can see a ritual banner. Open it. Improving my view, that's all." }
     ],
     "overLimit": [
       { "id": "gecko.overLimit.goals", "mood": "smug", "when": ["goals"], "text": "{goals} goals, limit {limit}. Whatever. …Pick fewer." },
       { "id": "gecko.overLimit.projects", "mood": "smug", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. I'm just on the wall. Park one." },
       { "id": "gecko.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. Sure. Cut it to {limit}." },
-      { "id": "gecko.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's overbooked. I noticed. Move one thing." }
+      { "id": "gecko.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That's a lot of hours. I can see where a break should go. Make room." },
+      { "id": "gecko.overLimit.second", "mood": "worried", "text": "Looks crowded from the ceiling too. Take one thing out." }
     ],
     "inboxGrowing": [
-      { "id": "gecko.inboxGrowing.ceiling", "mood": "smug", "text": "{count} things in the inbox. I can see them from the ceiling. Clarify a few." },
-      { "id": "gecko.inboxGrowing.whatever", "mood": "sleepy", "text": "{count} items. Whatever. …Two-minute ones first, though." }
+      { "id": "gecko.inboxGrowing.ceiling", "mood": "smug", "text": "Inbox: {count}. Even upside down, I can see the oldest one. Start there." },
+      { "id": "gecko.inboxGrowing.whatever", "mood": "sleepy", "text": "That inbox hasn't moved. I'm supposed to be the still one. Clarify something." }
     ],
     "projectStarving": [
       { "id": "gecko.projectStarving.noticed", "mood": "smug", "text": "{project}. Haven't seen you near it. I'd know. One task." },
@@ -38,29 +45,39 @@
       { "id": "gecko.taskCompleted.wall", "mood": "smug", "text": "Done. Whatever. I'm just on the wall. …I saw it, though." },
       { "id": "gecko.taskCompleted.saw", "mood": "pleased", "text": "Finished. I noticed. I notice everything. Next." },
       { "id": "gecko.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I counted. From the wall. Not bad." },
-      { "id": "gecko.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. I'll just stay up here. You rest." }
+      { "id": "gecko.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. I'll just stay up here. You rest." },
+      { "id": "gecko.taskCompleted.aside", "mood": "pleased", "text": "Another tick. I moved one toe. That's a standing ovation from here." }
     ],
     "freeGap": [
       { "id": "gecko.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Whatever. Go." },
-      { "id": "gecko.freeGap.long", "mood": "sleepy", "when": ["long"], "text": "Long gap. I'd bask. You do “{task}”." }
+      { "id": "gecko.freeGap.long", "mood": "sleepy", "when": ["long"], "text": "Long gap. I'd bask. You do “{task}”." },
+      { "id": "gecko.freeGap.second", "mood": "pleased", "text": "{minutes} min free. I checked the fit for “{task}”. Pure curiosity." }
     ],
     "idle": [
-      { "id": "gecko.idle.hours", "mood": "smug", "when": ["idle"], "text": "{hours} hours, nothing done. I'm on the wall. You're on… nothing. One small thing." },
-      { "id": "gecko.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. I noticed. Do it or drop it." }
+      { "id": "gecko.idle.hours", "mood": "smug", "when": ["idle"], "text": "{hours} hours of quiet. Still thinking? Fine. I'll keep the wall company." },
+      { "id": "gecko.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. You know I can see you snoozing it. What's the snag?" },
+      { "id": "gecko.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Still there? Good. Move a finger now and then. Works for me." },
+      { "id": "gecko.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” bounced back. I saw. What would make it stay put?" }
     ],
     "endOfDay": [
       { "id": "gecko.endOfDay.lights", "mood": "sleepy", "text": "It's {time}. Stop. Lights off. Whatever." },
       { "id": "gecko.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Whatever. Tomorrow, one thing. I'll notice." },
-      { "id": "gecko.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. I saw every one. Good day." }
+      { "id": "gecko.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. I saw every one. Good day." },
+      { "id": "gecko.endOfDay.second", "mood": "sleepy", "text": "It's {time}. I'd say go home, but I'm attached to this place. You aren't." }
     ],
     "statsMilestone": [
       { "id": "gecko.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. I saw most of them. Huh." },
-      { "id": "gecko.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} days in a row. Noticed. Keep it." },
+      { "id": "gecko.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} workdays in a row. Noticed. Keep it." },
       { "id": "gecko.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever. Whatever. …Good." },
-      { "id": "gecko.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. Rest now. I'll keep watching." }
+      { "id": "gecko.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. Rest now. I'll keep watching." },
+      { "id": "gecko.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} little ticks in all. I keep a good view of them." },
+      { "id": "gecko.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. No, I haven't been marking the wall." },
+      { "id": "gecko.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Weekly best, {count}. Almost enough to make me change my perch." },
+      { "id": "gecko.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Record. My other eye's open now too." }
     ],
     "achievementUnlocked": [
-      { "id": "gecko.achievementUnlocked.noticed", "mood": "smug", "text": "“{achievement}”. I noticed. I always notice." }
+      { "id": "gecko.achievementUnlocked.noticed", "mood": "smug", "text": "“{achievement}”. I noticed. I always notice." },
+      { "id": "gecko.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Saw it the instant it unlocked. Happened to be looking." }
     ],
     "ritualFinished": [
       { "id": "gecko.ritualFinished.daily", "mood": "smug", "when": ["dailyPlanning", "finished"], "text": "Planned. Whatever. Good." },
@@ -68,38 +85,50 @@
       { "id": "gecko.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Lights off. Good." },
       { "id": "gecko.ritualFinished.shutdown-skip", "mood": "smug", "when": ["shutdown", "skipped"], "text": "Skipped shutdown. Just stop, then. I'll notice if you don't." },
       { "id": "gecko.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. I watched. Thorough." },
-      { "id": "gecko.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Noticed. Clear the inbox, at least." },
+      { "id": "gecko.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. I noticed. Check one project that's gone quiet." },
       { "id": "gecko.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Huh. Good." },
-      { "id": "gecko.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. One goal for next year. Whatever. Just one." }
+      { "id": "gecko.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review. One goal for next year. Whatever. Just one." },
+      { "id": "gecko.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. Huh. The view does look better." },
+      { "id": "gecko.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped the ritual. I can keep a secret. Write down what you need." }
     ],
     "goalClosed": [
       { "id": "gecko.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I saw. Good." },
-      { "id": "gecko.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Whatever. Fewer things to watch." }
+      { "id": "gecko.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Whatever. Fewer things to watch." },
+      { "id": "gecko.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is yours. I left my warm spot to tell you that. Congratulations." },
+      { "id": "gecko.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” came unstuck. In the good way. Leave it off." }
     ],
     "goalCheckedIn": [
       { "id": "gecko.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Noticed." },
       { "id": "gecko.goalCheckedIn.slow", "mood": "smug", "when": ["slow"], "text": "“{goal}” is slow. I'd know. One task this week." },
-      { "id": "gecko.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. I'll be watching." }
+      { "id": "gecko.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. I'll be watching." },
+      { "id": "gecko.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along. I haven't had to lift a toe." },
+      { "id": "gecko.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is creeping along. I happen to appreciate a good creep." },
+      { "id": "gecko.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Lift one corner. That's how I get moving." }
     ],
     "inboxCleared": [
-      { "id": "gecko.inboxCleared.empty", "mood": "proud", "text": "All {count} items gone. I saw every one go. Nice." }
+      { "id": "gecko.inboxCleared.empty", "mood": "proud", "text": "All {count} items gone. I saw every one go. Nice." },
+      { "id": "gecko.inboxCleared.second", "mood": "proud", "text": "Inbox at zero. I counted down from {count}. Accidentally." }
     ],
     "projectSwapped": [
-      { "id": "gecko.projectSwapped.finally", "mood": "smug", "text": "{project}. Finally. I noticed." }
+      { "id": "gecko.projectSwapped.finally", "mood": "smug", "text": "{project}. Finally. I noticed." },
+      { "id": "gecko.projectSwapped.second", "mood": "smug", "text": "“{project}” came to the front. I can see why." }
     ],
     "taskDropped": [
-      { "id": "gecko.taskDropped.gone", "mood": "smug", "text": "“{task}”, {days} days old. Gone. I saw it go." }
+      { "id": "gecko.taskDropped.gone", "mood": "smug", "text": "“{task}”, {days} days old. Gone. I saw it go." },
+      { "id": "gecko.taskDropped.second", "mood": "pleased", "text": "“{task}” gone. That part of the wall looks cleaner now." }
     ],
     "welcomeBack": [
       { "id": "gecko.welcomeBack.wall", "mood": "smug", "text": "{days} days. I stayed on the wall. Whatever. Let's look at Now." },
-      { "id": "gecko.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week away. Slowly. Inbox first." },
-      { "id": "gecko.welcomeBack.backlog", "mood": "smug", "when": ["backlog"], "text": "Welcome back. Late things piled up. I saw. Those first." }
+      { "id": "gecko.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "{days} days away. Slowly. Inbox first." },
+      { "id": "gecko.welcomeBack.backlog", "mood": "smug", "when": ["backlog"], "text": "Welcome back. Late things piled up. I saw. Those first." },
+      { "id": "gecko.welcomeBack.second", "mood": "pleased", "text": "{days} days. I blinked a few times. Didn't go anywhere. Hi." }
     ],
     "weekRecap": [
-      { "id": "gecko.weekRecap.week", "mood": "smug", "text": "New week. {done} done last week. I counted." },
+      { "id": "gecko.weekRecap.week", "mood": "smug", "text": "I counted {done} last week. From here. Which one would you do again?" },
       { "id": "gecko.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record. Noticed." },
       { "id": "gecko.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done}, up from {before}. Better. I noticed." },
-      { "id": "gecko.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. Whatever. One small thing today." }
+      { "id": "gecko.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. Whatever. One small thing today." },
+      { "id": "gecko.weekRecap.second", "mood": "smug", "text": "Which part of last week would you stick with? I've got time to listen." }
     ]
   }
 }

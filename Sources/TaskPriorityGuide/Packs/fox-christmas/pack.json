@@ -7,84 +7,115 @@
   "lines": {
     "overdue": [
       { "id": "fox-christmas.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the Christmas tree won’t help. Try five minutes." },
-      { "id": "fox-christmas.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the Santa hat if you must. Pick a new time." }
+      { "id": "fox-christmas.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” is in Missed. If you went, mark it Done. Easy escape." },
+      { "id": "fox-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The deadline for “{task}” was {when}. What’s the least you can get away with?" },
+      { "id": "fox-christmas.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "We never settled “{appointment}” from {day}. Done or Drop? No trick option." }
     ],
     "headsUp": [
-      { "id": "fox-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the Christmas tree. Go." },
+      { "id": "fox-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} next. {minutes} min to spare. Leave yourself a clue." },
       { "id": "fox-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my Santa hat." },
-      { "id": "fox-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting stockings." }
+      { "id": "fox-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Time to check on “{waiting}”. Try a friendly nudge. Works wonders." },
+      { "id": "fox-christmas.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before you switch to “{event}”. Wrap up. The bow is optional." },
+      { "id": "fox-christmas.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "You asked me to mention “{task}” now. I can be trained. Apparently." },
+      { "id": "fox-christmas.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still no word on “{waiting}”? Try asking. Disarmingly effective." }
     ],
     "ritualDue": [
       { "id": "fox-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also see the Christmas lights." },
-      { "id": "fox-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to see the Christmas lights." },
-      { "id": "fox-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the Christmas tree." },
-      { "id": "fox-christmas.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a gingerbread star this year?" }
+      { "id": "fox-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "End of the workday. Leave a clue. Future you will feel clever." },
+      { "id": "fox-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which plan needs a better escape route?" },
+      { "id": "fox-christmas.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a gingerbread star this year?" },
+      { "id": "fox-christmas.ritualDue.second", "mood": "smug", "text": "You have a ritual ready. Shall we get a head start for once?" }
     ],
     "overLimit": [
-      { "id": "fox-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect stockings instead. Park one." },
-      { "id": "fox-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the Christmas tree." },
-      { "id": "fox-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can see the Christmas lights." },
-      { "id": "fox-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the Christmas dinner." }
+      { "id": "fox-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Really? Tuck one away in Someday." },
+      { "id": "fox-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "That area has {goals} goals. Let the least tempting one wait." },
+      { "id": "fox-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} on today’s list? Slip the list back down to {limit}." },
+      { "id": "fox-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "A bit much for one week. Here’s a trick. Say no to one thing." },
+      { "id": "fox-christmas.overLimit.second", "mood": "worried", "text": "What if something takes longer than you think? Slip one thing off the list." }
     ],
     "inboxGrowing": [
-      { "id": "fox-christmas.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing stockings in there too? Sort three." }
+      { "id": "fox-christmas.inboxGrowing.main", "mood": "annoyed", "text": "Inbox: {count}. Start with the easiest decision. Sneaky." },
+      { "id": "fox-christmas.inboxGrowing.second", "mood": "smug", "text": "The inbox could use a look. Sort one before it attracts company." }
     ],
     "projectStarving": [
-      { "id": "fox-christmas.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the Christmas tree. “{project}”. Give it one task." }
+      { "id": "fox-christmas.projectStarving.main", "mood": "worried", "text": "“{project}” could use you. One move should warm up that trail." },
+      { "id": "fox-christmas.projectStarving.second", "mood": "worried", "text": "“{project}” is slipping through the cracks. Any little shortcut back to it?" }
     ],
     "taskCompleted": [
       { "id": "fox-christmas.taskCompleted.main", "mood": "pleased", "text": "Done. I’ll tell Santa. Naturally I’ll claim a consulting fee." },
       { "id": "fox-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my Santa hat, but you’d think I was impressed." },
-      { "id": "fox-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to see the Christmas lights. Quick, before anyone notices." }
+      { "id": "fox-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to see the Christmas lights. Quick, before anyone notices." },
+      { "id": "fox-christmas.taskCompleted.aside", "mood": "pleased", "text": "All wrapped up. That knot you thought was impossible? Neat little bow now." }
     ],
     "freeGap": [
-      { "id": "fox-christmas.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a gingerbread star you can." }
+      { "id": "fox-christmas.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a gingerbread star you can." },
+      { "id": "fox-christmas.freeGap.second", "mood": "pleased", "text": "I found {minutes} min that could fit “{task}”. I didn’t steal the time. Probably." }
     ],
     "idle": [
-      { "id": "fox-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the Christmas dinner? Try one tiny task first." },
-      { "id": "fox-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the Christmas tree. Do it or drop it." }
+      { "id": "fox-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Quiet in here. Plotting? Good. Let your legs stretch." },
+      { "id": "fox-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the Christmas tree. Do it or drop it." },
+      { "id": "fox-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s quiet on the list. If you’re plotting, I won’t interrupt." },
+      { "id": "fox-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” wants another nap. Do you really want it? Trick question." }
     ],
     "endOfDay": [
       { "id": "fox-christmas.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a gingerbread star there for you." },
-      { "id": "fox-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s see the Christmas lights and start fresh tomorrow." }
+      { "id": "fox-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing marked Done? Leave a clue for tomorrow. Then vanish." },
+      { "id": "fox-christmas.endOfDay.second", "mood": "sleepy", "text": "Work stops here. Slip out with me. I know a way past the Christmas tree." }
     ],
     "statsMilestone": [
       { "id": "fox-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the Christmas tree. Nice work." },
-      { "id": "fox-christmas.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My Santa hat and I salute you." },
+      { "id": "fox-christmas.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row! Consistent. How very sneaky." },
       { "id": "fox-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go see the Christmas lights." },
-      { "id": "fox-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a gingerbread star." }
+      { "id": "fox-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a gingerbread star." },
+      { "id": "fox-christmas.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "Look how far you’ve come. {count} done! All those little tricks paid off." },
+      { "id": "fox-christmas.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "You kept it up for {days} workdays. Same trick every day. Showing up." },
+      { "id": "fox-christmas.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m swapping your list for a stocking. No peeking." },
+      { "id": "fox-christmas.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Today takes the prize at {count}. Quit while you’re ahead. My speciality." }
     ],
     "achievementUnlocked": [
-      { "id": "fox-christmas.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my Santa hat. Yours, I mean." }
+      { "id": "fox-christmas.achievementUnlocked.main", "mood": "proud", "text": "You got “{achievement}”. I peeked at the tag. Knew it was yours." },
+      { "id": "fox-christmas.achievementUnlocked.second", "mood": "proud", "text": "“{achievement}” was the one present I couldn’t sneak a peek at. Worth it." }
     ],
     "ritualFinished": [
       { "id": "fox-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to see the Christmas lights." },
-      { "id": "fox-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my Santa hat." }
+      { "id": "fox-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Sly. What’s the one bit worth keeping?" },
+      { "id": "fox-christmas.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual taken care of. And here I was planning a rescue." },
+      { "id": "fox-christmas.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipping this one? A tidy escape. Any loose ends?" }
     ],
     "goalClosed": [
       { "id": "fox-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the Christmas dinner." },
-      { "id": "fox-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to see the Christmas lights." }
+      { "id": "fox-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to see the Christmas lights." },
+      { "id": "fox-christmas.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You got all the way to “{goal}”! I knew you’d find a way through." },
+      { "id": "fox-christmas.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You chose to leave “{goal}” behind. One less trail to get lost on." }
     ],
     "goalCheckedIn": [
-      { "id": "fox-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a gingerbread star." },
-      { "id": "fox-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the Christmas dinner." },
-      { "id": "fox-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one Santa hat, we’ll manage." }
+      { "id": "fox-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” looks good. Stick with the trick that works." },
+      { "id": "fox-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? Try a shorter route." },
+      { "id": "fox-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Change the angle. What’s missing?" },
+      { "id": "fox-christmas.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is looking healthy. Stick to the trick that’s working." },
+      { "id": "fox-christmas.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow going with “{goal}”. Trim the next step until it’s easy." },
+      { "id": "fox-christmas.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t going anywhere just now. Any chance of slipping round the side?" }
     ],
     "inboxCleared": [
-      { "id": "fox-christmas.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the Christmas tree now. Nicely done." }
+      { "id": "fox-christmas.inboxCleared.main", "mood": "smug", "text": "Nothing in the inbox! Clean getaway. I’m impressed." },
+      { "id": "fox-christmas.inboxCleared.second", "mood": "proud", "text": "{count} in the inbox once. Zero now. I thought you’d hidden the last one." }
     ],
     "projectSwapped": [
-      { "id": "fox-christmas.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we see the Christmas lights." }
+      { "id": "fox-christmas.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets priority. One clever step should do it." },
+      { "id": "fox-christmas.projectSwapped.second", "mood": "smug", "text": "You brought “{project}” to the front. Now sneak in one small win." }
     ],
     "taskDropped": [
-      { "id": "fox-christmas.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to see the Christmas lights." }
+      { "id": "fox-christmas.taskDropped.main", "mood": "smug", "text": "You dropped “{task}”. Clever. You bought yourself some time." },
+      { "id": "fox-christmas.taskDropped.second", "mood": "pleased", "text": "You took “{task}” off the list. Sometimes the shortest way is out." }
     ],
     "welcomeBack": [
-      { "id": "fox-christmas.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the Christmas tree. Open Now." }
+      { "id": "fox-christmas.welcomeBack.main", "mood": "pleased", "text": "{days} days! And here I thought you were hiding in the biggest parcel." },
+      { "id": "fox-christmas.welcomeBack.second", "mood": "pleased", "text": "You’re here again! I kept your trail warm. By accident." }
     ],
     "weekRecap": [
-      { "id": "fox-christmas.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the Christmas tree." },
-      { "id": "fox-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a gingerbread star." }
+      { "id": "fox-christmas.weekRecap.main", "mood": "pleased", "text": "Your tally last week: {done}. Steal one good idea from yourself." },
+      { "id": "fox-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. Leave it behind. Find an easy win." },
+      { "id": "fox-christmas.weekRecap.second", "mood": "smug", "text": "A new week already. What would you do the easy way this time?" }
     ]
   }
 }

@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "hedgehog-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Even my shamrock hat can't hide “{task}”. Past due. Do it or move it." },
-      { "id": "hedgehog-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped past on {day}. Rebook it. I'll keep the warm soda bread for you." }
+      { "id": "hedgehog-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. Uncurl. What's the first step?" },
+      { "id": "hedgehog-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is in Missed. Done or Drop? No need to bristle." },
+      { "id": "hedgehog-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped past its deadline at {when}. Easy. No beating yourself up." },
+      { "id": "hedgehog-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Were you there for “{appointment}”? One quick choice in Missed and I'll stop nagging." }
     ],
     "headsUp": [
-      { "id": "hedgehog-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}. No more tasks! I'll guard the warm soda bread." },
-      { "id": "hedgehog-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You asked for “{task}” now. One step, then the warm soda bread." },
-      { "id": "hedgehog-stpatrick.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hanging about? Send a nudge. Then back to the parade." }
+      { "id": "hedgehog-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} next. {minutes} min to spare. Hands off that next task." },
+      { "id": "hedgehog-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There's your cue. Start there. Nothing extra." },
+      { "id": "hedgehog-stpatrick.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Time to check on “{waiting}”. One message. Then stop hovering." },
+      { "id": "hedgehog-stpatrick.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min left before you switch to “{event}”. Wrap up. Rushing makes me bristle." },
+      { "id": "hedgehog-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” gets a tap on the shoulder. Mind the pointy end of the reminder." },
+      { "id": "hedgehog-stpatrick.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Have you heard back about “{waiting}”? Ask once if you need to. Then let it rest." }
     ],
     "ritualDue": [
-      { "id": "hedgehog-stpatrick.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today. If you leave no room for the parade, I bristle." },
+      { "id": "hedgehog-stpatrick.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Time to plan. One must-do. I'm guarding the gap." },
       { "id": "hedgehog-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark your place. I've been keeping the warm soda bread for you." },
       { "id": "hedgehog-stpatrick.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Pick one project to park. I want time for the parade." },
-      { "id": "hedgehog-stpatrick.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which goals still fit? Think it over in the clover." }
+      { "id": "hedgehog-stpatrick.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What made you bristle? Leave it behind." },
+      { "id": "hedgehog-stpatrick.ritualDue.second", "mood": "smug", "text": "Your ritual is calling. I'll guard the door. You get started." }
     ],
     "overLimit": [
       { "id": "hedgehog-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My shamrock hat just shifted. Get down to {limit}." },
-      { "id": "hedgehog-stpatrick.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals! I have fewer shamrocks. Keep {limit} in this area." },
-      { "id": "hedgehog-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Cut to {limit}. I'm protecting the parade." },
-      { "id": "hedgehog-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the breathing room? Free an hour for the parade." }
+      { "id": "hedgehog-stpatrick.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Trim the prickliest one first." },
+      { "id": "hedgehog-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "You've planned {tasks} tasks. Cut to {limit}. I'm protecting your rest." },
+      { "id": "hedgehog-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Tight week. Move something. Your break stays put." },
+      { "id": "hedgehog-stpatrick.overLimit.second", "mood": "worried", "text": "Where's the room to breathe? Trim it. I want you rested." }
     ],
     "inboxGrowing": [
-      { "id": "hedgehog-stpatrick.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things poking out of the inbox. Sort two before the parade." }
+      { "id": "hedgehog-stpatrick.inboxGrowing.sort", "mood": "annoyed", "text": "Inbox count: {count}. One's poking out. Clarify it." },
+      { "id": "hedgehog-stpatrick.inboxGrowing.second", "mood": "smug", "text": "There's a decision waiting in the inbox. Let's get one thing out before it prickles." }
     ],
     "projectStarving": [
-      { "id": "hedgehog-stpatrick.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before the parade, mind you." }
+      { "id": "hedgehog-stpatrick.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before the parade, mind you." },
+      { "id": "hedgehog-stpatrick.projectStarving.second", "mood": "worried", "text": "“{project}” is getting left out. A gentle poke. Nothing sharp." }
     ],
     "taskCompleted": [
       { "id": "hedgehog-stpatrick.taskCompleted.done", "mood": "pleased", "text": "Finally. Here, a four-leaf clover. Took me all morning. Shush." },
-      { "id": "hedgehog-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done. Enough! Come sit in the clover. That's good work." },
+      { "id": "hedgehog-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! Fine work. Now let those shoulders drop." },
       { "id": "hedgehog-stpatrick.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "One down already. Fine, you get the warm soda bread." },
-      { "id": "hedgehog-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the warm soda bread." }
+      { "id": "hedgehog-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the warm soda bread." },
+      { "id": "hedgehog-stpatrick.taskCompleted.aside", "mood": "pleased", "text": "Done. I kept the clover safe. I make a surprisingly good fence." }
     ],
     "freeGap": [
-      { "id": "hedgehog-stpatrick.freeGap.fits", "mood": "smug", "text": "{minutes} min. Just “{task}”, then the parade. No sneaking in extras." }
+      { "id": "hedgehog-stpatrick.freeGap.fits", "mood": "smug", "text": "“{task}” fits. {minutes} min free. Just that one. I'm guarding the rest." },
+      { "id": "hedgehog-stpatrick.freeGap.second", "mood": "pleased", "text": "How about “{task}” for this {minutes} min gap? I'll keep the rest from crowding in." }
     ],
     "idle": [
       { "id": "hedgehog-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Stuck? One tiny step. I'll wait in the clover." },
-      { "id": "hedgehog-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? That's poking through my shamrock hat. Drop it or start." }
+      { "id": "hedgehog-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” is a regular here. It's poking me. Can we drop it?" },
+      { "id": "hedgehog-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It's been quiet for {hours} hours. Take a breather before I start worrying." },
+      { "id": "hedgehog-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting pushed back. What's making you curl up?" }
     ],
     "endOfDay": [
       { "id": "hedgehog-stpatrick.endOfDay.stop", "mood": "sleepy", "text": "{time}. That's it. Curl up in the clover. I've got this." },
       { "id": "hedgehog-stpatrick.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Quills down. Come sit in the clover anyway." },
-      { "id": "hedgehog-stpatrick.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned the parade." }
+      { "id": "hedgehog-stpatrick.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned the parade." },
+      { "id": "hedgehog-stpatrick.endOfDay.second", "mood": "sleepy", "text": "It's {time}. We're finished here. I found a soft spot near the clover patch. It's yours." }
     ],
     "statsMilestone": [
       { "id": "hedgehog-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all! Fine, I tipped my shamrock hat for you." },
-      { "id": "hedgehog-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Don't forget to rest. Have the warm soda bread." },
+      { "id": "hedgehog-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row! I'm impressed. Don't push it." },
       { "id": "hedgehog-stpatrick.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record. I'm fencing off time for the parade." },
-      { "id": "hedgehog-stpatrick.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit in the clover." }
+      { "id": "hedgehog-stpatrick.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit in the clover." },
+      { "id": "hedgehog-stpatrick.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "All those little ticks add up to {count}. I suppose one little hug won't hurt." },
+      { "id": "hedgehog-stpatrick.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "A run of {days} workdays! I'm trying to look prickly. It's not working." },
+      { "id": "hedgehog-stpatrick.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} so far this week! A new high! Come celebrate by the clover patch. No work allowed." },
+      { "id": "hedgehog-stpatrick.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You beat your best day. {count}! Enough. I'm rolling up on the list." }
     ],
     "achievementUnlocked": [
-      { "id": "hedgehog-stpatrick.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off in the clover." }
+      { "id": "hedgehog-stpatrick.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off in the clover." },
+      { "id": "hedgehog-stpatrick.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I'd pin a shamrock on you. Better do it yourself. Sharp bits." }
     ],
     "ritualFinished": [
-      { "id": "hedgehog-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Quills down. I saved you a place in the clover." },
-      { "id": "hedgehog-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? At least leave yourself a note. Then take the warm soda bread." }
+      { "id": "hedgehog-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual. You can put the list down a moment." },
+      { "id": "hedgehog-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Ritual skipped. A short note will do. No fuss." },
+      { "id": "hedgehog-stpatrick.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You saw the ritual through. I felt you uncurl from here." },
+      { "id": "hedgehog-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You passed on the ritual. Nothing sharp left lying around, I hope?" }
     ],
     "goalClosed": [
       { "id": "hedgehog-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! Sit. I'll bring the warm soda bread." },
-      { "id": "hedgehog-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest in the clover." }
+      { "id": "hedgehog-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest in the clover." },
+      { "id": "hedgehog-stpatrick.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You did it! You reached “{goal}”! My soft side seems to be showing." },
+      { "id": "hedgehog-stpatrick.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is no longer a goal. Good. That's a thorn I won't miss." }
     ],
     "goalCheckedIn": [
-      { "id": "hedgehog-stpatrick.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don't pile on more. Enjoy the warm soda bread." },
-      { "id": "hedgehog-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowed. Don't cram. Try ten minutes before the parade." },
-      { "id": "hedgehog-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” snagged? Name the thorn. I'll listen in the clover." }
+      { "id": "hedgehog-stpatrick.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” looks good. Keep the pace. I'll fend off distractions." },
+      { "id": "hedgehog-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? Don't force it. One easy step." },
+      { "id": "hedgehog-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Don't push harder. Who could help?" },
+      { "id": "hedgehog-stpatrick.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along on schedule. I won't have you piling more on top." },
+      { "id": "hedgehog-stpatrick.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” could use a bit of help. Give it a small push, then rest." },
+      { "id": "hedgehog-stpatrick.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has ground to a halt. Show me where it catches. Carefully." }
     ],
     "inboxCleared": [
-      { "id": "hedgehog-stpatrick.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the warm soda bread." }
+      { "id": "hedgehog-stpatrick.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the warm soda bread." },
+      { "id": "hedgehog-stpatrick.inboxCleared.second", "mood": "proud", "text": "Not a single thing in the inbox. Good. Curl up before it fills again." }
     ],
     "projectSwapped": [
-      { "id": "hedgehog-stpatrick.projectSwapped.switch", "mood": "smug", "text": "{project} is in. One task, then back to the parade." }
+      { "id": "hedgehog-stpatrick.projectSwapped.switch", "mood": "smug", "text": "“{project}” gets priority. Give it one task. No piling on." },
+      { "id": "hedgehog-stpatrick.projectSwapped.second", "mood": "smug", "text": "“{project}” gets a turn at last. One task. Leave the rest curled up." }
     ],
     "taskDropped": [
-      { "id": "hedgehog-stpatrick.taskDropped.drop", "mood": "pleased", "text": "Dropped “{task}”. One less prick. More time for the parade." }
+      { "id": "hedgehog-stpatrick.taskDropped.drop", "mood": "pleased", "text": "You dropped “{task}”. Don't fill that gap. I'll guard it." },
+      { "id": "hedgehog-stpatrick.taskDropped.second", "mood": "pleased", "text": "You decided to drop “{task}”. Leave it off. You've carried enough." }
     ],
     "welcomeBack": [
-      { "id": "hedgehog-stpatrick.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days? Start small. I kept the warm soda bread for you." },
-      { "id": "hedgehog-stpatrick.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A pile waiting? Just the oldest overdue one before the parade." }
+      { "id": "hedgehog-stpatrick.welcomeBack.return", "mood": "pleased", "text": "{days} days away. Lucky for you I've kept the quiet corner free. Sit." },
+      { "id": "hedgehog-stpatrick.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A little catching up? Don't tackle the whole pile." },
+      { "id": "hedgehog-stpatrick.welcomeBack.second", "mood": "pleased", "text": "You came back! I'm only bristling because you startled me." }
     ],
     "weekRecap": [
       { "id": "hedgehog-stpatrick.weekRecap.week", "mood": "smug", "text": "{done} last week. Don't try to beat it. Make time for the parade." },
-      { "id": "hedgehog-stpatrick.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. No catching up all at once. One step before the parade." },
-      { "id": "hedgehog-stpatrick.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate in the clover." }
+      { "id": "hedgehog-stpatrick.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week went by quietly. Uncurl slowly. One step today." },
+      { "id": "hedgehog-stpatrick.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate in the clover." },
+      { "id": "hedgehog-stpatrick.weekRecap.second", "mood": "smug", "text": "A new week already. Where would you like a softer landing?" }
     ]
   }
 }
