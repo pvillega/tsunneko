@@ -115,6 +115,48 @@ public struct StatsOffsetError: Error, CustomStringConvertible {
 }
 
 extension Store {
+  /// Pass calendar time off as full holidays alongside any days off stored in the app.
+  /// A half holiday still has working hours, so it counts.
+  public func streaks(
+    config: StatsConfig, now: Date, workDays: Set<Int>, holidays: [Holiday]
+  ) throws -> [Streak] {
+    let today = config.day(now)
+    return try writer.read { db in
+      // Backfilled captures can predate both logs. A reopen cancels the credit,
+      // but doesn't move the date we started recording completions.
+      let start = try Row.fetchOne(
+        db,
+        sql: """
+          SELECT at, utcOffset FROM history WHERE kind = 'done'
+          UNION ALL SELECT at, utcOffset FROM ritualLog ORDER BY at LIMIT 1
+          """
+      ).map { config.day($0["at"], offset: $0["utcOffset"]) }
+      var kept: [StreakKind: Set<LocalDay>] = [:]
+      var paused = Set(holidays.filter { !$0.isHalf }.map { config.day($0.day) })
+      if let start, start <= today {
+        let input = try Self.input(db, config, range: start...today)
+        for event in input.events {
+          if event.kind == .done {
+            kept[.taskDone, default: []].insert(event.day)
+          } else if event.kind == .ritualDone, let tag = event.tag,
+            let kind = StreakKind(rawValue: tag)
+          {
+            kept[kind, default: []].insert(event.day)
+          }
+        }
+        for ordinal in start.ordinal...today.ordinal {
+          let day = LocalDay(ordinal: ordinal)
+          if !workDays.contains(day.weekday) || input.daysOff[day] == 1 { paused.insert(day) }
+        }
+      }
+      return StreakKind.allCases.map {
+        StreakEngine.compute(
+          $0, kept: kept[$0] ?? [], paused: paused, calendar: config.calendar,
+          dataStart: start, today: today)
+      }
+    }
+  }
+
   /// Brings the cache up to date. Rebuilds everything when the stats version, the first weekday,
   /// the Annual Review date or where a source's data starts changed (a late, backdated event can
   /// move it earlier); otherwise recomputes the periods around changed rows and adds the days up

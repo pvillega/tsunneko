@@ -32,6 +32,35 @@ import Testing
     try store.statValues(period).first { $0.metric == "tasks.done" && $0.group == .all }?.value
   }
 
+  @Test func streaksStartWithHabitDataAndReflectReopensAndTimeOff() throws {
+    let store = try seeded()
+    let monday = date("2026-12-07T10:00:00Z")
+    let tuesday = date("2026-12-08T10:00:00Z")
+    let saturday = date("2026-12-12T10:00:00Z")
+    func streaks() throws -> [Streak] {
+      try store.streaks(
+        config: config(), now: saturday, workDays: [2, 3, 4, 5, 6],
+        holidays: [Holiday(day: tuesday, isHalf: true), Holiday(day: date("2026-12-09T10:00:00Z"))])
+    }
+    try store.record(
+      HistoryRecord(taskId: task, projectId: nil, kind: .captured, at: date("2026-12-01T10:00:00Z"))
+    )
+    #expect(try streaks().allSatisfy { $0.marks.isEmpty })
+    try store.logRitual(.dailyPlanning, trigger: monday, outcome: .done, at: monday)
+    try store.logRitual(.shutdown, trigger: monday, outcome: .skipped, at: monday)
+    try store.logRitual(.shutdown, trigger: tuesday, outcome: .done, at: tuesday)
+    try store.logRitual(.weeklyReview, trigger: tuesday, outcome: .done, at: saturday)
+    try store.record(HistoryRecord(taskId: task, projectId: nil, kind: .done, at: tuesday))
+    let runs = try streaks()
+    #expect(runs.map(\.kind) == [.dailyPlanning, .shutdown, .taskDone, .weeklyReview])
+    #expect(runs[0].marks.map(\.mark) == [.kept, .safetyNet, .paused, .missed, .missed, .paused])
+    #expect(runs[1].marks.prefix(2).map(\.mark) == [.safetyNet, .kept])
+    #expect(runs[2].best == 1)
+    #expect(runs[3].marks.map(\.mark) == [.kept])
+    try store.record(HistoryRecord(taskId: task, projectId: nil, kind: .reopened, at: saturday))
+    #expect(try streaks()[2].best == 0)
+  }
+
   @Test func reopeningCancelsTheDoneAndBackdatedEventsLandInTheirOwnWeek() throws {
     let store = try seeded()
     let config = config()
