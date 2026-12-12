@@ -1,0 +1,90 @@
+{
+  "id": "fox-halloween",
+  "name": "Kitsu · Halloween",
+  "theme": "seasonal",
+  "tone": "A sly fox in a witch hat who teases you about your plan and sneaks you a shortcut.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "fox-halloween.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the pumpkin patch won’t help. Try five minutes." },
+      { "id": "fox-halloween.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the witch hat if you must. Pick a new time." }
+    ],
+    "headsUp": [
+      { "id": "fox-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the pumpkin patch. Go." },
+      { "id": "fox-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my witch hat." },
+      { "id": "fox-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting pumpkins." }
+    ],
+    "ritualDue": [
+      { "id": "fox-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also carve a pumpkin." },
+      { "id": "fox-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to carve a pumpkin." },
+      { "id": "fox-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the pumpkin patch." },
+      { "id": "fox-halloween.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a caramel apple this year?" }
+    ],
+    "overLimit": [
+      { "id": "fox-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect pumpkins instead. Park one." },
+      { "id": "fox-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the pumpkin patch." },
+      { "id": "fox-halloween.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can carve a pumpkin." },
+      { "id": "fox-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the costume party." }
+    ],
+    "inboxGrowing": [
+      { "id": "fox-halloween.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing pumpkins in there too? Sort three." }
+    ],
+    "projectStarving": [
+      { "id": "fox-halloween.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the pumpkin patch. “{project}”. Give it one task." }
+    ],
+    "taskCompleted": [
+      { "id": "fox-halloween.taskCompleted.main", "mood": "pleased", "text": "Poof. Gone. Nice trick. Can you do it without the cape?" },
+      { "id": "fox-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my witch hat, but you’d think I was impressed." },
+      { "id": "fox-halloween.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to carve a pumpkin. Quick, before anyone notices." }
+    ],
+    "freeGap": [
+      { "id": "fox-halloween.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a caramel apple you can." }
+    ],
+    "idle": [
+      { "id": "fox-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the costume party? Try one tiny task first." },
+      { "id": "fox-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the pumpkin patch. Do it or drop it." }
+    ],
+    "endOfDay": [
+      { "id": "fox-halloween.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a caramel apple there for you." },
+      { "id": "fox-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s carve a pumpkin and start fresh tomorrow." }
+    ],
+    "statsMilestone": [
+      { "id": "fox-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the pumpkin patch. Nice work." },
+      { "id": "fox-halloween.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My witch hat and I salute you." },
+      { "id": "fox-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go carve a pumpkin." },
+      { "id": "fox-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a caramel apple." }
+    ],
+    "achievementUnlocked": [
+      { "id": "fox-halloween.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my witch hat. Yours, I mean." }
+    ],
+    "ritualFinished": [
+      { "id": "fox-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to carve a pumpkin." },
+      { "id": "fox-halloween.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my witch hat." }
+    ],
+    "goalClosed": [
+      { "id": "fox-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the costume party." },
+      { "id": "fox-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to carve a pumpkin." }
+    ],
+    "goalCheckedIn": [
+      { "id": "fox-halloween.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a caramel apple." },
+      { "id": "fox-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the costume party." },
+      { "id": "fox-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one witch hat, we’ll manage." }
+    ],
+    "inboxCleared": [
+      { "id": "fox-halloween.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the pumpkin patch now. Nicely done." }
+    ],
+    "projectSwapped": [
+      { "id": "fox-halloween.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we carve a pumpkin." }
+    ],
+    "taskDropped": [
+      { "id": "fox-halloween.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to carve a pumpkin." }
+    ],
+    "welcomeBack": [
+      { "id": "fox-halloween.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the pumpkin patch. Open Now." }
+    ],
+    "weekRecap": [
+      { "id": "fox-halloween.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the pumpkin patch." },
+      { "id": "fox-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a caramel apple." }
+    ]
+  }
+}

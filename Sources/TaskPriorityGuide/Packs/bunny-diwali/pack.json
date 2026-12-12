@@ -1,0 +1,90 @@
+{
+  "id": "bunny-diwali",
+  "name": "Usami · Diwali",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her marigold band at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-diwali.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the Diwali gathering, set a new time!" },
+      { "id": "bunny-diwali.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My marigold band nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the diyas!" },
+      { "id": "bunny-diwali.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my marigold band is nodding at you." },
+      { "id": "bunny-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go admire the rangoli." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to admire the rangoli, or else!" },
+      { "id": "bunny-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a laddu." },
+      { "id": "bunny-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my marigold band!" },
+      { "id": "bunny-diwali.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a laddu." }
+    ],
+    "overLimit": [
+      { "id": "bunny-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this marigold band! Pause one!" },
+      { "id": "bunny-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to admire the rangoli!" },
+      { "id": "bunny-diwali.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the marigold arch!" },
+      { "id": "bunny-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to admire the rangoli with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-diwali.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than diyas! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-diwali.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the Diwali gathering, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-diwali.taskCompleted.main", "mood": "pleased", "text": "Finished! Mind the rangoli! Oh, fine, I’ll hop around it to hug you!" },
+      { "id": "bunny-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a laddu!" },
+      { "id": "bunny-diwali.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go admire the rangoli!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-diwali.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the marigold arch!" }
+    ],
+    "idle": [
+      { "id": "bunny-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a laddu, then try one task." },
+      { "id": "bunny-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the Diwali gathering or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-diwali.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a laddu and I won’t hear another word!" },
+      { "id": "bunny-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the marigold arch with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My marigold band is bouncing!" },
+      { "id": "bunny-diwali.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still admire the rangoli!" },
+      { "id": "bunny-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the Diwali gathering!" },
+      { "id": "bunny-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the marigold arch!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-diwali.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the diyas!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My marigold band can stop wobbling!" },
+      { "id": "bunny-diwali.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we admire the rangoli!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the diyas!" },
+      { "id": "bunny-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the Diwali gathering." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to admire the rangoli!" },
+      { "id": "bunny-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the marigold arch." },
+      { "id": "bunny-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the diyas!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-diwali.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my marigold band!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-diwali.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my marigold band!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-diwali.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of diyas!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-diwali.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a laddu. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-diwali.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to admire the rangoli first!" },
+      { "id": "bunny-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can admire the rangoli." }
+    ]
+  }
+}

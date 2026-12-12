@@ -1,0 +1,90 @@
+{
+  "id": "bunny-stpatrick",
+  "name": "Usami · St Patrick’s Day",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her shamrock hat at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-stpatrick.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the parade, set a new time!" },
+      { "id": "bunny-stpatrick.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My shamrock hat nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the shamrocks!" },
+      { "id": "bunny-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my shamrock hat is nodding at you." },
+      { "id": "bunny-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go hear the fiddles." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to hear the fiddles, or else!" },
+      { "id": "bunny-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a slice of soda bread." },
+      { "id": "bunny-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my shamrock hat!" },
+      { "id": "bunny-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a slice of soda bread." }
+    ],
+    "overLimit": [
+      { "id": "bunny-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this shamrock hat! Pause one!" },
+      { "id": "bunny-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to hear the fiddles!" },
+      { "id": "bunny-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the rainbow!" },
+      { "id": "bunny-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to hear the fiddles with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-stpatrick.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than shamrocks! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-stpatrick.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the parade, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-stpatrick.taskCompleted.main", "mood": "pleased", "text": "You did it! I can stop squeezing this lucky clover now!" },
+      { "id": "bunny-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a slice of soda bread!" },
+      { "id": "bunny-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go hear the fiddles!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-stpatrick.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the rainbow!" }
+    ],
+    "idle": [
+      { "id": "bunny-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a slice of soda bread, then try one task." },
+      { "id": "bunny-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the parade or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-stpatrick.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a slice of soda bread and I won’t hear another word!" },
+      { "id": "bunny-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the rainbow with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My shamrock hat is bouncing!" },
+      { "id": "bunny-stpatrick.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still hear the fiddles!" },
+      { "id": "bunny-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the parade!" },
+      { "id": "bunny-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the rainbow!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-stpatrick.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the shamrocks!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My shamrock hat can stop wobbling!" },
+      { "id": "bunny-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we hear the fiddles!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the shamrocks!" },
+      { "id": "bunny-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the parade." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to hear the fiddles!" },
+      { "id": "bunny-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the rainbow." },
+      { "id": "bunny-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the shamrocks!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-stpatrick.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my shamrock hat!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-stpatrick.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my shamrock hat!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-stpatrick.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of shamrocks!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-stpatrick.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a slice of soda bread. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-stpatrick.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to hear the fiddles first!" },
+      { "id": "bunny-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can hear the fiddles." }
+    ]
+  }
+}

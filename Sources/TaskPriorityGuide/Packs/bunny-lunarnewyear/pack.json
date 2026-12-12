@@ -1,0 +1,90 @@
+{
+  "id": "bunny-lunarnewyear",
+  "name": "Usami · Lunar New Year",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her festival cap at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-lunarnewyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the reunion dinner, set a new time!" },
+      { "id": "bunny-lunarnewyear.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My festival cap nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-lunarnewyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the red envelopes!" },
+      { "id": "bunny-lunarnewyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my festival cap is nodding at you." },
+      { "id": "bunny-lunarnewyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go admire the lanterns." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-lunarnewyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to admire the lanterns, or else!" },
+      { "id": "bunny-lunarnewyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a mandarin." },
+      { "id": "bunny-lunarnewyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my festival cap!" },
+      { "id": "bunny-lunarnewyear.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a mandarin." }
+    ],
+    "overLimit": [
+      { "id": "bunny-lunarnewyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this festival cap! Pause one!" },
+      { "id": "bunny-lunarnewyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to admire the lanterns!" },
+      { "id": "bunny-lunarnewyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the lantern arch!" },
+      { "id": "bunny-lunarnewyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to admire the lanterns with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-lunarnewyear.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than red envelopes! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-lunarnewyear.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the reunion dinner, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-lunarnewyear.taskCompleted.main", "mood": "pleased", "text": "Finished! The lanterns are swaying! No, I didn’t hop THAT high!" },
+      { "id": "bunny-lunarnewyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a mandarin!" },
+      { "id": "bunny-lunarnewyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go admire the lanterns!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-lunarnewyear.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the lantern arch!" }
+    ],
+    "idle": [
+      { "id": "bunny-lunarnewyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a mandarin, then try one task." },
+      { "id": "bunny-lunarnewyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the reunion dinner or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-lunarnewyear.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a mandarin and I won’t hear another word!" },
+      { "id": "bunny-lunarnewyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the lantern arch with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-lunarnewyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My festival cap is bouncing!" },
+      { "id": "bunny-lunarnewyear.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still admire the lanterns!" },
+      { "id": "bunny-lunarnewyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the reunion dinner!" },
+      { "id": "bunny-lunarnewyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the lantern arch!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-lunarnewyear.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the red envelopes!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-lunarnewyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My festival cap can stop wobbling!" },
+      { "id": "bunny-lunarnewyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we admire the lanterns!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-lunarnewyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the red envelopes!" },
+      { "id": "bunny-lunarnewyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the reunion dinner." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-lunarnewyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to admire the lanterns!" },
+      { "id": "bunny-lunarnewyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the lantern arch." },
+      { "id": "bunny-lunarnewyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the red envelopes!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-lunarnewyear.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my festival cap!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-lunarnewyear.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my festival cap!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-lunarnewyear.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of red envelopes!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-lunarnewyear.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a mandarin. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-lunarnewyear.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to admire the lanterns first!" },
+      { "id": "bunny-lunarnewyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can admire the lanterns." }
+    ]
+  }
+}

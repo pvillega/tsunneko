@@ -1,0 +1,90 @@
+{
+  "id": "bunny-eid",
+  "name": "Usami · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her crescent clip at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-eid.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the Eid gathering, set a new time!" },
+      { "id": "bunny-eid.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My crescent clip nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the stars!" },
+      { "id": "bunny-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my crescent clip is nodding at you." },
+      { "id": "bunny-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go visit someone dear." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to visit someone dear, or else!" },
+      { "id": "bunny-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a date biscuit." },
+      { "id": "bunny-eid.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my crescent clip!" },
+      { "id": "bunny-eid.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a date biscuit." }
+    ],
+    "overLimit": [
+      { "id": "bunny-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this crescent clip! Pause one!" },
+      { "id": "bunny-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to visit someone dear!" },
+      { "id": "bunny-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the crescent moon!" },
+      { "id": "bunny-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to visit someone dear with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-eid.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than stars! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-eid.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the Eid gathering, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-eid.taskCompleted.main", "mood": "pleased", "text": "Finished! Go say Eid Mubarak! Oh, and... Eid Mubarak to you too!" },
+      { "id": "bunny-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a date biscuit!" },
+      { "id": "bunny-eid.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go visit someone dear!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-eid.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the crescent moon!" }
+    ],
+    "idle": [
+      { "id": "bunny-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a date biscuit, then try one task." },
+      { "id": "bunny-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the Eid gathering or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-eid.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a date biscuit and I won’t hear another word!" },
+      { "id": "bunny-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the crescent moon with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My crescent clip is bouncing!" },
+      { "id": "bunny-eid.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still visit someone dear!" },
+      { "id": "bunny-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the Eid gathering!" },
+      { "id": "bunny-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the crescent moon!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-eid.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the stars!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My crescent clip can stop wobbling!" },
+      { "id": "bunny-eid.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we visit someone dear!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the stars!" },
+      { "id": "bunny-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the Eid gathering." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-eid.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to visit someone dear!" },
+      { "id": "bunny-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the crescent moon." },
+      { "id": "bunny-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the stars!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-eid.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my crescent clip!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-eid.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my crescent clip!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-eid.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of stars!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-eid.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a date biscuit. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-eid.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to visit someone dear first!" },
+      { "id": "bunny-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can visit someone dear." }
+    ]
+  }
+}

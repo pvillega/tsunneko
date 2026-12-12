@@ -1,0 +1,90 @@
+{
+  "id": "bunny-valentine",
+  "name": "Usami · Valentine’s Day",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her heart clip at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-valentine.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the date, set a new time!" },
+      { "id": "bunny-valentine.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My heart clip nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the paper hearts!" },
+      { "id": "bunny-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my heart clip is nodding at you." },
+      { "id": "bunny-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go smell the roses." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to smell the roses, or else!" },
+      { "id": "bunny-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a chocolate truffle." },
+      { "id": "bunny-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my heart clip!" },
+      { "id": "bunny-valentine.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a chocolate truffle." }
+    ],
+    "overLimit": [
+      { "id": "bunny-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this heart clip! Pause one!" },
+      { "id": "bunny-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to smell the roses!" },
+      { "id": "bunny-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the rose garden!" },
+      { "id": "bunny-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to smell the roses with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-valentine.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than paper hearts! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-valentine.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the date, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-valentine.taskCompleted.main", "mood": "pleased", "text": "Finished! Yes, that heart’s for you! Don’t make me say it twice!" },
+      { "id": "bunny-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a chocolate truffle!" },
+      { "id": "bunny-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go smell the roses!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-valentine.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the rose garden!" }
+    ],
+    "idle": [
+      { "id": "bunny-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a chocolate truffle, then try one task." },
+      { "id": "bunny-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the date or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-valentine.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a chocolate truffle and I won’t hear another word!" },
+      { "id": "bunny-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the rose garden with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My heart clip is bouncing!" },
+      { "id": "bunny-valentine.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still smell the roses!" },
+      { "id": "bunny-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the date!" },
+      { "id": "bunny-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the rose garden!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-valentine.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the paper hearts!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My heart clip can stop wobbling!" },
+      { "id": "bunny-valentine.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we smell the roses!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the paper hearts!" },
+      { "id": "bunny-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the date." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to smell the roses!" },
+      { "id": "bunny-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the rose garden." },
+      { "id": "bunny-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the paper hearts!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-valentine.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my heart clip!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-valentine.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my heart clip!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-valentine.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of paper hearts!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-valentine.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a chocolate truffle. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-valentine.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to smell the roses first!" },
+      { "id": "bunny-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can smell the roses." }
+    ]
+  }
+}

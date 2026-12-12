@@ -1,0 +1,90 @@
+{
+  "id": "bunny-christmas",
+  "name": "Usami · Christmas",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her Santa hat at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-christmas.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the Christmas dinner, set a new time!" },
+      { "id": "bunny-christmas.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My Santa hat nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the stockings!" },
+      { "id": "bunny-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my Santa hat is nodding at you." },
+      { "id": "bunny-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go see the Christmas lights." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to see the Christmas lights, or else!" },
+      { "id": "bunny-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a gingerbread star." },
+      { "id": "bunny-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my Santa hat!" },
+      { "id": "bunny-christmas.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a gingerbread star." }
+    ],
+    "overLimit": [
+      { "id": "bunny-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this Santa hat! Pause one!" },
+      { "id": "bunny-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to see the Christmas lights!" },
+      { "id": "bunny-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the Christmas tree!" },
+      { "id": "bunny-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to see the Christmas lights with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-christmas.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than stockings! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-christmas.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the Christmas dinner, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-christmas.taskCompleted.main", "mood": "pleased", "text": "Finished! You can open that little parcel now. Carefully! I tied it myself!" },
+      { "id": "bunny-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a gingerbread star!" },
+      { "id": "bunny-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go see the Christmas lights!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-christmas.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the Christmas tree!" }
+    ],
+    "idle": [
+      { "id": "bunny-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a gingerbread star, then try one task." },
+      { "id": "bunny-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the Christmas dinner or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-christmas.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a gingerbread star and I won’t hear another word!" },
+      { "id": "bunny-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the Christmas tree with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My Santa hat is bouncing!" },
+      { "id": "bunny-christmas.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still see the Christmas lights!" },
+      { "id": "bunny-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the Christmas dinner!" },
+      { "id": "bunny-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the Christmas tree!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-christmas.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the stockings!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My Santa hat can stop wobbling!" },
+      { "id": "bunny-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we see the Christmas lights!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the stockings!" },
+      { "id": "bunny-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the Christmas dinner." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to see the Christmas lights!" },
+      { "id": "bunny-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the Christmas tree." },
+      { "id": "bunny-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the stockings!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-christmas.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my Santa hat!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-christmas.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my Santa hat!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-christmas.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of stockings!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-christmas.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a gingerbread star. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-christmas.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to see the Christmas lights first!" },
+      { "id": "bunny-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can see the Christmas lights." }
+    ]
+  }
+}

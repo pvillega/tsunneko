@@ -1,0 +1,90 @@
+{
+  "id": "bunny-easter",
+  "name": "Usami · Easter",
+  "theme": "seasonal",
+  "tone": "A flustered bunny who nearly loses her egg clip at a packed schedule, then stands guard over your breaks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bunny-easter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the egg hunt, set a new time!" },
+      { "id": "bunny-easter.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My egg clip nearly fell off! Look in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bunny-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the painted eggs!" },
+      { "id": "bunny-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my egg clip is nodding at you." },
+      { "id": "bunny-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go hunt for eggs." }
+    ],
+    "ritualDue": [
+      { "id": "bunny-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to hunt for eggs, or else!" },
+      { "id": "bunny-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a chocolate egg." },
+      { "id": "bunny-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my egg clip!" },
+      { "id": "bunny-easter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a chocolate egg." }
+    ],
+    "overLimit": [
+      { "id": "bunny-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this egg clip! Pause one!" },
+      { "id": "bunny-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to hunt for eggs!" },
+      { "id": "bunny-easter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the willow tree!" },
+      { "id": "bunny-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to hunt for eggs with you!" }
+    ],
+    "inboxGrowing": [
+      { "id": "bunny-easter.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than painted eggs! Sort one!" }
+    ],
+    "projectStarving": [
+      { "id": "bunny-easter.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the egg hunt, please!" }
+    ],
+    "taskCompleted": [
+      { "id": "bunny-easter.taskCompleted.main", "mood": "pleased", "text": "Done! I hid your egg somewhere safe. Too safe. Help!" },
+      { "id": "bunny-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a chocolate egg!" },
+      { "id": "bunny-easter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go hunt for eggs!" }
+    ],
+    "freeGap": [
+      { "id": "bunny-easter.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the willow tree!" }
+    ],
+    "idle": [
+      { "id": "bunny-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a chocolate egg, then try one task." },
+      { "id": "bunny-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the egg hunt or let it go!" }
+    ],
+    "endOfDay": [
+      { "id": "bunny-easter.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a chocolate egg and I won’t hear another word!" },
+      { "id": "bunny-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the willow tree with me." }
+    ],
+    "statsMilestone": [
+      { "id": "bunny-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My egg clip is bouncing!" },
+      { "id": "bunny-easter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still hunt for eggs!" },
+      { "id": "bunny-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the egg hunt!" },
+      { "id": "bunny-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the willow tree!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "bunny-easter.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the painted eggs!" }
+    ],
+    "ritualFinished": [
+      { "id": "bunny-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My egg clip can stop wobbling!" },
+      { "id": "bunny-easter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we hunt for eggs!" }
+    ],
+    "goalClosed": [
+      { "id": "bunny-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the painted eggs!" },
+      { "id": "bunny-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the egg hunt." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bunny-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to hunt for eggs!" },
+      { "id": "bunny-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the willow tree." },
+      { "id": "bunny-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the painted eggs!" }
+    ],
+    "inboxCleared": [
+      { "id": "bunny-easter.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my egg clip!" }
+    ],
+    "projectSwapped": [
+      { "id": "bunny-easter.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my egg clip!" }
+    ],
+    "taskDropped": [
+      { "id": "bunny-easter.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of painted eggs!" }
+    ],
+    "welcomeBack": [
+      { "id": "bunny-easter.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a chocolate egg. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bunny-easter.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to hunt for eggs first!" },
+      { "id": "bunny-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can hunt for eggs." }
+    ]
+  }
+}
