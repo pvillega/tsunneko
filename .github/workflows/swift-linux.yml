@@ -12,14 +12,27 @@ jobs:
     steps:
       # This repository uses SHA-256 object IDs. actions/checkout creates a SHA-1
       # repository and cannot fetch them, so fetch the commit with plain git.
+      # It also fetches enough history to reach the push's previous tip or the pull
+      # request's base, which the test integrity check compares against.
       - name: Check out
         env:
           TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          fetch() { git -c http.extraheader="$auth" fetch -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$@"; }
           git init -q --object-format=sha256 .
-          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
-            fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          fetch --depth 1 "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
+          fetch --depth 30 "$HEAD_SHA"
+          if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            fetch --depth 30 "$BASE_SHA" || echo "Base $BASE_SHA is not on the remote"
+            for _ in 1 2 3 4 5; do
+              git merge-base "$BASE_SHA" "$HEAD_SHA" >/dev/null 2>&1 && break
+              fetch --deepen 200 "$HEAD_SHA"
+            done
+          fi
       # Runs in the official Swift image for the version pinned in .swift-version,
       # the same toolchain .agents/setup installs on orbs.
       - name: Build, test, and lint
@@ -27,3 +40,19 @@ jobs:
           docker run --rm -v "$PWD:/repo" -w /repo \
             "swift:$(tr -d '[:space:]' < .swift-version)" \
             bash -c 'apt-get update -qq && apt-get install -y -qq libsqlite3-dev >/dev/null && swift build && swift test && swift format lint --strict -r Package.swift Sources Tests'
+      # Fails when a commit removes, renames, skips or weakens tests, or touches
+      # protected files, without an Expectation-Change trailer. It runs the script as
+      # it was before this push, so a push cannot change the verdict on itself.
+      - name: Test integrity
+        if: ${{ !cancelled() }}
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          script=.github/scripts/test-integrity
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            python3 "$script" "$HEAD_SHA"
+            exit
+          fi
+          git show "$BASE_SHA:$script" > "$RUNNER_TEMP/test-integrity" 2>/dev/null || cp "$script" "$RUNNER_TEMP/test-integrity"
+          python3 "$RUNNER_TEMP/test-integrity" "$BASE_SHA" "$HEAD_SHA"
