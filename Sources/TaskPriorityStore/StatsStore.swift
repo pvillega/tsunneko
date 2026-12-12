@@ -9,7 +9,7 @@ public struct StatsConfig: Sendable {
   public var timeZone: TimeZone
 
   /// Bump when a metric's computation changes, so the cache rebuilds on the next read.
-  public static let version = 1
+  public static let version = 3
 
   public init(calendar: StatsCalendar, timeZone: TimeZone) {
     self.calendar = calendar
@@ -287,7 +287,7 @@ extension Store {
       db,
       sql: """
         SELECT id, taskId, kind FROM history
-        WHERE taskId IS NOT NULL AND kind IN ('done', 'dropped', 'reopened') ORDER BY at
+        WHERE taskId IS NOT NULL AND kind IN ('done', 'dropped', 'reopened') ORDER BY at, rowid
         """)
     {
       let task: UUID = row["taskId"]
@@ -316,7 +316,7 @@ extension Store {
       db,
       sql: """
         SELECT h.id, h.taskId, h.projectId, h.areaId, h.goalId, h.kind, h.at, h.utcOffset,
-          h.detail, t.createdAt AS taskCreatedAt
+          h.detail, h.minutes, h.estimateLikely, h.estimateWidth, h.feedback, t.createdAt AS taskCreatedAt
         FROM history h LEFT JOIN task t ON t.id = h.taskId
         WHERE h.at >= ? AND h.at < ?
         """, arguments: [from, to])
@@ -346,7 +346,10 @@ extension Store {
           kind, day: config.day(at, offset: row["utcOffset"]), at: at, taskID: row["taskId"],
           projectID: row["projectId"], areaID: row["areaId"], goalID: row["goalId"],
           tag: kind == .pickShown ? detail : nil,
-          taskCreatedAt: kind == .done || kind == .clarified ? row["taskCreatedAt"] : nil))
+          taskCreatedAt: kind == .done || kind == .clarified ? row["taskCreatedAt"] : nil,
+          estimateLikely: row["estimateLikely"], estimateWidth: row["estimateWidth"],
+          estimateUnknown: detail == "completed in Reminders" && row["minutes"] as Int == 0,
+          feedback: (row["feedback"] as String?).flatMap(EstimateFeedback.init(rawValue:))))
     }
     for row in try Row.fetchAll(
       db, sql: "SELECT kind, outcome, at, utcOffset FROM ritualLog WHERE at >= ? AND at < ?",

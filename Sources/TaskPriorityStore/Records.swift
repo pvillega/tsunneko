@@ -260,7 +260,7 @@ public struct AppListRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
   }
 }
 
-/// What happened, for "last worked", the guide and stats. Rows are only ever appended, and each
+/// What happened, for "last worked", the guide and stats. Only Done feedback can change. Each row
 /// keeps the facts as they were at that moment (project, area, goal, UTC offset), because the
 /// task, project and settings rows get overwritten.
 public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, PersistableRecord {
@@ -286,6 +286,10 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
   public var kind: Kind
   public var at: Date
   public var minutes: Int
+  /// Done snapshot. Unlike minutes, nil distinguishes no estimate from a real zero.
+  public var estimateLikely: Int?
+  public var estimateWidth: Int?
+  public var feedback: EstimateFeedback?
   public var detail: String?
   /// Seconds from UTC where it happened, so the event stays on its local day after travel.
   public var utcOffset: Int?
@@ -305,6 +309,18 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
     self.minutes = minutes
     self.detail = detail
     self.utcOffset = utcOffset ?? TimeZone.current.secondsFromGMT(for: at)
+  }
+
+  init(
+    done task: TaskRecord, at: Date, feedback: EstimateFeedback? = nil, detail: String? = nil,
+    id: UUID = UUID()
+  ) {
+    self.init(
+      id: id, taskId: task.id, projectId: task.projectId, kind: .done, at: at,
+      minutes: task.estimateLikely ?? 0, detail: detail)
+    estimateLikely = task.estimateLikely
+    if let min = task.estimateMin, let max = task.estimateMax { estimateWidth = max - min }
+    self.feedback = feedback
   }
 
   /// Inserts the row, first filling in the area and goal from the task and project as they are now.

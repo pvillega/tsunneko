@@ -82,6 +82,25 @@ final class Counter: @unchecked Sendable {
     try? FileManager.default.removeItem(at: directory)
   }
 
+  @Test func completeWithFeedbackReachesStatsOverTheSocket() throws {
+    defer { cleanUp() }
+    guard case .tasks(let captured) = try client.send(.capture(text: "Draft spec #alpha")),
+      let id = captured.first?.id,
+      case .task = try client.send(
+        .clarify(
+          ClarifyRequest(
+            id: id, title: "Draft spec", outcome: .next,
+            estimate: Estimate(min: 10, likely: 30, max: 45)))),
+      case .task = try client.send(.complete(id: id, feedback: .aboutRight)),
+      case .stats(let stats) = try client.send(.stats(StatsRequest(period: .week)))
+    else {
+      Issue.record("Could not complete and read stats")
+      return
+    }
+    #expect(stats.metrics.first { $0.id == "estimates.from16To60.aboutRight" }?.value == 100)
+    #expect(stats.metrics.first { $0.id == "estimates.coverage" }?.value == 100)
+  }
+
   @Test func captureClarifyNowCompleteOverTheSocket() throws {
     defer { cleanUp() }
     guard case .tasks(let captured) = try client.send(.capture(text: "draft spec #alpha\nCall Ana"))

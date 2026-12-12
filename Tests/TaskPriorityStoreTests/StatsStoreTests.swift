@@ -1,4 +1,5 @@
 import Foundation
+import GRDB
 import TaskPriorityCore
 import Testing
 
@@ -29,6 +30,118 @@ import Testing
 
   func done(_ store: Store, _ period: StatPeriod) throws -> Double? {
     try store.statValues(period).first { $0.metric == "tasks.done" && $0.group == .all }?.value
+  }
+
+  @Test func migrationPreservesKnownEstimatesWithoutInventingRanges() throws {
+    let db = try DatabaseQueue()
+    try Schema.migrator.migrate(db, upTo: "v6: stats")
+    let now = date("2026-12-08T10:00:00Z")
+    try db.write { db in
+      for minutes in [0, 35] {
+        try db.execute(
+          sql: "INSERT INTO history (id, kind, at, minutes) VALUES (?, 'done', ?, ?)",
+          arguments: [UUID(), now, minutes])
+      }
+      for date in [now, now.addingTimeInterval(-86400)] {
+        try db.execute(
+          sql: """
+            INSERT INTO history (id, kind, at, minutes, detail)
+            VALUES (?, 'done', ?, 0, 'completed in Reminders')
+            """, arguments: [UUID(), date])
+      }
+    }
+    let store = try Store(writer: db)
+    let report = try store.statsReport(.day, config: config(), now: now)
+    #expect(report.value("estimates.coverage") == 50)
+    #expect(report.value("estimates.missing") == 1)
+    #expect(report.value("estimates.width.mean") == nil)
+    #expect(report.value("estimates.unknown") == 1)
+    let unknown = try store.statsReport(.day, offset: -1, config: config(), now: now)
+    #expect(unknown.value("estimates.coverage") == nil)
+    #expect(unknown.value("estimates.missing") == 0)
+    #expect(unknown.value("estimates.unknown") == 1)
+  }
+
+  @Test func feedbackUpdatesTheOriginalDoneUntilReopened() throws {
+    let store = try seeded()
+    let service = TaskService(store: store, reminders: FakeReminders())
+    let now = date("2026-12-08T10:00:00Z")
+    let later = now.addingTimeInterval(86400)
+    var record = try #require(try store.task(id: task))
+    record.estimateMin = 0
+    record.estimateLikely = 15
+    record.estimateMax = 40
+    try store.save(record, at: now)
+    let first = UUID()
+    var completed = try service.complete(task, now: now, completionID: first)
+    completed.estimateLikely = 90
+    completed.estimateMax = 120
+    try store.save(completed, at: later)
+    func report() throws -> StatsReport {
+      try store.statsReport(.day, offset: -1, config: config(), now: later)
+    }
+    #expect(try report().value("estimates.width.mean") == 40)
+    try service.recordEstimateFeedback(.shorter, completionID: first)
+    #expect(try report().value("estimates.upTo15.shorter") == 100)
+    try service.recordEstimateFeedback(.longer, completionID: first)
+    let edited = try report()
+    #expect(edited.value("estimates.upTo15.answered") == 1)
+    #expect(edited.value("estimates.upTo15.shorter") == 0)
+    #expect(edited.value("estimates.upTo15.longer") == 100)
+    try service.setStatus(task, .next, now: later)
+    #expect(throws: TaskServiceError.feedbackUnavailable) {
+      try service.recordEstimateFeedback(.aboutRight, completionID: first)
+    }
+    #expect(try report().value("estimates.upTo15.answered") == 0)
+    #expect(try report().value("estimates.coverage") == nil)
+    let second = UUID()
+    try service.complete(task, now: later, completionID: second)
+    // The first prompt outlived the reopen and a second Done.
+    #expect(throws: TaskServiceError.feedbackUnavailable) {
+      try service.recordEstimateFeedback(.shorter, completionID: first)
+    }
+    let unanswered = try store.statsReport(.day, config: config(), now: later)
+    #expect(unanswered.value("estimates.over60.answered") == 0)
+    try service.recordEstimateFeedback(.aboutRight, completionID: second)
+    let current = try store.statsReport(.day, config: config(), now: later)
+    #expect(current.value("estimates.over60.aboutRight") == 100)
+    #expect(
+      try store.history(since: now).filter { $0.kind == .done }.compactMap(\.feedback).count == 2)
+  }
+
+  @Test func feedbackRequiresAnEstimateAndAnAppCompletion() throws {
+    let store = try seeded()
+    let service = TaskService(store: store, reminders: FakeReminders())
+    let now = date("2026-12-08T10:00:00Z")
+    #expect(throws: TaskServiceError.feedbackUnavailable) {
+      try service.complete(task, now: now, feedback: .longer)
+    }
+    #expect(try store.task(id: task)?.status == .next)
+    let completionID = UUID()
+    var record = try service.complete(task, now: now, completionID: completionID)
+    record.estimateLikely = 20
+    record.estimateMin = 10
+    record.estimateMax = 25
+    record.status = .next
+    record.reminderID = "R1"
+    try store.save(record, at: now)
+    #expect(throws: TaskServiceError.feedbackUnavailable) {
+      try service.recordEstimateFeedback(.longer, completionID: completionID)
+    }
+    let result = try store.reconcile(
+      reminders: [
+        ReminderEntry(id: "R1", listID: "L1", title: record.title, isCompleted: true)
+      ], roles: [:], projectAreas: [:], now: now)
+    try store.apply(result, at: now)
+    let reminderDone = try #require(result.history.first { $0.kind == .done })
+    #expect(throws: TaskServiceError.feedbackUnavailable) {
+      try service.recordEstimateFeedback(.shorter, completionID: reminderDone.id)
+    }
+    let report = try store.statsReport(.day, config: config(), now: now)
+    #expect(report.value("estimates.missing") == 1)
+    #expect(report.value("estimates.coverage") == 50)
+    #expect(report.value("estimates.width.mean") == 15)
+    #expect(report.value("estimates.from16To60.answered") == 0)
   }
 
   @Test func reopeningCancelsTheDoneAndBackdatedEventsLandInTheirOwnWeek() throws {

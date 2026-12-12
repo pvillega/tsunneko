@@ -7,7 +7,7 @@ public enum IPCRequest: Codable, Sendable, Equatable {
   case capture(text: String)
   case now
   case today
-  case complete(id: UUID)
+  case complete(id: UUID, feedback: EstimateFeedback? = nil)
   case snooze(SnoozeRequest)
   case status(id: UUID, status: TaskItem.Status)
   case list(ListRequest)

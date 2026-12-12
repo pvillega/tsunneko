@@ -56,11 +56,13 @@ public struct Clarification: Hashable, Sendable {
 public enum TaskServiceError: Error, Equatable, CustomStringConvertible {
   case notFound(UUID)
   case needsArea
+  case feedbackUnavailable
 
   public var description: String {
     switch self {
     case .notFound(let id): "No task with id \(id)."
     case .needsArea: "A next action needs an area or a project."
+    case .feedbackUnavailable: "Feedback needs an estimated task marked done in Tsunneko."
     }
   }
 }
@@ -208,19 +210,39 @@ public struct TaskService: Sendable {
   // MARK: Engage (flow 3)
 
   /// Completes the task in Reminders and records the work (C19). Minutes worked use the likely
-  /// estimate, since the app does not time tasks.
+  /// estimate, since the app does not time tasks. For delayed feedback, pass a fresh UUID as
+  /// `completionID` and keep it with the prompt.
   @discardableResult
-  public func complete(_ id: UUID, now: Date) throws -> TaskRecord {
+  public func complete(
+    _ id: UUID, now: Date, feedback: EstimateFeedback? = nil, completionID: UUID = UUID()
+  ) throws
+    -> TaskRecord
+  {
     var record = try task(id)
+    if feedback != nil && record.estimateLikely == nil {
+      throw TaskServiceError.feedbackUnavailable
+    }
     if let reminderID = record.reminderID { try reminders.setCompleted(id: reminderID, true) }
     record.status = .done
     record.snoozedUntil = nil
     try store.save(record, at: now)
-    try store.record(
-      HistoryRecord(
-        taskId: id, projectId: record.projectId, kind: .done, at: now,
-        minutes: record.estimateLikely ?? 0))
+    try store.record(HistoryRecord(done: record, at: now, feedback: feedback, id: completionID))
     return record
+  }
+
+  /// Answer only the Done that presented this prompt, and only while it is still current.
+  public func recordEstimateFeedback(_ feedback: EstimateFeedback, completionID: UUID) throws {
+    try store.writer.write { db in
+      try db.execute(
+        sql: """
+          UPDATE history SET feedback = ? WHERE id = ? AND id = (
+            SELECT h.id FROM history h WHERE h.taskId = history.taskId
+              AND h.kind IN ('done', 'reopened', 'dropped')
+            ORDER BY h.at DESC, h.rowid DESC LIMIT 1
+          ) AND kind = 'done' AND estimateLikely IS NOT NULL AND detail IS NULL
+          """, arguments: [feedback.rawValue, completionID])
+      guard db.changesCount == 1 else { throw TaskServiceError.feedbackUnavailable }
+    }
   }
 
   /// Hides the task until `until`, with an optional ready-to-resume note (C9).
