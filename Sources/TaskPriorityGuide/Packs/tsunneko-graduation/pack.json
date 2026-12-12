@@ -1,0 +1,106 @@
+{
+  "id": "tsunneko-graduation",
+  "name": "Dean",
+  "theme": "seasonal",
+  "tone": "A stern graduation examiner who refuses extra credit and secretly frames your work.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is overdue. Spare me the essay. Send a new estimate." },
+      { "id": "tsunneko-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Absent for “{appointment}”? I noticed. Ask for a make-up date." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-graduation.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” takes over in {minutes} min. Pencils down soon. Save your draft." },
+      { "id": "tsunneko-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Bell’s gone. “{task}” is up. You know the first step." },
+      { "id": "tsunneko-graduation.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is due a follow-up. One question, please. No preamble." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-graduation.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Blank timetable? Pick today’s one required assignment." },
+      { "id": "tsunneko-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "No all-nighter. Mark your place and shut down for the day." },
+      { "id": "tsunneko-graduation.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review due. Check your unfinished work before taking on more." },
+      { "id": "tsunneko-graduation.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review due. Spare me the grades. What did you learn?" }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-graduation.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? That’s beyond the syllabus. Narrow it to {limit}." },
+      { "id": "tsunneko-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Drop an elective. You set the limit at {limit}." },
+      { "id": "tsunneko-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} assignments today? Revise that to {limit} and resubmit." },
+      { "id": "tsunneko-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This timetable leaves no study break. Move something out of the week." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-graduation.inboxGrowing.pile", "mood": "annoyed", "text": "{count} papers in the tray. Mark one now. That’s enough to start." },
+      { "id": "tsunneko-graduation.inboxGrowing.age", "mood": "worried", "text": "{days} days ungraded. Decide whether the oldest item still matters." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-graduation.projectStarving.turn", "mood": "worried", "text": "“{project}” needs attention. Give it ten minutes of tutoring." },
+      { "id": "tsunneko-graduation.projectStarving.absence", "mood": "annoyed", "text": "“{project}” absent for {days} days. Call on it next." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-graduation.taskCompleted.done", "mood": "pleased", "text": "Adequate. Yes, that’s a gold star. Move along." },
+      { "id": "tsunneko-graduation.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "First answer in. Correct, obviously. Keep that method." },
+      { "id": "tsunneko-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Distinction. Don’t make me say it twice." },
+      { "id": "tsunneko-graduation.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now is clear. Extra credit denied. Class dismissed." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-graduation.freeGap.fits", "mood": "smug", "text": "Free period: {minutes} min. I suggest “{task}”. Yes, you have time." },
+      { "id": "tsunneko-graduation.freeGap.short", "mood": "worried", "when": ["short"], "text": "Short period. Stick to “{task}”. I’ll excuse the rest." },
+      { "id": "tsunneko-graduation.freeGap.long", "mood": "pleased", "when": ["long"], "text": "An extended study period. Close the other books and focus on “{task}”." }
+    ],
+    "idle": [
+      { "id": "tsunneko-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of recess? Ease back in with a question you know." },
+      { "id": "tsunneko-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another extension for “{task}”? Show me just the first step." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-graduation.endOfDay.close", "mood": "sleepy", "text": "{time}. I said class dismissed. Get some sleep." },
+      { "id": "tsunneko-graduation.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No marks today. I’m leaving the grade open. Try again tomorrow." },
+      { "id": "tsunneko-graduation.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Full marks. Don’t ruin it with homework." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed. I’ve run out of gold stars. Take my pen." },
+      { "id": "tsunneko-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. Perfect attendance. I do notice." },
+      { "id": "tsunneko-graduation.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Even I’d put that on the honours board." },
+      { "id": "tsunneko-graduation.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "Day record: {count}. Highest mark yet. Please stop revising." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-graduation.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Yes, the frame is real oak. You earned it." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-graduation.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan submitted. Approved, since you insist. Begin." },
+      { "id": "tsunneko-graduation.ritualFinished.dailyPlanning-skipped", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No timetable? Write one objective. I’ll accept that." },
+      { "id": "tsunneko-graduation.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown complete. Reading in bed is strictly optional." },
+      { "id": "tsunneko-graduation.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Shutdown skipped. One sentence on where you stopped will do." },
+      { "id": "tsunneko-graduation.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review handed in. I have no corrections. Rare." },
+      { "id": "tsunneko-graduation.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Missed the weekly check. Review one project for partial credit." },
+      { "id": "tsunneko-graduation.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Annual Review complete. You may move the tassel now." },
+      { "id": "tsunneko-graduation.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Annual Review missing. One lesson learned, please. I’ll wait." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. With honours. Now let me straighten your cap." },
+      { "id": "tsunneko-graduation.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Withdrew from “{goal}”? A sensible decision. No penalty." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-graduation.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” progressing as required. Keep those notes. They’re good." },
+      { "id": "tsunneko-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” behind pace. One practice session this week, please." },
+      { "id": "tsunneko-graduation.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? Show your working. Where did you lose the thread?" }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-graduation.inboxCleared.empty", "mood": "proud", "text": "An empty tray after {count}. Even the examiner is impressed." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-graduation.projectSwapped.swap", "mood": "pleased", "text": "“{project}” called to the front. Good choice. Begin." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-graduation.taskDropped.drop", "mood": "smug", "text": "“{task}” struck off after {days} days. A sound decision, if overdue." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-graduation.welcomeBack.return", "mood": "pleased", "text": "Absent {days} days. No make-up exam. Start with today’s work." },
+      { "id": "tsunneko-graduation.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Long absence. I saved the notes. Just check this week’s plan." },
+      { "id": "tsunneko-graduation.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late assignments waiting. Check the dates. I’ll accept a revised plan." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-graduation.weekRecap.recap", "mood": "smug", "text": "Last week: {done}. Before you ask for a grade, what worked?" },
+      { "id": "tsunneko-graduation.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Last week’s {done} set a record. That goes on your transcript." },
+      { "id": "tsunneko-graduation.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done} last week after {before}. Clear improvement. Keep your method." },
+      { "id": "tsunneko-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No ticks last week. I’ll waive the backlog quiz. Start with one task." }
+    ]
+  }
+}

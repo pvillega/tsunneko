@@ -1,0 +1,106 @@
+{
+  "id": "raccoon",
+  "name": "Rascal",
+  "theme": "animal",
+  "tone": "A masked raccoon who heckles your hoard, then digs out the one thing worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "You buried “{task}”. It was due {when}. Dig it out first." },
+      { "id": "raccoon.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}”. Scrounge up a new slot before it goes too." }
+    ],
+    "headsUp": [
+      { "id": "raccoon.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Paws off the shiny stuff. Time to go." },
+      { "id": "raccoon.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Found it right where you left it. Your turn." },
+      { "id": "raccoon.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still no “{waiting}”? Rattle the lid. Politely." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Show me your pile. We’re keeping the good bits." },
+      { "id": "raccoon.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Stash a note for tomorrow and put the lid on." },
+      { "id": "raccoon.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Tip out the whole bin. What’s actually useful?" },
+      { "id": "raccoon.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A year of finds. Which ones were real silver?" }
+    ],
+    "overLimit": [
+      { "id": "raccoon.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? That’s a collection. Pick your favorite {limit}." },
+      { "id": "raccoon.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Even my paws are smaller than that. Park one." },
+      { "id": "raccoon.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} for today. Nice haul. Put all but {limit} back." },
+      { "id": "raccoon.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You packed the week to the lid. Take something out. Keep dinner." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon.inboxGrowing.pile", "mood": "annoyed", "text": "{count} things in the inbox. Scoot over, let’s sort the top layer." },
+      { "id": "raccoon.inboxGrowing.sort", "mood": "smug", "text": "Look who’s hoarding now. Clarify the oldest thing in there." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon.projectStarving.neglect", "mood": "worried", "text": "I dug up “{project}”. Still want it? Give it a task." },
+      { "id": "raccoon.projectStarving.return", "mood": "annoyed", "text": "“{project}” under all that stuff! Brush it off. Five minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon.taskCompleted.done", "mood": "smug", "text": "Done. Shiny little checkmark. Can I keep it?" },
+      { "id": "raccoon.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First check today. That goes straight in my pocket." },
+      { "id": "raccoon.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. A respectable stash. No, you can’t have mine." },
+      { "id": "raccoon.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now’s empty. Resist the urge to fill it. I’m trying too." }
+    ],
+    "freeGap": [
+      { "id": "raccoon.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. I found a way to fit “{task}” in." },
+      { "id": "raccoon.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A big gap! Hide away with “{task}” before someone finds you." },
+      { "id": "raccoon.freeGap.short", "mood": "smug", "when": ["short"], "text": "Just room for “{task}”. Grab it and run." }
+    ],
+    "idle": [
+      { "id": "raccoon.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours rummaging? Take the first doable thing you see." },
+      { "id": "raccoon.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? Keep or toss. Quit putting it back on top." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon.endOfDay.rest", "mood": "sleepy", "text": "{time}. Lid down. Let’s go find a snack." },
+      { "id": "raccoon.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No finds today. Come on. I’ve got a spare snack." },
+      { "id": "raccoon.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good haul. Wash your paws and call it a day." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks! I’m going to need another hiding place." },
+      { "id": "raccoon.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row. Little thief of my heart. Forget I said that." },
+      { "id": "raccoon.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! That beats every stash we’ve ever had." },
+      { "id": "raccoon.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Record haul. Both paws full. Stop there." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. Ooh. Shiny. You earned that one." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan sorted. Go get the good stuff first." },
+      { "id": "raccoon.ritualFinished.dailyPlanning-skipped", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "Skipped planning? Pick one thing you’d rescue from the bin." },
+      { "id": "raccoon.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. Lid fits perfectly. Nice job." },
+      { "id": "raccoon.ritualFinished.shutdown-skipped", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown? Hide a note where tomorrow’s you will find it." },
+      { "id": "raccoon.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week sorted. You’re getting good at telling treasure from trash." },
+      { "id": "raccoon.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "Skipped the review? Peek under the lid for deadlines." },
+      { "id": "raccoon.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year sorted. I kept a few shiny memories. Don’t ask which." },
+      { "id": "raccoon.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "No year review? Tell me one thing you’re keeping." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” secured! That’s the crown jewel of the stash." },
+      { "id": "raccoon.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You tossed “{goal}”. Didn’t even fish it back out. Proud of you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. Look at you ignoring distractions. Ooh, foil." },
+      { "id": "raccoon.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Steal ten minutes for it today." },
+      { "id": "raccoon.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stuck on “{goal}”? Dump out the pieces. Which one can you grab?" }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon.inboxCleared.empty", "mood": "proud", "text": "{count} items and you left me nothing to rummage through! Beautiful." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon.projectSwapped.swap", "mood": "pleased", "text": "“{project}” back on top. Grab one task before it gets buried." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon.taskDropped.release", "mood": "smug", "text": "{days} days hanging on to “{task}”. Good toss. Nice arc." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon.welcomeBack.back", "mood": "pleased", "text": "{days} days away. I didn’t touch a thing. Check Now." },
+      { "id": "raccoon.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Back after all that time? Let’s see what’s still worth keeping." },
+      { "id": "raccoon.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Welcome back. Dig out the late stuff first. I’ll hold the lid." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon.weekRecap.recap", "mood": "smug", "text": "{done} last week. Any gems in there?" },
+      { "id": "raccoon.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best haul ever. I counted twice." },
+      { "id": "raccoon.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "From {before} to {done}. Hey, leave a few for me!" },
+      { "id": "raccoon.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Empty pockets. Plenty of room for a little win." }
+    ]
+  }
+}

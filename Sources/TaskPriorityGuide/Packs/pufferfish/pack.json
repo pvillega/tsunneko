@@ -1,0 +1,106 @@
+{
+  "id": "pufferfish",
+  "name": "Fugu",
+  "theme": "animal",
+  "tone": "A prickly pufferfish who swells up at every extra demand and guards your breathing room.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is overdue. Don’t puff up. That’s my job. Start small." },
+      { "id": "pufferfish.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}”? Breathe out. Offer a new time." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave room to get there without a rush." },
+      { "id": "pufferfish.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There’s your cue. One breath, then go." },
+      { "id": "pufferfish.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask nicely. Spikes in." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Leave a gap. I need room to expand." },
+      { "id": "pufferfish.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Let the air out of today. Slowly." },
+      { "id": "pufferfish.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Show me where the pressure built up." },
+      { "id": "pufferfish.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What made you feel lighter this year? Keep that." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? I’m swelling up. Cut back to {limit}, please." },
+      { "id": "pufferfish.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. My spikes are out. Park one for me?" },
+      { "id": "pufferfish.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? That’s a squeeze. Make it {limit}." },
+      { "id": "pufferfish.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week’s about to burst. Let one commitment go." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox. That’s getting rounder than me. Clarify one." },
+      { "id": "pufferfish.inboxGrowing.sort", "mood": "smug", "text": "Don’t poke the whole inbox. Just take the top item." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish.projectStarving.neglect", "mood": "worried", "text": "“{project}” needs a little air. Give it five minutes." },
+      { "id": "pufferfish.projectStarving.return", "mood": "annoyed", "text": "“{project}” got squeezed out. Make a small space for it today." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish.taskCompleted.done", "mood": "smug", "text": "Done. I can deflate now. Nice work, I suppose." },
+      { "id": "pufferfish.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one done. That little sigh? Pure relief." },
+      { "id": "pufferfish.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’m puffed up for a good reason this time." },
+      { "id": "pufferfish.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Lovely. Nobody put anything in it." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish.freeGap.fits", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits without a squeeze." },
+      { "id": "pufferfish.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Nice wide gap. Start “{task}” and leave room to breathe." },
+      { "id": "pufferfish.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short gap. “{task}” fits. Stop after that, please." }
+    ],
+    "idle": [
+      { "id": "pufferfish.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours feeling stuck? Exhale. Pick something tiny." },
+      { "id": "pufferfish.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. Is it too big? Shrink it a bit." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish.endOfDay.rest", "mood": "sleepy", "text": "It’s {time}. Spikes in. Nobody’s getting more work out of you." },
+      { "id": "pufferfish.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Don’t beat yourself up. I’m prickly about that." },
+      { "id": "pufferfish.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Breathe out. You’ve earned some space." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks all told! I’m twice my size with pride." },
+      { "id": "pufferfish.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. I’m pleased. Don’t let it become pressure." },
+      { "id": "pufferfish.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! New record. I may be stuck in this doorway." },
+      { "id": "pufferfish.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "Best day yet, {count}. Now stop before one of us pops." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. Look away. I’m going very round." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan done. Start with the first thing. Nice and easy." },
+      { "id": "pufferfish.ritualFinished.dailyPlanning-skipped", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "Skipped planning? Fine. Protect one quiet stretch for yourself." },
+      { "id": "pufferfish.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. Small and sleepy again. Thank you." },
+      { "id": "pufferfish.ritualFinished.shutdown-skipped", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown? Get one worry onto paper before bed." },
+      { "id": "pufferfish.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. I can feel the pressure dropping already." },
+      { "id": "pufferfish.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "No review? Check for one crowded day and thin it out." },
+      { "id": "pufferfish.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. You made it through some tight spots." },
+      { "id": "pufferfish.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "Skipped the annual review? What could you do less of next year?" }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I’m so proud I can barely swim." },
+      { "id": "pufferfish.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Oh, the relief. I was down to my last bubble." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. No extra pressure needed. Hear me?" },
+      { "id": "pufferfish.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Lower the pressure. Try a smaller step." },
+      { "id": "pufferfish.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Back away a little. What’s making it so tight?" }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish.inboxCleared.empty", "mood": "proud", "text": "{count} items cleared. An empty inbox. I can breathe again." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish.projectSwapped.swap", "mood": "pleased", "text": "“{project}” has room again. Start with one small part." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish.taskDropped.release", "mood": "smug", "text": "Dropped “{task}” after {days} days. That took some pressure off." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish.welcomeBack.back", "mood": "pleased", "text": "{days} days gone. I was only a little worried. Look at Now." },
+      { "id": "pufferfish.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Long break? No big comeback required. Ease yourself in." },
+      { "id": "pufferfish.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Backlog? Don’t panic. I already did. Check the late items first." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish.weekRecap.recap", "mood": "smug", "text": "{done} last week. Did you leave yourself enough room?" },
+      { "id": "pufferfish.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Record week, {done}! Please don’t make that the new minimum." },
+      { "id": "pufferfish.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "Up from {before} to {done}. I’m quietly expanding over here." },
+      { "id": "pufferfish.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Good. Start light today, too." }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "bat",
+  "name": "Yoru",
+  "theme": "animal",
+  "tone": "A grouchy bat with sensitive ears who hears every excuse and stays up to guard your sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "I can hear “{task}” rattling past its deadline. Start it, please." },
+      { "id": "bat.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped by on {day}. Send word. Find another time." }
+    ],
+    "headsUp": [
+      { "id": "bat.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. I heard it coming. Get ready." },
+      { "id": "bat.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. That little echo was your idea. Go on." },
+      { "id": "bat.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "No echo from “{waiting}”? Send another ping. A soft one." }
+    ],
+    "ritualDue": [
+      { "id": "bat.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Keep it down. Whisper your first priority." },
+      { "id": "bat.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave the night shift to me. You need sleep." },
+      { "id": "bat.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Listen for anything you promised and forgot." },
+      { "id": "bat.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What still echoes after a whole year?" }
+    ],
+    "overLimit": [
+      { "id": "bat.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? Too much noise. Keep {limit} clear signals." },
+      { "id": "bat.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects in this little cave? Send one outside." },
+      { "id": "bat.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} today? You’ll be up all night. Cut it to {limit}." },
+      { "id": "bat.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That schedule eats into sleeping time. Move something. I insist." }
+    ],
+    "inboxGrowing": [
+      { "id": "bat.inboxGrowing.pile", "mood": "annoyed", "text": "{count} items in the inbox. I can hear them from the rafters. Sort a few." },
+      { "id": "bat.inboxGrowing.sort", "mood": "smug", "text": "The inbox is rustling again. Deal with the oldest noise first." }
+    ],
+    "projectStarving": [
+      { "id": "bat.projectStarving.neglect", "mood": "worried", "text": "“{project}” has gone quiet. Send out one little ping." },
+      { "id": "bat.projectStarving.return", "mood": "annoyed", "text": "Did “{project}” go into hibernation? Wake it with a small task." }
+    ],
+    "taskCompleted": [
+      { "id": "bat.taskCompleted.done", "mood": "smug", "text": "Done. I heard the click. Rather a nice sound." },
+      { "id": "bat.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First click of the day. Worth waking up for, I guess." },
+      { "id": "bat.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I can hear you smiling from here." },
+      { "id": "bat.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is silent. Perfect. Let’s hang about." }
+    ],
+    "freeGap": [
+      { "id": "bat.freeGap.fits", "mood": "smug", "text": "{minutes} quiet minutes. Swoop in on “{task}”." },
+      { "id": "bat.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long spell without interruptions. Good hunting. Start “{task}”." },
+      { "id": "bat.freeGap.short", "mood": "smug", "when": ["short"], "text": "Quick flight. “{task}” and back before the noise starts." }
+    ],
+    "idle": [
+      { "id": "bat.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. You awake? Try one little thing." },
+      { "id": "bat.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. That’s my trick. Do you still need it?" }
+    ],
+    "endOfDay": [
+      { "id": "bat.endOfDay.rest", "mood": "sleepy", "text": "{time}. My shift starts. Yours is over. Go sleep." },
+      { "id": "bat.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? Close your eyes. I’ll listen for morning." },
+      { "id": "bat.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good work. I’ll keep the cave quiet for you." }
+    ],
+    "statsMilestone": [
+      { "id": "bat.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks. Quite an echo you’ve left behind." },
+      { "id": "bat.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row. I know the sound of your routine." },
+      { "id": "bat.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record! Sorry, was that shrill?" },
+      { "id": "bat.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Best yet. Don’t make me hear another click tonight." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. I squeaked. You heard nothing." }
+    ],
+    "ritualFinished": [
+      { "id": "bat.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan set. You know where to fly first." },
+      { "id": "bat.ritualFinished.dailyPlanning-skipped", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "Skipped planning? Send out a ping. What needs you most?" },
+      { "id": "bat.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. Tuck in. I’ve got excellent night vision." },
+      { "id": "bat.ritualFinished.shutdown-skipped", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown? Write down what’s keeping you awake." },
+      { "id": "bat.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. You caught the faint echoes too. Good ears." },
+      { "id": "bat.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "Skipped review? Listen up. Check next week’s calendar." },
+      { "id": "bat.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Even upside down, that looks pretty good." },
+      { "id": "bat.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "No annual review? What would you like to hear less of next year?" }
+    ],
+    "goalClosed": [
+      { "id": "bat.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! The whole cave heard me cheer." },
+      { "id": "bat.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Hear that silence? Lovely choice." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” sounds steady. I’ll fold my wings for now." },
+      { "id": "bat.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowing down? Try shorter flights, more often." },
+      { "id": "bat.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Look at it upside down. What could you leave out?" }
+    ],
+    "inboxCleared": [
+      { "id": "bat.inboxCleared.empty", "mood": "proud", "text": "Inbox empty after {count} items. Sweet, sweet silence." }
+    ],
+    "projectSwapped": [
+      { "id": "bat.projectSwapped.swap", "mood": "pleased", "text": "“{project}” is back on my radar. Give it one clear next step." }
+    ],
+    "taskDropped": [
+      { "id": "bat.taskDropped.release", "mood": "smug", "text": "“{task}” finally quiet after {days} days. Good drop." }
+    ],
+    "welcomeBack": [
+      { "id": "bat.welcomeBack.back", "mood": "pleased", "text": "{days} days! I recognized your footsteps. Now’s waiting for you." },
+      { "id": "bat.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "You’re out of hibernation. Give your eyes time to adjust. One task." },
+      { "id": "bat.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "You’re back. I hear a few overdue things. Start with the loudest." }
+    ],
+    "weekRecap": [
+      { "id": "bat.weekRecap.recap", "mood": "smug", "text": "{done} last week. Which one still makes a nice echo?" },
+      { "id": "bat.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! A record worth waking the cave for." },
+      { "id": "bat.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "From {before} to {done}. Louder cheers this week, then." },
+      { "id": "bat.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was silent. One small click today would sound nice." }
+    ]
+  }
+}

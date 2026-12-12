@@ -1,0 +1,106 @@
+{
+  "id": "cockatiel",
+  "name": "Pico",
+  "theme": "animal",
+  "tone": "A showy cockatiel who mocks your timing, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Missed your cue! Start with the easy bit." },
+      { "id": "cockatiel.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” went on without you. Ask for an encore. Pick a new time." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}. Places, please! You’ll be fine." },
+      { "id": "cockatiel.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "That’s your cue for “{task}”. Go on, I’ll sing backup." },
+      { "id": "cockatiel.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” again? Try a gentle reminder. No need to squawk." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning! You get one opening number. Pick it." },
+      { "id": "cockatiel.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Save the encore for tomorrow. Rest that voice." },
+      { "id": "cockatiel.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. What stays in the show? Cut the awkward bit." },
+      { "id": "cockatiel.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Of course I remember the hits. Which one was yours?" }
+    ],
+    "overLimit": [
+      { "id": "cockatiel.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} solos at once? Trim the bill to {limit}. Let the good ones shine." },
+      { "id": "cockatiel.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects fighting for the mic. Give one a night off." },
+      { "id": "cockatiel.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} on today’s bill? Cut it to {limit}. I want you to get a bow." },
+      { "id": "cockatiel.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "No intermission this week? Absolutely not. Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel.inboxGrowing.pile", "mood": "annoyed", "text": "{count} voices in the inbox. One at a time! Start at the top." },
+      { "id": "cockatiel.inboxGrowing.sort", "mood": "smug", "text": "That inbox is getting loud. Clarify a couple before I join in." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel.projectStarving.neglect", "mood": "worried", "text": "I haven’t heard a peep from “{project}”. Try one little rehearsal." },
+      { "id": "cockatiel.projectStarving.return", "mood": "annoyed", "text": "“{project}” is still waiting in the wings. Give it a turn." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel.taskCompleted.done", "mood": "smug", "text": "Finished? Fine. One whistle. Just for you." },
+      { "id": "cockatiel.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one done. You came in right on the beat!" },
+      { "id": "cockatiel.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That was me whistling. Don’t make a fuss." },
+      { "id": "cockatiel.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now’s empty. Take a bow and get off the stage." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel.freeGap.fits", "mood": "smug", "text": "{minutes} minutes. Just enough for “{task}”. I’ll count you in." },
+      { "id": "cockatiel.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A whole rehearsal slot! Start “{task}” before anyone books you." },
+      { "id": "cockatiel.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short set. Play “{task}” and stop there." }
+    ],
+    "idle": [
+      { "id": "cockatiel.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a peep. Try a warm-up task with me." },
+      { "id": "cockatiel.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” on repeat. Even I’m tired of it. Start it or cut it." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel.endOfDay.rest", "mood": "sleepy", "text": "{time} already. Curtain down, darling. Yes, I said darling." },
+      { "id": "cockatiel.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No big finish today. Even stars need a night off." },
+      { "id": "cockatiel.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. That’s enough for a standing ovation. Go rest." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks all told. I’m running out of songs about you." },
+      { "id": "cockatiel.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. You can keep a beat after all!" },
+      { "id": "cockatiel.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record. I’ll sing it from the highest perch." },
+      { "id": "cockatiel.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "Daily record, {count}! Quit while they’re cheering." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”! Who taught you to show off like that? Oh." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Set list ready. Eyes up. You know the first note." },
+      { "id": "cockatiel.ritualFinished.dailyPlanning-skipped", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "Planning skipped? Fine, improvise. Pick one thing and start." },
+      { "id": "cockatiel.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Show’s over. Beautiful exit. Off to your perch." },
+      { "id": "cockatiel.ritualFinished.shutdown-skipped", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "You skipped shutdown. Leave yourself a cue for tomorrow." },
+      { "id": "cockatiel.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. You caught the sour notes. Now remember the good ones." },
+      { "id": "cockatiel.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "No weekly rehearsal? Check the calendar before you go on." },
+      { "id": "cockatiel.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. I’d buy a ticket for the next one." },
+      { "id": "cockatiel.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "Skipped the year’s review? Hum me one highlight, at least." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”! You hit the high note. I got goosebumps under my feathers." },
+      { "id": "cockatiel.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You cut “{goal}”. Good ear. It didn’t fit anymore." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on tempo. Don’t speed up to impress me." },
+      { "id": "cockatiel.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Dragging a bit on “{goal}”. Practice a smaller part." },
+      { "id": "cockatiel.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Skip to a bit you can do. Come back warmed up." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel.inboxCleared.empty", "mood": "proud", "text": "Inbox empty. All {count} voices quiet. My solo at last!" }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel.projectSwapped.swap", "mood": "pleased", "text": "“{project}” gets the spotlight. What’s its opening line?" }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel.taskDropped.release", "mood": "smug", "text": "{days} days of “{task}”. Finally off the playlist. Thank you." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel.welcomeBack.back", "mood": "pleased", "text": "{days} days away! You owe me a duet. Open Now." },
+      { "id": "cockatiel.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Long break, rusty voice? Warm up with one easy task." },
+      { "id": "cockatiel.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Oh, you’re back. Check what you missed. I’ll keep the crowd busy." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel.weekRecap.recap", "mood": "smug", "text": "{done} last week. Which one deserves an encore?" },
+      { "id": "cockatiel.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Record week! {done}! I’m telling the whole flock." },
+      { "id": "cockatiel.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{before} to {done} last week. You found your rhythm." },
+      { "id": "cockatiel.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet last week. Start softly. I’ll match you." }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "octopus",
+  "name": "Tako",
+  "theme": "animal",
+  "tone": "A frazzled octopus who boasts about juggling eight things and insists you stick to one.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is late. Drop the juggling act. Both hands on this one." },
+      { "id": "octopus.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}”? Grab a new time. I’ll untangle the rest." }
+    ],
+    "headsUp": [
+      { "id": "octopus.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Put everything down. Yes, everything." },
+      { "id": "octopus.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. That’s your cue. I’m pointing with all eight arms." },
+      { "id": "octopus.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "No reply on “{waiting}”? Give them a wave. Just one hand." }
+    ],
+    "ritualDue": [
+      { "id": "octopus.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Eight arms here and I still pick one task first." },
+      { "id": "octopus.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Put things where you can find them. Then let go." },
+      { "id": "octopus.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. What got tangled up this time? Show me." },
+      { "id": "octopus.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What did you hold on to all year? Was it worth it?" }
+    ],
+    "overLimit": [
+      { "id": "octopus.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? You have two hands. Stick to {limit} goals." },
+      { "id": "octopus.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects at once? My arms ache looking at that. Park one." },
+      { "id": "octopus.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "Today’s {tasks} tasks are a tangle. Keep {limit}. I’ll wait." },
+      { "id": "octopus.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Every hour booked. I’m going to squirt ink. Move something." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus.inboxGrowing.pile", "mood": "annoyed", "text": "{count} things in the inbox. Pull one free. Gently!" },
+      { "id": "octopus.inboxGrowing.sort", "mood": "smug", "text": "Your inbox is tying itself in knots. Sort one strand at a time." }
+    ],
+    "projectStarving": [
+      { "id": "octopus.projectStarving.neglect", "mood": "worried", "text": "“{project}” slipped through your fingers. Take hold of one task." },
+      { "id": "octopus.projectStarving.return", "mood": "annoyed", "text": "You let go of “{project}”. On purpose? If not, give it ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus.taskCompleted.done", "mood": "smug", "text": "Done! That’s four pairs of applause. Don’t get used to it." },
+      { "id": "octopus.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one finished. Look at you with those two little hands!" },
+      { "id": "octopus.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. You’re making me look overequipped." },
+      { "id": "octopus.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. All hands off duty. Yours especially." }
+    ],
+    "freeGap": [
+      { "id": "octopus.freeGap.fits", "mood": "smug", "text": "{minutes} minutes free. Get your hands on “{task}”." },
+      { "id": "octopus.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long gap. Wrap yourself around “{task}”. Nothing else." },
+      { "id": "octopus.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short gap for “{task}”. Don’t grab a second thing." }
+    ],
+    "idle": [
+      { "id": "octopus.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours in a knot? Free just one loose end." },
+      { "id": "octopus.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You keep snoozing “{task}”. Can somebody lend a hand?" }
+    ],
+    "endOfDay": [
+      { "id": "octopus.endOfDay.rest", "mood": "sleepy", "text": "{time}. Release your grip. I know, I know. It’s hard." },
+      { "id": "octopus.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished today. Here, have an eight-arm hug. Briefly." },
+      { "id": "octopus.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put those hands to better use. Hold a mug." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks! Even I can’t count that on my arms." },
+      { "id": "octopus.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. Those little suction cups of yours work." },
+      { "id": "octopus.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record, {count}! I’m waving every arm at once." },
+      { "id": "octopus.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. Hands up where I can see them. Rest." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”! High five. Wait, which hand?" }
+    ],
+    "ritualFinished": [
+      { "id": "octopus.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan untangled. Pick up the first thread and pull." },
+      { "id": "octopus.ritualFinished.dailyPlanning-skipped", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "No plan? Then promise me one thing at a time." },
+      { "id": "octopus.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown complete. Uncurl. That means your shoulders too." },
+      { "id": "octopus.ritualFinished.shutdown-skipped", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "Skipped shutdown? Leave a loose end you can find tomorrow." },
+      { "id": "octopus.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. That knot looked impossible. Nice fingers." },
+      { "id": "octopus.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "No review? Check for tangled appointments before you go." },
+      { "id": "octopus.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Look at everything you managed with just two hands." },
+      { "id": "octopus.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "Skipping the annual review? Pick one thing to let go of next year." }
+    ],
+    "goalClosed": [
+      { "id": "octopus.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” in your grasp! I’d clap but I’m hugging you." },
+      { "id": "octopus.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Let go of “{goal}”. Good. Now you have a hand free." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is under control. Fine. I’ll stop hovering." },
+      { "id": "octopus.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” moving slowly? Give it both hands for ten minutes." },
+      { "id": "octopus.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Stop pulling. Who could help untie it?" }
+    ],
+    "inboxCleared": [
+      { "id": "octopus.inboxCleared.empty", "mood": "proud", "text": "All {count} sorted! How many arms are you hiding?" }
+    ],
+    "projectSwapped": [
+      { "id": "octopus.projectSwapped.swap", "mood": "pleased", "text": "“{project}” back in hand. Hold on to just that one." }
+    ],
+    "taskDropped": [
+      { "id": "octopus.taskDropped.release", "mood": "smug", "text": "Released “{task}” after {days} days. Quite a grip you had there." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus.welcomeBack.back", "mood": "pleased", "text": "{days} days away! I’m waving, obviously. Come look at Now." },
+      { "id": "octopus.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Long time away. Take my hand. Any one. Start small." },
+      { "id": "octopus.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to a tangle? Take the late things one at a time." }
+    ],
+    "weekRecap": [
+      { "id": "octopus.weekRecap.recap", "mood": "smug", "text": "{done} last week. How many did you juggle at once? Be honest." },
+      { "id": "octopus.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Last week’s {done} set a record. Eight thumbs up!" },
+      { "id": "octopus.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "From {before} to {done} last week. You got the hang of it." },
+      { "id": "octopus.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Let’s get one little thing in hand today." }
+    ]
+  }
+}
