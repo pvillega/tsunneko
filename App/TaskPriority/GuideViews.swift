@@ -53,6 +53,40 @@ struct GuideBubbleRow: View {
   }
 }
 
+/// After Done, when Settings › General asks for it: how long the task took against its estimate.
+/// Ignoring it records nothing; it goes away after 20 seconds.
+struct EstimatePromptRow: View {
+  let model: AppModel
+  let prompt: EstimatePrompt
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text("Compared with its estimate, “\(prompt.title)” took:")
+        .font(.callout).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+      HStack(spacing: 6) {
+        Button("Shorter") { model.answerEstimate(.shorter) }
+        Button("About right") { model.answerEstimate(.aboutRight) }
+        Button("Longer") { model.answerEstimate(.longer) }
+        Spacer(minLength: 0)
+        Button {
+          model.estimatePrompt = nil
+        } label: {
+          Image(systemName: "xmark").frame(width: 20, height: 20).contentShape(.circle)
+        }
+        .buttonStyle(.borderless)
+        .help("Close")
+      }
+      .capsuleButton().controlSize(.small)
+    }
+    .padding(10)
+    .group()
+    .task(id: prompt.completionID) {
+      try? await Task.sleep(for: .seconds(20))
+      if model.estimatePrompt == prompt { model.estimatePrompt = nil }
+    }
+  }
+}
+
 /// Calls `opened` each time the window hosting it becomes key, which for the menu-bar window
 /// means the menu was opened.
 struct WindowOpenObserver: NSViewRepresentable {

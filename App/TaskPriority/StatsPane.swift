@@ -37,6 +37,11 @@ struct StatsPane: View {
           Text("No milestones or large changes so far.").helperText().padding(.horizontal, 4)
         }
         ForEach(cards) { HighlightCard(card: $0, report: report, kind: kind) }
+        let streaks = model.streaks(at: model.clock).filter { !$0.marks.isEmpty }
+        if !streaks.isEmpty {
+          GroupHeader(title: "Streaks", systemImage: "flame").padding(.top, 8)
+          StreaksTable(streaks: streaks)
+        }
         GroupHeader(title: "All stats", systemImage: "list.bullet").padding(.top, 8)
         StatsTable(report: report, kind: kind)
         Text("Delayed counts events: a task can be snoozed more than once.")
@@ -365,5 +370,67 @@ struct StatsTable: View {
     }
     .font(part ? .callout : .body)
     .padding(.vertical, part ? 3 : 8)
+  }
+}
+
+/// Each habit's run so far and its best run, with the last two weeks (or eight weeks for the
+/// Weekly Review) as dots. A missed day ends a run but is never called a lost streak.
+struct StreaksTable: View {
+  let streaks: [Streak]
+
+  var body: some View {
+    Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 0) {
+      GridRow {
+        Text("Habit").frame(maxWidth: .infinity, alignment: .leading)
+        Text("Recent").gridColumnAlignment(.leading)
+        Text("This run").gridColumnAlignment(.trailing)
+        Text("Best run").gridColumnAlignment(.trailing)
+      }
+      .font(.caption).foregroundStyle(.secondaryText).padding(.vertical, 8)
+      ForEach(streaks, id: \.kind) { streak in
+        Divider().gridCellUnsizedAxes(.horizontal)
+        GridRow {
+          Text(title(streak.kind))
+          HStack(spacing: 3) {
+            ForEach(Array(streak.marks.suffix(streak.kind == .weeklyReview ? 8 : 14).enumerated()), id: \.offset) {
+              dot($0.element.mark)
+            }
+          }
+          Text(count(streak.current, streak.kind)).monospacedDigit()
+          Text(count(streak.best, streak.kind)).monospacedDigit().foregroundStyle(.secondaryText)
+        }
+        .padding(.vertical, 8)
+      }
+    }
+    .padding(.horizontal, 14).padding(.bottom, 6)
+    .group()
+  }
+
+  func title(_ kind: StreakKind) -> LocalizedStringKey {
+    switch kind {
+    case .dailyPlanning: "Daily planning"
+    case .shutdown: "Shutdown"
+    case .taskDone: "A task done"
+    case .weeklyReview: "Weekly Review"
+    }
+  }
+
+  func count(_ n: Int, _ kind: StreakKind) -> LocalizedStringKey {
+    kind == .weeklyReview ? "^[\(n) week](inflect: true)" : "^[\(n) day](inflect: true)"
+  }
+
+  /// Kept is filled, safety net and healed are outlined, paused is faint, missed is empty.
+  func dot(_ mark: Streak.Mark) -> some View {
+    let (fill, stroke, help): (Color, Color, LocalizedStringKey) =
+      switch mark {
+      case .kept: (.accentColor, .accentColor, "Kept")
+      case .safetyNet: (.clear, .accentColor, "Safety net")
+      case .healed: (.accentColor.opacity(0.4), .accentColor, "Healed")
+      case .paused: (.gray.opacity(0.25), .clear, "Paused")
+      case .missed: (.clear, .gray.opacity(0.5), "Missed")
+      case .pending: (.clear, .gray.opacity(0.25), "Today")
+      }
+    return Circle().fill(fill).overlay(Circle().strokeBorder(stroke, lineWidth: 1.5))
+      .frame(width: 9, height: 9).help(help)
   }
 }

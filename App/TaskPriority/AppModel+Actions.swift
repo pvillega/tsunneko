@@ -58,7 +58,10 @@ extension AppModel {
     checkDuplicates(created)
   }
 
-  func complete(_ id: UUID) { perform { try service.complete(id, now: Date()) } }
+  /// `completionID` names the Done, so an estimate answered later goes to this one only.
+  func complete(_ id: UUID, completionID: UUID = UUID()) {
+    perform { try service.complete(id, now: Date(), completionID: completionID) }
+  }
 
   func snooze(_ id: UUID, _ preset: SnoozePreset, note: String?) {
     let until = preset.until(

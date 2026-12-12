@@ -135,7 +135,7 @@ extension EngineContext {
 
   /// An all-day event classified as time off, or an all-day event shown as busy in a commitment
   /// calendar unless classified as something else (7b: a busy all-day event is enough).
-  func isDayOff(_ event: CalendarEvent) -> Bool {
+  public func isDayOff(_ event: CalendarEvent) -> Bool {
     guard event.isAllDay else { return false }
     switch classifications[event.key.seriesID] {
     case .timeOff: return true

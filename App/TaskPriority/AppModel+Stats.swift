@@ -79,6 +79,63 @@ extension AppModel {
     }
   }
 
+  /// Settings › General: ask after Done whether an estimated task took about as long as planned.
+  static let estimateTapKey = "stats.estimateTap"
+
+  /// Shows the estimate question for a task just marked Done, when the setting is on and the
+  /// task had an estimate.
+  func askAboutEstimate(_ record: TaskRecord, completionID: UUID) {
+    guard UserDefaults.app.bool(forKey: Self.estimateTapKey), record.estimateLikely != nil else {
+      return
+    }
+    estimatePrompt = EstimatePrompt(completionID: completionID, title: record.title)
+  }
+
+  /// Records the answer for the Done that asked. A prompt whose task was reopened since is
+  /// stale; it closes without recording anything.
+  func answerEstimate(_ feedback: EstimateFeedback) {
+    guard let prompt = estimatePrompt else { return }
+    estimatePrompt = nil
+    do {
+      try service.recordEstimateFeedback(feedback, completionID: prompt.completionID)
+      changed()
+    } catch TaskServiceError.feedbackUnavailable {
+    } catch {
+      lastError = String(describing: error)
+    }
+  }
+
+  /// Every habit streak as of `now`, worked out once per change and day. Calendar time off
+  /// pauses a streak as a holiday does.
+  func streaks(at now: Date) -> [Streak] {
+    let key = "\(revision) \(LocalDay(now, calendar: .current).iso)"
+    if let cached = streakCache, cached.key == key { return cached.value }
+    let config = statsConfig
+    var holidays: [Holiday] = []
+    if let context = try? engineContext(now: now),
+      let start = try? store.statsLogStart(config)
+    {
+      holidays = context.holidays
+      let calendar = Calendar.current
+      let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))!
+      let events = bridge.events(
+        in: DateInterval(start: min(start.start(in: calendar), end), end: end))
+      for event in events
+      where context.isDayOff(event) && context.marks[event.key] != .skipped {
+        var day = calendar.startOfDay(for: event.start)
+        while day < event.end && day < end {
+          holidays.append(Holiday(day: day))
+          day = calendar.date(byAdding: .day, value: 1, to: day)!
+        }
+      }
+    }
+    let value =
+      (try? store.streaks(
+        config: config, now: now, workDays: settings.workDays, holidays: holidays)) ?? []
+    streakCache = (key, value)
+    return value
+  }
+
   /// Settings › Data: saves every stats period as CSV where the owner chooses.
   func exportStatsCSV() {
     let panel = NSSavePanel()
@@ -91,4 +148,10 @@ extension AppModel {
       try csv.write(to: url, atomically: true, encoding: .utf8)
     }
   }
+}
+
+/// The question after a Done: shorter, about right or longer than the estimate.
+struct EstimatePrompt: Equatable {
+  let completionID: UUID
+  let title: String
 }

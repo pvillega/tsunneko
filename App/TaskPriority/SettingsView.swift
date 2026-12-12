@@ -45,6 +45,7 @@ struct GeneralSettings: View {
   @AppStorage(MenuBarCountdown.enabledKey, store: .app) private var countdown = false
   @AppStorage(MenuBarCountdown.leadKey, store: .app) private var countdownLead = 60
   @AppStorage(MenuBarTitle.enabledKey, store: .app) private var nowTitle = true
+  @AppStorage(AppModel.estimateTapKey, store: .app) private var estimateTap = false
 
   var body: some View {
     Form {
@@ -121,6 +122,12 @@ struct GeneralSettings: View {
         .font(.caption).foregroundStyle(.secondary)
       }
       Section("Estimates and duplicates") {
+        Toggle(isOn: $estimateTap) {
+          Text("Ask how long a task took after Done")
+          Text(
+            "After you mark a task with an estimate Done, answer Shorter, About right or Longer, or ignore it. Stats show how your estimates compare."
+          )
+        }
         Picker("Codex model", selection: $model.settings.estimateModel) {
           Text("Sol, low effort").tag(CodexProvider.Model.solLow)
           Text("Terra, low effort").tag(CodexProvider.Model.terraLow)

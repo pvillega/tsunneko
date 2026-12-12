@@ -35,6 +35,10 @@ final class AppModel {
   var activeRitual: Ritual.Kind?
   /// What the guide says now, shown beside the menu until it is dismissed.
   var guideBubble: GuideBubble?
+  /// The estimate question after a Done, when that setting is on, until answered or dismissed.
+  var estimatePrompt: EstimatePrompt?
+  /// The streaks last worked out, by revision and day; see `streaks(at:)`.
+  @ObservationIgnored var streakCache: (key: String, value: [Streak])?
   /// When the menu last opened; the guide speaks unprompted at most once per opening.
   var guideOpenedAt: Date?
   /// Whether the menu is open, so a reaction to an action elsewhere waits for the next opening.

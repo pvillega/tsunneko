@@ -301,6 +301,17 @@ extension HelpTopic {
         "While a period is under way, today included, it is compared with the same point in the period before: this week so far against last week up to the same day, this year so far against the same date last year. A finished period is compared with the whole period before.",
         "When the period before has no data, the page says so instead of comparing.",
       ]),
+      .heading("Streaks"),
+      .bullets([
+        "Below Highlights, **Streaks** shows four habits: **Daily planning**, **Shutdown**, **A task done** (at least one task done that day) and **Weekly Review**. **This run** counts the days (weeks for the Weekly Review) kept in a row so far; **Best run** is the longest so far. The dots show the last two weeks, or eight weeks for the Weekly Review.",
+        "Days that are not work days (Settings › General), holidays and calendar time off pause a streak: they neither add to it nor break it. A Weekly Review counts on any day of its week, and a whole week off needs none.",
+        "Each week has one **safety net** for the daily habits, and each month one for the Weekly Review (the month the week ends in): the first miss is covered and the run goes on. A later miss ends the run, but keeping the habit three days in a row (two weeks for the Weekly Review) afterwards **heals** it and joins the runs back together. Another miss before then ends that chance, even when a safety net covers it.",
+        "Only kept days add to a run; covered, healed and paused days only connect it.",
+      ]),
+      .heading("Estimates"),
+      .text(
+        "With **Ask how long a task took after Done** on (Settings › General › Estimates and duplicates), marking a task that has an estimate Done in the menu asks whether it took **Shorter**, **About right** or **Longer**. Answering is optional; the question goes away after 20 seconds or with its close button. If you reopen the task first, a late answer records nothing. All stats, the CSV and the MCP **stats** tool show, per estimate size (up to 15 minutes, 16 to 60 minutes, over an hour), how many you answered and the share of each answer, as well as tasks done without an estimate and the average range between minimum and maximum. Tasks completed in Reminders before this was added count as unknown."
+      ),
       .heading("All stats"),
       .text(
         "Every number the CSV export and the MCP **stats** tool give, with this period next to the one before, in seven groups:"
@@ -585,6 +596,22 @@ extension HelpTopic {
       .term(
         "Highlights",
         "The top of the Stats tab: up to three cards for what stood out in the period, what you finished first and things to watch after."
+      ),
+      .term(
+        "Streak",
+        "Days (or weeks, for the Weekly Review) in a row you kept a habit, on the Stats tab. Missing a day ends a run without losing your best run."
+      ),
+      .term(
+        "Safety net",
+        "One missed day a week (one missed Weekly Review a month) that does not end a streak."
+      ),
+      .term(
+        "Healed",
+        "A missed day joined back into a streak by keeping the habit three days in a row afterwards (two weeks for the Weekly Review)."
+      ),
+      .term(
+        "Paused",
+        "A day off, holiday or calendar time off: it neither adds to a streak nor ends it."
       ),
       .term(
         "Horizon",

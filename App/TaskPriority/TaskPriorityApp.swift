@@ -96,6 +96,9 @@ struct MenuContent: View {
       if let bubble = model.guideBubble {
         GuideBubbleRow(model: model, bubble: bubble)
       }
+      if let prompt = model.estimatePrompt {
+        EstimatePromptRow(model: model, prompt: prompt)
+      }
       RitualBanners(model: model)
       CaptureField(model: model)
       Picker("", selection: $pane) {
