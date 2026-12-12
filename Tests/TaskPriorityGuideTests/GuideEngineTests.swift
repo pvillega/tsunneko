@@ -698,6 +698,19 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
 }
 
 @Suite struct GuidePackTests {
+  @Test func originalAnimalsCoverEverySharedOccasion() {
+    let seasonal = Set(packs.filter { $0.theme == .seasonal }.map(\.id))
+    let occasions = [
+      "spring", "summer", "autumn", "winter", "newyear", "lunarnewyear", "valentine", "stpatrick",
+      "easter", "halloween", "christmas", "diwali", "eid", "hanukkah", "birthday", "graduation",
+    ]
+    for animal in ["fox", "bunny", "penguin", "gecko", "hedgehog", "axolotl"] {
+      for occasion in occasions {
+        #expect(seasonal.contains("\(animal)-\(occasion)"))
+      }
+    }
+  }
+
   @Test func bundledPacksCanShip() throws {
     #expect(packs.map(\.id).contains("tsunneko"))
     #expect(GuidePack.problems(generic, prefix: "generic.").isEmpty)
