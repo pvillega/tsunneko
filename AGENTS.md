@@ -9,6 +9,13 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 - Code that uses EventKit, SwiftUI, AppKit, or UIKit only builds on macOS. Build and test it, and use the iOS Simulator, on a Mac satellite (`mac_sidecar` start, then `xcodebuild` in `mac_shell`).
 - Installing on the owner's iPhone uses a free Apple ID (Personal Team) from Xcode on a real Mac. Those builds expire after 7 days and cannot use TestFlight, which needs a paid developer account.
 
+## Test integrity check
+
+- CI runs `.github/scripts/test-integrity` on every commit of each push and pull request. It fails when a commit deletes a test file, removes or renames a test, changes a `@Test(arguments:)` list, lowers a test's `#expect`/`#require` count, adds a skip or known-issue marker or a snapshot record mode, removes a test target, touches a protected path (`.github/`, `.agents/setup`, `.swift-version`, snapshot baselines), or adds `import EventKit` outside the five files that have it. It lists every removed or added expectation in the job summary.
+- Never remove, rename or weaken tests to make CI pass. A test that fails after your change means the change is wrong until shown otherwise.
+- Before every push, run `.github/scripts/test-integrity origin/main HEAD` and `git diff --stat origin/main..HEAD`. If either shows tests or files you didn't mean to touch, stop and investigate; never push past it.
+- When a change to tests or protected files is intended, add one trailer per item to the commit message, naming the test, suite, file or path and why: `Expectation-Change: RecurrenceRuleTests.swift — <requirement ID or reason>`. Use it only when the owner asked for the change or the requirements document changed. The check still reports declared changes for the owner to review.
+
 ## Requirements
 
 - Requirements, research and decisions live only in the Amp document linked from `docs/requirements.md`. Read it with the artifact tool before planning or implementing features, and update it there rather than copying it into the repo.

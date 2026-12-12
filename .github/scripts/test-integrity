@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""Flag commits that remove, rename, skip or weaken tests, or touch protected files.
+
+Usage:
+  .github/scripts/test-integrity COMMIT          check one commit against its parent
+  .github/scripts/test-integrity BASE HEAD       check every commit in BASE..HEAD
+
+Each commit is compared with its first parent by reading Swift sources straight from
+git, so nothing is built. A finding fails the check unless the commit message has a
+trailer that names it and says why:
+
+  Expectation-Change: <test, suite, file or path> — <requirement ID or reason>
+
+Declared findings still appear in the report. Edits that keep a test's expectation
+count are listed without failing. The report goes to stdout and, in GitHub Actions,
+to the job summary. Exit status: 0 pass, 1 undeclared findings, 2 usage or git error.
+
+This is a tripwire, not an enforcement: whoever writes the commit can add the trailer.
+"""
+
+import os
+import re
+import subprocess
+import sys
+from collections import Counter
+
+EMPTY_TREE_SHA256 = "6ef19b41225c5369f1c104d45d8d85efa9b057b53b14b4b9b939dd74decc5321"
+EVENTKIT_ALLOWLIST = {
+    "Sources/TaskPriorityApple/EventKitBridge.swift",
+    "Sources/TaskPriorityApple/Restore.swift",
+    "Sources/TaskPriorityApple/TravelTime.swift",
+    "Sources/TaskPriorityApple/TravelEstimator.swift",
+    "Sources/TaskPriorityApple/FakeData+EventKit.swift",
+}
+EXPECTATION = re.compile(r"#expect\b|#require\b|\bIssue\.record\b|\bXCT(?:Assert\w*|Fail|Unwrap)\b")
+SKIP_MARKERS = re.compile(
+    r"\.disabled\b|\.enabled\s*\(\s*if\s*:|\bwithKnownIssue\b|#expect\s*\(\s*true\s*\)|\bXCTSkip\w*\b"
+)
+RECORD_MODE = re.compile(
+    r"SNAPSHOT_TESTING_RECORD(?!\s*[=:]\s*[\"']?never)|\brecord\s*:\s*(?:true|\.all|\.missing|\.failed)\b"
+    r"|\bisRecording\s*=\s*true\b"
+)
+EVENTKIT_IMPORT = re.compile(r"^\s*(?:@\w+\s+)*import\s+(?:\w+\s+)?EventKit\b", re.M)
+TYPE_OR_BRACE = re.compile(r"\b(?:struct|class|enum|actor|extension)\s+([A-Za-z_][\w.]*)[^{};]*\{|\{|\}")
+TRAILER = re.compile(r"^Expectation-Change:\s*(.+?)\s*$", re.M | re.I)
+REASON_SEPARATOR = re.compile(r"\s+(?:—|–|--|-)\s+")
+
+
+def git(*args, check=True):
+    result = subprocess.run(["git", *args], capture_output=True, text=True)
+    if check and result.returncode != 0:
+        sys.exit(f"test-integrity: git {' '.join(args)} failed: {result.stderr.strip()}")
+    return result
+
+
+def blob(commit, path):
+    if commit is None:
+        return None
+    result = git("show", f"{commit}:{path}", check=False)
+    return result.stdout if result.returncode == 0 else None
+
+
+def is_test_file(path):
+    parts = path.split("/")
+    return path.endswith(".swift") and (parts[0] == "Tests" or any(p.endswith("Tests") for p in parts[:-1]))
+
+
+# ---------------------------------------------------------------- Swift source scan
+
+
+def blank_strings_and_comments(src):
+    """Return src with comment and string-literal contents replaced by spaces."""
+    out = list(src)
+    n = len(src)
+
+    def blank(a, b):
+        for k in range(a, min(b, n)):
+            if out[k] != "\n":
+                out[k] = " "
+
+    def skip_string(i):
+        hashes = 0
+        while i < n and src[i] == "#":
+            hashes += 1
+            i += 1
+        multiline = src.startswith('"""', i)
+        quote = '"""' if multiline else '"'
+        close = quote + "#" * hashes
+        i += len(quote)
+        while i < n:
+            if src.startswith(close, i):
+                return i + len(close)
+            if src[i] == "\\" and src.startswith("#" * hashes, i + 1):
+                j = i + 1 + hashes
+                if j < n and src[j] == "(":
+                    i = skip_code(j + 1, ")")
+                    continue
+                i = j + 1
+                continue
+            if src[i] == "\n" and not multiline:
+                return i
+            i += 1
+        return n
+
+    def skip_code(i, until):
+        depth = 0
+        while i < n:
+            c = src[i]
+            if src.startswith("//", i):
+                end = src.find("\n", i)
+                end = n if end < 0 else end
+                blank(i, end)
+                i = end
+            elif src.startswith("/*", i):
+                end, depth_c, j = n, 1, i + 2
+                while j < n:
+                    if src.startswith("/*", j):
+                        depth_c, j = depth_c + 1, j + 2
+                    elif src.startswith("*/", j):
+                        depth_c, j = depth_c - 1, j + 2
+                        if depth_c == 0:
+                            end = j
+                            break
+                    else:
+                        j += 1
+                blank(i, end)
+                i = end
+            elif c == '"' or (c == "#" and re.match(r'#+"', src[i:i + 8])):
+                end = skip_string(i)
+                blank(i, end)
+                i = end
+            elif until and c == "(":
+                depth += 1
+                i += 1
+            elif until and c == until:
+                if depth == 0:
+                    return i + 1
+                depth -= 1
+                i += 1
+            else:
+                i += 1
+        return n
+
+    skip_code(0, None)
+    return "".join(out)
+
+
+def matching(clean, start, open_char, close_char):
+    """Index just past the bracket that closes the one at clean[start]."""
+    depth = 0
+    for k in range(start, len(clean)):
+        if clean[k] == open_char:
+            depth += 1
+        elif clean[k] == close_char:
+            depth -= 1
+            if depth == 0:
+                return k + 1
+    return len(clean)
+
+
+def squash(text):
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def scan(path, src):
+    """Return ({test id: info}, skip-marker count) for one Swift test file."""
+    clean = blank_strings_and_comments(src)
+    events, stack = [], []
+    for m in TYPE_OR_BRACE.finditer(clean):
+        token = m.group(0)
+        if token == "}":
+            if stack:
+                stack.pop()
+        else:
+            stack.append(m.group(1).split(".")[-1] if m.group(1) else None)
+        events.append((m.end(), [s for s in stack if s]))
+
+    def enclosing_type(pos):
+        names = []
+        for end, snapshot in events:
+            if end > pos:
+                break
+            names = snapshot
+        return names[-1] if names else None
+
+    xctest = re.search(r"^\s*import\s+XCTest\b", clean, re.M) is not None
+    starts = []
+    for m in re.finditer(r"@Test\b", clean):
+        attr_end = m.end()
+        arguments = ""
+        if clean[attr_end:attr_end + 1] == "(":
+            attr_end = matching(clean, attr_end, "(", ")")
+            arguments = squash(src[m.end():attr_end])
+        fn = re.compile(r"\bfunc\s+([A-Za-z_]\w*)").search(clean, attr_end)
+        if fn and "{" not in clean[attr_end:fn.start()]:
+            starts.append((fn, arguments))
+    if xctest:
+        for fn in re.finditer(r"\bfunc\s+(test\w*)\s*\(", clean):
+            starts.append((fn, ""))
+
+    tests = {}
+    for fn, arguments in starts:
+        name = fn.group(1)
+        params_start = clean.find("(", fn.end())
+        body_start = clean.find("{", matching(clean, params_start, "(", ")"))
+        if params_start < 0 or body_start < 0:
+            continue
+        body_end = matching(clean, body_start, "{", "}")
+        calls = []
+        for e in EXPECTATION.finditer(clean, body_start, body_end):
+            paren = clean.find("(", e.end())
+            end = matching(clean, paren, "(", ")") if paren >= 0 and not clean[e.end():paren].strip() else e.end()
+            calls.append(squash(src[e.start():end]))
+        suite = enclosing_type(fn.start())
+        test_id = f"{suite}.{name}" if suite else name
+        tests[test_id] = {
+            "id": test_id, "name": name, "suite": suite, "path": path,
+            "arguments": arguments, "calls": calls,
+            "skips": len(SKIP_MARKERS.findall(clean[fn.start():body_end])),
+        }
+    return tests, len(SKIP_MARKERS.findall(clean))
+
+
+def test_targets(src):
+    return set(re.findall(r"\.testTarget\s*\(\s*name\s*:\s*\"([^\"]+)\"", src or ""))
+
+
+# ---------------------------------------------------------------- per-commit check
+
+
+class Finding:
+    def __init__(self, text, keys, calls_removed=()):
+        self.text = text
+        self.keys = {k for k in keys if k}
+        self.calls_removed = list(calls_removed)
+        self.reason = None
+
+
+def parse_trailers(message):
+    declared = []
+    for value in TRAILER.findall(message):
+        parts = REASON_SEPARATOR.split(value, maxsplit=1)
+        if len(parts) == 2 and parts[1].strip():
+            names = {re.sub(r"\(.*$", "", t).strip("`*") for t in re.split(r"[,\s]+", parts[0]) if t}
+            declared.append((names, value))
+    return declared
+
+
+def declared_by(finding, declared):
+    for names, value in declared:
+        for name in names:
+            if name in finding.keys or (name.endswith("/") and any(k.startswith(name) for k in finding.keys)):
+                return value
+    return None
+
+
+def check_commit(commit, parent):
+    diff = git("diff", "--no-renames", "--name-status", parent or EMPTY_TREE_SHA256, commit).stdout
+    changes = [line.split("\t", 1) for line in diff.splitlines() if "\t" in line]
+    findings, notes, edits = [], [], []
+
+    for status, path in changes:
+        base = os.path.basename(path)
+        if is_test_file(path):
+            old_src, new_src = blob(parent, path), blob(commit, path)
+            old, old_skips = scan(path, old_src) if old_src else ({}, 0)
+            new, new_skips = scan(path, new_src) if new_src else ({}, 0)
+            if status == "D":
+                findings.append(Finding(f"Deleted test file `{path}` ({len(old)} tests)", [path, base]))
+            if new_skips > old_skips:
+                findings.append(Finding(f"New skip or known-issue marker in `{path}`", [path, base]))
+            edits.append((path, old, new))
+        if path.startswith(".github/") or path in (".agents/setup", ".swift-version") \
+                or base == "xcmutate.accepted.json" or "/__Snapshots__/" in f"/{path}":
+            verb = {"A": "Added", "D": "Deleted"}.get(status, "Changed")
+            findings.append(Finding(f"{verb} protected file `{path}`", [path, base]))
+        if path == "Package.swift":
+            for target in sorted(test_targets(blob(parent, path)) - test_targets(blob(commit, path))):
+                findings.append(Finding(f"Removed test target `{target}` from Package.swift", [target, path]))
+        if path == "App/project.yml":
+            text = git("diff", "-U0", parent or EMPTY_TREE_SHA256, commit, "--", path).stdout
+            lines = [l for l in text.splitlines() if l[:1] in "+-" and l[:3] not in ("+++", "---")]
+            if any("test" in l.lower() for l in lines):
+                findings.append(Finding("Changed a test setting in `App/project.yml`", [path, "project.yml"]))
+        if path.endswith(".swift") and status != "D" and path not in EVENTKIT_ALLOWLIST:
+            if EVENTKIT_IMPORT.search(blob(commit, path) or "") and not EVENTKIT_IMPORT.search(blob(parent, path) or ""):
+                findings.append(Finding(f"New `import EventKit` in `{path}`, outside the allowlist", [path, base]))
+        if not path.endswith(".md") and not path.startswith(".github/scripts/") and status != "D":
+            text = git("diff", "-U0", parent or EMPTY_TREE_SHA256, commit, "--", path).stdout
+            added = [l[1:] for l in text.splitlines() if l.startswith("+") and not l.startswith("+++")]
+            if any(RECORD_MODE.search(l) for l in added):
+                findings.append(Finding(f"Snapshot record mode turned on in `{path}`", [path, base]))
+
+    old_all = {t: info for _, old, _ in edits for t, info in old.items()}
+    new_all = {t: info for _, _, new in edits for t, info in new.items()}
+    for test_id, before in sorted(old_all.items()):
+        keys = [test_id, before["name"], before["suite"], before["path"], os.path.basename(before["path"])]
+        after = new_all.get(test_id)
+        if after is None:
+            findings.append(Finding(f"Removed test `{test_id}` ({before['path']})", keys, before["calls"]))
+            continue
+        removed = list((Counter(before["calls"]) - Counter(after["calls"])).elements())
+        added = list((Counter(after["calls"]) - Counter(before["calls"])).elements())
+        if before["arguments"] != after["arguments"] and "arguments" in before["arguments"] + after["arguments"]:
+            findings.append(Finding(f"Changed the argument list of `{test_id}`", keys))
+        if len(after["calls"]) < len(before["calls"]):
+            findings.append(Finding(
+                f"`{test_id}` has fewer expectations: {len(before['calls'])} → {len(after['calls'])}",
+                keys, removed))
+        elif after["skips"] > before["skips"]:
+            findings.append(Finding(f"New skip marker in `{test_id}`", keys))
+        elif removed or added:
+            notes.append(f"Edited `{test_id}`, {len(before['calls'])} → {len(after['calls'])} expectations")
+        if removed or added:
+            notes.append(("calls", test_id, removed, added))
+    for test_id in sorted(set(new_all) - set(old_all)):
+        count = len(new_all[test_id]["calls"])
+        notes.append(f"Added test `{test_id}` ({count} expectation{'' if count == 1 else 's'})")
+    return findings, notes
+
+
+# ---------------------------------------------------------------- report
+
+
+def report_commit(commit, parent, out):
+    subject = git("log", "-1", "--format=%h %s", commit).stdout.strip()
+    message = git("log", "-1", "--format=%B", commit).stdout
+    if parent is False:
+        out.append(f"### `{subject}`\n\nSkipped: its parent is not in this clone.\n")
+        return 0
+    findings, notes = check_commit(commit, parent)
+    declared = parse_trailers(message)
+    for f in findings:
+        f.reason = declared_by(f, declared)
+    failing = [f for f in findings if not f.reason]
+    mark = "❌" if failing else "✅"
+    out.append(f"### {mark} `{subject}`\n")
+    if not findings and not notes:
+        out.append("No test or protected-file changes.\n")
+    if failing:
+        out.append("**Needs an `Expectation-Change:` trailer:**\n")
+        out += [f"- {f.text}" for f in failing]
+        out.append("")
+    if len(failing) < len(findings):
+        out.append("**Declared:**\n")
+        out += [f"- {f.text}. Trailer: {f.reason}" for f in findings if f.reason]
+        out.append("")
+    lines = [n for n in notes if isinstance(n, str)]
+    if lines:
+        out.append("**Other test changes (report only):**\n")
+        out += [f"- {n}" for n in lines]
+        out.append("")
+    diff = []
+    for f in findings:
+        if f.text.startswith("Removed test") and f.calls_removed:
+            diff.append(f"# {f.text.split('`')[1]} (removed)")
+            diff += [f"- {c}" for c in f.calls_removed]
+    for n in notes:
+        if not isinstance(n, str):
+            _, test_id, removed, added = n
+            diff.append(f"# {test_id}")
+            diff += [f"- {c}" for c in removed] + [f"+ {c}" for c in added]
+    if diff:
+        out.append("**Expectations removed (-) and added (+):**\n\n```diff")
+        out += diff
+        out.append("```\n")
+    return len(failing)
+
+
+def parent_of(commit):
+    parents = git("rev-list", "--parents", "-n", "1", commit).stdout.split()[1:]
+    shallow_file = git("rev-parse", "--git-path", "shallow").stdout.strip()
+    shallow = open(shallow_file).read().split() if os.path.exists(shallow_file) else []
+    full = git("rev-parse", commit).stdout.strip()
+    if full in shallow:
+        return False
+    return parents[0] if parents else None
+
+
+def main(argv):
+    if len(argv) not in (1, 2) or argv[0] in ("-h", "--help"):
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    out, failing = ["## Test integrity\n"], 0
+    if len(argv) == 1:
+        commits = [git("rev-parse", "--verify", f"{argv[0]}^{{commit}}").stdout.strip()]
+    else:
+        head = git("rev-parse", "--verify", f"{argv[1]}^{{commit}}").stdout.strip()
+        base = git("rev-parse", "--verify", "-q", f"{argv[0]}^{{commit}}", check=False).stdout.strip() or argv[0]
+        if git("merge-base", "--is-ancestor", base, head, check=False).returncode != 0:
+            failing += 1
+            out.append(f"❌ `{base[:7]}` is not an ancestor of `{head[:7]}`: a forced push, "
+                       "or a branch that needs a rebase. Only the newest commit is checked.\n")
+            commits = [head]
+        else:
+            commits = git("rev-list", "--reverse", "--no-merges", f"{base}..{head}").stdout.split()
+        if not commits:
+            out.append("No commits to check.\n")
+    for commit in commits:
+        failing += report_commit(commit, parent_of(commit), out)
+    if failing:
+        out.append(
+            "**Do not remove or weaken tests to make CI pass.** If a change is intended, amend the commit "
+            "message with one trailer per item, such as `Expectation-Change: RecurrenceRuleTests.swift — "
+            "repeat rules moved to …`. Declared changes still show here for the owner to review.\n")
+    text = "\n".join(out)
+    print(text)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as f:
+            f.write(text + "\n")
+    return 1 if failing else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
