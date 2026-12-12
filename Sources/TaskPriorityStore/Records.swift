@@ -81,6 +81,7 @@ public struct GoalCheckInRecord: Codable, Hashable, Sendable, FetchableRecord, P
   public var rating: GoalCheckIn.Rating
   public var note: String
   public var at: Date
+  public var utcOffset: Int?
 
   public init(_ checkIn: GoalCheckIn) {
     id = checkIn.id
@@ -88,6 +89,7 @@ public struct GoalCheckInRecord: Codable, Hashable, Sendable, FetchableRecord, P
     rating = checkIn.rating
     note = checkIn.note
     at = checkIn.at
+    utcOffset = TimeZone.current.secondsFromGMT(for: checkIn.at)
   }
 
   public var checkIn: GoalCheckIn {
@@ -258,11 +260,24 @@ public struct AppListRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
   }
 }
 
-/// What happened to a task, for "last worked", planned versus done, and pick skip rates.
+/// What happened, for "last worked", the guide and stats. Rows are only ever appended, and each
+/// keeps the facts as they were at that moment (project, area, goal, UTC offset), because the
+/// task, project and settings rows get overwritten.
 public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, PersistableRecord {
   public static let databaseTableName = "history"
   public enum Kind: String, Codable, Sendable {
     case done, worked, snoozed, statusChanged, swapped, dropped
+    /// A done or dropped task brought back; it cancels the latest done or drop for stats.
+    case reopened
+    case captured, clarified
+    /// Now showed this task to the owner (detail: the pick reason). At most once a day per task.
+    case pickShown
+    /// The task was in the day's plan when Daily planning was done.
+    case planned
+    /// Logged once, at the deadline or appointment time, when it passed with the task still open.
+    case deadlineMissed, appointmentMissed
+    /// A project started or stopped starving (Q11).
+    case projectStarving, projectRecovered
   }
 
   public var id: UUID
@@ -272,10 +287,15 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
   public var at: Date
   public var minutes: Int
   public var detail: String?
+  /// Seconds from UTC where it happened, so the event stays on its local day after travel.
+  public var utcOffset: Int?
+  /// The task's area and the project's goal at that moment; filled in when the row is written.
+  public var areaId: UUID?
+  public var goalId: UUID?
 
   public init(
     id: UUID = UUID(), taskId: UUID?, projectId: UUID?, kind: Kind, at: Date, minutes: Int = 0,
-    detail: String? = nil
+    detail: String? = nil, utcOffset: Int? = nil
   ) {
     self.id = id
     self.taskId = taskId
@@ -284,6 +304,27 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
     self.at = at
     self.minutes = minutes
     self.detail = detail
+    self.utcOffset = utcOffset ?? TimeZone.current.secondsFromGMT(for: at)
+  }
+
+  /// Inserts the row, first filling in the area and goal from the task and project as they are now.
+  func insertWithFacts(_ db: Database) throws {
+    var row = self
+    if row.areaId == nil, let taskId {
+      row.areaId = try UUID.fetchOne(
+        db, sql: "SELECT areaId FROM task WHERE id = ?", arguments: [taskId])
+    }
+    if let projectId {
+      if row.areaId == nil {
+        row.areaId = try UUID.fetchOne(
+          db, sql: "SELECT areaId FROM project WHERE id = ?", arguments: [projectId])
+      }
+      if row.goalId == nil {
+        row.goalId = try UUID.fetchOne(
+          db, sql: "SELECT goalId FROM project WHERE id = ?", arguments: [projectId])
+      }
+    }
+    try row.insert(db)
   }
 }
 
@@ -312,12 +353,23 @@ struct HolidayRecord: Codable, FetchableRecord, PersistableRecord {
 
 public struct RitualLogRecord: Codable, Hashable, Sendable, FetchableRecord, PersistableRecord {
   public static let databaseTableName = "ritualLog"
-  public enum Outcome: String, Codable, Sendable { case done, skipped }
+  /// `expired`: the banner's time ran out with nothing done (logged by the stats tick).
+  public enum Outcome: String, Codable, Sendable { case done, skipped, expired }
   public var id: UUID
   public var kind: Ritual.Kind
   public var trigger: Date
   public var outcome: Outcome
   public var at: Date
+  public var utcOffset: Int?
+
+  public init(id: UUID = UUID(), kind: Ritual.Kind, trigger: Date, outcome: Outcome, at: Date) {
+    self.id = id
+    self.kind = kind
+    self.trigger = trigger
+    self.outcome = outcome
+    self.at = at
+    utcOffset = TimeZone.current.secondsFromGMT(for: at)
+  }
 }
 
 extension Ritual.Kind: Codable {}

@@ -150,16 +150,26 @@ extension Store {
       if reminder.isCompleted && next.status != .done && next.status != .dropped {
         next.status = .done
         result.completed.append(next)
+        // Counts its likely estimate, as a Done in the app does.
         result.history.append(
           HistoryRecord(
             taskId: next.id, projectId: next.projectId, kind: .done,
-            at: reminder.completionDate ?? now, detail: "completed in Reminders"))
+            at: reminder.completionDate ?? now, minutes: next.estimateLikely ?? 0,
+            detail: "completed in Reminders"))
       } else if !reminder.isCompleted
         && (next.status == .done || (next.status == .dropped && advanced))
       {
         // A routine dropped as "skip this time" comes back with its next date.
         next.status = next.areaId == nil ? .inbox : .next
         result.reopened.append(next)
+        // A routine moving to its next date is not a reopen; un-completing it in Reminders is,
+        // and it cancels the done for stats.
+        if !advanced {
+          result.history.append(
+            HistoryRecord(
+              taskId: next.id, projectId: next.projectId, kind: .reopened, at: now,
+              detail: "reopened in Reminders"))
+        }
       } else if next.status == .inbox && next.areaId != nil
         && importAsNext.contains(reminder.listID)
       {
@@ -275,9 +285,13 @@ extension Store {
       for var record in result.imported {
         record.updatedAt = now
         try record.save(db)
+        try HistoryRecord(
+          taskId: record.id, projectId: record.projectId, kind: .captured, at: record.createdAt,
+          detail: "imported from Reminders"
+        ).insertWithFacts(db)
       }
       for entry in result.history where !skipped.contains(entry.taskId ?? UUID()) {
-        try entry.insert(db)
+        try entry.insertWithFacts(db)
       }
     }
   }

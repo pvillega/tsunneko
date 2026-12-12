@@ -100,6 +100,8 @@ public struct TaskService: Sendable {
       record.time = parse.time
       record.deadline = parse.deadline
       try store.save(record, at: now)
+      try store.record(
+        HistoryRecord(taskId: record.id, projectId: record.projectId, kind: .captured, at: now))
       created.append(record)
     }
     return created
@@ -111,6 +113,7 @@ public struct TaskService: Sendable {
   @discardableResult
   public func clarify(_ id: UUID, _ answer: Clarification, now: Date) throws -> TaskRecord {
     var record = try task(id)
+    let wasInbox = record.status == .inbox
     let project = try answer.projectID.flatMap { id in try store.projects().first { $0.id == id } }
     record.title = answer.title
     record.projectId = project?.id
@@ -138,6 +141,12 @@ public struct TaskService: Sendable {
     }
     try placeReminder(&record, title: record.title, notes: record.notes, now: now)
     try store.save(record, at: now)
+    if wasInbox {
+      try store.record(
+        HistoryRecord(
+          taskId: id, projectId: record.projectId, kind: .clarified, at: now,
+          detail: record.status.rawValue))
+    }
     switch answer.outcome {
     case .done: return try complete(id, now: now)
     case .drop: return try setStatus(id, .dropped, now: now)
@@ -235,6 +244,11 @@ public struct TaskService: Sendable {
   /// Only reminders already in the app's lists move (see `placeReminder`).
   @discardableResult
   public func setStatus(_ id: UUID, _ status: TaskItem.Status, now: Date) throws -> TaskRecord {
+    try setStatus(id, status, now: now, log: true)
+  }
+
+  /// `log: false` leaves the history row to the caller, as a merge does.
+  func setStatus(_ id: UUID, _ status: TaskItem.Status, now: Date, log: Bool) throws -> TaskRecord {
     var record = try task(id)
     let previous = record.status
     record.status = status
@@ -256,11 +270,16 @@ public struct TaskService: Sendable {
       break
     }
     try store.save(record, at: now)
+    guard log else { return record }
+    let closed: Set<TaskItem.Status> = [.done, .dropped]
+    let kind: HistoryRecord.Kind =
+      status == .dropped
+      ? .dropped
+      : closed.contains(previous) && !closed.contains(status) ? .reopened : .statusChanged
     try store.record(
       HistoryRecord(
-        taskId: id, projectId: record.projectId,
-        kind: status == .dropped ? .dropped : .statusChanged,
-        at: now, detail: "\(previous.rawValue) → \(status.rawValue)"))
+        taskId: id, projectId: record.projectId, kind: kind, at: now,
+        detail: "\(previous.rawValue) → \(status.rawValue)"))
     return record
   }
 
@@ -289,7 +308,7 @@ public struct TaskService: Sendable {
     }
     try store.save(keep, at: now)
     if duplicate.reminderID != nil {
-      try setStatus(duplicateID, .dropped, now: now)
+      try setStatus(duplicateID, .dropped, now: now, log: false)
     } else {
       try store.softDelete("task", id: duplicateID, at: now)
     }

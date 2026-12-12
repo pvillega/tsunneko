@@ -1,3 +1,4 @@
+import Foundation
 import GRDB
 
 /// SQLite schema. Rules from R2-Q11 so v2 sync stays cheap: UUID keys, soft deletes
@@ -142,6 +143,93 @@ enum Schema {
           SELECT id, name, areaId, 'thisYear', 'active', createdAt, updatedAt, deletedAt FROM mission
           """)
       try db.drop(table: "mission")
+    }
+    migrator.registerMigration("v6: stats") { db in
+      try db.alter(table: "history") { t in
+        t.add(column: "utcOffset", .integer)
+        t.add(column: "areaId", .blob)
+        t.add(column: "goalId", .blob)
+      }
+      try db.alter(table: "ritualLog") { t in t.add(column: "utcOffset", .integer) }
+      try db.alter(table: "goalCheckIn") { t in t.add(column: "utcOffset", .integer) }
+      // Derived cache: safe to delete, rebuilt from the log; never synced in v2.
+      try db.create(table: "statBucket") { t in
+        t.column("period", .text).notNull()
+        // Local date of the period's first day, such as 2026-12-07.
+        t.column("start", .text).notNull()
+        t.column("metric", .text).notNull()
+        t.column("groupKind", .text).notNull()
+        // Empty for the "all" group, so it can be part of the key.
+        t.column("groupId", .blob).notNull().defaults(to: Data())
+        // NULL means no data, which is not 0.
+        t.column("value", .double)
+        t.column("partial", .boolean).notNull()
+        t.primaryKey(["period", "start", "metric", "groupKind", "groupId"])
+      }
+      // Values that cannot be recomputed later, such as the inbox size; one per local day.
+      try db.create(table: "statSample") { t in
+        t.column("day", .text).notNull()
+        t.column("metric", .text).notNull()
+        t.column("value", .double).notNull()
+        t.column("takenAt", .datetime).notNull()
+        t.primaryKey(["day", "metric"])
+      }
+      try db.create(table: "statMeta") { t in
+        t.primaryKey("key", .text)
+        t.column("value", .text).notNull()
+      }
+      // Instants (or local days) whose periods need recomputing. Triggers fill it in the same
+      // transaction as the change, so no writer can forget; reading stats recomputes and clears it.
+      try db.create(table: "statDirty") { t in
+        t.column("at", .datetime)
+        t.column("day", .text)
+      }
+      let dirty: [(table: String, event: String, at: String)] = [
+        ("history", "INSERT", "NEW.at"), ("history", "DELETE", "OLD.at"),
+        ("ritualLog", "INSERT", "NEW.at"), ("goalCheckIn", "INSERT", "NEW.at"),
+        ("occurrenceMark", "INSERT", "NEW.occurrenceDate"),
+        ("occurrenceMark", "UPDATE", "NEW.occurrenceDate"),
+        ("occurrenceMark", "DELETE", "OLD.occurrenceDate"),
+        ("holiday", "INSERT", "NEW.day"), ("holiday", "UPDATE", "NEW.day"),
+        ("holiday", "DELETE", "OLD.day"),
+      ]
+      for (index, item) in dirty.enumerated() {
+        try db.execute(
+          sql: """
+            CREATE TRIGGER statDirty_\(item.table)_\(index) AFTER \(item.event) ON \(item.table)
+            BEGIN INSERT INTO statDirty (at) VALUES (\(item.at)); END
+            """)
+      }
+      try db.execute(
+        sql: """
+          CREATE TRIGGER statDirty_reopened AFTER INSERT ON history WHEN NEW.kind = 'reopened'
+          BEGIN
+            INSERT INTO statDirty (at) SELECT MAX(at) FROM history
+            WHERE taskId = NEW.taskId AND kind IN ('done', 'dropped') AND at <= NEW.at;
+          END;
+          CREATE TRIGGER statDirty_goal_insert AFTER INSERT ON goal WHEN NEW.closedAt IS NOT NULL
+          BEGIN INSERT INTO statDirty (at) VALUES (NEW.closedAt); END;
+          CREATE TRIGGER statDirty_goal_update AFTER UPDATE ON goal
+          BEGIN
+            INSERT INTO statDirty (at) SELECT OLD.closedAt WHERE OLD.closedAt IS NOT NULL;
+            INSERT INTO statDirty (at) SELECT NEW.closedAt WHERE NEW.closedAt IS NOT NULL;
+          END;
+          CREATE TRIGGER statDirty_sample AFTER INSERT ON statSample
+          BEGIN INSERT INTO statDirty (day) VALUES (NEW.day); END;
+          CREATE TRIGGER statDirty_sample_update AFTER UPDATE ON statSample
+          BEGIN INSERT INTO statDirty (day) VALUES (NEW.day); END;
+          """)
+      // Captures were never logged, but each task's creation time is one, so backfill them.
+      try db.execute(
+        sql: """
+          INSERT INTO history (id, taskId, projectId, kind, at, minutes, detail, areaId)
+          SELECT randomblob(16), id, projectId, 'captured', createdAt, 0, 'backfilled', areaId
+          FROM task WHERE deletedAt IS NULL
+          """)
+      // Events that only exist from now on start their data here.
+      try db.execute(
+        sql: "INSERT INTO statMeta (key, value) VALUES ('newEventsSince', ?)",
+        arguments: [Date()])
     }
     return migrator
   }

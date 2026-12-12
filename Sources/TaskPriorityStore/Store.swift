@@ -129,7 +129,7 @@ public final class Store: Sendable {
   // MARK: History
 
   public func record(_ entry: HistoryRecord) throws {
-    try writer.write { try entry.insert($0) }
+    try writer.write { try entry.insertWithFacts($0) }
   }
 
   public func history(since: Date) throws -> [HistoryRecord] {
@@ -244,8 +244,7 @@ public final class Store: Sendable {
     _ kind: Ritual.Kind, trigger: Date, outcome: RitualLogRecord.Outcome, at now: Date
   ) throws {
     try writer.write {
-      try RitualLogRecord(id: UUID(), kind: kind, trigger: trigger, outcome: outcome, at: now)
-        .insert($0)
+      try RitualLogRecord(kind: kind, trigger: trigger, outcome: outcome, at: now).insert($0)
     }
   }
 

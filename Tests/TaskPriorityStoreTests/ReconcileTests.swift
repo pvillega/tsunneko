@@ -88,8 +88,12 @@ import Testing
     #expect(r1.title == "Write Q4 report" && r1.notes == "draft")
     let r2 = try #require(try store.task(reminderID: "R2"))
     #expect(r2.status == .done && r2.areaId == home.id && r2.projectId == nil)
-    #expect(try store.history(since: .distantPast).map(\.at) == [completedAt])
+    let history = try store.history(since: .distantPast)
+    #expect(history.filter { $0.kind == .done }.map(\.at) == [completedAt])
     #expect(try store.task(reminderID: "R3")?.status == .next)  // un-completed in Reminders
+    // Un-completing in Reminders is a reopen, which cancels the done for stats.
+    let r3 = try #require(try store.task(reminderID: "R3"))
+    #expect(history.filter { $0.kind == .reopened }.map(\.taskId) == [r3.id])
   }
 
   @Test func missingReminderIsOrphanedNotDeletedAndRecovers() throws {

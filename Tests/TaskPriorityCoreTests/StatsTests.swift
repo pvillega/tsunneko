@@ -1,0 +1,144 @@
+import Foundation
+import Testing
+
+@testable import TaskPriorityCore
+
+private func day(_ text: String) -> LocalDay { LocalDay(iso: text)! }
+
+private func utc(_ text: String) -> Date { ISO8601DateFormatter().date(from: text)! }
+
+@Suite struct StatsPeriodTests {
+  @Test func weeksStartOnTheMacsFirstWeekday() {
+    let saturday = day("2026-12-12")
+    let monday = StatsCalendar(firstWeekday: 2, yearStart: .newYear)
+    let sunday = StatsCalendar(firstWeekday: 1, yearStart: .newYear)
+    #expect(
+      monday.period(.week, containing: saturday).range == day("2026-12-07")...day("2026-12-13"))
+    #expect(
+      sunday.period(.week, containing: saturday).range == day("2026-12-06")...day("2026-12-12"))
+    // Sunday is the last day of a Monday week and the first of a Sunday week.
+    let sundayDay = day("2026-12-13")
+    #expect(monday.period(.week, containing: sundayDay).start == day("2026-12-07"))
+    #expect(sunday.period(.week, containing: sundayDay).start == day("2026-12-13"))
+  }
+
+  @Test func yearsRunFromOneAnnualReviewToTheNext() {
+    let september = StatsCalendar(firstWeekday: 2, yearStart: MonthDay(month: 9, day: 1))
+    #expect(
+      september.period(.year, containing: day("2026-08-31")).range
+        == day("2025-09-01")...day("2026-08-31"))
+    #expect(
+      september.period(.year, containing: day("2026-09-01")).range
+        == day("2026-09-01")...day("2027-08-31"))
+    // A review on 29 February starts on the 28th in a common year.
+    let leap = StatsCalendar(firstWeekday: 2, yearStart: MonthDay(month: 2, day: 29))
+    #expect(
+      leap.period(.year, containing: day("2027-03-01")).range == day(
+        "2027-02-28")...day("2028-02-28"))
+    #expect(leap.period(.year, containing: day("2028-02-29")).start == day("2028-02-29"))
+    // Months stay calendar months whatever the review date.
+    #expect(
+      september.period(.month, containing: day("2028-02-10")).range
+        == day("2028-02-01")...day("2028-02-29"))
+  }
+
+  @Test func soFarComparesWithTheSamePointInThePreviousPeriod() {
+    let calendar = StatsCalendar(firstWeekday: 2, yearStart: MonthDay(month: 9, day: 1))
+    let year = calendar.period(.year, containing: day("2029-12-14"))
+    let soFar = calendar.comparison(for: year, today: day("2029-12-14"))
+    #expect(soFar.current == day("2029-09-01")...day("2029-12-14"))
+    #expect(soFar.previous == day("2028-09-01")...day("2028-12-14"))
+    // 31 March against February: the shorter month's last day.
+    let march = calendar.period(.month, containing: day("2027-03-31"))
+    #expect(
+      calendar.comparison(for: march, today: day("2027-03-31")).previous.upperBound
+        == day("2027-02-28"))
+    // A finished period compares with the whole previous one.
+    let week = calendar.period(.week, containing: day("2026-12-09"))
+    let finished = calendar.comparison(for: week, today: day("2026-12-20"))
+    #expect(finished.current == week.range)
+    #expect(finished.previous == day("2026-11-30")...day("2026-12-06"))
+  }
+
+  @Test func anEventStaysOnTheLocalDayItHappened() {
+    // 23:30 in Madrid (UTC+1) is 22:30 UTC.
+    let lateEvening = utc("2026-12-09T22:30:00Z")
+    let newYork = TimeZone(identifier: "America/New_York")!
+    #expect(LocalDay(lateEvening, utcOffset: 3600, timeZone: newYork) == day("2026-12-09"))
+    // Recorded with its offset it stays put after a trip; without one it follows the Mac.
+    #expect(LocalDay(lateEvening, utcOffset: 9 * 3600, timeZone: newYork) == day("2026-12-10"))
+    #expect(LocalDay(lateEvening, utcOffset: nil, timeZone: newYork) == day("2026-12-09"))
+    #expect(
+      LocalDay(utc("2026-12-10T04:30:00Z"), utcOffset: nil, timeZone: newYork) == day("2026-12-09"))
+  }
+}
+
+@Suite struct StatsEngineTests {
+  let task = (a: UUID(), b: UUID(), c: UUID())
+
+  func value(_ values: [StatValue], _ metric: String) -> Double? {
+    values.first { $0.metric == metric && $0.group == .all }?.value
+  }
+
+  @Test func picksAndPlansCountOnlyWhenDoneTheSameDay() {
+    let monday = day("2026-12-07")
+    let tuesday = day("2026-12-08")
+    let input = StatsInput(
+      events: [
+        StatEvent(.pickShown, day: monday, at: utc("2026-12-07T09:00:00Z"), taskID: task.a),
+        StatEvent(.pickShown, day: monday, at: utc("2026-12-07T10:00:00Z"), taskID: task.b),
+        StatEvent(.done, day: monday, at: utc("2026-12-07T11:00:00Z"), taskID: task.a),
+        // Done the next day: the pick was not finished on the day it was shown.
+        StatEvent(.done, day: tuesday, at: utc("2026-12-08T11:00:00Z"), taskID: task.b),
+        StatEvent(.planned, day: tuesday, at: utc("2026-12-08T08:00:00Z"), taskID: task.b),
+        StatEvent(.planned, day: tuesday, at: utc("2026-12-08T08:00:00Z"), taskID: task.c),
+      ], dataStart: [.log: monday, .newEvents: monday])
+    let week = StatsEngine.compute(input, range: monday...day("2026-12-13"))
+    #expect(value(week, "picks.shown") == 2)
+    #expect(value(week, "picks.finished") == 1)
+    #expect(value(week, "plan.planned") == 2)
+    #expect(value(week, "plan.kept") == 1)
+    #expect(value(week, "tasks.done") == 2)
+  }
+
+  @Test func newEventMetricsHaveNoDataBeforeTheyShipped() {
+    let shipped = day("2026-12-12")
+    let input = StatsInput(
+      events: [StatEvent(.done, day: day("2026-12-08"), at: utc("2026-12-08T10:00:00Z"))],
+      dataStart: [.log: day("2026-12-07"), .newEvents: shipped])
+    let before = StatsEngine.compute(input, range: day("2026-12-07")...day("2026-12-11"))
+    #expect(value(before, "tasks.done") == 1)
+    // Not recorded yet is no data, not 0.
+    #expect(value(before, "picks.shown") == nil)
+    #expect(value(before, "inbox.size.end") == nil)
+    let week = StatsEngine.compute(input, range: day("2026-12-07")...day("2026-12-13"))
+    let picks = week.first { $0.metric == "picks.shown" }!
+    #expect(picks.value == 0 && picks.partial)
+    #expect(week.first { $0.metric == "tasks.done" }!.partial == false)
+  }
+
+  @Test func mediansAndSamplesFollowTheirOwnRules() {
+    let monday = day("2026-12-07")
+    let done = { (created: String, at: String) in
+      StatEvent(.done, day: monday, at: utc(at), taskCreatedAt: utc(created))
+    }
+    let input = StatsInput(
+      events: [
+        done("2026-12-06T10:00:00Z", "2026-12-07T10:00:00Z"),  // 1 day
+        done("2026-12-04T10:00:00Z", "2026-12-07T10:00:00Z"),  // 3 days
+        done("2026-11-27T10:00:00Z", "2026-12-07T10:00:00Z"),  // 10 days
+        done("2026-12-07T04:00:00Z", "2026-12-07T10:00:00Z"),  // 0.25 days
+      ],
+      samples: [
+        StatSample(day: monday, metric: StatMetric.inboxSample, value: 0),
+        StatSample(day: day("2026-12-09"), metric: StatMetric.inboxSample, value: 4),
+        StatSample(day: day("2026-12-10"), metric: StatMetric.inboxSample, value: 2),
+      ], dataStart: [.log: monday, .samples: monday])
+    let week = StatsEngine.compute(input, range: monday...day("2026-12-13"))
+    // Middle two of 0.25, 1, 3, 10.
+    #expect(value(week, "time.toDone.median") == 2)
+    // The last sample in the period, not the largest or a sum; days without one don't count.
+    #expect(value(week, "inbox.size.end") == 2)
+    #expect(value(week, "inbox.zeroDays") == 1)
+  }
+}
