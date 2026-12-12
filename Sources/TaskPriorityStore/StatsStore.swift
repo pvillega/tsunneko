@@ -9,7 +9,7 @@ public struct StatsConfig: Sendable {
   public var timeZone: TimeZone
 
   /// Bump when a metric's computation changes, so the cache rebuilds on the next read.
-  public static let version = 2
+  public static let version = 3
 
   public init(calendar: StatsCalendar, timeZone: TimeZone) {
     self.calendar = calendar
@@ -427,7 +427,7 @@ extension Store {
       sql: """
         SELECT id, taskId, kind, detail FROM history
         WHERE taskId IS NOT NULL AND kind IN ('done', 'dropped', 'reopened', 'statusChanged')
-        ORDER BY at
+        ORDER BY at, rowid
         """)
     {
       let task: UUID = row["taskId"]
@@ -457,6 +457,10 @@ extension Store {
     let cancelled = try cancelled(db)
     // Before v6 a merge logged two drops for the duplicate at the same moment: the status change
     // and the merge. Only the merge counts.
+    // Reminders completions before v8 kept no estimate snapshot, so their 0 minutes is unknown.
+    let estimatesSince =
+      try Date.fetchOne(db, sql: "SELECT value FROM statMeta WHERE key = 'estimatesSince'")
+      ?? .distantPast
     let merges = Set(
       try Row.fetchAll(
         db,
@@ -471,7 +475,7 @@ extension Store {
       db,
       sql: """
         SELECT h.id, h.taskId, h.projectId, h.areaId, h.goalId, h.kind, h.at, h.utcOffset,
-          h.detail, t.createdAt AS taskCreatedAt
+          h.detail, h.minutes, h.estimateLikely, h.estimateWidth, h.feedback, t.createdAt AS taskCreatedAt
         FROM history h LEFT JOIN task t ON t.id = h.taskId
         WHERE h.at >= ? AND h.at < ?
         """, arguments: [from, to])
@@ -507,7 +511,11 @@ extension Store {
           kind, day: config.day(at, offset: row["utcOffset"]), at: at, taskID: row["taskId"],
           projectID: row["projectId"], areaID: row["areaId"], goalID: row["goalId"],
           tag: kind == .pickShown ? detail : nil,
-          taskCreatedAt: kind == .done || kind == .clarified ? row["taskCreatedAt"] : nil))
+          taskCreatedAt: kind == .done || kind == .clarified ? row["taskCreatedAt"] : nil,
+          estimateLikely: row["estimateLikely"], estimateWidth: row["estimateWidth"],
+          estimateUnknown: detail == "completed in Reminders" && row["minutes"] as Int == 0
+            && at < estimatesSince,
+          feedback: (row["feedback"] as String?).flatMap(EstimateFeedback.init(rawValue:))))
     }
     // Before v7 a ritual moved to another time could get a second expiry for a day already
     // settled; a day with a done or skip, or an earlier expiry, keeps only that.

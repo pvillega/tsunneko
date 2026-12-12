@@ -46,8 +46,8 @@ public struct IPCHandler: Sendable {
         return .now(try nowResult(try engineContext(now).nowView()))
       case .today:
         return .today(try todayResult(try engineContext(now).todayView()))
-      case .complete(let id):
-        let record = try service.complete(id, now: now)
+      case .complete(let id, let feedback):
+        let record = try service.complete(id, now: now, feedback: feedback)
         changed()
         return .task(try summary(record))
       case .snooze(let request):

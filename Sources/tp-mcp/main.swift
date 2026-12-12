@@ -52,7 +52,13 @@ let tools = [
   Tool(
     name: "complete",
     description: "Marks a task done (completes its reminder). It can be reopened with status.",
-    inputSchema: schema(["id": taskID], required: ["id"]),
+    inputSchema: schema(
+      [
+        "id": taskID,
+        "feedback": string(
+          "Only for estimated tasks: how long it took compared with the estimate. Omit unless the owner answered.",
+          values: EstimateFeedback.allCases.map(\.rawValue)),
+      ], required: ["id"]),
     annotations: .init(title: "Complete", destructiveHint: false)),
   Tool(
     name: "snooze",
@@ -160,7 +166,10 @@ let tools = [
 // MARK: Calls
 
 struct CaptureArgs: Decodable { var text: String }
-struct IDArgs: Decodable { var id: UUID }
+struct CompleteArgs: Decodable {
+  var id: UUID
+  var feedback: EstimateFeedback?
+}
 struct StatusArgs: Decodable {
   var id: UUID
   var status: String
@@ -176,7 +185,9 @@ func request(_ name: String, _ arguments: [String: Value]?) throws -> IPCRequest
   case "capture": return .capture(text: try decode(CaptureArgs.self, arguments).text)
   case "now": return .now
   case "today": return .today
-  case "complete": return .complete(id: try decode(IDArgs.self, arguments).id)
+  case "complete":
+    let args = try decode(CompleteArgs.self, arguments)
+    return .complete(id: args.id, feedback: args.feedback)
   case "snooze": return .snooze(try decode(SnoozeRequest.self, arguments))
   case "status":
     let args = try decode(StatusArgs.self, arguments)

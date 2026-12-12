@@ -80,6 +80,37 @@ private func utc(_ text: String) -> Date { ISO8601DateFormatter().date(from: tex
     values.first { $0.metric == metric && $0.group == .all }?.value
   }
 
+  @Test func estimateSharesUseOnlyAnswersInEachLikelyBand() {
+    let today = day("2026-12-07")
+    func done(_ likely: Int?, _ answer: EstimateFeedback? = nil, width: Int? = nil) -> StatEvent {
+      StatEvent(
+        .done, day: today, at: today.utcMidnight, estimateLikely: likely,
+        estimateWidth: width, feedback: answer)
+    }
+    func stats(_ events: [StatEvent]) -> [StatValue] {
+      StatsEngine.compute(
+        StatsInput(events: events, dataStart: [.log: today]), range: today...today)
+    }
+    let values = stats([
+      done(0, .shorter, width: 0), done(15, .longer, width: 15), done(16, .aboutRight),
+      done(60, .aboutRight), done(61, .longer), done(10), done(nil), done(nil),
+    ])
+    #expect(value(values, "estimates.missing") == 2)
+    #expect(value(values, "estimates.coverage") == 75)
+    #expect(value(values, "estimates.width.mean") == 7.5)
+    #expect(value(values, "estimates.upTo15.answered") == 2)
+    #expect(value(values, "estimates.upTo15.shorter") == 50)
+    #expect(value(values, "estimates.upTo15.aboutRight") == 0)
+    #expect(value(values, "estimates.upTo15.longer") == 50)
+    #expect(value(values, "estimates.from16To60.answered") == 2)
+    #expect(value(values, "estimates.from16To60.aboutRight") == 100)
+    #expect(value(values, "estimates.over60.longer") == 100)
+    #expect(value(stats([done(15)]), "estimates.upTo15.shorter") == nil)
+    #expect(value(stats([done(nil)]), "estimates.coverage") == 0)
+    #expect(value(stats([done(nil)]), "estimates.width.mean") == nil)
+    #expect(value(stats([]), "estimates.coverage") == nil)
+  }
+
   @Test func picksAndPlansCountOnlyWhenDoneTheSameDay() {
     let monday = day("2026-12-07")
     let tuesday = day("2026-12-08")

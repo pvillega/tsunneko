@@ -194,6 +194,22 @@ public struct StatsCalendar: Hashable, Sendable {
   }
 }
 
+public enum EstimateFeedback: String, Codable, CaseIterable, Sendable {
+  case shorter, aboutRight, longer
+}
+
+public enum EstimateBand: String, CaseIterable, Sendable {
+  case upTo15, from16To60, over60
+
+  public init(likely: Int) {
+    switch likely {
+    case ...15: self = .upTo15
+    case ...60: self = .from16To60
+    default: self = .over60
+    }
+  }
+}
+
 /// One event from the log, normalised for stats.
 public struct StatEvent: Hashable, Sendable {
   public enum Kind: String, Sendable, CaseIterable {
@@ -215,10 +231,17 @@ public struct StatEvent: Hashable, Sendable {
   public var tag: String?
   /// For done and clarified: when the task was captured.
   public var taskCreatedAt: Date?
+  public var estimateLikely: Int?
+  public var estimateWidth: Int?
+  /// Reminders can report zero minutes even when the task had an estimate.
+  public var estimateUnknown: Bool
+  public var feedback: EstimateFeedback?
 
   public init(
     _ kind: Kind, day: LocalDay, at: Date, taskID: UUID? = nil, projectID: UUID? = nil,
-    areaID: UUID? = nil, goalID: UUID? = nil, tag: String? = nil, taskCreatedAt: Date? = nil
+    areaID: UUID? = nil, goalID: UUID? = nil, tag: String? = nil, taskCreatedAt: Date? = nil,
+    estimateLikely: Int? = nil, estimateWidth: Int? = nil, estimateUnknown: Bool = false,
+    feedback: EstimateFeedback? = nil
   ) {
     self.kind = kind
     self.day = day
@@ -229,6 +252,10 @@ public struct StatEvent: Hashable, Sendable {
     self.goalID = goalID
     self.tag = tag
     self.taskCreatedAt = taskCreatedAt
+    self.estimateLikely = estimateLikely
+    self.estimateWidth = estimateWidth
+    self.estimateUnknown = estimateUnknown
+    self.feedback = feedback
   }
 }
 
@@ -272,7 +299,7 @@ public struct StatValue: Hashable, Sendable {
 /// A metric's stable id, unit and source. Ids are never renamed or reused: the CSV export and
 /// the MCP tool promise that (rules in the design document).
 public struct StatMetric: Hashable, Sendable {
-  public enum Unit: String, Sendable { case count, days, minutes }
+  public enum Unit: String, Sendable { case count, days, minutes, percent }
   /// Where its data comes from, which decides where its data starts.
   public enum Source: String, Sendable, CaseIterable {
     /// History, rituals, check-ins and goals since the first history row.
@@ -329,7 +356,15 @@ public struct StatMetric: Hashable, Sendable {
       StatMetric("calendar.commitmentMinutes", .minutes, .calendar),
       StatMetric("calendar.daysOff", .days),
       StatMetric("calendar.marked.done"), StatMetric("calendar.marked.skipped"),
+      StatMetric("estimates.missing"), StatMetric("estimates.coverage", .percent),
+      StatMetric("estimates.width.mean", .minutes),
     ]
+    for band in EstimateBand.allCases {
+      let prefix = "estimates.\(band.rawValue)"
+      metrics.append(StatMetric("\(prefix).answered"))
+      metrics += EstimateFeedback.allCases.map { StatMetric("\(prefix).\($0.rawValue)", .percent) }
+    }
+    metrics.append(StatMetric("estimates.unknown"))
     return metrics
   }()
 
@@ -490,6 +525,31 @@ public enum StatsEngine {
       input.daysOff.filter { range.contains($0.key) }.values.reduce(0, +))
     add("calendar.marked.done", count(.occurrenceDone))
     add("calendar.marked.skipped", count(.occurrenceSkipped))
+
+    func percent(_ part: Int, of total: Int) -> Double? {
+      total == 0 ? nil : 100 * Double(part) / Double(total)
+    }
+    let known = done.filter { !$0.estimateUnknown }
+    let estimated = known.filter { $0.estimateLikely != nil }
+    add("estimates.unknown", Double(done.count - known.count))
+    add("estimates.missing", Double(known.count - estimated.count))
+    add("estimates.coverage", percent(estimated.count, of: known.count))
+    let widths = estimated.compactMap(\.estimateWidth)
+    add(
+      "estimates.width.mean",
+      widths.isEmpty ? nil : widths.map(Double.init).reduce(0, +) / Double(widths.count))
+    for band in EstimateBand.allCases {
+      let prefix = "estimates.\(band.rawValue)"
+      let answers = estimated.compactMap { event in
+        event.estimateLikely.map(EstimateBand.init) == band ? event.feedback : nil
+      }
+      add("\(prefix).answered", Double(answers.count))
+      for answer in EstimateFeedback.allCases {
+        add(
+          "\(prefix).\(answer.rawValue)",
+          percent(answers.filter { $0 == answer }.count, of: answers.count))
+      }
+    }
     return values
   }
 

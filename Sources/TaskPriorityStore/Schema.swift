@@ -242,6 +242,25 @@ enum Schema {
             AND NOT EXISTS (SELECT 1 FROM history h WHERE h.taskId = t.id AND h.kind = 'captured')
           """)
     }
+    migrator.registerMigration("v8: estimate feedback") { db in
+      try db.alter(table: "history") { t in
+        t.add(column: "estimateLikely", .integer)
+        t.add(column: "estimateWidth", .integer)
+        t.add(column: "feedback", .text)
+      }
+      // Legacy minutes conflated missing estimates with zero. Only positive values are known.
+      try db.execute(
+        sql: "UPDATE history SET estimateLikely = minutes WHERE kind = 'done' AND minutes > 0")
+      // Reminders completions logged before this kept no snapshot: 0 minutes there is unknown.
+      try db.execute(
+        sql: "INSERT OR REPLACE INTO statMeta (key, value) VALUES ('estimatesSince', ?)",
+        arguments: [Date()])
+      try db.execute(
+        sql: """
+          CREATE TRIGGER statDirty_feedback AFTER UPDATE OF feedback ON history
+          BEGIN INSERT INTO statDirty (at) VALUES (NEW.at); END;
+          """)
+    }
     return migrator
   }
 

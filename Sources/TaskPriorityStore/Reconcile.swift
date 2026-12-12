@@ -125,8 +125,7 @@ extension Store {
         let copy = copies.remove(at: index)
         result.history.append(
           HistoryRecord(
-            taskId: next.id, projectId: next.projectId, kind: .done,
-            at: copy.completionDate ?? now, minutes: next.estimateLikely ?? 0,
+            done: next, at: copy.completionDate ?? now,
             detail: "completed in Reminders"))
       }
       // The list's role applies only when the reminder arrives in a list, so a project or status
@@ -153,8 +152,7 @@ extension Store {
         // Counts its likely estimate, as a Done in the app does.
         result.history.append(
           HistoryRecord(
-            taskId: next.id, projectId: next.projectId, kind: .done,
-            at: reminder.completionDate ?? now, minutes: next.estimateLikely ?? 0,
+            done: next, at: reminder.completionDate ?? now,
             detail: "completed in Reminders"))
       } else if !reminder.isCompleted
         && (next.status == .done || (next.status == .dropped && advanced))
