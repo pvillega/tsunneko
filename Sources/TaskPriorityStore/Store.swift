@@ -138,30 +138,42 @@ public final class Store: Sendable {
     }
   }
 
+  /// Done and drop rows a later reopen undid. Counts of work skip them, as stats do.
+  public func undoneHistoryIDs() throws -> Set<UUID> {
+    try writer.read { try Self.cancelled($0) }
+  }
+
   /// When each project was last worked on: a task done or worked from it.
   public func lastWorked() throws -> [UUID: Date] {
     try writer.read { db in
-      let rows = try Row.fetchAll(
+      let undone = try Self.cancelled(db)
+      var result: [UUID: Date] = [:]
+      for row in try Row.fetchAll(
         db,
         sql: """
-          SELECT projectId, MAX(at) AS last FROM history
-          WHERE projectId IS NOT NULL AND kind IN ('done', 'worked') GROUP BY projectId
+          SELECT id, projectId, at FROM history
+          WHERE projectId IS NOT NULL AND kind IN ('done', 'worked')
           """)
-      return Dictionary(
-        uniqueKeysWithValues: rows.map { ($0["projectId"] as UUID, $0["last"] as Date) })
+      where !undone.contains(row["id"]) {
+        let (project, at): (UUID, Date) = (row["projectId"], row["at"])
+        result[project] = max(result[project] ?? at, at)
+      }
+      return result
     }
   }
 
   public func minutesWorked(since: Date) throws -> [UUID: Int] {
     try writer.read { db in
-      let rows = try Row.fetchAll(
+      let undone = try Self.cancelled(db)
+      var result: [UUID: Int] = [:]
+      for row in try Row.fetchAll(
         db,
-        sql: """
-          SELECT projectId, SUM(minutes) AS total FROM history
-          WHERE projectId IS NOT NULL AND at >= ? GROUP BY projectId
-          """, arguments: [since])
-      return Dictionary(
-        uniqueKeysWithValues: rows.map { ($0["projectId"] as UUID, $0["total"] as Int) })
+        sql: "SELECT id, projectId, minutes FROM history WHERE projectId IS NOT NULL AND at >= ?",
+        arguments: [since])
+      where !undone.contains(row["id"]) {
+        result[row["projectId"], default: 0] += row["minutes"] as Int
+      }
+      return result
     }
   }
 

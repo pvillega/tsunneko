@@ -186,7 +186,8 @@ public struct StatsCalendar: Hashable, Sendable {
     -> (current: ClosedRange<LocalDay>, previous: ClosedRange<LocalDay>)
   {
     let previous = self.previous(period)
-    guard today < period.end else { return (period.range, previous.range) }
+    // The last day is still under way, so it is compared up to the same point too.
+    guard today <= period.end else { return (period.range, previous.range) }
     let current = period.start...max(period.start, today)
     let sameDay = current.upperBound.adding(period.kind.component, -1)
     return (current, previous.start...min(max(sameDay, previous.start), previous.end))
@@ -271,7 +272,7 @@ public struct StatValue: Hashable, Sendable {
 /// A metric's stable id, unit and source. Ids are never renamed or reused: the CSV export and
 /// the MCP tool promise that (rules in the design document).
 public struct StatMetric: Hashable, Sendable {
-  public enum Unit: String, Sendable { case count, days }
+  public enum Unit: String, Sendable { case count, days, minutes }
   /// Where its data comes from, which decides where its data starts.
   public enum Source: String, Sendable, CaseIterable {
     /// History, rituals, check-ins and goals since the first history row.
@@ -325,8 +326,8 @@ public struct StatMetric: Hashable, Sendable {
     metrics += GoalCheckIn.Rating.allCases.map { StatMetric("goals.checkIns.\($0.rawValue)") }
     metrics += [
       StatMetric("calendar.commitments", .count, .calendar),
-      StatMetric("calendar.commitmentMinutes", .count, .calendar),
-      StatMetric("calendar.daysOff"),
+      StatMetric("calendar.commitmentMinutes", .minutes, .calendar),
+      StatMetric("calendar.daysOff", .days),
       StatMetric("calendar.marked.done"), StatMetric("calendar.marked.skipped"),
     ]
     return metrics
@@ -505,9 +506,10 @@ public enum StatsEngine {
 }
 
 extension EngineContext {
-  /// A day's calendar load for stats: commitments that start that day and their minutes. It uses
-  /// the Now view's rule for what a commitment is, but counts occurrences already marked done or
-  /// skipped, which Now hides.
+  /// A day's calendar load for stats: commitments that start that day, and the minutes of every
+  /// commitment that overlaps it, so one running past midnight counts once but its time falls on
+  /// both days. It uses the Now view's rule for what a commitment is, but counts occurrences
+  /// already marked done or skipped, which Now hides.
   public func calendarLoad(_ events: [CalendarEvent], on day: LocalDay) -> (
     commitments: Int, minutes: Int
   ) {
@@ -515,8 +517,13 @@ extension EngineContext {
     context.marks = [:]
     let start = day.start(in: calendar)
     let end = day.adding(days: 1).start(in: calendar)
-    let load = events.filter { context.isCommitment($0) && $0.start >= start && $0.start < end }
-    let minutes = load.map { Int(min($0.end, end).timeIntervalSince($0.start) / 60) }.reduce(0, +)
-    return (load.count, minutes)
+    let overlapping = events.filter {
+      context.isCommitment($0) && $0.start < end && $0.end > start
+    }
+    let starting = overlapping.filter { $0.start >= start }.count
+    let minutes = overlapping.map {
+      Int(min($0.end, end).timeIntervalSince(max($0.start, start)) / 60)
+    }.reduce(0, +)
+    return (starting, minutes)
   }
 }

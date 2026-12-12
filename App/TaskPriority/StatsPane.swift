@@ -85,41 +85,29 @@ struct StatsPane: View {
       : String(localized: "So far: \(current) compared with \(previous).")
   }
 
-  /// At most three cards: done, then goals achieved (or neglected projects revisited), then a
-  /// large change in the plan or Now picks, and a new miss at the bottom.
   func highlights(_ report: StatsReport) -> [Highlight] {
-    var cards: [Highlight] = []
-    if let done = report.value("tasks.done"), done > 0 {
-      cards.append(Highlight(id: "done", metric: .count("tasks.done"), tint: .blue))
-    }
-    if let goals = report.value("goals.achieved"), goals > 0 {
-      cards.append(Highlight(id: "goals", metric: .count("goals.achieved"), tint: .purple))
-    } else if let back = report.value("projects.recovered"), back > 0 {
-      cards.append(Highlight(id: "recovered", metric: .count("projects.recovered"), tint: .purple))
-    }
-    let miss = ["deadlines.missed", "appointments.missed"].first { id in
-      (report.value(id) ?? 0) > 0 && (report.previousValue(id) ?? 0) == 0
-    }
-    if cards.count < (miss == nil ? 3 : 2) {
-      let changes = [
-        ("plan", "plan.kept", "plan.planned"), ("picks", "picks.finished", "picks.shown"),
-      ].compactMap { id, part, whole -> (Highlight, Double)? in
-        guard let now = Ratio(report, part, whole),
-          let before = Ratio(previous: report, part, whole),
-          now.whole >= 10, before.whole >= 10, abs(now.percent - before.percent) >= 10
-        else { return nil }
-        let up = now.percent > before.percent
-        return (
-          Highlight(id: id, metric: .ratio(part, whole), tint: up ? .teal : .orange),
-          abs(now.percent - before.percent)
-        )
+    report.highlights.map { card in
+      switch card {
+      case .done: Highlight(id: "done", metric: .count("tasks.done"), tint: .blue)
+      case .goalsAchieved: Highlight(id: "goals", metric: .count("goals.achieved"), tint: .purple)
+      case .projectsRecovered:
+        Highlight(id: "recovered", metric: .count("projects.recovered"), tint: .purple)
+      case .planKept, .picksFinished:
+        highlight(card, report)
+      case .deadlinesMissed:
+        Highlight(id: "deadlines.missed", metric: .count("deadlines.missed"), tint: .orange)
+      case .appointmentsMissed:
+        Highlight(id: "appointments.missed", metric: .count("appointments.missed"), tint: .orange)
       }
-      if let change = changes.max(by: { $0.1 < $1.1 }) { cards.append(change.0) }
     }
-    if let miss {
-      cards.append(Highlight(id: miss, metric: .count(miss), tint: .orange))
-    }
-    return cards
+  }
+
+  /// Teal when the share went up, orange when it went down.
+  func highlight(_ card: StatHighlight, _ report: StatsReport) -> Highlight {
+    let (id, part, whole) =
+      card == .planKept ? ("plan", "plan.kept", "plan.planned") : ("picks", "picks.finished", "picks.shown")
+    let up = (report.percent(part, whole) ?? 0) >= (report.percent(part, whole, previous: true) ?? 0)
+    return Highlight(id: id, metric: .ratio(part, whole), tint: up ? .teal : .orange)
   }
 }
 
@@ -268,7 +256,8 @@ struct HighlightCard: View {
   }
 }
 
-/// Every measure for the period, next to the same point in the previous period.
+/// Every measure for the period, next to the same point in the previous period: the same
+/// numbers the CSV and the MCP stats tool give, grouped as the Highlights are.
 struct StatsTable: View {
   let report: StatsReport
   let kind: StatPeriodKind
@@ -281,17 +270,46 @@ struct StatsTable: View {
         Text("Before").gridColumnAlignment(.trailing)
       }
       .font(.caption).foregroundStyle(.secondaryText).padding(.vertical, 8)
+      section("Tasks")
       row("Done", count("tasks.done"))
+      row("Dropped", count("tasks.dropped"))
+      row("Merged as duplicates", count("tasks.merged"), part: true)
+      row("Captured", count("tasks.captured"))
+      row("Clarified", count("tasks.clarified"))
+      row("Median days to done", days("time.toDone.median"))
+      row("Median days in the inbox", days("time.inInbox.median"))
+      section("Delays")
       row("Delayed", delayed)
       row("Snoozes", count("tasks.snoozed"), part: true)
       row("Missed appointments", count("appointments.missed"), part: true)
       row("Missed deadlines", count("deadlines.missed"), part: true)
+      section("Plans and picks")
       row("Plan kept", ratio("plan.kept", "plan.planned"))
       row("Now picks finished", ratio("picks.finished", "picks.shown"))
-      row("Goals achieved", count("goals.achieved"))
+      row("Projects left behind", count("projects.starved"))
       row("Neglected projects revisited", count("projects.recovered"))
+      row("Swaps", count("projects.swapped"))
+      section("Inbox")
       row("Inbox at period end", count("inbox.size.end"))
-      row("Median days to done", days("time.toDone.median"))
+      row("Days the inbox was empty", count("inbox.zeroDays"))
+      section("Goals")
+      row("Goals achieved", count("goals.achieved"))
+      row("Goals dropped", count("goals.dropped"))
+      row("Check-ins: On track", count("goals.checkIns.onTrack"))
+      row("Check-ins: Slow", count("goals.checkIns.slow"))
+      row("Check-ins: Stuck", count("goals.checkIns.stuck"))
+      section("Rituals")
+      ForEach(AppModel.ritualKinds, id: \.self) { kind in
+        row(LocalizedStringKey(AppModel.ritualTitles[kind]!), count("rituals.\(kind.rawValue).done"))
+        row("Skipped", count("rituals.\(kind.rawValue).skipped"), part: true)
+        row("Expired", count("rituals.\(kind.rawValue).expired"), part: true)
+      }
+      section("Calendar")
+      row("Commitments", count("calendar.commitments"))
+      row("Time in commitments", hours("calendar.commitmentMinutes"))
+      row("Days off", count("calendar.daysOff"))
+      row("Events marked done", count("calendar.marked.done"))
+      row("Events skipped", count("calendar.marked.skipped"))
     }
     .padding(.horizontal, 14).padding(.bottom, 6)
     .group()
@@ -306,19 +324,21 @@ struct StatsTable: View {
   func count(_ id: String) -> Pair { (format(report.value(id)), format(report.previousValue(id))) }
 
   func days(_ id: String) -> Pair {
-    let text = { (value: Double?) in value.map { String(localized: "\($0.formatted()) d") } ?? none
+    let text = { (value: Double?) in value.map { String(localized: "\($0.formatted()) d") } ?? none }
+    return (text(report.value(id)), text(report.previousValue(id)))
+  }
+
+  /// Calendar minutes as hours, such as \"12.5 h\".
+  func hours(_ id: String) -> Pair {
+    let text = { (value: Double?) in
+      value.map { String(localized: "\(($0 / 60).formatted(.number.precision(.fractionLength(0...1)))) h") }
+        ?? none
     }
     return (text(report.value(id)), text(report.previousValue(id)))
   }
 
-  var delayed: Pair {
-    let ids = ["tasks.snoozed", "appointments.missed", "deadlines.missed"]
-    let sum = { (values: [Double?]) -> String in
-      let known = values.compactMap { $0 }
-      return known.isEmpty ? none : known.reduce(0, +).formatted()
-    }
-    return (sum(ids.map(report.value)), sum(ids.map(report.previousValue)))
-  }
+  /// Only when every part has data; see `StatsReport.delayed`.
+  var delayed: Pair { (format(report.delayed), format(report.previousDelayed)) }
 
   func ratio(_ part: String, _ whole: String) -> Pair {
     (
@@ -327,9 +347,15 @@ struct StatsTable: View {
     )
   }
 
-  @ViewBuilder func row(_ title: LocalizedStringKey, _ values: Pair, part: Bool = false)
-    -> some View
-  {
+  @ViewBuilder func section(_ title: LocalizedStringKey) -> some View {
+    GridRow {
+      Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
+        .gridCellColumns(3)
+    }
+    .padding(.top, 14).padding(.bottom, 2)
+  }
+
+  @ViewBuilder func row(_ title: LocalizedStringKey, _ values: Pair, part: Bool = false) -> some View {
     Divider().gridCellUnsizedAxes(.horizontal).opacity(part ? 0 : 1)
     GridRow {
       Text(title).padding(.leading, part ? 14 : 0)

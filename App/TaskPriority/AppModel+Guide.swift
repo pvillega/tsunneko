@@ -196,7 +196,11 @@ extension AppModel {
     snapshot.oldestInboxItem = inbox.map(\.createdAt).min()
 
     let week = calendar.dateInterval(of: .weekOfYear, for: now)?.start ?? day
-    let allHistory = (try? store.history(since: .distantPast)) ?? []
+    // A done that a reopen undid does not count, as in stats.
+    let undone = (try? store.undoneHistoryIDs()) ?? []
+    let allHistory = ((try? store.history(since: .distantPast)) ?? []).filter {
+      !undone.contains($0.id)
+    }
     let history = allHistory.filter { $0.at >= min(week, day) }
     snapshot.stats = GuideStats(
       doneAt: allHistory.filter { $0.kind == .done }.map(\.at), workDays: settings.workDays,

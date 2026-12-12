@@ -231,6 +231,17 @@ enum Schema {
         sql: "INSERT INTO statMeta (key, value) VALUES ('newEventsSince', ?)",
         arguments: [Date()])
     }
+    migrator.registerMigration("v7: stats fixes") { db in
+      // v6 backfilled captures only for tasks not soft-deleted; merged inbox duplicates are, and
+      // were still captured.
+      try db.execute(
+        sql: """
+          INSERT INTO history (id, taskId, projectId, kind, at, minutes, detail, areaId)
+          SELECT randomblob(16), id, projectId, 'captured', createdAt, 0, 'backfilled', areaId
+          FROM task t WHERE deletedAt IS NOT NULL
+            AND NOT EXISTS (SELECT 1 FROM history h WHERE h.taskId = t.id AND h.kind = 'captured')
+          """)
+    }
     return migrator
   }
 

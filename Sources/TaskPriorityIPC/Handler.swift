@@ -109,7 +109,7 @@ public struct IPCHandler: Sendable {
   private func stats(_ request: StatsRequest, now: Date) throws -> StatsSummary {
     guard request.period != .day else { throw StatsRequestError.period }
     let report = try service.store.statsReport(
-      request.period, offset: min(0, request.offset ?? 0), config: statsConfig(), now: now)
+      request.period, offset: request.offset ?? 0, config: statsConfig(), now: now)
     return StatsSummary(
       period: report.period.kind, start: report.period.start.iso, end: report.period.end.iso,
       countedThrough: report.current.upperBound.iso,

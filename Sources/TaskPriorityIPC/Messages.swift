@@ -39,6 +39,15 @@ public struct StatsSummary: Codable, Sendable, Equatable {
     public var value: Double?
     /// The same point in the previous period; nil when that window has no full data.
     public var previous: Double?
+
+    /// Writes no data as an explicit null, as the MCP tool description promises.
+    public func encode(to encoder: any Encoder) throws {
+      var container = encoder.container(keyedBy: CodingKeys.self)
+      try container.encode(id, forKey: .id)
+      try container.encode(unit, forKey: .unit)
+      try container.encode(value, forKey: .value)
+      try container.encode(previous, forKey: .previous)
+    }
   }
 
   public var period: StatPeriodKind

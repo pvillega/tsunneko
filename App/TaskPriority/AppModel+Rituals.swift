@@ -106,8 +106,9 @@ extension AppModel {
   func doneToday(at now: Date) -> [TaskRecord] {
     _ = revision
     let start = Calendar.current.startOfDay(for: now)
-    let ids = ((try? store.history(since: start)) ?? []).filter { $0.kind == .done }
-      .compactMap(\.taskId)
+    let undone = (try? store.undoneHistoryIDs()) ?? []
+    let ids = ((try? store.history(since: start)) ?? [])
+      .filter { $0.kind == .done && !undone.contains($0.id) }.compactMap(\.taskId)
     return ids.compactMap { record($0) }
   }
 

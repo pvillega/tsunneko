@@ -208,10 +208,16 @@ public struct TaskService: Sendable {
   // MARK: Engage (flow 3)
 
   /// Completes the task in Reminders and records the work (C19). Minutes worked use the likely
-  /// estimate, since the app does not time tasks.
+  /// estimate, since the app does not time tasks. A task already done is left alone, so a second
+  /// Done (a double click, or the UI and MCP at once) is not counted twice; a routine is back to
+  /// next once Reminders moves it to its next date, so each occurrence still counts.
   @discardableResult
   public func complete(_ id: UUID, now: Date) throws -> TaskRecord {
     var record = try task(id)
+    guard record.status != .done else { return record }
+    if let deadline = record.deadline, deadline < now {
+      try store.recordDeadlineMissed(task: id, project: record.projectId, deadline: deadline)
+    }
     if let reminderID = record.reminderID { try reminders.setCompleted(id: reminderID, true) }
     record.status = .done
     record.snoozedUntil = nil
@@ -251,6 +257,8 @@ public struct TaskService: Sendable {
   func setStatus(_ id: UUID, _ status: TaskItem.Status, now: Date, log: Bool) throws -> TaskRecord {
     var record = try task(id)
     let previous = record.status
+    // Closing a closed task again changes nothing and logs no second done or drop.
+    if previous == status && (status == .done || status == .dropped) { return record }
     record.status = status
     switch status {
     case .waiting, .someday:

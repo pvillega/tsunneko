@@ -134,8 +134,12 @@ final class AppModel {
         ? nil : settings.commitmentCalendarIDs)
   }
 
-  /// Call after any local change so views recompute.
-  func changed() { revision += 1 }
+  /// Call after any local change so views recompute. It also brings the stored stats up to
+  /// date, so the periods a change touched are recomputed when it happens, not when read.
+  func changed() {
+    try? store.refreshStats(statsConfig, now: Date())
+    revision += 1
+  }
 
   func syncNow() {
     let sync = sync
@@ -155,7 +159,7 @@ final class AppModel {
       "\(report.reminders) reminders; \(r.imported.count) imported, \(r.completed.count) completed, \(r.orphaned.count) orphaned"
     lastError = nil
     recordStats(at: report.at)
-    revision += 1
+    changed()
     refreshTravel()
     checkUnusedListsIfDue(now: report.at)
   }

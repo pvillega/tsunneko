@@ -31,7 +31,10 @@ extension AppModel {
     let rituals = settings.rituals
     try? store.recordStatsTick(
       context: context, rituals: rituals, inboxCount: inbox.count, config: config)
-    try? store.recordPickShown(context.nowView().decision, at: now, config: config)
+    // The menu-bar title shows the pick only when that setting is on (it is by default).
+    if UserDefaults.app.object(forKey: MenuBarTitle.enabledKey) as? Bool ?? true {
+      try? store.recordPickShown(context.nowView().decision, at: now, config: config)
+    }
     recordCalendarDays(context: context, now: now)
   }
 
@@ -46,20 +49,32 @@ extension AppModel {
     try? store.recordPlan(order, at: Date(), config: statsConfig)
   }
 
-  /// Days that ended since the last sample, read once from Calendar, at most 60 a time.
+  /// Days that ended since the last sample, read once from Calendar: the oldest 60 outstanding
+  /// per sync, so a long gap catches up over a few syncs instead of skipping days. Stops at the
+  /// first failed write, to retry that day next time.
   private func recordCalendarDays(context: EngineContext, now: Date) {
     let calendar = Calendar.current
     let today = LocalDay(now, calendar: calendar)
-    let sampled = try? store.calendarSampledThrough()
-    let logStart = try? store.statsLogStart(statsConfig)
+    let sampled: LocalDay?
+    let logStart: LocalDay?
+    do {
+      sampled = try store.calendarSampledThrough()
+      logStart = try store.statsLogStart(statsConfig)
+    } catch {
+      return
+    }
     guard let first = sampled.map({ $0.adding(days: 1) }) ?? logStart else { return }
-    var day = max(first, today.adding(days: -60))
-    while day < today {
+    var day = first
+    while day < today && day < first.adding(days: 60) {
       let interval = DateInterval(
         start: day.start(in: calendar), end: day.adding(days: 1).start(in: calendar))
       let load = context.calendarLoad(bridge.events(in: interval), on: day)
-      try? store.recordCalendarDay(
-        day, commitments: load.commitments, minutes: load.minutes, at: now)
+      do {
+        try store.recordCalendarDay(
+          day, commitments: load.commitments, minutes: load.minutes, at: now)
+      } catch {
+        return
+      }
       day = day.adding(days: 1)
     }
   }

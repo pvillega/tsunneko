@@ -297,17 +297,22 @@ extension HelpTopic {
       ),
       .heading("Highlights"),
       .bullets([
-        "Up to three cards, what you finished first: **Done**, then **Goals achieved** (or **Neglected projects** you returned to), then a change of 10 points or more in **Daily plan** or **Now picks** when both periods had at least 10 tasks, and **Missed deadlines** or **Missed appointments** at the bottom, only when the period before had none.",
-        "While a period is under way, it is compared with the same point in the period before: this week so far against last week up to the same day, this year so far against the same date last year. A finished period is compared with the whole period before.",
+        "Up to three cards, what you finished first: **Done**, then **Goals achieved** (or **Neglected projects** you returned to), then a change of 10 points or more in **Daily plan** or **Now picks** when both periods had at least 10 tasks, and **Missed deadlines** or **Missed appointments** at the bottom, when the period before had none or has no data.",
+        "While a period is under way, today included, it is compared with the same point in the period before: this week so far against last week up to the same day, this year so far against the same date last year. A finished period is compared with the whole period before.",
         "When the period before has no data, the page says so instead of comparing.",
       ]),
       .heading("All stats"),
+      .text(
+        "Every number the CSV export and the MCP **stats** tool give, with this period next to the one before, in seven groups:"
+      ),
       .bullets([
-        "**Done**: tasks completed, in Tsunneko or in Reminders. A task marked done and then reopened doesn't count.",
-        "**Delayed**: **Snoozes**, **Missed appointments** (an appointment reminder still open after its day) and **Missed deadlines** (a real deadline that passed with the task open). It counts events, so a task snoozed twice counts twice.",
-        "**Plan kept**: the share of the tasks in the day's plan, saved when you finish Daily planning, that were done that day.",
-        "**Now picks finished**: the share of the tasks Now showed you that you finished the same day.",
-        "**Goals achieved**, **Neglected projects revisited** (projects that stopped being left behind), **Inbox at period end** (the inbox size the last time the app ran in the period) and **Median days to done** (from capture to Done).",
+        "**Tasks**: **Done** (completed in Tsunneko or in Reminders; a task marked done and then reopened doesn't count, and marking it Done twice counts once), **Dropped**, **Merged as duplicates**, **Captured**, **Clarified**, **Median days to done** (from capture to Done) and **Median days in the inbox**.",
+        "**Delays**: **Delayed** adds up **Snoozes**, **Missed appointments** (an appointment reminder still open after its time) and **Missed deadlines** (a real deadline that passed with the task open, also when you finish it late before the app next syncs). It counts events, so a task snoozed twice counts twice, and shows “No data” unless all three have data.",
+        "**Plans and picks**: **Plan kept** (the share of the tasks in the day's plan, saved when you finish Daily planning, that were done that day), **Now picks finished** (the share of the tasks Now showed you that you finished the same day), **Projects left behind**, **Neglected projects revisited** and **Swaps**.",
+        "**Inbox**: **Inbox at period end** (the inbox size the last time the app ran in the period) and **Days the inbox was empty**.",
+        "**Goals**: **Goals achieved**, **Goals dropped** and the **Check-ins** answered On track, Slow and Stuck.",
+        "**Rituals**: for each ritual, the times you did it, **Skipped** and **Expired** (the banner ran out with nothing done). Each ritual has at most one outcome a day.",
+        "**Calendar**: **Commitments** starting in the period, **Time in commitments** in hours, **Days off**, **Events marked done** and **Events skipped**.",
         "“No data” means nothing was recorded, which is not the same as 0: for example days the Mac was off, or measures added after that period.",
       ]),
       .text(

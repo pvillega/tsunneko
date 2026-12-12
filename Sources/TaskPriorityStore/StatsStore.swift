@@ -9,7 +9,7 @@ public struct StatsConfig: Sendable {
   public var timeZone: TimeZone
 
   /// Bump when a metric's computation changes, so the cache rebuilds on the next read.
-  public static let version = 1
+  public static let version = 2
 
   public init(calendar: StatsCalendar, timeZone: TimeZone) {
     self.calendar = calendar
@@ -46,22 +46,92 @@ public struct StatsReport: Sendable {
 
   public func value(_ metric: String) -> Double? { values[metric] ?? nil }
   public func previousValue(_ metric: String) -> Double? { previousValues[metric] ?? nil }
+
+  /// The parts of \"Delayed\". Its total exists only when every part has data, so a window where
+  /// some parts were not recorded yet is \"no data\" instead of a smaller sum.
+  public static let delayedParts = ["tasks.snoozed", "appointments.missed", "deadlines.missed"]
+
+  public var delayed: Double? { Self.sum(Self.delayedParts.map(value)) }
+  public var previousDelayed: Double? { Self.sum(Self.delayedParts.map(previousValue)) }
+
+  static func sum(_ values: [Double?]) -> Double? {
+    values.contains { $0 == nil } ? nil : values.compactMap { $0 }.reduce(0, +)
+  }
+
+  /// A share such as plan kept, from its two parts; nil without data or with nothing planned.
+  public func percent(_ part: String, _ whole: String, previous: Bool = false) -> Double? {
+    let get = previous ? previousValue : value
+    guard let p = get(part), let w = get(whole), w > 0 else { return nil }
+    return (p / w * 100).rounded()
+  }
+
+  /// What Highlights shows, most important first, at most three: done; goals achieved, or else
+  /// neglected projects revisited; a change of 10 points or more in plan kept or Now picks when
+  /// both windows have at least 10 tasks; and a miss when the previous window had none or, as
+  /// the agreed layout does, when there is nothing to compare with.
+  public var highlights: [StatHighlight] {
+    var cards: [StatHighlight] = []
+    if (value("tasks.done") ?? 0) > 0 { cards.append(.done) }
+    if (value("goals.achieved") ?? 0) > 0 {
+      cards.append(.goalsAchieved)
+    } else if (value("projects.recovered") ?? 0) > 0 {
+      cards.append(.projectsRecovered)
+    }
+    let miss: StatHighlight? = [
+      (StatHighlight.deadlinesMissed, "deadlines.missed"),
+      (.appointmentsMissed, "appointments.missed"),
+    ].first { _, id in
+      guard (value(id) ?? 0) > 0 else { return false }
+      return previousValue(id).map { $0 == 0 } ?? true
+    }?.0
+    if cards.count < (miss == nil ? 3 : 2) {
+      let changes: [(StatHighlight, Double)] = [
+        (.planKept, "plan.kept", "plan.planned"), (.picksFinished, "picks.finished", "picks.shown"),
+      ].compactMap { card, part, whole in
+        guard let now = percent(part, whole), let before = percent(part, whole, previous: true),
+          (value(whole) ?? 0) >= 10, (previousValue(whole) ?? 0) >= 10,
+          abs(now - before) >= 10
+        else { return nil }
+        return (card, abs(now - before))
+      }
+      if let change = changes.max(by: { $0.1 < $1.1 }) { cards.append(change.0) }
+    }
+    if let miss { cards.append(miss) }
+    return cards
+  }
+}
+
+public enum StatHighlight: String, Sendable, CaseIterable {
+  case done, goalsAchieved, projectsRecovered, planKept, picksFinished
+  case deadlinesMissed, appointmentsMissed
 }
 
 // MARK: Reading
 
+public struct StatsOffsetError: Error, CustomStringConvertible {
+  public var description: String {
+    "Offset must be between \(Store.statsOffsets.lowerBound) and 0: 0 is the current period, -1 the one before."
+  }
+}
+
 extension Store {
-  /// Brings the cache up to date. Rebuilds everything when the stats version, the first weekday
-  /// or the Annual Review date changed; otherwise recomputes the periods around changed rows and
-  /// adds the days up to today. Call before reading buckets.
+  /// Brings the cache up to date. Rebuilds everything when the stats version, the first weekday,
+  /// the Annual Review date or where a source's data starts changed (a late, backdated event can
+  /// move it earlier); otherwise recomputes the periods around changed rows and adds the days up
+  /// to today. Periods are computed through today only, never into the future.
   public func refreshStats(_ config: StatsConfig, now: Date) throws {
     try writer.write { db in
       let today = config.day(now)
-      let rebuild = try Self.meta(db, "fingerprint") != config.fingerprint
+      let starts = try Self.dataStart(db, config)
+      let startsKey = starts.sorted { $0.key.rawValue < $1.key.rawValue }
+        .map { "\($0.key.rawValue):\($0.value.iso)" }.joined(separator: " ")
+      let rebuild =
+        try Self.meta(db, "fingerprint") != config.fingerprint
+        || Self.meta(db, "dataStarts") != startsKey
       var days = Set<LocalDay>()
       if rebuild {
         try db.execute(sql: "DELETE FROM statBucket")
-        if let start = try Self.dataStart(db, config).values.min() {
+        if let start = starts.values.min() {
           days = Set(
             (start.ordinal...max(start.ordinal, today.ordinal)).map(LocalDay.init(ordinal:)))
         }
@@ -83,8 +153,12 @@ extension Store {
         }
       }
       try db.execute(sql: "DELETE FROM statDirty")
-      try Self.recompute(db, config, days: days)
+      if let start = starts.values.min() {
+        try Self.recompute(
+          db, config, days: days.filter { $0 >= start && $0 <= today }, today: today)
+      }
       try Self.setMeta(db, "fingerprint", config.fingerprint)
+      try Self.setMeta(db, "dataStarts", startsKey)
       try Self.setMeta(db, "builtThrough", today.iso)
     }
   }
@@ -112,13 +186,17 @@ extension Store {
 
   /// The period of `kind` that is `offset` periods from the current one (0 now, -1 the one
   /// before), with its comparison. Refreshes the cache first.
+  /// How far back a report may go: ten years of weeks.
+  public static let statsOffsets = -520...0
+
   public func statsReport(
     _ kind: StatPeriodKind, offset: Int = 0, config: StatsConfig, now: Date
   ) throws -> StatsReport {
+    guard Self.statsOffsets.contains(offset) else { throw StatsOffsetError() }
     try refreshStats(config, now: now)
     let today = config.day(now)
     var period = config.calendar.period(kind, containing: today)
-    for _ in 0..<max(0, -offset) { period = config.calendar.previous(period) }
+    for _ in 0..<(-offset) { period = config.calendar.previous(period) }
     let windows = config.calendar.comparison(for: period, today: today)
     let values = try statValues(period).filter { $0.group == .all }
     let previous = try statValues(range: windows.previous, config: config).filter {
@@ -195,7 +273,8 @@ extension Store {
   }
 
   static func csvField(_ text: String) -> String {
-    guard text.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" }) else {
+    // Scalars, not Characters: Swift reads \r\n as one Character, equal to neither.
+    guard text.unicodeScalars.contains(where: { ",\"\n\r".unicodeScalars.contains($0) }) else {
       return text
     }
     return "\"" + text.replacingOccurrences(of: "\"", with: "\"\"") + "\""
@@ -221,7 +300,9 @@ extension Store {
   }
 
   /// Recomputes every period that contains one of `days`, from one load of the log.
-  static func recompute(_ db: Database, _ config: StatsConfig, days: Set<LocalDay>) throws {
+  static func recompute(
+    _ db: Database, _ config: StatsConfig, days: Set<LocalDay>, today: LocalDay
+  ) throws {
     guard !days.isEmpty else { return }
     var periods = Set<StatPeriod>()
     for day in days {
@@ -229,13 +310,14 @@ extension Store {
         periods.insert(config.calendar.period(kind, containing: day))
       }
     }
-    let range = periods.map(\.start).min()!...periods.map(\.end).max()!
+    let range = periods.map(\.start).min()!...today
     let input = try input(db, config, range: range)
     for period in periods {
       try db.execute(
         sql: "DELETE FROM statBucket WHERE period = ? AND start = ?",
         arguments: [period.kind.rawValue, period.start.iso])
-      for value in StatsEngine.compute(input, range: period.range) {
+      // The current period counts through today: no future holidays or days.
+      for value in StatsEngine.compute(input, range: period.start...min(period.end, today)) {
         try db.execute(
           sql: """
             INSERT INTO statBucket (period, start, metric, groupKind, groupId, value, partial)
@@ -255,14 +337,29 @@ extension Store {
     LocalDay]
   {
     var result: [StatMetric.Source: LocalDay] = [:]
-    if let row = try Row.fetchOne(
-      db, sql: "SELECT at, utcOffset FROM history ORDER BY at LIMIT 1")
-    {
-      result[.log] = config.day(row["at"], offset: row["utcOffset"])
+    // The log is every table events come from, not only history: a ritual or a check-in can come
+    // first. Calendar marks count from the occurrences already past.
+    var firsts: [LocalDay] = []
+    for (sql, offset) in [
+      ("SELECT at, utcOffset FROM history ORDER BY at LIMIT 1", true),
+      ("SELECT at, utcOffset FROM ritualLog ORDER BY at LIMIT 1", true),
+      ("SELECT at, utcOffset FROM goalCheckIn ORDER BY at LIMIT 1", true),
+      (
+        "SELECT closedAt AS at FROM goal WHERE closedAt IS NOT NULL AND deletedAt IS NULL ORDER BY closedAt LIMIT 1",
+        false
+      ),
+      ("SELECT updatedAt AS at FROM occurrenceMark ORDER BY updatedAt LIMIT 1", false),
+    ] {
+      if let row = try Row.fetchOne(db, sql: sql) {
+        firsts.append(config.day(row["at"], offset: offset ? row["utcOffset"] : nil))
+      }
+    }
+    if let first = firsts.min() {
+      result[.log] = first
       if let since = try Date.fetchOne(
         db, sql: "SELECT value FROM statMeta WHERE key = 'newEventsSince'")
       {
-        result[.newEvents] = max(config.day(since), result[.log]!)
+        result[.newEvents] = max(config.day(since), first)
       }
     }
     for (source, metric) in [
@@ -286,12 +383,19 @@ extension Store {
     for row in try Row.fetchAll(
       db,
       sql: """
-        SELECT id, taskId, kind FROM history
-        WHERE taskId IS NOT NULL AND kind IN ('done', 'dropped', 'reopened') ORDER BY at
+        SELECT id, taskId, kind, detail FROM history
+        WHERE taskId IS NOT NULL AND kind IN ('done', 'dropped', 'reopened', 'statusChanged')
+        ORDER BY at
         """)
     {
       let task: UUID = row["taskId"]
-      if row["kind"] as String == "reopened" {
+      let kind: String = row["kind"]
+      if kind == "statusChanged" {
+        // Before v6 a reopen was logged as a status change out of done or dropped.
+        let detail = (row["detail"] as String?) ?? ""
+        let reopen = ["done → ", "dropped → "].contains { detail.hasPrefix($0) }
+        if reopen, let last = open[task]?.popLast() { cancelled.insert(last) }
+      } else if kind == "reopened" {
         if let last = open[task]?.popLast() { cancelled.insert(last) }
       } else {
         open[task, default: []].append(row["id"])
@@ -309,6 +413,15 @@ extension Store {
     let from = config.start(of: range.lowerBound).addingTimeInterval(-36 * 3600)
     let to = config.start(of: range.upperBound.adding(days: 1)).addingTimeInterval(36 * 3600)
     let cancelled = try cancelled(db)
+    // Before v6 a merge logged two drops for the duplicate at the same moment: the status change
+    // and the merge. Only the merge counts.
+    let merges = Set(
+      try Row.fetchAll(
+        db,
+        sql: "SELECT taskId, at FROM history WHERE kind = 'dropped' AND detail LIKE 'merged into %'"
+      ).map {
+        "\((($0["taskId"] as UUID?)?.uuidString) ?? "")@\(($0["at"] as Date).timeIntervalSince1970)"
+      })
     var events: [StatEvent] = []
     func add(_ event: StatEvent) { if range.contains(event.day) { events.append(event) } }
 
@@ -341,6 +454,12 @@ extension Store {
       }
       if kind == .done || kind == .dropped, cancelled.contains(row["id"]) { continue }
       let at: Date = row["at"]
+      if kind == .dropped,
+        merges.contains(
+          "\(((row["taskId"] as UUID?)?.uuidString) ?? "")@\(at.timeIntervalSince1970)")
+      {
+        continue
+      }
       add(
         StatEvent(
           kind, day: config.day(at, offset: row["utcOffset"]), at: at, taskID: row["taskId"],
@@ -348,11 +467,22 @@ extension Store {
           tag: kind == .pickShown ? detail : nil,
           taskCreatedAt: kind == .done || kind == .clarified ? row["taskCreatedAt"] : nil))
     }
+    // Before v7 a ritual moved to another time could get a second expiry for a day already
+    // settled; a day with a done or skip, or an earlier expiry, keeps only that.
+    var ritualDays = Set<String>()
     for row in try Row.fetchAll(
-      db, sql: "SELECT kind, outcome, at, utcOffset FROM ritualLog WHERE at >= ? AND at < ?",
+      db,
+      sql: """
+        SELECT kind, outcome, trigger, at, utcOffset FROM ritualLog WHERE at >= ? AND at < ?
+        ORDER BY outcome = 'expired', at
+        """,
       arguments: [from, to])
     {
       let at: Date = row["at"]
+      let trigger: Date = row["trigger"]
+      let key = "\(row["kind"] as String) \(config.day(trigger, offset: row["utcOffset"]).iso)"
+      if row["outcome"] as String == "expired" && ritualDays.contains(key) { continue }
+      ritualDays.insert(key)
       let kind: StatEvent.Kind =
         switch RitualLogRecord.Outcome(rawValue: row["outcome"]) {
         case .done: .ritualDone
@@ -436,33 +566,15 @@ extension Store {
     let view = context.nowView()
     let starving = Set(context.starvingProjects.map(\.id))
     try writer.write { db in
-      func logged(_ kind: HistoryRecord.Kind, task: UUID, detail: String) throws -> Bool {
-        try Bool.fetchOne(
-          db,
-          sql: "SELECT EXISTS (SELECT 1 FROM history WHERE kind = ? AND taskId = ? AND detail = ?)",
-          arguments: [kind.rawValue, task, detail]) ?? false
-      }
-      let stamp = ISO8601DateFormatter()
       for task in view.missed {
         guard let time = task.time else { continue }
-        let detail = stamp.string(from: time)
-        if try !logged(.appointmentMissed, task: task.id, detail: detail) {
-          try HistoryRecord(
-            taskId: task.id, projectId: task.projectID, kind: .appointmentMissed, at: time,
-            detail: detail
-          ).insertWithFacts(db)
-        }
+        try Self.logMissed(db, .appointmentMissed, task: task.id, project: task.projectID, at: time)
       }
       let open: Set<TaskItem.Status> = [.inbox, .next, .waiting]
       for task in context.tasks where open.contains(task.status) {
         guard let deadline = task.deadline, deadline < now else { continue }
-        let detail = stamp.string(from: deadline)
-        if try !logged(.deadlineMissed, task: task.id, detail: detail) {
-          try HistoryRecord(
-            taskId: task.id, projectId: task.projectID, kind: .deadlineMissed, at: deadline,
-            detail: detail
-          ).insertWithFacts(db)
-        }
+        try Self.logMissed(
+          db, .deadlineMissed, task: task.id, project: task.projectID, at: deadline)
       }
 
       // Starving starts and stops, against the last state the log recorded for each project.
@@ -492,38 +604,71 @@ extension Store {
           .insertWithFacts(db)
       }
 
-      // Rituals whose banner expired with nothing done, since stats shipped.
+      // Rituals whose banner expired with nothing done, since stats shipped. Only expiries that
+      // passed since the last tick are new; a ritual moved to another time would otherwise find
+      // past triggers at the new time and log a second expiry for days already settled.
       let since =
         try Date.fetchOne(db, sql: "SELECT value FROM statMeta WHERE key = 'newEventsSince'") ?? now
+      let checked =
+        try Date.fetchOne(db, sql: "SELECT value FROM statMeta WHERE key = 'ritualsCheckedAt'")
+        ?? since
       for ritual in rituals {
         var before = now
-        for _ in 0..<32 {
+        // A year of daily triggers at most, so a long time away still catches up.
+        for _ in 0..<400 {
           guard let trigger = ritual.lastTrigger(before: before, calendar: context.calendar),
             trigger >= since
           else { break }
           before = trigger.addingTimeInterval(-1)
           let expiry = trigger.addingTimeInterval(ritual.expiryHours * 3600)
+          if expiry <= checked { break }
           guard expiry <= now else { continue }
+          // One outcome per ritual and day: a done, skip or expiry already logged that day wins.
+          let day = context.calendar.startOfDay(for: trigger)
+          let nextDay = context.calendar.date(byAdding: .day, value: 1, to: day) ?? expiry
           let acted =
             try Bool.fetchOne(
               db,
               sql: """
                 SELECT EXISTS (SELECT 1 FROM ritualLog WHERE kind = ? AND
-                  ((trigger >= ? AND trigger <= ?) OR (at >= ? AND at <= ?)))
+                  ((trigger >= ? AND trigger < ?) OR (at >= ? AND at <= ?)))
                 """,
-              arguments: [
-                ritual.kind.rawValue, trigger.addingTimeInterval(-1), trigger.addingTimeInterval(1),
-                trigger, expiry,
-              ]) ?? false
+              arguments: [ritual.kind.rawValue, day, nextDay, trigger, expiry]) ?? false
           if !acted {
             try RitualLogRecord(kind: ritual.kind, trigger: trigger, outcome: .expired, at: expiry)
               .insert(db)
           }
         }
       }
+      try db.execute(
+        sql: "INSERT OR REPLACE INTO statMeta (key, value) VALUES ('ritualsCheckedAt', ?)",
+        arguments: [now])
 
       try Self.sample(
         db, day: config.day(now), metric: StatMetric.inboxSample, Double(inboxCount), at: now)
+    }
+  }
+
+  /// A task closed after its deadline missed it, even when no sync ran in between.
+  public func recordDeadlineMissed(task: UUID, project: UUID?, deadline: Date) throws {
+    try writer.write {
+      try Self.logMissed($0, .deadlineMissed, task: task, project: project, at: deadline)
+    }
+  }
+
+  /// Logs a missed deadline or appointment once per task and time, stamped in `detail`.
+  static func logMissed(
+    _ db: Database, _ kind: HistoryRecord.Kind, task: UUID, project: UUID?, at time: Date
+  ) throws {
+    let detail = ISO8601DateFormatter().string(from: time)
+    let logged =
+      try Bool.fetchOne(
+        db,
+        sql: "SELECT EXISTS (SELECT 1 FROM history WHERE kind = ? AND taskId = ? AND detail = ?)",
+        arguments: [kind.rawValue, task, detail]) ?? false
+    if !logged {
+      try HistoryRecord(taskId: task, projectId: project, kind: kind, at: time, detail: detail)
+        .insertWithFacts(db)
     }
   }
 

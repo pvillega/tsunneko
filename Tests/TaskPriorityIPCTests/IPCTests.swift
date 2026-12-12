@@ -48,17 +48,18 @@ final class Counter: @unchecked Sendable {
   let alpha: Project
   let reminders = FakeReminders()
   let changes = Counter()
+  let store: Store
   let directory: URL
   let server: IPCServer
   let client: IPCClient
 
   init() throws {
     alpha = Project(name: "Alpha", areaID: work.id, share: 0.5)
-    let store = try Store.inMemory()
+    store = try Store.inMemory()
     try store.save(AreaRecord(work, at: now), at: now)
     try store.save(ProjectRecord(alpha, at: now), at: now)
     let service = TaskService(store: store, reminders: reminders)
-    let (calendar, now, changes) = (calendar, now, changes)
+    let (store, calendar, now, changes) = (store, calendar, now, changes)
     let handler = IPCHandler(
       service: service,
       engineContext: { now in
@@ -131,6 +132,13 @@ final class Counter: @unchecked Sendable {
     }
     #expect(done.status == .done && reminders.items.values.first!.completed)
     #expect(changes.value == 3)  // capture, clarify, complete; reads change nothing
+
+    // A second Done over MCP (or the UI and MCP at once) is not a second completion.
+    guard case .task = try client.send(.complete(id: captured[0].id)) else {
+      Issue.record("complete again")
+      return
+    }
+    #expect(try store.history(since: .distantPast).filter { $0.kind == .done }.count == 1)
   }
 
   @Test func errorsComeBackAsFailures() throws {
