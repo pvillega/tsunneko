@@ -237,3 +237,47 @@ final class Counter: @unchecked Sendable {
     #expect(back.map(\.name) == goals.map(\.name) && back[0].horizon == .thisYear)
   }
 }
+
+@Suite struct StatsToolTests {
+  @Test func statsCompareSoFarWithTheSamePointLastWeek() throws {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "UTC")!
+    calendar.firstWeekday = 2
+    let date = { (day: Int, hour: Int) in
+      calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
+    }
+    // Wednesday 16 Dec 2026 at noon; last week's Wednesday was 9 Dec.
+    let now = date(16, 12)
+    let store = try Store.inMemory()
+    // Last week: Monday, Wednesday morning, and Thursday, after the same point.
+    for at in [date(7, 10), date(9, 10), date(10, 10), date(14, 10)] {
+      try store.record(HistoryRecord(taskId: nil, projectId: nil, kind: .done, at: at))
+    }
+    let handler = IPCHandler(
+      service: TaskService(store: store, reminders: FakeReminders()),
+      engineContext: { _ in throw IPCError.badMessage("unused") }, calendar: calendar,
+      clock: { now })
+    guard case .stats(let stats) = handler.handle(.stats(StatsRequest(period: .week))) else {
+      Issue.record("stats failed")
+      return
+    }
+    let done = try #require(stats.metrics.first { $0.id == "tasks.done" })
+    #expect(stats.start == "2026-12-14" && stats.end == "2026-12-20" && !stats.finished)
+    #expect(stats.comparedWith == "2026-12-07/2026-12-09")
+    #expect(done.value == 1 && done.previous == 2)
+
+    // The previous week has ended, so it compares with the whole week before.
+    guard
+      case .stats(let last) = handler.handle(.stats(StatsRequest(period: .week, offset: -1)))
+    else {
+      Issue.record("stats failed")
+      return
+    }
+    #expect(last.finished && last.metrics.first { $0.id == "tasks.done" }?.value == 3)
+
+    guard case .failure = handler.handle(.stats(StatsRequest(period: .day))) else {
+      Issue.record("day is not a stats period for MCP")
+      return
+    }
+  }
+}

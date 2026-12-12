@@ -15,6 +15,7 @@ struct MainWindow: View {
         Label("Projects board", systemImage: "rectangle.split.3x1").tag(MainTab.board)
         Label("Someday", systemImage: "moon.zzz").tag(MainTab.someday)
         Label("Rituals", systemImage: "arrow.trianglehead.2.clockwise").tag(MainTab.rituals)
+        Label("Stats", systemImage: "chart.bar.xaxis").tag(MainTab.stats)
       }
       .navigationSplitViewColumnWidth(min: 180, ideal: 200)
     } detail: {
@@ -24,6 +25,7 @@ struct MainWindow: View {
         case .board: BoardView(model: model).navigationTitle("Projects board")
         case .someday: page { SomedayLists(model: model) }.navigationTitle("Someday")
         case .rituals: page { RitualsList(model: model) }.navigationTitle("Rituals")
+        case .stats: page { StatsPane(model: model) }.navigationTitle("Stats")
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -45,7 +47,7 @@ struct MainWindow: View {
 }
 
 enum MainTab: String {
-  case goals, board, someday, rituals
+  case goals, board, someday, rituals, stats
 }
 
 /// Someday projects and Someday / Maybe items, with the actions that bring them back. Shown in the

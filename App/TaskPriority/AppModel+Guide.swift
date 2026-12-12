@@ -40,6 +40,7 @@ extension AppModel {
     inboxPaneOpen = inboxOpen
     updateDaysAway(now)
     guard !needsOnboarding else { return }
+    recordPickShown(at: now)
     // A reaction to something done outside the menu speaks now, unless it is over 2 hours old.
     let pending = guidePending.flatMap { now.timeIntervalSince($0.at) < 2 * 3600 ? $0.event : nil }
     guidePending = nil

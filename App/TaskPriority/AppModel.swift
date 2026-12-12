@@ -154,6 +154,7 @@ final class AppModel {
     lastSyncSummary =
       "\(report.reminders) reminders; \(r.imported.count) imported, \(r.completed.count) completed, \(r.orphaned.count) orphaned"
     lastError = nil
+    recordStats(at: report.at)
     revision += 1
     refreshTravel()
     checkUnusedListsIfDue(now: report.at)

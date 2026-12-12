@@ -96,6 +96,17 @@ struct DataSettings: View {
           }
         }
       }
+      Section("Stats") {
+        Text(
+          "Every day, week, month and Annual Review year in the Stats tab, one row per number. It holds totals only, never task titles."
+        )
+        .fixedSize(horizontal: false, vertical: true)
+        .foregroundStyle(.secondary)
+        HStack {
+          Button("Export Stats as CSV…") { model.exportStatsCSV() }
+          Spacer()
+        }
+      }
       if let message {
         Text(message).font(.callout)
       }

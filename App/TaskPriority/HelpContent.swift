@@ -10,7 +10,7 @@ import SwiftUI
 struct HelpTopic: Identifiable {
   enum ID: String, CaseIterable {
     case tutorial, whyReminders, menu, now, inbox, today, mainWindow, goals, rituals, board
-    case guide, settings, data, intelligence, mcp
+    case stats, guide, settings, data, intelligence, mcp
     case glossary
   }
 
@@ -31,7 +31,7 @@ struct HelpTopic: Identifiable {
 
   static let tutorialTopics: [HelpTopic] = [tutorial, whyReminders]
   static let guideTopics: [HelpTopic] = [
-    menu, now, inbox, today, mainWindow, goals, rituals, board, guide, settings, data,
+    menu, now, inbox, today, mainWindow, goals, rituals, board, stats, guide, settings, data,
     intelligence, mcp,
   ]
   static let referenceTopics: [HelpTopic] = [glossary]
@@ -275,16 +275,43 @@ extension HelpTopic {
     id: .mainWindow, title: "The main window", symbol: "macwindow",
     blocks: [
       .text(
-        "The window button at the bottom of the menu (**Open the main window**) opens a normal window you can move, resize and keep open beside your work. The sidebar has four tabs, and the window reopens on the last one you used:"
+        "The window button at the bottom of the menu (**Open the main window**) opens a normal window you can move, resize and keep open beside your work. The sidebar has five tabs, and the window reopens on the last one you used:"
       ),
       .bullets([
         "**Goals**: your goals by horizon, and where you add and edit them. See *Goals*.",
         "**Projects board**: every active project and how its week is going. See *Projects board*.",
         "**Someday**: Someday projects, with **Activate**, and Someday / Maybe items, with **Make it a next action**. The Weekly Review's Get creative step shows the same lists.",
         "**Rituals**: **Start** for Daily planning, Shutdown, Weekly Review and Annual Review at any time, and **Open** for **Set up (onboarding)**.",
+        "**Stats**: what you got done, by week, month or year. See *Stats*.",
       ]),
       .text(
         "Now, Today, Inbox and capture stay in the menu-bar window, where they are one click away."
+      ),
+    ])
+
+  static let stats = HelpTopic(
+    id: .stats, title: "Stats", symbol: "chart.bar.xaxis",
+    blocks: [
+      .text(
+        "The **Stats** tab of the main window shows what you did, from Tsunneko's own history. Choose **Week**, **Month** or **Year** at the top, and use the arrows to go back. Weeks start on the day your Mac starts the week; months are calendar months; a year runs from one **Annual Review** date (Settings › General) to the next."
+      ),
+      .heading("Highlights"),
+      .bullets([
+        "Up to three cards, what you finished first: **Done**, then **Goals achieved** (or **Neglected projects** you returned to), then a change of 10 points or more in **Daily plan** or **Now picks** when both periods had at least 10 tasks, and **Missed deadlines** or **Missed appointments** at the bottom, only when the period before had none.",
+        "While a period is under way, it is compared with the same point in the period before: this week so far against last week up to the same day, this year so far against the same date last year. A finished period is compared with the whole period before.",
+        "When the period before has no data, the page says so instead of comparing.",
+      ]),
+      .heading("All stats"),
+      .bullets([
+        "**Done**: tasks completed, in Tsunneko or in Reminders. A task marked done and then reopened doesn't count.",
+        "**Delayed**: **Snoozes**, **Missed appointments** (an appointment reminder still open after its day) and **Missed deadlines** (a real deadline that passed with the task open). It counts events, so a task snoozed twice counts twice.",
+        "**Plan kept**: the share of the tasks in the day's plan, saved when you finish Daily planning, that were done that day.",
+        "**Now picks finished**: the share of the tasks Now showed you that you finished the same day.",
+        "**Goals achieved**, **Neglected projects revisited** (projects that stopped being left behind), **Inbox at period end** (the inbox size the last time the app ran in the period) and **Median days to done** (from capture to Done).",
+        "“No data” means nothing was recorded, which is not the same as 0: for example days the Mac was off, or measures added after that period.",
+      ]),
+      .text(
+        "Stats are kept only in Tsunneko. To take them elsewhere, use Settings › Data › **Export Stats as CSV…**."
       ),
     ])
 
@@ -448,7 +475,7 @@ extension HelpTopic {
         "**Guide**: which guide speaks, grouped by theme, or **Off**, with the chosen guide's picture and how it talks; **How much it talks** (Quiet, Normal or Chatty; Normal unless you change it), and when the inbox counts as too full (10 items, or an oldest item older than 3 days, unless you change them).",
         "**Limits**: how many goals per area (This year and Next two years only), active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
         "**Snapshots**: reminder snapshots and **Restore missing…**. See *Reminders and Calendar*.",
-        "**Data**: why your tasks are reminders, where the data lives, and the fake data tools in development builds.",
+        "**Data**: why your tasks are reminders, where the data lives, **Export Stats as CSV…**, and the fake data tools in development builds.",
       ]),
       .text(
         "Not editable in the app yet: project availability windows and the number of tasks per project in Today (3)."
@@ -485,11 +512,15 @@ extension HelpTopic {
       .bullets([
         "**Reminders in its lists, open and completed.** Deleting a list in Reminders deletes everything in it, including completed reminders that show past work. Rename a list instead to keep them.",
         "**What only Tsunneko knew**, kept in its database: areas, projects and their shares, estimates, Not before dates, snoozes, waiting-for details, the plan order, calendar classifications and done or skipped marks.",
-        "**History**: time logged, swaps and the ritual log.",
+        "**History**: time logged, swaps, the ritual log and the stats built from them. Export the stats first with Settings › Data › **Export Stats as CSV…** to keep them.",
         "**List roles**: which list stood for which area or project is not stored in Reminders.",
       ]),
       .text(
         "The database stays in `~/Library/Application Support/TaskPriority/` until you delete that folder."
+      ),
+      .heading("Exporting stats"),
+      .text(
+        "Settings › Data › **Export Stats as CSV…** saves every day, week, month and Annual Review year as a CSV file, one row per number, for Numbers, Excel or a script. It holds totals only, never task titles. The columns are period, start, end, metric, group (all, area, project or goal), group id, group name, value, unit and partial; an empty value means no data, and partial is true for a period still under way. Later versions only add columns at the end and never rename a metric, so older files and scripts keep working."
       ),
       .heading("Snapshots"),
       .text(
@@ -512,7 +543,7 @@ extension HelpTopic {
     id: .mcp, title: "Codex and MCP", symbol: "terminal",
     blocks: [
       .text(
-        "The app includes `tp-mcp`, an MCP server for Codex and the ChatGPT desktop app, with the tools capture, now, today, complete, snooze, status, list, clarify and goals. **goals** is read-only: it gives each goal with its horizon, why it matters, the projects serving it, this week's hours and the latest check-in. It has no bulk or destructive tools. It talks to the running app, and starts it if needed."
+        "The app includes `tp-mcp`, an MCP server for Codex and the ChatGPT desktop app, with the tools capture, now, today, complete, snooze, status, list, clarify, goals and stats. **goals** is read-only: it gives each goal with its horizon, why it matters, the projects serving it, this week's hours and the latest check-in. **stats** is read-only too: the Stats tab's numbers for a week, month or year, with the same comparison, and no task titles. It has no bulk or destructive tools. It talks to the running app, and starts it if needed."
       ),
       .text(
         "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in Tsunneko?”."
@@ -544,7 +575,11 @@ extension HelpTopic {
       ),
       .term(
         "Main window",
-        "The resizable window opened with the window button at the bottom of the menu. It holds Goals, the Projects board, Someday and Rituals; the menu-bar window keeps Now, Today and Inbox."
+        "The resizable window opened with the window button at the bottom of the menu. It holds Goals, the Projects board, Someday, Rituals and Stats; the menu-bar window keeps Now, Today and Inbox."
+      ),
+      .term(
+        "Highlights",
+        "The top of the Stats tab: up to three cards for what stood out in the period, what you finished first and things to watch after."
       ),
       .term(
         "Horizon",

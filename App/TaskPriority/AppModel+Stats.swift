@@ -1,0 +1,79 @@
+import AppKit
+import Foundation
+import TaskPriorityCore
+import TaskPriorityStore
+
+/// Stats: what the app records on each sync, and the reports the Stats tab and the CSV read.
+/// The numbers themselves are computed in `StatsEngine` from the event log.
+extension AppModel {
+  /// Weeks start on the Mac's first weekday; years on the Annual Review date.
+  nonisolated static func statsConfig(_ settings: AppSettings) -> StatsConfig {
+    StatsConfig(
+      calendar: StatsCalendar(
+        firstWeekday: Calendar.current.firstWeekday, yearStart: settings.annualReview),
+      timeZone: .current)
+  }
+
+  var statsConfig: StatsConfig { Self.statsConfig(settings) }
+
+  /// The period of `kind` that is `offset` periods back (0 is the current one).
+  func statsReport(_ kind: StatPeriodKind, offset: Int, at now: Date) -> StatsReport? {
+    _ = revision
+    return try? store.statsReport(kind, offset: offset, config: statsConfig, now: now)
+  }
+
+  /// Runs after each sync: missed deadlines and appointments, starving projects, expired
+  /// rituals, the inbox size, the task Now shows (the menu bar shows it too) and the calendar
+  /// load of days that have ended.
+  func recordStats(at now: Date) {
+    guard let context = try? engineContext(now: now) else { return }
+    let config = statsConfig
+    let rituals = settings.rituals
+    try? store.recordStatsTick(
+      context: context, rituals: rituals, inboxCount: inbox.count, config: config)
+    try? store.recordPickShown(context.nowView().decision, at: now, config: config)
+    recordCalendarDays(context: context, now: now)
+  }
+
+  /// Records the Now pick when the menu opens, so a pick seen between syncs counts.
+  func recordPickShown(at now: Date) {
+    guard let view = nowView(at: now) else { return }
+    try? store.recordPickShown(view.decision, at: now, config: statsConfig)
+  }
+
+  /// The day's plan, when Daily planning saves an order.
+  func recordPlan(_ order: [UUID]) {
+    try? store.recordPlan(order, at: Date(), config: statsConfig)
+  }
+
+  /// Days that ended since the last sample, read once from Calendar, at most 60 a time.
+  private func recordCalendarDays(context: EngineContext, now: Date) {
+    let calendar = Calendar.current
+    let today = LocalDay(now, calendar: calendar)
+    let sampled = try? store.calendarSampledThrough()
+    let logStart = try? store.statsLogStart(statsConfig)
+    guard let first = sampled.map({ $0.adding(days: 1) }) ?? logStart else { return }
+    var day = max(first, today.adding(days: -60))
+    while day < today {
+      let interval = DateInterval(
+        start: day.start(in: calendar), end: day.adding(days: 1).start(in: calendar))
+      let load = context.calendarLoad(bridge.events(in: interval), on: day)
+      try? store.recordCalendarDay(
+        day, commitments: load.commitments, minutes: load.minutes, at: now)
+      day = day.adding(days: 1)
+    }
+  }
+
+  /// Settings › Data: saves every stats period as CSV where the owner chooses.
+  func exportStatsCSV() {
+    let panel = NSSavePanel()
+    panel.allowedContentTypes = [.commaSeparatedText]
+    let date = Date().formatted(.iso8601.year().month().day())
+    panel.nameFieldStringValue = "Tsunneko stats \(date).csv"
+    guard panel.runModal() == .OK, let url = panel.url else { return }
+    perform {
+      let csv = try store.statsCSV(config: statsConfig, now: Date())
+      try csv.write(to: url, atomically: true, encoding: .utf8)
+    }
+  }
+}

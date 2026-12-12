@@ -135,6 +135,26 @@ let tools = [
       """,
     inputSchema: schema([:]),
     annotations: .init(title: "Goals", readOnlyHint: true)),
+  Tool(
+    name: "stats",
+    description: """
+      The owner's stats for one week, month or year, the same numbers as the app's Stats page. \
+      A year runs from one Annual Review to the next; weeks start on the Mac's first weekday. \
+      Each metric has `value` for the period so far and `previous` for the same point in the \
+      previous period (the whole previous period once this one has ended). null means no data, \
+      not 0. Ratios: plan.kept / plan.planned, picks.finished / picks.shown. Counts of events: \
+      one task can be snoozed more than once. No task titles. Read-only.
+      """,
+    inputSchema: schema(
+      [
+        "period": string(
+          "week, month or year (the Annual Review year).", values: ["week", "month", "year"]),
+        "offset": .object([
+          "type": "integer",
+          "description": "0 for the current period (default), -1 for the one before, and so on.",
+        ]),
+      ], required: ["period"]),
+    annotations: .init(title: "Stats", readOnlyHint: true)),
 ]
 
 // MARK: Calls
@@ -168,6 +188,7 @@ func request(_ name: String, _ arguments: [String: Value]?) throws -> IPCRequest
   case "list": return .list(try decode(ListRequest.self, arguments))
   case "clarify": return .clarify(try decode(ClarifyRequest.self, arguments))
   case "goals": return .goals
+  case "stats": return .stats(try decode(StatsRequest.self, arguments))
   default: throw IPCError.badMessage("Unknown tool \(name).")
   }
 }
@@ -231,6 +252,7 @@ func render(_ response: IPCResponse) -> CallTool.Result {
   case .now(let now): value = now
   case .today(let today): value = today
   case .goals(let goals): value = goals
+  case .stats(let stats): value = stats
   }
   let data = (try? encoder.encode(value)) ?? Data("null".utf8)
   return result(String(decoding: data, as: UTF8.self))

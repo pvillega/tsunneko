@@ -244,13 +244,18 @@ struct DailyPlanningView: View {
             freeMinutes: model.timeline(at: now)?.freeMinutesLeft
           ) { order in
             model.applyPlan(order)
+            model.recordPlan(order)
             ordered = true
           }
         }
         HStack {
           Spacer()
-          Button("Done") { model.finishRitual(.dailyPlanning, outcome: .done) }
-            .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+          Button("Done") {
+            // With one task there is nothing to order, but it is still the day's plan.
+            if records.count == 1 { model.recordPlan([records[0].id]) }
+            model.finishRitual(.dailyPlanning, outcome: .done)
+          }
+          .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
         }
       }
     }

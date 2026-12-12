@@ -14,6 +14,42 @@ public enum IPCRequest: Codable, Sendable, Equatable {
   case clarify(ClarifyRequest)
   /// Read-only: goals with their horizon, serving projects and latest check-in.
   case goals
+  /// Read-only: the Stats page's numbers for one week, month or Annual Review year.
+  case stats(StatsRequest)
+}
+
+public struct StatsRequest: Codable, Sendable, Equatable {
+  /// week, month or year (the Annual Review year).
+  public var period: StatPeriodKind
+  /// 0 for the current period, -1 for the one before, and so on.
+  public var offset: Int?
+
+  public init(period: StatPeriodKind, offset: Int? = nil) {
+    self.period = period
+    self.offset = offset
+  }
+}
+
+/// One period's stats and their comparison, as on the Stats page. No task titles.
+public struct StatsSummary: Codable, Sendable, Equatable {
+  public struct Metric: Codable, Sendable, Equatable {
+    public var id: String
+    public var unit: String
+    /// nil means no data, which is not 0.
+    public var value: Double?
+    /// The same point in the previous period; nil when that window has no full data.
+    public var previous: Double?
+  }
+
+  public var period: StatPeriodKind
+  public var start: String
+  /// Inclusive.
+  public var end: String
+  public var countedThrough: String
+  public var comparedWith: String
+  public var finished: Bool
+  public var dataStart: String?
+  public var metrics: [Metric]
 }
 
 public struct SnoozeRequest: Codable, Sendable, Equatable {
@@ -106,6 +142,7 @@ public enum IPCResponse: Codable, Sendable, Equatable {
   case now(NowResult)
   case today(TodayResult)
   case goals([GoalSummary])
+  case stats(StatsSummary)
   case failure(String)
 }
 

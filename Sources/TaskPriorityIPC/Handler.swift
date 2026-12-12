@@ -11,17 +11,26 @@ public struct IPCHandler: Sendable {
   public var changed: @Sendable () -> Void
   public var calendar: Calendar
   public var clock: @Sendable () -> Date
+  /// Where stats periods start, from the owner's settings.
+  public var statsConfig: @Sendable () -> StatsConfig
 
   public init(
     service: TaskService, engineContext: @escaping @Sendable (Date) throws -> EngineContext,
     changed: @escaping @Sendable () -> Void = {}, calendar: Calendar = .current,
-    clock: @escaping @Sendable () -> Date = { Date() }
+    clock: @escaping @Sendable () -> Date = { Date() },
+    statsConfig: (@Sendable () -> StatsConfig)? = nil
   ) {
     self.service = service
     self.engineContext = engineContext
     self.changed = changed
     self.calendar = calendar
     self.clock = clock
+    self.statsConfig =
+      statsConfig ?? {
+        StatsConfig(
+          calendar: StatsCalendar(firstWeekday: calendar.firstWeekday, yearStart: .newYear),
+          timeZone: calendar.timeZone)
+      }
   }
 
   public func handle(_ request: IPCRequest) -> IPCResponse {
@@ -68,6 +77,8 @@ public struct IPCHandler: Sendable {
         return .task(try summary(record))
       case .goals:
         return .goals(try goals(now: now))
+      case .stats(let request):
+        return .stats(try stats(request, now: now))
       }
     } catch {
       return .failure("\(error)")
@@ -92,6 +103,23 @@ public struct IPCHandler: Sendable {
           status: project.status)
       },
       areas: areas.map(\.name))
+  }
+
+  /// The same numbers and comparison as the Stats page.
+  private func stats(_ request: StatsRequest, now: Date) throws -> StatsSummary {
+    guard request.period != .day else { throw StatsRequestError.period }
+    let report = try service.store.statsReport(
+      request.period, offset: min(0, request.offset ?? 0), config: statsConfig(), now: now)
+    return StatsSummary(
+      period: report.period.kind, start: report.period.start.iso, end: report.period.end.iso,
+      countedThrough: report.current.upperBound.iso,
+      comparedWith: "\(report.previous.lowerBound.iso)/\(report.previous.upperBound.iso)",
+      finished: report.finished, dataStart: report.dataStart?.iso,
+      metrics: StatMetric.all.map { metric in
+        StatsSummary.Metric(
+          id: metric.id, unit: metric.unit.rawValue, value: report.value(metric.id),
+          previous: report.previousValue(metric.id))
+      })
   }
 
   /// Active goals first, by horizon, then achieved and dropped ones.
@@ -256,4 +284,9 @@ public struct IPCHandler: Sendable {
           tasks: try group.tasks.map(summary))
       })
   }
+}
+
+enum StatsRequestError: Error, CustomStringConvertible {
+  case period
+  var description: String { "Period must be week, month or year." }
 }

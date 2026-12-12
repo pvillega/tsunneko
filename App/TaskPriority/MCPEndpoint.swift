@@ -17,7 +17,8 @@ enum MCPEndpoint {
           model.changed()
           model.syncNow()
         }
-      })
+      },
+      statsConfig: { AppModel.statsConfig(AppSettings.load()) })
     let server = IPCServer(
       path: model.dataDirectory.appendingPathComponent(IPCSocket.fileName).path, handler: handler)
     do {
