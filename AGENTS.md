@@ -21,6 +21,7 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 
 - Requirements, research and decisions live only in the Amp document linked from `docs/requirements.md`. Read it with the artifact tool before planning or implementing features, and update it there rather than copying it into the repo.
 - Deferred v2/v3 items are in section 8 of that document. The model comparison harness and results are in `docs/research/model-eval/`.
+- `Tests/TaskPriorityInvariants` checks rules from that document on generated inputs, each named after its requirement ID. Change a rule there only when its requirement changes, never to make a failing test pass, and give that commit an `Expectation-Change:` trailer naming the rule and the decision. Its README has the rest, including how to replay a failure.
 
 ## macOS app
 
