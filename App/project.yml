@@ -21,6 +21,8 @@ targets:
     type: application
     platform: macOS
     sources: [TaskPriority]
+    scheme:
+      testTargets: [TaskPriorityUITests]
     dependencies:
       - package: TaskPriority
         product: TaskPriorityCore
@@ -83,4 +85,16 @@ targets:
         PRODUCT_NAME: tp-mcp
         CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: NO
+        SWIFT_VERSION: "6.0"
+  # UI smoke tests: the menu-bar panel on fake data at a fixed time (TP_NOW, DataSource.swift).
+  TaskPriorityUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [TaskPriorityUITests]
+    dependencies:
+      - target: TaskPriority
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "6.0"

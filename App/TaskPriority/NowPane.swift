@@ -8,20 +8,20 @@ struct NowPane: View {
 
   var body: some View {
     TimelineView(.everyMinute) { context in
-      if let view = model.nowView(at: context.date) {
-        let timeline = model.timeline(at: context.date)
+      if let view = model.nowView(at: context.now) {
+        let timeline = model.timeline(at: context.now)
         VStack(alignment: .leading, spacing: 10) {
           if let timeline {
             DayStrip(timeline: timeline, pickMinutes: pickMinutes(view.decision))
           }
           if !view.allDay.isEmpty { AllDayStrip(model: model, events: view.allDay) }
           if !view.missed.isEmpty { MissedList(model: model, tasks: view.missed) }
-          DecisionCard(model: model, decision: view.decision, timeline: timeline, now: context.date)
+          DecisionCard(model: model, decision: view.decision, timeline: timeline, now: context.now)
           if case .task = view.decision, let timeline, let next = timeline.next {
             if timeline.isHeadsUp {
               HeadsUpCard(block: next, timeline: timeline)
             } else {
-              NextCommitmentRow(block: next, now: context.date)
+              NextCommitmentRow(block: next, now: context.now)
             }
           }
           if let waiting = view.waiting.first { WaitingLine(model: model, project: waiting) }

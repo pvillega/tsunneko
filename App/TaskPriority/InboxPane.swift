@@ -112,12 +112,12 @@ struct ClarifyForm: View {
   @State private var projectID: UUID?
   @State private var who = ""
   @State private var hasDefer = false
-  @State private var deferUntil = Date()
+  @State private var deferUntil = AppClock.now
   @State private var hasTime = false
-  @State private var time = Date()
+  @State private var time = AppClock.now
   @State private var appointment = false
   @State private var hasDeadline = false
-  @State private var deadline = Date()
+  @State private var deadline = AppClock.now
   @State private var estimate = ""
   @State private var estimateNote = ""
 
@@ -215,7 +215,7 @@ struct ClarifyForm: View {
     areaID = record.areaId
     projectID = record.projectId
     // A date on the item's reminder means "available from", so Not before starts there.
-    deferUntil = record.deferUntil ?? record.reminderDue ?? Date()
+    deferUntil = record.deferUntil ?? record.reminderDue ?? AppClock.now
     hasDefer = record.deferUntil != nil
     if let date = record.time {
       hasTime = true

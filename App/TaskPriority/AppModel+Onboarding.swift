@@ -39,7 +39,7 @@ extension AppModel {
   /// Work, Personal and Free time, created when the wizard opens with no areas yet.
   func seedDefaultAreas() {
     guard areas.isEmpty else { return }
-    let now = Date()
+    let now = AppClock.now
     perform {
       for (offset, area) in [
         Area(name: "Work", kind: .work, weeklyHours: 40),
@@ -66,13 +66,13 @@ extension AppModel {
 
   func removeArea(_ area: AreaRecord) {
     guard canRemove(area) else { return }
-    perform { try store.softDelete("area", id: area.id, at: Date()) }
+    perform { try store.softDelete("area", id: area.id, at: AppClock.now) }
   }
 
   // MARK: Calendar classification
 
   /// Recurring and all-day series from a month back to three months ahead, for classification.
-  func calendarSeries(now: Date = Date()) -> [CalendarSeries] {
+  func calendarSeries(now: Date = AppClock.now) -> [CalendarSeries] {
     let start = Calendar.current.date(byAdding: .day, value: -30, to: now)!
     let end = Calendar.current.date(byAdding: .day, value: 90, to: now)!
     return CalendarSeries.group(
@@ -101,7 +101,7 @@ extension AppModel {
     _ series: CalendarSeries, _ value: EventClassification?, among all: [CalendarSeries]
   ) {
     perform {
-      try store.setClassification(value, seriesID: series.id, title: series.title, at: Date())
+      try store.setClassification(value, seriesID: series.id, title: series.title, at: AppClock.now)
     }
     setToReview(classificationsToReview.subtracting([series.id]))
     changed()
@@ -120,7 +120,7 @@ extension AppModel {
     var seen = Set(UserDefaults.app.stringArray(forKey: Self.prefilledKey) ?? [])
     var review = classificationsToReview
     let current = classifications
-    let now = Date()
+    let now = AppClock.now
     perform {
       for item in series where current[item.id] == nil && !seen.contains(item.id) {
         seen.insert(item.id)
@@ -163,7 +163,7 @@ extension AppModel {
         else { continue }
         perform {
           try store.setClassification(
-            value, seriesID: candidate.id, title: candidate.title, at: Date())
+            value, seriesID: candidate.id, title: candidate.title, at: AppClock.now)
         }
         setToReview(classificationsToReview.union([candidate.id]))
         changed()
@@ -224,7 +224,7 @@ extension AppModel {
   /// or edited: lists keep their contents and gain a role, which only says where tasks are read
   /// from. New tasks go into the app's own lists (`TaskService.appList`, plan section 6).
   func applyOnboarding(_ choices: [String: ListChoice], asNext: Bool) async -> String {
-    let now = Date()
+    let now = AppClock.now
     do {
       let snapshot = await bridge.snapshot(reason: "onboarding apply", at: now)
       let url = try sync.snapshots.write(snapshot)

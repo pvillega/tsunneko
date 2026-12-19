@@ -52,7 +52,7 @@ extension AppModel {
           ).first,
           let other = UUID(uuidString: match)
         else { continue }
-        try? service.flagDuplicate(record.id, of: other, now: Date())
+        try? service.flagDuplicate(record.id, of: other, now: AppClock.now)
         self.changed()
       }
     }
@@ -85,7 +85,7 @@ extension AppModel {
     guard let keep = records.first else { return }
     perform {
       for duplicate in records.dropFirst() {
-        try service.merge(duplicate.id, into: keep.id, now: Date())
+        try service.merge(duplicate.id, into: keep.id, now: AppClock.now)
       }
     }
     if case .found(let groups) = duplicateSearch {
@@ -93,7 +93,9 @@ extension AppModel {
     }
   }
 
-  func notDuplicate(_ id: UUID) { perform { try service.flagDuplicate(id, of: nil, now: Date()) } }
+  func notDuplicate(_ id: UUID) {
+    perform { try service.flagDuplicate(id, of: nil, now: AppClock.now) }
+  }
 }
 
 enum DuplicateSearch: Equatable {

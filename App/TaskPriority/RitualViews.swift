@@ -11,7 +11,7 @@ struct RitualBanners: View {
   var body: some View {
     TimelineView(.everyMinute) { timeline in
       VStack(spacing: 6) {
-        ForEach(model.dueRituals(at: timeline.date)) { due in
+        ForEach(model.dueRituals(at: timeline.now)) { due in
           HStack(spacing: 10) {
             SymbolTile(systemName: due.ritual.kind.symbol, color: .blue)
             Text("\(AppModel.ritualTitles[due.ritual.kind]!) is due").font(.callout)
@@ -189,7 +189,7 @@ struct DailyPlanningView: View {
   @State private var ordered = false
 
   var body: some View {
-    let now = Date()
+    let now = AppClock.now
     let today = model.todayView(at: now)
     let missed = model.nowView(at: now)?.missed ?? []
     let planned = today?.groups.flatMap(\.tasks) ?? []
@@ -280,7 +280,7 @@ struct ShutdownView: View {
   @State private var looseEnds = ""
 
   var body: some View {
-    let now = Date()
+    let now = AppClock.now
     VStack(alignment: .leading, spacing: 14) {
       Label("Shutdown", systemImage: "moon.fill").font(.title.weight(.bold))
       RitualSection("Done today", systemImage: "checkmark.circle", tint: .green) {

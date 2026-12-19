@@ -5,10 +5,16 @@ on:
     branches: [main]
   pull_request:
 
+env:
+  TEST_INTEGRITY_DECLARED: ${{ github.workspace }}/.git/test-integrity-declared.md
+
 jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
     steps:
       # This repository uses SHA-256 object IDs. actions/checkout creates a SHA-1
       # repository and cannot fetch them, so fetch the commit with plain git.
@@ -56,3 +62,19 @@ jobs:
           fi
           git show "$BASE_SHA:$script" > "$RUNNER_TEMP/test-integrity" 2>/dev/null || cp "$script" "$RUNNER_TEMP/test-integrity"
           python3 "$RUNNER_TEMP/test-integrity" "$BASE_SHA" "$HEAD_SHA"
+      # Declared expectation changes go to one open issue, so the owner reads them later.
+      - name: Add declared changes to the review issue
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ -s "$TEST_INTEGRITY_DECLARED" ]] || exit 0
+          title="Expectation changes to review"
+          number=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" \
+            --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [[ -z "$number" ]]; then
+            url=$(gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body \
+              "Each comment lists test and protected-file changes that a commit declared with an Expectation-Change trailer. Tick an item once you have read the change; close the issue when all are ticked.")
+            number="${url##*/}"
+          fi
+          gh issue comment "$number" -R "$GITHUB_REPOSITORY" --body-file "$TEST_INTEGRITY_DECLARED"

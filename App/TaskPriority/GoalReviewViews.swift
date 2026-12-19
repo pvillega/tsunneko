@@ -9,7 +9,7 @@ struct WeeklyGoalsStep: View {
   @State private var notes: [UUID: String] = [:]
 
   var body: some View {
-    let now = Date()
+    let now = AppClock.now
     let active = model.goals.map(\.goal).filter { $0.status == .active }
     let near = active.filter(\.isNearTerm)
     let long = active.filter { !$0.isNearTerm }
@@ -166,7 +166,7 @@ struct AnnualReviewView: View {
   @ViewBuilder var lookBack: some View {
     let since =
       ((try? model.store.lastActed(.annualReview)) ?? nil)
-      ?? Calendar.current.date(byAdding: .year, value: -1, to: Date())!
+      ?? Calendar.current.date(byAdding: .year, value: -1, to: AppClock.now)!
     let closed = goals.filter {
       $0.status != .active && decided[$0.id] == nil && ($0.closedAt ?? .distantPast) >= since
     }
@@ -209,7 +209,7 @@ struct AnnualReviewView: View {
 
   @ViewBuilder var reclassify: some View {
     let items = goalReclassifications(
-      goals, now: Date(), review: model.settings.annualReview, calendar: .current)
+      goals, now: AppClock.now, review: model.settings.annualReview, calendar: .current)
     RitualSection("Horizons", systemImage: "arrow.left.arrow.right") {
       if items.isEmpty { Text("Every goal is in the right horizon.").foregroundStyle(.secondary) }
       ForEach(items, id: \.goal.id) { item in
@@ -271,7 +271,7 @@ struct AnnualReviewView: View {
 
   @ViewBuilder var limits: some View {
     RitualSection("Goals per area", systemImage: "gauge.with.dots.needle.67percent") {
-      let warnings = model.warnings(at: Date()).filter {
+      let warnings = model.warnings(at: AppClock.now).filter {
         if case .goals = $0 { return true }
         return false
       }

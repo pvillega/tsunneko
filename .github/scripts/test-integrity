@@ -13,7 +13,8 @@ trailer that names it and says why:
 
 Declared findings still appear in the report. Edits that keep a test's expectation
 count are listed without failing. The report goes to stdout and, in GitHub Actions,
-to the job summary. Exit status: 0 pass, 1 undeclared findings, 2 usage or git error.
+to the job summary. With TEST_INTEGRITY_DECLARED set, declared findings are also
+written to that file as a Markdown checklist. Exit status: 0 pass, 1 undeclared findings, 2 usage or git error.
 
 This is a tripwire, not an enforcement: whoever writes the commit can add the trailer.
 """
@@ -269,7 +270,7 @@ def check_commit(commit, parent):
             if new_skips > old_skips:
                 findings.append(Finding(f"New skip or known-issue marker in `{path}`", [path, base]))
             edits.append((path, old, new))
-        if path.startswith(".github/") or path in (".agents/setup", ".swift-version") \
+        if path.startswith((".github/", "Tests/TaskPriorityInvariants")) or path in (".agents/setup", ".swift-version") \
                 or base == "xcmutate.accepted.json" or "/__Snapshots__/" in f"/{path}":
             verb = {"A": "Added", "D": "Deleted"}.get(status, "Changed")
             findings.append(Finding(f"{verb} protected file `{path}`", [path, base]))
@@ -344,6 +345,7 @@ def report_commit(commit, parent, out):
         out.append("**Declared:**\n")
         out += [f"- {f.text}. Trailer: {f.reason}" for f in findings if f.reason]
         out.append("")
+        DECLARED.append(f"**`{subject}`**\n\n" + "\n".join(f"- [ ] {f.text}. _{f.reason}_" for f in findings if f.reason))
     lines = [n for n in notes if isinstance(n, str)]
     if lines:
         out.append("**Other test changes (report only):**\n")
@@ -364,6 +366,10 @@ def report_commit(commit, parent, out):
         out += diff
         out.append("```\n")
     return len(failing)
+
+
+# Declared findings, as a checklist CI posts to the "Expectation changes to review" issue.
+DECLARED = []
 
 
 def parent_of(commit):
@@ -404,6 +410,10 @@ def main(argv):
             "repeat rules moved to …`. Declared changes still show here for the owner to review.\n")
     text = "\n".join(out)
     print(text)
+    declared_file = os.environ.get("TEST_INTEGRITY_DECLARED")
+    if declared_file and DECLARED:
+        with open(declared_file, "w") as f:
+            f.write("\n\n".join(DECLARED) + "\n")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as f:

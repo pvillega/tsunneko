@@ -18,6 +18,8 @@ public final class SyncService: @unchecked Sendable {
   /// Roles for the owner's lists mapped as Someday, Waiting For or Rituals.
   public var specialLists: @Sendable () -> [String: ListRole]
   public var onSync: (@Sendable (Report) -> Void)?
+  /// The time a sync records when its caller passes none, such as a sync after a change notification.
+  public let clock: @Sendable () -> Date
   private var observer: NSObjectProtocol?
   private let queue = DispatchQueue(label: "task-priority.sync")
   private var running = false
@@ -29,12 +31,14 @@ public final class SyncService: @unchecked Sendable {
 
   public init(
     bridge: any RemindersBridge, store: Store, snapshots: SnapshotStore,
-    specialLists: @escaping @Sendable () -> [String: ListRole] = { [:] }
+    specialLists: @escaping @Sendable () -> [String: ListRole] = { [:] },
+    clock: @escaping @Sendable () -> Date = { Date() }
   ) {
     self.bridge = bridge
     self.store = store
     self.snapshots = snapshots
     self.specialLists = specialLists
+    self.clock = clock
   }
 
   /// Starts reconciling on every change to reminders or events.
@@ -64,7 +68,7 @@ public final class SyncService: @unchecked Sendable {
   /// them, and returns its report. Onboarding's lists used to be lost this way when a sync
   /// triggered by a change notification was already running.
   @discardableResult
-  public func syncNow(now: Date = Date(), importAsNext: Set<String> = []) async throws -> Report? {
+  public func syncNow(now: Date? = nil, importAsNext: Set<String> = []) async throws -> Report? {
     if importAsNext.isEmpty {
       guard claim() else { return nil }
     } else if let report = try await claimOrWait(importAsNext) {
@@ -72,10 +76,10 @@ public final class SyncService: @unchecked Sendable {
     }
     var waiting: [CheckedContinuation<Report?, Error>] = []
     do {
-      let report = try await reconcileOnce(now: now, importAsNext: importAsNext)
+      let report = try await reconcileOnce(now: now ?? clock(), importAsNext: importAsNext)
       while let turn = release() {
         waiting = turn.waiters
-        let next = try await reconcileOnce(now: Date(), importAsNext: turn.importAsNext)
+        let next = try await reconcileOnce(now: clock(), importAsNext: turn.importAsNext)
         for waiter in waiting { waiter.resume(returning: next) }
         waiting = []
       }

@@ -183,7 +183,7 @@ struct GoalEditor: View {
   }
 
   var body: some View {
-    let year = Calendar.current.component(.year, from: Date())
+    let year = Calendar.current.component(.year, from: AppClock.now)
     VStack(alignment: .leading, spacing: 10) {
       Text(isNew ? "New goal" : "Edit goal").font(.headline)
       Form {

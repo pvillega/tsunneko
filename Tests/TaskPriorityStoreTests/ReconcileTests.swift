@@ -96,6 +96,24 @@ import Testing
     #expect(history.filter { $0.kind == .reopened }.map(\.taskId) == [r3.id])
   }
 
+  /// A drop is undone by un-completing its reminder, with no date change (Q4, decided 12 Dec 2026).
+  @Test func unCompletingADroppedTasksReminderReopensIt() throws {
+    let store = try seeded([
+      record("Dropped", "R1", status: .dropped), record("Still dropped", "R2", status: .dropped),
+    ])
+    _ = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Dropped"),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Still dropped", isCompleted: true),
+      ])
+    let reopened = try #require(try store.task(reminderID: "R1"))
+    #expect(reopened.status == .next)
+    #expect(try store.task(reminderID: "R2")?.status == .dropped)
+    let history = try store.history(since: .distantPast)
+    #expect(history.filter { $0.kind == .reopened }.map(\.taskId) == [reopened.id])
+  }
+
   @Test func missingReminderIsOrphanedNotDeletedAndRecovers() throws {
     let store = try seeded([record("Write report", "R1")])
     let first = try sync(store, [])

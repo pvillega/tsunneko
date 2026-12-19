@@ -1,0 +1,64 @@
+name: Mutation testing (weekly)
+
+# Changes the engine and store code in small ways (xcmutate) and runs the tests against each
+# change. Fails when a change survives every test: the report lists those gaps to close that week.
+# A full run took about 35 minutes in the trial. Equivalent mutants go in xcmutate.accepted.json
+# with a reason.
+on:
+  schedule:
+    # Fridays 18:00 UTC: 19:00 in Madrid in winter, 20:00 in summer.
+    - cron: "0 18 * * 5"
+  workflow_dispatch:
+
+concurrency:
+  group: mutation-weekly
+  cancel-in-progress: false
+
+jobs:
+  mutate:
+    runs-on: ubuntu-24.04
+    # Hosted jobs stop at 6 hours; let the run take what it needs below that.
+    timeout-minutes: 350
+    steps:
+      # Same checkout as swift-linux.yml: the repository uses SHA-256 object IDs.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Mutate the engine and store
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo \
+            "swift:$(tr -d '[:space:]' < .swift-version)" \
+            bash -c 'apt-get update -qq && apt-get install -y -qq libsqlite3-dev >/dev/null && bash .github/mutation.sh'
+      - name: Report
+        if: always()
+        run: |
+          if [ ! -f mutation-report/report.json ]; then
+            echo "No report was written." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cat mutation-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          # The Markdown report lists at most 100 open mutants; list all of them from the JSON.
+          {
+            echo
+            echo "### Every open mutant"
+            echo
+            echo "| Location | Result | Operator | Change | Key |"
+            echo "|---|---|---|---|---|"
+            jq -r '.results[]
+              | select(.status | IN("Survived", "NotReached", "RunnerError", "NotActivated"))
+              | .mutant as $m
+              | "| `\($m.file):\($m.regionLines.start)` | \(.status) | \($m.operator) | `\($m.original | gsub("[\n|`]"; " ") | .[0:60])` → `\($m.replacement | gsub("[\n|`]"; " ") | .[0:40])` | `\($m.key)` |"' \
+              mutation-report/report.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-report
+          path: mutation-report/
+          if-no-files-found: ignore

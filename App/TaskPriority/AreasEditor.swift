@@ -40,7 +40,7 @@ struct AreasEditor: View {
       }
       Button {
         let area = AreaRecord(
-          Area(name: "New area", kind: .personal, weeklyHours: 5), at: Date())
+          Area(name: "New area", kind: .personal, weeklyHours: 5), at: AppClock.now)
         model.saveArea(area)
         editingArea = area.id
       } label: {

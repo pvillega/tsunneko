@@ -40,7 +40,7 @@ struct CaptureField: View {
     guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return [] }
     let parser = CaptureParser(
       calendar: .current, areas: model.areas.map(\.area), projects: model.projects.map(\.project))
-    return parser.parseList(text, now: Date())
+    return parser.parseList(text, now: AppClock.now)
   }
 
   func describe(_ parse: CaptureParse) -> String {

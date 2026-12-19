@@ -46,7 +46,7 @@ extension AppModel {
 
   /// The day's plan, when Daily planning saves an order.
   func recordPlan(_ order: [UUID]) {
-    try? store.recordPlan(order, at: Date(), config: statsConfig)
+    try? store.recordPlan(order, at: AppClock.now, config: statsConfig)
   }
 
   /// Days that ended since the last sample, read once from Calendar: the oldest 60 outstanding
@@ -144,11 +144,11 @@ extension AppModel {
   func exportStatsCSV() {
     let panel = NSSavePanel()
     panel.allowedContentTypes = [.commaSeparatedText]
-    let date = Date().formatted(.iso8601.year().month().day())
+    let date = AppClock.now.formatted(.iso8601.year().month().day())
     panel.nameFieldStringValue = "Tsunneko stats \(date).csv"
     guard panel.runModal() == .OK, let url = panel.url else { return }
     perform {
-      let csv = try store.statsCSV(config: statsConfig, now: Date())
+      let csv = try store.statsCSV(config: statsConfig, now: AppClock.now)
       try csv.write(to: url, atomically: true, encoding: .utf8)
     }
   }

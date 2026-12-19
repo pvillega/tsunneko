@@ -117,7 +117,7 @@ struct WeeklyReviewView: View {
       }
     }
     RitualSection("Limits", systemImage: "gauge.with.dots.needle.67percent") {
-      let warnings = model.warnings(at: Date())
+      let warnings = model.warnings(at: AppClock.now)
       if warnings.isEmpty { Text("Within your limits.").foregroundStyle(.secondary) }
       ForEach(warnings, id: \.self) {
         Label(model.describe($0), systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
@@ -126,7 +126,7 @@ struct WeeklyReviewView: View {
   }
 
   @ViewBuilder var plan: some View {
-    if let capacity = model.capacityThisWeek(at: Date()) {
+    if let capacity = model.capacityThisWeek(at: AppClock.now) {
       let color: Color =
         capacity.level == .red ? .red : capacity.level == .amber ? .orange : .green
       RitualSection("Capacity this week", systemImage: "chart.bar.fill") {

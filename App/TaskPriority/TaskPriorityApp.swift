@@ -147,7 +147,8 @@ struct MenuContent: View {
           Button {
             show("main")
           } label: {
-            Image(systemName: "macwindow").frame(width: 26, height: 26).contentShape(.circle)
+            Label("Open the main window", systemImage: "macwindow").labelStyle(.iconOnly)
+              .frame(width: 26, height: 26).contentShape(.circle)
           }
           .buttonStyle(.borderless)
           .help("Open the main window")
@@ -156,7 +157,8 @@ struct MenuContent: View {
             Button("Guide") { showHelp(.menu) }
             Button("Glossary") { showHelp(.glossary) }
           } label: {
-            Image(systemName: "questionmark.circle").frame(width: 26, height: 26)
+            Label("Help", systemImage: "questionmark.circle").labelStyle(.iconOnly)
+              .frame(width: 26, height: 26)
           }
           .menuStyle(.borderlessButton)
           .fixedSize()
@@ -166,14 +168,16 @@ struct MenuContent: View {
             openSettings()
             dismiss()
           } label: {
-            Image(systemName: "gearshape").frame(width: 26, height: 26).contentShape(.circle)
+            Label("Settings", systemImage: "gearshape").labelStyle(.iconOnly)
+              .frame(width: 26, height: 26).contentShape(.circle)
           }
           .buttonStyle(.borderless)
           .help("Settings")
           Button {
             NSApplication.shared.terminate(nil)
           } label: {
-            Image(systemName: "power").frame(width: 26, height: 26).contentShape(.circle)
+            Label("Quit", systemImage: "power").labelStyle(.iconOnly)
+              .frame(width: 26, height: 26).contentShape(.circle)
           }
           .buttonStyle(.borderless)
           .help("Quit")

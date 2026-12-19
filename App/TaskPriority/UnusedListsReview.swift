@@ -16,7 +16,7 @@ struct UnusedListsReview: View {
       HStack {
         Toggle("Check for unused lists every 15 days", isOn: $model.settings.checksUnusedLists)
         Spacer()
-        Button("Check now") { Task { await model.checkUnusedLists(now: Date()) } }
+        Button("Check now") { Task { await model.checkUnusedLists(now: AppClock.now) } }
           .controlSize(.small)
       }
       if candidates.isEmpty {

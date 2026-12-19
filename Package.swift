@@ -26,6 +26,8 @@ let package = Package(
     .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0"),
     // Official MCP Swift SDK (D4). Pre-1.0, so pinned exactly.
     .package(url: "https://github.com/modelcontextprotocol/swift-sdk", exact: "0.12.1"),
+    // Generated-input tests for the invariants target only. Pinned exactly so a seed keeps replaying.
+    .package(url: "https://github.com/x-sheep/swift-property-based", exact: "2.1.0"),
   ],
   targets: [
     .target(name: "TaskPriorityCore"),
@@ -50,5 +52,14 @@ let package = Package(
     .testTarget(name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"]),
     .testTarget(name: "TaskPriorityIPCTests", dependencies: ["TaskPriorityIPC"]),
     .testTarget(name: "TaskPriorityAppleTests", dependencies: ["TaskPriorityApple"]),
+    // Rules taken from the requirements, each tagged with its requirement ID, run on generated
+    // inputs. Change a rule only when its requirement changes; see the README in the target.
+    .testTarget(
+      name: "TaskPriorityInvariants",
+      dependencies: [
+        "TaskPriorityCore", "TaskPriorityStore",
+        .product(name: "PropertyBased", package: "swift-property-based"),
+      ],
+      exclude: ["README.md"]),
   ]
 )

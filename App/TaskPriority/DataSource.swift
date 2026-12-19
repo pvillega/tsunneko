@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import TaskPriorityApple
 
@@ -46,7 +47,7 @@ enum DataSource {
     case .fake:
       let file = dataDirectory.appendingPathComponent(DataSource.fakeFileName)
       do {
-        return try FakeBridge(fileURL: file)
+        return try FakeBridge(fileURL: file, clock: { AppClock.now })
       } catch {
         fatalError("Cannot read the fake data in \(file.path): \(error)")
       }
@@ -56,17 +57,58 @@ enum DataSource {
   static let fakeFileName = "fake-data.json"
 }
 
+/// The app's current time. Use `AppClock.now` instead of `Date()`.
+///
+/// On fake data, `TP_NOW` freezes it at an ISO 8601 time, such as `2026-12-09T10:00:00+01:00`,
+/// so UI tests and screenshots show the same state at any hour, and the guide picks its lines
+/// with `SeededRandom`. The fake data set is then built around that time too. Real data always
+/// uses the wall clock.
+enum AppClock {
+  static let fixed: Date? = {
+    guard DataSource.current == .fake,
+      let text = ProcessInfo.processInfo.environment["TP_NOW"]
+    else { return nil }
+    guard let date = try? Date(text, strategy: .iso8601) else {
+      fatalError("TP_NOW is not an ISO 8601 time with a time zone: \(text)")
+    }
+    return date
+  }()
+
+  static var now: Date { fixed ?? Date() }
+
+  /// A fixed-seed generator (SplitMix64) for random choices, such as the guide's lines, while
+  /// the clock is frozen.
+  struct SeededRandom: RandomNumberGenerator {
+    var state: UInt64 = 0x9E37_79B9_7F4A_7C15
+
+    mutating func next() -> UInt64 {
+      state &+= 0x9E37_79B9_7F4A_7C15
+      var z = state
+      z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+      z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+      return z ^ (z >> 31)
+    }
+  }
+}
+
 extension UserDefaults {
   /// The app's preferences (list roles, settings). On fake data they live in their own suite,
   /// `<bundle id>.fake`, so fake list IDs never reach a real-data run and the other way round.
-  /// On real data this is `.standard`. Use it instead of `UserDefaults.standard`.
+  /// With `TP_DATA_DIR` the suite also names that folder, so each data folder, such as a UI test's,
+  /// starts with its own preferences. On real data this is `.standard`. Use it instead of
+  /// `UserDefaults.standard`.
   // UserDefaults is thread-safe but not marked Sendable in this SDK.
   nonisolated(unsafe) static let app: UserDefaults = {
     switch DataSource.current {
     case .real: return .standard
     case .fake:
       let bundle = Bundle.main.bundleIdentifier ?? "dev.pvillega.taskpriority"
-      return UserDefaults(suiteName: "\(bundle).fake") ?? .standard
+      var suite = "\(bundle).fake"
+      if let path = ProcessInfo.processInfo.environment["TP_DATA_DIR"] {
+        let digest = SHA256.hash(data: Data(path.utf8))
+        suite += "." + digest.prefix(8).map { String(format: "%02x", $0) }.joined()
+      }
+      return UserDefaults(suiteName: suite) ?? .standard
     }
   }()
 }

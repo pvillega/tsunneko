@@ -28,7 +28,7 @@ extension AppModel {
   /// Logs the ritual and, when the Rituals list exists, completes its reminder so the next
   /// occurrence becomes the one Reminders notifies about.
   func finishRitual(_ kind: Ritual.Kind, outcome: RitualLogRecord.Outcome) {
-    let now = Date()
+    let now = AppClock.now
     let trigger =
       settings.rituals.first { $0.kind == kind }?.lastTrigger(before: now, calendar: .current)
       ?? now
@@ -118,7 +118,7 @@ extension AppModel {
       for (index, id) in order.enumerated() {
         guard var record = try store.task(id: id) else { continue }
         record.planRank = index + 1
-        try store.save(record, at: Date())
+        try store.save(record, at: AppClock.now)
       }
     }
   }
