@@ -69,7 +69,9 @@ extension Store {
   /// - Title and notes edits made in Reminders win. Moving a reminder to another list with a role
   ///   applies that role (project, area, Someday, Waiting For); staying in a list does not, so
   ///   what the owner set in task-priority for it survives.
-  /// - Completed in Reminders: the task becomes done. Un-completed: it becomes a next action again.
+  /// - Completed in Reminders: the task becomes done. Un-completed: a done or dropped task becomes
+  ///   a next action again (an inbox item when it has no area yet), so a drop can be undone in
+  ///   Reminders (Q4; the owner decided this on 12 Dec 2026).
   ///   A completed occurrence of a recurring reminder arrives as a new completed reminder; it is not
   ///   imported, because its series keeps the original identifier (M0 spike 2).
   /// - A due date set or changed in Reminders sets the task's time, or its Not before date when it
@@ -156,10 +158,9 @@ extension Store {
             taskId: next.id, projectId: next.projectId, kind: .done,
             at: reminder.completionDate ?? now, minutes: next.estimateLikely ?? 0,
             detail: "completed in Reminders"))
-      } else if !reminder.isCompleted
-        && (next.status == .done || (next.status == .dropped && advanced))
-      {
-        // A routine dropped as "skip this time" comes back with its next date.
+      } else if !reminder.isCompleted && (next.status == .done || next.status == .dropped) {
+        // Un-completed in Reminders, or a routine dropped as "skip this time" that Reminders
+        // moved to its next date: dropping is undone by reopening the reminder (Q4, OPEN-1).
         next.status = next.areaId == nil ? .inbox : .next
         result.reopened.append(next)
         // A routine moving to its next date is not a reopen; un-completing it in Reminders is,

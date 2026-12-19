@@ -496,6 +496,7 @@ extension HelpTopic {
       .bullets([
         "Only lists with a role are read. Other lists are left alone.",
         "New reminders in those lists arrive in the inbox. Edits and completions are picked up.",
+        "Un-completing a reminder in Reminders brings a done or dropped task back as a next action (to the inbox if it was never clarified), so a drop can always be undone there.",
         "A date set on a reminder in Reminders is read as “available from”: with a time it becomes the task's time, without one its Not before date. It never becomes a deadline; real deadlines come only from `due` when you capture or **Real deadline (rare)** when you clarify.",
         "A repeating reminder is a routine: it is hidden until its date, then competes like any task. **Done** completes it, Reminders moves it to its next date, and the next sync hides it again until then. The repeat itself is set in Reminders. Completing it in Reminders instead counts as done in Tsunneko too. **Drop** on a routine asks: **Skip this time** completes this occurrence and it comes back on its next date; **Stop repeating** removes the repeat in Reminders and completes the reminder, without deleting it.",
         "Moving a reminder into another list with a role applies that role: a project or area list sets its project or area, a Someday / Maybe or Waiting For list its status. A reminder that stays in its list keeps what you set in Tsunneko.",
@@ -621,7 +622,7 @@ extension HelpTopic {
       ),
       .term(
         "Drop",
-        "Letting something go. The reminder is completed and the task marked dropped; nothing is deleted."
+        "Letting something go. The reminder is completed and the task marked dropped; nothing is deleted. Un-completing the reminder in Reminders brings it back."
       ),
       .term(
         "Not before",
