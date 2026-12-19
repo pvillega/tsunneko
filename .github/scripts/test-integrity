@@ -195,7 +195,7 @@ def scan(path, src):
         if fn and "{" not in clean[attr_end:fn.start()]:
             starts.append((fn, arguments))
     if xctest:
-        for fn in re.finditer(r"\bfunc\s+(test\w*)\s*\(", clean):
+        for fn in re.finditer(r"\bfunc\s+(test\w*)(?=\s*\()", clean):
             starts.append((fn, ""))
 
     tests = {}
