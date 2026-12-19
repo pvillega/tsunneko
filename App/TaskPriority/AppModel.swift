@@ -23,7 +23,7 @@ final class AppModel {
     didSet { settings.save() }
   }
   /// The current minute, for views that cannot host a `TimelineView`, such as the menu-bar label.
-  var clock = Date()
+  var clock = AppClock.now
   private var clockTimer: Timer?
   var lastSync: Date?
   var lastSyncSummary = "Not synced yet"
@@ -63,22 +63,25 @@ final class AppModel {
     sync = SyncService(
       bridge: bridge, store: store,
       snapshots: SnapshotStore(directory: base.appendingPathComponent("snapshots")),
-      specialLists: { SpecialLists.roles() })
+      specialLists: { SpecialLists.roles() }, clock: { AppClock.now })
     service = TaskService(store: store, reminders: bridge)
     sync.onSync = { [weak self] report in
       Task { @MainActor in self?.didSync(report) }
     }
     // Ticks on each whole minute, as the panel's TimelineView does, so the menu bar and the panel
-    // change their countdowns together. Repeats stay aligned to the first fire date.
-    let nextMinute = Calendar.current.nextDate(
-      after: Date(), matching: DateComponents(second: 0), matchingPolicy: .nextTime)!
-    let timer = Timer(fire: nextMinute, interval: 60, repeats: true) { [weak self] _ in
-      Task { @MainActor in self?.clock = Date() }
+    // change their countdowns together. Repeats stay aligned to the first fire date. A clock
+    // frozen by TP_NOW never ticks.
+    if AppClock.fixed == nil {
+      let nextMinute = Calendar.current.nextDate(
+        after: Date(), matching: DateComponents(second: 0), matchingPolicy: .nextTime)!
+      let timer = Timer(fire: nextMinute, interval: 60, repeats: true) { [weak self] _ in
+        Task { @MainActor in self?.clock = AppClock.now }
+      }
+      timer.tolerance = 0.1
+      // .common keeps it ticking while the menu-bar panel is open.
+      RunLoop.main.add(timer, forMode: .common)
+      clockTimer = timer
     }
-    timer.tolerance = 0.1
-    // .common keeps it ticking while the menu-bar panel is open.
-    RunLoop.main.add(timer, forMode: .common)
-    clockTimer = timer
     // Sync runs from launch, not only once the menu has been opened.
     Task { await self.start() }
   }
@@ -101,7 +104,7 @@ final class AppModel {
       forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
     ) { [weak self] _ in
       Task { @MainActor in
-        self?.lastWake = Date()
+        self?.lastWake = AppClock.now
         self?.syncNow()
       }
     }
@@ -113,7 +116,7 @@ final class AppModel {
   /// Re-estimates travel for upcoming events with a location; runs after each sync.
   func refreshTravel() {
     let destinations = bridge.travelDestinations(
-      in: DateInterval(start: Date(), duration: 6 * 3600))
+      in: DateInterval(start: AppClock.now, duration: 6 * 3600))
     guard !destinations.isEmpty else { return }
     let travel = travel
     Task {
@@ -122,7 +125,7 @@ final class AppModel {
   }
 
   /// The engine's input for `now`: the store plus calendar events from yesterday to a week ahead.
-  nonisolated func engineContext(now: Date = Date()) throws -> EngineContext {
+  nonisolated func engineContext(now: Date = AppClock.now) throws -> EngineContext {
     let calendar = Calendar.current
     let settings = AppSettings.load()
     let start = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: now))!

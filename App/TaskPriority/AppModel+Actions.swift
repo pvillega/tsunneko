@@ -54,20 +54,20 @@ extension AppModel {
 
   func capture(_ text: String) {
     var created: [TaskRecord] = []
-    perform { created = try service.capture(text, calendar: .current, now: Date()) }
+    perform { created = try service.capture(text, calendar: .current, now: AppClock.now) }
     checkDuplicates(created)
   }
 
-  func complete(_ id: UUID) { perform { try service.complete(id, now: Date()) } }
+  func complete(_ id: UUID) { perform { try service.complete(id, now: AppClock.now) } }
 
   func snooze(_ id: UUID, _ preset: SnoozePreset, note: String?) {
     let until = preset.until(
-      from: Date(), calendar: .current, morningMinute: settings.workStartMinute)
-    perform { try service.snooze(id, until: until, resumeNote: note, now: Date()) }
+      from: AppClock.now, calendar: .current, morningMinute: settings.workStartMinute)
+    perform { try service.snooze(id, until: until, resumeNote: note, now: AppClock.now) }
   }
 
   func setStatus(_ id: UUID, _ status: TaskItem.Status) {
-    perform { try service.setStatus(id, status, now: Date()) }
+    perform { try service.setStatus(id, status, now: AppClock.now) }
   }
 
   /// Whether the task's reminder repeats in Reminders.
@@ -99,7 +99,8 @@ extension AppModel {
     let answer = { (response: NSApplication.ModalResponse) in
       switch response {
       case .alertFirstButtonReturn: skip()
-      case .alertSecondButtonReturn: self.perform { try self.service.stopRoutine(id, now: Date()) }
+      case .alertSecondButtonReturn:
+        self.perform { try self.service.stopRoutine(id, now: AppClock.now) }
       default: break
       }
     }
@@ -112,7 +113,7 @@ extension AppModel {
   }
 
   func clarify(_ id: UUID, _ answer: Clarification) {
-    perform { try service.clarify(id, answer, now: Date()) }
+    perform { try service.clarify(id, answer, now: AppClock.now) }
     if lastError == nil { guideReact(.clarified) }
   }
 
@@ -125,7 +126,7 @@ extension AppModel {
       else { return }
       let lowest = context.tasks.compactMap(\.planRank).min() ?? 0
       record.planRank = lowest - 1
-      try store.save(record, at: Date())
+      try store.save(record, at: AppClock.now)
     }
     if lastError == nil, let name = projects.first(where: { $0.id == projectID })?.name {
       guideReact(.swapped(projectID: projectID.uuidString, name: name))
@@ -133,12 +134,16 @@ extension AppModel {
   }
 
   func mark(_ event: CalendarEvent, _ mark: OccurrenceMark?) {
-    perform { try store.setMark(mark, for: event.key, at: Date()) }
+    perform { try store.setMark(mark, for: event.key, at: AppClock.now) }
   }
 
-  func saveArea(_ area: AreaRecord) { perform { try store.save(area, at: Date()) } }
-  func saveProject(_ project: ProjectRecord) { perform { try store.save(project, at: Date()) } }
-  func deleteProject(_ id: UUID) { perform { try store.softDelete("project", id: id, at: Date()) } }
+  func saveArea(_ area: AreaRecord) { perform { try store.save(area, at: AppClock.now) } }
+  func saveProject(_ project: ProjectRecord) {
+    perform { try store.save(project, at: AppClock.now) }
+  }
+  func deleteProject(_ id: UUID) {
+    perform { try store.softDelete("project", id: id, at: AppClock.now) }
+  }
 }
 
 /// What one snapshot restore did, shown in Settings → Snapshots.
@@ -157,7 +162,7 @@ extension AppModel {
     do {
       let snapshot = try sync.snapshots.read(snapshotURL)
       let result = try bridge.restoreMissing(from: snapshot)
-      try store.remapReminderIDs(result.mapping, now: Date())
+      try store.remapReminderIDs(result.mapping, now: AppClock.now)
       summary.restored = result.restored
       summary.listsCreated = result.listsCreated
       summary.recurrenceDropped = result.recurrenceDropped

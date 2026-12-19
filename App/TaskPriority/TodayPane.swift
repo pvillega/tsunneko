@@ -8,8 +8,8 @@ struct TodayPane: View {
 
   var body: some View {
     TimelineView(.everyMinute) { context in
-      if let today = model.todayView(at: context.date) {
-        let timeline = model.timeline(at: context.date)
+      if let today = model.todayView(at: context.now) {
+        let timeline = model.timeline(at: context.now)
         ScrollView {
           VStack(alignment: .leading, spacing: 8) {
             if let timeline {
@@ -23,7 +23,7 @@ struct TodayPane: View {
                 ForEach(Array(today.commitments.enumerated()), id: \.offset) { index, item in
                   if index > 0 { Divider().padding(.leading, 60) }
                   CommitmentRow(
-                    model: model, commitment: item, now: context.date,
+                    model: model, commitment: item, now: context.now,
                     isNext: timeline?.next?.commitment == item)
                 }
               }

@@ -29,7 +29,8 @@ private func minuteBinding(_ binding: Binding<Int>) -> Binding<Date> {
   Binding(
     get: {
       Calendar.current.date(
-        byAdding: .minute, value: binding.wrappedValue, to: Calendar.current.startOfDay(for: Date())
+        byAdding: .minute, value: binding.wrappedValue,
+        to: Calendar.current.startOfDay(for: AppClock.now)
       )!
     },
     set: {
@@ -219,7 +220,7 @@ struct AreasSettings: View {
             model.saveProject(
               ProjectRecord(
                 Project(name: newProject, areaID: area, share: model.settings.newProjectShare),
-                at: Date()))
+                at: AppClock.now))
             newProject = ""
           }
           .disabled(newProject.isEmpty || projectArea == nil)

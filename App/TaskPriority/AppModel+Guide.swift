@@ -34,7 +34,7 @@ extension AppModel {
   /// The menu just opened: start a new opening and maybe say something.
   /// Before setup there are no areas or capacity to judge, so the guide waits for it.
   func guideMenuOpened(inboxOpen: Bool) {
-    let now = Date()
+    let now = AppClock.now
     guideOpenedAt = now
     guideMenuOpen = true
     inboxPaneOpen = inboxOpen
@@ -55,7 +55,7 @@ extension AppModel {
     if guideMenuOpen {
       guideSpeak(events: [event])
     } else {
-      guidePending = (event, Date())
+      guidePending = (event, AppClock.now)
     }
   }
 
@@ -83,12 +83,19 @@ extension AppModel {
   /// Asks the engine, and shows its bubble if it has one.
   func guideSpeak(events: [GuideEvent]) {
     guard let pack = guidePack, let opened = guideOpenedAt else { return }
-    let now = Date()
+    let now = AppClock.now
     let engine = GuideEngine(
       pack: pack, generic: Self.guideGeneric, settings: settings.guide, calendar: .current)
     var memory = guideMemory
-    let bubble = engine.decide(
-      guideSnapshot(opened: opened, now: now), events: events, memory: &memory, now: now)
+    let snapshot = guideSnapshot(opened: opened, now: now)
+    let bubble: GuideBubble?
+    if AppClock.fixed != nil {
+      // With the clock frozen by TP_NOW, the line choice repeats too, so screenshots match.
+      var random = AppClock.SeededRandom()
+      bubble = engine.decide(snapshot, events: events, memory: &memory, now: now, using: &random)
+    } else {
+      bubble = engine.decide(snapshot, events: events, memory: &memory, now: now)
+    }
     guideMemory = memory
     if let bubble { guideBubble = bubble }
   }
@@ -97,7 +104,8 @@ extension AppModel {
   func guideMuteToday() {
     guard let bubble = guideBubble else { return }
     let calendar = Calendar.current
-    let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: Date()))!
+    let tomorrow = calendar.date(
+      byAdding: .day, value: 1, to: calendar.startOfDay(for: AppClock.now))!
     var memory = guideMemory
     memory.mute(bubble.trigger, until: tomorrow)
     guideMemory = memory

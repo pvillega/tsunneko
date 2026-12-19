@@ -38,6 +38,11 @@ enum Surface {
   }
 }
 
+extension TimelineViewDefaultContext {
+  /// The time to draw: the timeline's date, or the clock frozen by `TP_NOW` (`AppClock`).
+  var now: Date { AppClock.fixed ?? date }
+}
+
 extension EnvironmentValues {
   /// True inside a window page, where groups and cards are solid platters.
   @Entry var onPage = false

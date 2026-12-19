@@ -11,7 +11,7 @@ struct BoardView: View {
     // Read so the board redraws after every sync or change, not only once a minute.
     let _ = model.revision
     TimelineView(.everyMinute) { timeline in
-      if let context = try? model.engineContext(now: timeline.date) {
+      if let context = try? model.engineContext(now: timeline.now) {
         let starving = Set(context.starvingProjects.map(\.id))
         let columns = context.projects.filter { $0.status == .active }
           .map { project -> (Project, Area?) in

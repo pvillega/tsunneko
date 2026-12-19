@@ -41,7 +41,7 @@ extension AppModel {
   /// Saves `goal` and makes `serving` the exact set of projects that serve it (a project serves
   /// at most one goal, so linking here unlinks it from any other).
   func saveGoal(_ goal: Goal, serving: Set<UUID>) {
-    let now = Date()
+    let now = AppClock.now
     perform {
       var record = try store.goals().first { $0.id == goal.id } ?? GoalRecord(goal, at: now)
       record.apply(goal)
@@ -63,7 +63,7 @@ extension AppModel {
   func setGoalStatus(_ goal: Goal, _ status: Goal.Status) {
     var copy = goal
     copy.status = status
-    copy.closedAt = status == .active ? nil : Date()
+    copy.closedAt = status == .active ? nil : AppClock.now
     saveGoal(copy, serving: Set(projects(serving: goal.id).map(\.id)))
     if status != .active, lastError == nil {
       guideReact(
@@ -79,7 +79,7 @@ extension AppModel {
 
   func checkIn(_ goalID: UUID, _ rating: GoalCheckIn.Rating, note: String) {
     perform {
-      try store.record(GoalCheckIn(goalID: goalID, rating: rating, note: note, at: Date()))
+      try store.record(GoalCheckIn(goalID: goalID, rating: rating, note: note, at: AppClock.now))
     }
     if lastError == nil, let name = goals.first(where: { $0.id == goalID })?.name {
       guideReact(.goalCheckedIn(name: name, rating: rating))
@@ -87,7 +87,7 @@ extension AppModel {
   }
 
   /// The horizon a target year suggests today, given the Annual Review date.
-  func suggestedHorizon(targetYear: Int, at now: Date = Date()) -> Goal.Horizon {
+  func suggestedHorizon(targetYear: Int, at now: Date = AppClock.now) -> Goal.Horizon {
     .suggested(targetYear: targetYear, now: now, review: settings.annualReview, calendar: .current)
   }
 
@@ -146,7 +146,7 @@ extension AppModel {
   /// projects still in `candidates` apply; a link the owner did not touch is never cleared.
   func applyGoalLinks(_ links: [LinkKey: UUID?], candidates: [LinkCandidate]) {
     let keys = Set(candidates.map(\.key))
-    let now = Date()
+    let now = AppClock.now
     perform {
       let all = try store.projects()
       for (key, goal) in links where keys.contains(key) {
