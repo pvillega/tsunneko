@@ -7,61 +7,80 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-black.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Bad alibi. Give it five minutes and I’ll back you up." },
-      { "id": "tsunneko-black.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}”, {day}. You weren’t there. One note to rebook should do it." }
+      { "id": "tsunneko-black.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}”, {day}. Filed under Missed. Done or Drop? No interrogation." },
+      { "id": "tsunneko-black.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Evidence says “{task}” was due {when}. What’s still open?" },
+      { "id": "tsunneko-black.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Check Missed. Just the facts, please." }
     ],
     "headsUp": [
       { "id": "tsunneko-black.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "“{event}”. You’ve got {minutes} min. Close the case here and get ready." },
       { "id": "tsunneko-black.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”, right on cue. Your own reminder, detective. Take the lead." },
-      { "id": "tsunneko-black.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” went quiet. Follow the lead. Ask for an update." }
+      { "id": "tsunneko-black.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” went quiet. Follow the lead. Ask for an update." },
+      { "id": "tsunneko-black.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to switch to “{event}”. Mark the page before the trail goes cold." },
+      { "id": "tsunneko-black.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "A tip from a reliable source: “{task}”. The source is you." },
+      { "id": "tsunneko-black.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Any leads on “{waiting}”? One discreet enquiry should do it." }
     ],
     "ritualDue": [
       { "id": "tsunneko-black.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Don’t chase every lead. Plan the day around the strongest one." },
       { "id": "tsunneko-black.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Stop digging. Log the next clue and close up for tonight." },
       { "id": "tsunneko-black.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Open the old files. Anything still waiting on a reply?" },
-      { "id": "tsunneko-black.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review due. Don’t trust memory. Look at the goals you closed." }
+      { "id": "tsunneko-black.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review due. Don’t trust memory. Look at the goals you closed." },
+      { "id": "tsunneko-black.ritualDue.second", "mood": "smug", "text": "Ritual due. Open the file. I’ve got your back." }
     ],
     "overLimit": [
       { "id": "tsunneko-black.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals, limit {limit}. Suspicious. Set the weakest aside." },
       { "id": "tsunneko-black.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} open cases? Limit’s {limit}. Put one on ice." },
       { "id": "tsunneko-black.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today. The evidence says {limit}. Move the extras." },
-      { "id": "tsunneko-black.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Those hours leave little room for surprises. Clear a slot, just in case." }
+      { "id": "tsunneko-black.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Those hours leave little room for surprises. Clear a slot, just in case." },
+      { "id": "tsunneko-black.overLimit.second", "mood": "worried", "text": "Your alibi requires two of you. I count one. What can wait?" }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-black.inboxGrowing.pile", "mood": "annoyed", "text": "Inbox count: {count}. Open the oldest file. Decide what it needs." },
-      { "id": "tsunneko-black.inboxGrowing.age", "mood": "worried", "text": "{days} days and no decision. Reopen that oldest inbox case." }
+      { "id": "tsunneko-black.inboxGrowing.pile", "mood": "annoyed", "text": "Inbox count: {count}. Open the oldest case. What's the first clue?" },
+      { "id": "tsunneko-black.inboxGrowing.age", "mood": "worried", "text": "{days} days and no decision. Reopen that oldest inbox case." },
+      { "id": "tsunneko-black.inboxGrowing.second", "mood": "smug", "text": "Check the oldest item in the inbox. It may be a dead end." }
     ],
     "projectStarving": [
       { "id": "tsunneko-black.projectStarving.turn", "mood": "worried", "text": "“{project}” is slipping through the cracks. Chase one lead today." },
-      { "id": "tsunneko-black.projectStarving.absence", "mood": "annoyed", "text": "“{project}” went missing {days} days ago. Time to pick up the trail." }
+      { "id": "tsunneko-black.projectStarving.absence", "mood": "annoyed", "text": "“{project}” went missing {days} days ago. Time to pick up the trail." },
+      { "id": "tsunneko-black.projectStarving.second", "mood": "worried", "text": "“{project}” is slipping out of sight. Reopen that file for five minutes." }
     ],
     "taskCompleted": [
       { "id": "tsunneko-black.taskCompleted.done", "mood": "pleased", "text": "Case closed. Hmph. I knew you had it." },
       { "id": "tsunneko-black.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "First case of the day solved. I’ll admit that was quick thinking." },
       { "id": "tsunneko-black.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I checked twice. Impressive." },
-      { "id": "tsunneko-black.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Nothing left in Now. Don’t invent a mystery. Take five." }
+      { "id": "tsunneko-black.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Nothing left in Now. Don’t invent a mystery. Take five." },
+      { "id": "tsunneko-black.taskCompleted.aside", "mood": "pleased", "text": "Case closed. I had no doubts. That file of contingency plans proves nothing." }
     ],
     "freeGap": [
       { "id": "tsunneko-black.freeGap.fits", "mood": "smug", "text": "{minutes} min unaccounted for. I’d investigate “{task}”." },
       { "id": "tsunneko-black.freeGap.short", "mood": "worried", "when": ["short"], "text": "Less than an hour. Stick to one case: “{task}”." },
-      { "id": "tsunneko-black.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Time to dig into “{task}”. Silence your phone. I’ll keep watch." }
+      { "id": "tsunneko-black.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Time to dig into “{task}”. Silence your phone. I’ll keep watch." },
+      { "id": "tsunneko-black.freeGap.second", "mood": "pleased", "text": "I checked the timeline. {minutes} min free. “{task}” fits." }
     ],
     "idle": [
-      { "id": "tsunneko-black.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Trail’s gone cold after {hours} hours. Start with a small clue." },
-      { "id": "tsunneko-black.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. What are you avoiding? Name the snag first." }
+      { "id": "tsunneko-black.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours since the last clue. Stuck? Retrace just the last step." },
+      { "id": "tsunneko-black.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. What are you avoiding? Name the snag first." },
+      { "id": "tsunneko-black.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "The trail’s quiet. If you’re still investigating, take a minute for air." },
+      { "id": "tsunneko-black.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. Let’s examine the motive for all that snoozing." }
     ],
     "endOfDay": [
       { "id": "tsunneko-black.endOfDay.close", "mood": "sleepy", "text": "{time}. Nothing more to see here. Get home safe." },
       { "id": "tsunneko-black.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No completions on file. That proves nothing about your effort. Rest." },
-      { "id": "tsunneko-black.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} closed today. I’ll take the night shift. Off you go." }
+      { "id": "tsunneko-black.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} closed today. I’ll take the night shift. Off you go." },
+      { "id": "tsunneko-black.endOfDay.second", "mood": "sleepy", "text": "Casework ends here. I’ll watch the door. You go home." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-black.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} closed cases. I may need a bigger cabinet. Well done." },
-      { "id": "tsunneko-black.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row. I’m seeing a pattern I rather like." },
+      { "id": "tsunneko-black.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. I’m seeing a pattern I rather like." },
       { "id": "tsunneko-black.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Checked the files. New record, beyond doubt." },
-      { "id": "tsunneko-black.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. Don’t ask how closely I’ve been watching." }
+      { "id": "tsunneko-black.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. Don’t ask how closely I’ve been watching." },
+      { "id": "tsunneko-black.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} closed cases in all. No coincidence, I’m afraid. You’re good." },
+      { "id": "tsunneko-black.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} consecutive workdays. That’s a pattern I’d testify to." },
+      { "id": "tsunneko-black.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record, {count}. I checked the figures. Twice. For professional reasons." },
+      { "id": "tsunneko-black.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Best on file. I’m calling off the search for more work." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-black.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Proof at last. As if I needed it." }
+      { "id": "tsunneko-black.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Proof at last. As if I needed it." },
+      { "id": "tsunneko-black.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Conclusive evidence. You're good at this." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-black.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan filed. Stick to your first lead. It’s a good one." },
@@ -71,36 +90,48 @@
       { "id": "tsunneko-black.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly files checked. Thorough work. You missed my smile, though." },
       { "id": "tsunneko-black.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Weekly Review skipped. Check for loose ends in Waiting." },
       { "id": "tsunneko-black.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year’s evidence reviewed. Verdict: you’ve come far." },
-      { "id": "tsunneko-black.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Annual file unopened? Note one lesson before the trail fades." }
+      { "id": "tsunneko-black.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Annual file unopened? Note one lesson before the trail fades." },
+      { "id": "tsunneko-black.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. I’ll file that under good judgement." },
+      { "id": "tsunneko-black.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Leave a note. Memories make unreliable witnesses." }
     ],
     "goalClosed": [
       { "id": "tsunneko-black.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” solved. I suspected you’d pull it off. I was right." },
-      { "id": "tsunneko-black.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” closed without a chase. Smart. Know when to walk away." }
+      { "id": "tsunneko-black.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” closed without a chase. Smart. Know when to walk away." },
+      { "id": "tsunneko-black.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. You cracked it. I’ll deny smiling under questioning." },
+      { "id": "tsunneko-black.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” closed by choice. No further investigation necessary." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-black.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” checks out. Keep following that lead." },
       { "id": "tsunneko-black.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” moving slowly? Follow one lead this week." },
-      { "id": "tsunneko-black.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” at a dead end? Name the missing piece. We’ll find it." }
+      { "id": "tsunneko-black.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” at a dead end? Name the missing piece. We’ll find it." },
+      { "id": "tsunneko-black.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on course. I looked for a catch. Couldn’t find one." },
+      { "id": "tsunneko-black.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow progress on “{goal}”? Set aside ten minutes for one promising lead." },
+      { "id": "tsunneko-black.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stalled. What fact would break the case open?" }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-black.inboxCleared.empty", "mood": "proud", "text": "{count} suspects, inbox empty. Impeccable paperwork." }
+      { "id": "tsunneko-black.inboxCleared.empty", "mood": "proud", "text": "{count} suspects, inbox empty. Impeccable paperwork." },
+      { "id": "tsunneko-black.inboxCleared.second", "mood": "proud", "text": "An empty inbox. I searched for a catch. There isn’t one." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-black.projectSwapped.swap", "mood": "pleased", "text": "Back on “{project}”. Good instincts. Follow the first clue." }
+      { "id": "tsunneko-black.projectSwapped.swap", "mood": "pleased", "text": "Back on “{project}”. Good instincts. Follow the first clue." },
+      { "id": "tsunneko-black.projectSwapped.second", "mood": "smug", "text": "“{project}” takes priority. What’s the next lead worth following?" }
     ],
     "taskDropped": [
-      { "id": "tsunneko-black.taskDropped.drop", "mood": "smug", "text": "“{task}” filed away after {days} days. Good. A cold trail is a cold trail." }
+      { "id": "tsunneko-black.taskDropped.drop", "mood": "smug", "text": "“{task}” filed away after {days} days. Good. A cold trail is a cold trail." },
+      { "id": "tsunneko-black.taskDropped.second", "mood": "pleased", "text": "After {days} days, “{task}” is off the books. No appeal from me." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-black.welcomeBack.return", "mood": "pleased", "text": "Missing for {days} days. Case closed. Glad you’re safe. Check Now." },
       { "id": "tsunneko-black.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "I nearly put up posters. Never mind. Check today’s calendar first." },
-      { "id": "tsunneko-black.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Overdue files waiting. Don’t panic. Check which one still matters." }
+      { "id": "tsunneko-black.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Overdue files waiting. Don’t panic. Check which one still matters." },
+      { "id": "tsunneko-black.welcomeBack.second", "mood": "pleased", "text": "You’re back. I had a description ready. Entirely routine." }
     ],
     "weekRecap": [
       { "id": "tsunneko-black.weekRecap.recap", "mood": "smug", "text": "{done} last week. Check the evidence before you call it a waste." },
       { "id": "tsunneko-black.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. I checked the archives. Your best yet." },
       { "id": "tsunneko-black.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{before}, then {done} last week. Evidence of progress, I’d say." },
-      { "id": "tsunneko-black.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week’s file is blank. No interrogation. Pick one lead." }
+      { "id": "tsunneko-black.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week’s file is blank. No interrogation. Pick one lead." },
+      { "id": "tsunneko-black.weekRecap.second", "mood": "smug", "text": "Which clue did last week leave us for this one?" }
     ]
   }
 }

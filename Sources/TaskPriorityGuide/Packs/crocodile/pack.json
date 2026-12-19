@@ -7,27 +7,34 @@
   "lines": {
     "overdue": [
       { "id": "crocodile.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is overdue. Quit circling. Take a five-minute bite." },
-      { "id": "crocodile.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}”? Snap up another time. It’s fixable." }
+      { "id": "crocodile.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Found “{appointment}” lurking in Missed. Done or Drop? Make it snappy." },
+      { "id": "crocodile.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been lurking since {when}. Take a bite before it gets any bigger." },
+      { "id": "crocodile.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Check “{appointment}” in Missed. Did you catch it or let it go?" }
     ],
     "headsUp": [
       { "id": "crocodile.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Let go of what you’re doing. Go!" },
       { "id": "crocodile.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There! Grab it before it slips away." },
-      { "id": "crocodile.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still lurking over “{waiting}”? Ask for news. Mind the teeth." }
+      { "id": "crocodile.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still lurking over “{waiting}”? Ask for news. Mind the teeth." },
+      { "id": "crocodile.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” coming up. {minutes} min to get your jaws off the current job." },
+      { "id": "crocodile.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Time to snap up “{task}”. Yes, that was your cue." },
+      { "id": "crocodile.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "No bite on “{waiting}”? Toss out a short follow-up." }
     ],
     "ritualDue": [
       { "id": "crocodile.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. What’s worth getting out of the river for?" },
       { "id": "crocodile.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Finish chewing, then find a warm rock." },
       { "id": "crocodile.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Drag that list out of the mud. What can go?" },
-      { "id": "crocodile.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Big teeth, big year. What did you actually catch?" }
+      { "id": "crocodile.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Big teeth, big year. What did you actually catch?" },
+      { "id": "crocodile.ritualDue.second", "mood": "smug", "text": "Ritual waiting. Open wide. One bite at a time." }
     ],
     "overLimit": [
       { "id": "crocodile.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals? Even my jaws have limits. Keep {limit}." },
       { "id": "crocodile.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "You’re holding {projects} projects. Release one before it wriggles free." },
       { "id": "crocodile.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks. Eyes bigger than your stomach. Keep {limit} today." },
-      { "id": "crocodile.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week could swallow you whole. Move a commitment." }
+      { "id": "crocodile.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week could swallow you whole. Move a commitment." },
+      { "id": "crocodile.overLimit.second", "mood": "worried", "text": "Big appetite. Smaller mouth than mine. Take something off the menu." }
     ],
     "inboxGrowing": [
-      { "id": "crocodile.inboxGrowing.pile", "mood": "annoyed", "text": "{count} items in the shallows. Pick off the easiest one." },
+      { "id": "crocodile.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox. Take the easiest bite. I'll keep watch." },
       { "id": "crocodile.inboxGrowing.sort", "mood": "smug", "text": "Inbox getting deep. Wade in now. I’ve got your back." }
     ],
     "projectStarving": [
@@ -38,30 +45,40 @@
       { "id": "crocodile.taskCompleted.done", "mood": "smug", "text": "Snap. Gone. That was a clean catch." },
       { "id": "crocodile.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First catch today! I barely had time to blink." },
       { "id": "crocodile.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Look at that grin. Mine, I mean." },
-      { "id": "crocodile.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now. Basking time. Move over." }
+      { "id": "crocodile.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now. Basking time. Move over." },
+      { "id": "crocodile.taskCompleted.aside", "mood": "pleased", "text": "Finished in one piece. That's more than I can say for my lunch. Nice work." }
     ],
     "freeGap": [
       { "id": "crocodile.freeGap.fits", "mood": "smug", "text": "{minutes} minutes free. Plenty to sink your teeth into “{task}”." },
       { "id": "crocodile.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Big stretch of open water. Go after “{task}” while it’s calm." },
-      { "id": "crocodile.freeGap.short", "mood": "smug", "when": ["short"], "text": "Just a quick bite. “{task}” fits. No seconds." }
+      { "id": "crocodile.freeGap.short", "mood": "smug", "when": ["short"], "text": "Just a quick bite. “{task}” fits. No seconds." },
+      { "id": "crocodile.freeGap.second", "mood": "pleased", "text": "I sized up “{task}”. Fits those {minutes} min with no need to gulp." }
     ],
     "idle": [
-      { "id": "crocodile.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours motionless. Ambush over. Start something small." },
-      { "id": "crocodile.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozed “{task}” again? Bite or let go. Either is fine." }
+      { "id": "crocodile.idle.idle", "mood": "worried", "when": ["idle"], "text": "Quiet waters for {hours} hours. Still hunting? Try a smaller bite." },
+      { "id": "crocodile.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozed “{task}” again? Bite or let go. Either is fine." },
+      { "id": "crocodile.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Lying low? Fine. Even I stretch my jaws now and then." },
+      { "id": "crocodile.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting away. What’s the smallest piece you can grab?" }
     ],
     "endOfDay": [
       { "id": "crocodile.endOfDay.rest", "mood": "sleepy", "text": "It’s {time}. Out of the water. You’re done for today." },
       { "id": "crocodile.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Empty jaws today? Happens to the best of us. Come bask." },
-      { "id": "crocodile.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Full belly, warm rock. That’s the life." }
+      { "id": "crocodile.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Full belly, warm rock. That’s the life." },
+      { "id": "crocodile.endOfDay.second", "mood": "sleepy", "text": "Enough hunting. Out of the water. I saved you a warm rock." }
     ],
     "statsMilestone": [
       { "id": "crocodile.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks down. More than I have teeth. Impressive." },
-      { "id": "crocodile.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row. You really latch on, don’t you?" },
+      { "id": "crocodile.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. You really latch on, don’t you?" },
       { "id": "crocodile.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Suddenly I’m the little one around here." },
-      { "id": "crocodile.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Biggest haul yet. Save some river for tomorrow." }
+      { "id": "crocodile.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Biggest haul yet. Save some river for tomorrow." },
+      { "id": "crocodile.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done. Even I don’t have that many notches on my favourite log." },
+      { "id": "crocodile.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} straight workdays. Once you get a grip, you really hang on." },
+      { "id": "crocodile.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record haul. Try not to look as smug as I do." },
+      { "id": "crocodile.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today? Biggest catch yet. Shut those jaws and bask." }
     ],
     "achievementUnlocked": [
-      { "id": "crocodile.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. I’m grinning. Relax, that’s a good sign." }
+      { "id": "crocodile.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. I’m grinning. Relax, that’s a good sign." },
+      { "id": "crocodile.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}” is yours. That grin? All teeth, no bite. You did well." }
     ],
     "ritualFinished": [
       { "id": "crocodile.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan ready. Go for the first bite while it’s fresh." },
@@ -71,36 +88,48 @@
       { "id": "crocodile.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Mud settled. Nice clear view now." },
       { "id": "crocodile.ritualFinished.weeklyReview-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "Skipped the review? At least check what’s coming downstream." },
       { "id": "crocodile.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. You’ve grown into those teeth." },
-      { "id": "crocodile.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "No annual review? Tell me what you won’t bite off again." }
+      { "id": "crocodile.ritualFinished.annualReview-skipped", "mood": "smug", "when": ["annualReview", "skipped"], "text": "No annual review? Tell me what you won’t bite off again." },
+      { "id": "crocodile.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You got through the ritual. No wrestling, either. Good." },
+      { "id": "crocodile.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Keep an eye on whatever’s still lurking." }
     ],
     "goalClosed": [
       { "id": "crocodile.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! That one put up a fight. Well caught." },
-      { "id": "crocodile.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Good. Your jaws needed a break." }
+      { "id": "crocodile.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Good. Your jaws needed a break." },
+      { "id": "crocodile.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” in the bag! I’d stop grinning if I could." },
+      { "id": "crocodile.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” swim off. Smart. It was taking up the whole river." }
     ],
     "goalCheckedIn": [
       { "id": "crocodile.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on course. Steady now. No need to thrash." },
       { "id": "crocodile.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is crawling. Smaller bites, more often." },
-      { "id": "crocodile.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t budge? Get help with the heavy end." }
+      { "id": "crocodile.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t budge? Get help with the heavy end." },
+      { "id": "crocodile.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is cruising. Keep those strokes nice and lazy." },
+      { "id": "crocodile.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow progress on “{goal}”? Little bites still leave marks." },
+      { "id": "crocodile.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” too big to budge? Which chunk comes loose first?" }
     ],
     "inboxCleared": [
-      { "id": "crocodile.inboxCleared.empty", "mood": "proud", "text": "From {count} to zero. Did you swallow the entire inbox?" }
+      { "id": "crocodile.inboxCleared.empty", "mood": "proud", "text": "From {count} to zero. Did you swallow the entire inbox?" },
+      { "id": "crocodile.inboxCleared.second", "mood": "proud", "text": "That inbox was up to my eyes. You drained it. Nice." }
     ],
     "projectSwapped": [
-      { "id": "crocodile.projectSwapped.swap", "mood": "pleased", "text": "“{project}” is back in range. Pick the smallest bite." }
+      { "id": "crocodile.projectSwapped.swap", "mood": "pleased", "text": "“{project}” is back in range. Pick the smallest bite." },
+      { "id": "crocodile.projectSwapped.second", "mood": "smug", "text": "“{project}” first. Keep your teeth in it for one task." }
     ],
     "taskDropped": [
-      { "id": "crocodile.taskDropped.release", "mood": "smug", "text": "“{task}” after {days} days? Spit it out. Good riddance." }
+      { "id": "crocodile.taskDropped.release", "mood": "smug", "text": "“{task}” after {days} days? Spit it out. Good riddance." },
+      { "id": "crocodile.taskDropped.second", "mood": "pleased", "text": "You finally loosened your grip on “{task}”. Feel that? Room to move." }
     ],
     "welcomeBack": [
       { "id": "crocodile.welcomeBack.back", "mood": "pleased", "text": "{days} days away. I kept your rock warm. Check Now." },
       { "id": "crocodile.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Long time no splash. Ease in at the shallow end. One task." },
-      { "id": "crocodile.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back at last. Deal with the overdue stuff before it bites." }
+      { "id": "crocodile.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back at last. Deal with the overdue stuff before it bites." },
+      { "id": "crocodile.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days! I was keeping watch. No, that wasn’t a nap." }
     ],
     "weekRecap": [
       { "id": "crocodile.weekRecap.recap", "mood": "smug", "text": "{done} last week. A decent haul. What’s next?" },
       { "id": "crocodile.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record catch! I’ll need a wider grin." },
       { "id": "crocodile.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "Up from {before} to {done}. Getting sharper, I see." },
-      { "id": "crocodile.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. No thrashing about to catch up. Start small." }
+      { "id": "crocodile.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. No thrashing about to catch up. Start small." },
+      { "id": "crocodile.weekRecap.second", "mood": "smug", "text": "What’s worth fishing out of last week? Leave the rest in the mud." }
     ]
   }
 }

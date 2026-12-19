@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "gecko-winter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, by the frosty window. Pick a new time." },
-      { "id": "gecko-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was by the frosty window. Try another time." }
+      { "id": "gecko-winter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” went past {when}. Start small. I'll watch the clock." },
+      { "id": "gecko-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Still in Missed: “{appointment}”. I wasn't there. Done or Drop?" },
+      { "id": "gecko-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The deadline for “{task}” was {when}. I'd move one toe in its direction." },
+      { "id": "gecko-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Did “{appointment}” happen on {day}? Mark the result in Missed. That's all." }
     ],
     "headsUp": [
-      { "id": "gecko-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the hot cocoa." },
-      { "id": "gecko-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my snowflake beanie." },
-      { "id": "gecko-winter.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait by the frosty window." }
+      { "id": "gecko-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before {event} takes over. I checked twice. Go." },
+      { "id": "gecko-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Right on cue. One toe in. See how it goes." },
+      { "id": "gecko-winter.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait by the frosty window." },
+      { "id": "gecko-winter.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Only {minutes} min before you break for “{event}”. My tail's pointing at the clock." },
+      { "id": "gecko-winter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "It's that moment you picked for “{task}”. Consider yourself nudged. Gently." },
+      { "id": "gecko-winter.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Any news about “{waiting}”? A line or two if needed. I'll wait here." }
     ],
     "ritualDue": [
-      { "id": "gecko-winter.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before a snow day. I'll notice." },
+      { "id": "gecko-winter.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Keep it short. Better view that way." },
       { "id": "gecko-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the hot cocoa." },
-      { "id": "gecko-winter.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted snowflakes." },
-      { "id": "gecko-winter.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch by the frosty window. What stays?" }
+      { "id": "gecko-winter.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Time for the Weekly Review. Start with the inbox. I can see it." },
+      { "id": "gecko-winter.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review due. Pick a detail you nearly missed." },
+      { "id": "gecko-winter.ritualDue.second", "mood": "smug", "text": "Time to open that ritual. I can stare at it longer than you can." }
     ],
     "overLimit": [
-      { "id": "gecko-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be by the frosty window." },
+      { "id": "gecko-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects and a limit of {limit}. One could stick around in Someday." },
       { "id": "gecko-winter.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count snowflakes instead. Keep {limit}." },
-      { "id": "gecko-winter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, by the frosty window." },
-      { "id": "gecko-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot by the frosty window. Move something." }
+      { "id": "gecko-winter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} in one day? Stick to {limit}. I can count." },
+      { "id": "gecko-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot by the frosty window. Move something." },
+      { "id": "gecko-winter.overLimit.second", "mood": "worried", "text": "I don't see much space for you in there. I'd stick to less. Expert opinion." }
     ],
     "inboxGrowing": [
-      { "id": "gecko-winter.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting snowflakes. Sort the oldest." }
+      { "id": "gecko-winter.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. Pick one. I'll notice the difference." },
+      { "id": "gecko-winter.inboxGrowing.second", "mood": "smug", "text": "The inbox wants your attention. Look at the top item. I already did." }
     ],
     "projectStarving": [
-      { "id": "gecko-winter.projectStarving.attention", "mood": "worried", "text": "I see more of my snowflake beanie than of {project}. Give it ten minutes." }
+      { "id": "gecko-winter.projectStarving.attention", "mood": "worried", "text": "Remember “{project}”? Give it a few minutes. I noticed the gap." },
+      { "id": "gecko-winter.projectStarving.second", "mood": "worried", "text": "“{project}” is getting left out. I noticed. Try one small move." }
     ],
     "taskCompleted": [
       { "id": "gecko-winter.taskCompleted.done", "mood": "pleased", "text": "Done. Drew a tick in the frost. It'll melt. I saw it." },
-      { "id": "gecko-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of snowflakes to count them on." },
+      { "id": "gecko-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} finished today. Correct. I checked twice." },
       { "id": "gecko-winter.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch by the frosty window." },
-      { "id": "gecko-winter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy a snow day." }
+      { "id": "gecko-winter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy a snow day." },
+      { "id": "gecko-winter.taskCompleted.aside", "mood": "pleased", "text": "Done. I cleared a little patch of frost. Wanted to see you finish." }
     ],
     "freeGap": [
-      { "id": "gecko-winter.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break by the frosty window." }
+      { "id": "gecko-winter.freeGap.fits", "mood": "smug", "text": "{minutes} min to try “{task}”. I measured. I was bored." },
+      { "id": "gecko-winter.freeGap.second", "mood": "pleased", "text": "I found {minutes} min that could fit “{task}”. I saw that gap before you did." }
     ],
     "idle": [
-      { "id": "gecko-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about by the frosty window? Start small." },
-      { "id": "gecko-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my snowflake beanie knows it. Do it or drop it." }
+      { "id": "gecko-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "All quiet for {hours} hours. Still thinking? I'll keep still too." },
+      { "id": "gecko-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps coming back. I'm counting. Do you still want it?" },
+      { "id": "gecko-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing crossed off in {hours} hours. I moved first. Your turn to stretch." },
+      { "id": "gecko-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” is back for another snooze. I'd start by peeling off one corner." }
     ],
     "endOfDay": [
       { "id": "gecko-winter.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be by the frosty window tomorrow." },
-      { "id": "gecko-winter.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the hot cocoa." },
-      { "id": "gecko-winter.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the hot cocoa." }
+      { "id": "gecko-winter.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing crossed off today? Doesn't mean you didn't work. Rest." },
+      { "id": "gecko-winter.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the hot cocoa." },
+      { "id": "gecko-winter.endOfDay.second", "mood": "sleepy", "text": "Work stops here. I can see the snow falling. There's room for two." }
     ],
     "statsMilestone": [
       { "id": "gecko-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of snowflakes. Huh." },
-      { "id": "gecko-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here by the frosty window. So are you." },
+      { "id": "gecko-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "A {days}-workday streak! I counted. Twice." },
       { "id": "gecko-winter.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my snowflake beanie." },
-      { "id": "gecko-winter.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the hot cocoa." }
+      { "id": "gecko-winter.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the hot cocoa." },
+      { "id": "gecko-winter.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "You've finished {count} altogether! I counted too. Our numbers match." },
+      { "id": "gecko-winter.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row with a tick. You stuck to it. High praise from me." },
+      { "id": "gecko-winter.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! That's a first. I've got a clear view of the winner." },
+      { "id": "gecko-winter.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Today takes the prize at {count}. Did you see me nod? Good." }
     ],
     "achievementUnlocked": [
-      { "id": "gecko-winter.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my snowflake beanie. Yours, though." }
+      { "id": "gecko-winter.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my snowflake beanie. Yours, though." },
+      { "id": "gecko-winter.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I wrote it on the window. From this side it reads backwards." }
     ],
     "ritualFinished": [
       { "id": "gecko-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the hot cocoa." },
-      { "id": "gecko-winter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before a snow day." }
+      { "id": "gecko-winter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before a snow day." },
+      { "id": "gecko-winter.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You finished that ritual. No loose corner that I can see." },
+      { "id": "gecko-winter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "This ritual can wait, then. I'll pretend I blinked. Carry on." }
     ],
     "goalClosed": [
       { "id": "gecko-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot by the frosty window." },
-      { "id": "gecko-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for a snow day. Sensible." }
+      { "id": "gecko-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for a snow day. Sensible." },
+      { "id": "gecko-winter.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You made good on “{goal}”! I may have applauded. Very quietly." },
+      { "id": "gecko-winter.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You're letting “{goal}” go. I noticed the space. Looks good on you." }
     ],
     "goalCheckedIn": [
-      { "id": "gecko-winter.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot by the frosty window." },
-      { "id": "gecko-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot by the frosty window." },
-      { "id": "gecko-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the hot cocoa." }
+      { "id": "gecko-winter.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "Right on course with “{goal}”. Saw that coming. Keep it steady." },
+      { "id": "gecko-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Not much speed on “{goal}”. Try five minutes. I'll notice." },
+      { "id": "gecko-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stalled on “{goal}”? Ask for another pair of eyes." },
+      { "id": "gecko-winter.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Steady progress on “{goal}”. I checked from two angles." },
+      { "id": "gecko-winter.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking the scenic route. Move one toe. I'll notice." },
+      { "id": "gecko-winter.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has ground to a halt. Find the corner that's stuck." }
     ],
     "inboxCleared": [
-      { "id": "gecko-winter.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the hot cocoa." }
+      { "id": "gecko-winter.inboxCleared.clear", "mood": "proud", "text": "All {count} sorted. Even from up here. Well done." },
+      { "id": "gecko-winter.inboxCleared.second", "mood": "proud", "text": "Not a single thing in the inbox. I made a mark for that. Don't look." }
     ],
     "projectSwapped": [
-      { "id": "gecko-winter.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot by the frosty window." }
+      { "id": "gecko-winter.projectSwapped.switch", "mood": "smug", "text": "“{project}” it is. Good. I'll keep an eye on that one." },
+      { "id": "gecko-winter.projectSwapped.second", "mood": "smug", "text": "“{project}” gets a turn at last. I'm facing that way already." }
     ],
     "taskDropped": [
-      { "id": "gecko-winter.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, by the frosty window. Good." }
+      { "id": "gecko-winter.taskDropped.drop", "mood": "pleased", "text": "You let “{task}” go. I noticed the space it left. Keep it." },
+      { "id": "gecko-winter.taskDropped.second", "mood": "pleased", "text": "You decided to drop “{task}”. The wall's a little lighter now." }
     ],
     "welcomeBack": [
-      { "id": "gecko-winter.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here by the frosty window. Check Now." },
-      { "id": "gecko-winter.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot by the frosty window." }
+      { "id": "gecko-winter.welcomeBack.return", "mood": "pleased", "text": "{days} days. Your side of the glass has thawed. Come look. No hurry." },
+      { "id": "gecko-winter.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "There's a loose end. Start with one. I'll stick around." },
+      { "id": "gecko-winter.welcomeBack.second", "mood": "pleased", "text": "{days} days away and here you are. Same wall. Same me. Room for you." }
     ],
     "weekRecap": [
-      { "id": "gecko-winter.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot by the frosty window. Pick one for today." },
+      { "id": "gecko-winter.weekRecap.week", "mood": "smug", "text": "{done} last week. I noticed. Pick one for today." },
       { "id": "gecko-winter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted snowflakes instead. Start with one." },
-      { "id": "gecko-winter.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my snowflake beanie. Once." }
+      { "id": "gecko-winter.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my snowflake beanie. Once." },
+      { "id": "gecko-winter.weekRecap.second", "mood": "smug", "text": "Take a moment to think back on last week. What looks different from here?" }
     ]
   }
 }

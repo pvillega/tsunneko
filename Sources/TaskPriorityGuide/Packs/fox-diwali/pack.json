@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "fox-diwali.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the marigold arch won’t help. Try five minutes." },
-      { "id": "fox-diwali.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the marigold band if you must. Pick a new time." }
+      { "id": "fox-diwali.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” went past {when}. Skip the grand plan. Open it." },
+      { "id": "fox-diwali.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "One loose end: “{appointment}”. Done or Drop? No alibi needed." },
+      { "id": "fox-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The deadline for “{task}” was {when}. Try the part you already know how to do." },
+      { "id": "fox-diwali.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "About “{appointment}” on {day}… Done or Drop? No trick option." }
     ],
     "headsUp": [
-      { "id": "fox-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the marigold arch. Go." },
-      { "id": "fox-diwali.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my marigold band." },
-      { "id": "fox-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting diyas." }
+      { "id": "fox-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before {event} takes over. Save your work. Slip away quietly." },
+      { "id": "fox-diwali.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your reminder: “{task}”. One move. Nobody needs to know." },
+      { "id": "fox-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting diyas." },
+      { "id": "fox-diwali.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "In {minutes} min it’s time to turn to “{event}”. Make a clean getaway." },
+      { "id": "fox-diwali.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "This is your signal for “{task}”. I can be trained. Apparently." },
+      { "id": "fox-diwali.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Is “{waiting}” still up in the air? Try asking. Disarmingly effective." }
     ],
     "ritualDue": [
-      { "id": "fox-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also admire the rangoli." },
+      { "id": "fox-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Let’s see today’s plan. What’s the shortest route to a win?" },
       { "id": "fox-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to admire the rangoli." },
-      { "id": "fox-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the marigold arch." },
-      { "id": "fox-diwali.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a laddu this year?" }
+      { "id": "fox-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Time for the Weekly Review. Which plan needs a better escape route?" },
+      { "id": "fox-diwali.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "One look back at the year. Which shortcut paid off?" },
+      { "id": "fox-diwali.ritualDue.second", "mood": "smug", "text": "The banner says it’s ritual time. Shall we get a head start for once?" }
     ],
     "overLimit": [
-      { "id": "fox-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect diyas instead. Park one." },
-      { "id": "fox-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the marigold arch." },
-      { "id": "fox-diwali.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can admire the rangoli." },
-      { "id": "fox-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the Diwali gathering." }
+      { "id": "fox-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects and a limit of {limit}. Pick one trail to leave for later." },
+      { "id": "fox-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals competing for time. Which one would you chase first?" },
+      { "id": "fox-diwali.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} in one day? Slip the list back down to {limit}." },
+      { "id": "fox-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the Diwali gathering." },
+      { "id": "fox-diwali.overLimit.second", "mood": "worried", "text": "You’re leaving very little wiggle room. Slip one thing off the list." }
     ],
     "inboxGrowing": [
-      { "id": "fox-diwali.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing diyas in there too? Sort three." }
+      { "id": "fox-diwali.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Dig out one thing worth keeping." },
+      { "id": "fox-diwali.inboxGrowing.second", "mood": "smug", "text": "There’s a decision waiting in the inbox. Can you spot anything you no longer need?" }
     ],
     "projectStarving": [
-      { "id": "fox-diwali.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the marigold arch. “{project}”. Give it one task." }
+      { "id": "fox-diwali.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the marigold arch. “{project}”. Give it one task." },
+      { "id": "fox-diwali.projectStarving.second", "mood": "worried", "text": "“{project}” is going quiet over there. Slip it in before the others notice." }
     ],
     "taskCompleted": [
       { "id": "fox-diwali.taskCompleted.main", "mood": "pleased", "text": "Done. Your grin could light the courtyard. Mine? A trick of the lamps." },
-      { "id": "fox-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my marigold band, but you’d think I was impressed." },
-      { "id": "fox-diwali.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to admire the rangoli. Quick, before anyone notices." }
+      { "id": "fox-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} finished today. My tail’s been keeping score." },
+      { "id": "fox-diwali.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to admire the rangoli. Quick, before anyone notices." },
+      { "id": "fox-diwali.taskCompleted.aside", "mood": "pleased", "text": "Finished. I left a trail of lamps to your seat. Even you can’t miss it." }
     ],
     "freeGap": [
-      { "id": "fox-diwali.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a laddu you can." }
+      { "id": "fox-diwali.freeGap.main", "mood": "smug", "text": "{minutes} min to try “{task}”. My shortcut? Start with the easy bit." },
+      { "id": "fox-diwali.freeGap.second", "mood": "pleased", "text": "I found {minutes} min that could fit “{task}”. Get in and out before anyone notices." }
     ],
     "idle": [
-      { "id": "fox-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the Diwali gathering? Try one tiny task first." },
-      { "id": "fox-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the marigold arch. Do it or drop it." }
+      { "id": "fox-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Try a smaller move. I won’t tell." },
+      { "id": "fox-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps coming back. Outfox it. What’s the easy way in?" },
+      { "id": "fox-diwali.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "You haven’t marked anything done in a while. Lost the trail? Retrace one step." },
+      { "id": "fox-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting pushed back. Do you really want it? Trick question." }
     ],
     "endOfDay": [
       { "id": "fox-diwali.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a laddu there for you." },
-      { "id": "fox-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s admire the rangoli and start fresh tomorrow." }
+      { "id": "fox-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s admire the rangoli and start fresh tomorrow." },
+      { "id": "fox-diwali.endOfDay.second", "mood": "sleepy", "text": "Work stops here. I’ve hidden your next task. Go enjoy the rows of lamps." }
     ],
     "statsMilestone": [
       { "id": "fox-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the marigold arch. Nice work." },
-      { "id": "fox-diwali.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My marigold band and I salute you." },
+      { "id": "fox-diwali.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "Streak: {days} workdays. Consistent. How very sneaky." },
       { "id": "fox-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go admire the rangoli." },
-      { "id": "fox-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a laddu." }
+      { "id": "fox-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a laddu." },
+      { "id": "fox-diwali.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "You’ve finished {count} altogether! All those little tricks paid off." },
+      { "id": "fox-diwali.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "A run of {days} workdays! Same trick every day. Showing up." },
+      { "id": "fox-diwali.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! That’s a first. My tail gave away how pleased I am." },
+      { "id": "fox-diwali.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Today takes the prize at {count}. A fine place to make your escape." }
     ],
     "achievementUnlocked": [
-      { "id": "fox-diwali.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my marigold band. Yours, I mean." }
+      { "id": "fox-diwali.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I put a lamp beside it. Much harder to play modest now." },
+      { "id": "fox-diwali.achievementUnlocked.second", "mood": "proud", "text": "“{achievement}”! The lamps are making me look pleased. That’s my story." }
     ],
     "ritualFinished": [
-      { "id": "fox-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to admire the rangoli." },
-      { "id": "fox-diwali.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my marigold band." }
+      { "id": "fox-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All wrapped up. I had a shortcut ready. You beat me." },
+      { "id": "fox-diwali.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my marigold band." },
+      { "id": "fox-diwali.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "The ritual’s off your mind now. I can retire my backup plan." },
+      { "id": "fox-diwali.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "We’ll leave this ritual here. A tidy escape. Any loose ends?" }
     ],
     "goalClosed": [
       { "id": "fox-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the Diwali gathering." },
-      { "id": "fox-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to admire the rangoli." }
+      { "id": "fox-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to admire the rangoli." },
+      { "id": "fox-diwali.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "Goal reached. “{goal}”! I knew you’d find a way through." },
+      { "id": "fox-diwali.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You’ve set “{goal}” aside. Clever. No prize for chasing every trail." }
     ],
     "goalCheckedIn": [
-      { "id": "fox-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a laddu." },
-      { "id": "fox-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the Diwali gathering." },
-      { "id": "fox-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one marigold band, we’ll manage." }
+      { "id": "fox-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Good progress on “{goal}”. Don’t get clever. Same move again." },
+      { "id": "fox-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Not much speed on “{goal}”. A small move beats a grand scheme." },
+      { "id": "fox-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "A snag with “{goal}”? Change the angle. What’s missing?" },
+      { "id": "fox-diwali.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Steady progress on “{goal}”. Stick to the trick that’s working." },
+      { "id": "fox-diwali.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” could use a bit of help. Trim the next step until it’s easy." },
+      { "id": "fox-diwali.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has ground to a halt. Try a detour. What can you do without it?" }
     ],
     "inboxCleared": [
-      { "id": "fox-diwali.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the marigold arch now. Nicely done." }
+      { "id": "fox-diwali.inboxCleared.main", "mood": "smug", "text": "From {count} to zero. Very tidy. What’s your trick?" },
+      { "id": "fox-diwali.inboxCleared.second", "mood": "proud", "text": "Not a single thing in the inbox. I thought you’d hidden the last one." }
     ],
     "projectSwapped": [
-      { "id": "fox-diwali.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we admire the rangoli." }
+      { "id": "fox-diwali.projectSwapped.main", "mood": "pleased", "text": "“{project}” it is. One clever step should do it." },
+      { "id": "fox-diwali.projectSwapped.second", "mood": "smug", "text": "You’re giving “{project}” the lead. Good switch. Lose the other trails." }
     ],
     "taskDropped": [
-      { "id": "fox-diwali.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to admire the rangoli." }
+      { "id": "fox-diwali.taskDropped.main", "mood": "smug", "text": "Goodbye, “{task}”. A neat escape. Don’t double back." },
+      { "id": "fox-diwali.taskDropped.second", "mood": "pleased", "text": "After {days} days you’ve put “{task}” down. Sometimes the shortest way is out." }
     ],
     "welcomeBack": [
-      { "id": "fox-diwali.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the marigold arch. Open Now." }
+      { "id": "fox-diwali.welcomeBack.main", "mood": "pleased", "text": "Back at last. I saved the best view of the lights by sitting in it. Scoot over." },
+      { "id": "fox-diwali.welcomeBack.second", "mood": "pleased", "text": "Welcome back. Yes, I noticed. I left a shortcut open. Try Now." }
     ],
     "weekRecap": [
-      { "id": "fox-diwali.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the marigold arch." },
-      { "id": "fox-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a laddu." }
+      { "id": "fox-diwali.weekRecap.main", "mood": "pleased", "text": "{done} last week. What’s the trick worth repeating?" },
+      { "id": "fox-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a laddu." },
+      { "id": "fox-diwali.weekRecap.second", "mood": "smug", "text": "Looking back at last week… Which shortcut is worth trying this week?" }
     ]
   }
 }

@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Cold, isn't it? Open it. Five minutes." },
-      { "id": "tsunneko-winter.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day}, missed. New time, in Missed. Wrap up warm for it." }
+      { "id": "tsunneko-winter.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” is in Missed. Done or Drop? Gloves off for one second." },
+      { "id": "tsunneko-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” froze at {when}. Warm up with the easiest piece." },
+      { "id": "tsunneko-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Clear that little patch of Missed before it ices over." }
     ],
     "headsUp": [
       { "id": "tsunneko-winter.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min. Coat. Scarf. Go." },
       { "id": "tsunneko-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Now. You set it. Don't freeze up." },
-      { "id": "tsunneko-winter.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Send a nudge. Before it gets colder." }
+      { "id": "tsunneko-winter.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Send a nudge. Before it gets colder." },
+      { "id": "tsunneko-winter.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Get your things together. No slipping out in a hurry." },
+      { "id": "tsunneko-winter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now. Consider that a cold nose against your hand." },
+      { "id": "tsunneko-winter.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Ask about “{waiting}”. A short warm message should break the ice." }
     ],
     "ritualDue": [
       { "id": "tsunneko-winter.ritualDue.daily", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Daily planning. Cold mornings, clear plans. Five minutes." },
       { "id": "tsunneko-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped. Then something warm and an early night." },
       { "id": "tsunneko-winter.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Clear the snow off every project." },
-      { "id": "tsunneko-winter.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A quiet winter evening is the right time. Sit. Stay warm." }
+      { "id": "tsunneko-winter.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A quiet winter evening is the right time. Sit. Stay warm." },
+      { "id": "tsunneko-winter.ritualDue.second", "mood": "smug", "text": "The ritual is due. I'll wait by the fire while you open it." }
     ],
     "overLimit": [
       { "id": "tsunneko-winter.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals, limit {limit}. Too many. Pick the ones worth the cold mornings." },
       { "id": "tsunneko-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Put one into hibernation." },
       { "id": "tsunneko-winter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. Days are short. Cut it." },
-      { "id": "tsunneko-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overbooked. Short days, long list. Move something. Rest." }
+      { "id": "tsunneko-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Short days, long list. Move one thing. I want you home before you freeze." },
+      { "id": "tsunneko-winter.overLimit.second", "mood": "worried", "text": "Heavy load for a short day. Shake some off. Keep the evening warm." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-winter.inboxGrowing.snowdrift", "mood": "annoyed", "text": "{count} items piling like snow. Shovel some. Two-minute ones first." },
-      { "id": "tsunneko-winter.inboxGrowing.frozen", "mood": "smug", "text": "{count} frozen things in the inbox. Thaw a few. Decide them." }
+      { "id": "tsunneko-winter.inboxGrowing.snowdrift", "mood": "annoyed", "text": "{count} in the inbox. Don't shovel the lot. Clear one step." },
+      { "id": "tsunneko-winter.inboxGrowing.frozen", "mood": "smug", "text": "The inbox is freezing over. Thaw one thing out and decide where it goes." }
     ],
     "projectStarving": [
       { "id": "tsunneko-winter.projectStarving.cold", "mood": "worried", "text": "{project} is out in the cold. Bring it inside. One task." },
@@ -38,29 +45,39 @@
       { "id": "tsunneko-winter.taskCompleted.frost", "mood": "smug", "text": "Done. Don't expect warmth from me. …Okay. That was good. Very good." },
       { "id": "tsunneko-winter.taskCompleted.cocoa", "mood": "pleased", "text": "Finished. Hmph. You're doing well. Have something warm before the next." },
       { "id": "tsunneko-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That warms even me. Wonderful work." },
-      { "id": "tsunneko-winter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. Wonderful. Blanket. Rest. Now." }
+      { "id": "tsunneko-winter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty. Wonderful. Blanket. Rest. Now." },
+      { "id": "tsunneko-winter.taskCompleted.aside", "mood": "pleased", "text": "Done. Cold hands? Here. I warmed these mittens for myself, obviously." }
     ],
     "freeGap": [
       { "id": "tsunneko-winter.freeGap.thaw", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Don't let them freeze." },
-      { "id": "tsunneko-winter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long quiet stretch. Warm drink, “{task}”, no distractions." }
+      { "id": "tsunneko-winter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long quiet stretch. Warm drink, “{task}”, no distractions." },
+      { "id": "tsunneko-winter.freeGap.second", "mood": "pleased", "text": "{minutes} min clear for “{task}”. Start before your hands get cold." }
     ],
     "idle": [
-      { "id": "tsunneko-winter.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours, nothing done. Frozen? One small thing thaws you out." },
-      { "id": "tsunneko-winter.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. Hibernating it? Do it or drop it." }
+      { "id": "tsunneko-winter.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours of quiet. Frozen? Warm up first, then try one small step." },
+      { "id": "tsunneko-winter.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}” is hibernating. Wake it gently. Two minutes, then decide." },
+      { "id": "tsunneko-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Are you frozen to the chair? Stand up. I'll find you something warm." },
+      { "id": "tsunneko-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” on ice again. Thaw one little piece. See how it feels." }
     ],
     "endOfDay": [
       { "id": "tsunneko-winter.endOfDay.early", "mood": "sleepy", "text": "It's {time}. Early night. Warm socks. That's an order." },
       { "id": "tsunneko-winter.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Cold days happen. Sleep early. Tomorrow, one thing." },
-      { "id": "tsunneko-winter.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A truly good day. I'm proud. Now go get warm." }
+      { "id": "tsunneko-winter.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A truly good day. I'm proud. Now go get warm." },
+      { "id": "tsunneko-winter.endOfDay.second", "mood": "sleepy", "text": "That's enough work. Inside, under the blanket. Yes, there's room." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. …That's wonderful. I mean it. Stay warm." },
-      { "id": "tsunneko-winter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. Through the cold. Impressive." },
+      { "id": "tsunneko-winter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. Through the cold. Impressive." },
       { "id": "tsunneko-winter.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever. I'm warmly proud." },
-      { "id": "tsunneko-winter.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. Now early night. No arguing." }
+      { "id": "tsunneko-winter.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. Now early night. No arguing." },
+      { "id": "tsunneko-winter.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done. That's a long trail through the snow. You did well." },
+      { "id": "tsunneko-winter.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} straight workdays. You kept going. I'm warmer just thinking about it." },
+      { "id": "tsunneko-winter.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. Take the seat by the fire. You've earned the best one." },
+      { "id": "tsunneko-winter.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Your best yet. Early night, please. I mean it." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-winter.achievementUnlocked.warm", "mood": "proud", "text": "“{achievement}”. …That's lovely. Truly. Don't let me catch you smiling." }
+      { "id": "tsunneko-winter.achievementUnlocked.warm", "mood": "proud", "text": "“{achievement}”. …That's lovely. Truly. Don't let me catch you smiling." },
+      { "id": "tsunneko-winter.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! You did well. Very well. Come in out of the cold." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-winter.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned. Good. A clear plan for a cold day." },
@@ -68,38 +85,50 @@
       { "id": "tsunneko-winter.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Warm drink, early night. Go." },
       { "id": "tsunneko-winter.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown. Stop anyway. Early night." },
       { "id": "tsunneko-winter.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. Everything shovelled clear. Lovely work." },
-      { "id": "tsunneko-winter.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Clear the inbox, at least, before it drifts over." },
+      { "id": "tsunneko-winter.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review? Check what might snowball next week. One thing will do." },
       { "id": "tsunneko-winter.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. That was brave. I'm warmly proud." },
-      { "id": "tsunneko-winter.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. Pick one goal to carry. Then rest." }
+      { "id": "tsunneko-winter.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review. Pick one goal to carry. Then rest." },
+      { "id": "tsunneko-winter.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Cold hands? Come warm them here." },
+      { "id": "tsunneko-winter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped the ritual. No frost from me. Just leave yourself a note." }
     ],
     "goalClosed": [
       { "id": "tsunneko-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. That's wonderful. Truly. Go celebrate somewhere warm." },
-      { "id": "tsunneko-winter.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Hibernated for good. Less to carry." }
+      { "id": "tsunneko-winter.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Hibernated for good. Less to carry." },
+      { "id": "tsunneko-winter.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I can't be chilly about that. I'm proud of you." },
+      { "id": "tsunneko-winter.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You set “{goal}” down. That's a lot of snow off your shoulders." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-winter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Lovely. Keep warm and keep going." },
       { "id": "tsunneko-winter.goalCheckedIn.slow", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. Frosty. One task this week." },
-      { "id": "tsunneko-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. Warm up, then try." }
+      { "id": "tsunneko-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. Warm up, then try." },
+      { "id": "tsunneko-winter.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on course. Keep those steady footsteps." },
+      { "id": "tsunneko-winter.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” moving slowly? Small steps on ice are sensible." },
+      { "id": "tsunneko-winter.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” frozen solid? Start at the edge. I'll keep you warm." }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-winter.inboxCleared.fresh", "mood": "proud", "text": "All {count} gone. Fresh snow. Clean. Beautiful work." }
+      { "id": "tsunneko-winter.inboxCleared.fresh", "mood": "proud", "text": "All {count} gone. Fresh snow. Clean. Beautiful work." },
+      { "id": "tsunneko-winter.inboxCleared.second", "mood": "proud", "text": "You cleared the whole inbox. Come in before it starts snowing again." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-winter.projectSwapped.inside", "mood": "pleased", "text": "{project}, brought inside. Good." }
+      { "id": "tsunneko-winter.projectSwapped.inside", "mood": "pleased", "text": "{project}, brought inside. Good." },
+      { "id": "tsunneko-winter.projectSwapped.second", "mood": "smug", "text": "“{project}” first. I'll clear you a little path. One step at a time." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-winter.taskDropped.melt", "mood": "smug", "text": "“{task}”, {days} days old. Let it melt away. Good." }
+      { "id": "tsunneko-winter.taskDropped.melt", "mood": "smug", "text": "“{task}”, {days} days old. Let it melt away. Good." },
+      { "id": "tsunneko-winter.taskDropped.second", "mood": "pleased", "text": "“{task}” gone after {days} days. Leave it outside. You come in." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-winter.welcomeBack.cold", "mood": "smug", "text": "{days} days. Cold welcome. …Fine, warm welcome. Let's look at Now." },
-      { "id": "tsunneko-winter.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week away. Ease back in. Inbox first. Stay warm." },
-      { "id": "tsunneko-winter.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Late things drifted up. Shovel those first." }
+      { "id": "tsunneko-winter.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "{days} days away. Ease back in. Inbox first. Stay warm." },
+      { "id": "tsunneko-winter.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Late things drifted up. Shovel those first." },
+      { "id": "tsunneko-winter.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days. I'm not saying I missed you. Your mittens are warm." }
     ],
     "weekRecap": [
-      { "id": "tsunneko-winter.weekRecap.week", "mood": "smug", "text": "New week. {done} done last week. Let's see this one." },
+      { "id": "tsunneko-winter.weekRecap.week", "mood": "smug", "text": "{done} last week. Not bad. This time, leave a warm spot for an early night." },
       { "id": "tsunneko-winter.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record. Wonderful. Truly." },
       { "id": "tsunneko-winter.weekRecap.better", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}. Better. That warms me up." },
-      { "id": "tsunneko-winter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Winter does that. One small thing today. Stay warm." }
+      { "id": "tsunneko-winter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Winter does that. One small thing today. Stay warm." },
+      { "id": "tsunneko-winter.weekRecap.second", "mood": "smug", "text": "Looking back at last week, where could you have stopped a little earlier?" }
     ]
   }
 }

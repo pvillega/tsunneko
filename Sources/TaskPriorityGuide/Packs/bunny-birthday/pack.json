@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "bunny-birthday.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late! Before you run off to the birthday party, set a new time!" },
-      { "id": "bunny-birthday.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” slipped by! My cake hat nearly fell off! Look in Missed." }
+      { "id": "bunny-birthday.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "That deadline for “{task}” slipped. Don’t panic! That’s my job. Start small!" },
+      { "id": "bunny-birthday.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Still in Missed: “{appointment}”. Did you go? Tick it off if you did!" },
+      { "id": "bunny-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” still needs you after {when}! No sprinting to catch up!" },
+      { "id": "bunny-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "One thing left to settle from {day}. “{appointment}”. One click in Missed! Then I can breathe!" }
     ],
     "headsUp": [
-      { "id": "bunny-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min! Grab your things! I’ll mind the balloons!" },
-      { "id": "bunny-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”! There’s your cue! Yes, my cake hat is nodding at you." },
-      { "id": "bunny-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come? Ask now! Then let’s go make a wish." }
+      { "id": "bunny-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Get ready for {event}. {minutes} min. Grab your things! Carefully!" },
+      { "id": "bunny-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Right on cue. Start small! I’ll mind the clock!" },
+      { "id": "bunny-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Heard back about “{waiting}” yet? Ask! Nicely! I’ll hide behind you." },
+      { "id": "bunny-birthday.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” takes priority in {minutes} min! Save now! I know how you dash about!" },
+      { "id": "bunny-birthday.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” gets a tap on the shoulder! I haven’t been watching the clock! Much!" },
+      { "id": "bunny-birthday.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Have you heard back about “{waiting}”? One line will do! Don’t rewrite it ten times!" }
     ],
     "ritualDue": [
-      { "id": "bunny-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily plan! One must-do! And leave time to make a wish, or else!" },
+      { "id": "bunny-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. No packing every minute! I mean it!" },
       { "id": "bunny-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Write down where you stopped. I’m getting you a slice of cake." },
       { "id": "bunny-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Check your inbox before I chew my cake hat!" },
-      { "id": "bunny-birthday.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Pick one memory to keep. Mine involves a slice of cake." }
+      { "id": "bunny-birthday.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review due. Which bit made you hop for joy?" },
+      { "id": "bunny-birthday.ritualDue.second", "mood": "smug", "text": "The ritual banner’s back! Go! Wait! One bit at a time!" }
     ],
     "overLimit": [
       { "id": "bunny-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects! My ears can’t hold them AND this cake hat! Pause one!" },
-      { "id": "bunny-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals?! Keep {limit}! You still need time to make a wish!" },
-      { "id": "bunny-birthday.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} today?! Keep {limit}. I’m putting the rest under the balloon arch!" },
-      { "id": "bunny-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did your breaks go?! Move a task! I want time to make a wish with you!" }
+      { "id": "bunny-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals at once? Choose your favourites! Let the rest wait!" },
+      { "id": "bunny-birthday.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "Today’s plan: {tasks}. Keep {limit}! Think of my nerves!" },
+      { "id": "bunny-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s a squeeze. Move a task before my ears knot up!" },
+      { "id": "bunny-birthday.overLimit.second", "mood": "worried", "text": "What if something takes longer than you think? Let one thing wait! I mean it!" }
     ],
     "inboxGrowing": [
-      { "id": "bunny-birthday.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox! They’re multiplying faster than balloons! Sort one!" }
+      { "id": "bunny-birthday.inboxGrowing.main", "mood": "annoyed", "text": "That inbox again. Don’t panic! Top one first!" },
+      { "id": "bunny-birthday.inboxGrowing.second", "mood": "smug", "text": "The inbox wants your attention. What’s the first thing? I’ll hold your paw!" }
     ],
     "projectStarving": [
-      { "id": "bunny-birthday.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the birthday party, please!" }
+      { "id": "bunny-birthday.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn! One little hop before the birthday party, please!" },
+      { "id": "bunny-birthday.projectStarving.second", "mood": "worried", "text": "There’s been little time for “{project}”! Wait! Let’s save it a little time!" }
     ],
     "taskCompleted": [
       { "id": "bunny-birthday.taskCompleted.main", "mood": "pleased", "text": "You finished! Blow out the candle! Wait, wait, let me lower my ears!" },
-      { "id": "bunny-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already! Sit down! I’ll bring you a slice of cake!" },
-      { "id": "bunny-birthday.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go make a wish!" }
+      { "id": "bunny-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "Today’s tally: {done}. My ears are doing it again!" },
+      { "id": "bunny-birthday.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now! No refills! Go make a wish!" },
+      { "id": "bunny-birthday.taskCompleted.aside", "mood": "pleased", "text": "Finished! The cake’s leaning! Quick, take the biggest piece before it falls!" }
     ],
     "freeGap": [
-      { "id": "bunny-birthday.freeGap.main", "mood": "smug", "text": "{minutes} min free! Try “{task}”, then take a break by the balloon arch!" }
+      { "id": "bunny-birthday.freeGap.main", "mood": "smug", "text": "{minutes} min. “{task}” fits. One thing! Don’t cram in two!" },
+      { "id": "bunny-birthday.freeGap.second", "mood": "pleased", "text": "A gap of {minutes} min just right for “{task}”. Just that one! I’ll keep watch!" }
     ],
     "idle": [
       { "id": "bunny-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Awfully quiet! Stretch those paws, have a slice of cake, then try one task." },
-      { "id": "bunny-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again?! Pick a real time after the birthday party or let it go!" }
+      { "id": "bunny-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another snooze for “{task}”. Wait! Do you even need it?" },
+      { "id": "bunny-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing crossed off in {hours} hours. Wiggle an ear so I know you’re okay!" },
+      { "id": "bunny-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” wants another nap. Scary? I’ll look at the first bit with you!" }
     ],
     "endOfDay": [
       { "id": "bunny-birthday.endOfDay.main", "mood": "sleepy", "text": "It’s {time}! Off duty! I saved you a slice of cake and I won’t hear another word!" },
-      { "id": "bunny-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the balloon arch with me." }
+      { "id": "bunny-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? No catching up tonight! Come sit by the balloon arch with me." },
+      { "id": "bunny-birthday.endOfDay.second", "mood": "sleepy", "text": "You’re off duty! Hurry! I saved you a spot by the cake table!" }
     ],
     "statsMilestone": [
       { "id": "bunny-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! I lost count twice! My cake hat is bouncing!" },
-      { "id": "bunny-birthday.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days straight! Promise me you’ll still make a wish!" },
+      { "id": "bunny-birthday.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A {days}-workday streak! Keep your days off too!" },
       { "id": "bunny-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record! I’m telling everyone at the birthday party!" },
-      { "id": "bunny-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! A record! Come rest under the balloon arch!" }
+      { "id": "bunny-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A new daily best! {count}! No more work wishes! Pick a fun one!" },
+      { "id": "bunny-birthday.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks since you started! I only meant to cheer a little!" },
+      { "id": "bunny-birthday.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "Your streak’s up to {days} workdays! I knew you’d keep it up! Mostly!" },
+      { "id": "bunny-birthday.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "This week’s already your best at {count}! Wait! Let me finish cheering first!" },
+      { "id": "bunny-birthday.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! A personal best! I nearly tripped over my ears!" }
     ],
     "achievementUnlocked": [
-      { "id": "bunny-birthday.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! I’m cheering loud enough to shake the balloons!" }
+      { "id": "bunny-birthday.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! Extra candle! Wait, we need a bigger cake!" },
+      { "id": "bunny-birthday.achievementUnlocked.second", "mood": "proud", "text": "“{achievement}”! Quick, make a wish! No, you can keep the achievement too!" }
     ],
     "ritualFinished": [
-      { "id": "bunny-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! Phew! My cake hat can stop wobbling!" },
-      { "id": "bunny-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it! At least jot a reminder before we make a wish!" }
+      { "id": "bunny-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual finished. Phew! I can let my ears down now!" },
+      { "id": "bunny-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipping the ritual, then? Please check what can’t wait!" },
+      { "id": "bunny-birthday.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual done and dusted! My feet finally stopped thumping!" },
+      { "id": "bunny-birthday.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "We’ll leave this ritual here. One little note if you need it!" }
     ],
     "goalClosed": [
       { "id": "bunny-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! I’m so proud I could scatter the balloons!" },
-      { "id": "bunny-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the birthday party." }
+      { "id": "bunny-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let go of “{goal}”. Good! Now there’s room for the birthday party." },
+      { "id": "bunny-birthday.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is a goal you can call done! You did the hard part! I get to cheer!" },
+      { "id": "bunny-birthday.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You’re letting “{goal}” go. Oh! You can sit down now! Please!" }
     ],
     "goalCheckedIn": [
-      { "id": "bunny-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is fine! Don’t speed up! Take time to make a wish!" },
-      { "id": "bunny-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow? Try a tiny hop. I’ll wait by the balloon arch." },
-      { "id": "bunny-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck! Ask for help! I can put down the balloons!" }
+      { "id": "bunny-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Right on course with “{goal}”. Good! Now where’s your break?" },
+      { "id": "bunny-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "A slow patch for “{goal}”. Tiny step today! I’ll wait!" },
+      { "id": "bunny-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stalled on “{goal}”? Don’t panic! Tell me where it hurts!" },
+      { "id": "bunny-birthday.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along well! I can stop holding my breath now!" },
+      { "id": "bunny-birthday.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving a little slowly. One short hop today? Just one!" },
+      { "id": "bunny-birthday.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t budging. Wait! Who could lend a paw?" }
     ],
     "inboxCleared": [
-      { "id": "bunny-birthday.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my cake hat!" }
+      { "id": "bunny-birthday.inboxCleared.main", "mood": "smug", "text": "The inbox is empty! My ears just sprang right out of my cake hat!" },
+      { "id": "bunny-birthday.inboxCleared.second", "mood": "proud", "text": "You cleared the last inbox item! Shh! Don’t wake it up!" }
     ],
     "projectSwapped": [
-      { "id": "bunny-birthday.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets a turn! One task! Don’t make me wave my cake hat!" }
+      { "id": "bunny-birthday.projectSwapped.main", "mood": "pleased", "text": "So, “{project}”. Good! What goes first? Just one!" },
+      { "id": "bunny-birthday.projectSwapped.second", "mood": "smug", "text": "“{project}” is your pick, then. Don’t bring all the others along!" }
     ],
     "taskDropped": [
-      { "id": "bunny-birthday.taskDropped.main", "mood": "smug", "text": "“{task}” is off your back! That was heavier than a basket of balloons!" }
+      { "id": "bunny-birthday.taskDropped.main", "mood": "smug", "text": "You let “{task}” go. Phew! My ears just sprang back up!" },
+      { "id": "bunny-birthday.taskDropped.second", "mood": "pleased", "text": "“{task}” is out after {days} days. Goodbye! No, don’t go after it!" }
     ],
     "welcomeBack": [
-      { "id": "bunny-birthday.welcomeBack.main", "mood": "pleased", "text": "{days} days! I didn’t miss you! Here’s a slice of cake. Start with one task." }
+      { "id": "bunny-birthday.welcomeBack.main", "mood": "pleased", "text": "You’re here! I almost blew out the candles myself! Sit down and make a wish." },
+      { "id": "bunny-birthday.welcomeBack.second", "mood": "pleased", "text": "Well, look who’s back! Slow start! I won’t let the list pounce!" }
     ],
     "weekRecap": [
       { "id": "bunny-birthday.weekRecap.main", "mood": "pleased", "text": "{done} last week! This week, pencil in a break to make a wish first!" },
-      { "id": "bunny-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week! That’s fine! One hop, then we can make a wish." }
+      { "id": "bunny-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No ticks last week? Just one hop today! I’ll stay close!" },
+      { "id": "bunny-birthday.weekRecap.second", "mood": "smug", "text": "Last week had its own pace. Can we make this week easier on your feet?" }
     ]
   }
 }

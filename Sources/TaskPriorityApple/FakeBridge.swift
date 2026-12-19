@@ -166,6 +166,9 @@ public final class FakeBridge: RemindersBridge, @unchecked Sendable {
     }
   }
 
+  // Fake events use their stored travel minutes and never request live routes.
+  public func travelDestinations(in interval: DateInterval) -> [TravelDestination] { [] }
+
   public func events(in interval: DateInterval, calendarIDs: Set<String>?) -> [CalendarEvent] {
     locked { data.events }
       .filter { calendarIDs?.contains($0.calendarID) ?? true }

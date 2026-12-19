@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "penguin-autumn.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my maple beret I can read a clock. Please reschedule." },
-      { "id": "penguin-autumn.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the harvest supper." }
+      { "id": "penguin-autumn.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late. May I suggest a prompt start?" },
+      { "id": "penguin-autumn.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}”, {day}. Kindly settle the matter. No lecture today." },
+      { "id": "penguin-autumn.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The deadline for “{task}” was {when}. Shall we salvage what we can?" },
+      { "id": "penguin-autumn.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "How did “{appointment}” turn out? A moment to update Missed, please." }
     ],
     "headsUp": [
-      { "id": "penguin-autumn.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the leaves to me. Off you go." },
+      { "id": "penguin-autumn.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} soon. {minutes} min. Your things, if you please." },
       { "id": "penguin-autumn.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my maple beret as well?" },
-      { "id": "penguin-autumn.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the harvest supper." }
+      { "id": "penguin-autumn.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Kindly ask for an update." },
+      { "id": "penguin-autumn.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "In {minutes} min it’s time to turn to “{event}”. I trust you’ll allow time to get ready." },
+      { "id": "penguin-autumn.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Here’s your reminder about “{task}”. I do enjoy a punctual entrance." },
+      { "id": "penguin-autumn.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Any news about “{waiting}”? A gentle reminder might be in order." }
     ],
     "ritualDue": [
       { "id": "penguin-autumn.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to hear the leaves crunch." },
-      { "id": "penguin-autumn.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a baked apple, if you please." },
-      { "id": "penguin-autumn.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the harvest supper." },
-      { "id": "penguin-autumn.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the harvest supper can wait. What deserves another year?" }
+      { "id": "penguin-autumn.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Let’s shut down. A line for tomorrow will suffice." },
+      { "id": "penguin-autumn.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "This week’s review awaits. Kindly inspect next week’s calendar." },
+      { "id": "penguin-autumn.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the harvest supper can wait. What deserves another year?" },
+      { "id": "penguin-autumn.ritualDue.second", "mood": "smug", "text": "There’s a ritual due. I took the liberty of saving your place." }
     ],
     "overLimit": [
-      { "id": "penguin-autumn.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the harvest supper." },
-      { "id": "penguin-autumn.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my maple beret has more room. Trim the list." },
-      { "id": "penguin-autumn.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the harvest supper. Please keep to {limit}." },
-      { "id": "penguin-autumn.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to hear the leaves crunch. Kindly move a commitment." }
+      { "id": "penguin-autumn.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit: {limit}. A shorter guest list, please." },
+      { "id": "penguin-autumn.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in one area? Which might we set aside?" },
+      { "id": "penguin-autumn.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Do keep to {limit}, please." },
+      { "id": "penguin-autumn.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Tight week. Kindly move one engagement." },
+      { "id": "penguin-autumn.overLimit.second", "mood": "worried", "text": "You do know there’s only one of you? Kindly reserve a little time for yourself." }
     ],
     "inboxGrowing": [
-      { "id": "penguin-autumn.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my maple beret for this? Clarify the oldest, please." }
+      { "id": "penguin-autumn.inboxGrowing.main", "mood": "annoyed", "text": "{count} waiting in there. One decision would be a fine start." },
+      { "id": "penguin-autumn.inboxGrowing.second", "mood": "smug", "text": "{count} waiting in the inbox. Shall we deal with one item promptly?" }
     ],
     "projectStarving": [
-      { "id": "penguin-autumn.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we hear the leaves crunch, please." }
+      { "id": "penguin-autumn.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn. A brief visit is in order." },
+      { "id": "penguin-autumn.projectStarving.second", "mood": "worried", "text": "“{project}” could use some attention. Could we give it a moment alone?" }
     ],
     "taskCompleted": [
       { "id": "penguin-autumn.taskCompleted.main", "mood": "pleased", "text": "Complete. I pressed a maple leaf to mark the occasion. For the records, of course." },
       { "id": "penguin-autumn.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my maple beret to you. Just this once." },
-      { "id": "penguin-autumn.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the maple tree. I shall stand guard." }
+      { "id": "penguin-autumn.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the maple tree. I shall stand guard." },
+      { "id": "penguin-autumn.taskCompleted.aside", "mood": "pleased", "text": "Finished. Your cider is at precisely the right temperature. How fortunate." }
     ],
     "freeGap": [
-      { "id": "penguin-autumn.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a baked apple ready afterwards." }
+      { "id": "penguin-autumn.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a baked apple ready afterwards." },
+      { "id": "penguin-autumn.freeGap.second", "mood": "pleased", "text": "A gap of {minutes} min just right for “{task}”. I shall see that nobody interrupts." }
     ],
     "idle": [
-      { "id": "penguin-autumn.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can hear the leaves crunch." },
-      { "id": "penguin-autumn.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we hear the leaves crunch." }
+      { "id": "penguin-autumn.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. A brief stretch, perhaps?" },
+      { "id": "penguin-autumn.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Still putting off “{task}”? Kindly decide if it’s still necessary." },
+      { "id": "penguin-autumn.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "If I may interrupt the silence, the cider has arrived. A moment’s rest?" },
+      { "id": "penguin-autumn.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting pushed back. Shall we reconsider the size of the job?" }
     ],
     "endOfDay": [
       { "id": "penguin-autumn.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The maple beret is coming off. Your working day is over." },
-      { "id": "penguin-autumn.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a baked apple?" }
+      { "id": "penguin-autumn.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A day without ticks. I shall insist on rest all the same." },
+      { "id": "penguin-autumn.endOfDay.second", "mood": "sleepy", "text": "You’re off duty. I’ve reserved the best view of the leaves turning for you." }
     ],
     "statsMilestone": [
       { "id": "penguin-autumn.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a baked apple." },
-      { "id": "penguin-autumn.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the harvest supper I shall mention it." },
+      { "id": "penguin-autumn.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays running. My compliments. And do rest." },
       { "id": "penguin-autumn.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my maple beret in salute." },
-      { "id": "penguin-autumn.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go hear the leaves crunch." }
+      { "id": "penguin-autumn.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go hear the leaves crunch." },
+      { "id": "penguin-autumn.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "That makes {count} in total! Quite a distinguished record." },
+      { "id": "penguin-autumn.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "That’s {days} workdays back to back. I shall mark the occasion in my diary." },
+      { "id": "penguin-autumn.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "This week’s already your best at {count}. A distinction worthy of a toast." },
+      { "id": "penguin-autumn.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Daily record broken. {count} done! I confess I am rather proud." }
     ],
     "achievementUnlocked": [
-      { "id": "penguin-autumn.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the maple tree. Entirely routine." }
+      { "id": "penguin-autumn.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the maple tree. Entirely routine." },
+      { "id": "penguin-autumn.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. A toast in warm cider. I did polish two glasses, just in case." }
     ],
     "ritualFinished": [
       { "id": "penguin-autumn.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we hear the leaves crunch?" },
-      { "id": "penguin-autumn.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the harvest supper." }
+      { "id": "penguin-autumn.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipping this one? An exception, then. Do mind the essentials." },
+      { "id": "penguin-autumn.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual taken care of. I shall stand down. Reluctantly." },
+      { "id": "penguin-autumn.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipping this one? I shall excuse you without further enquiry." }
     ],
     "goalClosed": [
       { "id": "penguin-autumn.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a baked apple in anticipation. Discreetly." },
-      { "id": "penguin-autumn.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My maple beret is off to you." }
+      { "id": "penguin-autumn.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My maple beret is off to you." },
+      { "id": "penguin-autumn.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You made good on “{goal}”! Shall we celebrate by the maple tree? My treat." },
+      { "id": "penguin-autumn.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You called time on “{goal}”. A sensible use of your discretion." }
     ],
     "goalCheckedIn": [
-      { "id": "penguin-autumn.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the harvest supper." },
-      { "id": "penguin-autumn.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a baked apple." },
-      { "id": "penguin-autumn.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the maple tree." }
+      { "id": "penguin-autumn.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. I shall endeavour to fuss less." },
+      { "id": "penguin-autumn.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Kindly allow a little more time." },
+      { "id": "penguin-autumn.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Whose assistance might we request?" },
+      { "id": "penguin-autumn.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is looking healthy. Please continue at your present pace." },
+      { "id": "penguin-autumn.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Progress on “{goal}” feels slow. A few minutes regularly might help." },
+      { "id": "penguin-autumn.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No movement on “{goal}”. May I ask what you need to proceed?" }
     ],
     "inboxCleared": [
-      { "id": "penguin-autumn.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a baked apple with my compliments." }
+      { "id": "penguin-autumn.inboxCleared.main", "mood": "smug", "text": "Inbox clear. Do allow me a moment to admire it." },
+      { "id": "penguin-autumn.inboxCleared.second", "mood": "proud", "text": "Look at that empty inbox. A sight fit for framing." }
     ],
     "projectSwapped": [
-      { "id": "penguin-autumn.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the harvest supper, if you please." }
+      { "id": "penguin-autumn.projectSwapped.main", "mood": "pleased", "text": "A turn for “{project}”. Your first action, if you please." },
+      { "id": "penguin-autumn.projectSwapped.second", "mood": "smug", "text": "“{project}” is your pick, then. Which task shall have the honour?" }
     ],
     "taskDropped": [
-      { "id": "penguin-autumn.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the harvest supper." }
+      { "id": "penguin-autumn.taskDropped.main", "mood": "smug", "text": "“{task}” is off the list. Consider the matter closed. Well done." },
+      { "id": "penguin-autumn.taskDropped.second", "mood": "pleased", "text": "“{task}” is out after {days} days. I shall spare you a farewell speech." }
     ],
     "welcomeBack": [
-      { "id": "penguin-autumn.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the maple tree. Start with Now." }
+      { "id": "penguin-autumn.welcomeBack.main", "mood": "pleased", "text": "Welcome back. I kept the leaves off your seat. A matter of {days} days’ work." },
+      { "id": "penguin-autumn.welcomeBack.second", "mood": "pleased", "text": "There you are. It’s been {days} days. Your usual place is ready, of course." }
     ],
     "weekRecap": [
-      { "id": "penguin-autumn.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the harvest supper this week." },
-      { "id": "penguin-autumn.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a baked apple." }
+      { "id": "penguin-autumn.weekRecap.main", "mood": "pleased", "text": "Last week: {done} done. Do leave room for leisure this week." },
+      { "id": "penguin-autumn.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week went by quietly. A modest start today will suffice." },
+      { "id": "penguin-autumn.weekRecap.second", "mood": "smug", "text": "About last week… May we reserve a little more time for you?" }
     ]
   }
 }

@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "hedgehog-christmas.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Even my Santa hat can't hide “{task}”. Past due. Do it or move it." },
-      { "id": "hedgehog-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped past on {day}. Rebook it. I'll keep the gingerbread for you." }
+      { "id": "hedgehog-christmas.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Past due: “{task}”. Give it five minutes, then breathe." },
+      { "id": "hedgehog-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "About “{appointment}” on {day}… Done or Drop? No need to bristle." },
+      { "id": "hedgehog-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The date on “{task}” has come and gone. Take the sharp edge off. One step." },
+      { "id": "hedgehog-christmas.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "What happened with “{appointment}” on {day}? Settle it in Missed. I won't pry." }
     ],
     "headsUp": [
-      { "id": "hedgehog-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}. No more tasks! I'll guard the gingerbread." },
-      { "id": "hedgehog-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You asked for “{task}” now. One step, then the gingerbread." },
-      { "id": "hedgehog-christmas.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hanging about? Send a nudge. Then back to the festivities." }
+      { "id": "hedgehog-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to wrap up for {event}. Hands off that next task." },
+      { "id": "hedgehog-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Psst. “{task}”. Consider yourself gently poked." },
+      { "id": "hedgehog-christmas.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hanging about? Send a nudge. Then back to the festivities." },
+      { "id": "hedgehog-christmas.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Only {minutes} min before you break for “{event}”. Put the loose ends where they won't poke." },
+      { "id": "hedgehog-christmas.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "It's that moment you picked for “{task}”. One poke. I put the quills away." },
+      { "id": "hedgehog-christmas.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still no word on “{waiting}”? Ask once if you need to. Then let it rest." }
     ],
     "ritualDue": [
-      { "id": "hedgehog-christmas.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today. If you leave no room for the festivities, I bristle." },
+      { "id": "hedgehog-christmas.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "What's first today? One must-do. I'm guarding the gap." },
       { "id": "hedgehog-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark your place. I've been keeping the gingerbread for you." },
       { "id": "hedgehog-christmas.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Pick one project to park. I want time for the festivities." },
-      { "id": "hedgehog-christmas.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which goals still fit? Think it over under the tree." }
+      { "id": "hedgehog-christmas.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Before you plan another year… Which commitments can we shed?" },
+      { "id": "hedgehog-christmas.ritualDue.second", "mood": "smug", "text": "Your ritual is calling. Let's get it out of your hair." }
     ],
     "overLimit": [
-      { "id": "hedgehog-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My Santa hat just shifted. Get down to {limit}." },
-      { "id": "hedgehog-christmas.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals! I have fewer baubles. Keep {limit} in this area." },
-      { "id": "hedgehog-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Cut to {limit}. I'm protecting the festivities." },
-      { "id": "hedgehog-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the breathing room? Free an hour for the festivities." }
+      { "id": "hedgehog-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit: {limit}. Send one to Someday. Gently." },
+      { "id": "hedgehog-christmas.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "That area has {goals} goals. Trim the prickliest one first." },
+      { "id": "hedgehog-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Cut to {limit}. I'm protecting your rest." },
+      { "id": "hedgehog-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the breathing room? Free an hour for the festivities." },
+      { "id": "hedgehog-christmas.overLimit.second", "mood": "worried", "text": "I don't see much space for you in there. One less thing, or I start bristling." }
     ],
     "inboxGrowing": [
-      { "id": "hedgehog-christmas.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things poking out of the inbox. Sort two before the festivities." }
+      { "id": "hedgehog-christmas.inboxGrowing.sort", "mood": "annoyed", "text": "{count} waiting in there. Sort one before I bristle." },
+      { "id": "hedgehog-christmas.inboxGrowing.second", "mood": "smug", "text": "Inbox count: {count}. Let's get one thing out before it prickles." }
     ],
     "projectStarving": [
-      { "id": "hedgehog-christmas.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before the festivities, mind you." }
+      { "id": "hedgehog-christmas.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before the festivities, mind you." },
+      { "id": "hedgehog-christmas.projectStarving.second", "mood": "worried", "text": "“{project}” is slipping through the cracks. Don't let it curl up for good." }
     ],
     "taskCompleted": [
       { "id": "hedgehog-christmas.taskCompleted.done", "mood": "pleased", "text": "Finally. Your present is a nap. I already unwrapped the blanket." },
-      { "id": "hedgehog-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done. Enough! Come sit under the tree. That's good work." },
+      { "id": "hedgehog-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already? My quills have gone all soft." },
       { "id": "hedgehog-christmas.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "One down already. Fine, you get the gingerbread." },
-      { "id": "hedgehog-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the gingerbread." }
+      { "id": "hedgehog-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the gingerbread." },
+      { "id": "hedgehog-christmas.taskCompleted.aside", "mood": "pleased", "text": "Done. I took the prickly bits off the wreath. Come have a proper rest." }
     ],
     "freeGap": [
-      { "id": "hedgehog-christmas.freeGap.fits", "mood": "smug", "text": "{minutes} min. Just “{task}”, then the festivities. No sneaking in extras." }
+      { "id": "hedgehog-christmas.freeGap.fits", "mood": "smug", "text": "A gap for “{task}”: {minutes} min. Easy does it. Don't crowd the gap." },
+      { "id": "hedgehog-christmas.freeGap.second", "mood": "pleased", "text": "I found {minutes} min that could fit “{task}”. I'll keep the rest from crowding in." }
     ],
     "idle": [
-      { "id": "hedgehog-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Stuck? One tiny step. I'll wait under the tree." },
-      { "id": "hedgehog-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? That's poking through my Santa hat. Drop it or start." }
+      { "id": "hedgehog-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a tick. One tiny step. No prickly demands." },
+      { "id": "hedgehog-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? Make it smaller. No more piling on." },
+      { "id": "hedgehog-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It's been {hours} hours without a tick. If you're stuck, show me the sharp bit." },
+      { "id": "hedgehog-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "We've put “{task}” off a few times. What's making you curl up?" }
     ],
     "endOfDay": [
       { "id": "hedgehog-christmas.endOfDay.stop", "mood": "sleepy", "text": "{time}. That's it. Curl up under the tree. I've got this." },
       { "id": "hedgehog-christmas.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Quills down. Come sit under the tree anyway." },
-      { "id": "hedgehog-christmas.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned the festivities." }
+      { "id": "hedgehog-christmas.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned the festivities." },
+      { "id": "hedgehog-christmas.endOfDay.second", "mood": "sleepy", "text": "That's the end of your working day. I found a soft spot near the Christmas tree. It's yours." }
     ],
     "statsMilestone": [
       { "id": "hedgehog-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all! Fine, I tipped my Santa hat for you." },
-      { "id": "hedgehog-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Don't forget to rest. Have the gingerbread." },
+      { "id": "hedgehog-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Keep your days off sacred." },
       { "id": "hedgehog-christmas.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record. I'm fencing off time for the festivities." },
-      { "id": "hedgehog-christmas.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit under the tree." }
+      { "id": "hedgehog-christmas.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit under the tree." },
+      { "id": "hedgehog-christmas.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks down so far! All right, I'll unroll for a better look." },
+      { "id": "hedgehog-christmas.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row with a tick. Don't get prickly about a day off." },
+      { "id": "hedgehog-christmas.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Your best week so far. {count} done! I can feel my quills trying to clap." },
+      { "id": "hedgehog-christmas.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Daily record broken. {count} done! I'm impressed. Now take care of yourself." }
     ],
     "achievementUnlocked": [
-      { "id": "hedgehog-christmas.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off under the tree." }
+      { "id": "hedgehog-christmas.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off under the tree." },
+      { "id": "hedgehog-christmas.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Don't touch the ribbon yet. It's caught on my quills. Well done." }
     ],
     "ritualFinished": [
-      { "id": "hedgehog-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Quills down. I saved you a place under the tree." },
-      { "id": "hedgehog-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? At least leave yourself a note. Then take the gingerbread." }
+      { "id": "hedgehog-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. You can put the list down a moment." },
+      { "id": "hedgehog-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Giving it a miss? Fine. Protect that time, then." },
+      { "id": "hedgehog-christmas.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You finished that ritual. I felt you uncurl from here." },
+      { "id": "hedgehog-christmas.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipping this one? It's fine. Don't curl up over it." }
     ],
     "goalClosed": [
       { "id": "hedgehog-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! Sit. I'll bring the gingerbread." },
-      { "id": "hedgehog-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest under the tree." }
+      { "id": "hedgehog-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest under the tree." },
+      { "id": "hedgehog-christmas.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You got all the way to “{goal}”! Mind the quills. I'm coming in for a hug." },
+      { "id": "hedgehog-christmas.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You've set “{goal}” aside. Keep the space. I'll guard it." }
     ],
     "goalCheckedIn": [
-      { "id": "hedgehog-christmas.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don't pile on more. Enjoy the gingerbread." },
-      { "id": "hedgehog-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowed. Don't cram. Try ten minutes before the festivities." },
-      { "id": "hedgehog-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” snagged? Name the thorn. I'll listen under the tree." }
+      { "id": "hedgehog-christmas.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going well. Leave it alone. No extras." },
+      { "id": "hedgehog-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” needs more time? Trim the next bit down to size." },
+      { "id": "hedgehog-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won't budge. Name the snag. I'll uncurl and listen." },
+      { "id": "hedgehog-christmas.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where it should be. No sharp turns now." },
+      { "id": "hedgehog-christmas.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is inching along. No need to prick yourself into a run." },
+      { "id": "hedgehog-christmas.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "Something's in the way of “{goal}”. Show me where it catches. Carefully." }
     ],
     "inboxCleared": [
-      { "id": "hedgehog-christmas.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the gingerbread." }
+      { "id": "hedgehog-christmas.inboxCleared.clear", "mood": "proud", "text": "Inbox empty. I can uncurl now. You too." },
+      { "id": "hedgehog-christmas.inboxCleared.second", "mood": "proud", "text": "You got to the bottom of the inbox! Good. Curl up before it fills again." }
     ],
     "projectSwapped": [
-      { "id": "hedgehog-christmas.projectSwapped.switch", "mood": "smug", "text": "{project} is in. One task, then back to the festivities." }
+      { "id": "hedgehog-christmas.projectSwapped.switch", "mood": "smug", "text": "“{project}” moves up. Give it one task. No piling on." },
+      { "id": "hedgehog-christmas.projectSwapped.second", "mood": "smug", "text": "So we're working on “{project}” now. One task. Leave the rest curled up." }
     ],
     "taskDropped": [
-      { "id": "hedgehog-christmas.taskDropped.drop", "mood": "pleased", "text": "Dropped “{task}”. One less prick. More time for the festivities." }
+      { "id": "hedgehog-christmas.taskDropped.drop", "mood": "pleased", "text": "“{task}” dropped after {days} days. My spines just settled. Good." },
+      { "id": "hedgehog-christmas.taskDropped.second", "mood": "pleased", "text": "You finally parted with “{task}”. Leave it off. You've carried enough." }
     ],
     "welcomeBack": [
-      { "id": "hedgehog-christmas.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days? Start small. I kept the gingerbread for you." },
-      { "id": "hedgehog-christmas.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A pile waiting? Just the oldest overdue one before the festivities." }
+      { "id": "hedgehog-christmas.welcomeBack.return", "mood": "pleased", "text": "{days} days. There's room by the tree. Don't trip on the blanket I left you." },
+      { "id": "hedgehog-christmas.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to unfinished business? Uncurl slowly. Check one item." },
+      { "id": "hedgehog-christmas.welcomeBack.second", "mood": "pleased", "text": "Well, look who's back. Uncurl slowly. I'll keep the rush away." }
     ],
     "weekRecap": [
-      { "id": "hedgehog-christmas.weekRecap.week", "mood": "smug", "text": "{done} last week. Don't try to beat it. Make time for the festivities." },
+      { "id": "hedgehog-christmas.weekRecap.week", "mood": "smug", "text": "Last week: {done} done. Fence off a break this week." },
       { "id": "hedgehog-christmas.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. No catching up all at once. One step before the festivities." },
-      { "id": "hedgehog-christmas.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate under the tree." }
+      { "id": "hedgehog-christmas.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate under the tree." },
+      { "id": "hedgehog-christmas.weekRecap.second", "mood": "smug", "text": "About last week… Did anything rub you the wrong way?" }
     ]
   }
 }

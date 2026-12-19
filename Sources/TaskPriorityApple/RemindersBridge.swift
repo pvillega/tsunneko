@@ -45,6 +45,14 @@ public struct ReminderRestoreResult: Sendable {
   }
 }
 
+/// Only the data needed for a Maps arrival estimate, detached from the event store.
+public struct TravelDestination: Sendable {
+  let key: OccurrenceKey
+  let arrival: Date
+  let latitude: Double
+  let longitude: Double
+}
+
 /// What the app uses of Reminders and Calendar. `EventKitBridge` is the real one; `FakeBridge`
 /// keeps a fake data set in a JSON file so development builds never touch the owner's data.
 public protocol RemindersBridge: ReminderWriter {
@@ -59,6 +67,8 @@ public protocol RemindersBridge: ReminderWriter {
   func isRepeating(id: String) -> Bool
   /// Event occurrences overlapping `interval`.
   func events(in interval: DateInterval, calendarIDs: Set<String>?) -> [CalendarEvent]
+  /// Timed events starting strictly inside the interval without a manual travel time.
+  func travelDestinations(in interval: DateInterval) -> [TravelDestination]
   /// Creates a weekly recurring reminder with an alarm at `minute` on `weekdays` (1 = Sunday),
   /// unless an open reminder with that title is already in the list. Used for the Rituals list.
   func createRecurringReminder(

@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Don't break its heart. Do it, move it or drop it." },
-      { "id": "tsunneko-valentine.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "You stood up “{appointment}” on {day}. New time, in Missed." }
+      { "id": "tsunneko-valentine.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” is in Missed. Done or Drop? You don't owe me a love letter." },
+      { "id": "tsunneko-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late. I'll sit with you for the first five minutes. Pure coincidence." },
+      { "id": "tsunneko-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Tell Missed what happened. I'm not asking for a confession." }
     ],
     "headsUp": [
       { "id": "tsunneko-valentine.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll wait. Not that I'm waiting." },
       { "id": "tsunneko-valentine.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. I remembered for you. It's not like I planned it." },
-      { "id": "tsunneko-valentine.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Ask. Sweetly." }
+      { "id": "tsunneko-valentine.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Ask. Sweetly." },
+      { "id": "tsunneko-valentine.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Get ready. I hate watching you rush. A little." },
+      { "id": "tsunneko-valentine.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "A little reminder for “{task}”. It's not a love note. You wrote it!" },
+      { "id": "tsunneko-valentine.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "A short, sweet question about “{waiting}”. Not too sweet. Save some." }
     ],
     "ritualDue": [
       { "id": "tsunneko-valentine.ritualDue.daily", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. I made you a little plan box. …It's empty. Fill it." },
       { "id": "tsunneko-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Rest. I want you rested. For practical reasons!" },
       { "id": "tsunneko-valentine.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Look after every project. Like I… never mind." },
-      { "id": "tsunneko-valentine.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year together. With your tasks. Obviously." }
+      { "id": "tsunneko-valentine.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year together. With your tasks. Obviously." },
+      { "id": "tsunneko-valentine.ritualDue.second", "mood": "smug", "text": "Your ritual's waiting. Open it and I'll keep you company. As a favour." }
     ],
     "overLimit": [
       { "id": "tsunneko-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Your heart's too full. Pick a few." },
       { "id": "tsunneko-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Stop saying yes to everyone. Park one." },
       { "id": "tsunneko-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. I worry. I mean, I don't. Cut it." },
-      { "id": "tsunneko-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overbooked. Save some time for you. It's not a gift from me." }
+      { "id": "tsunneko-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's so full. Save a little time for yourself. It's not a gift from me." },
+      { "id": "tsunneko-valentine.overLimit.second", "mood": "worried", "text": "You're giving away all your time. Save a little for yourself. And maybe me." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-valentine.inboxGrowing.letters", "mood": "annoyed", "text": "{count} unopened things. Like love letters, but worse. Open some." },
-      { "id": "tsunneko-valentine.inboxGrowing.care", "mood": "annoyed", "text": "{count} items. It's not like I care! …Clarify a few. For me." }
+      { "id": "tsunneko-valentine.inboxGrowing.letters", "mood": "annoyed", "text": "{count} in the inbox. Love letters? Fine, I won't peek. Open one." },
+      { "id": "tsunneko-valentine.inboxGrowing.care", "mood": "annoyed", "text": "Open the inbox. Pick one. It's not like I care! …Fine. I care." }
     ],
     "projectStarving": [
       { "id": "tsunneko-valentine.projectStarving.lonely", "mood": "worried", "text": "{project} feels unloved. One task today." },
@@ -38,29 +45,39 @@
       { "id": "tsunneko-valentine.taskCompleted.planned", "mood": "pleased", "text": "Done! It's not like I planned to be happy about it. …I'm happy. Next." },
       { "id": "tsunneko-valentine.taskCompleted.chocolate", "mood": "pleased", "text": "Finished. Here's a chocolate. It was spare! Don't read into it!" },
       { "id": "tsunneko-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! You're wonderful. …That slipped out. Keep going." },
-      { "id": "tsunneko-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty! I'm so proud… it's not for you! Rest!" }
+      { "id": "tsunneko-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty! I'm so proud… it's not for you! Rest!" },
+      { "id": "tsunneko-valentine.taskCompleted.aside", "mood": "pleased", "text": "Done! I drew a heart by mistake. You can keep it if you like." }
     ],
     "freeGap": [
       { "id": "tsunneko-valentine.freeGap.date", "mood": "pleased", "text": "{minutes} free minutes. A date with “{task}”. Go." },
-      { "id": "tsunneko-valentine.freeGap.long", "mood": "smug", "when": ["long"], "text": "A long gap. Spend it on “{task}”. I'll be here. Coincidentally." }
+      { "id": "tsunneko-valentine.freeGap.long", "mood": "smug", "when": ["long"], "text": "A long gap. Spend it on “{task}”. I'll be here. Coincidentally." },
+      { "id": "tsunneko-valentine.freeGap.second", "mood": "pleased", "text": "“{task}” fits in {minutes} min. I wouldn't have checked if I didn't… never mind." }
     ],
     "idle": [
-      { "id": "tsunneko-valentine.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours, nothing done. I was worried. Slightly. One small thing." },
-      { "id": "tsunneko-valentine.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. If you don't love it, let it go." }
+      { "id": "tsunneko-valentine.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} quiet hours. I was worried. Slightly. How about a break together?" },
+      { "id": "tsunneko-valentine.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. Still want it? Make a little time for it, then." },
+      { "id": "tsunneko-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "You went quiet. Need company? I can be quiet too. For you." },
+      { "id": "tsunneko-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps coming back. Do you still want it? Be honest with yourself." }
     ],
     "endOfDay": [
       { "id": "tsunneko-valentine.endOfDay.rest", "mood": "sleepy", "text": "It's {time}. Go rest. I'll miss… I won't. Go." },
       { "id": "tsunneko-valentine.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. That's okay. I still… tomorrow. One thing." },
-      { "id": "tsunneko-valentine.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Wonderful day. I'm proud of you. …Forget I said that." }
+      { "id": "tsunneko-valentine.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Wonderful day. I'm proud of you. …Forget I said that." },
+      { "id": "tsunneko-valentine.endOfDay.second", "mood": "sleepy", "text": "Work is over. There's something sweet waiting. I mean the chocolate!" }
     ],
     "statsMilestone": [
       { "id": "tsunneko-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. I'm proud. It's not like I planned to say that." },
-      { "id": "tsunneko-valentine.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. Devoted. Keep it." },
+      { "id": "tsunneko-valentine.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. Devoted. Keep it." },
       { "id": "tsunneko-valentine.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Best ever! Here, chocolate. It was spare!" },
-      { "id": "tsunneko-valentine.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day! Record! Now rest. I worry. A normal amount." }
+      { "id": "tsunneko-valentine.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day! Record! Now rest. I worry. A normal amount." },
+      { "id": "tsunneko-valentine.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done in all! No, I didn't draw a heart around the number. Don't look." },
+      { "id": "tsunneko-valentine.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays of showing up. I like that about you. Forget I said it." },
+      { "id": "tsunneko-valentine.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best yet! The box of chocolates is open. I saved your favourite." },
+      { "id": "tsunneko-valentine.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "New daily best, {count}. I'd send flowers but then you'd know." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-valentine.achievementUnlocked.planned", "mood": "pleased", "text": "“{achievement}”! It's not like I planned a celebration. …There's cake." }
+      { "id": "tsunneko-valentine.achievementUnlocked.planned", "mood": "pleased", "text": "“{achievement}”! It's not like I planned a celebration. …There's cake." },
+      { "id": "tsunneko-valentine.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! The chocolates are for you. All right, so is the heart." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-valentine.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned. Good. I'm proud. Go!" },
@@ -68,38 +85,50 @@
       { "id": "tsunneko-valentine.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Go rest. You deserve it. Not that I think so." },
       { "id": "tsunneko-valentine.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown. Stop anyway. For me. I mean, for you." },
       { "id": "tsunneko-valentine.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. Wonderful. Here's a chocolate. Don't ask." },
-      { "id": "tsunneko-valentine.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Clear the inbox, at least. Please." },
+      { "id": "tsunneko-valentine.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review? Check one promise you made to yourself. Those matter too." },
       { "id": "tsunneko-valentine.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. I'm so proud. …Of the year." },
-      { "id": "tsunneko-valentine.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. Pick one goal you love. Just one." }
+      { "id": "tsunneko-valentine.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review. Pick one goal you love. Just one." },
+      { "id": "tsunneko-valentine.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You did the ritual. I knew you would. I mean, I hoped." },
+      { "id": "tsunneko-valentine.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Fine. A tiny note to yourself, then let it go. Please." }
     ],
     "goalClosed": [
       { "id": "tsunneko-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved! I knew you could. I didn't say it, but I knew." },
-      { "id": "tsunneko-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. It wasn't the one. That's okay." }
+      { "id": "tsunneko-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. It wasn't the one. That's okay." },
+      { "id": "tsunneko-valentine.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You did it! “{goal}”! I'm so happy for… look, just take the card." },
+      { "id": "tsunneko-valentine.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. A clean break can be kind. Especially to you." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Good. I'm happy. Normally happy." },
       { "id": "tsunneko-valentine.goalCheckedIn.slow", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. One task this week. Show it you care." },
-      { "id": "tsunneko-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. I believe in… just try." }
+      { "id": "tsunneko-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Smaller step. I believe in… just try." },
+      { "id": "tsunneko-valentine.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Lovely. I mean, that's what the numbers say." },
+      { "id": "tsunneko-valentine.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow with “{goal}”? Give it a little attention today. That usually helps. Me, anyway." },
+      { "id": "tsunneko-valentine.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Ask someone you trust. I might know someone. Right here." }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-valentine.inboxCleared.chocolate", "mood": "proud", "text": "All {count} items, gone! Here's the hidden chocolate. You found it." }
+      { "id": "tsunneko-valentine.inboxCleared.chocolate", "mood": "proud", "text": "All {count} items, gone! Here's the hidden chocolate. You found it." },
+      { "id": "tsunneko-valentine.inboxCleared.second", "mood": "proud", "text": "No love letters left in the inbox? Fine. You did well. Very well." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-valentine.projectSwapped.love", "mood": "pleased", "text": "{project}. Finally, some love for it." }
+      { "id": "tsunneko-valentine.projectSwapped.love", "mood": "pleased", "text": "{project}. Finally, some love for it." },
+      { "id": "tsunneko-valentine.projectSwapped.second", "mood": "smug", "text": "“{project}” gets your attention now. I'm not jealous. One task, though." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-valentine.taskDropped.breakup", "mood": "smug", "text": "“{task}”, {days} days old. A clean break. Good." }
+      { "id": "tsunneko-valentine.taskDropped.breakup", "mood": "smug", "text": "“{task}”, {days} days old. A clean break. Good." },
+      { "id": "tsunneko-valentine.taskDropped.second", "mood": "pleased", "text": "“{task}” gone after {days} days. No writing it a goodbye letter. Just breathe." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-valentine.welcomeBack.missed", "mood": "annoyed", "text": "{days} days! I didn't miss you! …A little. Let's look at Now." },
-      { "id": "tsunneko-valentine.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week! Start small. I'll be right here. Coincidentally." },
-      { "id": "tsunneko-valentine.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Late things piled up. Those first. Then we're fine." }
+      { "id": "tsunneko-valentine.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "{days} days away! Start small. I'll be right here. Coincidentally." },
+      { "id": "tsunneko-valentine.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Late things piled up. Those first. Then we're fine." },
+      { "id": "tsunneko-valentine.welcomeBack.second", "mood": "pleased", "text": "{days} days and you came back! My face is warm because of the weather." }
     ],
     "weekRecap": [
-      { "id": "tsunneko-valentine.weekRecap.week", "mood": "pleased", "text": "New week. {done} done last week. I'm proud. Let's go." },
+      { "id": "tsunneko-valentine.weekRecap.week", "mood": "pleased", "text": "{done} last week. I circled my favourite. It's not a heart. Look away." },
       { "id": "tsunneko-valentine.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! Record! It's not like I planned confetti. …There's confetti." },
       { "id": "tsunneko-valentine.weekRecap.better", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}! Better! I knew it." },
-      { "id": "tsunneko-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. That's okay. One small thing today. I'll cheer. Quietly." }
+      { "id": "tsunneko-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. That's okay. One small thing today. I'll cheer. Quietly." },
+      { "id": "tsunneko-valentine.weekRecap.second", "mood": "smug", "text": "Which bit of last week would you like more time for? I'm asking for a friend." }
     ]
   }
 }

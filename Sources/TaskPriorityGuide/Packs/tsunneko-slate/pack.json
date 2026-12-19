@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-slate.overdue.deadline", "mood": "smug", "when": ["deadline"], "text": "“{task}”, due {when}. Still here. Like me. Decide on it." },
-      { "id": "tsunneko-slate.overdue.missed", "mood": "sleepy", "when": ["missed"], "text": "“{appointment}” on {day}. Missed. Happens. New time, in Missed." }
+      { "id": "tsunneko-slate.overdue.missed", "mood": "sleepy", "when": ["missed"], "text": "“{appointment}” in Missed. Done or Drop. I can stay awake that long." },
+      { "id": "tsunneko-slate.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I'd roll over and ignore it. You should probably open it." },
+      { "id": "tsunneko-slate.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Check Missed. Wake me if the answer gets complicated." }
     ],
     "headsUp": [
       { "id": "tsunneko-slate.headsUp.event", "mood": "smug", "when": ["commitment"], "text": "{event} in {minutes} min. Get up. I'm not getting up for you." },
       { "id": "tsunneko-slate.headsUp.cue", "mood": "sleepy", "when": ["cue"], "text": "“{task}”. Now. *yawn* You set this, not me." },
-      { "id": "tsunneko-slate.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Ask. I'd ask, but I'm lying down." }
+      { "id": "tsunneko-slate.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn't come. Ask. I'd ask, but I'm lying down." },
+      { "id": "tsunneko-slate.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "You go ahead to “{event}”. I'll keep your chair warm. {minutes} min to go." },
+      { "id": "tsunneko-slate.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now. That's the whole reminder. I'm going back to sleep." },
+      { "id": "tsunneko-slate.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "A quick note about “{waiting}”. Quick enough to send with one eye shut." }
     ],
     "ritualDue": [
       { "id": "tsunneko-slate.ritualDue.daily", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Morning. Ugh. Plan the day. I'll be awake later." },
       { "id": "tsunneko-slate.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Finally. Stop now. I mean it. Go to bed eventually." },
       { "id": "tsunneko-slate.ritualDue.weekly", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Get it over with. Then sleep in." },
-      { "id": "tsunneko-slate.ritualDue.annual", "mood": "sleepy", "when": ["annualReview"], "text": "Annual Review. A year. Long. Look at it before you nap through the next one." }
+      { "id": "tsunneko-slate.ritualDue.annual", "mood": "sleepy", "when": ["annualReview"], "text": "Annual Review. A year. Long. Look at it before you nap through the next one." },
+      { "id": "tsunneko-slate.ritualDue.second", "mood": "smug", "text": "Ritual time. I'm awake for it. Frankly, that's a commitment." }
     ],
     "overLimit": [
       { "id": "tsunneko-slate.overLimit.goals", "mood": "smug", "when": ["goals"], "text": "{goals} goals, limit {limit}. Exhausting. Drop some." },
       { "id": "tsunneko-slate.overLimit.projects", "mood": "smug", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Sounds tiring. Park one." },
       { "id": "tsunneko-slate.overLimit.plan", "mood": "sleepy", "when": ["plan"], "text": "{tasks} tasks today. Limit {limit}. I'd need three naps. Cut it." },
-      { "id": "tsunneko-slate.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's overbooked. When do you sleep? Move something." }
+      { "id": "tsunneko-slate.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That's a lot of hours. When do you sleep? Move something. I need the quiet." },
+      { "id": "tsunneko-slate.overLimit.second", "mood": "worried", "text": "I'm tired just looking at that load. Put one thing back." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-slate.inboxGrowing.tired", "mood": "sleepy", "text": "{count} items. I'm tired just looking. Clarify a few." },
-      { "id": "tsunneko-slate.inboxGrowing.cool", "mood": "smug", "text": "{count} things. Cool. Cool cool. Two-minute ones first." }
+      { "id": "tsunneko-slate.inboxGrowing.tired", "mood": "sleepy", "text": "Inbox: {count}. I'm tired just looking. Try the top one." },
+      { "id": "tsunneko-slate.inboxGrowing.cool", "mood": "smug", "text": "The inbox again. Wake me when you've decided on the top one." }
     ],
     "projectStarving": [
       { "id": "tsunneko-slate.projectStarving.remember", "mood": "smug", "text": "{project}. Remember it? No? It remembers you. One task." },
@@ -38,29 +45,39 @@
       { "id": "tsunneko-slate.taskCompleted.wake", "mood": "sleepy", "text": "*yawn* Done. Good. Wake me for the next one." },
       { "id": "tsunneko-slate.taskCompleted.thrilling", "mood": "smug", "text": "Finished. Wow. Thrilling. …Nice work." },
       { "id": "tsunneko-slate.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Impressive. I'm too tired to say more." },
-      { "id": "tsunneko-slate.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. Finally. Nap time. For both of us." }
+      { "id": "tsunneko-slate.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. Finally. Nap time. For both of us." },
+      { "id": "tsunneko-slate.taskCompleted.aside", "mood": "pleased", "text": "Finished? Huh. Worth waking up for. Don't spread that around." }
     ],
     "freeGap": [
       { "id": "tsunneko-slate.freeGap.nap", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Or nap. …“{task}”." },
-      { "id": "tsunneko-slate.freeGap.long", "mood": "sleepy", "when": ["long"], "text": "Long gap. Perfect nap length. Wasted on you. Do “{task}”." }
+      { "id": "tsunneko-slate.freeGap.long", "mood": "sleepy", "when": ["long"], "text": "Long gap. Perfect nap length. Wasted on you. Do “{task}”." },
+      { "id": "tsunneko-slate.freeGap.second", "mood": "pleased", "text": "Wake me when you're through with “{task}”. You've got {minutes} min." }
     ],
     "idle": [
-      { "id": "tsunneko-slate.idle.hours", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, nothing done. Respect. Now do one small thing." },
-      { "id": "tsunneko-slate.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. I respect snoozing. Not this much. Drop it or do it." }
+      { "id": "tsunneko-slate.idle.hours", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. If you need a nap, I know a spot. Otherwise, start small." },
+      { "id": "tsunneko-slate.idle.snoozed", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. I respect snoozing. Give it a time you'd get up for." },
+      { "id": "tsunneko-slate.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "If you're resting, carry on. If you're stuck, try standing up. So I've heard." },
+      { "id": "tsunneko-slate.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another snooze for “{task}”? I'm a professional. Even I set a limit." }
     ],
     "endOfDay": [
       { "id": "tsunneko-slate.endOfDay.stayup", "mood": "sleepy", "text": "It's {time}. Stop. Go rest. I stay up late; you don't get to." },
       { "id": "tsunneko-slate.endOfDay.nothing", "mood": "sleepy", "when": ["nothingDone"], "text": "Nothing done. Whatever. Sleep. Tomorrow's another try." },
-      { "id": "tsunneko-slate.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good day. Now close the lid and sleep." }
+      { "id": "tsunneko-slate.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good day. Now close the lid and sleep." },
+      { "id": "tsunneko-slate.endOfDay.second", "mood": "sleepy", "text": "{time}. Work hours are over. Horizontal time begins." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-slate.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. Wow. Wake me at the next round number." },
-      { "id": "tsunneko-slate.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} days in a row. Tiring just hearing it. Keep it." },
+      { "id": "tsunneko-slate.statsMilestone.streak", "mood": "smug", "when": ["streak"], "text": "{days} workdays in a row. Tiring just hearing it. Keep it." },
       { "id": "tsunneko-slate.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. You've earned a long sleep." },
-      { "id": "tsunneko-slate.statsMilestone.day", "mood": "sleepy", "when": ["dayRecord"], "text": "{count} in one day? Record. Now stop. Sleep is a task too." }
+      { "id": "tsunneko-slate.statsMilestone.day", "mood": "sleepy", "when": ["dayRecord"], "text": "{count} in one day? Record. Now stop. Sleep is a task too." },
+      { "id": "tsunneko-slate.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} finished in total. Wake me when you've stopped being impressive." },
+      { "id": "tsunneko-slate.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. I'm yawning in admiration." },
+      { "id": "tsunneko-slate.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A personal best. Celebrate quietly. I'm right here." },
+      { "id": "tsunneko-slate.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Record day, {count}. You've done enough for both of us. Pillow?" }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-slate.achievementUnlocked.nice", "mood": "sleepy", "text": "“{achievement}”. Nice. *yawn* Really. Nice." }
+      { "id": "tsunneko-slate.achievementUnlocked.nice", "mood": "sleepy", "text": "“{achievement}”. Nice. *yawn* Really. Nice." },
+      { "id": "tsunneko-slate.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Both eyes open for this one. That's high praise." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-slate.ritualFinished.daily", "mood": "sleepy", "when": ["dailyPlanning", "finished"], "text": "Planned. Good. I'm going back to sleep." },
@@ -68,38 +85,50 @@
       { "id": "tsunneko-slate.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Finally. Go to bed. Or at least the couch." },
       { "id": "tsunneko-slate.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "Skipped shutdown. Just stop, then. The note's optional. Stopping isn't." },
       { "id": "tsunneko-slate.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. Sleep in on your day off. You earned it." },
-      { "id": "tsunneko-slate.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Next week'll be a surprise. Clear the inbox, at least." },
+      { "id": "tsunneko-slate.ritualFinished.weekly-skip", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "No review? Check tomorrow's first appointment. I'd hate to wake up early for nothing." },
       { "id": "tsunneko-slate.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Long. Good. Now sleep on it." },
-      { "id": "tsunneko-slate.ritualFinished.annual-skip", "mood": "sleepy", "when": ["annualReview", "skipped"], "text": "Skipped the year. One goal for next year. Then sleep." }
+      { "id": "tsunneko-slate.ritualFinished.annual-skip", "mood": "sleepy", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review. One goal for next year. Then sleep." },
+      { "id": "tsunneko-slate.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. I stayed awake for most of that. Well done." },
+      { "id": "tsunneko-slate.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Ritual skipped. Scribble a reminder before you forget why you opened this." }
     ],
     "goalClosed": [
       { "id": "tsunneko-slate.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. Good. Celebrate. Quietly. With a nap." },
-      { "id": "tsunneko-slate.goalClosed.dropped", "mood": "sleepy", "when": ["dropped"], "text": "Dropped “{goal}”. One less thing keeping you up. Good." }
+      { "id": "tsunneko-slate.goalClosed.dropped", "mood": "sleepy", "when": ["dropped"], "text": "Dropped “{goal}”. One less thing keeping you up. Good." },
+      { "id": "tsunneko-slate.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You got “{goal}”. I'd jump up and down, but this is a very good cushion." },
+      { "id": "tsunneko-slate.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. Lovely. One less thought at three in the morning." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-slate.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}”, on track. Surprising. Keep it." },
       { "id": "tsunneko-slate.goalCheckedIn.slow", "mood": "sleepy", "when": ["slow"], "text": "“{goal}” is slow. Like me before noon. One task this week." },
-      { "id": "tsunneko-slate.goalCheckedIn.stuck", "mood": "smug", "when": ["stuck"], "text": "“{goal}” is stuck. Sleep on it. Then a smaller step." }
+      { "id": "tsunneko-slate.goalCheckedIn.stuck", "mood": "smug", "when": ["stuck"], "text": "“{goal}” is stuck. Sleep on it. Then a smaller step." },
+      { "id": "tsunneko-slate.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Leave it in peace. And me." },
+      { "id": "tsunneko-slate.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” taking a while? Try a bit after a proper rest." },
+      { "id": "tsunneko-slate.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Walk away for ten minutes. I recommend the sofa." }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-slate.inboxCleared.quiet", "mood": "proud", "text": "{count} items, all gone. Empty inbox. Quiet. Perfect for sleeping." }
+      { "id": "tsunneko-slate.inboxCleared.quiet", "mood": "proud", "text": "{count} items, all gone. Empty inbox. Quiet. Perfect for sleeping." },
+      { "id": "tsunneko-slate.inboxCleared.second", "mood": "proud", "text": "The inbox is empty. Finally, somewhere quiet to sleep." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-slate.projectSwapped.wake", "mood": "sleepy", "text": "{project}. Okay. Wake it up." }
+      { "id": "tsunneko-slate.projectSwapped.wake", "mood": "sleepy", "text": "{project}. Okay. Wake it up." },
+      { "id": "tsunneko-slate.projectSwapped.second", "mood": "smug", "text": "“{project}” to the front. Give it the next few waking minutes." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-slate.taskDropped.keepingup", "mood": "smug", "text": "“{task}”, {days} days. Dropped. It was keeping you up anyway." }
+      { "id": "tsunneko-slate.taskDropped.keepingup", "mood": "smug", "text": "“{task}”, {days} days. Dropped. It was keeping you up anyway." },
+      { "id": "tsunneko-slate.taskDropped.second", "mood": "pleased", "text": "{days} days of “{task}”. Now we can both sleep easier." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-slate.welcomeBack.slept", "mood": "sleepy", "text": "Oh. You. {days} days. I slept through most of it. Let's look at Now." },
-      { "id": "tsunneko-slate.welcomeBack.long", "mood": "smug", "when": ["long"], "text": "Over a week. Long nap. Start slow. Inbox first." },
-      { "id": "tsunneko-slate.welcomeBack.backlog", "mood": "smug", "when": ["backlog"], "text": "Welcome back. Late things piled up. They don't sleep. Those first." }
+      { "id": "tsunneko-slate.welcomeBack.long", "mood": "smug", "when": ["long"], "text": "{days} days away. Long nap. Start slow. Inbox first." },
+      { "id": "tsunneko-slate.welcomeBack.backlog", "mood": "smug", "when": ["backlog"], "text": "Welcome back. Late things piled up. They don't sleep. Those first." },
+      { "id": "tsunneko-slate.welcomeBack.second", "mood": "pleased", "text": "Oh, hi. You were gone long enough for an excellent nap. Ease back in." }
     ],
     "weekRecap": [
-      { "id": "tsunneko-slate.weekRecap.monday", "mood": "sleepy", "text": "New week. {done} done last week. Ugh, a new week. Plan something." },
+      { "id": "tsunneko-slate.weekRecap.monday", "mood": "sleepy", "text": "{done} last week. I'm exhausted just counting. Plan a quieter start." },
       { "id": "tsunneko-slate.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record. Sleep in a bit. You've earned it." },
       { "id": "tsunneko-slate.weekRecap.better", "mood": "smug", "when": ["better"], "text": "{done}, up from {before}. Better. Who knew." },
-      { "id": "tsunneko-slate.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. Respect. Now one small thing." }
+      { "id": "tsunneko-slate.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. Respect. Now one small thing." },
+      { "id": "tsunneko-slate.weekRecap.second", "mood": "smug", "text": "Last week, what kept you up? Start by keeping it out of this evening." }
     ]
   }
 }

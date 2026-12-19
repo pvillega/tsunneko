@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "penguin-diwali.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my marigold band I can read a clock. Please reschedule." },
-      { "id": "penguin-diwali.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the Diwali gathering." }
+      { "id": "penguin-diwali.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” went past {when}. Your attention, please. What remains?" },
+      { "id": "penguin-diwali.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Remember “{appointment}” on {day}? Did you attend? A tick will suffice if so." },
+      { "id": "penguin-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Look what went past due. “{task}”! Shall we salvage what we can?" },
+      { "id": "penguin-diwali.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Were you there for “{appointment}”? Done or Drop? I require no details." }
     ],
     "headsUp": [
-      { "id": "penguin-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the diyas to me. Off you go." },
+      { "id": "penguin-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before {event} takes over. I should hate to see you rush." },
       { "id": "penguin-diwali.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my marigold band as well?" },
-      { "id": "penguin-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the Diwali gathering." }
+      { "id": "penguin-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Any word on “{waiting}”? May I suggest a brief note?" },
+      { "id": "penguin-diwali.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” takes priority in {minutes} min. I trust you’ll allow time to get ready." },
+      { "id": "penguin-diwali.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "This is your signal for “{task}”. Your discreet reminder, with a small bow." },
+      { "id": "penguin-diwali.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still no word on “{waiting}”? A gentle reminder might be in order." }
     ],
     "ritualDue": [
       { "id": "penguin-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to admire the rangoli." },
-      { "id": "penguin-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a laddu, if you please." },
-      { "id": "penguin-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the Diwali gathering." },
-      { "id": "penguin-diwali.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the Diwali gathering can wait. What deserves another year?" }
+      { "id": "penguin-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. Your final duty is to leave a note." },
+      { "id": "penguin-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "A moment for the Weekly Review. Shall we put the inbox in order?" },
+      { "id": "penguin-diwali.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "One look back at the year. What would you care to carry forward?" },
+      { "id": "penguin-diwali.ritualDue.second", "mood": "smug", "text": "Ritual time again. Kindly give it your undivided attention." }
     ],
     "overLimit": [
-      { "id": "penguin-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the Diwali gathering." },
-      { "id": "penguin-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my marigold band has more room. Trim the list." },
-      { "id": "penguin-diwali.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the Diwali gathering. Please keep to {limit}." },
-      { "id": "penguin-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to admire the rangoli. Kindly move a commitment." }
+      { "id": "penguin-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} running at once? One might retire to Someday." },
+      { "id": "penguin-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals competing for time. Kindly shorten the list." },
+      { "id": "penguin-diwali.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "Today’s plan: {tasks}. Your limit is {limit}. I must insist." },
+      { "id": "penguin-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where’s the spare time? Kindly move one engagement." },
+      { "id": "penguin-diwali.overLimit.second", "mood": "worried", "text": "I don’t see much space for you in there. Perhaps we could decline something?" }
     ],
     "inboxGrowing": [
-      { "id": "penguin-diwali.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my marigold band for this? Clarify the oldest, please." }
+      { "id": "penguin-diwali.inboxGrowing.main", "mood": "annoyed", "text": "That inbox again. Kindly attend to the first item." },
+      { "id": "penguin-diwali.inboxGrowing.second", "mood": "smug", "text": "I took a peek in the inbox. Perhaps a moment for the oldest entry?" }
     ],
     "projectStarving": [
-      { "id": "penguin-diwali.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we admire the rangoli, please." }
+      { "id": "penguin-diwali.projectStarving.main", "mood": "worried", "text": "What about “{project}”? One action, if you please." },
+      { "id": "penguin-diwali.projectStarving.second", "mood": "worried", "text": "There’s been little time for “{project}”. Could we give it a moment alone?" }
     ],
     "taskCompleted": [
       { "id": "penguin-diwali.taskCompleted.main", "mood": "pleased", "text": "Complete. I did save you the best sweet. Kindly keep that confidential." },
-      { "id": "penguin-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my marigold band to you. Just this once." },
-      { "id": "penguin-diwali.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the marigold arch. I shall stand guard." }
+      { "id": "penguin-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I believe we can spare a moment to admire the lights." },
+      { "id": "penguin-diwali.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the marigold arch. I shall stand guard." },
+      { "id": "penguin-diwali.taskCompleted.aside", "mood": "pleased", "text": "Complete. May I escort you to the lamps? The best view requires company." }
     ],
     "freeGap": [
-      { "id": "penguin-diwali.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a laddu ready afterwards." }
+      { "id": "penguin-diwali.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a laddu ready afterwards." },
+      { "id": "penguin-diwali.freeGap.second", "mood": "pleased", "text": "You have {minutes} min to give “{task}” a try. I shall see that nobody interrupts." }
     ],
     "idle": [
-      { "id": "penguin-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can admire the rangoli." },
-      { "id": "penguin-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we admire the rangoli." }
+      { "id": "penguin-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "No ticks in {hours} hours. A brief stretch, perhaps?" },
+      { "id": "penguin-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps coming back. Might we divide the task?" },
+      { "id": "penguin-diwali.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s quiet on the list. A brief interval for tea, perhaps?" },
+      { "id": "penguin-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has seen that snooze button before. When could we give it proper attention?" }
     ],
     "endOfDay": [
       { "id": "penguin-diwali.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The marigold band is coming off. Your working day is over." },
-      { "id": "penguin-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a laddu?" }
+      { "id": "penguin-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No checkmarks. No explanation required. Do retire." },
+      { "id": "penguin-diwali.endOfDay.second", "mood": "sleepy", "text": "Work stops here. I’ve reserved the best view of the rows of lamps for you." }
     ],
     "statsMilestone": [
       { "id": "penguin-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a laddu." },
-      { "id": "penguin-diwali.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the Diwali gathering I shall mention it." },
-      { "id": "penguin-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my marigold band in salute." },
-      { "id": "penguin-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go admire the rangoli." }
+      { "id": "penguin-diwali.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "Look at that streak. {days} workdays. Punctuality merits a bow." },
+      { "id": "penguin-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A weekly record of {count}. Even the lamps look a little brighter." },
+      { "id": "penguin-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go admire the rangoli." },
+      { "id": "penguin-diwali.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "You’ve finished {count} altogether! I had a speech ready. Well done will do." },
+      { "id": "penguin-diwali.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row with a tick. I do admire a regular appointment." },
+      { "id": "penguin-diwali.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "This week’s already your best at {count}. Please accept my entirely professional admiration." },
+      { "id": "penguin-diwali.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You’ve set a daily record with {count}. I shall turn away any requests for more." }
     ],
     "achievementUnlocked": [
-      { "id": "penguin-diwali.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the marigold arch. Entirely routine." }
+      { "id": "penguin-diwali.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the marigold arch. Entirely routine." },
+      { "id": "penguin-diwali.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Allow me to bring the sweets. I had anticipated this occasion." }
     ],
     "ritualFinished": [
       { "id": "penguin-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we admire the rangoli?" },
-      { "id": "penguin-diwali.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the Diwali gathering." }
+      { "id": "penguin-diwali.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "No ritual this time? I shall overlook it. Until next time." },
+      { "id": "penguin-diwali.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You finished that ritual. My compliments on a tidy finish." },
+      { "id": "penguin-diwali.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "A pass on the ritual today. Very well. Anything urgent before you go?" }
     ],
     "goalClosed": [
       { "id": "penguin-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a laddu in anticipation. Discreetly." },
-      { "id": "penguin-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My marigold band is off to you." }
+      { "id": "penguin-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A little more oil for the other lamps. Sensible." },
+      { "id": "penguin-diwali.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You got all the way to “{goal}”! I believe a second bow is in order." },
+      { "id": "penguin-diwali.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You’ve stopped chasing “{goal}”. A difficult choice, gracefully made." }
     ],
     "goalCheckedIn": [
       { "id": "penguin-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the Diwali gathering." },
-      { "id": "penguin-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a laddu." },
-      { "id": "penguin-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the marigold arch." }
+      { "id": "penguin-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Not much speed on “{goal}”. A modest step today, perhaps?" },
+      { "id": "penguin-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has hit a wall. One difficulty at a time, please." },
+      { "id": "penguin-diwali.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "No trouble with “{goal}” so far. An orderly pace suits you rather well." },
+      { "id": "penguin-diwali.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is inching along. May I suggest a more modest next step?" },
+      { "id": "penguin-diwali.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "We’ve hit a snag with “{goal}”. May I ask what you need to proceed?" }
     ],
     "inboxCleared": [
-      { "id": "penguin-diwali.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a laddu with my compliments." }
+      { "id": "penguin-diwali.inboxCleared.main", "mood": "smug", "text": "An empty inbox. I shall savour this moment." },
+      { "id": "penguin-diwali.inboxCleared.second", "mood": "proud", "text": "You cleared the last inbox item! I shall endeavour to preserve the silence." }
     ],
     "projectSwapped": [
-      { "id": "penguin-diwali.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the Diwali gathering, if you please." }
+      { "id": "penguin-diwali.projectSwapped.main", "mood": "pleased", "text": "Swapped to “{project}”. I shall give it my full attention too." },
+      { "id": "penguin-diwali.projectSwapped.second", "mood": "smug", "text": "Back to business with “{project}”. I shall show the others to the door." }
     ],
     "taskDropped": [
-      { "id": "penguin-diwali.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the Diwali gathering." }
+      { "id": "penguin-diwali.taskDropped.main", "mood": "smug", "text": "Goodbye, “{task}”. I approve. Kindly keep the time free." },
+      { "id": "penguin-diwali.taskDropped.second", "mood": "pleased", "text": "That’s {days} days of “{task}” behind you. A most welcome departure." }
     ],
     "welcomeBack": [
-      { "id": "penguin-diwali.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the marigold arch. Start with Now." }
+      { "id": "penguin-diwali.welcomeBack.main", "mood": "pleased", "text": "{days} days. Welcome back. I have kept the lamps in view from your seat." },
+      { "id": "penguin-diwali.welcomeBack.second", "mood": "pleased", "text": "There you are. It’s been {days} days. I took the liberty of saving your chair." }
     ],
     "weekRecap": [
-      { "id": "penguin-diwali.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the Diwali gathering this week." },
-      { "id": "penguin-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a laddu." }
+      { "id": "penguin-diwali.weekRecap.main", "mood": "pleased", "text": "{done} finished last week. May I suggest a measured start?" },
+      { "id": "penguin-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet last week, then. No arrears. One step, please." },
+      { "id": "penguin-diwali.weekRecap.second", "mood": "smug", "text": "A new week already. Which engagement would you gladly repeat?" }
     ]
   }
 }

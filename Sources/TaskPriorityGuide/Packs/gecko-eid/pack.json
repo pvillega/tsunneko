@@ -7,88 +7,119 @@
   "lines": {
     "overdue": [
       { "id": "gecko-eid.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, by the Eid table. Pick a new time." },
-      { "id": "gecko-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was by the Eid table. Try another time." }
+      { "id": "gecko-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Remember “{appointment}” on {day}? You'd know better than me. Did it happen?" },
+      { "id": "gecko-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped past its deadline at {when}. One small fix? I'll see it." },
+      { "id": "gecko-eid.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Were you there for “{appointment}”? Mark the result in Missed. That's all." }
     ],
     "headsUp": [
-      { "id": "gecko-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the date biscuits." },
-      { "id": "gecko-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my crescent clip." },
-      { "id": "gecko-eid.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait by the Eid table." }
+      { "id": "gecko-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Time to wind down. {event} in {minutes} min. Stop now. Beat the rush." },
+      { "id": "gecko-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You asked for a nudge: “{task}”. I noticed. As usual." },
+      { "id": "gecko-eid.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Heard back about “{waiting}” yet? Ask once. Then let them answer." },
+      { "id": "gecko-eid.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "In {minutes} min it's time to turn to “{event}”. My tail's pointing at the clock." },
+      { "id": "gecko-eid.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” is due a nudge. There. One blink, as agreed." },
+      { "id": "gecko-eid.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Have you heard back about “{waiting}”? Check for a reply before you prod." }
     ],
     "ritualDue": [
-      { "id": "gecko-eid.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before the family visit. I'll notice." },
-      { "id": "gecko-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the date biscuits." },
-      { "id": "gecko-eid.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted gold stars." },
-      { "id": "gecko-eid.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch by the Eid table. What stays?" }
+      { "id": "gecko-eid.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "A plan for today, please. I can see a spot for a break." },
+      { "id": "gecko-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. Mark your spot. Mine's on the wall." },
+      { "id": "gecko-eid.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review due. Look for anything stuck. Besides me." },
+      { "id": "gecko-eid.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch by the Eid table. What stays?" },
+      { "id": "gecko-eid.ritualDue.second", "mood": "smug", "text": "Your ritual is calling. Tap it. Save us both some blinking." }
     ],
     "overLimit": [
-      { "id": "gecko-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be by the Eid table." },
+      { "id": "gecko-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects at once? I counted. Park one." },
       { "id": "gecko-eid.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count gold stars instead. Keep {limit}." },
-      { "id": "gecko-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, by the Eid table." },
-      { "id": "gecko-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot by the Eid table. Move something." }
+      { "id": "gecko-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} before you stop? I heard you say {limit}. Stick to it." },
+      { "id": "gecko-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the spare time? Make a gap. I'll keep an eye on it." },
+      { "id": "gecko-eid.overLimit.second", "mood": "worried", "text": "This is getting rather full. Clear a corner. This one's taken." }
     ],
     "inboxGrowing": [
-      { "id": "gecko-eid.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting gold stars. Sort the oldest." }
+      { "id": "gecko-eid.inboxGrowing.sort", "mood": "annoyed", "text": "Your inbox is filling up. Oldest first. Yes, I looked." },
+      { "id": "gecko-eid.inboxGrowing.second", "mood": "smug", "text": "Inbox count: {count}. I'd start with the oldest. It's been staring." }
     ],
     "projectStarving": [
-      { "id": "gecko-eid.projectStarving.attention", "mood": "worried", "text": "I see more of my crescent clip than of {project}. Give it ten minutes." }
+      { "id": "gecko-eid.projectStarving.attention", "mood": "worried", "text": "What about “{project}”? Give it a few minutes. I noticed the gap." },
+      { "id": "gecko-eid.projectStarving.second", "mood": "worried", "text": "There's been little time for “{project}”. I noticed. Try one small move." }
     ],
     "taskCompleted": [
       { "id": "gecko-eid.taskCompleted.done", "mood": "pleased", "text": "Done. I noticed before anyone said Eid Mubarak. Eid Mubarak." },
       { "id": "gecko-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of gold stars to count them on." },
       { "id": "gecko-eid.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch by the Eid table." },
-      { "id": "gecko-eid.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the family visit." }
+      { "id": "gecko-eid.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy the family visit." },
+      { "id": "gecko-eid.taskCompleted.aside", "mood": "pleased", "text": "Done. The best biscuit was going spare. It's beside you. That's all." }
     ],
     "freeGap": [
-      { "id": "gecko-eid.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break by the Eid table." }
+      { "id": "gecko-eid.freeGap.fits", "mood": "smug", "text": "{minutes} min for “{task}”. I measured. I was bored." },
+      { "id": "gecko-eid.freeGap.second", "mood": "pleased", "text": "You have {minutes} min to give “{task}” a try. I might even come down to watch." }
     ],
     "idle": [
-      { "id": "gecko-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about by the Eid table? Start small." },
-      { "id": "gecko-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my crescent clip knows it. Do it or drop it." }
+      { "id": "gecko-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "No ticks in {hours} hours. Even I move sometimes. Stretch?" },
+      { "id": "gecko-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my crescent clip knows it. Do it or drop it." },
+      { "id": "gecko-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "You haven't marked anything done in a while. I moved first. Your turn to stretch." },
+      { "id": "gecko-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another reprieve for “{task}”. I noticed a pattern. What's in the way?" }
     ],
     "endOfDay": [
       { "id": "gecko-eid.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be by the Eid table tomorrow." },
-      { "id": "gecko-eid.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the date biscuits." },
-      { "id": "gecko-eid.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the date biscuits." }
+      { "id": "gecko-eid.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No checkmarks. I don't count effort in ticks. Go home." },
+      { "id": "gecko-eid.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the date biscuits." },
+      { "id": "gecko-eid.endOfDay.second", "mood": "sleepy", "text": "You're off duty. Move over here. You can see the crescent moon better." }
     ],
     "statsMilestone": [
       { "id": "gecko-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of gold stars. Huh." },
-      { "id": "gecko-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here by the Eid table. So are you." },
+      { "id": "gecko-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "Look at that streak. {days} workdays. I counted. Twice." },
       { "id": "gecko-eid.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my crescent clip." },
-      { "id": "gecko-eid.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the date biscuits." }
+      { "id": "gecko-eid.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the date biscuits." },
+      { "id": "gecko-eid.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks down so far! I counted too. Our numbers match." },
+      { "id": "gecko-eid.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "That's {days} workdays back to back. I wasn't counting. I have a calendar." },
+      { "id": "gecko-eid.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "You broke the weekly record with {count}. I looked twice. Pretend I didn't." },
+      { "id": "gecko-eid.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Today takes the prize at {count}. It looks even bigger from the ceiling." }
     ],
     "achievementUnlocked": [
-      { "id": "gecko-eid.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my crescent clip. Yours, though." }
+      { "id": "gecko-eid.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my crescent clip. Yours, though." },
+      { "id": "gecko-eid.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I saved the window seat. Better view of your prize." }
     ],
     "ritualFinished": [
       { "id": "gecko-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the date biscuits." },
-      { "id": "gecko-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before the family visit." }
+      { "id": "gecko-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before the family visit." },
+      { "id": "gecko-eid.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual done and dusted. I noticed. That's a compliment." },
+      { "id": "gecko-eid.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You passed on the ritual. A blank spot. I can live with that." }
     ],
     "goalClosed": [
       { "id": "gecko-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot by the Eid table." },
-      { "id": "gecko-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the family visit. Sensible." }
+      { "id": "gecko-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for the family visit. Sensible." },
+      { "id": "gecko-eid.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You got all the way to “{goal}”! Best thing I've seen since the crescent moon." },
+      { "id": "gecko-eid.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is off your list of goals. There. The wall holds up without it." }
     ],
     "goalCheckedIn": [
-      { "id": "gecko-eid.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot by the Eid table." },
-      { "id": "gecko-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot by the Eid table." },
-      { "id": "gecko-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the date biscuits." }
+      { "id": "gecko-eid.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is moving nicely. I noticed the little steps." },
+      { "id": "gecko-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "A slow patch for “{goal}”. Try five minutes. I'll notice." },
+      { "id": "gecko-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has hit a wall. Ask for another pair of eyes." },
+      { "id": "gecko-eid.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where it should be. I checked from two angles." },
+      { "id": "gecko-eid.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. I can see a millimetre. Make it two." },
+      { "id": "gecko-eid.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn't budging. Point to the obstacle. I'll stare too." }
     ],
     "inboxCleared": [
-      { "id": "gecko-eid.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the date biscuits." }
+      { "id": "gecko-eid.inboxCleared.clear", "mood": "proud", "text": "An empty inbox. I checked the corners. Nice." },
+      { "id": "gecko-eid.inboxCleared.second", "mood": "proud", "text": "You got to the bottom of the inbox! I made a mark for that. Don't look." }
     ],
     "projectSwapped": [
-      { "id": "gecko-eid.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot by the Eid table." }
+      { "id": "gecko-eid.projectSwapped.switch", "mood": "smug", "text": "So, “{project}”. Good. I'll keep an eye on that one." },
+      { "id": "gecko-eid.projectSwapped.second", "mood": "smug", "text": "So we're working on “{project}” now. I saw you switch. I agree, oddly enough." }
     ],
     "taskDropped": [
-      { "id": "gecko-eid.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, by the Eid table. Good." }
+      { "id": "gecko-eid.taskDropped.drop", "mood": "pleased", "text": "“{task}” can go now. Saw it go. Nice." },
+      { "id": "gecko-eid.taskDropped.second", "mood": "pleased", "text": "“{task}” is out after {days} days. I did see that go. Good choice." }
     ],
     "welcomeBack": [
-      { "id": "gecko-eid.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here by the Eid table. Check Now." },
-      { "id": "gecko-eid.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot by the Eid table." }
+      { "id": "gecko-eid.welcomeBack.return", "mood": "pleased", "text": "{days} days. Still room at the Eid table. Right here. Fancy that." },
+      { "id": "gecko-eid.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Something slipped past. I noticed. Start small." },
+      { "id": "gecko-eid.welcomeBack.second", "mood": "pleased", "text": "You're here again! I may have looked at the door once." }
     ],
     "weekRecap": [
-      { "id": "gecko-eid.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot by the Eid table. Pick one for today." },
+      { "id": "gecko-eid.weekRecap.week", "mood": "smug", "text": "You finished {done} last week. I remember. Which one mattered?" },
       { "id": "gecko-eid.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted gold stars instead. Start with one." },
-      { "id": "gecko-eid.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my crescent clip. Once." }
+      { "id": "gecko-eid.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Record week. {done}. Saved you the seat with the best view. Naturally." },
+      { "id": "gecko-eid.weekRecap.second", "mood": "smug", "text": "Last week is behind us. What looks different from here?" }
     ]
   }
 }

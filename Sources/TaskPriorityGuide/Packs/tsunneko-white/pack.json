@@ -7,61 +7,80 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-white.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is late. Don’t scribble it everywhere. Give it one clear slot." },
-      { "id": "tsunneko-white.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You missed “{appointment}”. Leave the long apology blank. Just ask to rebook." }
+      { "id": "tsunneko-white.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is in Missed. Done or Drop? Leave the explanation blank." },
+      { "id": "tsunneko-white.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. Write the one step it still needs. Small handwriting will do." },
+      { "id": "tsunneko-white.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. A neat tick in Missed if you did it, please." }
     ],
     "headsUp": [
       { "id": "tsunneko-white.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "Only {minutes} min before you need to stop for “{event}”. Mark your place now." },
       { "id": "tsunneko-white.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” has its slot now. Stop shuffling the page. Start there." },
-      { "id": "tsunneko-white.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” again? A one-line follow-up is plenty." }
+      { "id": "tsunneko-white.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” again? A one-line follow-up is plenty." },
+      { "id": "tsunneko-white.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Leave a clean line where you stopped." },
+      { "id": "tsunneko-white.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now, in case my tiny underline was too subtle." },
+      { "id": "tsunneko-white.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "A note about “{waiting}”, please. Leave the second paragraph blank." }
     ],
     "ritualDue": [
       { "id": "tsunneko-white.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Keep that pen still. Plan today with gaps between tasks." },
       { "id": "tsunneko-white.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Enough ink. Leave tomorrow one note and close the page." },
       { "id": "tsunneko-white.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review time. Cross out what you no longer mean to do." },
-      { "id": "tsunneko-white.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "A whole year to review? Start with one line about what mattered." }
+      { "id": "tsunneko-white.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "A whole year to review? Start with one line about what mattered." },
+      { "id": "tsunneko-white.ritualDue.second", "mood": "smug", "text": "A little ritual is due. Let’s tidy that corner first." }
     ],
     "overLimit": [
       { "id": "tsunneko-white.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals spill into the margins. Trim to {limit}." },
       { "id": "tsunneko-white.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects in that stack. Put one away. Aim for {limit}." },
       { "id": "tsunneko-white.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} on one page? Leave space. Plan for {limit}." },
-      { "id": "tsunneko-white.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did the white space go? Leave an hour open this week." }
+      { "id": "tsunneko-white.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where did the white space go? Leave an hour open this week." },
+      { "id": "tsunneko-white.overLimit.second", "mood": "worried", "text": "That won’t fit even if I write smaller. What shall we cross out?" }
     ],
     "inboxGrowing": [
       { "id": "tsunneko-white.inboxGrowing.pile", "mood": "annoyed", "text": "{count} in the inbox? Tidy one corner. Start at the top." },
-      { "id": "tsunneko-white.inboxGrowing.age", "mood": "worried", "text": "The oldest note’s {days} days old. Give it a home." }
+      { "id": "tsunneko-white.inboxGrowing.age", "mood": "worried", "text": "The oldest note’s {days} days old. Give it a home." },
+      { "id": "tsunneko-white.inboxGrowing.second", "mood": "smug", "text": "An inbox item is waiting for a home. Pick one and file it." }
     ],
     "projectStarving": [
       { "id": "tsunneko-white.projectStarving.turn", "mood": "worried", "text": "“{project}” is fading. Pencil in one small task for it." },
-      { "id": "tsunneko-white.projectStarving.absence", "mood": "annoyed", "text": "{days} days since “{project}” showed up. Write it back in." }
+      { "id": "tsunneko-white.projectStarving.absence", "mood": "annoyed", "text": "{days} days since “{project}” showed up. Write it back in." },
+      { "id": "tsunneko-white.projectStarving.second", "mood": "worried", "text": "“{project}” needs a little space on the page. Give it one line today." }
     ],
     "taskCompleted": [
       { "id": "tsunneko-white.taskCompleted.done", "mood": "pleased", "text": "That tick’s crooked. Leave it. I like it." },
       { "id": "tsunneko-white.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "First mark on a clean page. Hmph. A good one." },
       { "id": "tsunneko-white.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} neat ticks today. I might keep this page." },
-      { "id": "tsunneko-white.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s blank. Resist the pen. It’s perfect." }
+      { "id": "tsunneko-white.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s blank. Resist the pen. It’s perfect." },
+      { "id": "tsunneko-white.taskCompleted.aside", "mood": "pleased", "text": "Finished. I was about to straighten that tick. It looks better your way." }
     ],
     "freeGap": [
       { "id": "tsunneko-white.freeGap.fits", "mood": "smug", "text": "{minutes} min of white space. Just “{task}”, please. Leave the edges clear." },
       { "id": "tsunneko-white.freeGap.short", "mood": "worried", "when": ["short"], "text": "Narrow margin here. Give “{task}” a go and watch the clock." },
-      { "id": "tsunneko-white.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A whole spread to yourself. Give “{task}” some quiet time." }
+      { "id": "tsunneko-white.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A whole spread to yourself. Give “{task}” some quiet time." },
+      { "id": "tsunneko-white.freeGap.second", "mood": "pleased", "text": "I’ve measured the margin. {minutes} min for “{task}”. No scribbling in extras." }
     ],
     "idle": [
-      { "id": "tsunneko-white.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Don’t fill them in now. Just pick one thing." },
-      { "id": "tsunneko-white.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Stop copying “{task}” forward. Shorten it to one step." }
+      { "id": "tsunneko-white.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Don't fill them in now. Pick just one thing." },
+      { "id": "tsunneko-white.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Stop copying “{task}” forward. Shorten it to one step." },
+      { "id": "tsunneko-white.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "A little blank space is fine. Take a breath before the next line." },
+      { "id": "tsunneko-white.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. Could we erase half of it and start there?" }
     ],
     "endOfDay": [
       { "id": "tsunneko-white.endOfDay.close", "mood": "sleepy", "text": "{time}. Put the pen down. Tomorrow gets a fresh page." },
       { "id": "tsunneko-white.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "A blank page? Don’t spoil it with guilt. Turn it over." },
-      { "id": "tsunneko-white.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. No more ink. That’s a page worth keeping." }
+      { "id": "tsunneko-white.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. No more ink. That’s a page worth keeping." },
+      { "id": "tsunneko-white.endOfDay.second", "mood": "sleepy", "text": "End of the working day. Pen down. I like the rest of this page blank." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-white.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} ticks so far. I had to start a new notebook. Gladly." },
-      { "id": "tsunneko-white.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days of ticks. Don’t tell anyone I drew a little border." },
+      { "id": "tsunneko-white.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays of ticks. Don’t tell anyone I drew a little border." },
       { "id": "tsunneko-white.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A new best. I’ll underline that one twice." },
-      { "id": "tsunneko-white.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A new high. Leave the rest of the page alone." }
+      { "id": "tsunneko-white.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A new high. Leave the rest of the page alone." },
+      { "id": "tsunneko-white.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} neat little ticks in all. Well, mostly neat. I like them." },
+      { "id": "tsunneko-white.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "A row of {days} workdays. I’m keeping that page." },
+      { "id": "tsunneko-white.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Weekly best of {count}. I’ll use the good ink for that." },
+      { "id": "tsunneko-white.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! I had to write a new record in ink. My hand only shook a little." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-white.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Normally I hate stickers. This one stays." }
+      { "id": "tsunneko-white.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Normally I hate stickers. This one stays." },
+      { "id": "tsunneko-white.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I left a little space at the top of the page just for that." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-white.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "A tidy plan. Don’t touch the margins. I like them empty." },
@@ -71,36 +90,48 @@
       { "id": "tsunneko-white.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Those clean margins suit you." },
       { "id": "tsunneko-white.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the week? Clear one old note from the inbox." },
       { "id": "tsunneko-white.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "A year of pages turned. Keep a favourite. I have mine." },
-      { "id": "tsunneko-white.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No annual review? Give the year a one-line title." }
+      { "id": "tsunneko-white.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No annual review? Give the year a one-line title." },
+      { "id": "tsunneko-white.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. A lovely clean edge to that bit of the day." },
+      { "id": "tsunneko-white.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Left the ritual blank? Fine. Pencil in anything you’ll need later." }
     ],
     "goalClosed": [
       { "id": "tsunneko-white.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I wrote that in permanent ink. You earned it." },
-      { "id": "tsunneko-white.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” erased. Don’t rush to fill the space. It suits you." }
+      { "id": "tsunneko-white.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” erased. Don’t rush to fill the space. It suits you." },
+      { "id": "tsunneko-white.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” complete. I suppose one little flourish is in order." },
+      { "id": "tsunneko-white.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You crossed out “{goal}”. See how much more room there is now?" }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-white.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. No edits from me. Carry on." },
       { "id": "tsunneko-white.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowing down. Give it a little space on tomorrow’s page." },
-      { "id": "tsunneko-white.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? Write the obstacle in five words. I’ll wait." }
+      { "id": "tsunneko-white.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? Write the obstacle in five words. I’ll wait." },
+      { "id": "tsunneko-white.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on the line. Don’t press any harder." },
+      { "id": "tsunneko-white.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” taking time? A small mark today is enough." },
+      { "id": "tsunneko-white.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "What’s in the way of “{goal}”? Write it in the margin. We’ll start there." }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-white.inboxCleared.empty", "mood": "proud", "text": "From {count} to a clean page. Let me admire it a moment." }
+      { "id": "tsunneko-white.inboxCleared.empty", "mood": "proud", "text": "From {count} to a clean page. Let me admire it a moment." },
+      { "id": "tsunneko-white.inboxCleared.second", "mood": "proud", "text": "An empty inbox. I won’t even put a congratulatory note in it." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-white.projectSwapped.swap", "mood": "pleased", "text": "“{project}” on top. A neat switch. One task at a time." }
+      { "id": "tsunneko-white.projectSwapped.swap", "mood": "pleased", "text": "“{project}” on top. A neat switch. One task at a time." },
+      { "id": "tsunneko-white.projectSwapped.second", "mood": "smug", "text": "“{project}” at the top. Keep the rest of the page covered for now." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-white.taskDropped.drop", "mood": "smug", "text": "“{task}” gone after {days} days. Look at all that lovely space." }
+      { "id": "tsunneko-white.taskDropped.drop", "mood": "smug", "text": "“{task}” gone after {days} days. Look at all that lovely space." },
+      { "id": "tsunneko-white.taskDropped.second", "mood": "pleased", "text": "{days} days of “{task}”. One stroke and the space is yours again." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-white.welcomeBack.return", "mood": "pleased", "text": "{days} days away. Leave those pages blank. Start with today." },
       { "id": "tsunneko-white.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "It’s been a while. No backfilling. One fresh line today." },
-      { "id": "tsunneko-white.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A few red marks? Start with what’s late. One line at a time." }
+      { "id": "tsunneko-white.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A few red marks? Start with what’s late. One line at a time." },
+      { "id": "tsunneko-white.welcomeBack.second", "mood": "pleased", "text": "You’re here. Good. I kept a clean page for you." }
     ],
     "weekRecap": [
       { "id": "tsunneko-white.weekRecap.recap", "mood": "smug", "text": "{done} ticks last week. Keep one habit that helped." },
       { "id": "tsunneko-white.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. A record. Yes, that little star is mine." },
       { "id": "tsunneko-white.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done} last week after {before}. I’ll allow a small flourish." },
-      { "id": "tsunneko-white.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Let the blank page be. Start a new line today." }
+      { "id": "tsunneko-white.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. Let the blank page be. Start a new line today." },
+      { "id": "tsunneko-white.weekRecap.second", "mood": "smug", "text": "Which bit of last week would you erase if you had my pencil?" }
     ]
   }
 }

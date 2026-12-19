@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "axolotl-eid.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. I know, I'd rather be by the Eid table too. Give it a new date." },
-      { "id": "axolotl-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” drifted by on {day}. Pick another time before the family visit." }
+      { "id": "axolotl-eid.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "That deadline for “{task}” slipped. Come up for air. What's left?" },
+      { "id": "axolotl-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Remember “{appointment}” on {day}? Done or Drop? I'll wait up here." },
+      { "id": "axolotl-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The deadline for “{task}” was {when}. Let's take a breath and look." },
+      { "id": "axolotl-eid.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "We never settled “{appointment}” from {day}. Mark the outcome in Missed. I'll go back to floating." }
     ],
     "headsUp": [
-      { "id": "axolotl-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Oh, go on. I'll wait by the Eid table." },
-      { "id": "axolotl-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” is calling. I heard it over the bubbles by the Eid table. Try five minutes?" },
-      { "id": "axolotl-eid.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Send a little ping. I'll be by the Eid table." }
+      { "id": "axolotl-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Get ready for {event}. {minutes} min. Save your place. I'll float here." },
+      { "id": "axolotl-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your reminder: “{task}”. I woke up for this. Try a little?" },
+      { "id": "axolotl-eid.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Heard back about “{waiting}” yet? Ask once. No holding your breath." },
+      { "id": "axolotl-eid.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” takes priority in {minutes} min. Time to surface, sleepyhead." },
+      { "id": "axolotl-eid.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "This is your signal for “{task}”. I sent bubbles first. Did you see them?" },
+      { "id": "axolotl-eid.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Has anyone got back to you on “{waiting}”? Try a nudge. No need to lurk by the shore." }
     ],
     "ritualDue": [
-      { "id": "axolotl-eid.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan a little day, please. Save a pocket of time for the family visit." },
+      { "id": "axolotl-eid.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Let's see today's plan. Where's our time to do nothing?" },
       { "id": "axolotl-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, please. Leave tomorrow a note and come float with me by the Eid table." },
       { "id": "axolotl-eid.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Fish out one forgotten plan, then let's share the date biscuits." },
-      { "id": "axolotl-eid.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. What grew back stronger? Tell me over the date biscuits." }
+      { "id": "axolotl-eid.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "One look back at the year. Where did you get to float a little?" },
+      { "id": "axolotl-eid.ritualDue.second", "mood": "smug", "text": "The banner says it's ritual time. I could sulk until you start it." }
     ],
     "overLimit": [
       { "id": "axolotl-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My gills are tired. Park one and come sit by the Eid table." },
-      { "id": "axolotl-eid.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Keep {limit}. Save time for the family visit." },
-      { "id": "axolotl-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? I can't even count that many gold stars. Keep {limit}." },
-      { "id": "axolotl-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week's too full to float. Make a little space for the family visit." }
+      { "id": "axolotl-eid.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals competing for time. Let one float away for now." },
+      { "id": "axolotl-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "Today's plan: {tasks}. {limit} will do. Save some air." },
+      { "id": "axolotl-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the spare time? Save some room to come up for air." },
+      { "id": "axolotl-eid.overLimit.second", "mood": "worried", "text": "You're leaving very little wiggle room. Save me a patch of quiet water." }
     ],
     "inboxGrowing": [
-      { "id": "axolotl-eid.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things in there. I wanted to count gold stars. Scoop one out?" }
+      { "id": "axolotl-eid.inboxGrowing.sort", "mood": "annoyed", "text": "That inbox again. Fish out the oldest one. I'll wait." },
+      { "id": "axolotl-eid.inboxGrowing.second", "mood": "smug", "text": "The inbox wants your attention. One little decision, then we can drift." }
     ],
     "projectStarving": [
-      { "id": "axolotl-eid.projectStarving.attention", "mood": "worried", "text": "{project} is sinking. One little step, then we'll share the date biscuits." }
+      { "id": "axolotl-eid.projectStarving.attention", "mood": "worried", "text": "What about “{project}”? Bring it up for air. One step." },
+      { "id": "axolotl-eid.projectStarving.second", "mood": "worried", "text": "“{project}” hasn't had much of a turn. Just dip a toe back in." }
     ],
     "taskCompleted": [
       { "id": "axolotl-eid.taskCompleted.done", "mood": "pleased", "text": "Done! Eid Mubarak! I promised I'd stop sulking if you took a break." },
-      { "id": "axolotl-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That's a lot of bubbles. Time for the family visit!" },
+      { "id": "axolotl-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "Today's tally: {done}. I made a bubble for each. Time to float?" },
       { "id": "axolotl-eid.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First one! My crescent clip nearly fell off. I only cheered a little." },
-      { "id": "axolotl-eid.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream by the Eid table." }
+      { "id": "axolotl-eid.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now! Finally! Come daydream by the Eid table." },
+      { "id": "axolotl-eid.taskCompleted.aside", "mood": "pleased", "text": "There's the tick! I've been saving a biscuit for you. It's only a little damp." }
     ],
     "freeGap": [
-      { "id": "axolotl-eid.freeGap.fits", "mood": "smug", "text": "{minutes} free minutes. Try “{task}” and leave a little for the family visit?" }
+      { "id": "axolotl-eid.freeGap.fits", "mood": "smug", "text": "{minutes} min. “{task}” fits. One gentle push, then come up for air." },
+      { "id": "axolotl-eid.freeGap.second", "mood": "pleased", "text": "There's room for “{task}” in those {minutes} min. If you finish early, we float." }
     ],
     "idle": [
       { "id": "axolotl-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours adrift. Come up for air by the Eid table, then try one thing." },
-      { "id": "axolotl-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps bobbing back. Let it go or take one bite before the family visit." }
+      { "id": "axolotl-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another snooze for “{task}”. One little push, or let it drift away." },
+      { "id": "axolotl-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "A long spell without a checkmark. Kick your feet a little. Humour me." },
+      { "id": "axolotl-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” wants another nap. Is it too heavy? Break a bit off." }
     ],
     "endOfDay": [
       { "id": "axolotl-eid.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Let the day sink. I saved you the date biscuits." },
       { "id": "axolotl-eid.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. So what? Tomorrow grows back. Tonight we rest by the Eid table." },
-      { "id": "axolotl-eid.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my crescent clip is bobbing. Now please rest." }
+      { "id": "axolotl-eid.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! Even my crescent clip is bobbing. Now please rest." },
+      { "id": "axolotl-eid.endOfDay.second", "mood": "sleepy", "text": "It's {time}. We're finished here. I'm daydreaming about the crescent moon. Join me?" }
     ],
     "statsMilestone": [
       { "id": "axolotl-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all! Imagine that many gold stars floating past!" },
-      { "id": "axolotl-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days in a row! Take me along for the family visit today?" },
+      { "id": "axolotl-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "Look at that streak. {days} workdays. I'm saving up a very big cheer." },
       { "id": "axolotl-eid.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet! {count}! I'll be cheering by the Eid table." },
-      { "id": "axolotl-eid.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the date biscuits?" }
+      { "id": "axolotl-eid.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record! Now can we please share the date biscuits?" },
+      { "id": "axolotl-eid.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "You've finished {count} altogether! I could fill the pond with those ticks." },
+      { "id": "axolotl-eid.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the trot! That's a nice steady current." },
+      { "id": "axolotl-eid.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "A new weekly high: {count}! I splashed. A little. Sorry about your sleeves." },
+      { "id": "axolotl-eid.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You beat your best day. {count}! You can stop swimming now. Please." }
     ],
     "achievementUnlocked": [
-      { "id": "axolotl-eid.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my crescent clip. I'm only a little jealous." }
+      { "id": "axolotl-eid.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Shinier than my crescent clip. I'm only a little jealous." },
+      { "id": "axolotl-eid.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! I was saving the last sweet for myself. Here." }
     ],
     "ritualFinished": [
-      { "id": "axolotl-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done! Finally, a little time for the family visit." },
-      { "id": "axolotl-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time? Come catch your breath by the Eid table. Try again next time." }
+      { "id": "axolotl-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That's the ritual finished. I'll stop sulking. Nicely done." },
+      { "id": "axolotl-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipping the ritual, then? Leave one little note, then float." },
+      { "id": "axolotl-eid.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You saw the ritual through. One small victory lap around the pond." },
+      { "id": "axolotl-eid.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "A pass on the ritual today. Save one thought before it drifts off." }
     ],
     "goalClosed": [
       { "id": "axolotl-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! I almost lost my crescent clip doing flips!" },
-      { "id": "axolotl-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile by the Eid table." }
+      { "id": "axolotl-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good. Let's drift awhile by the Eid table." },
+      { "id": "axolotl-eid.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You pulled it off. “{goal}”! Come see the crescent moon. I want to celebrate." },
+      { "id": "axolotl-eid.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You've stopped chasing “{goal}”. Look at all that room to float." }
     ],
     "goalCheckedIn": [
-      { "id": "axolotl-eid.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is swimming along. See? We have time for the family visit." },
-      { "id": "axolotl-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Small ripples count. One step before the family visit?" },
-      { "id": "axolotl-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Tell me what's in the way. I'm listening by the Eid table." }
+      { "id": "axolotl-eid.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "Good progress on “{goal}”. Now will you float with me?" },
+      { "id": "axolotl-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "A slow patch for “{goal}”. No sprinting underwater. One stroke." },
+      { "id": "axolotl-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "A snag with “{goal}”? Ask for a hand. I'll offer a fin." },
+      { "id": "axolotl-eid.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along well. Let the current do a bit of the work." },
+      { "id": "axolotl-eid.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow going with “{goal}”. Even a tiny fin takes time to grow." },
+      { "id": "axolotl-eid.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No movement on “{goal}”. What's tangled round it?" }
     ],
     "inboxCleared": [
-      { "id": "axolotl-eid.inboxCleared.clear", "mood": "proud", "text": "From {count} to clear water! Come watch the ripples by the Eid table." }
+      { "id": "axolotl-eid.inboxCleared.clear", "mood": "proud", "text": "From {count} to clear water! Come watch the ripples by the Eid table." },
+      { "id": "axolotl-eid.inboxCleared.second", "mood": "proud", "text": "Look at that empty inbox. I could watch that lovely nothing all day." }
     ],
     "projectSwapped": [
-      { "id": "axolotl-eid.projectSwapped.switch", "mood": "smug", "text": "Your turn, {project}. One small splash before the family visit." }
+      { "id": "axolotl-eid.projectSwapped.switch", "mood": "smug", "text": "So, “{project}”. One splash. Then I get you back." },
+      { "id": "axolotl-eid.projectSwapped.second", "mood": "smug", "text": "“{project}” is your pick, then. One ripple to get it going?" }
     ],
     "taskDropped": [
-      { "id": "axolotl-eid.taskDropped.drop", "mood": "pleased", "text": "“{task}” floated away. Let it. Come find me by the Eid table." }
+      { "id": "axolotl-eid.taskDropped.drop", "mood": "pleased", "text": "Goodbye, “{task}”. Look, we're floating again." },
+      { "id": "axolotl-eid.taskDropped.second", "mood": "pleased", "text": "“{task}” lasted {days} days on the list. Let it sink. Keep floating." }
     ],
     "welcomeBack": [
-      { "id": "axolotl-eid.welcomeBack.return", "mood": "pleased", "text": "{days} days! I barely sulked. One little task, then the family visit?" },
-      { "id": "axolotl-eid.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Back to a flood? One late thing first. I'm here by the Eid table." }
+      { "id": "axolotl-eid.welcomeBack.return", "mood": "pleased", "text": "Eid Mubarak! I wasn't sulking. Come sit with me before the visits start." },
+      { "id": "axolotl-eid.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A late item awaits. Tread water with me. Pick just one." },
+      { "id": "axolotl-eid.welcomeBack.second", "mood": "pleased", "text": "There you are. It's been {days} days. I was sulking for unrelated reasons." }
     ],
     "weekRecap": [
       { "id": "axolotl-eid.weekRecap.week", "mood": "smug", "text": "{done} last week. I counted bubbles for each one by the Eid table." },
-      { "id": "axolotl-eid.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet waters last week. Let's start again after the date biscuits." },
-      { "id": "axolotl-eid.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the date biscuits?" }
+      { "id": "axolotl-eid.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet last week, then. We'll drift back in together." },
+      { "id": "axolotl-eid.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week! New record! Can we celebrate with the date biscuits?" },
+      { "id": "axolotl-eid.weekRecap.second", "mood": "smug", "text": "Last week is behind us. What would you let sink this time?" }
     ]
   }
 }

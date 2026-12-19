@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "hedgehog-newyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Even my striped party hat can't hide “{task}”. Past due. Do it or move it." },
-      { "id": "hedgehog-newyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped past on {day}. Rebook it. I'll keep the sparkling juice for you." }
+      { "id": "hedgehog-newyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. One bite at a time. No cramming." },
+      { "id": "hedgehog-newyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}”, {day}. Done or Drop? No need to bristle." },
+      { "id": "hedgehog-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” still needs you after {when}. Let me see what's snagged." },
+      { "id": "hedgehog-newyear.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "How did “{appointment}” turn out? One quick choice in Missed and I'll stop nagging." }
     ],
     "headsUp": [
-      { "id": "hedgehog-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}. No more tasks! I'll guard the sparkling juice." },
+      { "id": "hedgehog-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} next. {minutes} min to spare. Wrap up. I'll guard the rest." },
       { "id": "hedgehog-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You asked for “{task}” now. One step, then the sparkling juice." },
-      { "id": "hedgehog-newyear.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hanging about? Send a nudge. Then back to the countdown." }
+      { "id": "hedgehog-newyear.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Time to check on “{waiting}”. Nudge gently. No sharp bits." },
+      { "id": "hedgehog-newyear.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” takes priority in {minutes} min. I'll fend off any last requests." },
+      { "id": "hedgehog-newyear.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "It's that moment you picked for “{task}”. Soft tap. Don't make me get prickly." },
+      { "id": "hedgehog-newyear.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Any news about “{waiting}”? A gentle prod. Quills down." }
     ],
     "ritualDue": [
       { "id": "hedgehog-newyear.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today. If you leave no room for the countdown, I bristle." },
-      { "id": "hedgehog-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark your place. I've been keeping the sparkling juice for you." },
-      { "id": "hedgehog-newyear.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Pick one project to park. I want time for the countdown." },
-      { "id": "hedgehog-newyear.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which goals still fit? Think it over by the countdown clock." }
+      { "id": "hedgehog-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Let's shut down. Mark where you stopped. I'll guard it." },
+      { "id": "hedgehog-newyear.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Pick a project to rest. I'll guard it." },
+      { "id": "hedgehog-newyear.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which commitments can we shed?" },
+      { "id": "hedgehog-newyear.ritualDue.second", "mood": "smug", "text": "Time to open that ritual. I'll guard the door. You get started." }
     ],
     "overLimit": [
-      { "id": "hedgehog-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My striped party hat just shifted. Get down to {limit}." },
-      { "id": "hedgehog-newyear.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals! I have fewer confetti stars. Keep {limit} in this area." },
-      { "id": "hedgehog-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Cut to {limit}. I'm protecting the countdown." },
-      { "id": "hedgehog-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the breathing room? Free an hour for the countdown." }
+      { "id": "hedgehog-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Really? Park one. My quills insist." },
+      { "id": "hedgehog-newyear.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area? Keep the ones worth losing a nap over." },
+      { "id": "hedgehog-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} on today's list? Cut to {limit}. I'm protecting your rest." },
+      { "id": "hedgehog-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Tight week. Trim the hours. Even I need space." },
+      { "id": "hedgehog-newyear.overLimit.second", "mood": "worried", "text": "I don't see much space for you in there. Trim it. I want you rested." }
     ],
     "inboxGrowing": [
-      { "id": "hedgehog-newyear.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things poking out of the inbox. Sort two before the countdown." }
+      { "id": "hedgehog-newyear.inboxGrowing.sort", "mood": "annoyed", "text": "Inbox: {count}. Sort one before I bristle." },
+      { "id": "hedgehog-newyear.inboxGrowing.second", "mood": "smug", "text": "The inbox wants your attention. One at a time. Keep the lid on the rest." }
     ],
     "projectStarving": [
-      { "id": "hedgehog-newyear.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before the countdown, mind you." }
+      { "id": "hedgehog-newyear.projectStarving.attention", "mood": "worried", "text": "“{project}” needs a turn. One task. I'm watching those quills." },
+      { "id": "hedgehog-newyear.projectStarving.second", "mood": "worried", "text": "“{project}” could use some attention. Don't let it curl up for good." }
     ],
     "taskCompleted": [
       { "id": "hedgehog-newyear.taskCompleted.done", "mood": "pleased", "text": "You finished. One toot on the horn, then give those ears a rest." },
       { "id": "hedgehog-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done. Enough! Come sit by the countdown clock. That's good work." },
       { "id": "hedgehog-newyear.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "One down already. Fine, you get the sparkling juice." },
-      { "id": "hedgehog-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the sparkling juice." }
+      { "id": "hedgehog-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the sparkling juice." },
+      { "id": "hedgehog-newyear.taskCompleted.aside", "mood": "pleased", "text": "Done. I'll allow one resolution now. More naps." }
     ],
     "freeGap": [
-      { "id": "hedgehog-newyear.freeGap.fits", "mood": "smug", "text": "{minutes} min. Just “{task}”, then the countdown. No sneaking in extras." }
+      { "id": "hedgehog-newyear.freeGap.fits", "mood": "smug", "text": "{minutes} min. Just “{task}”, then the countdown. No sneaking in extras." },
+      { "id": "hedgehog-newyear.freeGap.second", "mood": "pleased", "text": "“{task}” could go here. {minutes} min free. Don't fill the edges too." }
     ],
     "idle": [
-      { "id": "hedgehog-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Stuck? One tiny step. I'll wait by the countdown clock." },
-      { "id": "hedgehog-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? That's poking through my striped party hat. Drop it or start." }
+      { "id": "hedgehog-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Uncurl a bit. I'll go first." },
+      { "id": "hedgehog-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” is a regular here. Make it smaller. No more piling on." },
+      { "id": "hedgehog-newyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It's quiet on the list. Take a breather before I start worrying." },
+      { "id": "hedgehog-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another reprieve for “{task}”. What's making you curl up?" }
     ],
     "endOfDay": [
       { "id": "hedgehog-newyear.endOfDay.stop", "mood": "sleepy", "text": "{time}. That's it. Curl up by the countdown clock. I've got this." },
-      { "id": "hedgehog-newyear.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Quills down. Come sit by the countdown clock anyway." },
-      { "id": "hedgehog-newyear.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned the countdown." }
+      { "id": "hedgehog-newyear.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "A day without ticks. Quills down. You can rest anyway." },
+      { "id": "hedgehog-newyear.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned the countdown." },
+      { "id": "hedgehog-newyear.endOfDay.second", "mood": "sleepy", "text": "Work stops here. Leave the list. Come look at the fireworks with me." }
     ],
     "statsMilestone": [
       { "id": "hedgehog-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all! Fine, I tipped my striped party hat for you." },
-      { "id": "hedgehog-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Don't forget to rest. Have the sparkling juice." },
+      { "id": "hedgehog-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays running. Keep your days off sacred." },
       { "id": "hedgehog-newyear.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record. I'm fencing off time for the countdown." },
-      { "id": "hedgehog-newyear.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit by the countdown clock." }
+      { "id": "hedgehog-newyear.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit by the countdown clock." },
+      { "id": "hedgehog-newyear.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "That's {count} completions all told. I suppose one little hug won't hurt." },
+      { "id": "hedgehog-newyear.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} straight workdays with something done. Don't get prickly about a day off." },
+      { "id": "hedgehog-newyear.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! That's a first. I can feel my quills trying to clap." },
+      { "id": "hedgehog-newyear.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Daily record broken. {count} done! No raising the bar. I'll sit on it." }
     ],
     "achievementUnlocked": [
-      { "id": "hedgehog-newyear.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off by the countdown clock." }
+      { "id": "hedgehog-newyear.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off by the countdown clock." },
+      { "id": "hedgehog-newyear.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Fine. One blast on the horn. Then quiet, you're resting." }
     ],
     "ritualFinished": [
       { "id": "hedgehog-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Quills down. I saved you a place by the countdown clock." },
-      { "id": "hedgehog-newyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? At least leave yourself a note. Then take the sparkling juice." }
+      { "id": "hedgehog-newyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Ritual skipped. Fine. Protect that time, then." },
+      { "id": "hedgehog-newyear.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual complete! Good. I can put the sharp bits away." },
+      { "id": "hedgehog-newyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this round? Jot down anything that'll poke at you." }
     ],
     "goalClosed": [
       { "id": "hedgehog-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! Sit. I'll bring the sparkling juice." },
-      { "id": "hedgehog-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest by the countdown clock." }
+      { "id": "hedgehog-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest by the countdown clock." },
+      { "id": "hedgehog-newyear.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is a goal you can call done. My soft side seems to be showing." },
+      { "id": "hedgehog-newyear.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You're letting “{goal}” go. Keep the space. I'll guard it." }
     ],
     "goalCheckedIn": [
       { "id": "hedgehog-newyear.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don't pile on more. Enjoy the sparkling juice." },
-      { "id": "hedgehog-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowed. Don't cram. Try ten minutes before the countdown." },
-      { "id": "hedgehog-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” snagged? Name the thorn. I'll listen by the countdown clock." }
+      { "id": "hedgehog-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? No cramming. Try ten minutes." },
+      { "id": "hedgehog-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Name the snag. I'll uncurl and listen." },
+      { "id": "hedgehog-newyear.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Steady progress on “{goal}”. No sharp turns now." },
+      { "id": "hedgehog-newyear.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving a little slowly. Make the next bit gentle on yourself." },
+      { "id": "hedgehog-newyear.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No way forward on “{goal}” yet? Tell me which bit hurts." }
     ],
     "inboxCleared": [
-      { "id": "hedgehog-newyear.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the sparkling juice." }
+      { "id": "hedgehog-newyear.inboxCleared.clear", "mood": "proud", "text": "Inbox clear. I can uncurl now. You too." },
+      { "id": "hedgehog-newyear.inboxCleared.second", "mood": "proud", "text": "You cleared the last inbox item! Peace at last. I'll keep watch." }
     ],
     "projectSwapped": [
-      { "id": "hedgehog-newyear.projectSwapped.switch", "mood": "smug", "text": "{project} is in. One task, then back to the countdown." }
+      { "id": "hedgehog-newyear.projectSwapped.switch", "mood": "smug", "text": "“{project}” gets priority. One in, one out. Keep it that way." },
+      { "id": "hedgehog-newyear.projectSwapped.second", "mood": "smug", "text": "You're giving “{project}” the lead. I'll keep the others at quill's length." }
     ],
     "taskDropped": [
-      { "id": "hedgehog-newyear.taskDropped.drop", "mood": "pleased", "text": "Dropped “{task}”. One less prick. More time for the countdown." }
+      { "id": "hedgehog-newyear.taskDropped.drop", "mood": "pleased", "text": "You dropped “{task}”. One less thorn. Leave the space open." },
+      { "id": "hedgehog-newyear.taskDropped.second", "mood": "pleased", "text": "That's {days} days of “{task}” behind you. Good riddance. Have the soft seat." }
     ],
     "welcomeBack": [
-      { "id": "hedgehog-newyear.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days? Start small. I kept the sparkling juice for you." },
-      { "id": "hedgehog-newyear.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A pile waiting? Just the oldest overdue one before the countdown." }
+      { "id": "hedgehog-newyear.welcomeBack.return", "mood": "pleased", "text": "{days} days. Don't start the year with a sprint. Come curl up a minute." },
+      { "id": "hedgehog-newyear.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Something's past due. Don't tackle the whole pile." },
+      { "id": "hedgehog-newyear.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days! I'm only bristling because you startled me." }
     ],
     "weekRecap": [
-      { "id": "hedgehog-newyear.weekRecap.week", "mood": "smug", "text": "{done} last week. Don't try to beat it. Make time for the countdown." },
-      { "id": "hedgehog-newyear.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. No catching up all at once. One step before the countdown." },
-      { "id": "hedgehog-newyear.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate by the countdown clock." }
+      { "id": "hedgehog-newyear.weekRecap.week", "mood": "smug", "text": "Your tally last week: {done}. Don't try to beat it. Rest counts." },
+      { "id": "hedgehog-newyear.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week went by quietly. No piling on. Try one small thing." },
+      { "id": "hedgehog-newyear.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate by the countdown clock." },
+      { "id": "hedgehog-newyear.weekRecap.second", "mood": "smug", "text": "One question about last week. Where would you like a softer landing?" }
     ]
   }
 }

@@ -142,4 +142,4 @@ Settings › Guide has a Guide picker listing the bundled mascots by theme (Clas
 
 ## Art delivery
 
-Follow `design/mascot/README.md`. Deliver seven tightly trimmed transparent RGBA PNGs, about 400–512 px on the long side or larger. Keep the whole guide in every pose, including hats, ears, tail and feet. Run `design/mascot/export-app-art.sh <id>` to fit each figure inside 448 × 448 px, centered horizontally in a transparent 512 × 512 px cell with its feet at y=472.
+Follow `design/mascot/README.md`. Deliver seven tightly trimmed transparent RGBA PNGs, about 400–512 px on the long side or larger. Keep the whole guide in every pose, including hats, ears, tail and feet. Run `design/mascot/export-app-art.sh <id>` to fit each figure inside 448 × 448 px, centered horizontally in a transparent 512 × 512 px cell with its feet at y=472, then scale the cell to the app's 176 × 176 px image (@2x of the 88 pt portrait).

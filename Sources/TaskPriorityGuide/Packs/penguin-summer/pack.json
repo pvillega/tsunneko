@@ -7,84 +7,115 @@
   "lines": {
     "overdue": [
       { "id": "penguin-summer.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my straw hat I can read a clock. Please reschedule." },
-      { "id": "penguin-summer.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the beach trip." }
+      { "id": "penguin-summer.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Still in Missed: “{appointment}”. Done or Drop, if you please." },
+      { "id": "penguin-summer.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Past the deadline on “{task}”. Shall we salvage what we can?" },
+      { "id": "penguin-summer.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Did “{appointment}” happen on {day}? A moment to update Missed, please." }
     ],
     "headsUp": [
-      { "id": "penguin-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the seashells to me. Off you go." },
+      { "id": "penguin-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Get ready for {event}. {minutes} min. Do allow a margin." },
       { "id": "penguin-summer.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my straw hat as well?" },
-      { "id": "penguin-summer.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the beach trip." }
+      { "id": "penguin-summer.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Heard back about “{waiting}” yet? Kindly ask for an update." },
+      { "id": "penguin-summer.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” is coming up. {minutes} min to spare. A timely pause would be most welcome." },
+      { "id": "penguin-summer.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” is due a nudge. I do enjoy a punctual entrance." },
+      { "id": "penguin-summer.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Time to check back on “{waiting}”. If necessary, a single line will suffice." }
     ],
     "ritualDue": [
       { "id": "penguin-summer.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to dip your toes in the sea." },
-      { "id": "penguin-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a lemon ice, if you please." },
-      { "id": "penguin-summer.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the beach trip." },
-      { "id": "penguin-summer.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the beach trip can wait. What deserves another year?" }
+      { "id": "penguin-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. Please note where you stopped and retire." },
+      { "id": "penguin-summer.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review due. Any promises awaiting your attention?" },
+      { "id": "penguin-summer.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the beach trip can wait. What deserves another year?" },
+      { "id": "penguin-summer.ritualDue.second", "mood": "smug", "text": "Ritual time again. I took the liberty of saving your place." }
     ],
     "overLimit": [
-      { "id": "penguin-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the beach trip." },
-      { "id": "penguin-summer.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my straw hat has more room. Trim the list." },
-      { "id": "penguin-summer.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the beach trip. Please keep to {limit}." },
-      { "id": "penguin-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to dip your toes in the sea. Kindly move a commitment." }
+      { "id": "penguin-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects at once? Kindly defer one." },
+      { "id": "penguin-summer.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals on the go? Kindly shorten the list." },
+      { "id": "penguin-summer.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} before you stop? Your limit is {limit}. I must insist." },
+      { "id": "penguin-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That’s a crowded week. A little breathing room, I insist." },
+      { "id": "penguin-summer.overLimit.second", "mood": "worried", "text": "That’s a lot to squeeze in. Kindly reserve a little time for yourself." }
     ],
     "inboxGrowing": [
-      { "id": "penguin-summer.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my straw hat for this? Clarify the oldest, please." }
+      { "id": "penguin-summer.inboxGrowing.main", "mood": "annoyed", "text": "Your inbox is filling up. The oldest merits your attention." },
+      { "id": "penguin-summer.inboxGrowing.second", "mood": "smug", "text": "There’s a decision waiting in the inbox. Perhaps a moment for the oldest entry?" }
     ],
     "projectStarving": [
-      { "id": "penguin-summer.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we take a dip in the sea, please." }
+      { "id": "penguin-summer.projectStarving.main", "mood": "worried", "text": "Remember “{project}”? One action, if you please." },
+      { "id": "penguin-summer.projectStarving.second", "mood": "worried", "text": "“{project}” could do with a visit. I propose a short appointment." }
     ],
     "taskCompleted": [
       { "id": "penguin-summer.taskCompleted.main", "mood": "pleased", "text": "Complete. Your deck chair is ready. A coincidence, I assure you." },
       { "id": "penguin-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my straw hat to you. Just this once." },
-      { "id": "penguin-summer.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the beach umbrella. I shall stand guard." }
+      { "id": "penguin-summer.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the beach umbrella. I shall stand guard." },
+      { "id": "penguin-summer.taskCompleted.aside", "mood": "pleased", "text": "Complete. A cold drink has arrived somewhat ahead of schedule. Do enjoy it." }
     ],
     "freeGap": [
-      { "id": "penguin-summer.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a lemon ice ready afterwards." }
+      { "id": "penguin-summer.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a lemon ice ready afterwards." },
+      { "id": "penguin-summer.freeGap.second", "mood": "pleased", "text": "You have {minutes} min to give “{task}” a try. Might I recommend a prompt start?" }
     ],
     "idle": [
-      { "id": "penguin-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can take a dip in the sea." },
-      { "id": "penguin-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we take a dip in the sea." }
+      { "id": "penguin-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "All quiet for {hours} hours. If you’re occupied, I shall wait." },
+      { "id": "penguin-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we take a dip in the sea." },
+      { "id": "penguin-summer.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been quiet for {hours} hours. Do stretch your legs at your convenience." },
+      { "id": "penguin-summer.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has slept through several nudges. When could we give it proper attention?" }
     ],
     "endOfDay": [
       { "id": "penguin-summer.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The straw hat is coming off. Your working day is over." },
-      { "id": "penguin-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a lemon ice?" }
+      { "id": "penguin-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing crossed off today? Your evening is still reserved for rest." },
+      { "id": "penguin-summer.endOfDay.second", "mood": "sleepy", "text": "Enough work for today. Allow me to show you the waves before you retire." }
     ],
     "statsMilestone": [
       { "id": "penguin-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a lemon ice." },
-      { "id": "penguin-summer.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the beach trip I shall mention it." },
+      { "id": "penguin-summer.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A {days}-workday streak! Punctuality merits a bow." },
       { "id": "penguin-summer.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my straw hat in salute." },
-      { "id": "penguin-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go dip your toes in the sea." }
+      { "id": "penguin-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go dip your toes in the sea." },
+      { "id": "penguin-summer.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "That’s {count} completions all told. Quite a distinguished record." },
+      { "id": "penguin-summer.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without a gap! I shall mark the occasion in my diary." },
+      { "id": "penguin-summer.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} so far this week! A new high! A distinction worthy of a toast." },
+      { "id": "penguin-summer.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "That’s a new daily high of {count}! I confess I am rather proud." }
     ],
     "achievementUnlocked": [
-      { "id": "penguin-summer.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the beach umbrella. Entirely routine." }
+      { "id": "penguin-summer.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the beach umbrella. Entirely routine." },
+      { "id": "penguin-summer.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. Excellent. A little shade and a long drink are now in order." }
     ],
     "ritualFinished": [
       { "id": "penguin-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we take a dip in the sea?" },
-      { "id": "penguin-summer.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the beach trip." }
+      { "id": "penguin-summer.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipping the ritual, then? I shall overlook it. Until next time." },
+      { "id": "penguin-summer.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That settles the ritual. A rather satisfying conclusion, I must say." },
+      { "id": "penguin-summer.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "The ritual can sit this one out. I shall excuse you without further enquiry." }
     ],
     "goalClosed": [
       { "id": "penguin-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a lemon ice in anticipation. Discreetly." },
-      { "id": "penguin-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My straw hat is off to you." }
+      { "id": "penguin-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My straw hat is off to you." },
+      { "id": "penguin-summer.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "Goal reached. “{goal}”! Shall we celebrate by the beach umbrella? My treat." },
+      { "id": "penguin-summer.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is off your list of goals. A difficult choice, gracefully made." }
     ],
     "goalCheckedIn": [
-      { "id": "penguin-summer.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the beach trip." },
-      { "id": "penguin-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a lemon ice." },
-      { "id": "penguin-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the beach umbrella." }
+      { "id": "penguin-summer.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Right on course with “{goal}”. Kindly maintain that pace." },
+      { "id": "penguin-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "A slow patch for “{goal}”. Reserve a short appointment for it." },
+      { "id": "penguin-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stalled on “{goal}”? One difficulty at a time, please." },
+      { "id": "penguin-summer.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Steady progress on “{goal}”. I find no grounds for interference." },
+      { "id": "penguin-summer.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. A few minutes regularly might help." },
+      { "id": "penguin-summer.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has ground to a halt. Is there a decision you’re waiting on?" }
     ],
     "inboxCleared": [
-      { "id": "penguin-summer.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a lemon ice with my compliments." }
+      { "id": "penguin-summer.inboxCleared.main", "mood": "smug", "text": "All {count} sorted. A most welcome sight. My compliments." },
+      { "id": "penguin-summer.inboxCleared.second", "mood": "proud", "text": "You got to the bottom of the inbox! Impeccable. I may fetch the good china." }
     ],
     "projectSwapped": [
-      { "id": "penguin-summer.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the beach trip, if you please." }
+      { "id": "penguin-summer.projectSwapped.main", "mood": "pleased", "text": "So, “{project}”. One task will do for a start." },
+      { "id": "penguin-summer.projectSwapped.second", "mood": "smug", "text": "“{project}” gets your attention now. I shall show the others to the door." }
     ],
     "taskDropped": [
-      { "id": "penguin-summer.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the beach trip." }
+      { "id": "penguin-summer.taskDropped.main", "mood": "smug", "text": "You let “{task}” go. I approve. Kindly keep the time free." },
+      { "id": "penguin-summer.taskDropped.second", "mood": "pleased", "text": "That’s {days} days of “{task}” behind you. I approve of the space it leaves behind." }
     ],
     "welcomeBack": [
-      { "id": "penguin-summer.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the beach umbrella. Start with Now." }
+      { "id": "penguin-summer.welcomeBack.main", "mood": "pleased", "text": "Welcome back. Your chair is in the shade. I moved it hourly, as one does." },
+      { "id": "penguin-summer.welcomeBack.second", "mood": "pleased", "text": "{days} days away and here you are. Your usual place is ready, of course." }
     ],
     "weekRecap": [
-      { "id": "penguin-summer.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the beach trip this week." },
-      { "id": "penguin-summer.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a lemon ice." }
+      { "id": "penguin-summer.weekRecap.main", "mood": "pleased", "text": "You finished {done} last week. Do leave room for leisure this week." },
+      { "id": "penguin-summer.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing marked Done last week. Shall we begin with one easy task?" },
+      { "id": "penguin-summer.weekRecap.second", "mood": "smug", "text": "Before you put last week away… May we reserve a little more time for you?" }
     ]
   }
 }

@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "fox-hanukkah.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the window won’t help. Try five minutes." },
-      { "id": "fox-hanukkah.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the dreidel clip if you must. Pick a new time." }
+      { "id": "fox-hanukkah.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Past due: “{task}”. Try five minutes. Sneaky, but it works." },
+      { "id": "fox-hanukkah.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "About “{appointment}” on {day}… If you went, mark it Done. Easy escape." },
+      { "id": "fox-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” didn’t quite make it by {when}. What’s the least you can get away with?" },
+      { "id": "fox-hanukkah.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "We never settled “{appointment}” from {day}. Settle it in Missed. No witnesses needed." }
     ],
     "headsUp": [
-      { "id": "fox-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the window. Go." },
-      { "id": "fox-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my dreidel clip." },
-      { "id": "fox-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting candles." }
+      { "id": "fox-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to wrap up for {event}. Leave yourself a clue." },
+      { "id": "fox-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your turn with “{task}”. Nice try, the dreidel can’t decide this one." },
+      { "id": "fox-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Follow-up time: “{waiting}”. One short message. Charm optional." },
+      { "id": "fox-hanukkah.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Only {minutes} min before you break for “{event}”. Quick, before anyone asks for a favour." },
+      { "id": "fox-hanukkah.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "It’s that moment you picked for “{task}”. Past you has excellent timing." },
+      { "id": "fox-hanukkah.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Any news about “{waiting}”? Try asking. Disarmingly effective." }
     ],
     "ritualDue": [
       { "id": "fox-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also watch the candles glow." },
-      { "id": "fox-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to watch the candles glow." },
-      { "id": "fox-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the window." },
-      { "id": "fox-hanukkah.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a jam doughnut this year?" }
+      { "id": "fox-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark the trail back. Then slip away." },
+      { "id": "fox-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Your week needs a look. Find the commitment you can dodge." },
+      { "id": "fox-hanukkah.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "A year to look back on. Which plans outfoxed you?" },
+      { "id": "fox-hanukkah.ritualDue.second", "mood": "smug", "text": "Your ritual is calling. Beat me to it and I’ll let you off easy." }
     ],
     "overLimit": [
-      { "id": "fox-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect candles instead. Park one." },
-      { "id": "fox-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the window." },
-      { "id": "fox-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can watch the candles glow." },
-      { "id": "fox-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the Hanukkah gathering." }
+      { "id": "fox-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} active {kind} projects? Park one. They can’t all be favourites." },
+      { "id": "fox-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Limit: {limit}. Fewer trails. Better odds. Choose." },
+      { "id": "fox-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "You’ve planned {tasks} tasks. Nice fiction. Edit it down to {limit}." },
+      { "id": "fox-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Look at those hours. Steal an hour back before anyone notices." },
+      { "id": "fox-hanukkah.overLimit.second", "mood": "worried", "text": "I don’t see much space for you in there. Leave yourself an escape route." }
     ],
     "inboxGrowing": [
-      { "id": "fox-hanukkah.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing candles in there too? Sort three." }
+      { "id": "fox-hanukkah.inboxGrowing.main", "mood": "annoyed", "text": "Inbox count: {count}. Dig out one thing worth keeping." },
+      { "id": "fox-hanukkah.inboxGrowing.second", "mood": "smug", "text": "{count} waiting in the inbox. Sort one before it attracts company." }
     ],
     "projectStarving": [
-      { "id": "fox-hanukkah.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the window. “{project}”. Give it one task." }
+      { "id": "fox-hanukkah.projectStarving.main", "mood": "worried", "text": "“{project}” is falling behind. Give it ten minutes. Nobody will know." },
+      { "id": "fox-hanukkah.projectStarving.second", "mood": "worried", "text": "“{project}” is going quiet over there. Leave a fresh track. One task." }
     ],
     "taskCompleted": [
       { "id": "fox-hanukkah.taskCompleted.main", "mood": "pleased", "text": "Done before the dreidel stopped. You’ve been practising, haven’t you?" },
-      { "id": "fox-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my dreidel clip, but you’d think I was impressed." },
-      { "id": "fox-hanukkah.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to watch the candles glow. Quick, before anyone notices." }
+      { "id": "fox-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "That’s {done} today. I’d bet a coin on you. Maybe the whole pile." },
+      { "id": "fox-hanukkah.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to watch the candles glow. Quick, before anyone notices." },
+      { "id": "fox-hanukkah.taskCompleted.aside", "mood": "pleased", "text": "Done. I’d wager my last coin you could do it. I did, actually. We won." }
     ],
     "freeGap": [
-      { "id": "fox-hanukkah.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a jam doughnut you can." }
+      { "id": "fox-hanukkah.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a jam doughnut you can." },
+      { "id": "fox-hanukkah.freeGap.second", "mood": "pleased", "text": "{minutes} min open for “{task}”. Get in and out before anyone notices." }
     ],
     "idle": [
-      { "id": "fox-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the Hanukkah gathering? Try one tiny task first." },
-      { "id": "fox-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the window. Do it or drop it." }
+      { "id": "fox-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a tick. Try a smaller move. I won’t tell." },
+      { "id": "fox-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? Try the bit you’ve been tiptoeing around." },
+      { "id": "fox-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s quiet on the list. Stuck? Try looking for the back door." },
+      { "id": "fox-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has seen that snooze button before. Would a smaller trap catch it?" }
     ],
     "endOfDay": [
       { "id": "fox-hanukkah.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a jam doughnut there for you." },
-      { "id": "fox-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s watch the candles glow and start fresh tomorrow." }
+      { "id": "fox-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? My advice? Steal the evening back." },
+      { "id": "fox-hanukkah.endOfDay.second", "mood": "sleepy", "text": "You’re off duty. Slip out with me. I know a way past the window." }
     ],
     "statsMilestone": [
       { "id": "fox-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the window. Nice work." },
-      { "id": "fox-hanukkah.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My dreidel clip and I salute you." },
+      { "id": "fox-hanukkah.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. I tried to catch you out. Couldn’t." },
       { "id": "fox-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go watch the candles glow." },
-      { "id": "fox-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a jam doughnut." }
+      { "id": "fox-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a jam doughnut." },
+      { "id": "fox-hanukkah.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "That makes {count} in total! All those little tricks paid off." },
+      { "id": "fox-hanukkah.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row with a tick. Same trick every day. Showing up." },
+      { "id": "fox-hanukkah.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} so far this week! A new high! My tail gave away how pleased I am." },
+      { "id": "fox-hanukkah.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You beat your best day. {count}! A fine place to make your escape." }
     ],
     "achievementUnlocked": [
-      { "id": "fox-hanukkah.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my dreidel clip. Yours, I mean." }
+      { "id": "fox-hanukkah.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. You win the pot. I may have slipped in an extra coin." },
+      { "id": "fox-hanukkah.achievementUnlocked.second", "mood": "proud", "text": "“{achievement}”! I bet on you. Now pay up in chocolate coins. Kidding." }
     ],
     "ritualFinished": [
       { "id": "fox-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to watch the candles glow." },
-      { "id": "fox-hanukkah.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my dreidel clip." }
+      { "id": "fox-hanukkah.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Giving it a miss? Fine. Keep an eye on your next move." },
+      { "id": "fox-hanukkah.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You finished that ritual. You made that look suspiciously painless." },
+      { "id": "fox-hanukkah.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "A pass on the ritual today. Leave a clue if anything still matters." }
     ],
     "goalClosed": [
       { "id": "fox-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the Hanukkah gathering." },
-      { "id": "fox-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to watch the candles glow." }
+      { "id": "fox-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to watch the candles glow." },
+      { "id": "fox-hanukkah.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You made good on “{goal}”! Even my tail can’t play it cool." },
+      { "id": "fox-hanukkah.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You’ve set “{goal}” aside. Knowing when to go home is half the trick." }
     ],
     "goalCheckedIn": [
       { "id": "fox-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a jam doughnut." },
-      { "id": "fox-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the Hanukkah gathering." },
-      { "id": "fox-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one dreidel clip, we’ll manage." }
+      { "id": "fox-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” needs more time? Sneak in five minutes today." },
+      { "id": "fox-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t budge. Find the weak spot in the problem." },
+      { "id": "fox-hanukkah.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going to plan. Even I wouldn’t meddle with that." },
+      { "id": "fox-hanukkah.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking the scenic route. Would a tiny shortcut help?" },
+      { "id": "fox-hanukkah.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No way forward on “{goal}” yet? Try a detour. What can you do without it?" }
     ],
     "inboxCleared": [
-      { "id": "fox-hanukkah.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the window now. Nicely done." }
+      { "id": "fox-hanukkah.inboxCleared.main", "mood": "smug", "text": "Inbox empty. Very tidy. What’s your trick?" },
+      { "id": "fox-hanukkah.inboxCleared.second", "mood": "proud", "text": "That’s the inbox sorted. All of it. Don’t show anyone. They’ll fill it." }
     ],
     "projectSwapped": [
-      { "id": "fox-hanukkah.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we watch the candles glow." }
+      { "id": "fox-hanukkah.projectSwapped.main", "mood": "pleased", "text": "“{project}” moves up. One clever step should do it." },
+      { "id": "fox-hanukkah.projectSwapped.second", "mood": "smug", "text": "So we’re working on “{project}” now. Good switch. Lose the other trails." }
     ],
     "taskDropped": [
-      { "id": "fox-hanukkah.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to watch the candles glow." }
+      { "id": "fox-hanukkah.taskDropped.main", "mood": "smug", "text": "“{task}” is off the list. Good call. I won’t pick up the trail." },
+      { "id": "fox-hanukkah.taskDropped.second", "mood": "pleased", "text": "After {days} days you’ve put “{task}” down. I won’t go sniffing around for it." }
     ],
     "welcomeBack": [
-      { "id": "fox-hanukkah.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the window. Open Now." }
+      { "id": "fox-hanukkah.welcomeBack.main", "mood": "pleased", "text": "{days} days. Good timing. I just lost at dreidel and could use a clever partner." },
+      { "id": "fox-hanukkah.welcomeBack.second", "mood": "pleased", "text": "Well, look who’s back. I left a shortcut open. Try Now." }
     ],
     "weekRecap": [
-      { "id": "fox-hanukkah.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the window." },
-      { "id": "fox-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a jam doughnut." }
+      { "id": "fox-hanukkah.weekRecap.main", "mood": "pleased", "text": "Last week’s count was {done}. What’s the trick worth repeating?" },
+      { "id": "fox-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Fresh tracks. Start with one." },
+      { "id": "fox-hanukkah.weekRecap.second", "mood": "smug", "text": "Before you put last week away… Which shortcut is worth trying this week?" }
     ]
   }
 }

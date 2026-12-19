@@ -6,89 +6,120 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "gecko-valentine.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. I can see it from here, beside the roses. Pick a new time." },
-      { "id": "gecko-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed “{appointment}” on {day}. I was beside the roses. Try another time." }
+      { "id": "gecko-valentine.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. Saw that. Try the easy bit first." },
+      { "id": "gecko-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "About “{appointment}” on {day}… I wasn't there. Done or Drop?" },
+      { "id": "gecko-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The deadline for “{task}” was {when}. Still legible from here. What's left?" },
+      { "id": "gecko-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I still have a question mark next to “{appointment}”. Mark the result in Missed. That's all." }
     ],
     "headsUp": [
-      { "id": "gecko-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll watch the last chocolate." },
+      { "id": "gecko-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} next. {minutes} min to spare. Stop now. Beat the rush." },
       { "id": "gecko-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Yes, I heard it through my heart clip." },
-      { "id": "gecko-valentine.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? Ask again. I can wait beside the roses." }
+      { "id": "gecko-valentine.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Time to check on “{waiting}”. A short note should do it." },
+      { "id": "gecko-valentine.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Nearly time for “{event}”. {minutes} min to go. My tail's pointing at the clock." },
+      { "id": "gecko-valentine.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "You asked me to mention “{task}” now. Yes, I kept track. It's a quiet wall." },
+      { "id": "gecko-valentine.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "How's that reply about “{waiting}” coming along? A line or two if needed. I'll wait here." }
     ],
     "ritualDue": [
       { "id": "gecko-valentine.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one thing before a date. I'll notice." },
-      { "id": "gecko-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. I'm off to find the last chocolate." },
-      { "id": "gecko-valentine.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Check what slipped by while I counted paper hearts." },
-      { "id": "gecko-valentine.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch beside the roses. What stays?" }
+      { "id": "gecko-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark your spot. Mine's on the wall." },
+      { "id": "gecko-valentine.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Start with the inbox. I can see it." },
+      { "id": "gecko-valentine.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year from my perch beside the roses. What stays?" },
+      { "id": "gecko-valentine.ritualDue.second", "mood": "smug", "text": "The ritual banner's back. It's blocking my view. Go on." }
     ],
     "overLimit": [
-      { "id": "gecko-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects. Limit {limit}. Park one. I'll be beside the roses." },
-      { "id": "gecko-valentine.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one area. Count paper hearts instead. Keep {limit}." },
-      { "id": "gecko-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks. You said {limit}. I heard you from here, beside the roses." },
-      { "id": "gecko-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Week looks packed from my spot beside the roses. Move something." }
+      { "id": "gecko-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Really? I counted. Park one." },
+      { "id": "gecko-valentine.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals. Limit: {limit}. Leave one for later. Just saying." },
+      { "id": "gecko-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} on today's list? Stick to {limit}. I can count." },
+      { "id": "gecko-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Look at those hours. Make a gap. I'll keep an eye on it." },
+      { "id": "gecko-valentine.overLimit.second", "mood": "worried", "text": "This is getting rather full. I'd stick to less. Expert opinion." }
     ],
     "inboxGrowing": [
-      { "id": "gecko-valentine.inboxGrowing.sort", "mood": "annoyed", "text": "{count} in the inbox. I was counting paper hearts. Sort the oldest." }
+      { "id": "gecko-valentine.inboxGrowing.sort", "mood": "annoyed", "text": "Inbox: {count}. I see the top one. Decide on it." },
+      { "id": "gecko-valentine.inboxGrowing.second", "mood": "smug", "text": "The inbox wants your attention. One decision will change the view." }
     ],
     "projectStarving": [
-      { "id": "gecko-valentine.projectStarving.attention", "mood": "worried", "text": "I see more of my heart clip than of {project}. Give it ten minutes." }
+      { "id": "gecko-valentine.projectStarving.attention", "mood": "worried", "text": "“{project}” is falling behind. Give it a few minutes. I noticed the gap." },
+      { "id": "gecko-valentine.projectStarving.second", "mood": "worried", "text": "Who's looking after “{project}”? Give it a minute in the light." }
     ],
     "taskCompleted": [
       { "id": "gecko-valentine.taskCompleted.done", "mood": "pleased", "text": "Done. That's a tick on your card. Looks like a heart? Odd." },
       { "id": "gecko-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I ran out of paper hearts to count them on." },
       { "id": "gecko-valentine.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today. Saw it from my perch beside the roses." },
-      { "id": "gecko-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy a date." }
+      { "id": "gecko-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's empty. I checked. Go enjoy a date." },
+      { "id": "gecko-valentine.taskCompleted.aside", "mood": "pleased", "text": "Finished. There's a note under the chocolate. Read it when I'm facing away." }
     ],
     "freeGap": [
-      { "id": "gecko-valentine.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break beside the roses." }
+      { "id": "gecko-valentine.freeGap.fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. So does a break beside the roses." },
+      { "id": "gecko-valentine.freeGap.second", "mood": "pleased", "text": "You have {minutes} min to give “{task}” a try. Try it. I'll keep one eye on the time." }
     ],
     "idle": [
-      { "id": "gecko-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. Just hanging about beside the roses? Start small." },
-      { "id": "gecko-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Even my heart clip knows it. Do it or drop it." }
+      { "id": "gecko-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a tick. Even I move sometimes. Stretch?" },
+      { "id": "gecko-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” is a regular here. I'm counting. Do you still want it?" },
+      { "id": "gecko-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It's been quiet for {hours} hours. Did we start a staring contest? Blink." },
+      { "id": "gecko-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another reprieve for “{task}”. I'd start by peeling off one corner." }
     ],
     "endOfDay": [
       { "id": "gecko-valentine.endOfDay.stop", "mood": "sleepy", "text": "It's {time}. Enough. I'll be beside the roses tomorrow." },
-      { "id": "gecko-valentine.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks. Still saw you trying. Come share the last chocolate." },
-      { "id": "gecko-valentine.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the last chocolate." }
+      { "id": "gecko-valentine.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? I don't count effort in ticks. Go home." },
+      { "id": "gecko-valentine.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. I counted twice. Go enjoy the last chocolate." },
+      { "id": "gecko-valentine.endOfDay.second", "mood": "sleepy", "text": "Time to put the list away. I can see the paper hearts. There's room for two." }
     ],
     "statsMilestone": [
       { "id": "gecko-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. More than my stash of paper hearts. Huh." },
-      { "id": "gecko-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. I'm still here beside the roses. So are you." },
+      { "id": "gecko-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. I counted. Twice." },
       { "id": "gecko-valentine.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I nearly lost my heart clip." },
-      { "id": "gecko-valentine.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the last chocolate." }
+      { "id": "gecko-valentine.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I'll watch the wall. You take the last chocolate." },
+      { "id": "gecko-valentine.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks since you started! I kept a tally under my tail. For balance." },
+      { "id": "gecko-valentine.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without a gap! You stuck to it. High praise from me." },
+      { "id": "gecko-valentine.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "This week's already your best at {count}. I've got a clear view of the winner." },
+      { "id": "gecko-valentine.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You've set a daily record with {count}. I moved closer. To check the figure." }
     ],
     "achievementUnlocked": [
-      { "id": "gecko-valentine.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my heart clip. Yours, though." }
+      { "id": "gecko-valentine.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Goes nicely with my heart clip. Yours, though." },
+      { "id": "gecko-valentine.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. One tiny heart next to it. Probably a smudge." }
     ],
     "ritualFinished": [
       { "id": "gecko-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Whatever. You can have the last chocolate." },
-      { "id": "gecko-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Jot one thing to remember before a date." }
+      { "id": "gecko-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Ritual skipped. Write down anything you'd miss." },
+      { "id": "gecko-valentine.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That settles the ritual. I noticed. That's a compliment." },
+      { "id": "gecko-valentine.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "The ritual can sit this one out. Note what matters. Walls forget too." }
     ],
     "goalClosed": [
       { "id": "gecko-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”. You did it. Good view from my spot beside the roses." },
-      { "id": "gecko-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for a date. Sensible." }
+      { "id": "gecko-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the list. More room for a date. Sensible." },
+      { "id": "gecko-valentine.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is across the finish line! Best thing I've seen since the paper hearts." },
+      { "id": "gecko-valentine.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You've stopped chasing “{goal}”. No need to stick to everything." }
     ],
     "goalCheckedIn": [
-      { "id": "gecko-valentine.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I know. I watch from my spot beside the roses." },
-      { "id": "gecko-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Still moving. Saw it from my spot beside the roses." },
-      { "id": "gecko-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. I'm the sticky one. Name the snag over the last chocolate." }
+      { "id": "gecko-valentine.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going well. I noticed the little steps." },
+      { "id": "gecko-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? Still moving. I saw." },
+      { "id": "gecko-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won't budge. Ask for another pair of eyes." },
+      { "id": "gecko-valentine.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where it should be. Hard to see it move up close. I can." },
+      { "id": "gecko-valentine.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking the scenic route. I can see a millimetre. Make it two." },
+      { "id": "gecko-valentine.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No movement on “{goal}”. Try changing your grip. Just one toe." }
     ],
     "inboxCleared": [
-      { "id": "gecko-valentine.inboxCleared.clear", "mood": "proud", "text": "From {count} to zero. I noticed the last one. Take the last chocolate." }
+      { "id": "gecko-valentine.inboxCleared.clear", "mood": "proud", "text": "Inbox empty. I checked the corners. Nice." },
+      { "id": "gecko-valentine.inboxCleared.second", "mood": "proud", "text": "You got to the bottom of the inbox! I could get used to this view." }
     ],
     "projectSwapped": [
-      { "id": "gecko-valentine.projectSwapped.switch", "mood": "smug", "text": "{project} gets a turn. One step. I'll watch from my spot beside the roses." }
+      { "id": "gecko-valentine.projectSwapped.switch", "mood": "smug", "text": "“{project}” gets priority. Good. I'll keep an eye on that one." },
+      { "id": "gecko-valentine.projectSwapped.second", "mood": "smug", "text": "“{project}” is your pick, then. I saw you switch. I agree, oddly enough." }
     ],
     "taskDropped": [
-      { "id": "gecko-valentine.taskDropped.drop", "mood": "pleased", "text": "“{task}” gone. Saw it fall from here, beside the roses. Good." }
+      { "id": "gecko-valentine.taskDropped.drop", "mood": "pleased", "text": "“{task}” dropped after {days} days. Saw it go. Nice." },
+      { "id": "gecko-valentine.taskDropped.second", "mood": "pleased", "text": "After {days} days you've put “{task}” down. I was wondering when you'd peel it off." }
     ],
     "welcomeBack": [
-      { "id": "gecko-valentine.welcomeBack.return", "mood": "pleased", "text": "{days} days. I was just here beside the roses. Check Now." },
-      { "id": "gecko-valentine.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Late things first. I kept an eye on them from my spot beside the roses." }
+      { "id": "gecko-valentine.welcomeBack.return", "mood": "pleased", "text": "Oh, you're back. That heart on the window's just a toe print. Sit a bit." },
+      { "id": "gecko-valentine.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Something's past due. Start with one. I'll stick around." },
+      { "id": "gecko-valentine.welcomeBack.second", "mood": "pleased", "text": "Back after {days} days! I'm still here. I moved a toe." }
     ],
     "weekRecap": [
-      { "id": "gecko-valentine.weekRecap.week", "mood": "smug", "text": "{done} last week. Counted them from my spot beside the roses. Pick one for today." },
-      { "id": "gecko-valentine.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. I counted paper hearts instead. Start with one." },
-      { "id": "gecko-valentine.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. Tipped my heart clip. Once." }
+      { "id": "gecko-valentine.weekRecap.week", "mood": "smug", "text": "Your tally last week: {done}. I counted the little ones too." },
+      { "id": "gecko-valentine.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "A quiet week. This week, one little tick will do." },
+      { "id": "gecko-valentine.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best yet. That heart by the score is a coincidence." },
+      { "id": "gecko-valentine.weekRecap.second", "mood": "smug", "text": "Last week had its own pace. What looks different from here?" }
     ]
   }
 }

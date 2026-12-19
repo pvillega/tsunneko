@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "penguin.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Tardiness is not becoming. Attend to it." },
-      { "id": "penguin.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day}, missed. Regrettable. A new time, in Missed." }
+      { "id": "penguin.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” remains in Missed. Done or Drop, if you please. No explanation due." },
+      { "id": "penguin.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Permit me to suggest dealing with the first detail now." },
+      { "id": "penguin.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Regarding “{appointment}” on {day}, would you kindly confirm the outcome in Missed?" }
     ],
     "headsUp": [
       { "id": "penguin.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min. Punctuality, please. Coat. Now." },
       { "id": "penguin.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. As scheduled. I merely announce it." },
-      { "id": "penguin.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has not arrived. A polite enquiry is in order." }
+      { "id": "penguin.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has not arrived. A polite enquiry is in order." },
+      { "id": "penguin.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. I have allowed for a dignified departure." },
+      { "id": "penguin.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Your reminder for “{task}”, precisely as requested. Shall we?" },
+      { "id": "penguin.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "One courteous line concerning “{waiting}” would set my mind at rest." }
     ],
     "ritualDue": [
       { "id": "penguin.ritualDue.daily", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Daily planning. A well-run day begins with a schedule. Five minutes." },
       { "id": "penguin.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Kindly note where you stopped. Then retire for the evening." },
       { "id": "penguin.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Inspection time. Every project, if you please." },
-      { "id": "penguin.ritualDue.annual", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. The yearly accounts. Shall we?" }
+      { "id": "penguin.ritualDue.annual", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. The yearly accounts. Shall we?" },
+      { "id": "penguin.ritualDue.second", "mood": "smug", "text": "The ritual awaits. I have taken the liberty of looking expectant." }
     ],
     "overLimit": [
       { "id": "penguin.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals, limit {limit}. Excessive. Select the essential ones, if you please." },
       { "id": "penguin.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Most irregular. One to Someday." },
       { "id": "penguin.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. The schedule cannot accommodate this. Cut it." },
-      { "id": "penguin.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overbooked. I must insist on a margin. Move something." }
+      { "id": "penguin.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Rather a crowded week. I must insist on a margin. Kindly move one item." },
+      { "id": "penguin.overLimit.second", "mood": "worried", "text": "An ambitious arrangement. Might we excuse one item before you run yourself ragged?" }
     ],
     "inboxGrowing": [
-      { "id": "penguin.inboxGrowing.correspondence", "mood": "annoyed", "text": "{count} items of unanswered correspondence. Unacceptable. Two-minute ones first." },
-      { "id": "penguin.inboxGrowing.tidy", "mood": "smug", "text": "{count} things in the inbox. A tidy inbox is a tidy mind. Begin." }
+      { "id": "penguin.inboxGrowing.correspondence", "mood": "annoyed", "text": "{count} awaiting your attention in the inbox. The oldest has waited quite enough." },
+      { "id": "penguin.inboxGrowing.tidy", "mood": "smug", "text": "The inbox requires a decision. One will suffice for now." }
     ],
     "projectStarving": [
       { "id": "penguin.projectStarving.neglected", "mood": "annoyed", "text": "{project} has been neglected. Most improper. One task." },
@@ -38,29 +45,39 @@
       { "id": "penguin.taskCompleted.noted", "mood": "proud", "text": "Task complete. Duly noted. The next item awaits, sir or madam." },
       { "id": "penguin.taskCompleted.satisfactory", "mood": "pleased", "text": "Finished. Most satisfactory. I shall straighten my bow tie in approval." },
       { "id": "penguin.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Exemplary conduct. Do carry on." },
-      { "id": "penguin.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. The household is in order. You may rest." }
+      { "id": "penguin.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. The household is in order. You may rest." },
+      { "id": "penguin.taskCompleted.aside", "mood": "pleased", "text": "Complete. I took the liberty of looking pleased on your behalf." }
     ],
     "freeGap": [
       { "id": "penguin.freeGap.schedule", "mood": "smug", "text": "{minutes} free minutes. May I suggest “{task}”? It fits." },
-      { "id": "penguin.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A generous gap. Ideal for “{task}”. Uninterrupted." }
+      { "id": "penguin.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A generous gap. Ideal for “{task}”. Uninterrupted." },
+      { "id": "penguin.freeGap.second", "mood": "pleased", "text": "{minutes} min at your disposal. I recommend “{task}”, with no side engagements." }
     ],
     "idle": [
-      { "id": "penguin.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours, nothing done. Ahem. One small task, if you please." },
-      { "id": "penguin.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, snoozed again. Indecision is untidy. Do it or drop it." }
+      { "id": "penguin.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} quiet hours. If I may interrupt, a stretch is in order." },
+      { "id": "penguin.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another postponement for “{task}”. Might a shorter appointment suit you?" },
+      { "id": "penguin.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "A pause of some length. May I offer a glass of water before you resume?" },
+      { "id": "penguin.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has requested another delay. Would a smaller undertaking suit you better?" }
     ],
     "endOfDay": [
       { "id": "penguin.endOfDay.retire", "mood": "sleepy", "text": "It's {time}. Time to retire for the evening. I insist." },
       { "id": "penguin.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. These days occur. Tomorrow, one item first thing." },
-      { "id": "penguin.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A splendid day. Do rest." }
+      { "id": "penguin.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A splendid day. Do rest." },
+      { "id": "penguin.endOfDay.second", "mood": "sleepy", "text": "Your duties are concluded. I shall be quite put out if you linger." }
     ],
     "statsMilestone": [
       { "id": "penguin.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. A distinguished record." },
-      { "id": "penguin.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. Admirable punctuality." },
+      { "id": "penguin.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. Admirable punctuality." },
       { "id": "penguin.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best on record. Splendid." },
-      { "id": "penguin.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. A record. I must insist you rest now." }
+      { "id": "penguin.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. A record. I must insist you rest now." },
+      { "id": "penguin.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} completed to date. A splendid figure, quite between us." },
+      { "id": "penguin.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} successive workdays! I may have straightened my tie twice." },
+      { "id": "penguin.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "A new weekly best of {count}. A toast would be entirely appropriate." },
+      { "id": "penguin.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today sets a record. Kindly leave it intact until tomorrow." }
     ],
     "achievementUnlocked": [
-      { "id": "penguin.achievementUnlocked.honours", "mood": "proud", "text": "“{achievement}”. Honours are in order. Well done." }
+      { "id": "penguin.achievementUnlocked.honours", "mood": "proud", "text": "“{achievement}”. Honours are in order. Well done." },
+      { "id": "penguin.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}” calls for a toast. I had the glasses ready. Just in case." }
     ],
     "ritualFinished": [
       { "id": "penguin.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Schedule set. The day may proceed." },
@@ -68,38 +85,50 @@
       { "id": "penguin.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Very good. Retire for the evening." },
       { "id": "penguin.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown. Most irregular. One note on where you stopped." },
       { "id": "penguin.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review complete. Everything in order. Splendid." },
-      { "id": "penguin.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "The review was skipped. Clear the inbox, at least, if you please." },
+      { "id": "penguin.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review? Kindly check next week's appointments. For my peace of mind." },
       { "id": "penguin.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "The yearly accounts are settled. Well done." },
-      { "id": "penguin.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "The year went unreviewed. Choose one goal to carry forward." }
+      { "id": "penguin.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "The year went unreviewed. Choose one goal to carry forward." },
+      { "id": "penguin.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual attended to. Most considerate of you. I was beginning to fret." },
+      { "id": "penguin.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "A pass on the ritual, then. Do leave yourself a reminder of anything urgent." }
     ],
     "goalClosed": [
       { "id": "penguin.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. Congratulations are in order. Formally." },
-      { "id": "penguin.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. A sensible economy." }
+      { "id": "penguin.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. A sensible economy." },
+      { "id": "penguin.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "My congratulations on “{goal}”. I had every confidence. And a small speech ready." },
+      { "id": "penguin.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is no longer on the programme. A prudent adjustment." }
     ],
     "goalCheckedIn": [
       { "id": "penguin.goalCheckedIn.ontrack", "mood": "proud", "when": ["onTrack"], "text": "“{goal}” is on schedule. As it should be." },
       { "id": "penguin.goalCheckedIn.slow", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is behind schedule. One task this week, please." },
-      { "id": "penguin.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. A smaller step, perhaps. I'm… concerned." }
+      { "id": "penguin.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. A smaller step, perhaps. I'm… concerned." },
+      { "id": "penguin.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is progressing as arranged. I shall refrain from hovering. Mostly." },
+      { "id": "penguin.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "A little extra time for “{goal}”? I suggest a short, regular appointment." },
+      { "id": "penguin.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "If “{goal}” cannot proceed, whose assistance shall we request?" }
     ],
     "inboxCleared": [
-      { "id": "penguin.inboxCleared.order", "mood": "proud", "text": "All {count} items, attended to. The inbox is in order." }
+      { "id": "penguin.inboxCleared.order", "mood": "proud", "text": "All {count} items, attended to. The inbox is in order." },
+      { "id": "penguin.inboxCleared.second", "mood": "proud", "text": "A clear inbox. I am seldom moved by an empty tray, but today is exceptional." }
     ],
     "projectSwapped": [
-      { "id": "penguin.projectSwapped.attended", "mood": "pleased", "text": "{project}. Very good. It shall be attended to." }
+      { "id": "penguin.projectSwapped.attended", "mood": "pleased", "text": "{project}. Very good. It shall be attended to." },
+      { "id": "penguin.projectSwapped.second", "mood": "smug", "text": "“{project}” takes first place. I shall see that the others wait their turn." }
     ],
     "taskDropped": [
-      { "id": "penguin.taskDropped.dismissed", "mood": "smug", "text": "“{task}”, {days} days old. Dismissed. Quite right." }
+      { "id": "penguin.taskDropped.dismissed", "mood": "smug", "text": "“{task}”, {days} days old. Dismissed. Quite right." },
+      { "id": "penguin.taskDropped.second", "mood": "pleased", "text": "“{task}” dismissed. After {days} days, I believe a little relief is in order." }
     ],
     "welcomeBack": [
       { "id": "penguin.welcomeBack.absence", "mood": "annoyed", "text": "{days} days' absence. Unannounced. …I was worried, if you must know." },
-      { "id": "penguin.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week away. Let us proceed carefully. Inbox first." },
-      { "id": "penguin.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Overdue matters await. Those first, please." }
+      { "id": "penguin.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "{days} days away. Let us proceed carefully. Inbox first." },
+      { "id": "penguin.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back. Overdue matters await. Those first, please." },
+      { "id": "penguin.welcomeBack.second", "mood": "pleased", "text": "Welcome back. I kept your place for {days} days. Purely professional courtesy." }
     ],
     "weekRecap": [
-      { "id": "penguin.weekRecap.week", "mood": "smug", "text": "A new week. {done} done last week. Let us schedule this one." },
+      { "id": "penguin.weekRecap.week", "mood": "smug", "text": "Last week's tally was {done}. How shall we protect your time this week?" },
       { "id": "penguin.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. A record. Splendid." },
       { "id": "penguin.weekRecap.better", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}. A marked improvement." },
-      { "id": "penguin.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us resume. One small task today." }
+      { "id": "penguin.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us resume. One small task today." },
+      { "id": "penguin.weekRecap.second", "mood": "smug", "text": "As for last week, which arrangements would you prefer to keep?" }
     ]
   }
 }

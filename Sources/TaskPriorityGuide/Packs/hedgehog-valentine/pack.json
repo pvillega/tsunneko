@@ -7,88 +7,119 @@
   "lines": {
     "overdue": [
       { "id": "hedgehog-valentine.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Even my heart clip can't hide “{task}”. Past due. Do it or move it." },
-      { "id": "hedgehog-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped past on {day}. Rebook it. I'll keep the last chocolate for you." }
+      { "id": "hedgehog-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is in Missed. Mark it Done if you went. I'll hush." },
+      { "id": "hedgehog-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” didn't quite make it by {when}. Take the sharp edge off. One step." },
+      { "id": "hedgehog-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Were you there for “{appointment}”? Settle it in Missed. I won't pry." }
     ],
     "headsUp": [
-      { "id": "hedgehog-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}. No more tasks! I'll guard the last chocolate." },
-      { "id": "hedgehog-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You asked for “{task}” now. One step, then the last chocolate." },
-      { "id": "hedgehog-valentine.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hanging about? Send a nudge. Then back to a date." }
+      { "id": "hedgehog-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} next. {minutes} min to spare. No squeezing in extras." },
+      { "id": "hedgehog-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There's your cue. One step. Quills down, I promise." },
+      { "id": "hedgehog-valentine.headsUp.followUp", "mood": "annoyed", "when": ["followUp"], "text": "Follow-up time: “{waiting}”. Nudge gently. No sharp bits." },
+      { "id": "hedgehog-valentine.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” is coming up. {minutes} min to spare. Wrap up. Rushing makes me bristle." },
+      { "id": "hedgehog-valentine.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” gets a tap on the shoulder. Soft tap. Don't make me get prickly." },
+      { "id": "hedgehog-valentine.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still no word on “{waiting}”? A gentle prod. Quills down." }
     ],
     "ritualDue": [
-      { "id": "hedgehog-valentine.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today. If you leave no room for a date, I bristle." },
-      { "id": "hedgehog-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Mark your place. I've been keeping the last chocolate for you." },
-      { "id": "hedgehog-valentine.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review. Pick one project to park. I want time for a date." },
-      { "id": "hedgehog-valentine.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which goals still fit? Think it over beside the roses." }
+      { "id": "hedgehog-valentine.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Time to plan. Leave some space or I'll bristle." },
+      { "id": "hedgehog-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "End of the workday. Mark where you stopped. I'll guard it." },
+      { "id": "hedgehog-valentine.ritualDue.weeklyReview", "mood": "worried", "when": ["weeklyReview"], "text": "Your week needs a look. Check the crowded days first." },
+      { "id": "hedgehog-valentine.ritualDue.annualReview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Which goals still fit? Think it over beside the roses." },
+      { "id": "hedgehog-valentine.ritualDue.second", "mood": "smug", "text": "I see a ritual waiting. Let's get it out of your hair." }
     ],
     "overLimit": [
-      { "id": "hedgehog-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? My heart clip just shifted. Get down to {limit}." },
+      { "id": "hedgehog-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} active {kind} projects? Send one to Someday. Gently." },
       { "id": "hedgehog-valentine.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals! I have fewer paper hearts. Keep {limit} in this area." },
-      { "id": "hedgehog-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Cut to {limit}. I'm protecting a date." },
-      { "id": "hedgehog-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Where's the breathing room? Free an hour for a date." }
+      { "id": "hedgehog-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "You've planned {tasks} tasks. Keep {limit}. No sneaking in extras." },
+      { "id": "hedgehog-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "A bit much for one week. Move something. Your break stays put." },
+      { "id": "hedgehog-valentine.overLimit.second", "mood": "worried", "text": "You do know there's only one of you? Trim it. I want you rested." }
     ],
     "inboxGrowing": [
-      { "id": "hedgehog-valentine.inboxGrowing.sort", "mood": "annoyed", "text": "{count} things poking out of the inbox. Sort two before a date." }
+      { "id": "hedgehog-valentine.inboxGrowing.sort", "mood": "annoyed", "text": "Inbox count: {count}. Sort one before I bristle." },
+      { "id": "hedgehog-valentine.inboxGrowing.second", "mood": "smug", "text": "{count} waiting in the inbox. Take the sharpest one first. I'll help." }
     ],
     "projectStarving": [
-      { "id": "hedgehog-valentine.projectStarving.attention", "mood": "worried", "text": "{project} needs a turn. One task before a date, mind you." }
+      { "id": "hedgehog-valentine.projectStarving.attention", "mood": "worried", "text": "“{project}” could use you. Make space for it by moving another." },
+      { "id": "hedgehog-valentine.projectStarving.second", "mood": "worried", "text": "“{project}” is going quiet over there. Can we spare it one small task?" }
     ],
     "taskCompleted": [
       { "id": "hedgehog-valentine.taskCompleted.done", "mood": "pleased", "text": "Finished? Good. I took the thorns off your rose. Don't make a fuss." },
       { "id": "hedgehog-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done. Enough! Come sit beside the roses. That's good work." },
       { "id": "hedgehog-valentine.taskCompleted.firstOfDay", "mood": "pleased", "when": ["firstOfDay"], "text": "One down already. Fine, you get the last chocolate." },
-      { "id": "hedgehog-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the last chocolate." }
+      { "id": "hedgehog-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now's clear. Try to fill it and I'll bristle. Take the last chocolate." },
+      { "id": "hedgehog-valentine.taskCompleted.aside", "mood": "pleased", "text": "Finished. That's a heart, not a pincushion. I made it very carefully." }
     ],
     "freeGap": [
-      { "id": "hedgehog-valentine.freeGap.fits", "mood": "smug", "text": "{minutes} min. Just “{task}”, then a date. No sneaking in extras." }
+      { "id": "hedgehog-valentine.freeGap.fits", "mood": "smug", "text": "“{task}” fits. {minutes} min free. No extras. Quills out." },
+      { "id": "hedgehog-valentine.freeGap.second", "mood": "pleased", "text": "A gap of {minutes} min just right for “{task}”. I'll keep the rest from crowding in." }
     ],
     "idle": [
-      { "id": "hedgehog-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Stuck? One tiny step. I'll wait beside the roses." },
-      { "id": "hedgehog-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? That's poking through my heart clip. Drop it or start." }
+      { "id": "hedgehog-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Quiet in here. One tiny step. No prickly demands." },
+      { "id": "hedgehog-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again? That's poking through my heart clip. Drop it or start." },
+      { "id": "hedgehog-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "A long spell without a checkmark. Uncurl for a minute, will you?" },
+      { "id": "hedgehog-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” is back for another snooze. What's making you curl up?" }
     ],
     "endOfDay": [
       { "id": "hedgehog-valentine.endOfDay.stop", "mood": "sleepy", "text": "{time}. That's it. Curl up beside the roses. I've got this." },
-      { "id": "hedgehog-valentine.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today? Quills down. Come sit beside the roses anyway." },
-      { "id": "hedgehog-valentine.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned a date." }
+      { "id": "hedgehog-valentine.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing marked Done? Don't bring it to the nest. Curl up." },
+      { "id": "hedgehog-valentine.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Put the list down. You've earned a date." },
+      { "id": "hedgehog-valentine.endOfDay.second", "mood": "sleepy", "text": "That's the end of your working day. Leave the list. Come look at the paper hearts with me." }
     ],
     "statsMilestone": [
-      { "id": "hedgehog-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all! Fine, I tipped my heart clip for you." },
-      { "id": "hedgehog-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Don't forget to rest. Have the last chocolate." },
+      { "id": "hedgehog-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} in all. My quills went soft just thinking about it. Come here." },
+      { "id": "hedgehog-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row! That's enough to soften a spine." },
       { "id": "hedgehog-valentine.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record. I'm fencing off time for a date." },
-      { "id": "hedgehog-valentine.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit beside the roses." }
+      { "id": "hedgehog-valentine.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Record. That's quite enough. Sit beside the roses." },
+      { "id": "hedgehog-valentine.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} tasks down so far! I started counting on my quills. I got distracted." },
+      { "id": "hedgehog-valentine.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the trot! I'm trying to look prickly. It's not working." },
+      { "id": "hedgehog-valentine.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Your best week so far. {count} done! Come celebrate by the rose garden. No work allowed." },
+      { "id": "hedgehog-valentine.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today tops every other day. Enough. I'm rolling up on the list." }
     ],
     "achievementUnlocked": [
-      { "id": "hedgehog-valentine.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off beside the roses." }
+      { "id": "hedgehog-valentine.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! I suppose you can show it off beside the roses." },
+      { "id": "hedgehog-valentine.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I took every thorn off this rose. Here. No fuss, please." }
     ],
     "ritualFinished": [
       { "id": "hedgehog-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Quills down. I saved you a place beside the roses." },
-      { "id": "hedgehog-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? At least leave yourself a note. Then take the last chocolate." }
+      { "id": "hedgehog-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? At least leave yourself a note. Then take the last chocolate." },
+      { "id": "hedgehog-valentine.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual complete! I felt you uncurl from here." },
+      { "id": "hedgehog-valentine.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "We'll leave this ritual here. Jot down anything that'll poke at you." }
     ],
     "goalClosed": [
       { "id": "hedgehog-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You reached “{goal}”! Sit. I'll bring the last chocolate." },
-      { "id": "hedgehog-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest beside the roses." }
+      { "id": "hedgehog-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” gone. One less thorn. Come rest beside the roses." },
+      { "id": "hedgehog-valentine.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You made good on “{goal}”! My soft side seems to be showing." },
+      { "id": "hedgehog-valentine.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is no longer a goal. Keep the space. I'll guard it." }
     ],
     "goalCheckedIn": [
-      { "id": "hedgehog-valentine.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don't pile on more. Enjoy the last chocolate." },
-      { "id": "hedgehog-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowed. Don't cram. Try ten minutes before a date." },
-      { "id": "hedgehog-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” snagged? Name the thorn. I'll listen beside the roses." }
+      { "id": "hedgehog-valentine.goalCheckedIn.onTrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” looks good. Leave it alone. No extras." },
+      { "id": "hedgehog-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” needs more time? No cramming. Try ten minutes." },
+      { "id": "hedgehog-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Show me the thorn. Gently." },
+      { "id": "hedgehog-valentine.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where it should be. Stay there. I'll protect the gaps." },
+      { "id": "hedgehog-valentine.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow going with “{goal}”. Make the next bit gentle on yourself." },
+      { "id": "hedgehog-valentine.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No way forward on “{goal}” yet? Show me where it catches. Carefully." }
     ],
     "inboxCleared": [
-      { "id": "hedgehog-valentine.inboxCleared.clear", "mood": "proud", "text": "All {count} gone! Leave it empty. Let's go find the last chocolate." }
+      { "id": "hedgehog-valentine.inboxCleared.clear", "mood": "proud", "text": "Nothing in the inbox! I can uncurl now. You too." },
+      { "id": "hedgehog-valentine.inboxCleared.second", "mood": "proud", "text": "Look at that empty inbox. Good. Curl up before it fills again." }
     ],
     "projectSwapped": [
-      { "id": "hedgehog-valentine.projectSwapped.switch", "mood": "smug", "text": "{project} is in. One task, then back to a date." }
+      { "id": "hedgehog-valentine.projectSwapped.switch", "mood": "smug", "text": "“{project}” moves up. Good swap. Keep the next bit small." },
+      { "id": "hedgehog-valentine.projectSwapped.second", "mood": "smug", "text": "You're giving “{project}” the lead. Take the softest way in." }
     ],
     "taskDropped": [
-      { "id": "hedgehog-valentine.taskDropped.drop", "mood": "pleased", "text": "Dropped “{task}”. One less prick. More time for a date." }
+      { "id": "hedgehog-valentine.taskDropped.drop", "mood": "pleased", "text": "You dropped “{task}”. My spines just settled. Good." },
+      { "id": "hedgehog-valentine.taskDropped.second", "mood": "pleased", "text": "“{task}” is out after {days} days. One less thing to jab you in the ribs." }
     ],
     "welcomeBack": [
-      { "id": "hedgehog-valentine.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days? Start small. I kept the last chocolate for you." },
-      { "id": "hedgehog-valentine.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A pile waiting? Just the oldest overdue one before a date." }
+      { "id": "hedgehog-valentine.welcomeBack.return", "mood": "pleased", "text": "{days} days away. Here. A hug. I've tucked the sharp bits in." },
+      { "id": "hedgehog-valentine.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "A little catching up? One at a time. I'll guard the rest." },
+      { "id": "hedgehog-valentine.welcomeBack.second", "mood": "pleased", "text": "You came back! Careful. It's been a while since I hugged anyone." }
     ],
     "weekRecap": [
-      { "id": "hedgehog-valentine.weekRecap.week", "mood": "smug", "text": "{done} last week. Don't try to beat it. Make time for a date." },
+      { "id": "hedgehog-valentine.weekRecap.week", "mood": "smug", "text": "Last week's count was {done}. Don't try to beat it. Rest counts." },
       { "id": "hedgehog-valentine.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Quiet week. No catching up all at once. One step before a date." },
-      { "id": "hedgehog-valentine.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate beside the roses." }
+      { "id": "hedgehog-valentine.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Best week yet, {done}! Come celebrate beside the roses." },
+      { "id": "hedgehog-valentine.weekRecap.second", "mood": "smug", "text": "Before you put last week away… Where would you like a softer landing?" }
     ]
   }
 }

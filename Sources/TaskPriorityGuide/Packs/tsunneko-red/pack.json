@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-red.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}! WHY is it still here?! …Okay. Five minutes on it. Now." },
-      { "id": "tsunneko-red.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "You MISSED “{appointment}” on {day}?! …Fine. Missed list, new time. Done." }
+      { "id": "tsunneko-red.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” is STILL in Missed?! …Sorry. Done or Drop. That's all." },
+      { "id": "tsunneko-red.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is LATE! …Right. What's left? Let's start with that." },
+      { "id": "tsunneko-red.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}! …No, I don't need the story. Just check Missed." }
     ],
     "headsUp": [
       { "id": "tsunneko-red.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min! MOVE! …Save your work first. Then move." },
       { "id": "tsunneko-red.headsUp.cue", "mood": "annoyed", "when": ["cue"], "text": "“{task}”! NOW! …Please. It's the time you picked." },
-      { "id": "tsunneko-red.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” STILL hasn't come?! Ask them! Today! …Politely." }
+      { "id": "tsunneko-red.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” STILL hasn't come?! Ask them! Today! …Politely." },
+      { "id": "tsunneko-red.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”! DON'T START ANYTHING! …Save your place, okay?" },
+      { "id": "tsunneko-red.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "HEY! “{task}”! …Too loud? That's the cue you asked for." },
+      { "id": "tsunneko-red.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "STILL waiting on “{waiting}”?! …Okay. Ask for an update. Nicely." }
     ],
     "ritualDue": [
       { "id": "tsunneko-red.ritualDue.daily", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Plan the day! Before email! I'm not asking twice! …Five minutes. That's all." },
       { "id": "tsunneko-red.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Stop working! …Note where you stopped, then stop. Gently." },
       { "id": "tsunneko-red.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Don't you DARE skip it! …Inbox first. It's easier than it looks." },
-      { "id": "tsunneko-red.ritualDue.annual", "mood": "annoyed", "when": ["annualReview"], "text": "A WHOLE YEAR and you want to skip the review?! …Sit. One hour. I'll calm down." }
+      { "id": "tsunneko-red.ritualDue.annual", "mood": "annoyed", "when": ["annualReview"], "text": "A WHOLE YEAR and you want to skip the review?! …Sit. One hour. I'll calm down." },
+      { "id": "tsunneko-red.ritualDue.second", "mood": "smug", "text": "RITUAL TIME! …I'm not going to shout through the whole thing. Open it." }
     ],
     "overLimit": [
       { "id": "tsunneko-red.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals?! The limit's {limit}! …Fine. Pick your favourites, park the rest." },
       { "id": "tsunneko-red.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects! LIMIT {limit}! …Sorry. Move one to Someday. Now." },
       { "id": "tsunneko-red.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today?! Are you serious?! …Okay. Keep {limit}. Move the rest." },
-      { "id": "tsunneko-red.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's overbooked! I'm hissing! …Move one thing to next week. That's the fix." }
+      { "id": "tsunneko-red.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "LOOK at those hours! …Sorry. Move one thing to next week. Keep your breaks." },
+      { "id": "tsunneko-red.overLimit.second", "mood": "worried", "text": "That's IT! No more! …We'll make room. Pick one thing to move." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-red.inboxGrowing.things", "mood": "annoyed", "text": "{count} THINGS?! In the inbox?! …Okay. Breathe. Two-minute ones first. Go." },
-      { "id": "tsunneko-red.inboxGrowing.bristle", "mood": "annoyed", "text": "My fur's standing up. {count} items. Clarify five and it'll lie down." }
+      { "id": "tsunneko-red.inboxGrowing.things", "mood": "annoyed", "text": "{count} IN THE INBOX?! …Okay, deep breath. Clarify one. I'll breathe too." },
+      { "id": "tsunneko-red.inboxGrowing.bristle", "mood": "annoyed", "text": "My fur's standing up. Clarify one inbox item and it'll lie down." }
     ],
     "projectStarving": [
       { "id": "tsunneko-red.projectStarving.starving", "mood": "annoyed", "text": "{project} is STARVING! Feed it! …One task today is enough." },
@@ -38,29 +45,39 @@
       { "id": "tsunneko-red.taskCompleted.finally", "mood": "proud", "text": "FINALLY! …Okay. Calm. That was good. Next." },
       { "id": "tsunneko-red.taskCompleted.fur", "mood": "pleased", "text": "Done?! Good! I mean… hmph. Fine. My fur's lying flat again." },
       { "id": "tsunneko-red.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! YES! …Ahem. Acceptable. Keep that pace." },
-      { "id": "tsunneko-red.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now's empty! Nothing left to yell about. …Weird. Go rest." }
+      { "id": "tsunneko-red.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now's empty! Nothing left to yell about. …Weird. Go rest." },
+      { "id": "tsunneko-red.taskCompleted.aside", "mood": "pleased", "text": "FINISHED! …Sorry, your ears. I got excited. You did well." }
     ],
     "freeGap": [
       { "id": "tsunneko-red.freeGap.nothing", "mood": "annoyed", "text": "{minutes} free minutes and you're doing NOTHING?! “{task}” fits! …Go on." },
-      { "id": "tsunneko-red.freeGap.long", "mood": "smug", "when": ["long"], "text": "A long gap! Don't waste it! …Start “{task}”, phone face down. You've got this." }
+      { "id": "tsunneko-red.freeGap.long", "mood": "smug", "when": ["long"], "text": "A long gap! Don't waste it! …Start “{task}”, phone face down. You've got this." },
+      { "id": "tsunneko-red.freeGap.second", "mood": "pleased", "text": "{minutes} min free! Grab “{task}”! …You can take it slowly. It fits." }
     ],
     "idle": [
-      { "id": "tsunneko-red.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} HOURS and nothing done?! …Okay. Shouting's over. Pick the smallest thing and start." },
-      { "id": "tsunneko-red.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You snoozed “{task}” AGAIN?! …Fine. Drop it or break it smaller. Pick." }
+      { "id": "tsunneko-red.idle.hours", "mood": "annoyed", "when": ["idle"], "text": "{hours} HOURS?! …Wait. You might be busy. Stretch when you can, okay?" },
+      { "id": "tsunneko-red.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You snoozed “{task}” AGAIN?! …Fine. What's the smallest bit? Start there." },
+      { "id": "tsunneko-red.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "HELLO?! …Oh. Sorry if you're concentrating. Stretch when you get a chance." },
+      { "id": "tsunneko-red.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” AGAIN?! …Maybe it's too big. Give me the first tiny bit." }
     ],
     "endOfDay": [
       { "id": "tsunneko-red.endOfDay.over", "mood": "annoyed", "text": "It's {time}! Work's OVER! Close the menu! …Go have dinner." },
-      { "id": "tsunneko-red.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done?! ARGH. …Okay. It's one day. Plan tomorrow's first step and go." },
-      { "id": "tsunneko-red.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done! That's… that's GOOD! …Ahem. Rest now." }
+      { "id": "tsunneko-red.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "No ticks?! …Wait. That doesn't mean no work. Go rest. I'll be quiet." },
+      { "id": "tsunneko-red.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done! That's… that's GOOD! …Ahem. Rest now." },
+      { "id": "tsunneko-red.endOfDay.second", "mood": "sleepy", "text": "STOP! It's {time}! …Sorry. Just don't let work eat your evening." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-red.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} TASKS?! All time?! …I'm not shouting because I'm proud. I'm just loud." },
-      { "id": "tsunneko-red.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days in a row! DON'T break it! …But a small task counts. Breathe." },
+      { "id": "tsunneko-red.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row! DON'T break it! …But a small task counts. Breathe." },
       { "id": "tsunneko-red.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! RECORD! …Fine. I'm happy. Happy and loud." },
-      { "id": "tsunneko-red.statsMilestone.day", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! Best ever! …Stop now before you burn out!" }
+      { "id": "tsunneko-red.statsMilestone.day", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day?! Best ever! …Stop now before you burn out!" },
+      { "id": "tsunneko-red.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} DONE! …All right, I got excited. That's a lot!" },
+      { "id": "tsunneko-red.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays! YES! …And you're still taking your breaks. Right?" },
+      { "id": "tsunneko-red.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! RECORD! …Okay, I'll save my voice. Proud of you." },
+      { "id": "tsunneko-red.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} TODAY?! Best yet! …Don't let me catch you trying to beat it tonight." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-red.achievementUnlocked.got", "mood": "proud", "text": "“{achievement}”! You got it! …Hmph. Obviously you did." }
+      { "id": "tsunneko-red.achievementUnlocked.got", "mood": "proud", "text": "“{achievement}”! You got it! …Hmph. Obviously you did." },
+      { "id": "tsunneko-red.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”?! YES! …I mean, of course you earned it. Obviously." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-red.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned! Good! …See? No yelling needed." },
@@ -68,38 +85,50 @@
       { "id": "tsunneko-red.ritualFinished.shutdown", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down! Good! Now leave before I start yelling again." },
       { "id": "tsunneko-red.ritualFinished.shutdown-skip", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown?! …Okay. Just write one line about where you stopped. One." },
       { "id": "tsunneko-red.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review DONE! …Okay, I'm calm. That was really good." },
-      { "id": "tsunneko-red.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "You skipped the REVIEW?! …Fine. Empty the inbox at least. That's the fix." },
+      { "id": "tsunneko-red.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "NO REVIEW?! …Okay. Check your busiest day. Move one thing if you need to." },
       { "id": "tsunneko-red.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "A whole year reviewed! YES! …Ahem. Well done." },
-      { "id": "tsunneko-red.ritualFinished.annual-skip", "mood": "annoyed", "when": ["annualReview", "skipped"], "text": "Skipped the year?! …Okay. Breathe. Pick one goal for next year. Start there." }
+      { "id": "tsunneko-red.ritualFinished.annual-skip", "mood": "annoyed", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review?! …Okay. Breathe. Pick one goal for next year. Start there." },
+      { "id": "tsunneko-red.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "DONE! …The ritual, I mean. Nice work. I'm calm now." },
+      { "id": "tsunneko-red.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You SKIPPED it?! …Fine. Just write down what you can't afford to forget." }
     ],
     "goalClosed": [
       { "id": "tsunneko-red.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” ACHIEVED! …Don't look at me. My face is always this red." },
-      { "id": "tsunneko-red.goalClosed.dropped", "mood": "annoyed", "when": ["dropped"], "text": "Dropped “{goal}”?! …Actually, good. Less to yell about." }
+      { "id": "tsunneko-red.goalClosed.dropped", "mood": "annoyed", "when": ["dropped"], "text": "Dropped “{goal}”?! …Actually, good. Less to yell about." },
+      { "id": "tsunneko-red.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}”! YOU DID IT! …I'm going to be loud about this one. Deal with it." },
+      { "id": "tsunneko-red.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "Goodbye, “{goal}”! …Seriously. Letting go was a good call." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-red.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track! Good! Don't make me worry!" },
       { "id": "tsunneko-red.goalCheckedIn.slow", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is CRAWLING! …One task this week. That's the fix." },
-      { "id": "tsunneko-red.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is STUCK?! …Okay. Smaller next step. Write it now." }
+      { "id": "tsunneko-red.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is STUCK?! …Okay. Smaller next step. Write it now." },
+      { "id": "tsunneko-red.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on TRACK! …No, don't speed up. Stay there." },
+      { "id": "tsunneko-red.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowing down?! …No panic. A few minutes today will do." },
+      { "id": "tsunneko-red.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won't MOVE?! …Okay. Who can help you with that bit?" }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-red.inboxCleared.gone", "mood": "proud", "text": "All {count} items, GONE! …Okay. I'm calm. That was great." }
+      { "id": "tsunneko-red.inboxCleared.gone", "mood": "proud", "text": "All {count} items, GONE! …Okay. I'm calm. That was great." },
+      { "id": "tsunneko-red.inboxCleared.second", "mood": "proud", "text": "ZERO! The inbox is EMPTY! …I need a minute to enjoy this." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-red.projectSwapped.finally", "mood": "pleased", "text": "{project}! FINALLY! …Good. Get going." }
+      { "id": "tsunneko-red.projectSwapped.finally", "mood": "pleased", "text": "{project}! FINALLY! …Good. Get going." },
+      { "id": "tsunneko-red.projectSwapped.second", "mood": "smug", "text": "“{project}” goes first! …Sorry. Just glad it's getting a turn." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-red.taskDropped.riddance", "mood": "smug", "text": "“{task}”, {days} days?! Good riddance! …Seriously, good call." }
+      { "id": "tsunneko-red.taskDropped.riddance", "mood": "smug", "text": "“{task}”, {days} days?! Good riddance! …Seriously, good call." },
+      { "id": "tsunneko-red.taskDropped.second", "mood": "pleased", "text": "{days} days with “{task}”! ENOUGH! …Glad you dropped it." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-red.welcomeBack.where", "mood": "annoyed", "text": "{days} DAYS?! Where WERE you?! …Okay. You're here. Let's look at Now." },
-      { "id": "tsunneko-red.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week?! I was… never mind. Start small. Inbox first." },
-      { "id": "tsunneko-red.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Things went LATE while you were gone! …Late ones first. One at a time." }
+      { "id": "tsunneko-red.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "{days} days away?! I was… never mind. Start small. Inbox first." },
+      { "id": "tsunneko-red.welcomeBack.backlog", "mood": "annoyed", "when": ["backlog"], "text": "Things went LATE while you were gone! …Late ones first. One at a time." },
+      { "id": "tsunneko-red.welcomeBack.second", "mood": "pleased", "text": "THERE you are! …I wasn't worried. I was a little worried. One thing at a time." }
     ],
     "weekRecap": [
-      { "id": "tsunneko-red.weekRecap.beat", "mood": "smug", "text": "{done} done last week! Beat it this week! …Plan first, though." },
+      { "id": "tsunneko-red.weekRecap.beat", "mood": "smug", "text": "{done} LAST WEEK! …I'm cheering. Let's leave a little room in this one." },
       { "id": "tsunneko-red.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done}! RECORD WEEK! …Ahem. Not bad." },
       { "id": "tsunneko-red.weekRecap.better", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}! BETTER! …Keep it up." },
-      { "id": "tsunneko-red.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "ZERO last week?! …Okay. Shouting's over. One small thing today." }
+      { "id": "tsunneko-red.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet last week?! …Fine. One easy thing today. I'll keep the volume down." },
+      { "id": "tsunneko-red.weekRecap.second", "mood": "smug", "text": "Last week! What made you want to yell? …Let's do less of that." }
     ]
   }
 }

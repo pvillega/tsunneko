@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "penguin-christmas.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my Santa hat I can read a clock. Please reschedule." },
-      { "id": "penguin-christmas.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the Christmas dinner." }
+      { "id": "penguin-christmas.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late. Five minutes now, if you please." },
+      { "id": "penguin-christmas.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}”, {day}. Did you attend? A tick will suffice if so." },
+      { "id": "penguin-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Look what went past due. “{task}”! A little attention now, if I may." },
+      { "id": "penguin-christmas.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "How did “{appointment}” turn out? Kindly put the record straight in Missed." }
     ],
     "headsUp": [
-      { "id": "penguin-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the stockings to me. Off you go." },
-      { "id": "penguin-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my Santa hat as well?" },
-      { "id": "penguin-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the Christmas dinner." }
+      { "id": "penguin-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} soon. {minutes} min. I should hate to see you rush." },
+      { "id": "penguin-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. There’s your cue. Shall we begin? Just the first bit." },
+      { "id": "penguin-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite enquiry is in order." },
+      { "id": "penguin-christmas.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Nearly time for “{event}”. {minutes} min to go. Kindly prepare for a prompt departure." },
+      { "id": "penguin-christmas.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "You asked me to mention “{task}” now. I do enjoy a punctual entrance." },
+      { "id": "penguin-christmas.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Has anyone got back to you on “{waiting}”? A gentle reminder might be in order." }
     ],
     "ritualDue": [
-      { "id": "penguin-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to see the Christmas lights." },
+      { "id": "penguin-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Time to plan. Kindly reserve time for lunch." },
       { "id": "penguin-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a gingerbread star, if you please." },
       { "id": "penguin-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the Christmas dinner." },
-      { "id": "penguin-christmas.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the Christmas dinner can wait. What deserves another year?" }
+      { "id": "penguin-christmas.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which engagements merit a repeat?" },
+      { "id": "penguin-christmas.ritualDue.second", "mood": "smug", "text": "The banner says it’s ritual time. I took the liberty of saving your place." }
     ],
     "overLimit": [
       { "id": "penguin-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the Christmas dinner." },
-      { "id": "penguin-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my Santa hat has more room. Trim the list." },
-      { "id": "penguin-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the Christmas dinner. Please keep to {limit}." },
-      { "id": "penguin-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to see the Christmas lights. Kindly move a commitment." }
+      { "id": "penguin-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in one area? A little discretion, please. Choose." },
+      { "id": "penguin-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} on today’s list? Do keep to {limit}, please." },
+      { "id": "penguin-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Tight week. A little breathing room, I insist." },
+      { "id": "penguin-christmas.overLimit.second", "mood": "worried", "text": "Where’s the room to breathe? Perhaps we could decline something?" }
     ],
     "inboxGrowing": [
-      { "id": "penguin-christmas.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my Santa hat for this? Clarify the oldest, please." }
+      { "id": "penguin-christmas.inboxGrowing.main", "mood": "annoyed", "text": "Inbox: {count}. One decision would be a fine start." },
+      { "id": "penguin-christmas.inboxGrowing.second", "mood": "smug", "text": "There’s a decision waiting in the inbox. Your verdict on the first item, please." }
     ],
     "projectStarving": [
-      { "id": "penguin-christmas.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we see the Christmas lights, please." }
+      { "id": "penguin-christmas.projectStarving.main", "mood": "worried", "text": "“{project}” needs a turn. Kindly give it a place on the agenda." },
+      { "id": "penguin-christmas.projectStarving.second", "mood": "worried", "text": "“{project}” could do with a visit. Kindly make a little room for it." }
     ],
     "taskCompleted": [
       { "id": "penguin-christmas.taskCompleted.main", "mood": "pleased", "text": "Complete. One discreet jingle seems appropriate. Possibly two." },
-      { "id": "penguin-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my Santa hat to you. Just this once." },
-      { "id": "penguin-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the Christmas tree. I shall stand guard." }
+      { "id": "penguin-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "Look at that. {done} today. Quite the performance. Do pause a moment." },
+      { "id": "penguin-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the Christmas tree. I shall stand guard." },
+      { "id": "penguin-christmas.taskCompleted.aside", "mood": "pleased", "text": "Finished. I regret to inform you that your present requires both hands free." }
     ],
     "freeGap": [
-      { "id": "penguin-christmas.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a gingerbread star ready afterwards." }
+      { "id": "penguin-christmas.freeGap.main", "mood": "smug", "text": "Time for “{task}”. {minutes} min. No need to squeeze in an encore." },
+      { "id": "penguin-christmas.freeGap.second", "mood": "pleased", "text": "I found {minutes} min that could fit “{task}”. I shall see that nobody interrupts." }
     ],
     "idle": [
       { "id": "penguin-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can see the Christmas lights." },
-      { "id": "penguin-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we see the Christmas lights." }
+      { "id": "penguin-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Still putting off “{task}”? A firmer appointment, perhaps?" },
+      { "id": "penguin-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "You haven’t marked anything done in a while. Do stretch your legs at your convenience." },
+      { "id": "penguin-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” is back for another snooze. Might a smaller first step suit you?" }
     ],
     "endOfDay": [
       { "id": "penguin-christmas.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The Santa hat is coming off. Your working day is over." },
-      { "id": "penguin-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a gingerbread star?" }
+      { "id": "penguin-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a gingerbread star?" },
+      { "id": "penguin-christmas.endOfDay.second", "mood": "sleepy", "text": "That’s the end of your working day. Allow me to show you the Christmas lights before you retire." }
     ],
     "statsMilestone": [
       { "id": "penguin-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a gingerbread star." },
-      { "id": "penguin-christmas.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the Christmas dinner I shall mention it." },
+      { "id": "penguin-christmas.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays running. An excellent attendance record." },
       { "id": "penguin-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my Santa hat in salute." },
-      { "id": "penguin-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go see the Christmas lights." }
+      { "id": "penguin-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go see the Christmas lights." },
+      { "id": "penguin-christmas.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "Look how far you’ve come. {count} done! I had a speech ready. Well done will do." },
+      { "id": "penguin-christmas.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "Your streak’s up to {days} workdays. I do admire a regular appointment." },
+      { "id": "penguin-christmas.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Your best week so far. {count} done! Please accept my entirely professional admiration." },
+      { "id": "penguin-christmas.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Daily record broken. {count} done! I shall turn away any requests for more." }
     ],
     "achievementUnlocked": [
-      { "id": "penguin-christmas.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the Christmas tree. Entirely routine." }
+      { "id": "penguin-christmas.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the Christmas tree. Entirely routine." },
+      { "id": "penguin-christmas.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I suggest a place of honour on the tree. Eye level. Yours." }
     ],
     "ritualFinished": [
-      { "id": "penguin-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we see the Christmas lights?" },
-      { "id": "penguin-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the Christmas dinner." }
+      { "id": "penguin-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. A most satisfactory conclusion." },
+      { "id": "penguin-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipping this one? I shall overlook it. Until next time." },
+      { "id": "penguin-christmas.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual complete! I shall stand down. Reluctantly." },
+      { "id": "penguin-christmas.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You gave the ritual a miss. A brief note might save you some trouble." }
     ],
     "goalClosed": [
       { "id": "penguin-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a gingerbread star in anticipation. Discreetly." },
-      { "id": "penguin-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My Santa hat is off to you." }
+      { "id": "penguin-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My Santa hat is off to you." },
+      { "id": "penguin-christmas.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You got all the way to “{goal}”! An honour to have witnessed it." },
+      { "id": "penguin-christmas.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You’ve set “{goal}” aside. A sensible use of your discretion." }
     ],
     "goalCheckedIn": [
-      { "id": "penguin-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the Christmas dinner." },
-      { "id": "penguin-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a gingerbread star." },
-      { "id": "penguin-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the Christmas tree." }
+      { "id": "penguin-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” looks good. I shall endeavour to fuss less." },
+      { "id": "penguin-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Reserve a short appointment for it." },
+      { "id": "penguin-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something blocking “{goal}”? Shall we identify the obstacle?" },
+      { "id": "penguin-christmas.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along well. Please continue at your present pace." },
+      { "id": "penguin-christmas.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking the scenic route. Shall we set aside a little time for it?" },
+      { "id": "penguin-christmas.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t budging. May I ask what you need to proceed?" }
     ],
     "inboxCleared": [
-      { "id": "penguin-christmas.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a gingerbread star with my compliments." }
+      { "id": "penguin-christmas.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a gingerbread star with my compliments." },
+      { "id": "penguin-christmas.inboxCleared.second", "mood": "proud", "text": "You took that inbox from {count} to zero. Impeccable. I may fetch the good china." }
     ],
     "projectSwapped": [
-      { "id": "penguin-christmas.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the Christmas dinner, if you please." }
+      { "id": "penguin-christmas.projectSwapped.main", "mood": "pleased", "text": "A turn for “{project}”. I shall give it my full attention too." },
+      { "id": "penguin-christmas.projectSwapped.second", "mood": "smug", "text": "You brought “{project}” to the front. I trust the others will wait politely." }
     ],
     "taskDropped": [
-      { "id": "penguin-christmas.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the Christmas dinner." }
+      { "id": "penguin-christmas.taskDropped.main", "mood": "smug", "text": "You dropped “{task}”. Consider the matter closed. Well done." },
+      { "id": "penguin-christmas.taskDropped.second", "mood": "pleased", "text": "No more “{task}” hanging over you. I approve of the space it leaves behind." }
     ],
     "welcomeBack": [
-      { "id": "penguin-christmas.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the Christmas tree. Start with Now." }
+      { "id": "penguin-christmas.welcomeBack.main", "mood": "pleased", "text": "There you are. I took the liberty of keeping your place by the tree." },
+      { "id": "penguin-christmas.welcomeBack.second", "mood": "pleased", "text": "Welcome back. Yes, I noticed. Your usual place is ready, of course." }
     ],
     "weekRecap": [
       { "id": "penguin-christmas.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the Christmas dinner this week." },
-      { "id": "penguin-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a gingerbread star." }
+      { "id": "penguin-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week went by quietly. No arrears. One step, please." },
+      { "id": "penguin-christmas.weekRecap.second", "mood": "smug", "text": "Looking back at last week… What would you prefer to leave behind?" }
     ]
   }
 }

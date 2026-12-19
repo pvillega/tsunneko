@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "fox-spring.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding under the cherry tree won’t help. Try five minutes." },
-      { "id": "fox-spring.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Missed “{appointment}”. Blame the blossom wreath if you must. Pick a new time." }
+      { "id": "fox-spring.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "That deadline for “{task}” slipped. What’s the shortest way out?" },
+      { "id": "fox-spring.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "Still in Missed: “{appointment}”. Done or Drop? No alibi needed." },
+      { "id": "fox-spring.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is on the late list. Try the part you already know how to do." },
+      { "id": "fox-spring.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "What happened with “{appointment}” on {day}? Settle it in Missed before the trail goes cold." }
     ],
     "headsUp": [
-      { "id": "fox-spring.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Take the shortcut past the cherry tree. Go." },
-      { "id": "fox-spring.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I even tipped my blossom wreath." },
-      { "id": "fox-spring.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A polite nudge beats counting petals." }
+      { "id": "fox-spring.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Get ready for {event}. {minutes} min. Save your work. Slip away quietly." },
+      { "id": "fox-spring.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Psst. “{task}”. You left yourself a trail of petals. Follow it." },
+      { "id": "fox-spring.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Heard back about “{waiting}” yet? Try a friendly nudge. Works wonders." },
+      { "id": "fox-spring.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "Nearly time for “{event}”. {minutes} min to go. Leave now and they’ll wonder how you did it." },
+      { "id": "fox-spring.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "It’s that moment you picked for “{task}”. I can be trained. Apparently." },
+      { "id": "fox-spring.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Have you heard back about “{waiting}”? Try asking. Disarmingly effective." }
     ],
     "ritualDue": [
       { "id": "fox-spring.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Planning time. Pick your best move. I vote we also watch the blossoms." },
-      { "id": "fox-spring.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a clue for tomorrow and sneak off to watch the blossoms." },
-      { "id": "fox-spring.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s see what you swept under the cherry tree." },
-      { "id": "fox-spring.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which scheme earned you a strawberry tart this year?" }
+      { "id": "fox-spring.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. Mark the trail back. Then slip away." },
+      { "id": "fox-spring.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review due. Which plan needs a better escape route?" },
+      { "id": "fox-spring.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Time for the Annual Review. Which shortcut paid off?" },
+      { "id": "fox-spring.ritualDue.second", "mood": "smug", "text": "The ritual banner’s back. Shall we get a head start for once?" }
     ],
     "overLimit": [
-      { "id": "fox-spring.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects? Collect petals instead. Park one." },
-      { "id": "fox-spring.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. Pick {limit}. I’ll guard the rest under the cherry tree." },
+      { "id": "fox-spring.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects at once? Pick one trail to leave for later." },
+      { "id": "fox-spring.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals on the go? Let the least tempting one wait." },
       { "id": "fox-spring.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Nice fiction. Keep {limit} and we can watch the blossoms." },
-      { "id": "fox-spring.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a tight squeeze. Move something before it costs you the picnic." }
+      { "id": "fox-spring.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That’s a crowded week. Here’s a trick. Say no to one thing." },
+      { "id": "fox-spring.overLimit.second", "mood": "worried", "text": "That’s a lot to squeeze in. Slip one thing off the list." }
     ],
     "inboxGrowing": [
-      { "id": "fox-spring.inboxGrowing.main", "mood": "annoyed", "text": "{count} in the inbox. Stashing petals in there too? Sort three." }
+      { "id": "fox-spring.inboxGrowing.main", "mood": "annoyed", "text": "Your inbox is filling up. Start with the easiest decision. Sneaky." },
+      { "id": "fox-spring.inboxGrowing.second", "mood": "smug", "text": "The inbox has something for you. Can you spot anything you no longer need?" }
     ],
     "projectStarving": [
-      { "id": "fox-spring.projectStarving.main", "mood": "worried", "text": "I picked up a cold trail by the cherry tree. “{project}”. Give it one task." }
+      { "id": "fox-spring.projectStarving.main", "mood": "worried", "text": "Remember “{project}”? One move should warm up that trail." },
+      { "id": "fox-spring.projectStarving.second", "mood": "worried", "text": "“{project}” hasn’t had much of a turn. Slip it in before the others notice." }
     ],
     "taskCompleted": [
       { "id": "fox-spring.taskCompleted.main", "mood": "pleased", "text": "You finished before the last petal fell. I owe a sparrow money." },
-      { "id": "fox-spring.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’d tip my blossom wreath, but you’d think I was impressed." },
-      { "id": "fox-spring.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to watch the blossoms. Quick, before anyone notices." }
+      { "id": "fox-spring.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I shook the branch just a little. The petals did the rest." },
+      { "id": "fox-spring.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Our window to watch the blossoms. Quick, before anyone notices." },
+      { "id": "fox-spring.taskCompleted.aside", "mood": "pleased", "text": "Done. I shook the branch for the petal shower. The timing was all you." }
     ],
     "freeGap": [
-      { "id": "fox-spring.freeGap.main", "mood": "smug", "text": "{minutes} min to slip in “{task}”. Bet you a strawberry tart you can." }
+      { "id": "fox-spring.freeGap.main", "mood": "smug", "text": "{minutes} min. “{task}” fits. My shortcut? Start with the easy bit." },
+      { "id": "fox-spring.freeGap.second", "mood": "pleased", "text": "“{task}” could go here. {minutes} min free. Get in and out before anyone notices." }
     ],
     "idle": [
-      { "id": "fox-spring.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A long pause. Plotting the picnic? Try one tiny task first." },
-      { "id": "fox-spring.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? You can’t bury it under the cherry tree. Do it or drop it." }
+      { "id": "fox-spring.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "All quiet for {hours} hours. Plotting? Good. Let your legs stretch." },
+      { "id": "fox-spring.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another snooze for “{task}”. Sneaky. Can we shrink it instead?" },
+      { "id": "fox-spring.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been {hours} hours without a tick. Stuck? Try looking for the back door." },
+      { "id": "fox-spring.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "We’ve put “{task}” off a few times. Do you really want it? Trick question." }
     ],
     "endOfDay": [
       { "id": "fox-spring.endOfDay.main", "mood": "sleepy", "text": "{time}. The den awaits. I may have hidden a strawberry tart there for you." },
-      { "id": "fox-spring.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Even I miss a trail. Let’s watch the blossoms and start fresh tomorrow." }
+      { "id": "fox-spring.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing crossed off today? Even a good fox loses the trail. Rest." },
+      { "id": "fox-spring.endOfDay.second", "mood": "sleepy", "text": "That’s work over. Slip out with me. I know a way past the cherry tree." }
     ],
     "statsMilestone": [
       { "id": "fox-spring.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} all told. That’s a lot of tracks past the cherry tree. Nice work." },
-      { "id": "fox-spring.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} days running. My blossom wreath and I salute you." },
+      { "id": "fox-spring.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A {days}-workday streak! Consistent. How very sneaky." },
       { "id": "fox-spring.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Now outfox the list and go watch the blossoms." },
-      { "id": "fox-spring.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a strawberry tart." }
+      { "id": "fox-spring.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New record. I suppose you’ve earned a strawberry tart." },
+      { "id": "fox-spring.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "Your grand total just reached {count}. I couldn’t have faked a haul like that." },
+      { "id": "fox-spring.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without a gap! Very smooth. Even I noticed." },
+      { "id": "fox-spring.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Your best week so far. {count} done! My tail gave away how pleased I am." },
+      { "id": "fox-spring.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! That’s one for the record book. A fine place to make your escape." }
     ],
     "achievementUnlocked": [
-      { "id": "fox-spring.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. That’ll look good next to my blossom wreath. Yours, I mean." }
+      { "id": "fox-spring.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”! That petal shower? A little trick I picked up for you." },
+      { "id": "fox-spring.achievementUnlocked.second", "mood": "proud", "text": "“{achievement}”! You got a whole branch to bloom. Teach me that one." }
     ],
     "ritualFinished": [
-      { "id": "fox-spring.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. See? Plenty of time left to watch the blossoms." },
-      { "id": "fox-spring.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it, eh? Leave one clue for later. Somewhere less clever than under my blossom wreath." }
+      { "id": "fox-spring.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual finished. I had a shortcut ready. You beat me." },
+      { "id": "fox-spring.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipping the ritual, then? Sly. What’s the one bit worth keeping?" },
+      { "id": "fox-spring.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You saw the ritual through. I can retire my backup plan." },
+      { "id": "fox-spring.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "A pass on the ritual today. I won’t tell. Check what can’t wait." }
     ],
     "goalClosed": [
       { "id": "fox-spring.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’ll let you take the credit at the picnic." },
-      { "id": "fox-spring.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to watch the blossoms." }
+      { "id": "fox-spring.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go? Sly move. More time to watch the blossoms." },
+      { "id": "fox-spring.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You pulled it off. “{goal}”! Even my tail can’t play it cool." },
+      { "id": "fox-spring.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is no longer a goal. One less trail to get lost on." }
     ],
     "goalCheckedIn": [
       { "id": "fox-spring.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No detours. Well, maybe one for a strawberry tart." },
-      { "id": "fox-spring.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing down. Sneak in a step before the picnic." },
-      { "id": "fox-spring.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Name the snag. Two heads, one blossom wreath, we’ll manage." }
+      { "id": "fox-spring.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "A slow patch for “{goal}”. Try a shorter route." },
+      { "id": "fox-spring.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stalled on “{goal}”? Change the angle. What’s missing?" },
+      { "id": "fox-spring.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where it should be. Even I wouldn’t meddle with that." },
+      { "id": "fox-spring.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving a little slowly. Which bend could we cut out?" },
+      { "id": "fox-spring.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t budging. Any chance of slipping round the side?" }
     ],
     "inboxCleared": [
-      { "id": "fox-spring.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the cherry tree now. Nicely done." }
+      { "id": "fox-spring.inboxCleared.main", "mood": "smug", "text": "Empty inbox. You can quit hiding behind the cherry tree now. Nicely done." },
+      { "id": "fox-spring.inboxCleared.second", "mood": "proud", "text": "The inbox is empty again. Don’t show anyone. They’ll fill it." }
     ],
     "projectSwapped": [
-      { "id": "fox-spring.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets the spotlight. Clever. One step before we watch the blossoms." }
+      { "id": "fox-spring.projectSwapped.main", "mood": "pleased", "text": "So, “{project}”. A cunning swap. What’s the opening move?" },
+      { "id": "fox-spring.projectSwapped.second", "mood": "smug", "text": "“{project}” gets a turn at last. Good switch. Lose the other trails." }
     ],
     "taskDropped": [
-      { "id": "fox-spring.taskDropped.main", "mood": "smug", "text": "“{task}” is gone. {days} days of dead weight traded for time to watch the blossoms." }
+      { "id": "fox-spring.taskDropped.main", "mood": "smug", "text": "“{task}” can go now. Good call. I won’t pick up the trail." },
+      { "id": "fox-spring.taskDropped.second", "mood": "pleased", "text": "No more “{task}” hanging over you. Sometimes the shortest way is out." }
     ],
     "welcomeBack": [
-      { "id": "fox-spring.welcomeBack.main", "mood": "pleased", "text": "{days} days away. No, I wasn’t waiting by the cherry tree. Open Now." }
+      { "id": "fox-spring.welcomeBack.main", "mood": "pleased", "text": "{days} days off the trail. Follow the petals back to Now. My little shortcut." },
+      { "id": "fox-spring.welcomeBack.second", "mood": "pleased", "text": "It’s been {days} days. Hello again. I left a shortcut open. Try Now." }
     ],
     "weekRecap": [
-      { "id": "fox-spring.weekRecap.main", "mood": "pleased", "text": "{done} last week. Pick one trick worth repeating. Mine involves the cherry tree." },
-      { "id": "fox-spring.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. One small win will restart the hunt. Then a strawberry tart." }
+      { "id": "fox-spring.weekRecap.main", "mood": "pleased", "text": "You finished {done} last week. Steal one good idea from yourself." },
+      { "id": "fox-spring.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing marked Done last week. Try one small move. No grand comeback." },
+      { "id": "fox-spring.weekRecap.second", "mood": "smug", "text": "Looking back at last week… What could you get away with leaving out?" }
     ]
   }
 }

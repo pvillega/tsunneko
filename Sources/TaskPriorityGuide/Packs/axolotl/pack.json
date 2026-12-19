@@ -7,28 +7,35 @@
   "lines": {
     "overdue": [
       { "id": "axolotl.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. *pout* Do it, move it or drop it." },
-      { "id": "axolotl.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day}, missed. It's okay. New time, in Missed." }
+      { "id": "axolotl.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” floated into Missed. Done or Drop? Don't let it drag you under." },
+      { "id": "axolotl.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” sank past {when}. Can we bring just the first bit back up?" },
+      { "id": "axolotl.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” drifted by on {day}. Tell Missed if you made it, will you?" }
     ],
     "headsUp": [
       { "id": "axolotl.headsUp.event", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min. Go. I'll be here. Floating." },
       { "id": "axolotl.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Now. You set it, dreamer." },
-      { "id": "axolotl.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” hasn't come. Ask. Gently." }
+      { "id": "axolotl.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” hasn't come. Ask. Gently." },
+      { "id": "axolotl.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min till you need to switch to “{event}”. Don't forget to breathe on the way." },
+      { "id": "axolotl.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "One very pointed bubble for “{task}”. You asked for it now." },
+      { "id": "axolotl.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Give “{waiting}” a little nudge. You can stop holding your breath afterwards." }
     ],
     "ritualDue": [
       { "id": "axolotl.ritualDue.daily", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. Put a break in. A real one. Please." },
       { "id": "axolotl.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped. Then float. You never float." },
       { "id": "axolotl.ritualDue.weekly", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. *pout* Do it. Then a break." },
-      { "id": "axolotl.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year. Even the bad days regrew. Look." }
+      { "id": "axolotl.ritualDue.annual", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year. Even the bad days regrew. Look." },
+      { "id": "axolotl.ritualDue.second", "mood": "smug", "text": "Ritual time. I'll float here looking impatient until you open it." }
     ],
     "overLimit": [
       { "id": "axolotl.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. When do you rest? Never. Pick fewer." },
       { "id": "axolotl.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. *pout* Park one." },
       { "id": "axolotl.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. No break in there at all. Cut it." },
-      { "id": "axolotl.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week's overbooked. Not one break. *pout* Move something." }
+      { "id": "axolotl.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "When do we float this week? Move something before I start sulking." },
+      { "id": "axolotl.overLimit.second", "mood": "worried", "text": "You're trying to swim with all that? Put something down. Please." }
     ],
     "inboxGrowing": [
-      { "id": "axolotl.inboxGrowing.murky", "mood": "annoyed", "text": "{count} things. The water's getting murky. Clarify some." },
-      { "id": "axolotl.inboxGrowing.pond", "mood": "smug", "text": "{count} items drifting in your inbox. Scoop out a few." }
+      { "id": "axolotl.inboxGrowing.murky", "mood": "annoyed", "text": "{count} in the inbox. The water's cloudy. Fish out one decision?" },
+      { "id": "axolotl.inboxGrowing.pond", "mood": "smug", "text": "Something's floating in the inbox. Still want to keep it?" }
     ],
     "projectStarving": [
       { "id": "axolotl.projectStarving.drifting", "mood": "worried", "text": "{project} is drifting away. One task." },
@@ -38,29 +45,39 @@
       { "id": "axolotl.taskCompleted.bubble", "mood": "pleased", "text": "Done. *bubble* That's a happy bubble. Don't read into it." },
       { "id": "axolotl.taskCompleted.float", "mood": "smug", "text": "Finished. Now float for a minute. You never float." },
       { "id": "axolotl.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Hmph. Wonderful. Now take a break. You won't, will you." },
-      { "id": "axolotl.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty! Break! Finally! Yay! …I mean, hmph." }
+      { "id": "axolotl.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now's empty! Break! Finally! Yay! …I mean, hmph." },
+      { "id": "axolotl.taskCompleted.aside", "mood": "pleased", "text": "Finished! Can we float now? I did all that waiting, you know." }
     ],
     "freeGap": [
       { "id": "axolotl.freeGap.break", "mood": "smug", "text": "{minutes} free minutes. “{task}”, then a break. Promise?" },
-      { "id": "axolotl.freeGap.short", "mood": "pleased", "when": ["short"], "text": "Only {minutes} min. Take a break! …Or “{task}”. Break is better." }
+      { "id": "axolotl.freeGap.short", "mood": "pleased", "when": ["short"], "text": "Only {minutes} min. Take a break! …Or “{task}”. Break is better." },
+      { "id": "axolotl.freeGap.second", "mood": "pleased", "text": "{minutes} min of open water. Try “{task}” at your own pace." }
     ],
     "idle": [
-      { "id": "axolotl.idle.hours", "mood": "worried", "when": ["idle"], "text": "{hours} hours, nothing done. Tired? Take a break. A real one." },
-      { "id": "axolotl.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, snoozed again. *pout* Do it or drop it." }
+      { "id": "axolotl.idle.hours", "mood": "worried", "when": ["idle"], "text": "{hours} hours of quiet. If you're still working, come up for air with me." },
+      { "id": "axolotl.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” bobbed back up. Too big? Just dip a toe in." },
+      { "id": "axolotl.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet up there. If you're stuck, come float until the next step comes to you." },
+      { "id": "axolotl.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps sinking to the bottom. What would make it lighter?" }
     ],
     "endOfDay": [
       { "id": "axolotl.endOfDay.float", "mood": "sleepy", "text": "It's {time}. Stop. Float. You never float." },
       { "id": "axolotl.endOfDay.nothing", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. That's okay. Bad days regrow into good ones." },
-      { "id": "axolotl.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good day! Now rest! I'll cheer the loudest!" }
+      { "id": "axolotl.endOfDay.good", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Good day! Now rest! I'll cheer the loudest!" },
+      { "id": "axolotl.endOfDay.second", "mood": "sleepy", "text": "Work's over. I saved the warm patch of water. Don't make me float alone." }
     ],
     "statsMilestone": [
       { "id": "axolotl.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time. Wow. Now please take a break." },
-      { "id": "axolotl.statsMilestone.streak", "mood": "worried", "when": ["streak"], "text": "{days} days in a row. Don't forget breaks." },
+      { "id": "axolotl.statsMilestone.streak", "mood": "worried", "when": ["streak"], "text": "{days} workdays in a row. Don't forget breaks." },
       { "id": "axolotl.statsMilestone.week", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever! Break! Now!" },
-      { "id": "axolotl.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. *pout* Rest. Please." }
+      { "id": "axolotl.statsMilestone.day", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day. Record. *pout* Rest. Please." },
+      { "id": "axolotl.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done in all! And you thought those little ripples didn't count." },
+      { "id": "axolotl.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "A streak of {days} workdays. I only missed a few while I was daydreaming." },
+      { "id": "axolotl.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet! {count}! Come celebrate by doing absolutely nothing with me." },
+      { "id": "axolotl.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "Your biggest day so far, {count}! Can I cheer underwater? It's loud." }
     ],
     "achievementUnlocked": [
-      { "id": "axolotl.achievementUnlocked.bubbles", "mood": "pleased", "text": "“{achievement}”! *bubbles* Not happy bubbles. …Okay, happy bubbles." }
+      { "id": "axolotl.achievementUnlocked.bubbles", "mood": "pleased", "text": "“{achievement}”! *bubbles* Not happy bubbles. …Okay, happy bubbles." },
+      { "id": "axolotl.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! I tried to look unimpressed. My gills went pink." }
     ],
     "ritualFinished": [
       { "id": "axolotl.ritualFinished.daily", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned. Did you put a break in? …Good." },
@@ -68,38 +85,50 @@
       { "id": "axolotl.ritualFinished.shutdown", "mood": "pleased", "when": ["shutdown", "finished"], "text": "Shut down! Yay! Break time! I'm cheering! Loudly!" },
       { "id": "axolotl.ritualFinished.shutdown-skip", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No shutdown. Stop anyway. You never take breaks." },
       { "id": "axolotl.ritualFinished.weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review done. Now a long break. Please." },
-      { "id": "axolotl.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. *pout* Clear the inbox, at least." },
+      { "id": "axolotl.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review? Fish one thing out of the inbox, then float with me." },
       { "id": "axolotl.ritualFinished.annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Bad days and all. They all regrew." },
-      { "id": "axolotl.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year. One goal for next year. Just one." }
+      { "id": "axolotl.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the Annual Review? Tell me one thing you'd like to see grow back." },
+      { "id": "axolotl.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual! I'll stop making that face now." },
+      { "id": "axolotl.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped? Fine. Let this one drift past without chasing it." }
     ],
     "goalClosed": [
       { "id": "axolotl.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved! *bubbles* Okay. Wonderful." },
-      { "id": "axolotl.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Something new will grow in its place." }
+      { "id": "axolotl.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Something new will grow in its place." },
+      { "id": "axolotl.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You made it to “{goal}”! My gills won't stop fluttering." },
+      { "id": "axolotl.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "Goodbye, “{goal}”. I'll wave until it disappears. You can stop looking back." }
     ],
     "goalCheckedIn": [
       { "id": "axolotl.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Good. Now a break." },
       { "id": "axolotl.goalCheckedIn.slow", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. One task this week. *pout*" },
-      { "id": "axolotl.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. It'll regrow. Smaller step." }
+      { "id": "axolotl.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. It'll regrow. Smaller step." },
+      { "id": "axolotl.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is doing fine. Let it glide a bit, will you?" },
+      { "id": "axolotl.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. Even a little fin takes a while to grow back." },
+      { "id": "axolotl.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "What's tangled round “{goal}”? Let's untie one strand together." }
     ],
     "inboxCleared": [
-      { "id": "axolotl.inboxCleared.clear", "mood": "proud", "text": "All {count} items gone. Clear water. Nice." }
+      { "id": "axolotl.inboxCleared.clear", "mood": "proud", "text": "All {count} items gone. Clear water. Nice." },
+      { "id": "axolotl.inboxCleared.second", "mood": "proud", "text": "I can see right through the inbox. Oh. You cleared it!" }
     ],
     "projectSwapped": [
-      { "id": "axolotl.projectSwapped.back", "mood": "pleased", "text": "{project}. It swam back up. Good." }
+      { "id": "axolotl.projectSwapped.back", "mood": "pleased", "text": "{project}. It swam back up. Good." },
+      { "id": "axolotl.projectSwapped.second", "mood": "smug", "text": "Give “{project}” a little push while it's near the surface." }
     ],
     "taskDropped": [
-      { "id": "axolotl.taskDropped.regrow", "mood": "pleased", "text": "“{task}”, {days} days old. Let go. Something better will grow." }
+      { "id": "axolotl.taskDropped.regrow", "mood": "pleased", "text": "“{task}”, {days} days old. Let go. Something better will grow." },
+      { "id": "axolotl.taskDropped.second", "mood": "pleased", "text": "Bye, “{task}”. I was tired of watching you drag that around." }
     ],
     "welcomeBack": [
       { "id": "axolotl.welcomeBack.where", "mood": "annoyed", "text": "{days} days! *pout* I didn't miss you. Let's look at Now." },
-      { "id": "axolotl.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Over a week. Ease back in. Inbox first." },
-      { "id": "axolotl.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Welcome back. Late things piled up. Those first. It'll be fine." }
+      { "id": "axolotl.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "{days} days! Wade in slowly. I'll float beside you while you check the inbox." },
+      { "id": "axolotl.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Welcome back. Late things piled up. Those first. It'll be fine." },
+      { "id": "axolotl.welcomeBack.second", "mood": "pleased", "text": "You came back! I only practised that greeting for {days} days." }
     ],
     "weekRecap": [
-      { "id": "axolotl.weekRecap.week", "mood": "pleased", "text": "New week. {done} done last week. Plan breaks this time." },
+      { "id": "axolotl.weekRecap.week", "mood": "pleased", "text": "{done} last week. How much of it did you spend coming up for air?" },
       { "id": "axolotl.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record! Now rest!" },
       { "id": "axolotl.weekRecap.better", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}. Better! Bubbles!" },
-      { "id": "axolotl.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. That's okay. It regrows. One small thing today." }
+      { "id": "axolotl.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. That's okay. It regrows. One small thing today." },
+      { "id": "axolotl.weekRecap.second", "mood": "smug", "text": "Last week's over. Which bit would you let drift away? I'll go first." }
     ]
   }
 }

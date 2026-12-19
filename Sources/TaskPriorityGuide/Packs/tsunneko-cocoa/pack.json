@@ -7,61 +7,80 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-cocoa.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” went cold. Hmph. Warm it up with one small step." },
-      { "id": "tsunneko-cocoa.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” slipped by. Put the cup down. Send a quick apology." }
+      { "id": "tsunneko-cocoa.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is going cold in Missed. Done or Drop? I'll warm your cup." },
+      { "id": "tsunneko-cocoa.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” went cold at {when}. Can you finish one little bit while I reheat it?" },
+      { "id": "tsunneko-cocoa.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Is “{appointment}” still on the slip in Missed? Settle that one while I pour." }
     ],
     "headsUp": [
       { "id": "tsunneko-cocoa.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "Time to get moving for “{event}” in {minutes} min. Lid on that cup, please." },
       { "id": "tsunneko-cocoa.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Order up: “{task}”. Don’t let it cool. A sip will do." },
-      { "id": "tsunneko-cocoa.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” still brewing? Check in before you pour more time into it." }
+      { "id": "tsunneko-cocoa.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” still brewing? Check in before you pour more time into it." },
+      { "id": "tsunneko-cocoa.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Lid on. I won’t have you spilling it in a rush." },
+      { "id": "tsunneko-cocoa.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Order up: “{task}”. You asked for it about now." },
+      { "id": "tsunneko-cocoa.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "One gentle reminder about “{waiting}”. No need to stir all afternoon." }
     ],
     "ritualDue": [
       { "id": "tsunneko-cocoa.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Before the rush, please. Plan today’s first order." },
       { "id": "tsunneko-cocoa.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Last orders are over. Jot down tomorrow’s first job and close up." },
       { "id": "tsunneko-cocoa.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review already! Check the back of the shelf for stale tasks." },
-      { "id": "tsunneko-cocoa.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review! Taste before you tinker. What worked this year?" }
+      { "id": "tsunneko-cocoa.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review! Taste before you tinker. What worked this year?" },
+      { "id": "tsunneko-cocoa.ritualDue.second", "mood": "smug", "text": "Ritual’s ready. Open it while it’s hot." }
     ],
     "overLimit": [
       { "id": "tsunneko-cocoa.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals won’t fit on the tray. Choose {limit} for now." },
       { "id": "tsunneko-cocoa.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects on the boil? Take one off. Your limit’s {limit}." },
       { "id": "tsunneko-cocoa.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} orders today? Kitchen can handle {limit}. Defer the rest." },
-      { "id": "tsunneko-cocoa.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You booked the breaks too? Hmph. Leave time for a proper cup." }
+      { "id": "tsunneko-cocoa.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You booked the breaks too? Hmph. Leave time for a proper cup." },
+      { "id": "tsunneko-cocoa.overLimit.second", "mood": "worried", "text": "That tray’s starting to tilt. Take something off before you spill the lot." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-cocoa.inboxGrowing.pile", "mood": "annoyed", "text": "{count} inbox orders waiting. Start with the one going cold." },
-      { "id": "tsunneko-cocoa.inboxGrowing.age", "mood": "worried", "text": "{days} days on the counter? Check the oldest order before it spoils." }
+      { "id": "tsunneko-cocoa.inboxGrowing.pile", "mood": "annoyed", "text": "{count} waiting in the inbox. Start with the order that's going cold." },
+      { "id": "tsunneko-cocoa.inboxGrowing.age", "mood": "worried", "text": "{days} days on the counter? Check the oldest order before it spoils." },
+      { "id": "tsunneko-cocoa.inboxGrowing.second", "mood": "smug", "text": "Before you take another order, settle one thing in the inbox." }
     ],
     "projectStarving": [
       { "id": "tsunneko-cocoa.projectStarving.turn", "mood": "worried", "text": "“{project}” is going cold. Give it a stir with one quick job." },
-      { "id": "tsunneko-cocoa.projectStarving.absence", "mood": "annoyed", "text": "“{project}” left to steep for {days} days? Take a look now." }
+      { "id": "tsunneko-cocoa.projectStarving.absence", "mood": "annoyed", "text": "“{project}” left to steep for {days} days? Take a look now." },
+      { "id": "tsunneko-cocoa.projectStarving.second", "mood": "worried", "text": "“{project}” is cooling on the counter. Give it a few minutes, please." }
     ],
     "taskCompleted": [
       { "id": "tsunneko-cocoa.taskCompleted.done", "mood": "pleased", "text": "Finally served. Here, I kept yours warm." },
       { "id": "tsunneko-cocoa.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "First cup out. I suppose we’re open now. Nice start." },
       { "id": "tsunneko-cocoa.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} served today. Sit. This round’s on me." },
-      { "id": "tsunneko-cocoa.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s empty. Don’t take more orders. Have your drink." }
+      { "id": "tsunneko-cocoa.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s empty. Don’t take more orders. Have your drink." },
+      { "id": "tsunneko-cocoa.taskCompleted.aside", "mood": "pleased", "text": "Order up. I put extra cream on yours. The spoon slipped." }
     ],
     "freeGap": [
       { "id": "tsunneko-cocoa.freeGap.fits", "mood": "smug", "text": "{minutes} min between orders. “{task}” should fit nicely." },
       { "id": "tsunneko-cocoa.freeGap.short", "mood": "worried", "when": ["short"], "text": "No time for a second pot. Just “{task}” this round." },
-      { "id": "tsunneko-cocoa.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Time to slow brew “{task}”. Get comfortable first." }
+      { "id": "tsunneko-cocoa.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Time to slow brew “{task}”. Get comfortable first." },
+      { "id": "tsunneko-cocoa.freeGap.second", "mood": "pleased", "text": "{minutes} min free. Try “{task}” while I get your cup ready." }
     ],
     "idle": [
-      { "id": "tsunneko-cocoa.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours since a tick? Take a sip. Start with something easy." },
-      { "id": "tsunneko-cocoa.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Reheating “{task}” again? Make a smaller serving." }
+      { "id": "tsunneko-cocoa.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours since a tick? Put the work down for a sip, at least." },
+      { "id": "tsunneko-cocoa.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Reheating “{task}” again? Make a smaller serving." },
+      { "id": "tsunneko-cocoa.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Still busy? Fine. A sip first, or I’m taking the cup back." },
+      { "id": "tsunneko-cocoa.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Warming “{task}” up again? Maybe it’s time to change the order." }
     ],
     "endOfDay": [
       { "id": "tsunneko-cocoa.endOfDay.close", "mood": "sleepy", "text": "{time}. Kitchen’s closed. I did save you something warm." },
       { "id": "tsunneko-cocoa.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing served today? Prep counts too. Leave the dishes." },
-      { "id": "tsunneko-cocoa.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! You’ve earned the last biscuit. Leave me a crumb." }
+      { "id": "tsunneko-cocoa.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today! You’ve earned the last biscuit. Leave me a crumb." },
+      { "id": "tsunneko-cocoa.endOfDay.second", "mood": "sleepy", "text": "Kitchen closed. That’s your chair by the window. The warm one." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-cocoa.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} orders filled. I’m running out of mugs. Proud of you." },
-      { "id": "tsunneko-cocoa.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. A regular now, are we? Your usual’s ready." },
+      { "id": "tsunneko-cocoa.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. A regular now, are we? Your usual’s ready." },
       { "id": "tsunneko-cocoa.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week! {count} served. Sit down before I give you my apron." },
-      { "id": "tsunneko-cocoa.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today? Busiest day yet. I’ll handle closing." }
+      { "id": "tsunneko-cocoa.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today? Busiest day yet. I’ll handle closing." },
+      { "id": "tsunneko-cocoa.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} done altogether. I’ll get down the good cups." },
+      { "id": "tsunneko-cocoa.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays. I know just how you like the cocoa now." },
+      { "id": "tsunneko-cocoa.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record. No, you can’t work through your treat." },
+      { "id": "tsunneko-cocoa.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "A daily best of {count}. I’ve already turned the sign to Closed." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-cocoa.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Hmph. I’ve put it on the fridge." }
+      { "id": "tsunneko-cocoa.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”! Hmph. I’ve put it on the fridge." },
+      { "id": "tsunneko-cocoa.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}” calls for the good cocoa. I keep it out of sight for a reason." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-cocoa.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Menu set. No more specials. Start with the first order." },
@@ -71,36 +90,48 @@
       { "id": "tsunneko-cocoa.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Even the back shelf? I’m impressed." },
       { "id": "tsunneko-cocoa.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No weekly stocktake? Check the oldest inbox item at least." },
       { "id": "tsunneko-cocoa.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "A year reviewed. Fine, I’ll bring out the good chocolate." },
-      { "id": "tsunneko-cocoa.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No annual tasting? Name one recipe worth repeating." }
+      { "id": "tsunneko-cocoa.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No annual tasting? Name one recipe worth repeating." },
+      { "id": "tsunneko-cocoa.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Set the tray down for a minute." },
+      { "id": "tsunneko-cocoa.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual? Keep the one thing you might forget on a slip by your cup." }
     ],
     "goalClosed": [
       { "id": "tsunneko-cocoa.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! That deserves the biggest mug in the house." },
-      { "id": "tsunneko-cocoa.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” off the menu. Good. You can breathe again." }
+      { "id": "tsunneko-cocoa.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "“{goal}” off the menu. Good. You can breathe again." },
+      { "id": "tsunneko-cocoa.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” finished! The little heart in the foam was an accident." },
+      { "id": "tsunneko-cocoa.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You’ve had enough of “{goal}”. Sensible. You can always order something different." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-cocoa.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” brewing nicely. Leave the heat right there." },
       { "id": "tsunneko-cocoa.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” taking ages? Try a smaller batch this week." },
-      { "id": "tsunneko-cocoa.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge? Which ingredient’s missing? Start there." }
+      { "id": "tsunneko-cocoa.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge? Which ingredient’s missing? Start there." },
+      { "id": "tsunneko-cocoa.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is just right. Stop fussing with the recipe." },
+      { "id": "tsunneko-cocoa.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? A spoonful at a time, please." },
+      { "id": "tsunneko-cocoa.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t come together. Which part needs another pair of hands?" }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-cocoa.inboxCleared.empty", "mood": "proud", "text": "Inbox empty. It hit {count}! I owe you a refill." }
+      { "id": "tsunneko-cocoa.inboxCleared.empty", "mood": "proud", "text": "Inbox empty. It hit {count}! I owe you a refill." },
+      { "id": "tsunneko-cocoa.inboxCleared.second", "mood": "proud", "text": "Nothing left in the inbox. I can see the counter again!" }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-cocoa.projectSwapped.swap", "mood": "pleased", "text": "“{project}” up next. Good. Let’s get it warm again." }
+      { "id": "tsunneko-cocoa.projectSwapped.swap", "mood": "pleased", "text": "“{project}” up next. Good. Let’s get it warm again." },
+      { "id": "tsunneko-cocoa.projectSwapped.second", "mood": "smug", "text": "“{project}” comes first. Let’s start with a small serving." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-cocoa.taskDropped.drop", "mood": "smug", "text": "“{task}” sat for {days} days. Glad you finally poured it out." }
+      { "id": "tsunneko-cocoa.taskDropped.drop", "mood": "smug", "text": "“{task}” sat for {days} days. Glad you finally poured it out." },
+      { "id": "tsunneko-cocoa.taskDropped.second", "mood": "pleased", "text": "You let “{task}” go. Here, warm your hands. They’ve been full for {days} days." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-cocoa.welcomeBack.return", "mood": "pleased", "text": "{days} days away? Your mug was gathering dust. Here, take it slow." },
       { "id": "tsunneko-cocoa.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "Been a while. I nearly gave your seat away. Sit. One small order." },
-      { "id": "tsunneko-cocoa.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Orders went cold. Check what’s late before you take any more." }
+      { "id": "tsunneko-cocoa.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Orders went cold. Check what’s late before you take any more." },
+      { "id": "tsunneko-cocoa.welcomeBack.second", "mood": "pleased", "text": "You’re back. I was about to make a cup anyway. Stay for one." }
     ],
     "weekRecap": [
       { "id": "tsunneko-cocoa.weekRecap.recap", "mood": "smug", "text": "{done} served last week. What’s worth putting back on the menu?" },
       { "id": "tsunneko-cocoa.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. A house record. You deserve a slow morning." },
       { "id": "tsunneko-cocoa.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{done} last week, up from {before}. Getting the recipe right, I see." },
-      { "id": "tsunneko-cocoa.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week at the counter. Open with one easy order." }
+      { "id": "tsunneko-cocoa.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week at the counter. Open with one easy order." },
+      { "id": "tsunneko-cocoa.weekRecap.second", "mood": "smug", "text": "What would you leave off last week’s menu if you had another go?" }
     ]
   }
 }

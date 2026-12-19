@@ -7,61 +7,80 @@
   "lines": {
     "overdue": [
       { "id": "tsunneko-purple.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” missed its cue. Spare me the tragedy. Start with one line." },
-      { "id": "tsunneko-purple.overdue.missed", "mood": "worried", "when": ["missed"], "text": "No show for “{appointment}”? Ouch. Ask for an encore on another day." }
+      { "id": "tsunneko-purple.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is still on stage in Missed. Done or Drop? Curtain, please." },
+      { "id": "tsunneko-purple.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” missed its entrance at {when}. Take it from the first line." },
+      { "id": "tsunneko-purple.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Was “{appointment}” a performance or a cancellation? Settle the billing in Missed." }
     ],
     "headsUp": [
       { "id": "tsunneko-purple.headsUp.commitment", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” calls in {minutes} min. Stop rehearsing and take your place." },
       { "id": "tsunneko-purple.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue! “{task}”. One breath and you’re on." },
-      { "id": "tsunneko-purple.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}”? Don’t improvise their part. Send a cue." }
+      { "id": "tsunneko-purple.headsUp.followUp", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}”? Don’t improvise their part. Send a cue." },
+      { "id": "tsunneko-purple.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Find a good place to drop the curtain." },
+      { "id": "tsunneko-purple.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”! That’s your line. I can’t keep prompting from the wings." },
+      { "id": "tsunneko-purple.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” needs a follow-up. A note, darling. Not a monologue." }
     ],
     "ritualDue": [
       { "id": "tsunneko-purple.ritualDue.dailyPlanning", "mood": "smug", "when": ["dailyPlanning"], "text": "No opening act yet? Plan today. Give one task top billing." },
       { "id": "tsunneko-purple.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Curtain call. Mark the scene for tomorrow and get off that stage." },
       { "id": "tsunneko-purple.ritualDue.weeklyReview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Which scenes ran long? Cut one." },
-      { "id": "tsunneko-purple.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Don’t skip the credits. Who helped you this year?" }
+      { "id": "tsunneko-purple.ritualDue.annualReview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Don’t skip the credits. Who helped you this year?" },
+      { "id": "tsunneko-purple.ritualDue.second", "mood": "smug", "text": "Your ritual awaits. Take your place before I start reading the reviews." }
     ],
     "overLimit": [
       { "id": "tsunneko-purple.overLimit.goals", "mood": "annoyed", "when": ["goals"], "text": "{goals} leads in one play? Cast {limit}. The rest can wait." },
       { "id": "tsunneko-purple.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects onstage? Give one an understudy’s seat. Limit: {limit}." },
       { "id": "tsunneko-purple.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} acts in a day? Cut the programme to {limit}." },
-      { "id": "tsunneko-purple.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "No room for an interval? Shorten this week’s bill. You need a break." }
+      { "id": "tsunneko-purple.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "No room for an interval? Shorten this week’s bill. You need a break." },
+      { "id": "tsunneko-purple.overLimit.second", "mood": "worried", "text": "Too many leading roles. Cut one before the whole cast collapses." }
     ],
     "inboxGrowing": [
-      { "id": "tsunneko-purple.inboxGrowing.pile", "mood": "annoyed", "text": "{count} waiting in the wings. Audition one inbox item now." },
-      { "id": "tsunneko-purple.inboxGrowing.age", "mood": "worried", "text": "Waiting {days} days for a part? Give the oldest item a role or cut it." }
+      { "id": "tsunneko-purple.inboxGrowing.pile", "mood": "annoyed", "text": "{count} waiting in the wings. Audition the first inbox item." },
+      { "id": "tsunneko-purple.inboxGrowing.age", "mood": "worried", "text": "Waiting {days} days for a part? Give the oldest item a role or cut it." },
+      { "id": "tsunneko-purple.inboxGrowing.second", "mood": "smug", "text": "That inbox is a crowded audition room. Give one hopeful an answer." }
     ],
     "projectStarving": [
       { "id": "tsunneko-purple.projectStarving.turn", "mood": "worried", "text": "“{project}” hardly gets a line. Give it the next scene." },
-      { "id": "tsunneko-purple.projectStarving.absence", "mood": "annoyed", "text": "“{project}” offstage for {days} days? Bring it back for a cameo." }
+      { "id": "tsunneko-purple.projectStarving.absence", "mood": "annoyed", "text": "“{project}” offstage for {days} days? Bring it back for a cameo." },
+      { "id": "tsunneko-purple.projectStarving.second", "mood": "worried", "text": "“{project}” has been waiting in the wings. Give it a scene of its own." }
     ],
     "taskCompleted": [
       { "id": "tsunneko-purple.taskCompleted.done", "mood": "pleased", "text": "Passable. Ignore the applause. It’s just me." },
       { "id": "tsunneko-purple.taskCompleted.firstOfDay", "mood": "proud", "when": ["firstOfDay"], "text": "Opening number done. You can stop trembling. They loved it." },
       { "id": "tsunneko-purple.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Fine, take a bow. A short one." },
-      { "id": "tsunneko-purple.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s clear. No encore. Go enjoy the interval." }
+      { "id": "tsunneko-purple.taskCompleted.clear", "mood": "smug", "when": ["clear"], "text": "Now’s clear. No encore. Go enjoy the interval." },
+      { "id": "tsunneko-purple.taskCompleted.aside", "mood": "pleased", "text": "A competent finish. Whoever shouted “bravo” should show some restraint. Ahem." }
     ],
     "freeGap": [
       { "id": "tsunneko-purple.freeGap.fits", "mood": "smug", "text": "An empty stage for {minutes} min? Give “{task}” a solo." },
       { "id": "tsunneko-purple.freeGap.short", "mood": "worried", "when": ["short"], "text": "A short scene. “{task}”, then straight to the interval." },
-      { "id": "tsunneko-purple.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Time for a full act. Close the door and give “{task}” the stage." }
+      { "id": "tsunneko-purple.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Time for a full act. Close the door and give “{task}” the stage." },
+      { "id": "tsunneko-purple.freeGap.second", "mood": "pleased", "text": "The curtain stays up for {minutes} min. Give “{task}” a rehearsal while nobody’s looking." }
     ],
     "idle": [
-      { "id": "tsunneko-purple.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A {hours}-hour interval? Clear your throat. Try one line." },
-      { "id": "tsunneko-purple.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another postponement for “{task}”? Rewrite the opening line." }
+      { "id": "tsunneko-purple.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A {hours}-hour interval? Need a prompt? Try just your opening line." },
+      { "id": "tsunneko-purple.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another postponement for “{task}”? Rewrite the opening line." },
+      { "id": "tsunneko-purple.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "A dramatic pause. If it’s deliberate, lovely. If not, try one line." },
+      { "id": "tsunneko-purple.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” postponed yet again. Does the opening need a rewrite?" }
     ],
     "endOfDay": [
       { "id": "tsunneko-purple.endOfDay.close", "mood": "sleepy", "text": "{time}. House lights up. Out you go, star." },
       { "id": "tsunneko-purple.endOfDay.nothingDone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing crossed off? Even rehearsals count. Leave it there." },
-      { "id": "tsunneko-purple.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Take your bow and go home before I start clapping again." }
+      { "id": "tsunneko-purple.endOfDay.goodDay", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Take your bow and go home before I start clapping again." },
+      { "id": "tsunneko-purple.endOfDay.second", "mood": "sleepy", "text": "Curtain down. Even I draw the line at an all-night rehearsal." }
     ],
     "statsMilestone": [
       { "id": "tsunneko-purple.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} finishes. Quite the career. I kept every programme." },
-      { "id": "tsunneko-purple.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} days straight. A decent run. Fine, a splendid one." },
+      { "id": "tsunneko-purple.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. A decent run. Fine, a splendid one." },
       { "id": "tsunneko-purple.statsMilestone.weekRecord", "mood": "proud", "when": ["weekRecord"], "text": "A record week at {count}. Fine. I’m standing to applaud." },
-      { "id": "tsunneko-purple.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Best show yet. No encore necessary." }
+      { "id": "tsunneko-purple.statsMilestone.dayRecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day? Best show yet. No encore necessary." },
+      { "id": "tsunneko-purple.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} performances to date. I’d call that a decent run. A very good one." },
+      { "id": "tsunneko-purple.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. The critics are turning into regulars." },
+      { "id": "tsunneko-purple.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "A new weekly record of {count}. Who started the standing ovation? No idea." },
+      { "id": "tsunneko-purple.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "A standing ovation for {count} today! Your finest day. Take a bow, darling." }
     ],
     "achievementUnlocked": [
-      { "id": "tsunneko-purple.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Keep the speech short. I’m tearing up." }
+      { "id": "tsunneko-purple.achievementUnlocked.badge", "mood": "proud", "text": "“{achievement}”. Keep the speech short. I’m tearing up." },
+      { "id": "tsunneko-purple.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”! I said one curtain call. Oh, go on, take another." }
     ],
     "ritualFinished": [
       { "id": "tsunneko-purple.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Cast list settled. Go give that first scene a chance." },
@@ -71,36 +90,48 @@
       { "id": "tsunneko-purple.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. A good edit. I’d watch the next act." },
       { "id": "tsunneko-purple.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No weekly rehearsal? At least check next week’s cues." },
       { "id": "tsunneko-purple.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "A season in review. What a run. Yes, I’d renew it." },
-      { "id": "tsunneko-purple.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No retrospective? Tell me which scene you’d keep." }
+      { "id": "tsunneko-purple.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No retrospective? Tell me which scene you’d keep." },
+      { "id": "tsunneko-purple.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. A disciplined performance. Colour me surprised." },
+      { "id": "tsunneko-purple.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipping the ritual? Leave a stage direction for your next entrance." }
     ],
     "goalClosed": [
       { "id": "tsunneko-purple.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Whoever’s cheering that loudly should stop. I’ll try." },
-      { "id": "tsunneko-purple.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Cut “{goal}”? A bold edit. The show’s better for it." }
+      { "id": "tsunneko-purple.goalClosed.dropped", "mood": "smug", "when": ["dropped"], "text": "Cut “{goal}”? A bold edit. The show’s better for it." },
+      { "id": "tsunneko-purple.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "“{goal}” brought the house down. Yes, that’s me in the front row." },
+      { "id": "tsunneko-purple.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” cut. The whole piece breathes better without it." }
     ],
     "goalCheckedIn": [
       { "id": "tsunneko-purple.goalCheckedIn.onTrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” right on cue. Keep that rhythm. It works." },
       { "id": "tsunneko-purple.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” dragging a bit. Trim the next scene to one action." },
-      { "id": "tsunneko-purple.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stalled. Stop reading the same line. Ask for a prompt." }
+      { "id": "tsunneko-purple.goalCheckedIn.stuck", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stalled. Stop reading the same line. Ask for a prompt." },
+      { "id": "tsunneko-purple.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on cue. Spare me the improvisation for now." },
+      { "id": "tsunneko-purple.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "“{goal}” is dragging a little. Can we shorten the next scene?" },
+      { "id": "tsunneko-purple.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "A block on “{goal}”? Say the problem out loud. I’ll play the audience." }
     ],
     "inboxCleared": [
-      { "id": "tsunneko-purple.inboxCleared.empty", "mood": "proud", "text": "Inbox empty after {count}. Not a single extra left onstage. Bravo." }
+      { "id": "tsunneko-purple.inboxCleared.empty", "mood": "proud", "text": "Inbox empty after {count}. Not a single extra left onstage. Bravo." },
+      { "id": "tsunneko-purple.inboxCleared.second", "mood": "proud", "text": "An empty stage where the inbox used to be. Exquisite timing." }
     ],
     "projectSwapped": [
-      { "id": "tsunneko-purple.projectSwapped.swap", "mood": "pleased", "text": "“{project}” takes the lead. A casting choice I can get behind." }
+      { "id": "tsunneko-purple.projectSwapped.swap", "mood": "pleased", "text": "“{project}” takes the lead. A casting choice I can get behind." },
+      { "id": "tsunneko-purple.projectSwapped.second", "mood": "smug", "text": "“{project}” takes centre stage. Let’s hear the opening line." }
     ],
     "taskDropped": [
-      { "id": "tsunneko-purple.taskDropped.drop", "mood": "smug", "text": "“{task}” cut after {days} days. About time. Better pacing already." }
+      { "id": "tsunneko-purple.taskDropped.drop", "mood": "smug", "text": "“{task}” cut after {days} days. About time. Better pacing already." },
+      { "id": "tsunneko-purple.taskDropped.second", "mood": "pleased", "text": "You cut “{task}” after {days} days. Ruthless editing. I approve." }
     ],
     "welcomeBack": [
       { "id": "tsunneko-purple.welcomeBack.return", "mood": "pleased", "text": "Back after {days} days? I kept your part open. Start with Now." },
       { "id": "tsunneko-purple.welcomeBack.long", "mood": "worried", "when": ["long"], "text": "A long intermission. I was worried. Ahem. Read today’s cues first." },
-      { "id": "tsunneko-purple.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Missed cues while you were away? Check what’s late. One scene at a time." }
+      { "id": "tsunneko-purple.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Missed cues while you were away? Check what’s late. One scene at a time." },
+      { "id": "tsunneko-purple.welcomeBack.second", "mood": "pleased", "text": "{days} days between acts. I held the audience for you. Ready?" }
     ],
     "weekRecap": [
       { "id": "tsunneko-purple.weekRecap.recap", "mood": "smug", "text": "{done} last week. Reviews are in. I’d see that again." },
       { "id": "tsunneko-purple.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Record run! Take a bow before the next act." },
       { "id": "tsunneko-purple.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "Up from {before} to {done} last week. A stronger second act." },
-      { "id": "tsunneko-purple.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No ticks last week? We’ll call it rehearsal. Try one scene today." }
+      { "id": "tsunneko-purple.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No ticks last week? We’ll call it rehearsal. Try one scene today." },
+      { "id": "tsunneko-purple.weekRecap.second", "mood": "smug", "text": "Looking at last week’s programme, what would you bring back for an encore?" }
     ]
   }
 }

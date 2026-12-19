@@ -6,85 +6,116 @@
   "intensity": "strict",
   "lines": {
     "overdue": [
-      { "id": "penguin-hanukkah.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Even in my dreidel clip I can read a clock. Please reschedule." },
-      { "id": "penguin-hanukkah.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} went unattended. A fresh date, please, clear of the Hanukkah gathering." }
+      { "id": "penguin-hanukkah.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. May I suggest a prompt start?" },
+      { "id": "penguin-hanukkah.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "About “{appointment}” on {day}… Kindly settle the matter. No lecture today." },
+      { "id": "penguin-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped past its deadline at {when}. Shall we salvage what we can?" },
+      { "id": "penguin-hanukkah.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "About “{appointment}” on {day}… Done or Drop? I require no details." }
     ],
     "headsUp": [
-      { "id": "penguin-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Leave the candles to me. Off you go." },
-      { "id": "penguin-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. Must I wave my dreidel clip as well?" },
-      { "id": "penguin-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the Hanukkah gathering." }
+      { "id": "penguin-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} next. {minutes} min to spare. Your things, if you please." },
+      { "id": "penguin-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Psst. “{task}”. Punctual as ever. I mean me." },
+      { "id": "penguin-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” merits a follow-up. Kindly send it before the Hanukkah gathering." },
+      { "id": "penguin-hanukkah.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” gets your attention in {minutes} min. Kindly prepare for a prompt departure." },
+      { "id": "penguin-hanukkah.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” gets a tap on the shoulder. As requested, to the minute." },
+      { "id": "penguin-hanukkah.headsUp.followUp-second", "mood": "smug", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A gentle reminder might be in order." }
     ],
     "ritualDue": [
-      { "id": "penguin-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "The day requires a plan. Please reserve a moment to watch the candles glow." },
+      { "id": "penguin-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "What’s first today? Kindly reserve time for lunch." },
       { "id": "penguin-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Time for shutdown. A note for tomorrow, then a jam doughnut, if you please." },
       { "id": "penguin-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, please. Start with the calendar. Mind the Hanukkah gathering." },
-      { "id": "penguin-hanukkah.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Even the Hanukkah gathering can wait. What deserves another year?" }
+      { "id": "penguin-hanukkah.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Before you plan another year… What would you care to carry forward?" },
+      { "id": "penguin-hanukkah.ritualDue.second", "mood": "smug", "text": "The banner says it’s ritual time. May I have a moment of your time?" }
     ],
     "overLimit": [
-      { "id": "penguin-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} projects exceed your limit of {limit}. Please defer one until after the Hanukkah gathering." },
-      { "id": "penguin-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} permitted. Even my dreidel clip has more room. Trim the list." },
-      { "id": "penguin-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks leave little time for the Hanukkah gathering. Please keep to {limit}." },
-      { "id": "penguin-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week leaves scant room to watch the candles glow. Kindly move a commitment." }
+      { "id": "penguin-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} active {kind} projects? Kindly defer one." },
+      { "id": "penguin-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "That area has {goals} goals. A little discretion, please. Choose." },
+      { "id": "penguin-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "You’ve planned {tasks} tasks. Might we trim that to {limit}?" },
+      { "id": "penguin-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "A bit much for one week. Kindly move one engagement." },
+      { "id": "penguin-hanukkah.overLimit.second", "mood": "worried", "text": "Can you carry all that? I must insist on a lighter load." }
     ],
     "inboxGrowing": [
-      { "id": "penguin-hanukkah.inboxGrowing.main", "mood": "annoyed", "text": "{count} inbox items. I put on my dreidel clip for this? Clarify the oldest, please." }
+      { "id": "penguin-hanukkah.inboxGrowing.main", "mood": "annoyed", "text": "Inbox count: {count}. The oldest merits your attention." },
+      { "id": "penguin-hanukkah.inboxGrowing.second", "mood": "smug", "text": "The inbox wants your attention. Shall we deal with one item promptly?" }
     ],
     "projectStarving": [
-      { "id": "penguin-hanukkah.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we watch the candles glow, please." }
+      { "id": "penguin-hanukkah.projectStarving.main", "mood": "worried", "text": "“{project}” has waited quite long enough. One step before we watch the candles glow, please." },
+      { "id": "penguin-hanukkah.projectStarving.second", "mood": "worried", "text": "“{project}” is getting left out. I propose a short appointment." }
     ],
     "taskCompleted": [
       { "id": "penguin-hanukkah.taskCompleted.main", "mood": "pleased", "text": "Complete. I shall applaud as soon as I put down this platter of latkes." },
-      { "id": "penguin-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I tip my dreidel clip to you. Just this once." },
-      { "id": "penguin-hanukkah.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the window. I shall stand guard." }
+      { "id": "penguin-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! I shall permit myself a small cheer." },
+      { "id": "penguin-hanukkah.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Please retire to the window. I shall stand guard." },
+      { "id": "penguin-hanukkah.taskCompleted.aside", "mood": "pleased", "text": "Finished. You may have the crispest latke. I inspected them personally." }
     ],
     "freeGap": [
-      { "id": "penguin-hanukkah.freeGap.main", "mood": "smug", "text": "{minutes} min available for “{task}”. I shall have a jam doughnut ready afterwards." }
+      { "id": "penguin-hanukkah.freeGap.main", "mood": "smug", "text": "“{task}” fits. {minutes} min free. No need to squeeze in an encore." },
+      { "id": "penguin-hanukkah.freeGap.second", "mood": "pleased", "text": "{minutes} min open for “{task}”. Might I recommend a prompt start?" }
     ],
     "idle": [
       { "id": "penguin-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "An extended intermission. Please start one small task, then we can watch the candles glow." },
-      { "id": "penguin-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has had quite a nap. Decide its fate before we watch the candles glow." }
+      { "id": "penguin-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” is a regular here. Might we divide the task?" },
+      { "id": "penguin-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "I haven’t seen a tick for a while. A brief interval for tea, perhaps?" },
+      { "id": "penguin-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another reprieve for “{task}”. Shall we reconsider the size of the job?" }
     ],
     "endOfDay": [
       { "id": "penguin-hanukkah.endOfDay.main", "mood": "sleepy", "text": "It is {time}. The dreidel clip is coming off. Your working day is over." },
-      { "id": "penguin-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a jam doughnut?" }
+      { "id": "penguin-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No completions today. Rest is still on the schedule. May I offer you a jam doughnut?" },
+      { "id": "penguin-hanukkah.endOfDay.second", "mood": "sleepy", "text": "Time to put the list away. Allow me to show you the candlelight before you retire." }
     ],
     "statsMilestone": [
       { "id": "penguin-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} completed in total. A fine excuse for a jam doughnut." },
-      { "id": "penguin-hanukkah.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. Even at the Hanukkah gathering I shall mention it." },
-      { "id": "penguin-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Weekly record: {count}. Allow me to raise my dreidel clip in salute." },
-      { "id": "penguin-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go watch the candles glow." }
+      { "id": "penguin-hanukkah.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. My compliments. And do rest." },
+      { "id": "penguin-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A record week at {count}. I shall concede the next game in your honour." },
+      { "id": "penguin-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A daily record of {count}. Kindly resist an encore and go watch the candles glow." },
+      { "id": "penguin-hanukkah.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "You’ve finished {count} altogether! Quite a distinguished record." },
+      { "id": "penguin-hanukkah.statsMilestone.streak-second", "mood": "pleased", "when": ["streak"], "text": "You kept it up for {days} workdays. I do admire a regular appointment." },
+      { "id": "penguin-hanukkah.statsMilestone.weekRecord-second", "mood": "proud", "when": ["weekRecord"], "text": "Your best week so far. {count} done! A distinction worthy of a toast." },
+      { "id": "penguin-hanukkah.statsMilestone.dayRecord-second", "mood": "proud", "when": ["dayRecord"], "text": "You beat your best day. {count}! I hope you will permit yourself a pause." }
     ],
     "achievementUnlocked": [
-      { "id": "penguin-hanukkah.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the window. Entirely routine." }
+      { "id": "penguin-hanukkah.achievementUnlocked.main", "mood": "proud", "text": "“{achievement}”. I propose a small reception by the window. Entirely routine." },
+      { "id": "penguin-hanukkah.achievementUnlocked.pride", "mood": "proud", "text": "“{achievement}”. I set aside a gold coin. Purely a matter of protocol." }
     ],
     "ritualFinished": [
-      { "id": "penguin-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Order restored. Shall we watch the candles glow?" },
-      { "id": "penguin-hanukkah.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. Please leave a brief note before the Hanukkah gathering." }
+      { "id": "penguin-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual. Allow me a brief sigh of relief." },
+      { "id": "penguin-hanukkah.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. An exception, then. Do mind the essentials." },
+      { "id": "penguin-hanukkah.ritualFinished.finished-second", "mood": "pleased", "when": ["finished"], "text": "That settles the ritual. My compliments on a tidy finish." },
+      { "id": "penguin-hanukkah.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "A pass on the ritual today. I shall excuse you without further enquiry." }
     ],
     "goalClosed": [
       { "id": "penguin-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I ordered a jam doughnut in anticipation. Discreetly." },
-      { "id": "penguin-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. A sound decision. My dreidel clip is off to you." }
+      { "id": "penguin-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. Kindly resist the urge to give it another spin." },
+      { "id": "penguin-hanukkah.goalClosed.achieved-second", "mood": "proud", "when": ["achieved"], "text": "You pulled it off. “{goal}”! Shall we celebrate by the window? My treat." },
+      { "id": "penguin-hanukkah.goalClosed.dropped-second", "mood": "pleased", "when": ["dropped"], "text": "You’re letting “{goal}” go. I shall see that the time stays yours." }
     ],
     "goalCheckedIn": [
-      { "id": "penguin-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on schedule. No need to rush back from the Hanukkah gathering." },
-      { "id": "penguin-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind. One small step, please. Then a jam doughnut." },
-      { "id": "penguin-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” appears stuck. Name the obstacle. We can confer by the window." }
+      { "id": "penguin-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. Kindly maintain that pace." },
+      { "id": "penguin-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? Kindly allow a little more time." },
+      { "id": "penguin-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t budge. Whose assistance might we request?" },
+      { "id": "penguin-hanukkah.goalCheckedIn.onTrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along on schedule. I find no grounds for interference." },
+      { "id": "penguin-hanukkah.goalCheckedIn.slow-second", "mood": "worried", "when": ["slow"], "text": "Progress on “{goal}” feels slow. May I suggest a more modest next step?" },
+      { "id": "penguin-hanukkah.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "No movement on “{goal}”. Let’s name the difficulty first, shall we?" }
     ],
     "inboxCleared": [
-      { "id": "penguin-hanukkah.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a jam doughnut with my compliments." }
+      { "id": "penguin-hanukkah.inboxCleared.main", "mood": "smug", "text": "An empty inbox. Please accept a jam doughnut with my compliments." },
+      { "id": "penguin-hanukkah.inboxCleared.second", "mood": "proud", "text": "Not a single thing in the inbox. A sight fit for framing." }
     ],
     "projectSwapped": [
-      { "id": "penguin-hanukkah.projectSwapped.main", "mood": "pleased", "text": "“{project}” takes precedence. One action before the Hanukkah gathering, if you please." }
+      { "id": "penguin-hanukkah.projectSwapped.main", "mood": "pleased", "text": "“{project}” gets priority. Your first action, if you please." },
+      { "id": "penguin-hanukkah.projectSwapped.second", "mood": "smug", "text": "Back to business with “{project}”. Which task shall have the honour?" }
     ],
     "taskDropped": [
-      { "id": "penguin-hanukkah.taskDropped.main", "mood": "smug", "text": "“{task}” dismissed after {days} days. I approve. There is room for the Hanukkah gathering." }
+      { "id": "penguin-hanukkah.taskDropped.main", "mood": "smug", "text": "“{task}” dropped after {days} days. I approve. Kindly keep the time free." },
+      { "id": "penguin-hanukkah.taskDropped.second", "mood": "pleased", "text": "No more “{task}” hanging over you. A most welcome departure." }
     ],
     "welcomeBack": [
-      { "id": "penguin-hanukkah.welcomeBack.main", "mood": "pleased", "text": "Welcome back after {days} days. I kept your seat by the window. Start with Now." }
+      { "id": "penguin-hanukkah.welcomeBack.main", "mood": "pleased", "text": "Welcome back. The seat nearest the candles is reserved. For you, naturally." },
+      { "id": "penguin-hanukkah.welcomeBack.second", "mood": "pleased", "text": "You’re here again! Please allow me to suggest a gentle start." }
     ],
     "weekRecap": [
-      { "id": "penguin-hanukkah.weekRecap.main", "mood": "pleased", "text": "Last week’s tally: {done}. Kindly leave room for the Hanukkah gathering this week." },
-      { "id": "penguin-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a jam doughnut." }
+      { "id": "penguin-hanukkah.weekRecap.main", "mood": "pleased", "text": "Last week’s count was {done}. Do leave room for leisure this week." },
+      { "id": "penguin-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Let us begin with a modest task. I shall fetch a jam doughnut." },
+      { "id": "penguin-hanukkah.weekRecap.second", "mood": "smug", "text": "One question about last week. What would you prefer to leave behind?" }
     ]
   }
 }

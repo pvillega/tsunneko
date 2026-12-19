@@ -118,12 +118,12 @@ final class AppModel {
 
   /// Re-estimates travel for upcoming events with a location; runs after each sync.
   func refreshTravel() {
-    guard let eventKit = bridge as? EventKitBridge else { return }
-    let events = eventKit.ekEvents(in: DateInterval(start: Date(), duration: 6 * 3600))
-    nonisolated(unsafe) let unsafeEvents = events
+    let destinations = bridge.travelDestinations(
+      in: DateInterval(start: Date(), duration: 6 * 3600))
+    guard !destinations.isEmpty else { return }
     let travel = travel
     Task {
-      if await travel.refresh(unsafeEvents) { self.changed() }
+      if await travel.refresh(destinations) { self.changed() }
     }
   }
 
