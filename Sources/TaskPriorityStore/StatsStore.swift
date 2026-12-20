@@ -9,7 +9,7 @@ public struct StatsConfig: Sendable {
   public var timeZone: TimeZone
 
   /// Bump when a metric's computation changes, so the cache rebuilds on the next read.
-  public static let version = 3
+  public static let version = 4
 
   public init(calendar: StatsCalendar, timeZone: TimeZone) {
     self.calendar = calendar
@@ -450,9 +450,19 @@ extension Store {
         result[.feedback] = max(config.day(since), first)
       }
     }
+    // A completed task's current schedule cannot tell us its old appointment date.
+    if let row = try Row.fetchOne(
+      db,
+      sql: """
+        SELECT at, utcOffset FROM history WHERE appointmentOnDay IS NOT NULL ORDER BY at LIMIT 1
+        """)
+    {
+      result[.appointmentOutcomes] = config.day(row["at"], offset: row["utcOffset"])
+    }
     for (source, metric) in [
       (StatMetric.Source.samples, StatMetric.inboxSample),
       (.calendar, StatMetric.commitmentsSample),
+      (.calendarDetails, StatMetric.travelSample),
     ] {
       if let text = try String.fetchOne(
         db, sql: "SELECT MIN(day) FROM statSample WHERE metric = ?", arguments: [metric]),
@@ -517,7 +527,8 @@ extension Store {
       db,
       sql: """
         SELECT h.id, h.taskId, h.projectId, h.areaId, h.goalId, h.kind, h.at, h.utcOffset,
-          h.detail, h.estimateUnknown, h.estimateLikely, h.estimateWidth, h.feedback, t.createdAt AS taskCreatedAt
+          h.detail, h.estimateUnknown, h.estimateLikely, h.estimateWidth, h.feedback, h.appointmentOnDay,
+          t.createdAt AS taskCreatedAt
         FROM history h LEFT JOIN task t ON t.id = h.taskId
         WHERE h.at >= ? AND h.at < ?
         """, arguments: [from, to])
@@ -556,7 +567,8 @@ extension Store {
           taskCreatedAt: kind == .done || kind == .clarified ? row["taskCreatedAt"] : nil,
           estimateLikely: row["estimateLikely"], estimateWidth: row["estimateWidth"],
           estimateUnknown: (row["estimateUnknown"] as Bool?) ?? false,
-          feedback: (row["feedback"] as String?).flatMap(EstimateFeedback.init(rawValue:))))
+          feedback: (row["feedback"] as String?).flatMap(EstimateFeedback.init(rawValue:)),
+          appointmentOnDay: row["appointmentOnDay"]))
     }
     // Before v7 a ritual moved to another time could get a second expiry for a day already
     // settled; a day with a done or skip, or an earlier expiry, keeps only that.
@@ -631,7 +643,7 @@ extension Store {
       let day = config.day(row["day"])
       if range.contains(day) { daysOff[day] = (row["isHalf"] as Bool) ? 0.5 : 1 }
     }
-    let samples = try Row.fetchAll(
+    var samples = try Row.fetchAll(
       db, sql: "SELECT day, metric, value FROM statSample WHERE day >= ? AND day <= ?",
       arguments: [range.lowerBound.iso, range.upperBound.iso]
     ).compactMap { row in
@@ -639,6 +651,7 @@ extension Store {
         StatSample(day: $0, metric: row["metric"], value: row["value"])
       }
     }
+    try calendarOutcomes(db, range: range, samples: &samples, daysOff: &daysOff)
     return StatsInput(
       events: events, samples: samples, daysOff: daysOff, dataStart: try dataStart(db, config))
   }
@@ -737,6 +750,11 @@ extension Store {
 
       try Self.sample(
         db, day: config.day(now), metric: StatMetric.inboxSample, Double(inboxCount), at: now)
+      let off = context.events.contains {
+        context.isDayOff($0) && context.marks[$0.key] != .skipped && $0.start <= now && now < $0.end
+      }
+      try Self.sample(
+        db, day: config.day(now), metric: "calendar.timeOffToday", off ? 1 : 0, at: now)
     }
   }
 
@@ -809,24 +827,12 @@ extension Store {
     }
   }
 
-  /// The calendar's load on a day that has ended: commitments and their minutes.
-  public func recordCalendarDay(_ day: LocalDay, commitments: Int, minutes: Int, at now: Date)
-    throws
-  {
-    try writer.write { db in
-      try Self.sample(
-        db, day: day, metric: StatMetric.commitmentsSample, Double(commitments), at: now)
-      try Self.sample(
-        db, day: day, metric: StatMetric.commitmentMinutesSample, Double(minutes), at: now)
-    }
-  }
-
-  /// The last day whose calendar load is recorded.
+  /// Resume at the first day without details, including on upgrade from totals only.
   public func calendarSampledThrough() throws -> LocalDay? {
     try writer.read { db in
       try String.fetchOne(
         db, sql: "SELECT MAX(day) FROM statSample WHERE metric = ?",
-        arguments: [StatMetric.commitmentsSample]
+        arguments: [StatMetric.travelSample]
       ).flatMap(LocalDay.init(iso:))
     }
   }

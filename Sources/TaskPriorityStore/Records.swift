@@ -290,6 +290,7 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
   public var estimateLikely: Int?
   public var estimateWidth: Int?
   public var feedback: EstimateFeedback?
+  public var appointmentOnDay: Bool?
   public var detail: String?
   /// Seconds from UTC where it happened, so the event stays on its local day after travel.
   public var utcOffset: Int?
@@ -321,6 +322,8 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
     estimateLikely = task.estimateLikely
     if let min = task.estimateMin, let max = task.estimateMax { estimateWidth = max - min }
     self.feedback = feedback
+    appointmentOnDay = task.timedKind == .appointment
+      && task.time.map { Calendar.current.isDate($0, inSameDayAs: at) } == true
   }
 
   /// Inserts the row, first filling in the area and goal from the task and project as they are now.

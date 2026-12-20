@@ -325,7 +325,7 @@ extension HelpTopic {
         "**Goals**: **Goals achieved**, **Goals dropped** and the **Check-ins** answered On track, Slow and Stuck.",
         "**Rituals**: for each ritual, the times you did it, **Skipped** and **Expired** (the banner ran out with nothing done). Each ritual has at most one outcome a day.",
         "**Estimates**: **Estimate coverage** (the share of tasks done that had an estimate), **Done without an estimate**, **Done in Reminders, estimate unknown** (completed in Reminders before Tsunneko kept estimates with each Done) and **Average estimate range** (maximum minus minimum). With the estimate question on, or when a period has answers, the answers follow for each task size, as shares of Shorter, About right and Longer; periods before answers were recorded show “No data”.",
-        "**Calendar**: **Commitments** starting in the period, **Time in commitments** in hours, **Days off**, **Events marked done** and **Events skipped**.",
+        "**Calendar**: after each day ends, Tsunneko counts **Commitments** that started that day, **Time in commitments** in hours, known **Travel time** in minutes (including available Maps estimates) and **Events left unmarked**. **Events marked done** and **Events skipped** reflect your latest marks. **Days off** counts a half holiday as half a day. Calendar time off counts as a full day, even if you also marked a holiday. **Appointments done on the scheduled day** counts tasks you finished on their appointment date.",
         "“No data” means nothing was recorded, which is not the same as 0: for example days the Mac was off, or measures added after that period.",
       ]),
       .text(

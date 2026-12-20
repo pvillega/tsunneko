@@ -68,10 +68,9 @@ extension AppModel {
     while day < today && day < first.adding(days: 60) {
       let interval = DateInterval(
         start: day.start(in: calendar), end: day.adding(days: 1).start(in: calendar))
-      let load = context.calendarLoad(bridge.events(in: interval), on: day)
+      let load = context.calendarLoad(travel.apply(to: bridge.events(in: interval)), on: day)
       do {
-        try store.recordCalendarDay(
-          day, commitments: load.commitments, minutes: load.minutes, at: now)
+        try store.recordCalendarDay(day, load: load, at: now)
       } catch {
         return
       }

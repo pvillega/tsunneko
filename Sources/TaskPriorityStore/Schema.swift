@@ -274,6 +274,28 @@ enum Schema {
             AND estimateLikely IS NULL
           """)
     }
+    migrator.registerMigration("v10: calendar outcomes") { db in
+      try db.alter(table: "history") { $0.add(column: "appointmentOnDay", .boolean) }
+      try db.execute(
+        sql: """
+          CREATE TABLE statOccurrence (
+            day TEXT NOT NULL, seriesID TEXT NOT NULL, occurrenceDate DATETIME NOT NULL,
+            timeOff BOOLEAN NOT NULL, PRIMARY KEY (day, seriesID, occurrenceDate)
+          );
+          CREATE INDEX statOccurrenceKey ON statOccurrence(seriesID, occurrenceDate);
+          """)
+      // A moved occurrence or a multi-day absence can affect days beyond the original date.
+      for verb in ["INSERT", "UPDATE", "DELETE"] {
+        let row = verb == "DELETE" ? "OLD" : "NEW"
+        try db.execute(
+          sql: """
+            CREATE TRIGGER statOccurrence_\(verb) AFTER \(verb) ON occurrenceMark BEGIN
+              INSERT INTO statDirty (day) SELECT day FROM statOccurrence
+              WHERE seriesID = \(row).seriesID AND occurrenceDate = \(row).occurrenceDate;
+            END
+            """)
+      }
+    }
     return migrator
   }
 

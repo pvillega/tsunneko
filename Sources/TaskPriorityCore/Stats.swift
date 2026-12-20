@@ -236,12 +236,14 @@ public struct StatEvent: Hashable, Sendable {
   /// Reminders can report zero minutes even when the task had an estimate.
   public var estimateUnknown: Bool
   public var feedback: EstimateFeedback?
+  /// Nil for completions recorded before appointment outcomes were saved.
+  public var appointmentOnDay: Bool?
 
   public init(
     _ kind: Kind, day: LocalDay, at: Date, taskID: UUID? = nil, projectID: UUID? = nil,
     areaID: UUID? = nil, goalID: UUID? = nil, tag: String? = nil, taskCreatedAt: Date? = nil,
     estimateLikely: Int? = nil, estimateWidth: Int? = nil, estimateUnknown: Bool = false,
-    feedback: EstimateFeedback? = nil
+    feedback: EstimateFeedback? = nil, appointmentOnDay: Bool? = nil
   ) {
     self.kind = kind
     self.day = day
@@ -256,6 +258,7 @@ public struct StatEvent: Hashable, Sendable {
     self.estimateWidth = estimateWidth
     self.estimateUnknown = estimateUnknown
     self.feedback = feedback
+    self.appointmentOnDay = appointmentOnDay
   }
 }
 
@@ -310,6 +313,8 @@ public struct StatMetric: Hashable, Sendable {
     case samples
     /// Calendar days sampled once they ended.
     case calendar
+    case calendarDetails
+    case appointmentOutcomes
     /// Estimate answers, recorded only since the estimate question shipped.
     case feedback
   }
@@ -331,6 +336,7 @@ public struct StatMetric: Hashable, Sendable {
       StatMetric("tasks.clarified", .count, .newEvents),
       StatMetric("deadlines.missed", .count, .newEvents),
       StatMetric("appointments.missed", .count, .newEvents),
+      StatMetric("appointments.doneOnDay", .count, .appointmentOutcomes),
       StatMetric("time.toDone.median", .days),
       StatMetric("time.inInbox.median", .days, .newEvents),
       StatMetric("inbox.size.end", .count, .samples),
@@ -356,6 +362,8 @@ public struct StatMetric: Hashable, Sendable {
     metrics += [
       StatMetric("calendar.commitments", .count, .calendar),
       StatMetric("calendar.commitmentMinutes", .minutes, .calendar),
+      StatMetric(travelSample, .minutes, .calendarDetails),
+      StatMetric("calendar.unmarked", .count, .calendarDetails),
       StatMetric("calendar.daysOff", .days),
       StatMetric("calendar.marked.done"), StatMetric("calendar.marked.skipped"),
       StatMetric("estimates.missing"), StatMetric("estimates.coverage", .percent),
@@ -377,6 +385,7 @@ public struct StatMetric: Hashable, Sendable {
   /// The calendar sample metrics, kept per day by the app.
   public static let commitmentsSample = "calendar.commitments"
   public static let commitmentMinutesSample = "calendar.commitmentMinutes"
+  public static let travelSample = "calendar.travelMinutes"
   public static let inboxSample = "inbox.size"
 }
 
@@ -478,6 +487,7 @@ public enum StatsEngine {
     add("tasks.clarified", count(.clarified))
     add("deadlines.missed", count(.deadlineMissed))
     add("appointments.missed", count(.appointmentMissed))
+    add("appointments.doneOnDay", Double(done.filter { $0.appointmentOnDay == true }.count))
     add("time.toDone.median", median(days: done))
     add("time.inInbox.median", median(days: events.filter { $0.kind == .clarified }))
 
@@ -520,7 +530,10 @@ public enum StatsEngine {
     }
 
     let samples = input.samples(in: range)
-    for id in [StatMetric.commitmentsSample, StatMetric.commitmentMinutesSample] {
+    for id in [
+      StatMetric.commitmentsSample, StatMetric.commitmentMinutesSample,
+      StatMetric.travelSample, "calendar.unmarked",
+    ] {
       let days = samples.filter { $0.metric == id }
       add(id, days.isEmpty ? nil : days.map(\.value).reduce(0, +))
     }
@@ -566,28 +579,5 @@ public enum StatsEngine {
     let mid = days.count / 2
     let value = days.count % 2 == 1 ? days[mid] : (days[mid - 1] + days[mid]) / 2
     return (value * 10).rounded() / 10
-  }
-}
-
-extension EngineContext {
-  /// A day's calendar load for stats: commitments that start that day, and the minutes of every
-  /// commitment that overlaps it, so one running past midnight counts once but its time falls on
-  /// both days. It uses the Now view's rule for what a commitment is, but counts occurrences
-  /// already marked done or skipped, which Now hides.
-  public func calendarLoad(_ events: [CalendarEvent], on day: LocalDay) -> (
-    commitments: Int, minutes: Int
-  ) {
-    var context = self
-    context.marks = [:]
-    let start = day.start(in: calendar)
-    let end = day.adding(days: 1).start(in: calendar)
-    let overlapping = events.filter {
-      context.isCommitment($0) && $0.start < end && $0.end > start
-    }
-    let starting = overlapping.filter { $0.start >= start }.count
-    let minutes = overlapping.map {
-      Int(min($0.end, end).timeIntervalSince(max($0.start, start)) / 60)
-    }.reduce(0, +)
-    return (starting, minutes)
   }
 }

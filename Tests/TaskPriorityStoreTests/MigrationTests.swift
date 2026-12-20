@@ -12,6 +12,7 @@ import Testing
   static let shipped = [
     "v1", "v2: possible duplicates", "v3: reminder due dates", "v4: app lists", "v5: goals",
     "v6: stats", "v7: stats fixes", "v8: estimate feedback", "v9: unknown estimates by row",
+    "v10: calendar outcomes",
   ]
 
   let area = UUID()
@@ -84,6 +85,11 @@ import Testing
         INSERT INTO ritualLog (id, kind, trigger, outcome, at)
         VALUES (?, 'dailyPlanning', ?, 'done', ?)
         """, arguments: [UUID(), created, finished])
+    if try db.tableExists("statOccurrence") {
+      try db.execute(
+        sql: "INSERT INTO statOccurrence VALUES ('2026-11-03', 'S1', ?, 0)",
+        arguments: [finished])
+    }
     if try db.tableExists("mission") {
       try db.execute(
         sql: "INSERT INTO mission (id, name, areaId, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?)",
@@ -143,6 +149,11 @@ import Testing
       #expect(try ProjectRecord.fetchAll(db).map(\.name) == ["Alpha"])
       #expect(try TaskRecord.fetchCount(db) == 2)
       #expect(try OccurrenceMarkRecord.fetchCount(db) == 1)
+      #expect(
+        try Int.fetchOne(
+          db,
+          sql: "SELECT COUNT(*) FROM statOccurrence WHERE seriesID = 'S1' AND occurrenceDate = ?",
+          arguments: [finished]) == (ran("v10: calendar outcomes") ? 0 : 1))
       #expect(try EventClassificationRecord.fetchOne(db)?.classification == .timeOff)
       #expect(try HolidayRecord.fetchOne(db)?.isHalf == true)
       #expect(try RitualLogRecord.fetchOne(db)?.kind == .dailyPlanning)

@@ -325,9 +325,12 @@ struct StatsTable: View {
       section("Calendar")
       row("Commitments", count("calendar.commitments"))
       row("Time in commitments", hours("calendar.commitmentMinutes"))
+      row("Travel time", minutes("calendar.travelMinutes"))
       row("Days off", count("calendar.daysOff"))
+      row("Appointments done on the scheduled day", count("appointments.doneOnDay"))
       row("Events marked done", count("calendar.marked.done"))
       row("Events skipped", count("calendar.marked.skipped"))
+      row("Events left unmarked", count("calendar.unmarked"))
     }
     .padding(.horizontal, 14).padding(.bottom, 6)
     .group()

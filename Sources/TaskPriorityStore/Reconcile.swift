@@ -127,7 +127,7 @@ extension Store {
         let copy = copies.remove(at: index)
         result.history.append(
           HistoryRecord(
-            done: next, at: copy.completionDate ?? now,
+            done: task, at: copy.completionDate ?? now,
             detail: "completed in Reminders"))
       }
       // The list's role applies only when the reminder arrives in a list, so a project or status
