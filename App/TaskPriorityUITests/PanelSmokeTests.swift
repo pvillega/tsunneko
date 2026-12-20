@@ -1,3 +1,5 @@
+import TaskPriorityCore
+import TaskPriorityIPC
 import XCTest
 
 /// Smoke tests for the menu-bar panel, on the fake data set at a fixed time.
@@ -37,6 +39,32 @@ final class PanelSmokeTests: XCTestCase {
     item.click()
     XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 5))
     return app
+  }
+
+  /// MCP calls run at `now` too, so the stats tool counts through the frozen day.
+  @MainActor func testMCPUsesTheFixedTime() throws {
+    // The test runner is sandboxed, so the socket goes in its own temporary folder, under a
+    // two-letter name: a Unix socket path must be under 104 bytes, and this one is 90 plus the
+    // user name.
+    let folder = NSTemporaryDirectory() + UUID().uuidString.prefix(2)
+    let app = Self.launch(["TP_DATA_DIR": folder])
+    XCTAssertTrue(app.statusItems.firstMatch.waitForExistence(timeout: 10))
+    let client = IPCClient(path: folder + "/" + IPCSocket.fileName, timeoutSeconds: 10)
+    var response: IPCResponse?
+    for _ in 0..<20 {
+      do {
+        response = try client.send(.stats(StatsRequest(period: .week)))
+        break
+      } catch IPCError.pathTooLong(let path) {
+        return XCTFail("The socket path is too long for a Unix socket: \(path)")
+      } catch {
+        Thread.sleep(forTimeInterval: 0.5)
+      }
+    }
+    guard case .stats(let stats) = try XCTUnwrap(response) else {
+      return XCTFail("stats failed: \(String(describing: response))")
+    }
+    XCTAssertEqual(stats.countedThrough, "2026-12-09")
   }
 
   /// The panel shows the state for `now`, not for the wall clock.

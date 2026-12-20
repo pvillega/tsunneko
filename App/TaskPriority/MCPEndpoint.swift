@@ -18,6 +18,7 @@ enum MCPEndpoint {
           model.syncNow()
         }
       },
+      clock: { AppClock.now },
       statsConfig: { AppModel.statsConfig(AppSettings.load()) },
       streaks: { now in try model.uncachedStreaks(at: now) })
     let server = IPCServer(
