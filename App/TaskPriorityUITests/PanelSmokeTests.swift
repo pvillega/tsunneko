@@ -13,17 +13,25 @@ final class PanelSmokeTests: XCTestCase {
     continueAfterFailure = false
   }
 
-  /// Launches the app on fresh fake data at `now` and opens the menu-bar panel, which XCUITest
-  /// sees as a dialog.
-  @MainActor func openPanel() -> XCUIApplication {
+  /// Launches the app on fresh fake data at `now`, with `environment` added to its launch
+  /// environment, such as the switches in `LaunchOptions`.
+  @MainActor static func launch(_ environment: [String: String] = [:]) -> XCUIApplication {
     let app = XCUIApplication()
     app.launchEnvironment["TP_FAKE_DATA"] = "1"
     app.launchEnvironment["TP_DATA_DIR"] =
       NSTemporaryDirectory() + "tp-uitest-\(UUID().uuidString)"
     app.launchEnvironment["TP_NOW"] = Self.now
     app.launchEnvironment["TZ"] = "Europe/Madrid"
+    app.launchEnvironment.merge(environment) { $1 }
     app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     app.launch()
+    return app
+  }
+
+  /// Launches the app on fresh fake data at `now` and opens the menu-bar panel, which XCUITest
+  /// sees as a dialog.
+  @MainActor func openPanel(_ environment: [String: String] = [:]) -> XCUIApplication {
+    let app = Self.launch(environment)
     let item = app.statusItems.firstMatch
     XCTAssertTrue(item.waitForExistence(timeout: 10))
     item.click()
@@ -60,5 +68,50 @@ final class PanelSmokeTests: XCTestCase {
     XCTAssertTrue(inbox.waitForExistence(timeout: 5))
     inbox.click()
     XCTAssertTrue(app.staticTexts["Buy stamps"].waitForExistence(timeout: 5))
+  }
+
+  /// `TP_APPEARANCE` sets the panel's appearance, whatever the system's: the dark panel is much
+  /// darker than the light one.
+  @MainActor func testAppearanceSwitchSetsThePanelAppearance() {
+    var brightness: [String: Double] = [:]
+    for appearance in ["light", "dark"] {
+      let app = openPanel(["TP_APPEARANCE": appearance])
+      let shot = app.dialogs.firstMatch.screenshot()
+      let attachment = XCTAttachment(screenshot: shot)
+      attachment.name = "Panel, \(appearance)"
+      attachment.lifetime = .keepAlways
+      add(attachment)
+      brightness[appearance] = Self.meanBrightness(of: shot.image)
+      app.terminate()
+    }
+    let light = brightness["light"]!
+    let dark = brightness["dark"]!
+    // On a satellite the glass, tinted by the wallpaper, measured 0.72 light and 0.48 dark;
+    // without the switch both launches look the same.
+    XCTAssertGreaterThan(light - dark, 0.15, "light \(light), dark \(dark)")
+  }
+
+  /// `TP_PANE` picks the pane the panel opens on.
+  @MainActor func testPaneSwitchPicksThePane() {
+    let app = openPanel(["TP_PANE": "today"])
+    // The segmented control's selected button has the value 1.
+    let panes = app.dialogs.firstMatch.radioButtons
+    XCTAssertEqual(panes["Today"].value as? Int, 1)
+    XCTAssertEqual(panes["Now"].value as? Int, 0)
+  }
+
+  /// The mean of an image's red, green and blue values, from 0 (black) to 1 (white).
+  static func meanBrightness(of image: NSImage) -> Double {
+    let side = 32
+    var pixels = [UInt8](repeating: 0, count: side * side * 4)
+    let context = CGContext(
+      data: &pixels, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
+      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    context.interpolationQuality = .medium
+    let cgImage = image.cgImage(forProposedRect: nil, context: nil, hints: nil)!
+    context.draw(cgImage, in: CGRect(x: 0, y: 0, width: side, height: side))
+    var total = 0
+    for index in pixels.indices where index % 4 != 3 { total += Int(pixels[index]) }
+    return Double(total) / Double(side * side * 3 * 255)
   }
 }

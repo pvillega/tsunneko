@@ -7,22 +7,39 @@ import TaskPriorityStore
 
 struct SettingsView: View {
   @Bindable var model: AppModel
+  @State private var tab: SettingsTab
+
+  init(model: AppModel, tab: SettingsTab = .general) {
+    _model = Bindable(model)
+    _tab = State(initialValue: tab)
+  }
 
   var body: some View {
-    TabView {
+    TabView(selection: $tab) {
       GeneralSettings(model: model).tabItem { Label("General", systemImage: "gearshape") }
+        .tag(SettingsTab.general)
       AreasSettings(model: model).tabItem { Label("Areas & projects", systemImage: "square.stack") }
+        .tag(SettingsTab.areas)
       ListsSettings(model: model).tabItem { Label("Lists", systemImage: "list.bullet") }
+        .tag(SettingsTab.lists)
       LimitsSettings(model: model).tabItem { Label("Limits", systemImage: "gauge") }
+        .tag(SettingsTab.limits)
       GuideSettingsTab(model: model).tabItem { Label("Guide", systemImage: "cat") }
+        .tag(SettingsTab.guide)
       SnapshotSettings(model: model).tabItem {
         Label("Snapshots", systemImage: "clock.arrow.circlepath")
       }
+      .tag(SettingsTab.snapshots)
       DataSettings(model: model).tabItem { Label("Data", systemImage: "externaldrive") }
+        .tag(SettingsTab.data)
     }
     // Wide enough for the list-role editor, which it shares with onboarding.
     .frame(width: 760, height: 560)
   }
+}
+
+enum SettingsTab: CaseIterable {
+  case general, areas, lists, limits, guide, snapshots, data
 }
 
 private func minuteBinding(_ binding: Binding<Int>) -> Binding<Date> {

@@ -22,7 +22,10 @@ struct OnboardingView: View {
   }
 
   @Bindable var model: AppModel
-  @State private var step = Step.areas
+  /// The step to open at, skipping the overview, such as `TP_OPEN=onboarding:apply`
+  /// (`LaunchOptions`) asks for; nil starts as usual.
+  let start: Step?
+  @State private var step: Step
   @State private var choices: [String: AppModel.ListChoice] = [:]
   @State private var asNext = true
   @State private var preview: [AppModel.ListPreview] = []
@@ -35,6 +38,12 @@ struct OnboardingView: View {
   @State private var editingGoal: Goal?
   /// Set when the wizard opens after setup was done once: show the section chooser.
   @State private var showsOverview = false
+
+  init(model: AppModel, start: Step? = nil) {
+    _model = Bindable(model)
+    self.start = start
+    _step = State(initialValue: start ?? .areas)
+  }
 
   var activeGoals: [Goal] { model.goals.map(\.goal).filter { $0.status == .active } }
 
@@ -97,9 +106,10 @@ struct OnboardingView: View {
     }
     .onAppear {
       // Decided before the default areas are seeded: seeding is not finishing setup.
-      showsOverview = !model.needsOnboarding
+      showsOverview = !model.needsOnboarding && start == nil
       model.seedDefaultAreas()
       choices = model.savedListChoices
+      if step == .apply { Task { preview = await model.preview(choices, asNext: asNext) } }
     }
     .frame(minWidth: 760, minHeight: 560, alignment: .topLeading)
     .windowPage()

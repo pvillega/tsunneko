@@ -7,22 +7,29 @@ struct TaskPriorityApp: App {
   @State private var model = AppModel()
   @State private var helpTopic: HelpTopic.ID? = .tutorial
 
+  init() {
+    if let name = LaunchOptions.appearance {
+      NSApplication.shared.appearance = NSAppearance(named: name)
+    }
+  }
+
   var body: some Scene {
     MenuBarExtra {
       MenuContent(model: model, helpTopic: $helpTopic)
     } label: {
       MenuBarLabel(model: model)
+        .modifier(LaunchWindowOpener(model: model, helpTopic: $helpTopic))
     }
     .menuBarExtraStyle(.window)
     Settings {
-      SettingsView(model: model)
+      SettingsView(model: model, tab: LaunchOptions.settingsTab ?? .general)
     }
     Window("Ritual", id: "ritual") {
       RitualWindow(model: model)
     }
     .windowResizability(.contentSize)
     Window("Set up Tsunneko", id: "onboarding") {
-      OnboardingView(model: model)
+      OnboardingView(model: model, start: LaunchOptions.onboardingStep)
     }
     .windowResizability(.contentSize)
     Window("Tsunneko", id: "main") {
@@ -44,7 +51,7 @@ enum Pane: String, CaseIterable, Identifiable {
 struct MenuContent: View {
   @Bindable var model: AppModel
   @Binding var helpTopic: HelpTopic.ID?
-  @State private var pane: Pane = .now
+  @State private var pane: Pane = LaunchOptions.pane ?? .now
   @Environment(\.openSettings) private var openSettings
   @Environment(\.dismiss) private var dismiss
   @Environment(\.openWindow) private var openWindow

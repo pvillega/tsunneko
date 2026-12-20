@@ -6,7 +6,9 @@ import TaskPriorityStore
 /// with a tab for each section that needs more room than the menu has. Goals live only here.
 struct MainWindow: View {
   let model: AppModel
-  @AppStorage("mainWindow.tab", store: .app) private var tab = MainTab.goals
+  /// The preference that keeps the selected tab, which `TP_OPEN=main:<tab>` sets (`LaunchOptions`).
+  static let tabKey = "mainWindow.tab"
+  @AppStorage(tabKey, store: .app) private var tab = MainTab.goals
 
   var body: some View {
     NavigationSplitView {
@@ -46,7 +48,7 @@ struct MainWindow: View {
   }
 }
 
-enum MainTab: String {
+enum MainTab: String, CaseIterable {
   case goals, board, someday, rituals, stats
 }
 
