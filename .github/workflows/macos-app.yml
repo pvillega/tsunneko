@@ -33,7 +33,7 @@ env:
     -scheme TaskPriority -destination platform=macOS -derivedDataPath build/DerivedData
     CODE_SIGN_IDENTITY=-
   # Variables prefixed TEST_RUNNER_ reach the test process with the prefix removed.
-  TEST_RUNNER_TP_PANEL_CYCLES: ${{ inputs.panel_cycles || '3' }}
+  TEST_RUNNER_TP_PANEL_CYCLES: ${{ inputs.panel_cycles || '25' }}
 
 jobs:
   test:
