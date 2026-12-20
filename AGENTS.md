@@ -41,6 +41,12 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 - UI smoke tests are in `App/TaskPriorityUITests` and run on a Mac satellite with `xcodebuild -project App/TaskPriority.xcodeproj -scheme TaskPriority CODE_SIGN_IDENTITY=- test`. XCUITest sees the menu-bar panel as a dialog (`app.dialogs`), opened by clicking `app.statusItems.firstMatch`. Give icon-only buttons a `Label` so VoiceOver and the tests read a name.
 - Keep EventKit objects inside `EventKitBridge.swift`, its extensions `Restore.swift` and `FakeData+EventKit.swift`, and its helper `TravelTime.swift`. Add shared operations to `RemindersBridge` and both implementations. Fake mode never requests live routes. Its only access to real data is the read-only `EventKitBridge.copyOfRealData()` import after explicit confirmation in Settings.
 
+## Screen snapshots
+
+- Two suites compare screens with baselines under `__Snapshots__`, light and dark, on fake data at `TP_NOW` with the sample set up as onboarding would (`AppModel.setUpSample()`; `TP_SETUP=sample` does it at launch). `App/TaskPriorityTests` renders the window pages in the app's process. The menu-bar panel is Liquid Glass, which renders blank there, so `PanelSnapshotTests` in `App/TaskPriorityUITests` compares real screenshots. Both use `ScreenComparison` (`App/SnapshotSupport`): at most 16 changed pixels, so a missing icon fails.
+- Baselines belong to the machine image that records them (glass takes its tint from the wallpaper), and only the owner commits them. Never commit `__Snapshots__` files. New baselines come from the macOS workflow's "Record baselines" job, which runs the tests with `SNAPSHOT_TESTING_RECORD=all` and `App/Scripts/extract-panel-baselines`, because the sandboxed UI test runner attaches panel screenshots to the result bundle instead of writing them. CI compares with `SNAPSHOT_TESTING_RECORD=never`.
+- To try a change on a Mac satellite, record and compare there, then delete the satellite's baselines: `TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild … -resultBundlePath /tmp/rec.xcresult test`, `App/Scripts/extract-panel-baselines /tmp/rec.xcresult`, then the same test command with `never`. A screen that differs between two runs on the same machine is a bug in the test or the app; fix it rather than raise the limit.
+
 ## Help
 
 - The app's Help window (the question-mark menu at the bottom of the menu-bar window) has a newcomer tutorial, a guide per screen and a glossary. Its text is in `App/TaskPriority/HelpContent.swift`; `HelpView.swift` only lays it out.

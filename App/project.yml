@@ -16,13 +16,18 @@ packages:
   MCP:
     url: https://github.com/modelcontextprotocol/swift-sdk
     exactVersion: 0.12.1
+  # Screen snapshots compared against baselines in __Snapshots__ (TaskPriorityTests and the
+  # panel screenshots in TaskPriorityUITests). Pinned exactly so a comparison keeps its meaning.
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    exactVersion: 1.19.7
 targets:
   TaskPriority:
     type: application
     platform: macOS
     sources: [TaskPriority]
     scheme:
-      testTargets: [TaskPriorityUITests]
+      testTargets: [TaskPriorityTests, TaskPriorityUITests]
     dependencies:
       - package: TaskPriority
         product: TaskPriorityCore
@@ -86,11 +91,26 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: NO
         SWIFT_VERSION: "6.0"
+  # Snapshots of the window pages (main window, Settings, onboarding, rituals, Help), rendered in
+  # the app's process on fake data at a fixed time. The app shows nothing while it hosts them.
+  TaskPriorityTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [TaskPriorityTests, SnapshotSupport]
+    dependencies:
+      - target: TaskPriority
+      - package: SnapshotTesting
+        product: SnapshotTesting
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
   # UI smoke tests: the menu-bar panel on fake data at a fixed time (TP_NOW, DataSource.swift).
   TaskPriorityUITests:
     type: bundle.ui-testing
     platform: macOS
-    sources: [TaskPriorityUITests]
+    sources: [TaskPriorityUITests, SnapshotSupport]
     dependencies:
       - target: TaskPriority
       # The MCP test calls the app's socket the way tp-mcp does.
@@ -98,6 +118,7 @@ targets:
         product: TaskPriorityIPC
       - package: TaskPriority
         product: TaskPriorityCore
+      - package: SnapshotTesting
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Copy the panel screenshots a test run attached to its result bundle into the source tree.
+
+Usage: App/Scripts/extract-panel-baselines RESULT.xcresult
+
+The UI test runner is sandboxed and cannot write baselines, so PanelSnapshotTests attaches each
+new screenshot as `PanelBaseline-<test>.<appearance>`. This writes them to
+App/TaskPriorityUITests/__Snapshots__/PanelSnapshotTests/<test>.<appearance>.png, where the tests
+read them. Run it after the Record baselines job's tests; only the owner commits the result.
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+NAME = re.compile(r"^PanelBaseline-(.+)_\d+_[0-9A-F-]+\.png$")
+TARGET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "TaskPriorityUITests",
+                      "__Snapshots__", "PanelSnapshotTests")
+
+
+def main(argv):
+    if len(argv) != 1:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    with tempfile.TemporaryDirectory() as out:
+        subprocess.run(["xcrun", "xcresulttool", "export", "attachments", "--path", argv[0],
+                        "--output-path", out], check=True, stdout=subprocess.DEVNULL)
+        with open(os.path.join(out, "manifest.json")) as f:
+            manifest = json.load(f)
+        # A retried test attaches the same name again; the latest one wins.
+        latest = {}
+        for test in manifest:
+            for attachment in test["attachments"]:
+                match = NAME.match(attachment["suggestedHumanReadableName"])
+                if match and attachment["timestamp"] >= latest.get(match[1], (0, ""))[0]:
+                    latest[match[1]] = (attachment["timestamp"], attachment["exportedFileName"])
+        os.makedirs(TARGET, exist_ok=True)
+        for name, (_, exported) in sorted(latest.items()):
+            shutil.copyfile(os.path.join(out, exported), os.path.join(TARGET, name + ".png"))
+            print(f"App/TaskPriorityUITests/__Snapshots__/PanelSnapshotTests/{name}.png")
+    if not latest:
+        print("No panel screenshots were attached.", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

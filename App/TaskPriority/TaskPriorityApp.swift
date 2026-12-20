@@ -1,8 +1,26 @@
 import SwiftUI
 import TaskPriorityCore
 
-/// The menu-bar app. Calendar access is read-only by design; the app never writes events.
+/// Starts the menu-bar app, or an empty app while it hosts the in-process snapshot tests
+/// (`App/TaskPriorityTests`), which set the clock and data folder and build their own model.
 @main
+enum AppEntry {
+  static func main() {
+    if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+      TestHostApp.main()
+    } else {
+      TaskPriorityApp.main()
+    }
+  }
+}
+
+struct TestHostApp: App {
+  var body: some Scene {
+    Settings { EmptyView() }
+  }
+}
+
+/// The menu-bar app. Calendar access is read-only by design; the app never writes events.
 struct TaskPriorityApp: App {
   @State private var model = AppModel()
   @State private var helpTopic: HelpTopic.ID? = .tutorial

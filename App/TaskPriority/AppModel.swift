@@ -89,7 +89,21 @@ final class AppModel {
       clockTimer = timer
     }
     // Sync runs from launch, not only once the menu has been opened.
-    Task { await self.start() }
+    Task {
+      await self.start()
+      if Self.setsUpSample {
+        await self.setUpSample()
+        // Passes merged into the setup's syncs leave different counts in the sync summary, so
+        // end on one full pass that imports nothing. A plain request returns nil while a pass runs.
+        for _ in 0..<100 {
+          if (try? await self.sync.syncNow()) != nil { break }
+          try? await Task.sleep(for: .milliseconds(100))
+        }
+        // UI tests wait for this file before they open the panel.
+        FileManager.default.createFile(
+          atPath: self.dataDirectory.appendingPathComponent("sample-ready").path, contents: nil)
+      }
+    }
   }
 
   var hasAccess: Bool { bridge.hasRemindersAccess && bridge.hasCalendarAccess }
