@@ -74,7 +74,20 @@ enum AppClock {
     return date
   }()
 
-  static var now: Date { fixed ?? Date() }
+  /// How far a UI test has moved the frozen clock on, with `advanceNotification`.
+  nonisolated(unsafe) private(set) static var advanced: TimeInterval = 0
+
+  static var now: Date { fixed.map { $0.addingTimeInterval(advanced) } ?? Date() }
+
+  /// While `TP_NOW` freezes the clock, a UI test moves it on by posting this distributed
+  /// notification with a number of minutes as its object, such as "119", to reach a time limit
+  /// within one launch. `AppModel` listens for it only then.
+  static let advanceNotification = Notification.Name("dev.pvillega.taskpriority.advanceClock")
+
+  static func advance(minutes: Int) {
+    guard fixed != nil else { return }
+    advanced += Double(minutes) * 60
+  }
 
   /// A fixed-seed generator (SplitMix64) for random choices, such as the guide's lines, while
   /// the clock is frozen.

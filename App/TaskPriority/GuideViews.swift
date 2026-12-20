@@ -104,6 +104,10 @@ struct WindowOpenObserver: NSViewRepresentable {
       token.map(NotificationCenter.default.removeObserver)
       closeToken.map(NotificationCenter.default.removeObserver)
       guard let window else { return }
+      // The panel's window and its content have no title of their own; VoiceOver reads this.
+      let name = String(localized: "Tsunneko")
+      window.setAccessibilityLabel(name)
+      window.contentView?.setAccessibilityLabel(name)
       closeToken = NotificationCenter.default.addObserver(
         forName: NSWindow.didResignKeyNotification, object: window, queue: .main
       ) { [weak self] _ in

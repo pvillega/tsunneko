@@ -87,6 +87,17 @@ final class AppModel {
       // .common keeps it ticking while the menu-bar panel is open.
       RunLoop.main.add(timer, forMode: .common)
       clockTimer = timer
+    } else {
+      DistributedNotificationCenter.default().addObserver(
+        forName: AppClock.advanceNotification, object: nil, queue: .main
+      ) { [weak self] note in
+        guard let minutes = (note.object as? String).flatMap(Int.init) else { return }
+        MainActor.assumeIsolated {
+          AppClock.advance(minutes: minutes)
+          self?.clock = AppClock.now
+          self?.changed()
+        }
+      }
     }
     // Sync runs from launch, not only once the menu has been opened.
     Task {

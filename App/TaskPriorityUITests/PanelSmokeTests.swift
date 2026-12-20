@@ -16,7 +16,8 @@ final class PanelSmokeTests: XCTestCase {
   }
 
   /// Launches the app on fresh fake data at `now`, with `environment` added to its launch
-  /// environment, such as the switches in `LaunchOptions`.
+  /// environment, such as the switches in `LaunchOptions`. Calling `launch()` again on the result
+  /// relaunches it on the same data folder.
   @MainActor static func launch(_ environment: [String: String] = [:]) -> XCUIApplication {
     let app = XCUIApplication()
     app.launchEnvironment["TP_FAKE_DATA"] = "1"
@@ -72,7 +73,7 @@ final class PanelSmokeTests: XCTestCase {
     let app = openPanel()
     let panel = app.dialogs.firstMatch
     XCTAssertTrue(panel.staticTexts["Daily planning is due"].exists)
-    let timeline = panel.otherElements.matching(
+    let timeline = panel.descendants(matching: .any).matching(
       NSPredicate(format: "label BEGINSWITH 'Day timeline.'")
     ).firstMatch
     XCTAssertTrue(timeline.label.contains("2 commitments today."), timeline.label)

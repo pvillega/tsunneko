@@ -40,7 +40,7 @@ enum Surface {
 
 extension TimelineViewDefaultContext {
   /// The time to draw: the timeline's date, or the clock frozen by `TP_NOW` (`AppClock`).
-  var now: Date { AppClock.fixed ?? date }
+  var now: Date { AppClock.fixed == nil ? date : AppClock.now }
 }
 
 extension EnvironmentValues {
@@ -331,6 +331,7 @@ struct DayStrip: View {
     }
     .accessibilityElement()
     .accessibilityLabel(accessibilityText)
+    .accessibilityAddTraits(.isImage)
   }
 
   func span(_ start: Date, _ end: Date, _ width: CGFloat) -> (x: CGFloat, width: CGFloat) {

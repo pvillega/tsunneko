@@ -131,7 +131,8 @@ struct TaskCard: View {
           Divider()
           Button("Drop", role: .destructive) { model.drop(pick.task.id) }
         } label: {
-          Image(systemName: "ellipsis").frame(width: 34, height: 34).contentShape(.circle)
+          Label("Change status", systemImage: "ellipsis").labelStyle(.iconOnly)
+            .frame(width: 34, height: 34).contentShape(.circle)
         }
         .menuStyle(.button)
         .buttonStyle(.borderless)

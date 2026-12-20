@@ -18,6 +18,7 @@ struct CaptureField: View {
           "Capture… (try \"Call Ana friday 10am #project @area\")", text: $text, axis: .vertical
         )
         .textFieldStyle(.plain)
+        .accessibilityLabel("Capture")
         .lineLimit(1...6)
         .focused($focused)
         .onSubmit(add)
