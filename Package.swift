@@ -49,7 +49,9 @@ let package = Package(
     .testTarget(name: "TaskPriorityIntelligenceTests", dependencies: ["TaskPriorityIntelligence"]),
     .testTarget(name: "TaskPriorityCoreTests", dependencies: ["TaskPriorityCore"]),
     .testTarget(name: "TaskPriorityGuideTests", dependencies: ["TaskPriorityGuide"]),
-    .testTarget(name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"]),
+    .testTarget(
+      name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"],
+      resources: [.copy("ShippedStats.csv")]),
     .testTarget(name: "TaskPriorityIPCTests", dependencies: ["TaskPriorityIPC"]),
     .testTarget(name: "TaskPriorityAppleTests", dependencies: ["TaskPriorityApple"]),
     // Rules taken from the requirements, each tagged with its requirement ID, run on generated
