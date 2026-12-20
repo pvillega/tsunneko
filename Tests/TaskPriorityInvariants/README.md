@@ -4,10 +4,19 @@ Each test here checks one rule from the requirements document (linked from `docs
 
 | ID | Requirement | Rule |
 | --- | --- | --- |
+| NOW-1 | C2 | Now shows nothing only when no task can be done and no appointment is due |
 | NOW-2 | C3, Q7 as changed 10 Dec 2026 | A commitment takes over from leave-by (start minus travel) until it ends, never earlier |
+| NOW-4 | R4-Q1 | An appointment takes over at its time for its likely estimate (30 min default); a cue never does |
+| NOW-5 | C5, C9, R4-Q1, R2-Q6 | The picked task can be done now: a next action, not deferred, snoozed or in the future, its project active and open, and no work on a day off |
+| NOW-6 | C4 | A plan-order pick comes from the tier the hour favours when that tier has a doable task |
+| NOW-7 | Q11 | The Waiting line never names the pick's project |
 | STORE-1 | Q4, C25 | No task row is ever hard-deleted, over any sequence of actions and syncs |
+| STORE-2 | C20, Q2 | Capture writes nothing to Reminders |
 | STORE-3 | Q9 | Sync never soft-deletes a row; a reminder missing from Reminders flags its open row as orphaned |
+| STORE-4 | Q9 | A second sync with unchanged Reminders changes nothing |
+| STORE-5 | C25, Q4 as decided 12 Dec 2026 | The app's Done and Drop complete the reminder at once; after a sync, done and dropped agree with the reminder, so un-completing it reopens the task |
 | REC-1 | Repeat rules (section 4), `9aecd1b` | Every rule EventKit can build round-trips through snapshot RRULE text |
+| CAPTURE-1 | R3-Q4 | A pasted list gives one item per line, and no word vanishes except leading bullets and the grammar words `due` and `at` |
 
 The full proposal, with the rules still to add, is the Amp document "Requirement invariants proposal".
 

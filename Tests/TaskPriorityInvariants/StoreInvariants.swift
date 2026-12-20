@@ -44,22 +44,30 @@ final class ModelReminders: ReminderWriter, @unchecked Sendable {
     var completed = false
   }
   var items: [String: Item] = [:]
+  /// Every write the app makes, so a write where none belongs shows.
+  var writes = 0
   private var next = 0
 
   func createReminder(title: String, notes: String, listID: String) throws -> String {
     next += 1
+    writes += 1
     items["R\(next)"] = Item(title: title, notes: notes, listID: listID)
     return "R\(next)"
   }
   func updateReminder(id: String, title: String?, notes: String?, listID: String?) throws {
+    writes += 1
     if let title { items[id]?.title = title }
     if let notes { items[id]?.notes = notes }
     if let listID { items[id]?.listID = listID }
   }
-  func setCompleted(id: String, _ completed: Bool) throws { items[id]?.completed = completed }
-  func stopRepeating(id: String) throws {}
+  func setCompleted(id: String, _ completed: Bool) throws {
+    writes += 1
+    items[id]?.completed = completed
+  }
+  func stopRepeating(id: String) throws { writes += 1 }
   func createList(title: String) throws -> String {
     next += 1
+    writes += 1
     return "L\(next)"
   }
   func ownerAdd(title: String, listID: String) {
@@ -111,8 +119,11 @@ final class StoreRun {
     let tasks = try store.tasks()
     switch action {
     case .capture(let phrase):
+      let before = reminders.writes
       let made = try service.capture(Self.phrases[phrase], calendar: calendar, now: now)
       created.formUnion(made.map(\.id))
+      // STORE-2 · C20, Q2: capture lands in SQLite only; nothing reaches Reminders until clarify.
+      #expect(reminders.writes == before, "STORE-2 · Q2: capture wrote to Reminders")
     case .clarify(let index, let outcome, let inProject):
       guard let task = pick(index, tasks.filter { $0.status == .inbox }) else { return }
       let outcomes: [Clarification.Outcome] = [
@@ -137,6 +148,9 @@ final class StoreRun {
       try service.merge(duplicate.id, into: keep.id, now: now)
     case .ownerCompletes(let index, let completed):
       guard let task = pick(index, tasks.filter { $0.reminderID != nil }) else { return }
+      if !completed && (task.status == .done || task.status == .dropped) {
+        reached.insert("owner reopens a closed task")
+      }
       reminders.items[task.reminderID!]?.completed = completed
     case .ownerDeletes(let index):
       guard let task = pick(index, tasks.filter { $0.reminderID != nil }) else { return }
@@ -147,6 +161,24 @@ final class StoreRun {
       try sync()
     }
     checkNoHardDeletes()
+    try checkClosedRemindersAreCompleted(after: action, tasks: tasks)
+  }
+
+  /// STORE-5 · Q4, C25: the app's Done and Drop complete the task's reminder at once. Checked
+  /// before any sync, which would reopen a task whose reminder was left open.
+  func checkClosedRemindersAreCompleted(after action: StoreAction, tasks: [TaskRecord]) throws {
+    let closedNow = try store.tasks().filter { $0.status == .done || $0.status == .dropped }
+    let closedBefore = Set(tasks.filter { $0.status == .done || $0.status == .dropped }.map(\.id))
+    switch action {
+    case .clarify, .complete, .setStatus, .merge: break
+    default: return
+    }
+    for task in closedNow where !closedBefore.contains(task.id) {
+      guard let id = task.reminderID, let reminder = reminders.items[id] else { continue }
+      reached.insert("closed in the app")
+      #expect(
+        reminder.completed, "STORE-5 · Q4: \(task.title) is \(task.status), its reminder is open")
+    }
   }
 
   func roles() throws -> [String: ListRole] {
@@ -179,6 +211,20 @@ final class StoreRun {
       reached.insert("orphan")
       #expect(task.orphanedAt != nil, "STORE-3 · Q9: \(task.title) lost its reminder unflagged")
     }
+    // STORE-4 · Q9: once SQLite is in line with Reminders, an unchanged Reminders changes nothing.
+    let again = try store.reconcile(
+      reminders: reminders.entries, roles: roles(), projectAreas: [alpha.id: work.id], now: now)
+    #expect(again.isEmpty, "STORE-4 · Q9: a second sync changed \(again.updated.map(\.title))")
+    // STORE-5 · C25, Q4, Q9: after a sync, done and dropped agree with the reminder's completion,
+    // so a drop or a Done is undone by un-completing the reminder (Q4, decided 12 Dec 2026).
+    for task in try store.tasks() where task.orphanedAt == nil {
+      guard let id = task.reminderID, let reminder = reminders.items[id] else { continue }
+      let closed = task.status == .done || task.status == .dropped
+      #expect(
+        reminder.completed == closed,
+        "STORE-5 · C25: \(task.title) is \(task.status), its reminder completed \(reminder.completed)"
+      )
+    }
   }
 
   /// STORE-1 · Q4, C25: no task row is ever hard-deleted.
@@ -207,7 +253,9 @@ let storeActionGen: Generator<StoreAction, AnySequence<Any>> = zip(
 }.eraseToAny()
 
 @Suite struct StoreInvariants {
-  @Test("STORE-1 · Q4, C25 and STORE-3 · Q9: nothing is deleted, missing reminders are flagged")
+  @Test(
+    "STORE-1 · Q4 C25, STORE-2 · Q2, STORE-3 STORE-4 · Q9, STORE-5 · C25: Reminders and SQLite stay in step"
+  )
   func actionsAndSyncsNeverDelete() async {
     let reach = Reach()
     await propertyCheck(count: 200, input: storeActionGen.array(of: 0...30)) { actions in
@@ -218,7 +266,11 @@ let storeActionGen: Generator<StoreAction, AnySequence<Any>> = zip(
     }
     for shortfall in reach.shortfalls(
       after: 200,
-      ["orphan": 0.1, "merge of an item not in Reminders": 0.06, "import": 0.5])
+      [
+        "owner reopens a closed task": 0.03, "closed in the app": 0.2, "orphan": 0.1,
+        "merge of an item not in Reminders": 0.06,
+        "import": 0.5,
+      ])
     {
       Issue.record("STORE inputs: \(shortfall)")
     }
