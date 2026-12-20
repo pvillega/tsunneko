@@ -6,8 +6,15 @@ import TaskPriorityStore
 /// Estimates (C17) and duplicate detection (C18): Apple's on-device model flags duplicates at
 /// capture; Codex suggests estimates on clarify and runs the duplicate batch in the inbox.
 extension AppModel {
+  /// The Codex executable, if installed. While `TP_NOW` freezes the clock, as in tests and
+  /// screenshots, Codex and Apple's on-device model count as missing, so what this Mac has
+  /// installed doesn't change what the screens show.
+  nonisolated static var codexExecutable: URL? {
+    AppClock.fixed == nil ? CodexProvider.locate() : nil
+  }
+
   var codex: CodexProvider? {
-    CodexProvider.locate().map { CodexProvider(model: settings.estimateModel, executable: $0) }
+    Self.codexExecutable.map { CodexProvider(model: settings.estimateModel, executable: $0) }
   }
 
   var codexStatus: String {
@@ -20,7 +27,7 @@ extension AppModel {
   nonisolated func suggestEstimate(for title: String, model: CodexProvider.Model) async -> Result<
     EstimateRange, Error
   > {
-    guard let url = CodexProvider.locate() else {
+    guard let url = Self.codexExecutable else {
       return .failure(IntelligenceError.unavailable("Codex is not installed."))
     }
     do {
@@ -37,7 +44,9 @@ extension AppModel {
 
   /// Flags each new item that the on-device model thinks duplicates an open item (R4-Q3).
   func checkDuplicates(_ created: [TaskRecord]) {
-    guard #available(macOS 26, *), AppleDuplicateFinder.isAvailable, !created.isEmpty else {
+    guard #available(macOS 26, *), AppClock.fixed == nil, AppleDuplicateFinder.isAvailable,
+      !created.isEmpty
+    else {
       return
     }
     let open = (try? store.tasks(statuses: [.inbox, .next, .waiting])) ?? []

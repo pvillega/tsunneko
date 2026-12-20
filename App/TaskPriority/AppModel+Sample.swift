@@ -12,6 +12,12 @@ extension AppModel {
   /// items. Only on fake data that has no areas yet.
   func setUpSample() async {
     guard fakeData != nil, needsOnboarding else { return }
+    // Wait out the launch sync: one that reads the list roles while they are being saved imports
+    // the lists saved so far into the inbox. A plain request returns nil while a pass runs.
+    for _ in 0..<100 {
+      if (try? await sync.syncNow()) != nil { break }
+      try? await Task.sleep(for: .milliseconds(100))
+    }
     seedDefaultAreas()
     // The calendar step fills these in when it appears.
     prefillClassifications(calendarSeries())
