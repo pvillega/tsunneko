@@ -210,6 +210,14 @@ public enum EstimateBand: String, CaseIterable, Sendable {
   }
 }
 
+/// Seconds spent in each status, known together or not at all.
+public struct TaskTiming: Hashable, Sendable {
+  public var inbox: TimeInterval = 0
+  public var next: TimeInterval = 0
+
+  public init() {}
+}
+
 /// One event from the log, normalised for stats.
 public struct StatEvent: Hashable, Sendable {
   public enum Kind: String, Sendable, CaseIterable {
@@ -231,6 +239,7 @@ public struct StatEvent: Hashable, Sendable {
   public var tag: String?
   /// For done and clarified: when the task was captured.
   public var taskCreatedAt: Date?
+  public var timing: TaskTiming?
   public var estimateLikely: Int?
   public var estimateWidth: Int?
   /// Reminders can report zero minutes even when the task had an estimate.
@@ -242,6 +251,7 @@ public struct StatEvent: Hashable, Sendable {
   public init(
     _ kind: Kind, day: LocalDay, at: Date, taskID: UUID? = nil, projectID: UUID? = nil,
     areaID: UUID? = nil, goalID: UUID? = nil, tag: String? = nil, taskCreatedAt: Date? = nil,
+    timing: TaskTiming? = nil,
     estimateLikely: Int? = nil, estimateWidth: Int? = nil, estimateUnknown: Bool = false,
     feedback: EstimateFeedback? = nil, appointmentOnDay: Bool? = nil
   ) {
@@ -254,6 +264,7 @@ public struct StatEvent: Hashable, Sendable {
     self.goalID = goalID
     self.tag = tag
     self.taskCreatedAt = taskCreatedAt
+    self.timing = timing
     self.estimateLikely = estimateLikely
     self.estimateWidth = estimateWidth
     self.estimateUnknown = estimateUnknown
@@ -317,6 +328,7 @@ public struct StatMetric: Hashable, Sendable {
     case appointmentOutcomes
     /// Estimate answers, recorded only since the estimate question shipped.
     case feedback
+    case taskStages
   }
 
   public var id: String
@@ -338,6 +350,8 @@ public struct StatMetric: Hashable, Sendable {
       StatMetric("appointments.missed", .count, .newEvents),
       StatMetric("appointments.doneOnDay", .count, .appointmentOutcomes),
       StatMetric("time.toDone.median", .days),
+      StatMetric("time.doneInInbox.median", .days, .taskStages),
+      StatMetric("time.asNext.median", .days, .taskStages),
       StatMetric("time.inInbox.median", .days, .newEvents),
       StatMetric("inbox.size.end", .count, .samples),
       StatMetric("inbox.zeroDays", .count, .samples),
@@ -492,11 +506,19 @@ public enum StatsEngine {
     add("appointments.missed", count(.appointmentMissed))
     add("appointments.doneOnDay", Double(done.filter { $0.appointmentOnDay == true }.count))
     add("time.toDone.median", median(days: done))
+    let tracked = done.compactMap(\.timing)
+    add("time.doneInInbox.median", medianDays(tracked.map(\.inbox)))
+    add("time.asNext.median", medianDays(tracked.map(\.next)))
     add("time.inInbox.median", median(days: events.filter { $0.kind == .clarified }))
 
-    let inbox = input.samples(in: range).filter { $0.metric == StatMetric.inboxSample }
+    let samples = input.samples(in: range)
+    let inbox = samples.filter { $0.metric == StatMetric.inboxSample }
     add("inbox.size.end", inbox.last?.value)
-    add("inbox.zeroDays", inbox.isEmpty ? nil : Double(inbox.filter { $0.value == 0 }.count))
+    let zeroDays = Set(
+      samples.filter {
+        $0.metric == "inbox.zero" || ($0.metric == StatMetric.inboxSample && $0.value == 0)
+      }.map(\.day))
+    add("inbox.zeroDays", inbox.isEmpty ? nil : Double(zeroDays.count))
 
     let shown = Set(
       events.filter { $0.kind == .pickShown }.compactMap { event in
@@ -532,7 +554,6 @@ public enum StatsEngine {
       }
     }
 
-    let samples = input.samples(in: range)
     for id in [
       StatMetric.commitmentsSample, StatMetric.commitmentMinutesSample,
       StatMetric.travelSample, "calendar.unmarked",
@@ -575,9 +596,14 @@ public enum StatsEngine {
 
   /// The median of the days from capture to each event, or nil when no event has a capture time.
   static func median(days events: [StatEvent]) -> Double? {
-    let days = events.compactMap { event in
-      event.taskCreatedAt.map { max(0, event.at.timeIntervalSince($0)) / 86400 }
-    }.sorted()
+    medianDays(
+      events.compactMap { event in
+        event.taskCreatedAt.map { max(0, event.at.timeIntervalSince($0)) }
+      })
+  }
+
+  static func medianDays(_ seconds: [TimeInterval]) -> Double? {
+    let days = seconds.map { $0 / 86400 }.sorted()
     guard !days.isEmpty else { return nil }
     let mid = days.count / 2
     let value = days.count % 2 == 1 ? days[mid] : (days[mid - 1] + days[mid]) / 2

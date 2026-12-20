@@ -490,6 +490,9 @@ extension Store {
     }
     if let first = firsts.min() {
       result[.log] = first
+      if let start = try Date.fetchOne(db, sql: "SELECT MIN(at) FROM taskStage") {
+        result[.taskStages] = config.day(start)
+      }
       if let since = try Date.fetchOne(
         db, sql: "SELECT value FROM statMeta WHERE key = 'newEventsSince'")
       {
@@ -610,12 +613,16 @@ extension Store {
       {
         continue
       }
+      let taskID: UUID? = row["taskId"]
+      let timing =
+        kind == .done ? try taskID.flatMap { try Self.timing(db, task: $0, through: at) } : nil
       add(
         StatEvent(
-          kind, day: config.day(at, offset: row["utcOffset"]), at: at, taskID: row["taskId"],
+          kind, day: config.day(at, offset: row["utcOffset"]), at: at, taskID: taskID,
           projectID: row["projectId"], areaID: row["areaId"], goalID: row["goalId"],
           tag: kind == .pickShown ? detail : nil,
           taskCreatedAt: kind == .done || kind == .clarified ? row["taskCreatedAt"] : nil,
+          timing: timing,
           estimateLikely: row["estimateLikely"], estimateWidth: row["estimateWidth"],
           estimateUnknown: (row["estimateUnknown"] as Bool?) ?? false,
           feedback: (row["feedback"] as String?).flatMap(EstimateFeedback.init(rawValue:)),
@@ -901,6 +908,14 @@ extension Store {
       db, sql: "SELECT value FROM statSample WHERE day = ? AND metric = ?",
       arguments: [day.iso, metric])
     guard current != value else { return }
+    // Preserve the first empty observation before replacing it with a later size.
+    if metric == StatMetric.inboxSample && current == 0 {
+      try db.execute(
+        sql: """
+          INSERT OR IGNORE INTO statSample (day, metric, value, takenAt)
+          SELECT day, 'inbox.zero', value, takenAt FROM statSample WHERE day = ? AND metric = ?
+          """, arguments: [day.iso, metric])
+    }
     try db.execute(
       sql: """
         INSERT INTO statSample (day, metric, value, takenAt) VALUES (?, ?, ?, ?)

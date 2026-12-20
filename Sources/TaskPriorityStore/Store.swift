@@ -84,6 +84,7 @@ public final class Store: Sendable {
       try db.execute(
         sql: "UPDATE \(table) SET deletedAt = ?, updatedAt = ? WHERE id = ?",
         arguments: [now, now, id])
+      if table == "task" { try Self.sampleInbox(db, at: now) }
     }
   }
 
@@ -108,7 +109,13 @@ public final class Store: Sendable {
   public func save(_ record: TaskRecord, at now: Date) throws {
     var record = record
     record.updatedAt = now
-    try writer.write { try record.save($0) }
+    try writer.write { db in
+      let old = try TaskRecord.fetchOne(db, key: record.id)
+      try record.save(db)
+      if old?.status == .inbox || record.status == .inbox {
+        try Self.sampleInbox(db, at: now)
+      }
+    }
   }
 
   public func task(id: UUID) throws -> TaskRecord? {

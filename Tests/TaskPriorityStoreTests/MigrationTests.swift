@@ -13,6 +13,7 @@ import Testing
     "v1", "v2: possible duplicates", "v3: reminder due dates", "v4: app lists", "v5: goals",
     "v6: stats", "v7: stats fixes", "v8: estimate feedback", "v9: unknown estimates by row",
     "v10: calendar outcomes",
+    "v11: task timing",
   ]
 
   let area = UUID()
@@ -148,6 +149,9 @@ import Testing
       #expect(try AreaRecord.fetchAll(db).map(\.name) == ["Work"])
       #expect(try ProjectRecord.fetchAll(db).map(\.name) == ["Alpha"])
       #expect(try TaskRecord.fetchCount(db) == 2)
+      // The task inserts in seed fire the initial-stage trigger only on the new schema.
+      let stages = try String.fetchAll(db, sql: "SELECT status FROM taskStage ORDER BY rowid")
+      #expect(stages == (ran("v11: task timing") ? [] : ["done", "inbox"]))
       #expect(try OccurrenceMarkRecord.fetchCount(db) == 1)
       #expect(
         try Int.fetchOne(

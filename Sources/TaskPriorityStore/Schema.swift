@@ -296,6 +296,7 @@ enum Schema {
             """)
       }
     }
+    migrator.registerMigration("v11: task timing", migrate: taskTiming)
     return migrator
   }
 

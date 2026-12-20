@@ -106,6 +106,9 @@ final class Counter: @unchecked Sendable {
     }
     #expect(stats.metrics.first { $0.id == "estimates.from16To60.aboutRight" }?.value == 100)
     #expect(stats.metrics.first { $0.id == "estimates.coverage" }?.value == 100)
+    #expect(stats.metrics.first { $0.id == "time.doneInInbox.median" }?.value == 0)
+    #expect(stats.metrics.first { $0.id == "time.asNext.median" }?.value == 0)
+    #expect(stats.metrics.first { $0.id == "inbox.zeroDays" }?.value == 1)
   }
 
   @Test func captureClarifyNowCompleteOverTheSocket() throws {
