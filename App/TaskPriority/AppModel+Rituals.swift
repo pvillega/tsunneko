@@ -147,6 +147,11 @@ extension AppModel {
       return
         "\(count) active \(kind == .work ? "work" : "personal") projects; your limit is \(limit)."
     case .plannedHours(let load, _):
+      // With no hours available this week, such as before any area has planned hours, the
+      // load is infinite.
+      guard load.isFinite else {
+        return "This week has no hours available for planned work."
+      }
       return "Planned work is \(Int(load * 100))% of this week's capacity."
     case .dailyPlan(let count, let limit):
       return "\(count) tasks in today's plan; your limit is \(limit)."

@@ -136,7 +136,10 @@ struct WeeklyReviewView: View {
             Text("h planned of \(capacity.availableMinutes / 60) h available")
               .font(.number(12, weight: .semibold)).foregroundStyle(.secondary)
             Spacer()
-            Text("\(Int(capacity.load * 100))%").font(.number(18)).foregroundStyle(color)
+            // With 0 h available the load is infinite; the line above already says so.
+            if capacity.load.isFinite {
+              Text("\(Int(capacity.load * 100))%").font(.number(18)).foregroundStyle(color)
+            }
           }
           GeometryReader { geo in
             ZStack(alignment: .leading) {
