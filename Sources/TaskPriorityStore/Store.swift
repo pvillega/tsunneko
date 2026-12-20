@@ -20,7 +20,13 @@ public final class Store: Sendable {
 
   init(writer: any DatabaseWriter) throws {
     self.writer = writer
-    try Schema.migrator.migrate(writer)
+    let migrator = Schema.migrator
+    // A database a newer build migrated has steps this build doesn't know; GRDB would skip them
+    // and this code would read a schema it was not written for.
+    if try writer.read({ try migrator.hasBeenSuperseded($0) }) { throw StoreError.newerDatabase }
+    // Each step runs in its own transaction with its grdb_migrations row, and foreign keys are
+    // checked before it commits, so a failed step leaves the database at the step before it.
+    try migrator.migrate(writer)
   }
 
   // MARK: Areas, goals, projects
@@ -283,5 +289,16 @@ public final class Store: Sendable {
       commitmentCalendarIDs: commitmentCalendarIDs, marks: try marks(),
       classifications: try classifications(), lastWorked: try lastWorked(),
       minutesWorkedThisWeek: try minutesWorked(since: weekStart), settings: settings)
+  }
+}
+
+public enum StoreError: Error, Equatable, CustomStringConvertible {
+  /// The database was migrated by a newer version of the app.
+  case newerDatabase
+
+  public var description: String {
+    switch self {
+    case .newerDatabase: "The database was updated by a newer version of Tsunneko. Update the app."
+    }
   }
 }

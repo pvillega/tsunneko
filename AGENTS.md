@@ -17,6 +17,12 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 - CI posts declared changes to the open "Expectation changes to review" issue for the owner. A daily check outside the repository re-runs the script from a pinned commit over everything pushed to `main` and tells the owner when a push has no passing "Test integrity" run, so removing or editing the CI step does not hide a change.
 - When a change to tests or protected files is intended, add one trailer per item to the commit message, naming the test, suite, file or path and why: `Expectation-Change: RecurrenceRuleTests.swift — <requirement ID or reason>`. Use it only when the owner asked for the change or the requirements document changed. The check still reports declared changes for the owner to review.
 
+## Database migrations
+
+- Migrations live in `Sources/TaskPriorityStore/Schema.swift`. Only append a new migration; never rename, reorder, edit or remove one that has been pushed, and add its name to `MigrationTests.shipped`.
+- `MigrationTests` upgrades a database file with rows from every earlier version to the latest and checks the data. When a migration adds a table or changes data, seed rows for it in `MigrationTests.seed` and check them after the upgrade.
+- Keep migrations to SQL that runs inside a transaction (no `PRAGMA` changes or `VACUUM`), so a failed one rolls back. The store refuses a database migrated by a newer build.
+
 ## Requirements
 
 - Requirements, research and decisions live only in the Amp document linked from `docs/requirements.md`. Read it with the artifact tool before planning or implementing features, and update it there rather than copying it into the repo.
