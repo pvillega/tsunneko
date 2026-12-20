@@ -308,6 +308,30 @@ import Testing
     #expect(tuesday.filter { $0.contains(",streak.") } == Array(tuesday.suffix(6)))
   }
 
+  @Test func aFinishedMonthKeepsItsWeeklyReviewStandingWhileTheNextWeekIsUnderWay() throws {
+    let store = try Store.inMemory()
+    // Monday weeks: reviews on Monday 21 Dec and on Friday 1 Jan, in the week of 28 Dec.
+    for day in ["2026-12-21", "2027-01-01"] {
+      let at = date("\(day)T10:00:00Z")
+      try store.logRitual(.weeklyReview, trigger: at, outcome: .done, at: at)
+    }
+    func row(_ period: String, at now: String) throws -> String? {
+      let now = date(now)
+      let streaks = try store.streaks(
+        config: config(), now: now, workDays: [2, 3, 4, 5, 6], holidays: [])
+      return try store.statsCSV(config: config(), now: now, streaks: streaks)
+        .components(separatedBy: "\r\n")
+        .first { $0.hasPrefix(period) && $0.contains(",streak.weeklyReview.current,") }
+    }
+    // Partial because data starts on 21 December.
+    let december = "month,2026-12-01,2026-12-31,streak.weeklyReview.current,all,,,1,weeks,true"
+    #expect(try row("month,2026-12-01", at: "2027-01-01T12:00:00Z") == december)
+    #expect(try row("month,2026-12-01", at: "2027-01-04T12:00:00Z") == december)
+    #expect(
+      try row("month,2027-01-01", at: "2027-01-01T12:00:00Z")
+        == "month,2027-01-01,2027-01-31,streak.weeklyReview.current,all,,,2,weeks,true")
+  }
+
   @Test func csvKeepsItsHeaderAndMarksOpenPeriodsPartial() throws {
     let store = try seeded()
     try store.record(

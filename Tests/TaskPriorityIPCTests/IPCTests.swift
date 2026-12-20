@@ -272,6 +272,39 @@ final class Counter: @unchecked Sendable {
 }
 
 @Suite struct StatsToolTests {
+  @Test func lastMonthsWeeklyReviewLeavesOutAReviewInTheWeekStillUnderWay() throws {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "UTC")!
+    calendar.firstWeekday = 2
+    let date = { (month: Int, day: Int) in
+      calendar.date(
+        from: DateComponents(year: month == 12 ? 2026 : 2027, month: month, day: day, hour: 10))!
+    }
+    let store = try Store.inMemory()
+    // Monday weeks: reviews on Monday 21 Dec and on Friday 1 Jan, in the week of 28 Dec.
+    for at in [date(12, 21), date(1, 1)] {
+      try store.logRitual(.weeklyReview, trigger: at, outcome: .done, at: at)
+    }
+    for now in [date(1, 1), date(1, 4)] {
+      let handler = IPCHandler(
+        service: TaskService(store: store, reminders: FakeReminders()),
+        engineContext: { _ in throw IPCError.badMessage("unused") }, calendar: calendar,
+        clock: { now })
+      guard
+        case .stats(let december) = handler.handle(
+          .stats(StatsRequest(period: .month, offset: -1))),
+        case .stats(let january) = handler.handle(.stats(StatsRequest(period: .month)))
+      else {
+        Issue.record("stats failed")
+        return
+      }
+      let id = "streak.weeklyReview.current"
+      #expect(december.metrics.first { $0.id == id }?.value == 1)
+      // January stands at today: on 1 Jan the week under way counts once its review is done.
+      #expect(january.metrics.first { $0.id == id }?.value == 2)
+    }
+  }
+
   @Test func statsCompareSoFarWithTheSamePointLastWeek() throws {
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = TimeZone(identifier: "UTC")!

@@ -16,6 +16,8 @@ public struct Streak: Sendable {
   /// The run and best run as they stood after each mark, aligned with `marks`. A later heal
   /// doesn't rewrite them.
   public let runs: [(current: Int, best: Int)]
+  /// The day the streak was worked out on; its week is the only one still under way.
+  public let today: LocalDay
 
   /// The CSV and MCP ids of the run and best run, unit days (weeks for the Weekly Review).
   public var ids: (current: String, best: String) {
@@ -26,10 +28,11 @@ public struct Streak: Sendable {
 
   /// The run and best run at the end of `day`, or nil before data starts. A Weekly Review week
   /// counts once it has ended, so a month or year that ends mid-week leaves out reviews done
-  /// after it; only the current week counts while it is under way.
+  /// after it. The week under way counts only from today, so an earlier day in it, such as the
+  /// last day of a month, gets the same answer before and after the week ends.
   public func standing(through day: LocalDay) -> (current: Int, best: Int)? {
     marks.indices.last {
-      marks[$0].period.end <= day || ($0 == marks.count - 1 && marks[$0].period.start <= day)
+      marks[$0].period.end <= day || ($0 == marks.count - 1 && day >= today)
     }.map { runs[$0] }
   }
 }
@@ -42,7 +45,7 @@ public enum StreakEngine {
     dataStart: LocalDay?, today: LocalDay
   ) -> Streak {
     guard let dataStart, dataStart <= today else {
-      return Streak(kind: kind, current: 0, best: 0, marks: [], runs: [])
+      return Streak(kind: kind, current: 0, best: 0, marks: [], runs: [], today: today)
     }
     let weekly = kind == .weeklyReview
     var marks: [(period: StatPeriod, mark: Streak.Mark)] = []
@@ -88,6 +91,7 @@ public enum StreakEngine {
       marks.append((period, mark))
       runs.append((current, best))
     }
-    return Streak(kind: kind, current: current, best: best, marks: marks, runs: runs)
+    return Streak(
+      kind: kind, current: current, best: best, marks: marks, runs: runs, today: today)
   }
 }
