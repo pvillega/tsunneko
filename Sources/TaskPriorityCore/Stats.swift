@@ -221,7 +221,7 @@ public struct TaskTiming: Hashable, Sendable {
 /// One event from the log, normalised for stats.
 public struct StatEvent: Hashable, Sendable {
   public enum Kind: String, Sendable, CaseIterable {
-    case done, dropped, merged, snoozed, captured, clarified, swapped
+    case done, dropped, merged, snoozed, captured, clarified, swapped, sentBack
     case pickShown, planned, deadlineMissed, appointmentMissed, projectStarving, projectRecovered
     case ritualDone, ritualSkipped, ritualExpired
     case checkIn, goalAchieved, goalDropped
@@ -237,6 +237,8 @@ public struct StatEvent: Hashable, Sendable {
   public var goalID: UUID?
   /// The ritual kind, check-in rating or pick reason.
   public var tag: String?
+  public var actionSource: ActionSource?
+  public var displacedTaskID: UUID?
   /// For done and clarified: when the task was captured.
   public var taskCreatedAt: Date?
   public var timing: TaskTiming?
@@ -253,8 +255,11 @@ public struct StatEvent: Hashable, Sendable {
     areaID: UUID? = nil, goalID: UUID? = nil, tag: String? = nil, taskCreatedAt: Date? = nil,
     timing: TaskTiming? = nil,
     estimateLikely: Int? = nil, estimateWidth: Int? = nil, estimateUnknown: Bool = false,
-    feedback: EstimateFeedback? = nil, appointmentOnDay: Bool? = nil
+    feedback: EstimateFeedback? = nil, appointmentOnDay: Bool? = nil,
+    actionSource: ActionSource? = nil, displacedTaskID: UUID? = nil
   ) {
+    self.actionSource = actionSource
+    self.displacedTaskID = displacedTaskID
     self.kind = kind
     self.day = day
     self.at = at
@@ -329,6 +334,7 @@ public struct StatMetric: Hashable, Sendable {
     /// Estimate answers, recorded only since the estimate question shipped.
     case feedback
     case taskStages
+    case pickActions
   }
 
   public var id: String
@@ -355,8 +361,6 @@ public struct StatMetric: Hashable, Sendable {
       StatMetric("time.inInbox.median", .days, .newEvents),
       StatMetric("inbox.size.end", .count, .samples),
       StatMetric("inbox.zeroDays", .count, .samples),
-      StatMetric("picks.shown", .count, .newEvents),
-      StatMetric("picks.finished", .count, .newEvents),
       StatMetric("plan.planned", .count, .newEvents),
       StatMetric("plan.kept", .count, .newEvents),
       StatMetric("plan.unplanned", .count, .newEvents),
@@ -366,7 +370,10 @@ public struct StatMetric: Hashable, Sendable {
       StatMetric("projects.starved", .count, .newEvents),
       StatMetric("projects.recovered", .count, .newEvents),
       StatMetric("projects.swapped"),
+      StatMetric("projects.neglectedMinutes", .minutes, .newEvents),
+      StatMetric("projects.recoveryMinutes.mean", .minutes, .newEvents),
     ]
+    metrics += pickMetrics
     for kind in Ritual.Kind.allCases {
       metrics += [
         StatMetric("rituals.\(kind.rawValue).done"), StatMetric("rituals.\(kind.rawValue).skipped"),
@@ -398,7 +405,8 @@ public struct StatMetric: Hashable, Sendable {
     return metrics
   }()
 
-  public static func named(_ id: String) -> StatMetric? { all.first { $0.id == id } }
+  private static let byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
+  public static func named(_ id: String) -> StatMetric? { byID[id] }
 
   /// The calendar sample metrics, kept per day by the app.
   public static let commitmentsSample = "calendar.commitments"
@@ -420,6 +428,9 @@ public struct StatsInput: Sendable {
   /// (task, day) pairs with a done event, across the whole input.
   let doneOnDay: Set<TaskDay>
   let weeklyPlans: [LocalDay: Set<UUID>]
+  let neglectEvents: [StatEvent]
+  public var timeZone: TimeZone = .current
+  public var through: Date = .distantFuture
 
   struct TaskDay: Hashable {
     var task: UUID
@@ -432,6 +443,9 @@ public struct StatsInput: Sendable {
   ) {
     self.weeklyPlans = weeklyPlans
     self.events = events.sorted { ($0.day, $0.at) < ($1.day, $1.at) }
+    neglectEvents = self.events.filter {
+      $0.kind == .projectStarving || $0.kind == .projectRecovered || $0.kind == .swapped
+    }
     self.samples = samples.sorted { $0.day < $1.day }
     self.daysOff = daysOff
     self.dataStart = dataStart
@@ -526,12 +540,7 @@ public enum StatsEngine {
       }.map(\.day))
     add("inbox.zeroDays", inbox.isEmpty ? nil : Double(zeroDays.count))
 
-    let shown = Set(
-      events.filter { $0.kind == .pickShown }.compactMap { event in
-        event.taskID.map { StatsInput.TaskDay(task: $0, day: event.day) }
-      })
-    add("picks.shown", Double(shown.count))
-    add("picks.finished", Double(shown.filter(input.doneOnDay.contains).count))
+    pickStats(events, add: add)
     let planned = Set(
       events.filter { $0.kind == .planned }.compactMap { event in
         event.taskID.map { StatsInput.TaskDay(task: $0, day: event.day) }
@@ -551,6 +560,7 @@ public enum StatsEngine {
     add("projects.starved", count(.projectStarving))
     add("projects.recovered", count(.projectRecovered))
     add("projects.swapped", count(.swapped))
+    neglectStats(input, range: range, add: add)
 
     for kind in Ritual.Kind.allCases {
       add("rituals.\(kind.rawValue).done", count(.ritualDone, tag: kind.rawValue))

@@ -201,15 +201,21 @@ extension Store {
           }
         }
         if let built, built < today {
-          days.formUnion((built.ordinal + 1...today.ordinal).map(LocalDay.init(ordinal:)))
+          // Finish yesterday's open neglect intervals through midnight.
+          days.formUnion((built.ordinal...today.ordinal).map(LocalDay.init(ordinal:)))
         } else if built == nil {
           days.insert(today)
         }
       }
+      // An open episode accrues time even when there are no new history rows.
+      let minute = String(Int(now.timeIntervalSince1970 / 60))
+      if try Self.meta(db, "openNeglectMinute").map({ $0 != minute }) == true {
+        days.insert(today)
+      }
       try db.execute(sql: "DELETE FROM statDirty")
       if let start = starts.values.min() {
         try Self.recompute(
-          db, config, days: days.filter { $0 >= start && $0 <= today }, today: today)
+          db, config, days: days.filter { $0 >= start && $0 <= today }, today: today, now: now)
       }
       try Self.setMeta(db, "fingerprint", config.fingerprint)
       try Self.setMeta(db, "dataStarts", startsKey)
@@ -267,8 +273,14 @@ extension Store {
       dataStart: start)
     let names = try writer.read(Self.groupNames)
     for kind in StatGroupKind.allCases where kind != .all {
-      let metrics = ["tasks.done", "tasks.dropped"]
-      func counts(_ rows: [StatValue]) -> [UUID: [String: Double]] {
+      var metrics = ["tasks.done", "tasks.dropped"]
+      if kind == .project {
+        metrics += [
+          "projects.starved", "projects.recovered", "projects.neglectedMinutes",
+          "projects.recoveryMinutes.mean", "projects.swapped",
+        ]
+      }
+      func grouped(_ rows: [StatValue]) -> [UUID: [String: Double]] {
         var result: [UUID: [String: Double]] = [:]
         for row in rows where row.group == kind && metrics.contains(row.metric) {
           if let id = row.groupID, let value = row.value {
@@ -277,25 +289,23 @@ extension Store {
         }
         return result
       }
-      let now = counts(values)
-      let before = counts(previous.filter { !$0.partial })
+      let now = grouped(values)
+      let before = grouped(previous.filter { !$0.partial })
       let ids = Set(now.keys).union(before.keys)
       for id in ids.sorted(by: {
         (names[kind]?[$0] ?? "", $0.uuidString) < (names[kind]?[$1] ?? "", $1.uuidString)
       }) {
-        // Sparse counts mean zero only when that metric covers the window.
-        var currentCounts: [String: Double] = [:]
-        var previousCounts: [String: Double] = [:]
-        for metric in metrics {
-          if report.value(metric) != nil { currentCounts[metric] = now[id]?[metric] ?? 0 }
-          if report.previousValue(metric) != nil {
-            previousCounts[metric] = before[id]?[metric] ?? 0
-          }
+        // A recovery in another project doesn't give this one a recovery time.
+        var current = now[id] ?? [:]
+        var prior = before[id] ?? [:]
+        for metric in metrics where metric != "projects.recoveryMinutes.mean" {
+          if current[metric] == nil, report.value(metric) != nil { current[metric] = 0 }
+          if prior[metric] == nil, report.previousValue(metric) != nil { prior[metric] = 0 }
         }
         report.groups.append(
           .init(
-            kind: kind, id: id, name: names[kind]?[id], metrics: metrics, values: currentCounts,
-            previousValues: previousCounts))
+            kind: kind, id: id, name: names[kind]?[id], metrics: metrics, values: current,
+            previousValues: prior))
       }
     }
     return report
@@ -428,7 +438,7 @@ extension Store {
 
   /// Recomputes every period that contains one of `days`, from one load of the log.
   static func recompute(
-    _ db: Database, _ config: StatsConfig, days: Set<LocalDay>, today: LocalDay
+    _ db: Database, _ config: StatsConfig, days: Set<LocalDay>, today: LocalDay, now: Date
   ) throws {
     guard !days.isEmpty else { return }
     var periods = Set<StatPeriod>()
@@ -438,7 +448,19 @@ extension Store {
       }
     }
     let range = periods.map(\.start).min()!...today
-    let input = try input(db, config, range: range)
+    var input = try input(db, config, range: range)
+    input.through = now
+    var open = Set<UUID>()
+    for event in input.events {
+      guard let id = event.projectID else { continue }
+      if event.kind == .projectStarving { open.insert(id) }
+      if event.kind == .projectRecovered { open.remove(id) }
+    }
+    if open.isEmpty {
+      try db.execute(sql: "DELETE FROM statMeta WHERE key = 'openNeglectMinute'")
+    } else {
+      try setMeta(db, "openNeglectMinute", String(Int(now.timeIntervalSince1970 / 60)))
+    }
     for period in periods {
       try db.execute(
         sql: "DELETE FROM statBucket WHERE period = ? AND start = ?",
@@ -497,6 +519,11 @@ extension Store {
         db, sql: "SELECT value FROM statMeta WHERE key = 'newEventsSince'")
       {
         result[.newEvents] = max(config.day(since), first)
+      }
+      if let since = try Date.fetchOne(
+        db, sql: "SELECT value FROM statMeta WHERE key = 'pickActionsSince'")
+      {
+        result[.pickActions] = max(config.day(since), first)
       }
       if let since = try Date.fetchOne(
         db, sql: "SELECT value FROM statMeta WHERE key = 'estimatesSince'")
@@ -575,16 +602,26 @@ extension Store {
         "\((($0["taskId"] as UUID?)?.uuidString) ?? "")@\(($0["at"] as Date).timeIntervalSince1970)"
       })
     var events: [StatEvent] = []
-    func add(_ event: StatEvent) { if range.contains(event.day) { events.append(event) } }
+    func add(_ event: StatEvent) {
+      // A project can enter this range already starving.
+      if range.contains(event.day)
+        || (event.day < range.lowerBound
+          && (event.kind == .projectStarving || event.kind == .projectRecovered))
+      {
+        events.append(event)
+      }
+    }
 
     for row in try Row.fetchAll(
       db,
       sql: """
         SELECT h.id, h.taskId, h.projectId, h.areaId, h.goalId, h.kind, h.at, h.utcOffset,
+          h.actionSource, h.displacedTaskId,
           h.detail, h.estimateUnknown, h.estimateLikely, h.estimateWidth, h.feedback, h.appointmentOnDay,
           t.createdAt AS taskCreatedAt
         FROM history h LEFT JOIN task t ON t.id = h.taskId
-        WHERE h.at >= ? AND h.at < ?
+        WHERE (h.at >= ? OR h.kind IN ('projectStarving', 'projectRecovered')) AND h.at < ?
+        ORDER BY h.at, h.rowid
         """, arguments: [from, to])
     {
       guard let stored = HistoryRecord.Kind(rawValue: row["kind"]) else { continue }
@@ -603,7 +640,10 @@ extension Store {
       case .appointmentMissed: kind = .appointmentMissed
       case .projectStarving: kind = .projectStarving
       case .projectRecovered: kind = .projectRecovered
-      case .worked, .statusChanged, .reopened, .weeklyPlan: continue
+      case .statusChanged:
+        guard detail == "next → inbox" else { continue }
+        kind = .sentBack
+      case .worked, .reopened, .weeklyPlan: continue
       }
       if kind == .done || kind == .dropped, cancelled.contains(row["id"]) { continue }
       let at: Date = row["at"]
@@ -626,7 +666,10 @@ extension Store {
           estimateLikely: row["estimateLikely"], estimateWidth: row["estimateWidth"],
           estimateUnknown: (row["estimateUnknown"] as Bool?) ?? false,
           feedback: (row["feedback"] as String?).flatMap(EstimateFeedback.init(rawValue:)),
-          appointmentOnDay: row["appointmentOnDay"]))
+          appointmentOnDay: row["appointmentOnDay"],
+          actionSource: detail == "completed in Reminders"
+            ? .reminders : (row["actionSource"] as String?).flatMap(ActionSource.init(rawValue:)),
+          displacedTaskID: row["displacedTaskId"]))
     }
     // Before v7 a ritual moved to another time could get a second expiry for a day already
     // settled; a day with a done or skip, or an earlier expiry, keeps only that.
@@ -710,9 +753,11 @@ extension Store {
       }
     }
     try calendarOutcomes(db, range: range, samples: &samples, daysOff: &daysOff)
-    return StatsInput(
+    var input = StatsInput(
       events: events, samples: samples, daysOff: daysOff,
       weeklyPlans: try weeklyPlans(db, config, range: range), dataStart: try dataStart(db, config))
+    input.timeZone = config.timeZone
+    return input
   }
 }
 
@@ -746,7 +791,7 @@ extension Store {
         db,
         sql: """
           SELECT projectId, kind FROM history
-          WHERE kind IN ('projectStarving', 'projectRecovered') ORDER BY at
+          WHERE kind IN ('projectStarving', 'projectRecovered') ORDER BY at, rowid
           """)
       {
         let project: UUID = row["projectId"]

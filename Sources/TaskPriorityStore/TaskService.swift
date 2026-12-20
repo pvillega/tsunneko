@@ -72,6 +72,19 @@ public enum TaskServiceError: Error, Equatable, CustomStringConvertible {
 public struct TaskService: Sendable {
   public let store: Store
   public let reminders: any ReminderWriter
+  private var source: ActionSource?
+
+  public func from(_ source: ActionSource) -> Self {
+    var copy = self
+    copy.source = source
+    return copy
+  }
+
+  private func recordAction(_ event: HistoryRecord) throws {
+    var event = event
+    event.actionSource = source
+    try store.record(event)
+  }
 
   public init(store: Store, reminders: any ReminderWriter) {
     self.store = store
@@ -232,7 +245,7 @@ public struct TaskService: Sendable {
     record.status = .done
     record.snoozedUntil = nil
     try store.save(record, at: now)
-    try store.record(HistoryRecord(done: record, at: now, feedback: feedback, id: completionID))
+    try recordAction(HistoryRecord(done: record, at: now, feedback: feedback, id: completionID))
     return record
   }
 
@@ -260,7 +273,7 @@ public struct TaskService: Sendable {
     record.snoozedUntil = until
     if let resumeNote, !resumeNote.isEmpty { record.resumeNote = resumeNote }
     try store.save(record, at: now)
-    try store.record(
+    try recordAction(
       HistoryRecord(
         taskId: id, projectId: record.projectId, kind: .snoozed, at: now,
         detail: ISO8601DateFormatter().string(from: until)))
@@ -306,7 +319,7 @@ public struct TaskService: Sendable {
       status == .dropped
       ? .dropped
       : closed.contains(previous) && !closed.contains(status) ? .reopened : .statusChanged
-    try store.record(
+    try recordAction(
       HistoryRecord(
         taskId: id, projectId: record.projectId, kind: kind, at: now,
         detail: "\(previous.rawValue) → \(status.rawValue)"))
@@ -361,8 +374,12 @@ public struct TaskService: Sendable {
     let task = context.tasks.filter { $0.projectID == projectID && context.isEligibleNow($0) }
       .sorted(by: EngineContext.planOrder).first
     if let task {
-      try store.record(
-        HistoryRecord(taskId: task.id, projectId: projectID, kind: .swapped, at: context.now))
+      var event = HistoryRecord(
+        taskId: task.id, projectId: projectID, kind: .swapped, at: context.now)
+      if case .task(let pick) = context.nowView().decision, pick.task.id != task.id {
+        event.displacedTaskId = pick.task.id
+      }
+      try recordAction(event)
     }
     return task
   }

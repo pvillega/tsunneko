@@ -59,18 +59,18 @@ extension AppModel {
   }
 
   /// `completionID` names the Done, so an estimate answered later goes to this one only.
-  func complete(_ id: UUID, completionID: UUID = UUID()) {
-    perform { try service.complete(id, now: AppClock.now, completionID: completionID) }
+  func complete(_ id: UUID, completionID: UUID = UUID(), source: ActionSource = .review) {
+    perform { try service.from(source).complete(id, now: AppClock.now, completionID: completionID) }
   }
 
   func snooze(_ id: UUID, _ preset: SnoozePreset, note: String?) {
     let until = preset.until(
       from: AppClock.now, calendar: .current, morningMinute: settings.workStartMinute)
-    perform { try service.snooze(id, until: until, resumeNote: note, now: AppClock.now) }
+    perform { try service.from(.now).snooze(id, until: until, resumeNote: note, now: AppClock.now) }
   }
 
-  func setStatus(_ id: UUID, _ status: TaskItem.Status) {
-    perform { try service.setStatus(id, status, now: AppClock.now) }
+  func setStatus(_ id: UUID, _ status: TaskItem.Status, source: ActionSource = .now) {
+    perform { try service.from(source).setStatus(id, status, now: AppClock.now) }
   }
 
   /// Whether the task's reminder repeats in Reminders.
@@ -80,10 +80,10 @@ extension AppModel {
   }
 
   /// Every Drop button. A routine asks first: skip this occurrence, or stop it repeating.
-  func drop(_ id: UUID) {
+  func drop(_ id: UUID, source: ActionSource = .now) {
     let task = record(id)
     let skip = {
-      self.setStatus(id, .dropped)
+      self.setStatus(id, .dropped, source: source)
       if self.lastError == nil, let task {
         self.guideReact(
           .dropped(GuideTask(id: id.uuidString, title: task.title), createdAt: task.createdAt))
@@ -103,7 +103,7 @@ extension AppModel {
       switch response {
       case .alertFirstButtonReturn: skip()
       case .alertSecondButtonReturn:
-        self.perform { try self.service.stopRoutine(id, now: AppClock.now) }
+        self.perform { try self.service.from(source).stopRoutine(id, now: AppClock.now) }
       default: break
       }
     }
@@ -116,15 +116,15 @@ extension AppModel {
   }
 
   func clarify(_ id: UUID, _ answer: Clarification) {
-    perform { try service.clarify(id, answer, now: AppClock.now) }
+    perform { try service.from(.inbox).clarify(id, answer, now: AppClock.now) }
     if lastError == nil { guideReact(.clarified) }
   }
 
   /// Swap to a project behind its share: its first eligible task jumps to the front of the plan.
-  func swap(to projectID: UUID) {
+  func swap(to projectID: UUID, source: ActionSource = .now) {
     perform {
       let context = try engineContext()
-      guard let task = try service.swap(to: projectID, context: context),
+      guard let task = try service.from(source).swap(to: projectID, context: context),
         var record = try store.task(id: task.id)
       else { return }
       let lowest = context.tasks.compactMap(\.planRank).min() ?? 0

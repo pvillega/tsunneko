@@ -293,6 +293,9 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
   public var estimateWidth: Int?
   public var feedback: EstimateFeedback?
   public var appointmentOnDay: Bool?
+  public var actionSource: ActionSource?
+  /// A swap's taskId is the destination. Only the displaced task counts as swapped away.
+  public var displacedTaskId: UUID?
   public var detail: String?
   /// Seconds from UTC where it happened, so the event stays on its local day after travel.
   public var utcOffset: Int?

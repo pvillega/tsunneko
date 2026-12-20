@@ -113,11 +113,11 @@ extension AppModel {
   }
 
   /// Done from the menu: completes the task, then lets the guide react.
-  func guideCompleted(_ id: UUID) {
-    guard let record = self.record(id) else { return complete(id) }
+  func guideCompleted(_ id: UUID, source: ActionSource = .now) {
+    guard let record = self.record(id) else { return complete(id, source: source) }
     let wasDone = record.status == .done
     let completionID = UUID()
-    complete(id, completionID: completionID)
+    complete(id, completionID: completionID, source: source)
     guard !wasDone, self.record(id)?.status == .done else { return }
     askAboutEstimate(record, completionID: completionID)
     var estimate: EstimateRange?

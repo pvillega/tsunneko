@@ -297,6 +297,15 @@ enum Schema {
       }
     }
     migrator.registerMigration("v11: task timing", migrate: taskTiming)
+    migrator.registerMigration("v12: pick actions") { db in
+      try db.alter(table: "history") { t in
+        t.add(column: "actionSource", .text)
+        t.add(column: "displacedTaskId", .blob)
+      }
+      try db.execute(
+        sql: "INSERT INTO statMeta (key, value) VALUES ('pickActionsSince', ?)", arguments: [Date()]
+      )
+    }
     return migrator
   }
 

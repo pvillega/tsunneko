@@ -243,7 +243,7 @@ struct ClarifyForm: View {
 
   func save() {
     if choice == .drop && model.isRoutine(record.id) {
-      model.drop(record.id)
+      model.drop(record.id, source: .inbox)
       close()
       return
     }

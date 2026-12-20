@@ -295,9 +295,13 @@ struct StatsTable: View {
       row("Weekly plan kept", ratio("weeklyPlan.kept", "weeklyPlan.planned"))
       row("Done outside weekly plans", count("weeklyPlan.unplanned"))
       row("Now picks finished", ratio("picks.finished", "picks.shown"))
+      pickRows
+      section("Neglected projects")
       row("Projects left behind", count("projects.starved"))
       row("Neglected projects revisited", count("projects.recovered"))
       row("Swaps", count("projects.swapped"))
+      row("Total time neglected", minutes("projects.neglectedMinutes"))
+      row("Average time to recover", minutes("projects.recoveryMinutes.mean"))
       section("Inbox")
       row("Median days to clarify", days("time.inInbox.median"))
       row("Inbox at period end", count("inbox.size.end"))
@@ -351,15 +355,22 @@ struct StatsTable: View {
       ForEach(groups, id: \.id) { group in
         let name = group.name ?? group.id.uuidString
         row("\(name)", ("", ""))
-        row(
-          "Done", (format(group.values["tasks.done"]), format(group.previousValues["tasks.done"])),
-          part: true)
-        row(
-          "Dropped",
-          (format(group.values["tasks.dropped"]), format(group.previousValues["tasks.dropped"])),
-          part: true)
+        row("Done", pair(group, "tasks.done"), part: true)
+        row("Dropped", pair(group, "tasks.dropped"), part: true)
+        if kind == .project {
+          row("Times left behind", pair(group, "projects.starved"), part: true)
+          row("Times revisited", pair(group, "projects.recovered"), part: true)
+          row("Swaps", pair(group, "projects.swapped"), part: true)
+          row("Total time neglected", pair(group, "projects.neglectedMinutes"), part: true)
+          row("Average time to recover", pair(group, "projects.recoveryMinutes.mean"), part: true)
+        }
       }
     }
+  }
+
+  func pair(_ group: StatsReport.Group, _ id: String) -> Pair {
+    let text = StatMetric.named(id)?.unit == .minutes ? minuteText : format
+    return (text(group.values[id]), text(group.previousValues[id]))
   }
 
   typealias Pair = (now: String, before: String)
@@ -385,11 +396,12 @@ struct StatsTable: View {
     return (text(report.value(id)), text(report.previousValue(id)))
   }
 
+  func minuteText(_ value: Double?) -> String {
+    value.map { String(localized: "\(Int($0.rounded())) min") } ?? none
+  }
+
   func minutes(_ id: String) -> Pair {
-    let text = { (value: Double?) in
-      value.map { String(localized: "\(Int($0.rounded())) min") } ?? none
-    }
-    return (text(report.value(id)), text(report.previousValue(id)))
+    (minuteText(report.value(id)), minuteText(report.previousValue(id)))
   }
 
   var none: String { String(localized: "No data") }

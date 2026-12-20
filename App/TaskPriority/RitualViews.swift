@@ -201,7 +201,7 @@ struct DailyPlanningView: View {
           RitualSection(
             "Missed yesterday or earlier", systemImage: "clock.badge.exclamationmark", tint: .orange
           ) {
-            ForEach(missed) { MissedRow(model: model, task: $0) }
+            ForEach(missed) { MissedRow(model: model, task: $0, source: .review) }
           }
         }
         RitualSection("Today's calendar", systemImage: "calendar") {

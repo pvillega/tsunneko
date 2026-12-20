@@ -152,7 +152,9 @@ let tools = [
       (next week's plan saved at Weekly Review), picks.finished / picks.shown. plan.unplanned \
       and weeklyPlan.unplanned count completions outside saved plans. Counts of events: \
       one task can be snoozed more than once. `groups` breaks Done and Dropped down by area, \
-      project and goal where recorded. Merges are separate. Streaks come last in `metrics`: \
+      project and goal where recorded. Merges are separate. Project groups also include swaps, \
+      neglect and recovery. Pick outcomes can overlap; only the first source per outcome counts. \
+      Streaks come last in `metrics`: \
       streak.<dailyPlanning|shutdown|taskDone|weeklyReview>.current and .best are the run and \
       best run at the end of the period (or today), in days (weeks for weeklyReview); days off \
       pause them. No task titles. Read-only.

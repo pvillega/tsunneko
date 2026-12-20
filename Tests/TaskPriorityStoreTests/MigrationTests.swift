@@ -14,6 +14,7 @@ import Testing
     "v6: stats", "v7: stats fixes", "v8: estimate feedback", "v9: unknown estimates by row",
     "v10: calendar outcomes",
     "v11: task timing",
+    "v12: pick actions",
   ]
 
   let area = UUID()
@@ -182,6 +183,7 @@ import Testing
         #expect(row.at == finished)
       }
       let app = try #require(rows.first { $0.id == historyIDs[0] })
+      #expect(app.actionSource == nil && app.displacedTaskId == nil)
       #expect(app.kind == .done && app.minutes == 30 && app.taskId == done)
       #expect(app.projectId == project)
       #expect(app.estimateLikely == (ran("v8: estimate feedback") ? 30 : nil))

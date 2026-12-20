@@ -75,7 +75,7 @@ struct WeeklyReviewView: View {
         RitualRow(title: Text(item.title), detail: Text("deleted or moved away in Reminders")) {
           TaskIcon(systemName: "questionmark.circle", color: .orange)
         } trailing: {
-          Button("Drop") { model.drop(item.id) }
+          Button("Drop") { model.drop(item.id, source: .review) }
         }
       }
     }
@@ -88,7 +88,7 @@ struct WeeklyReviewView: View {
         RitualRow(title: Text(item.title), detail: item.waitingFor.map { Text($0) }) {
           TaskIcon(systemName: "hourglass", color: .green)
         } trailing: {
-          Button("Got it") { model.setStatus(item.id, .next) }
+          Button("Got it") { model.setStatus(item.id, .next, source: .review) }
           Button("Done") { model.complete(item.id) }
         }
       }

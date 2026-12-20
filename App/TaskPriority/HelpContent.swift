@@ -317,11 +317,15 @@ extension HelpTopic {
       .text(
         "Compare this period with the one before. Below the totals, **By area**, **By project** and **By goal** show **Done** and **Dropped** where those links were recorded at the time. Merges never count as drops. A task can appear in all three breakdowns, so don't add them together."
       ),
+      .text(
+        "**By project** also shows **Times left behind**, **Times revisited**, **Swaps** and **Total time neglected**. **Average time to recover** uses only returns that Tsunneko can match to the start of a gap. Without a match it shows “No data”."
+      ),
       .bullets([
         "**Tasks**: **Done** (completed in Tsunneko or in Reminders; a task marked done and then reopened doesn't count, and marking it Done twice counts once), **Dropped**, **Merged as duplicates**, **Captured** and **Clarified**. **Median days to done** measures the whole time from capture to Done. **Median days in the inbox** and **Median days as a next action** use only finished tasks whose status Tsunneko tracked from capture. They include tasks that spent zero time in either status and leave out time in Waiting and Someday.",
         "**Delays**: **Delayed** adds up **Snoozes**, **Missed appointments** (an appointment reminder still open after its time) and **Missed deadlines** (a real deadline that passed with the task open, also when you finish it late before the app next syncs). It counts events, so a task snoozed twice counts twice, and shows “No data” unless all three have data.",
         "**Daily plan kept** and **Weekly plan kept** show the share of planned tasks you finished that day or week. **Done outside daily plans** and **Done outside weekly plans** count other tasks you finished on days or weeks with a saved plan. Each plan that overlaps the period counts once. Only work finished in the period counts toward it.",
-        "**Now picks finished** shows the share of tasks Now showed you that you finished the same day. You can also see **Projects left behind**, **Neglected projects revisited** and **Swaps**.",
+        "**Now picks finished**: each task Now shows counts once a day. The percentages show what you did later that day, overall and by reason. They can overlap: you can snooze a pick and still finish it. Each action counts once per pick, under the first place you took it. **Sent back to Inbox** counts Back to inbox. **Swapped away** counts the pick you left, not the task you chose.",
+        "**Neglected projects** counts each time a project fell behind or recovered, and each swap to it. **Total time neglected** adds up time behind within the period, including ongoing gaps. **Average time to recover** uses the full length of gaps that ended in the period, even if they began earlier.",
         "**Inbox**: **Median days to clarify** measures time from capture for all tasks clarified in the period. **Inbox at period end** shows the size the last time the app ran in the period. **Days the inbox was empty** counts a day once if Tsunneko saw the inbox empty, even if it filled up again.",
         "**Goals**: **Goals achieved**, **Goals dropped** and the **Check-ins** answered On track, Slow and Stuck.",
         "**Rituals**: for each ritual, the times you did it, **Skipped** and **Expired** (the banner ran out with nothing done). Each ritual has at most one outcome a day.",

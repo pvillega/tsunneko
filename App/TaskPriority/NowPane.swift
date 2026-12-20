@@ -50,6 +50,10 @@ struct DecisionCard: View {
       CommitmentCard(model: model, commitment: commitment, now: now)
     case .task(let pick):
       TaskCard(model: model, pick: pick, timeline: timeline)
+        .onChange(of: pick.task.id, initial: true) {
+          // Done or Snooze can reveal the next pick without reopening the panel or syncing.
+          model.recordPickShown(at: now)
+        }
     case .nothing:
       VStack(alignment: .leading, spacing: 4) {
         Label("Nothing to do right now", systemImage: "cup.and.saucer.fill")
@@ -427,6 +431,7 @@ struct MissedList: View {
 struct MissedRow: View {
   let model: AppModel
   let task: TaskItem
+  var source: ActionSource = .now
 
   var body: some View {
     HStack(spacing: 8) {
@@ -434,8 +439,8 @@ struct MissedRow: View {
       Text(task.time?.formatted(date: .abbreviated, time: .shortened) ?? "")
         .font(.caption).foregroundStyle(.secondaryText)
       Spacer()
-      Button("Done") { model.guideCompleted(task.id) }
-      Button("Drop") { model.drop(task.id) }
+      Button("Done") { model.guideCompleted(task.id, source: source) }
+      Button("Drop") { model.drop(task.id, source: source) }
     }
     .capsuleButton().buttonBorderShape(.capsule).controlSize(.small)
     .font(.callout)

@@ -74,7 +74,7 @@ struct BoardView: View {
       }
       Spacer(minLength: 0)
       if starving {
-        Button("Swap to this project") { model.swap(to: project.id) }
+        Button("Swap to this project") { model.swap(to: project.id, source: .board) }
           .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.small)
       }
     }

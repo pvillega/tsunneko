@@ -25,7 +25,7 @@ public struct IPCHandler: Sendable {
     streaks: (@Sendable (Date) throws -> [Streak])? = nil
   ) {
     self.streaks = streaks
-    self.service = service
+    self.service = service.from(.mcp)
     self.engineContext = engineContext
     self.changed = changed
     self.calendar = calendar
