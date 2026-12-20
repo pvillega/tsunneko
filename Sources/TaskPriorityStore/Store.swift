@@ -128,7 +128,9 @@ public final class Store: Sendable {
       if let statuses {
         request = request.filter(statuses.map(\.rawValue).contains(Column("status")))
       }
-      return try request.order(Column("createdAt"), Column("id")).fetchAll(db)
+      // Tasks created together, such as one import, come back in title order, so every fresh
+      // database lists them the same way; ids are random.
+      return try request.order(Column("createdAt"), Column("title"), Column("id")).fetchAll(db)
     }
   }
 

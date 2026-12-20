@@ -74,6 +74,27 @@ private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
     #expect(try store.task(id: inbox.id)?.deletedAt == at(0, 10))
   }
 
+  @Test func tasksCreatedTogetherComeBackInTitleOrder() throws {
+    let store = try Store.inMemory()
+    let now = at(0, 9)
+    let work = Area(name: "Work", kind: .work, weeklyHours: 40)
+    try store.save(AreaRecord(work, at: now), at: now)
+    // Ids sort the opposite way to the titles, so ordering by id would reverse them.
+    for (id, title) in [
+      ("00000000-0000-0000-0000-000000000003", "Buy ink"),
+      ("00000000-0000-0000-0000-000000000002", "Call Ana"),
+      ("00000000-0000-0000-0000-000000000001", "Draft roadmap"),
+    ].reversed() {
+      let task = TaskItem(
+        id: UUID(uuidString: id)!, title: title, areaID: work.id, status: .inbox, createdAt: now)
+      try store.save(TaskRecord(task, at: now), at: now)
+    }
+    let earlier = TaskItem(title: "Zip files", areaID: work.id, status: .inbox, createdAt: at(0, 8))
+    try store.save(TaskRecord(earlier, at: at(0, 8)), at: at(0, 8))
+    #expect(
+      try store.tasks().map(\.title) == ["Zip files", "Buy ink", "Call Ana", "Draft roadmap"])
+  }
+
   @Test func historyFeedsStarvationInputs() throws {
     let store = try Store.inMemory()
     let work = Area(name: "Work", kind: .work, weeklyHours: 40)
