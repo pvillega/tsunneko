@@ -13,7 +13,7 @@ Each test here checks one rule from the requirements document (linked from `docs
 | NOW-8 | C6, Q11 | More work on a project, in minutes or by working it now, never makes it starving |
 | TODAY-1 | C10, R2-Q4 | Today lists at most 3 tasks per project, each in its own project's group and doable at some point today, and has a group for whatever Now picks |
 | TIME-1 | One countdown rule, 10 Dec 2026 | The countdown runs to the next commitment's leave-by (start minus travel), in whole minutes rounded up; the heads-up shows in the 10 minutes before |
-| CAP-1 | Q14, R2-Q6 | Capacity is amber above 85% and red above 100%; marking a holiday never adds capacity (except OPEN-2) |
+| CAP-1 | Q14, R2-Q6 | Capacity is amber above 85% and red above 100%; marking a holiday never adds capacity, and a day off in Calendar wins over a marked half holiday (OPEN-2) |
 | STORE-1 | Q4, C25 | No task row is ever hard-deleted, over any sequence of actions and syncs |
 | STORE-2 | C20, Q2 | Capture writes nothing to Reminders |
 | STORE-3 | Q9 | Sync never soft-deletes a row; a reminder missing from Reminders flags its open row as orphaned |
@@ -33,10 +33,6 @@ The full proposal, with the rules still to add, is the Amp document "Requirement
 - Inputs describe themselves from their raw fields, never from values the code under test computes.
 - Each property records which states its inputs reached and fails below a floor. If a generator change makes a floor fail, fix the generator, not the floor.
 - Leaving a case out of a rule while its requirement is undecided needs an `OPEN-n` name that links the open question, and must be as narrow as that question.
-
-## Open questions
-
-- **OPEN-2** (CAP-1): a half holiday marked on a day Calendar already shows as a day off (an all-day busy event) replaces that day off, so the day counts as half free and work is offered again. The requirements don't say whether the marked half holiday or the calendar's day off should win. CAP-1 leaves out only that case until the owner decides.
 
 ## When a rule fails
 

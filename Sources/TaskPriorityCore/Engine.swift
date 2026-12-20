@@ -126,11 +126,13 @@ public struct NowView: Hashable, Sendable {
 extension EngineContext {
   // MARK: Days and hours
 
+  /// A day off in Calendar wins over a half holiday marked in the app (OPEN-2).
   func holiday(on date: Date) -> Holiday? {
-    holidays.first { calendar.isDate($0.day, inSameDayAs: date) }
-      ?? events.first { event in
-        isDayOff(event) && marks[event.key] != .skipped && event.start <= date && date < event.end
-      }.map { Holiday(day: calendar.startOfDay(for: $0.start)) }
+    let marked = holidays.first { calendar.isDate($0.day, inSameDayAs: date) }
+    if let marked, !marked.isHalf { return marked }
+    return events.first { event in
+      isDayOff(event) && marks[event.key] != .skipped && event.start <= date && date < event.end
+    }.map { Holiday(day: calendar.startOfDay(for: $0.start)) } ?? marked
   }
 
   /// An all-day event classified as time off, or an all-day event shown as busy in a commitment

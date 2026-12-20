@@ -180,18 +180,7 @@ let moreWorkGen = zip(pickGen, Gen.int(in: 0...2), Gen.int(in: 0...3000), Gen.bo
       #expect(capacity.level == expected, "CAP-1 · Q14: load \(load) shows \(capacity.level)")
       var withHoliday = context
       let holiday = context.calendar.date(byAdding: .day, value: day, to: week.start)!
-      // OPEN-2: a half holiday marked on a day Calendar already shows as a day off (an all-day busy
-      // event, 7b) replaces that day off, so capacity rises and work returns. Which one wins is
-      // not decided yet; until it is, only that case is left out.
-      let calendarDayOff = context.events.contains {
-        $0.isAllDay && ($0.availability == .busy || $0.availability == .unavailable)
-          && !$0.isCancelled && !$0.isDeclined && context.marks[$0.key] != .skipped
-          && $0.start <= holiday && holiday < $0.end
-      }
-      if isHalf && calendarDayOff {
-        reach.record(["OPEN-2 skipped"])
-        return
-      }
+      // OPEN-2: a day off in Calendar wins over a half holiday marked on the same day.
       withHoliday.holidays.append(Holiday(day: holiday, isHalf: isHalf))
       let less = withHoliday.capacity(week: week, planned: planned)
       #expect(

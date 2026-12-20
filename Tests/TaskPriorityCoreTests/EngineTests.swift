@@ -203,6 +203,11 @@ func pickedTitle(_ view: NowView) -> String? {
     var birthday = allDay(.busy)
     birthday.classifications["away"] = .birthday
     #expect(pickedTitle(birthday.nowView()) == "Write report")
+
+    // A half holiday marked on a day Calendar already shows as off keeps the day off (OPEN-2).
+    var halfOnDayOff = allDay(.busy)
+    halfOnDayOff.holidays = [Holiday(day: Week.at(2, 0), isHalf: true)]
+    #expect(pickedTitle(halfOnDayOff.nowView()) == "Mow lawn")
   }
 
   @Test func projectUnseenForThreeWorkingDaysWins() {
