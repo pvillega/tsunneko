@@ -28,6 +28,8 @@ public final class SyncService: @unchecked Sendable {
   /// Lists to import as next actions in that pass, and the callers waiting for it.
   private var pendingImportAsNext = Set<String>()
   private var waiters: [CheckedContinuation<Report?, Error>] = []
+  /// Callers of `syncNow(prepare:)` waiting for the running pass to end before they take over.
+  private var holders: [CheckedContinuation<Void, Never>] = []
 
   public init(
     bridge: any RemindersBridge, store: Store, snapshots: SnapshotStore,
@@ -67,15 +69,25 @@ public final class SyncService: @unchecked Sendable {
   /// returns nil at once; a request with `importAsNext` lists waits for that pass, which imports
   /// them, and returns its report. Onboarding's lists used to be lost this way when a sync
   /// triggered by a change notification was already running.
+  ///
+  /// `prepare` runs first, with no other pass running and none starting until this pass is done,
+  /// such as onboarding saving its list roles: a pass that read them halfway imported the lists
+  /// saved so far into the inbox. Passes requested meanwhile run once after this one.
   @discardableResult
-  public func syncNow(now: Date? = nil, importAsNext: Set<String> = []) async throws -> Report? {
-    if importAsNext.isEmpty {
+  public func syncNow(
+    now: Date? = nil, importAsNext: Set<String> = [],
+    prepare: (@Sendable () async throws -> Void)? = nil
+  ) async throws -> Report? {
+    if prepare != nil {
+      await claimExclusively()
+    } else if importAsNext.isEmpty {
       guard claim() else { return nil }
     } else if let report = try await claimOrWait(importAsNext) {
       return report
     }
     var waiting: [CheckedContinuation<Report?, Error>] = []
     do {
+      try await prepare?()
       let report = try await reconcileOnce(now: now ?? clock(), importAsNext: importAsNext)
       while let turn = release() {
         waiting = turn.waiters
@@ -87,7 +99,10 @@ public final class SyncService: @unchecked Sendable {
     } catch {
       // A failed pass must not leave `running` set, or every later sync would be skipped.
       let rest = queue.sync {
-        defer { (running, pending, pendingImportAsNext, waiters) = (false, false, [], []) }
+        defer {
+          (pending, pendingImportAsNext, waiters) = (false, [], [])
+          handOff()
+        }
         return waiters
       }
       for waiter in waiting + rest { waiter.resume(throwing: error) }
@@ -125,6 +140,31 @@ public final class SyncService: @unchecked Sendable {
     }
   }
 
+  /// Waits until no pass runs, then claims the sync.
+  private func claimExclusively() async {
+    await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+      let claimed = queue.sync {
+        if running {
+          holders.append(continuation)
+          return false
+        }
+        running = true
+        return true
+      }
+      if claimed { continuation.resume() }
+    }
+  }
+
+  /// Ends the claim, or passes it to the first caller waiting in `claimExclusively`. Call on
+  /// `queue`.
+  private func handOff() {
+    if holders.isEmpty {
+      running = false
+    } else {
+      holders.removeFirst().resume()
+    }
+  }
+
   /// Claims the sync and returns nil, or, when one is running, queues `importAsNext` for the pass
   /// after it and returns that pass's report.
   private func claimOrWait(_ importAsNext: Set<String>) async throws -> Report? {
@@ -150,7 +190,7 @@ public final class SyncService: @unchecked Sendable {
   )? {
     queue.sync {
       guard pending else {
-        running = false
+        handOff()
         return nil
       }
       defer { (pending, pendingImportAsNext, waiters) = (false, [], []) }

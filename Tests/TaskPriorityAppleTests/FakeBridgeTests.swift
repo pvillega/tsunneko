@@ -103,6 +103,35 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     #expect(!entries.contains { $0.title == "Lost" })
   }
 
+  /// A sync requested while onboarding saves its list roles, as a change notification would,
+  /// waits until they are all saved, so it can't import a mapped list's reminders into the inbox.
+  @Test func syncDuringPrepareWaitsForAllRoles() async throws {
+    let bridge = try open()
+    defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+    let store = try Store.inMemory()
+    let sync = SyncService(
+      bridge: bridge, store: store,
+      snapshots: SnapshotStore(directory: file.deletingLastPathComponent()))
+    let home = Area(name: "Home", kind: .personal, weeklyHours: 10)
+    let errands = Project(name: "Errands", areaID: home.id, share: 0.1)
+    try store.save(AreaRecord(home, at: now), at: now)
+    let midway = Counter()
+
+    let report = try await sync.syncNow(now: now, importAsNext: ["list-home", "list-errands"]) {
+      try store.save(AreaRecord(home, reminderListID: "list-home", at: now), at: now)
+      if try await sync.syncNow(now: now) != nil { midway.value += 1 }
+      try store.save(ProjectRecord(errands, reminderListID: "list-errands", at: now), at: now)
+    }
+
+    #expect(midway.value == 0)
+    #expect(report?.result.imported.count == 7)
+    // The sync requested midway runs after this one, with every role saved.
+    try await sync.syncNow(now: now)
+    let tasks = try store.tasks()
+    #expect(tasks.filter { $0.status == .inbox }.map(\.title) == [])
+    #expect(tasks.filter { $0.status == .next }.count == 7)
+  }
+
   @Test func doneRoutineHidesUntilItsNextDateThenComesBack() async throws {
     let bridge = try open()
     defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }

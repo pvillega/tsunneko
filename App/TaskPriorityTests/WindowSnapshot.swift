@@ -27,6 +27,11 @@ import XCTest
     setenv("TZ", "Europe/Madrid", 1)
     tzset()
     NSTimeZone.resetSystemTimeZone()
+    // Preferences belong to the data folder, which is the same path every run, so clear what an
+    // earlier run left, such as which calendar entries onboarding already prefilled.
+    for key in UserDefaults.app.dictionaryRepresentation().keys {
+      UserDefaults.app.removeObject(forKey: key)
+    }
     let model = AppModel()
     Task { @MainActor in
       while model.lastSync == nil { try await Task.sleep(for: .milliseconds(50)) }

@@ -228,50 +228,63 @@ extension AppModel {
     do {
       let snapshot = await bridge.snapshot(reason: "onboarding apply", at: now)
       let url = try sync.snapshots.write(snapshot)
-      var nextLists = Set<String>()
       let saved = savedListChoices
-      for (listID, choice) in choices {
-        // A changed choice replaces the list's old role, including "Not used" on a mapped list.
-        if let old = saved[listID], old != choice { try clearRole(old, of: listID, at: now) }
-        switch choice {
-        case .notUsed: break
-        case .area(let id):
-          guard var area = areas.first(where: { $0.id == id }) else { continue }
-          area.reminderListID = listID
-          try store.save(area, at: now)
-          if asNext { nextLists.insert(listID) }
-        case .project(let id):
-          guard var project = projects.first(where: { $0.id == id }) else { continue }
-          if project.reminderListID != listID {
-            project.reminderListID = listID
-            try store.save(project, at: now)
-          }
-          if asNext { nextLists.insert(listID) }
-        case .newProject(let name, let areaID):
-          // Applying twice must not create a second project for the same list.
-          if projects.contains(where: { $0.reminderListID == listID }) {
-            if asNext { nextLists.insert(listID) }
-            continue
-          }
-          try store.save(
-            ProjectRecord(
-              Project(name: name, areaID: areaID, share: settings.newProjectShare),
-              reminderListID: listID, at: now),
-            at: now)
-          if asNext { nextLists.insert(listID) }
-        case .someday: UserDefaults.app.set(listID, forKey: "list.someday")
-        case .somedayProjects: UserDefaults.app.set(listID, forKey: "list.somedayProjects")
-        case .waiting: UserDefaults.app.set(listID, forKey: "list.waiting")
-        case .rituals: UserDefaults.app.set(listID, forKey: "list.rituals")
-        }
+      let nextLists: Set<String> =
+        asNext
+        ? Set(
+          choices.compactMap { listID, choice in
+            switch choice {
+            case .area, .project, .newProject: listID
+            default: nil
+            }
+          }) : []
+      // Roles are saved while no sync runs, so no pass reads half of them (SyncService.syncNow).
+      let report = try await sync.syncNow(now: now, importAsNext: nextLists) { @MainActor in
+        try self.saveRoles(choices, saved: saved, at: now)
       }
-      let report = try await sync.syncNow(now: now, importAsNext: nextLists)
       changed()
       let imported = report?.result.imported.count ?? 0
       return
         "Snapshot saved (\(url.lastPathComponent)). Imported \(imported) \(imported == 1 ? "reminder" : "reminders")."
     } catch {
       return "Onboarding failed: \(error)"
+    }
+  }
+
+  /// Gives each list its chosen role, replacing the role it had (`saved`).
+  private func saveRoles(
+    _ choices: [String: ListChoice], saved: [String: ListChoice], at now: Date
+  ) throws {
+    for (listID, choice) in choices {
+      // A changed choice replaces the list's old role, including "Not used" on a mapped list.
+      if let old = saved[listID], old != choice { try clearRole(old, of: listID, at: now) }
+      switch choice {
+      case .notUsed: break
+      case .area(let id):
+        guard var area = areas.first(where: { $0.id == id }) else { continue }
+        area.reminderListID = listID
+        try store.save(area, at: now)
+      case .project(let id):
+        guard var project = projects.first(where: { $0.id == id }) else { continue }
+        if project.reminderListID != listID {
+          project.reminderListID = listID
+          try store.save(project, at: now)
+        }
+      case .newProject(let name, let areaID):
+        // Applying twice must not create a second project for the same list.
+        if projects.contains(where: { $0.reminderListID == listID }) {
+          continue
+        }
+        try store.save(
+          ProjectRecord(
+            Project(name: name, areaID: areaID, share: settings.newProjectShare),
+            reminderListID: listID, at: now),
+          at: now)
+      case .someday: UserDefaults.app.set(listID, forKey: "list.someday")
+      case .somedayProjects: UserDefaults.app.set(listID, forKey: "list.somedayProjects")
+      case .waiting: UserDefaults.app.set(listID, forKey: "list.waiting")
+      case .rituals: UserDefaults.app.set(listID, forKey: "list.rituals")
+      }
     }
   }
 
