@@ -471,7 +471,6 @@ extension HelpTopic {
         "Besides Done, the guide may react right after these actions. Each has its own wait, and a reaction speaks only if the menu is open: when you did it in another window, it waits and speaks the next time you open the menu, if that is within 2 hours."
       ),
       .bullets([
-        "An achievement unlocks: once for each achievement.",
         "You finish or skip a ritual: once per ritual a day. Finishing Shutdown also keeps the goodbye quiet.",
         "You mark a goal Achieved or Dropped: once per goal a day.",
         "You check in on a goal: at most once every 30 minutes, so a Weekly Review that checks in several goals says one thing.",

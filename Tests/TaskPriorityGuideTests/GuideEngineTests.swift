@@ -592,6 +592,126 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     #expect(speak(plain(), at(0, 12), [unlocked("late")], memory: &memory) == .achievementUnlocked)
   }
 
+  private func unlock(_ id: String, adoration: Bool = false) -> GuideEvent {
+    .achievementUnlocked(id: id, name: "Badge \(id)", adoration: adoration)
+  }
+
+  private func queued(_ ids: [String], adoration: Bool = false, at date: Date) -> GuideMemory {
+    var memory = GuideMemory()
+    for id in ids {
+      memory.queue(GuideAchievement(id: id, name: "Badge \(id)", adoration: adoration), at: date)
+    }
+    return memory
+  }
+
+  private func tags(_ bubble: GuideBubble?) -> Set<String>? {
+    let lines = Array(tsunneko.lines.values.joined()) + Array(generic.values.joined())
+    return bubble.flatMap { bubble in lines.first { $0.id == bubble.lineID }?.tags }
+  }
+
+  @Test func aBurstOfPraiseGivesOneSeveralLine() {
+    var memory = GuideMemory()
+    var random = Seeded(state: 1)
+    let bubble = engine().decide(
+      snapshot(at(0, 10)), events: [unlock("a"), unlock("b"), unlock("c")], memory: &memory,
+      now: at(0, 10), using: &random)
+    #expect(bubble?.trigger == .achievementUnlocked)
+    #expect(tags(bubble) == ["several"])
+    #expect(bubble?.text.contains("3") == true, "\(bubble?.text ?? "")")
+    // The burst spoke once; nothing is left for the next opening.
+    #expect(speak(engine(), at(0, 11), memory: &memory) == nil)
+  }
+
+  @Test func anAdorationInABurstSpeaksAloneAndCoversThePraise() {
+    var memory = GuideMemory()
+    let bubble = engine().decide(
+      snapshot(at(0, 10)), events: [unlock("a"), unlock("year", adoration: true), unlock("c")],
+      memory: &memory, now: at(0, 10))
+    #expect(tags(bubble) == ["adoration"])
+    #expect(bubble?.text.contains("Badge year") == true, "\(bubble?.text ?? "")")
+    #expect(speak(engine(), at(0, 11), memory: &memory) == nil)
+  }
+
+  @Test func threeAdorationsSpeakOneAMenuOpeningOldestFirst() {
+    var memory = GuideMemory()
+    for (minute, id) in ["first", "second", "third"].enumerated() {
+      memory.queue(GuideAchievement(id: id, name: id, adoration: true), at: at(0, 9, minute))
+    }
+    func open(_ now: Date, opened: Date? = nil) -> String? {
+      engine().decide(snapshot(opened ?? now), memory: &memory, now: now)?.text
+    }
+    #expect(open(at(0, 10))?.contains("first") == true)
+    // A later action in the same opening doesn't bring the next one.
+    #expect(open(at(0, 10, 5), opened: at(0, 10)) == nil)
+    #expect(open(at(0, 11))?.contains("second") == true)
+    #expect(open(at(0, 12))?.contains("third") == true)
+    #expect(open(at(0, 13)) == nil)
+  }
+
+  @Test func praiseWaitsSevenDaysAndAdorationSixty() {
+    let day = 86400.0
+    let unlocked = at(0, 9)
+    for (adoration, days) in [(false, 7.0), (true, 60.0)] {
+      let memory = queued(["a"], adoration: adoration, at: unlocked)
+      var before = memory
+      var after = memory
+      let justBefore = unlocked.addingTimeInterval(days * day - 60)
+      let justAfter = unlocked.addingTimeInterval(days * day + 60)
+      #expect(speak(engine(), justBefore, memory: &before) == .achievementUnlocked, "\(days)")
+      #expect(speak(engine(), justAfter, memory: &after) == nil, "\(days)")
+    }
+  }
+
+  @Test func atMostThreePraiseBubblesADayAndAdorationIsNotCounted() {
+    var memory = GuideMemory()
+    for hour in 10...12 {
+      #expect(
+        speak(engine(), at(0, hour), [unlock("p\(hour)")], memory: &memory)
+          == .achievementUnlocked)
+    }
+    #expect(speak(engine(), at(0, 13), [unlock("p13")], memory: &memory) == nil)
+    #expect(
+      speak(engine(), at(0, 14), [unlock("love", adoration: true)], memory: &memory)
+        == .achievementUnlocked)
+    // The fourth praise was dropped, not kept for tomorrow; tomorrow's praise speaks.
+    #expect(speak(engine(), at(1, 10), memory: &memory) == nil)
+    #expect(speak(engine(), at(1, 11), [unlock("next")], memory: &memory) == .achievementUnlocked)
+  }
+
+  @Test func anAchievementOutranksAllButHeadsUpsAndWaitsDuringATakeover() {
+    let meeting = { (snapshot: inout GuideSnapshot) in
+      snapshot.nextCommitment = .init(id: "m", title: "Standup", takeover: at(0, 10, 10))
+      snapshot.deadlinesPassed = [.init(task: task("a"), due: at(0, 8))]
+      snapshot.doneToday = 3
+    }
+    var memory = GuideMemory()
+    #expect(speak(plain(), at(0, 10), [done(), unlock("a")], memory: &memory, meeting) == .headsUp)
+    // Later in the same opening, the unlock beats the Done and the overdue remark.
+    let action = snapshot(at(0, 10)) {
+      $0.deadlinesPassed = [.init(task: task("a"), due: at(0, 8))]
+      $0.doneToday = 3
+    }
+    let bubble = plain().decide(action, events: [done("e")], memory: &memory, now: at(0, 10, 1))
+    #expect(bubble?.trigger == .achievementUnlocked)
+
+    var takeover = GuideMemory()
+    let busy = { (snapshot: inout GuideSnapshot) in snapshot.commitmentInProgress = true }
+    #expect(
+      speak(plain(), at(0, 10), [done(), unlock("b")], memory: &takeover, busy) == .taskCompleted)
+    #expect(speak(plain(), at(0, 11), memory: &takeover) == .achievementUnlocked)
+  }
+
+  @Test func unlocksStayQueuedOnQuietAndThroughASavedMemory() throws {
+    var memory = GuideMemory()
+    #expect(speak(plain(.quiet), at(0, 10), [unlock("a")], memory: &memory) == nil)
+    var saved = try JSONDecoder().decode(
+      GuideMemory.self, from: JSONEncoder().encode(memory))
+    #expect(speak(plain(), at(0, 11), memory: &saved) == .achievementUnlocked)
+    // A memory saved before the queue existed still loads.
+    let old = try JSONDecoder().decode(GuideMemory.self, from: Data(#"{"bubbles": []}"#.utf8))
+    #expect(old == GuideMemory())
+  }
+
   @Test func aFinishedShutdownSilencesEndOfDayButASkippedOneDoesNot() {
     for (skipped, expected) in [(false, nil), (true, GuideTrigger.endOfDay)] {
       var memory = GuideMemory()
@@ -748,6 +868,28 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
       for line in pack.lines.values.joined() {
         #expect(ids.insert(line.id).inserted, "line id \(line.id) is used twice")
       }
+    }
+  }
+
+  /// Tsunneko has her own lines for a burst and for adoration; the shared pool has burst lines
+  /// but no adoration, so every other guide adores in its own voice, falling back to its praise.
+  @Test func achievementBurstsAndAdorationHaveTheirLines() {
+    let several = GuideEngine.Candidate(
+      trigger: .achievementUnlocked, key: "k", values: ["achievement": "A", "count": "3"],
+      tags: ["several"])
+    let adoration = GuideEngine.Candidate(
+      trigger: .achievementUnlocked, key: "k", values: ["achievement": "A"], tags: ["adoration"])
+    let tsunnekoLines = engine().eligible(tsunneko.lines, for: adoration)
+    #expect(tsunnekoLines.filter { $0.tags == ["adoration"] }.count >= 2)
+    #expect(
+      engine().eligible(tsunneko.lines, for: several).filter { $0.tags == ["several"] }.count >= 2)
+    #expect(!engine().eligible(generic, for: several).filter { $0.tags == ["several"] }.isEmpty)
+    #expect(generic.values.joined().allSatisfy { !$0.tags.contains("adoration") })
+    for pack in packs {
+      var random = Seeded(state: 7)
+      let line = engine(pack: pack).line(
+        for: adoration, memory: GuideMemory(), now: at(0, 10), using: &random)
+      #expect(line?.id.hasPrefix("\(pack.id).") == true, "\(pack.id): \(line?.id ?? "none")")
     }
   }
 

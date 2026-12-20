@@ -25,7 +25,7 @@ public enum GuideTrigger: String, CaseIterable, Codable, CodingKeyRepresentable,
     case .idle: ["hours", "task"]
     case .endOfDay: ["done", "time"]
     case .statsMilestone: ["count", "days"]
-    case .achievementUnlocked: ["achievement"]
+    case .achievementUnlocked: ["achievement", "count"]
     case .ritualFinished: ["done"]
     case .goalClosed, .goalCheckedIn: ["goal"]
     case .inboxCleared: ["count"]
@@ -55,8 +55,9 @@ public enum GuideTrigger: String, CaseIterable, Codable, CodingKeyRepresentable,
     case .goalCheckedIn: Set(GoalCheckIn.Rating.allCases.map(\.rawValue))
     case .welcomeBack: ["long", "backlog"]
     case .weekRecap: ["record", "better", "quiet"]
-    case .inboxGrowing, .projectStarving, .achievementUnlocked, .inboxCleared, .projectSwapped,
-      .taskDropped, .streaksSafe:
+    case .achievementUnlocked: ["several", "adoration"]
+    case .inboxGrowing, .projectStarving, .inboxCleared, .projectSwapped, .taskDropped,
+      .streaksSafe:
       []
     }
   }
@@ -347,8 +348,9 @@ public enum GuideEvent: Sendable {
   /// A task marked Done. `minutesWorked` is set only when the app knows it.
   case completed(
     GuideTask, createdAt: Date, estimate: EstimateRange? = nil, minutesWorked: Int? = nil)
-  /// The achievements work calls this when something unlocks, once per `id`.
-  case achievementUnlocked(id: String, name: String)
+  /// An achievement unlocked, once per `id`. It joins the memory's queue of unlocks, which
+  /// speaks even when the unlock came while the menu was closed.
+  case achievementUnlocked(id: String, name: String, adoration: Bool = false)
   /// A ritual's window was finished, or skipped.
   case ritualFinished(Ritual.Kind, skipped: Bool)
   /// A goal was marked achieved or dropped.
@@ -359,6 +361,22 @@ public enum GuideEvent: Sendable {
   /// "Swap to this project" on a project behind its share.
   case swapped(projectID: String, name: String)
   case dropped(GuideTask, createdAt: Date)
+}
+
+/// An unlocked achievement waiting for the guide to remark on it.
+public struct GuideAchievement: Codable, Hashable, Sendable {
+  public var id: String
+  /// The title as the app shows it.
+  public var name: String
+  /// A rare achievement that gets its own heartfelt line instead of praise. Adoration is never
+  /// merged into a burst, and waits up to 60 days instead of 7.
+  public var adoration: Bool
+
+  public init(id: String, name: String, adoration: Bool = false) {
+    self.id = id
+    self.name = name
+    self.adoration = adoration
+  }
 }
 
 /// What the guide says.

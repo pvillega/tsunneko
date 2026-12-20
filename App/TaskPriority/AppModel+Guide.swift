@@ -42,6 +42,7 @@ extension AppModel {
     guard !needsOnboarding else { return }
     recordPickShown(at: now)
     // A reaction to something done outside the menu speaks now, unless it is over 2 hours old.
+    // Achievements unlocked meanwhile wait in the guide's memory instead, and speak first.
     let pending = guidePending.flatMap { now.timeIntervalSince($0.at) < 2 * 3600 ? $0.event : nil }
     guidePending = nil
     guideSpeak(events: pending.map { [$0] } ?? [])
@@ -59,9 +60,21 @@ extension AppModel {
     }
   }
 
-  /// The achievements work calls this when an achievement unlocks, once per `id`.
-  func guideAchievementUnlocked(id: String, name: String) {
-    guideReact(.achievementUnlocked(id: id, name: name))
+  /// The achievements engine calls this with everything one evaluation unlocked, so a burst
+  /// gives one bubble. Nothing calls it yet. The unlocks wait in the guide's saved memory, so
+  /// they survive a closed menu and a relaunch; with the guide off nothing is kept.
+  func guideAchievementsUnlocked(_ unlocks: [GuideAchievement]) {
+    guard guidePack != nil, !unlocks.isEmpty else { return }
+    if guideMenuOpen {
+      guideSpeak(
+        events: unlocks.map {
+          .achievementUnlocked(id: $0.id, name: $0.name, adoration: $0.adoration)
+        })
+    } else {
+      var memory = guideMemory
+      for unlock in unlocks { memory.queue(unlock, at: AppClock.now) }
+      guideMemory = memory
+    }
   }
 
   static let guideLastOpenedKey = "guide.lastOpened"

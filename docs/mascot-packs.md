@@ -109,7 +109,7 @@ Event ids are the raw values of `GuideTrigger` (lowerCamelCase). Each event list
 | `idle` | hours, task | idle, snoozed |
 | `endOfDay` | done, time | nothingDone, goodDay |
 | `statsMilestone` | count, days | total*, streak*, weekRecord*, dayRecord* (streak fills days; the others fill count) |
-| `achievementUnlocked` | achievement | |
+| `achievementUnlocked` | achievement, count (several) | several*, adoration* |
 | `ritualFinished` | done | the ritual (as for ritualDue), plus finished* or skipped* |
 | `goalClosed` | goal | achieved*, dropped* |
 | `goalCheckedIn` | goal | onTrack*, slow*, stuck* |
@@ -127,6 +127,8 @@ Event ids are the raw values of `GuideTrigger` (lowerCamelCase). Each event list
 When an event speaks, the engine pools the chosen mascot's lines for that event with the generic lines for it. A line is eligible when every placeholder it uses is filled and every `when` tag is set. Among eligible lines not used in the last 7 days, it picks one at random; when all were used, the least recently used comes back.
 
 A placeholder-free, tag-free line is eligible in every case of its event, so it must read well in all of them.
+
+`achievementUnlocked` is the exception: a line tagged `several` (two or more unlocks at once; {achievement} is the first, {count} all of them) or `adoration` (a rare achievement) wins over the untagged praise lines whenever one fits. Shared lines never have `adoration`: adoration is said in the mascot's own voice, and a mascot without adoration lines falls back to its own praise lines. Tsunneko has both kinds; the other mascots fall back for now.
 
 ## What every pack must pass
 

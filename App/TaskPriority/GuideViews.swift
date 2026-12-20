@@ -15,7 +15,8 @@ struct GuidePortrait: View {
 }
 
 /// The guide's speech bubble, at the top of the menu. It goes away after 8 seconds, when closed,
-/// or with Not today, which keeps that kind of remark quiet until tomorrow.
+/// or with Not today, which keeps that kind of remark quiet until tomorrow. Achievement bubbles
+/// are meant to get a third button, See achievements, once the Achievements tab exists.
 struct GuideBubbleRow: View {
   let model: AppModel
   let bubble: GuideBubble

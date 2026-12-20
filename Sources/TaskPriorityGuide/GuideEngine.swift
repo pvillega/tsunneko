@@ -12,8 +12,46 @@ public struct GuideMemory: Codable, Equatable, Sendable {
   var mutedUntil: [GuideTrigger: Date] = [:]
   /// The most items the inbox held since it was last empty.
   var inboxPeak: Int?
+  /// Unlocks not remarked on yet, oldest first.
+  var achievements: [Queued] = []
+  /// When each praise bubble for an achievement spoke, for the daily limit.
+  var praiseSpoken: [Date] = []
+
+  struct Queued: Codable, Equatable, Sendable {
+    var achievement: GuideAchievement
+    var at: Date
+  }
 
   public init() {}
+
+  /// Missing keys start empty, so a memory saved by an older build still loads.
+  public init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    fired = try container.decodeIfPresent([String: Date].self, forKey: .fired) ?? [:]
+    counts = try container.decodeIfPresent([String: Int].self, forKey: .counts) ?? [:]
+    lineUsed = try container.decodeIfPresent([String: Date].self, forKey: .lineUsed) ?? [:]
+    bubbles = try container.decodeIfPresent([Date].self, forKey: .bubbles) ?? []
+    mutedUntil =
+      try container.decodeIfPresent([GuideTrigger: Date].self, forKey: .mutedUntil) ?? [:]
+    inboxPeak = try container.decodeIfPresent(Int.self, forKey: .inboxPeak)
+    achievements = try container.decodeIfPresent([Queued].self, forKey: .achievements) ?? []
+    praiseSpoken = try container.decodeIfPresent([Date].self, forKey: .praiseSpoken) ?? []
+  }
+
+  /// Keeps an unlock for the guide's next chance to speak, unless it is already waiting or was
+  /// remarked on.
+  public mutating func queue(_ achievement: GuideAchievement, at date: Date) {
+    guard fired["achievement:\(achievement.id)"] == nil,
+      !achievements.contains(where: { $0.achievement.id == achievement.id })
+    else { return }
+    achievements.append(Queued(achievement: achievement, at: date))
+  }
+
+  mutating func queue(_ events: [GuideEvent], at date: Date) {
+    for case .achievementUnlocked(let id, let name, let adoration) in events {
+      queue(GuideAchievement(id: id, name: name, adoration: adoration), at: date)
+    }
+  }
 
   /// "Not today" on a bubble: the trigger stays quiet until `date`, normally tomorrow morning.
   public mutating func mute(_ trigger: GuideTrigger, until date: Date) {
@@ -27,6 +65,11 @@ public struct GuideMemory: Codable, Equatable, Sendable {
     lineUsed = lineUsed.filter { $0.value > fortnight }
     bubbles = bubbles.filter { $0 > now.addingTimeInterval(-86400) }
     mutedUntil = mutedUntil.filter { $0.value > now }
+    // Praise waits 7 days; adoration 60, so it is never lost to a holiday.
+    achievements = achievements.filter {
+      $0.at > now.addingTimeInterval(-($0.achievement.adoration ? 60 : 7) * 86400)
+    }
+    praiseSpoken = praiseSpoken.filter { $0 > now.addingTimeInterval(-2 * 86400) }
   }
 }
 
@@ -59,7 +102,14 @@ public struct GuideEngine: Sendable {
     var counts: [String: Int] = [:]
     /// Other cooldowns that start when this candidate speaks.
     var alsoFires: [String] = []
+    /// Queued achievements this candidate remarks on, which leave the queue when it speaks.
+    var achievements: [String] = []
+    /// An achievement bubble that counts toward the 3 praise bubbles a day.
+    var praise = false
   }
+
+  /// Praise bubbles for achievements a day; unlocks past it unlock in silence.
+  static let praisePerDay = 3
 
   /// The bubble to show now, recording it in `memory`, or nil to stay quiet.
   ///
@@ -78,6 +128,7 @@ public struct GuideEngine: Sendable {
     using random: inout some RandomNumberGenerator
   ) -> GuideBubble? {
     memory.prune(now)
+    queue(events, in: &memory, now: now)
     defer {
       memory.inboxPeak =
         snapshot.inboxCount == 0 ? nil : max(memory.inboxPeak ?? 0, snapshot.inboxCount)
@@ -95,6 +146,8 @@ public struct GuideEngine: Sendable {
       memory.counts.merge(candidate.counts) { $1 }
       memory.lineUsed[line.id] = now
       memory.bubbles.append(now)
+      memory.achievements.removeAll { candidate.achievements.contains($0.achievement.id) }
+      if candidate.praise { memory.praiseSpoken.append(now) }
       return GuideBubble(
         trigger: candidate.trigger, lineID: line.id, text: line.filled(with: candidate.values),
         mood: line.mood)
@@ -102,32 +155,65 @@ public struct GuideEngine: Sendable {
     return nil
   }
 
-  /// What may speak, highest priority first: the latest event's reaction (when quiet, only
-  /// reactions to Done), then, once per opening and unless quiet, every unprompted trigger that is
-  /// true and off cooldown.
+  /// What may speak, highest priority first: queued achievements (outranked only by heads-ups),
+  /// the latest event's reaction (when quiet, only reactions to Done), then, once per opening and
+  /// unless quiet, every unprompted trigger that is true and off cooldown.
   func candidates(
     _ snapshot: GuideSnapshot, events: [GuideEvent], memory: GuideMemory, now: Date
   ) -> [Candidate] {
+    var memory = memory
+    queue(events, in: &memory, now: now)
     let rules = Rules(engine: self, snapshot: snapshot, memory: memory, now: now)
-    var candidates = events.last.map(rules.reaction) ?? []
-    if settings.chattiness == .quiet {
-      candidates = candidates.filter { [.taskCompleted, .statsMilestone].contains($0.trigger) }
-    }
+    var unprompted: [Candidate] = []
     if settings.chattiness != .quiet,
       !memory.bubbles.contains(where: { $0 >= snapshot.menuOpenedAt })
     {
-      candidates += rules.unprompted()
+      unprompted = rules.unprompted()
     }
-    return candidates
+    var candidates: [Candidate] = []
+    if let achievement = rules.achievement() {
+      candidates = unprompted.filter { $0.trigger == .headsUp } + [achievement]
+      unprompted.removeAll { $0.trigger == .headsUp }
+    }
+    let reaction = events.last {
+      if case .achievementUnlocked = $0 { return false }
+      return true
+    }
+    candidates += reaction.map(rules.reaction) ?? []
+    if settings.chattiness == .quiet {
+      candidates = candidates.filter { [.taskCompleted, .statsMilestone].contains($0.trigger) }
+    }
+    return candidates + unprompted
+  }
+
+  /// Adds the events' unlocks to the queue. Once 3 praise bubbles spoke today, waiting and new
+  /// praise is dropped in silence; adoration still waits.
+  func queue(_ events: [GuideEvent], in memory: inout GuideMemory, now: Date) {
+    memory.queue(events, at: now)
+    if memory.praiseSpoken.filter({ calendar.isDate($0, inSameDayAs: now) }).count
+      >= Self.praisePerDay
+    {
+      memory.achievements.removeAll { !$0.achievement.adoration }
+    }
   }
 
   /// A random line from the pack's and the generic lines for the candidate's trigger that were
-  /// not used for 7 days; when all were used, the least recently used comes back.
+  /// not used for 7 days; when all were used, the least recently used comes back. An
+  /// achievement's `several` or `adoration` lines win over its plain ones while there are any. A
+  /// mascot without adoration lines falls back to its own praise, never the shared lines.
   func line(
     for candidate: Candidate, memory: GuideMemory, now: Date,
     using random: inout some RandomNumberGenerator
   ) -> GuideLine? {
-    let pool = eligible(pack.lines, for: candidate) + eligible(generic, for: candidate)
+    var pool = eligible(pack.lines, for: candidate) + eligible(generic, for: candidate)
+    if candidate.trigger == .achievementUnlocked {
+      let tagged = pool.filter { !$0.tags.isEmpty }
+      if !tagged.isEmpty {
+        pool = tagged
+      } else if candidate.tags.contains("adoration") {
+        pool = eligible(pack.lines, for: candidate)
+      }
+    }
     let used = { (line: GuideLine) in memory.lineUsed[line.id] ?? .distantPast }
     let fresh = pool.filter { used($0) <= now.addingTimeInterval(-7 * 86400) }
     return fresh.randomElement(using: &random) ?? pool.min { used($0) < used($1) }
@@ -419,10 +505,9 @@ private struct Rules {
     switch event {
     case .completed:
       return [statsMilestone(), completion(event)].compactMap { $0 }
-    case .achievementUnlocked(let id, let name):
-      let key = "achievement:\(id)"
-      guard memory.fired[key] == nil else { return [] }
-      return [Candidate(trigger: .achievementUnlocked, key: key, values: ["achievement": name])]
+    case .achievementUnlocked:
+      // Unlocks speak from the queue; see `achievement()`.
+      return []
     case .ritualFinished(let kind, let skipped):
       let key = "\(skipped ? "ritualSkipped" : "ritualDone"):\(kind.rawValue)"
       guard !firedToday(key) else { return [] }
@@ -468,6 +553,33 @@ private struct Rules {
           values: ["task": task.title, "days": number(Int(age / 86400))])
       ]
     }
+  }
+
+  /// One bubble for what the queue holds, waiting during a takeover. The oldest adoration
+  /// unlock speaks alone, one per opening, and covers the praise waiting with it. Otherwise one
+  /// praise unlock speaks its line, and two or more one `several` line.
+  func achievement() -> Candidate? {
+    let queued = memory.achievements.map(\.achievement)
+    guard !snapshot.commitmentInProgress, let first = queued.first else { return nil }
+    let praise = queued.filter { !$0.adoration }
+    let keys = { (achievements: [GuideAchievement]) in achievements.map { "achievement:\($0.id)" } }
+    if let adoration = queued.first(where: \.adoration) {
+      if let last = memory.fired["adoration"], last >= snapshot.menuOpenedAt { return nil }
+      return Candidate(
+        trigger: .achievementUnlocked, key: "achievement:\(adoration.id)",
+        values: ["achievement": adoration.name], tags: ["adoration"],
+        alsoFires: ["adoration"] + keys(praise),
+        achievements: ([adoration] + praise).map(\.id))
+    }
+    var candidate = Candidate(
+      trigger: .achievementUnlocked, key: "achievement:\(first.id)",
+      values: ["achievement": first.name], alsoFires: keys(Array(praise.dropFirst())),
+      achievements: praise.map(\.id), praise: true)
+    if praise.count > 1 {
+      candidate.tags = ["several"]
+      candidate.values["count"] = number(praise.count)
+    }
+    return candidate
   }
 
   static let totalMilestones = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
