@@ -310,6 +310,36 @@ class TestIntegrityTests(unittest.TestCase):
             "Faster CI", {".github/workflows/swift-linux.yml": "name: Swift (Linux)\non: push\n"}))
         self.assertIn("Changed protected file `.github/workflows/swift-linux.yml`", report)
 
+    def test_macos_runner_fails_even_when_declared(self):
+        trailer = "\n\nExpectation-Change: .github/ — the owner asked for it"
+        cases = {
+            "runs-on: macos-latest": "runs-on: macos-latest",
+            "runs-on: xcode-27": "runs-on: xcode-27",
+            "runs-on: [self-hosted, macOS]": "runs-on: [self-hosted, macOS]",
+            "runs-on:\n      - self-hosted\n      - macOS": "- macOS",
+            "runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-24.04, macos-15]":
+                "os: [ubuntu-24.04, macos-15]",
+            "runs-on:\n      group: mac-runners": "group: mac-runners",
+        }
+        for runs_on, line in cases.items():
+            with self.subTest(runs_on=runs_on):
+                self.repo.git("reset", "-q", "--hard", self.base)
+                workflow = f"name: macOS app\non: push\njobs:\n  test:\n    {runs_on}\n    steps: []\n"
+                report = self.assertFails(self.repo.commit(
+                    "Mac CI" + trailer, {".github/workflows/mac.yml": workflow}))
+                self.assertIn("**Not allowed, even with a trailer:**", report)
+                self.assertIn(f"macOS runner in `.github/workflows/mac.yml`: `{line}`", report)
+
+    def test_linux_workflow_naming_macos_passes_when_declared(self):
+        workflow = (
+            "name: macOS notes  # was on macos-15\non:\n  push:\n    paths: [.github/workflows/macos-app.yml]\n"
+            "jobs:\n  test:\n"
+            "    runs-on: ubuntu-24.04\n    steps:\n      - run: echo \"Mac checks run on Amp\"\n")
+        report = self.assertPasses(self.repo.commit(
+            "Linux CI\n\nExpectation-Change: .github/workflows/linux.yml — the owner asked for it",
+            {".github/workflows/linux.yml": workflow}))
+        self.assertNotIn("macOS runner", report)
+
     def test_new_invariants_file_fails_unless_declared(self):
         path = "Tests/TaskPriorityInvariants/NowPickInvariants.swift"
         source = "import Testing\n\nstruct NowPickInvariants {\n  @Test func pickIsOpen() {\n    #expect(pick().isOpen)\n  }\n}\n"

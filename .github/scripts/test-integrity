@@ -14,7 +14,10 @@ trailer that names it and says why:
 Declared findings still appear in the report. Edits that keep a test's expectation
 count are listed without failing. The report goes to stdout and, in GitHub Actions,
 to the job summary. With TEST_INTEGRITY_DECLARED set, declared findings are also
-written to that file as a Markdown checklist. Exit status: 0 pass, 1 undeclared findings, 2 usage or git error.
+written to that file as a Markdown checklist.
+
+A workflow that runs a job on a macOS runner fails whatever the trailers say: GitHub's
+macOS runners cost too much, so macOS checks run on Amp Mac satellites. Exit status: 0 pass, 1 undeclared findings, 2 usage or git error.
 
 This is a tripwire, not an enforcement: whoever writes the commit can add the trailer.
 """
@@ -42,6 +45,10 @@ RECORD_MODE = re.compile(
 )
 EVENTKIT_IMPORT = re.compile(r"^\s*(?:@\w+\s+)*import\s+(?:\w+\s+)?EventKit\b", re.M)
 TYPE_OR_BRACE = re.compile(r"\b(?:struct|class|enum|actor|extension)\s+([A-Za-z_][\w.]*)[^{};]*\{|\{|\}")
+# GitHub's macOS runners cost too much; macOS checks run on Amp Mac satellites instead.
+# A macOS label anywhere outside a comment (matrix entries too), or a Mac-like word in runs-on.
+MACOS_LABEL = re.compile(r"(?<![\w/.-])(?:macos|xcode)-[\w-]+(?:\.\d+)*(?![\w./-])", re.I)
+MACOS_RUNS_ON_WORD = re.compile(r"\b(?:mac|macos|osx|xcode|apple)\b", re.I)
 TRAILER = re.compile(r"^Expectation-Change:\s*(.+?)\s*$", re.M | re.I)
 REASON_SEPARATOR = re.compile(r"\s+(?:—|–|--|-)\s+")
 
@@ -229,11 +236,29 @@ def test_targets(src):
 
 
 class Finding:
-    def __init__(self, text, keys, calls_removed=()):
+    def __init__(self, text, keys, calls_removed=(), blocking=False):
         self.text = text
         self.keys = {k for k in keys if k}
         self.calls_removed = list(calls_removed)
+        self.blocking = blocking  # No trailer clears it.
         self.reason = None
+
+
+def macos_runner_lines(src):
+    """Lines of a workflow that would run a job on a macOS runner."""
+    found, runs_on_indent = [], None
+    for line in src.splitlines():
+        code = re.sub(r"(^|\s)#.*", "", line).rstrip()
+        if not code.strip():
+            continue
+        indent = len(code) - len(code.lstrip(" -"))
+        if runs_on_indent is not None and indent <= runs_on_indent:
+            runs_on_indent = None
+        if re.match(r"\s*-?\s*runs-on\s*:", code):
+            runs_on_indent = indent
+        if MACOS_LABEL.search(code) or (runs_on_indent is not None and MACOS_RUNS_ON_WORD.search(code)):
+            found.append(code.strip())
+    return found
 
 
 def parse_trailers(message):
@@ -274,6 +299,11 @@ def check_commit(commit, parent):
                 or base == "xcmutate.accepted.json" or "/__Snapshots__/" in f"/{path}":
             verb = {"A": "Added", "D": "Deleted"}.get(status, "Changed")
             findings.append(Finding(f"{verb} protected file `{path}`", [path, base]))
+        if re.match(r"\.github/workflows/.+\.ya?ml$", path) and status != "D":
+            for line in macos_runner_lines(blob(commit, path) or ""):
+                findings.append(Finding(
+                    f"macOS runner in `{path}`: `{line}`. GitHub's macOS runners are not allowed; "
+                    "run macOS checks on an Amp Mac satellite", [], blocking=True))
         if path == "Package.swift":
             for target in sorted(test_targets(blob(parent, path)) - test_targets(blob(commit, path))):
                 findings.append(Finding(f"Removed test target `{target}` from Package.swift", [target, path]))
@@ -332,14 +362,19 @@ def report_commit(commit, parent, out):
     declared = parse_trailers(message)
     for f in findings:
         f.reason = declared_by(f, declared)
+    blocked = [f for f in findings if f.blocking]
     failing = [f for f in findings if not f.reason]
     mark = "❌" if failing else "✅"
     out.append(f"### {mark} `{subject}`\n")
     if not findings and not notes:
         out.append("No test or protected-file changes.\n")
-    if failing:
+    if blocked:
+        out.append("**Not allowed, even with a trailer:**\n")
+        out += [f"- {f.text}" for f in blocked]
+        out.append("")
+    if len(failing) > len(blocked):
         out.append("**Needs an `Expectation-Change:` trailer:**\n")
-        out += [f"- {f.text}" for f in failing]
+        out += [f"- {f.text}" for f in failing if not f.blocking]
         out.append("")
     if len(failing) < len(findings):
         out.append("**Declared:**\n")
