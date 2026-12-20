@@ -770,3 +770,66 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
       ])
   }
 }
+
+/// Work-hours remarks (week recap, idle, end of day) on a work day, a holiday and a day of
+/// calendar time off, with the clock fixed and the snapshot built as the app builds it.
+@Suite struct GuideWorkHoursTests {
+  enum Day { case normal, holiday, timeOff }
+
+  /// Monday to Friday, 9:00 to 17:30.
+  func context(_ day: Day, now: Date) -> EngineContext {
+    let monday = calendar.startOfDay(for: now)
+    let event = CalendarEvent(
+      key: OccurrenceKey(externalIdentifier: "off", occurrenceDate: monday), title: "Away",
+      calendarID: "personal", start: monday,
+      end: calendar.date(byAdding: .day, value: 1, to: monday)!, isAllDay: true)
+    return EngineContext(
+      now: now, calendar: calendar,
+      workHours: [
+        .weekly(weekdays: [2, 3, 4, 5, 6], startMinute: 9 * 60, endMinute: 17 * 60 + 30)
+      ],
+      holidays: day == .holiday ? [Holiday(day: monday)] : [],
+      events: day == .timeOff ? [event] : [],
+      classifications: day == .timeOff ? ["off": .timeOff] : [:])
+  }
+
+  func decide(_ day: Day, at now: Date, _ edit: (inout GuideSnapshot) -> Void = { _ in })
+    -> GuideTrigger?
+  {
+    var snapshot = GuideSnapshot(menuOpenedAt: now)
+    snapshot.applyWorkHours(
+      context(day, now: now), workDays: [2, 3, 4, 5, 6], startMinute: 9 * 60,
+      endMinute: 17 * 60 + 30)
+    edit(&snapshot)
+    var memory = GuideMemory()
+    return plain().decide(snapshot, events: [], memory: &memory, now: now)?.trigger
+  }
+
+  @Test(arguments: [Day.holiday, .timeOff])
+  func aDayOffHasNoWorkHoursAndNoWorkRemarks(_ day: Day) {
+    var snapshot = GuideSnapshot(menuOpenedAt: at(0, 13))
+    snapshot.applyWorkHours(
+      context(day, now: at(0, 13)), workDays: [2, 3, 4, 5, 6], startMinute: 9 * 60,
+      endMinute: 17 * 60 + 30)
+    #expect(snapshot.workHoursToday == nil)
+    #expect(!snapshot.isWorkTime)
+    // The first opening of the week, after a week with Done: no recap.
+    #expect(decide(day, at: at(0, 10)) { $0.stats.doneLastWeek = 5 } == nil)
+    // Four hours into what would be work hours with nothing done: no idle nudge.
+    #expect(decide(day, at: at(0, 13)) == nil)
+    // After work hours would end: no end-of-day remark.
+    #expect(decide(day, at: at(0, 18)) == nil)
+  }
+
+  @Test func aNormalWorkDayHasWorkHoursAndEachWorkRemark() {
+    var snapshot = GuideSnapshot(menuOpenedAt: at(0, 13))
+    snapshot.applyWorkHours(
+      context(.normal, now: at(0, 13)), workDays: [2, 3, 4, 5, 6], startMinute: 9 * 60,
+      endMinute: 17 * 60 + 30)
+    #expect(snapshot.workHoursToday == DateInterval(start: at(0, 9), end: at(0, 17, 30)))
+    #expect(snapshot.isWorkTime)
+    #expect(decide(.normal, at: at(0, 10)) { $0.stats.doneLastWeek = 5 } == .weekRecap)
+    #expect(decide(.normal, at: at(0, 13)) == .idle)
+    #expect(decide(.normal, at: at(0, 18)) == .endOfDay)
+  }
+}

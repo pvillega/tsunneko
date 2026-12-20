@@ -137,17 +137,10 @@ extension AppModel {
     let names = Dictionary(projects.map { ($0.id, $0.name) }) { first, _ in first }
     let guideTask = { (task: TaskItem) in GuideTask(id: task.id.uuidString, title: task.title) }
 
-    snapshot.isWorkTime = context.isWorkTime
+    snapshot.applyWorkHours(
+      context, workDays: settings.workDays, startMinute: settings.workStartMinute,
+      endMinute: settings.workEndMinute)
     let day = calendar.startOfDay(for: now)
-    // A holiday or calendar time off has no work hours, as a non-work day has none.
-    if settings.workDays.contains(calendar.component(.weekday, from: now)),
-      !context.isFullHoliday(now)
-    {
-      snapshot.workHoursToday = DateInterval(
-        start: day.addingTimeInterval(Double(settings.workStartMinute) * 60),
-        end: day.addingTimeInterval(
-          Double(max(settings.workEndMinute, settings.workStartMinute)) * 60))
-    }
     if inboxPaneOpen { snapshot.openScreen = .inbox }
     if let ritual = activeRitual { snapshot.openScreen = .ritual(ritual) }
 

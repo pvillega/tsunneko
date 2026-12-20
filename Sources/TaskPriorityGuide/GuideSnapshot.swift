@@ -241,6 +241,28 @@ public struct GuideSnapshot: Sendable {
   }
 }
 
+extension GuideSnapshot {
+  /// Today's work hours and whether it is work time now, from the engine's view of the day.
+  /// A day that is not a work day, a full holiday or calendar time off has no work hours, so the
+  /// guide's work-hours remarks (week recap, idle, end of day) stay quiet on it.
+  /// `workDays` are `Calendar` weekdays (1 = Sunday); minutes count from midnight.
+  public mutating func applyWorkHours(
+    _ context: EngineContext, workDays: Set<Int>, startMinute: Int, endMinute: Int
+  ) {
+    let now = context.now
+    let calendar = context.calendar
+    isWorkTime = context.isWorkTime
+    workHoursToday = nil
+    guard workDays.contains(calendar.component(.weekday, from: now)),
+      !context.isFullHoliday(now)
+    else { return }
+    let day = calendar.startOfDay(for: now)
+    workHoursToday = DateInterval(
+      start: day.addingTimeInterval(Double(startMinute) * 60),
+      end: day.addingTimeInterval(Double(max(endMinute, startMinute)) * 60))
+  }
+}
+
 /// What the owner has done so far, counted from the history of Done marks. The app fills it with
 /// `init(doneAt:workDays:now:calendar:)`.
 public struct GuideStats: Equatable, Sendable {
