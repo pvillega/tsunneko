@@ -22,6 +22,11 @@ final class AccessibilityAuditTests: XCTestCase {
     // runner's. Changing these colours is a design decision for the owner.
     "Contrast: Fake data",
     "Contrast: 20 reminders; …",
+    // Primary text on the top banner cards. Satellites flag a different subset on each machine,
+    // while the audit's own screenshot of each shows near-black text on light glass, about 11.5:1.
+    "Contrast: Set up your areas, goals, lists and calendar.",
+    "Contrast: 2 of your lists have nothing left to do.",
+    "Contrast: Daily planning is due",
     // macOS 27.0 (GitHub's runner) shows a system emoji & symbols control beside the focused
     // capture field; macOS 27.2 doesn't.
     "Element has no description",
