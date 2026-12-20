@@ -6,7 +6,7 @@ Usage: App/Scripts/extract-panel-baselines RESULT.xcresult
 The UI test runner is sandboxed and cannot write baselines, so PanelSnapshotTests attaches each
 new screenshot as `PanelBaseline-<test>.<appearance>`. This writes them to
 App/TaskPriorityUITests/__Snapshots__/PanelSnapshotTests/<test>.<appearance>.png, where the tests
-read them. Run it after the Record baselines job's tests; only the owner commits the result.
+read them. Run it on a Mac satellite after a recording test run; only the owner commits the result.
 """
 
 import json
