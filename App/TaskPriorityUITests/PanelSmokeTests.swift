@@ -58,6 +58,40 @@ final class PanelSmokeTests: XCTestCase {
     XCTAssertTrue(app.windows["main"].waitForExistence(timeout: 5))
   }
 
+  /// The panel opens from the menu-bar item and closes with Escape, cycle after cycle.
+  /// `TP_PANEL_CYCLES` sets the number of cycles (default 3); `xcodebuild` passes it to the test
+  /// runner as `TEST_RUNNER_TP_PANEL_CYCLES`. Every cycle runs even after a failure, so a run
+  /// reports how many opens and closes worked and how long a cycle took.
+  @MainActor func testPanelOpensAndClosesRepeatedly() {
+    let cycles = Int(ProcessInfo.processInfo.environment["TP_PANEL_CYCLES"] ?? "") ?? 3
+    let app = openPanel()
+    let item = app.statusItems.firstMatch
+    let panel = app.dialogs.firstMatch
+    app.typeKey(.escape, modifierFlags: [])
+    XCTAssertTrue(panel.waitForNonExistence(timeout: 5))
+    var opened = 0
+    var closed = 0
+    let start = Date()
+    for _ in 1...cycles {
+      item.click()
+      guard panel.waitForExistence(timeout: 5) else { continue }
+      opened += 1
+      app.typeKey(.escape, modifierFlags: [])
+      if panel.waitForNonExistence(timeout: 5) {
+        closed += 1
+      } else {
+        item.click()  // Close it another way, so the next cycle starts closed.
+        _ = panel.waitForNonExistence(timeout: 5)
+      }
+    }
+    let seconds = Date().timeIntervalSince(start) / Double(cycles)
+    print(
+      "Panel loop: opened \(opened) of \(cycles), closed \(closed) of \(cycles), "
+        + "\(seconds.formatted(.number.precision(.fractionLength(1)))) s per cycle")
+    XCTAssertEqual(opened, cycles, "Panel opens")
+    XCTAssertEqual(closed, cycles, "Panel closes")
+  }
+
   /// A captured task lands in the Inbox pane, and the pane's title counts it.
   @MainActor func testCaptureLandsInInbox() {
     let app = openPanel()
