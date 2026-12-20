@@ -16,8 +16,8 @@ packages:
   MCP:
     url: https://github.com/modelcontextprotocol/swift-sdk
     exactVersion: 0.12.1
-  # Screen snapshots compared against baselines in __Snapshots__ (TaskPriorityTests and the
-  # panel screenshots in TaskPriorityUITests). Pinned exactly so a comparison keeps its meaning.
+  # Window snapshots in TaskPriorityTests. Not in the UI tests: it imports Swift Testing, which
+  # Xcode 27.1 makes unavailable there. Pinned exactly so recording keeps working the same way.
   SnapshotTesting:
     url: https://github.com/pointfreeco/swift-snapshot-testing
     exactVersion: 1.19.7
@@ -118,7 +118,6 @@ targets:
         product: TaskPriorityIPC
       - package: TaskPriority
         product: TaskPriorityCore
-      - package: SnapshotTesting
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

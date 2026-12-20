@@ -1,5 +1,4 @@
 import AppKit
-@_spi(Internals) import SnapshotTesting
 import XCTest
 
 /// Screenshots of the menu-bar panel, light and dark, compared with the baselines in
@@ -11,6 +10,8 @@ import XCTest
 /// them, so each new screenshot (in record mode, or when it doesn't match) is attached to the result
 /// bundle as `PanelBaseline-<test>.<appearance>`, and `App/Scripts/extract-panel-baselines` copies
 /// those into place. A failed comparison doesn't stop the test, so both appearances are checked.
+/// Recording follows swift-snapshot-testing's `SNAPSHOT_TESTING_RECORD=all`, but the package itself
+/// is not linked here: Xcode 27.1 makes Swift Testing, which it imports, unavailable in UI tests.
 final class PanelSnapshotTests: XCTestCase {
   /// Wednesday 9 December 2026 in Madrid, as in `PanelSmokeTests`.
   static func day(_ time: String, tomorrow: Bool = false) -> String {
@@ -75,21 +76,28 @@ final class PanelSnapshotTests: XCTestCase {
       attachment.lifetime = .keepAlways
       add(attachment)
     }
-    if _record == .all {
+    if ProcessInfo.processInfo.environment["SNAPSHOT_TESTING_RECORD"] == "all" {
       attach()
       return
     }
-    guard FileManager.default.fileExists(atPath: baseline.path) else {
+    guard let data = try? Data(contentsOf: baseline), let reference = NSImage(data: data) else {
       attach()
       XCTFail("No baseline at \(path). Record it with the Record baselines job.", line: line)
       return
     }
-    if let failure = verifySnapshot(
-      of: image, as: .screen, named: appearance, record: .never, file: file, testName: testName,
-      line: line)
-    {
+    if let failure = ScreenComparison.mismatch(reference.cgImage, image.cgImage) {
       attach()
-      XCTFail(failure, line: line)
+      if reference.cgImage.width == image.cgImage.width,
+        reference.cgImage.height == image.cgImage.height
+      {
+        let difference = XCTAttachment(
+          data: ScreenComparison.png(ScreenComparison.difference(reference.cgImage, image.cgImage)),
+          uniformTypeIdentifier: "public.png")
+        difference.name = "Difference from \(path)"
+        difference.lifetime = .keepAlways
+        add(difference)
+      }
+      XCTFail("\(path): \(failure)", line: line)
     }
   }
 
