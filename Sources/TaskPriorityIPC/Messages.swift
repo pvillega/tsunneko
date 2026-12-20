@@ -67,6 +67,23 @@ public struct StatsSummary: Codable, Sendable, Equatable {
   }
   /// Older app versions return only totals.
   public var groups: [Group]?
+  public var goalCheckIns: [GoalCheckInDay]
+}
+
+extension StatsSummary {
+  public init(from decoder: any Decoder) throws {
+    let fields = try decoder.container(keyedBy: CodingKeys.self)
+    period = try fields.decode(StatPeriodKind.self, forKey: .period)
+    start = try fields.decode(String.self, forKey: .start)
+    end = try fields.decode(String.self, forKey: .end)
+    countedThrough = try fields.decode(String.self, forKey: .countedThrough)
+    comparedWith = try fields.decode(String.self, forKey: .comparedWith)
+    finished = try fields.decode(Bool.self, forKey: .finished)
+    dataStart = try fields.decodeIfPresent(String.self, forKey: .dataStart)
+    metrics = try fields.decode([Metric].self, forKey: .metrics)
+    groups = try fields.decodeIfPresent([Group].self, forKey: .groups)
+    goalCheckIns = try fields.decodeIfPresent([GoalCheckInDay].self, forKey: .goalCheckIns) ?? []
+  }
 }
 
 public struct SnoozeRequest: Codable, Sendable, Equatable {

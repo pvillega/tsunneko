@@ -157,7 +157,8 @@ let tools = [
       Streaks come last in `metrics`: \
       streak.<dailyPlanning|shutdown|taskDone|weeklyReview>.current and .best are the run and \
       best run at the end of the period (or today), in days (weeks for weeklyReview); days off \
-      pause them. No task titles. Read-only.
+      pause them. `goalCheckIns` groups nonzero rating counts by goal ID and local day, oldest \
+      day first per goal, for the selected period. No task titles, goal names or notes. Read-only.
       """,
     inputSchema: schema(
       [

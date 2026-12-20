@@ -53,6 +53,7 @@ public struct StatsReport: Sendable {
     public let previousValues: [String: Double]
   }
   public var groups: [Group] = []
+  public var goalCheckIns: [GoalCheckInStrip] = []
 
   public func value(_ metric: String) -> Double? { values[metric] ?? nil }
   public func previousValue(_ metric: String) -> Double? { previousValues[metric] ?? nil }
@@ -270,7 +271,8 @@ extension Store {
         uniqueKeysWithValues: previous.filter { $0.group == .all }.map {
           ($0.metric, $0.partial ? nil : $0.value)
         }),
-      dataStart: start)
+      dataStart: start,
+      goalCheckIns: try writer.read { try Self.goalCheckInStrips($0, config, range: windows.current) })
     let names = try writer.read(Self.groupNames)
     for kind in StatGroupKind.allCases where kind != .all {
       var metrics = ["tasks.done", "tasks.dropped"]

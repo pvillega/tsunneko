@@ -315,7 +315,9 @@ final class Counter: @unchecked Sendable {
       let dropped = try #require(group.metrics.first { $0.id == "tasks.dropped" })
       #expect(done.value == 0 && done.previous == 1)
       #expect(dropped.value == 1 && dropped.previous == 0)
-      let name = try #require(group.name)
+      let name = try #require(
+        [area.id: area.name, project.id: project.name, goal.id: goal.name][group.id])
+      #expect(group.name == (group.id == goal.id ? nil : name))
       #expect(
         csv.contains(
           "week,2026-12-14,2026-12-20,tasks.dropped,\(group.kind.rawValue),\(group.id),\(name),1,count,true"

@@ -42,6 +42,9 @@ struct StatsPane: View {
           GroupHeader(title: "Streaks as of today", systemImage: "flame").padding(.top, 8)
           StreaksTable(streaks: streaks)
         }
+        if !report.goalCheckIns.isEmpty {
+          GoalCheckInStrips(strips: report.goalCheckIns)
+        }
         GroupHeader(title: "All stats", systemImage: "list.bullet").padding(.top, 8)
         StatsTable(report: report, kind: kind)
         Text("Delayed counts events: a task can be snoozed more than once.")
