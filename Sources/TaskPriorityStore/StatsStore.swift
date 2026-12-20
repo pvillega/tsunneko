@@ -44,6 +44,16 @@ public struct StatsReport: Sendable {
   /// The first day any stats data exists, or nil when there is none yet.
   public var dataStart: LocalDay?
 
+  public struct Group: Sendable {
+    public let kind: StatGroupKind
+    public let id: UUID
+    public let name: String?
+    public let metrics: [String]
+    public let values: [String: Double]
+    public let previousValues: [String: Double]
+  }
+  public var groups: [Group] = []
+
   public func value(_ metric: String) -> Double? { values[metric] ?? nil }
   public func previousValue(_ metric: String) -> Double? { previousValues[metric] ?? nil }
 
@@ -242,19 +252,63 @@ extension Store {
     var period = config.calendar.period(kind, containing: today)
     for _ in 0..<(-offset) { period = config.calendar.previous(period) }
     let windows = config.calendar.comparison(for: period, today: today)
-    let values = try statValues(period).filter { $0.group == .all }
-    let previous = try statValues(range: windows.previous, config: config).filter {
-      $0.group == .all
-    }
+    let values = try statValues(period)
+    let previous = try statValues(range: windows.previous, config: config)
     let start = try writer.read { try Self.dataStart($0, config).values.min() }
-    return StatsReport(
+    var report = StatsReport(
       period: period, current: windows.current, previous: windows.previous,
       finished: today > period.end,
-      values: Dictionary(values.map { ($0.metric, $0.value) }) { first, _ in first },
-      previousValues: Dictionary(previous.map { ($0.metric, $0.partial ? nil : $0.value) }) {
-        first, _ in first
-      },
+      values: Dictionary(
+        uniqueKeysWithValues: values.filter { $0.group == .all }.map { ($0.metric, $0.value) }),
+      previousValues: Dictionary(
+        uniqueKeysWithValues: previous.filter { $0.group == .all }.map {
+          ($0.metric, $0.partial ? nil : $0.value)
+        }),
       dataStart: start)
+    let names = try writer.read(Self.groupNames)
+    for kind in StatGroupKind.allCases where kind != .all {
+      let metrics = ["tasks.done", "tasks.dropped"]
+      func counts(_ rows: [StatValue]) -> [UUID: [String: Double]] {
+        var result: [UUID: [String: Double]] = [:]
+        for row in rows where row.group == kind && metrics.contains(row.metric) {
+          if let id = row.groupID, let value = row.value {
+            result[id, default: [:]][row.metric] = value
+          }
+        }
+        return result
+      }
+      let now = counts(values)
+      let before = counts(previous.filter { !$0.partial })
+      let ids = Set(now.keys).union(before.keys)
+      for id in ids.sorted(by: {
+        (names[kind]?[$0] ?? "", $0.uuidString) < (names[kind]?[$1] ?? "", $1.uuidString)
+      }) {
+        // Sparse counts mean zero only when that metric covers the window.
+        var currentCounts: [String: Double] = [:]
+        var previousCounts: [String: Double] = [:]
+        for metric in metrics {
+          if report.value(metric) != nil { currentCounts[metric] = now[id]?[metric] ?? 0 }
+          if report.previousValue(metric) != nil {
+            previousCounts[metric] = before[id]?[metric] ?? 0
+          }
+        }
+        report.groups.append(
+          .init(
+            kind: kind, id: id, name: names[kind]?[id], metrics: metrics, values: currentCounts,
+            previousValues: previousCounts))
+      }
+    }
+    return report
+  }
+
+  private static func groupNames(_ db: Database) throws -> [StatGroupKind: [UUID: String]] {
+    var names: [StatGroupKind: [UUID: String]] = [:]
+    for kind in StatGroupKind.allCases where kind != .all {
+      for row in try Row.fetchAll(db, sql: "SELECT id, name FROM \(kind.rawValue)") {
+        names[kind, default: [:]][row["id"]] = row["name"]
+      }
+    }
+    return names
   }
 
   /// Every cached period and metric as CSV, in the format the design promises to keep: columns
@@ -264,12 +318,7 @@ extension Store {
     try refreshStats(config, now: now)
     let today = config.day(now)
     return try writer.read { db in
-      var names: [Data: String] = [:]
-      for table in ["area", "project", "goal"] {
-        for row in try Row.fetchAll(db, sql: "SELECT id, name FROM \(table)") {
-          names[row["id"]] = row["name"]
-        }
-      }
+      let names = try Self.groupNames(db)
       let order = Dictionary(
         StatMetric.all.enumerated().map { ($0.element.id, $0.offset) }
       ) { first, _ in first }
@@ -299,7 +348,9 @@ extension Store {
             ),
             [
               kind.rawValue, period.start.iso, period.end.iso, metric, row["groupKind"],
-              id?.uuidString ?? "", names[groupID] ?? "", value.map(Self.csvNumber) ?? "",
+              id?.uuidString ?? "",
+              id.flatMap { names[StatGroupKind(rawValue: row["groupKind"]) ?? .all]?[$0] } ?? "",
+              value.map(Self.csvNumber) ?? "",
               StatMetric.named(metric)?.unit.rawValue ?? "", partial ? "true" : "false",
             ]
           ))

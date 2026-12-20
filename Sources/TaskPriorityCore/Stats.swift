@@ -470,17 +470,20 @@ public enum StatsEngine {
     }
 
     let done = events.filter { $0.kind == .done }
-    add("tasks.done", Double(done.count))
-    for (group, key) in [
-      (StatGroupKind.area, \StatEvent.areaID), (.project, \StatEvent.projectID),
-      (.goal, \StatEvent.goalID),
+    for (metric, tasks) in [
+      ("tasks.done", done), ("tasks.dropped", events.filter { $0.kind == .dropped }),
     ] {
-      let counts = Dictionary(grouping: done.compactMap { $0[keyPath: key] }) { $0 }
-      for (id, items) in counts.sorted(by: { $0.key.uuidString < $1.key.uuidString }) {
-        add("tasks.done", Double(items.count), group: group, groupID: id)
+      add(metric, Double(tasks.count))
+      for (group, key) in [
+        (StatGroupKind.area, \StatEvent.areaID), (.project, \StatEvent.projectID),
+        (.goal, \StatEvent.goalID),
+      ] {
+        let counts = Dictionary(grouping: tasks.compactMap { $0[keyPath: key] }) { $0 }
+        for (id, items) in counts.sorted(by: { $0.key.uuidString < $1.key.uuidString }) {
+          add(metric, Double(items.count), group: group, groupID: id)
+        }
       }
     }
-    add("tasks.dropped", count(.dropped))
     add("tasks.merged", count(.merged))
     add("tasks.snoozed", count(.snoozed))
     add("tasks.captured", count(.captured))

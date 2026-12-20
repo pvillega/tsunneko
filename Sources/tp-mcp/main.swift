@@ -149,7 +149,8 @@ let tools = [
       Each metric has `value` for the period so far and `previous` for the same point in the \
       previous period (the whole previous period once this one has ended). null means no data, \
       not 0. Ratios: plan.kept / plan.planned, picks.finished / picks.shown. Counts of events: \
-      one task can be snoozed more than once. Streaks come last: \
+      one task can be snoozed more than once. `groups` breaks Done and Dropped down by area, \
+      project and goal where recorded. Merges are separate. Streaks come last in `metrics`: \
       streak.<dailyPlanning|shutdown|taskDone|weeklyReview>.current and .best are the run and \
       best run at the end of the period (or today), in days (weeks for weeklyReview); days off \
       pause them. No task titles. Read-only.

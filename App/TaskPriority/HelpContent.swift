@@ -315,7 +315,7 @@ extension HelpTopic {
       ),
       .heading("All stats"),
       .text(
-        "Every number the CSV export and the MCP **stats** tool give, with this period next to the one before, in eight groups:"
+        "Compare this period with the one before. Below the totals, **By area**, **By project** and **By goal** show **Done** and **Dropped** where those links were recorded at the time. Merges never count as drops. A task can appear in all three breakdowns, so don't add them together."
       ),
       .bullets([
         "**Tasks**: **Done** (completed in Tsunneko or in Reminders; a task marked done and then reopened doesn't count, and marking it Done twice counts once), **Dropped**, **Merged as duplicates**, **Captured**, **Clarified**, **Median days to done** (from capture to Done) and **Median days in the inbox**.",

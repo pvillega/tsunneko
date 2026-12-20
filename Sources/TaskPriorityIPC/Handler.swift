@@ -143,7 +143,16 @@ public struct IPCHandler: Sendable {
               id: streak.ids.best, unit: streak.unit, value: now.map { Double($0.best) },
               previous: before.map { Double($0.best) }),
           ]
-        })
+        },
+      groups: report.groups.map { group in
+        StatsSummary.Group(
+          kind: group.kind, id: group.id, name: group.name,
+          metrics: group.metrics.map { id in
+            StatsSummary.Metric(
+              id: id, unit: StatMetric.named(id)!.unit.rawValue, value: group.values[id],
+              previous: group.previousValues[id])
+          })
+      })
   }
 
   /// Active goals first, by horizon, then achieved and dropped ones.

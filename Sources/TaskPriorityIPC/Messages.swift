@@ -59,6 +59,14 @@ public struct StatsSummary: Codable, Sendable, Equatable {
   public var finished: Bool
   public var dataStart: String?
   public var metrics: [Metric]
+  public struct Group: Codable, Sendable, Equatable {
+    public var kind: StatGroupKind
+    public var id: UUID
+    public var name: String?
+    public var metrics: [Metric]
+  }
+  /// Older app versions return only totals.
+  public var groups: [Group]?
 }
 
 public struct SnoozeRequest: Codable, Sendable, Equatable {

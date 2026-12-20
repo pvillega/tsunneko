@@ -272,6 +272,56 @@ final class Counter: @unchecked Sendable {
 }
 
 @Suite struct StatsToolTests {
+  @Test func taskGroupsCompareRecordedLinksAndExcludeMerges() throws {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "UTC")!
+    calendar.firstWeekday = 2
+    let now = ISO8601DateFormatter().date(from: "2026-12-14T12:00:00Z")!
+    let last = now.addingTimeInterval(-7 * 86400)
+    let store = try Store.inMemory()
+    let area = Area(name: "Work", kind: .work, weeklyHours: 40)
+    let goal = Goal(name: "Launch", areaID: area.id, horizon: .thisYear)
+    let project = Project(name: "Build", areaID: area.id, share: 1, goalID: goal.id)
+    try store.save(AreaRecord(area, at: last), at: last)
+    try store.save(GoalRecord(goal, at: last), at: last)
+    try store.save(ProjectRecord(project, at: last), at: last)
+    for (kind, at, detail) in [
+      (HistoryRecord.Kind.done, last, ""), (.dropped, now, ""),
+      (.dropped, now.addingTimeInterval(-1), "merged into another task"),
+    ] {
+      try store.record(
+        HistoryRecord(
+          taskId: nil, projectId: project.id, kind: kind, at: at, detail: detail, utcOffset: 0))
+    }
+    let handler = IPCHandler(
+      service: TaskService(store: store, reminders: FakeReminders()),
+      engineContext: { _ in throw IPCError.badMessage("unused") }, calendar: calendar,
+      clock: { now })
+    guard case .stats(let stats) = handler.handle(.stats(StatsRequest(period: .week))) else {
+      Issue.record("stats failed")
+      return
+    }
+    let groups = try #require(stats.groups)
+    #expect(groups.map(\.id) == [area.id, project.id, goal.id])
+    #expect(stats.metrics.first { $0.id == "tasks.merged" }?.value == 1)
+    let config = StatsConfig(
+      calendar: StatsCalendar(firstWeekday: 2, yearStart: .newYear), timeZone: calendar.timeZone)
+    let csv = try store.statsCSV(config: config, now: now)
+    for group in groups {
+      let done = try #require(group.metrics.first { $0.id == "tasks.done" })
+      let dropped = try #require(group.metrics.first { $0.id == "tasks.dropped" })
+      #expect(done.value == 0 && done.previous == 1)
+      #expect(dropped.value == 1 && dropped.previous == 0)
+      let name = try #require(group.name)
+      #expect(
+        csv.contains(
+          "week,2026-12-14,2026-12-20,tasks.dropped,\(group.kind.rawValue),\(group.id),\(name),1,count,true"
+        ))
+    }
+    let old = try store.statsReport(.week, offset: -1, config: config, now: now)
+    #expect(old.groups.first?.previousValues["tasks.done"] == nil)
+  }
+
   @Test func lastMonthsWeeklyReviewLeavesOutAReviewInTheWeekStillUnderWay() throws {
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = TimeZone(identifier: "UTC")!

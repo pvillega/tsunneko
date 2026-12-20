@@ -331,9 +331,30 @@ struct StatsTable: View {
       row("Events marked done", count("calendar.marked.done"))
       row("Events skipped", count("calendar.marked.skipped"))
       row("Events left unmarked", count("calendar.unmarked"))
+      breakdown(.area, "By area")
+      breakdown(.project, "By project")
+      breakdown(.goal, "By goal")
     }
     .padding(.horizontal, 14).padding(.bottom, 6)
     .group()
+  }
+
+  @ViewBuilder func breakdown(_ kind: StatGroupKind, _ title: LocalizedStringKey) -> some View {
+    let groups = report.groups.filter { $0.kind == kind }
+    if !groups.isEmpty {
+      section(title)
+      ForEach(groups, id: \.id) { group in
+        let name = group.name ?? group.id.uuidString
+        row("\(name)", ("", ""))
+        row(
+          "Done", (format(group.values["tasks.done"]), format(group.previousValues["tasks.done"])),
+          part: true)
+        row(
+          "Dropped",
+          (format(group.values["tasks.dropped"]), format(group.previousValues["tasks.dropped"])),
+          part: true)
+      }
+    }
   }
 
   typealias Pair = (now: String, before: String)
