@@ -10,21 +10,22 @@ struct CaptureField: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
-      HStack(alignment: .firstTextBaseline, spacing: 8) {
-        Image(systemName: "plus.circle.fill")
-          .font(.system(size: 18)).foregroundStyle(.white, Color.accentColor)
-          .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
-        TextField(
-          "Capture… (try \"Call Ana friday 10am #project @area\")", text: $text, axis: .vertical
-        )
-        .textFieldStyle(.plain)
-        .accessibilityLabel("Capture")
-        .lineLimit(1...6)
-        .focused($focused)
-        .onSubmit(add)
+      HStack(alignment: .center, spacing: 8) {
+        TextField("Capture a thought…", text: $text, axis: .vertical)
+          .textFieldStyle(.plain)
+          .accessibilityLabel("Capture")
+          .lineLimit(1...6)
+          .focused($focused)
+          .onSubmit(add)
+          .padding(.horizontal, 12).padding(.vertical, 9)
+          .background(Meridian.wash, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+          .overlay(
+            RoundedRectangle(cornerRadius: 13, style: .continuous).strokeBorder(Meridian.line))
+        Button("Add", action: add)
+          .capsuleButton()
+          .controlSize(.large)
+          .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
       }
-      .padding(.horizontal, 9).padding(.vertical, 8)
-      .group(radius: 16)
       if !previews.isEmpty {
         VStack(alignment: .leading, spacing: 2) {
           ForEach(Array(previews.enumerated()), id: \.offset) { _, parse in

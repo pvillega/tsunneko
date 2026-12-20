@@ -38,6 +38,69 @@ enum Surface {
   }
 }
 
+/// Meridian's colours for the Margin layout (design/tsunneko-focus-studio.html): cool paper,
+/// indigo-to-violet accents, amber and red for time pressure. The menu-bar panel uses them;
+/// glass stays on its controls and its reading surfaces are solid.
+enum Meridian {
+  static let accent = hex(light: 0x4B3FE0, dark: 0xC3BAFF)
+  static let violet = hex(light: 0xA23BE8, dark: 0xD9A8FF)
+  static let ink = hex(light: 0x151D32, dark: 0xF6F6FF)
+  static let sub = hex(light: 0x4E586E, dark: 0xC2CADF)
+  static let faint = hex(light: 0x6F788C, dark: 0x9EA6BC)
+  static let paper = hex(light: 0xFFFFFF, dark: 0x1D2131)
+  static let wash = hex(light: 0xF1F3F9, dark: 0x121625)
+  static let line = Surface.dynamic(
+    light: NSColor(srgbRed: 0.08, green: 0.13, blue: 0.25, alpha: 0.13),
+    dark: NSColor(white: 1, alpha: 0.19))
+  static let warn = hex(light: 0x984000, dark: 0xFFBE74)
+  static let red = hex(light: 0xB42330, dark: 0xFF9D9F)
+  /// The lavender wash at the top of the pane.
+  static let glow = Surface.dynamic(
+    light: NSColor(srgbRed: 0.58, green: 0.545, blue: 1, alpha: 0.15),
+    dark: NSColor(srgbRed: 0.58, green: 0.545, blue: 1, alpha: 0.12))
+
+  /// Titles: a serif at regular weight, as in the prototype's Georgia headings.
+  static func title(_ size: CGFloat) -> Font {
+    .system(size: size, weight: .regular, design: .serif)
+  }
+
+  /// The small uppercase label above a title, such as "ATLAS · FIRST IN YOUR PLAN".
+  static let eyebrow = Font.system(size: 11, weight: .bold)
+
+  static func hex(light: UInt32, dark: UInt32) -> Color {
+    func color(_ value: UInt32) -> NSColor {
+      NSColor(
+        srgbRed: CGFloat((value >> 16) & 0xFF) / 255, green: CGFloat((value >> 8) & 0xFF) / 255,
+        blue: CGFloat(value & 0xFF) / 255, alpha: 1)
+    }
+    return Surface.dynamic(light: color(light), dark: color(dark))
+  }
+}
+
+extension Text {
+  /// An uppercase, tracked accent label above a title.
+  func eyebrow(_ color: Color = Meridian.accent) -> some View {
+    font(Meridian.eyebrow).tracking(1.3).textCase(.uppercase).foregroundStyle(color)
+  }
+}
+
+/// The pane's solid paper with the lavender wash at its top.
+struct MeridianPaper: View {
+  @Environment(\.colorSchemeContrast) private var contrast
+
+  var body: some View {
+    Meridian.paper
+      .overlay {
+        if contrast != .increased {
+          EllipticalGradient(
+            colors: [Meridian.glow, .clear], center: .top, startRadiusFraction: 0,
+            endRadiusFraction: 0.6)
+        }
+      }
+      .ignoresSafeArea()
+  }
+}
+
 extension TimelineViewDefaultContext {
   /// The time to draw: the timeline's date, or the clock frozen by `TP_NOW` (`AppClock`).
   var now: Date { AppClock.fixed == nil ? date : AppClock.now }
@@ -46,24 +109,21 @@ extension TimelineViewDefaultContext {
 extension EnvironmentValues {
   /// True inside a window page, where groups and cards are solid platters.
   @Entry var onPage = false
-  /// True inside the menu-bar panel, where groups, cards and capsule buttons are Liquid Glass.
-  @Entry var onGlass = false
+  /// True inside the menu-bar panel: Meridian paper, solid wells for groups and cards, Liquid
+  /// Glass only on capsule buttons.
+  @Entry var onPanel = false
 }
 
-/// Secondary and tertiary text. The system greys wash out on mid-tone Liquid Glass, so the
-/// menu-bar panel draws them brighter; everywhere else they are the system styles.
+/// Secondary and tertiary text: Meridian's slate greys in the menu-bar panel, the system styles
+/// everywhere else.
 struct PanelGrey: ShapeStyle {
   let tertiary: Bool
 
   func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
-    guard environment.onGlass else {
+    guard environment.onPanel else {
       return tertiary ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.secondary)
     }
-    // Fixed greys: glass remaps the system's dynamic label colours, whatever their opacity.
-    // Dark enough on light glass, and light enough on dark glass, for 4.5:1 contrast.
-    let dark = environment.colorScheme == .dark
-    let white: Double = tertiary ? (dark ? 0.82 : 0.3) : (dark ? 0.92 : 0.2)
-    return AnyShapeStyle(Color(white: white))
+    return AnyShapeStyle(tertiary ? Meridian.faint : Meridian.sub)
   }
 }
 
@@ -72,20 +132,20 @@ extension ShapeStyle where Self == PanelGrey {
   static var tertiaryText: PanelGrey { PanelGrey(tertiary: true) }
 }
 
-/// A coloured text style, such as orange for a warning, that stays readable on the panel's glass:
+/// A coloured text style, such as orange for a warning, that stays readable on the panel:
 /// there it is mixed toward black, or toward white in dark mode. Elsewhere it is the colour itself.
 struct ReadableTint: ShapeStyle {
   let color: Color
 
   func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
-    guard environment.onGlass else { return color }
+    guard environment.onPanel else { return color }
     let dark = environment.colorScheme == .dark
     return color.mix(with: dark ? .white : .black, by: dark ? 0.5 : 0.55)
   }
 }
 
 extension ShapeStyle where Self == ReadableTint {
-  /// Text in `color`, darkened or lightened on the panel's glass. Use it for coloured text, not
+  /// Text in `color`, darkened or lightened on the panel. Use it for coloured text, not
   /// for fills.
   static func readable(_ color: Color) -> ReadableTint { ReadableTint(color: color) }
 }
@@ -106,9 +166,11 @@ extension View {
     environment(\.onPage, true).background(Surface.page)
   }
 
-  /// The menu-bar panel: groups, cards and capsule buttons drawn in Liquid Glass.
-  func glassPanel() -> some View {
-    environment(\.onGlass, true)
+  /// The menu-bar panel: Meridian paper and colours, solid wells, glass capsule buttons.
+  func meridianPanel() -> some View {
+    environment(\.onPanel, true)
+      .foregroundStyle(Meridian.ink)
+      .background(MeridianPaper())
   }
 
   /// A capsule button: Liquid Glass in the menu-bar panel, bordered everywhere else.
@@ -124,11 +186,12 @@ extension View {
 
 private struct CapsuleButton: ViewModifier {
   let prominent: Bool
-  @Environment(\.onGlass) private var onGlass
+  @Environment(\.onPanel) private var onPanel
 
   func body(content: Content) -> some View {
-    switch (onGlass, prominent) {
-    case (true, true): content.buttonStyle(.glassProminent)
+    switch (onPanel, prominent) {
+    // Only the one prominent action per group carries the accent; the others are plain glass.
+    case (true, true): content.buttonStyle(.glassProminent).tint(Meridian.accent)
     case (true, false): content.buttonStyle(.glass)
     case (false, true): content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
     case (false, false): content.buttonStyle(.bordered).buttonBorderShape(.capsule)
@@ -140,16 +203,16 @@ private struct CardSurface: ViewModifier {
   let tint: Color
   let radius: CGFloat
   @Environment(\.onPage) private var onPage
-  @Environment(\.onGlass) private var onGlass
+  @Environment(\.onPanel) private var onPanel
 
   func body(content: Content) -> some View {
     let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-    if onGlass {
+    if onPanel {
+      // Reading surfaces in the panel are solid wells, not glass.
       content
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        // A faint tint: a stronger one drowns accent-coloured text on the card in dark mode.
-        .glassEffect(.regular.tint(tint.opacity(0.05)), in: shape)
+        .background(Meridian.wash, in: shape)
     } else {
       solid(content, shape: shape)
     }
@@ -177,12 +240,12 @@ private struct CardSurface: ViewModifier {
 private struct GroupSurface: ViewModifier {
   let radius: CGFloat
   @Environment(\.onPage) private var onPage
-  @Environment(\.onGlass) private var onGlass
+  @Environment(\.onPanel) private var onPanel
 
   func body(content: Content) -> some View {
     let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-    if onGlass {
-      content.glassEffect(.regular, in: shape)
+    if onPanel {
+      content.background(Meridian.wash, in: shape)
     } else if onPage {
       content
         .background {
@@ -252,8 +315,23 @@ struct GroupHeader<Trailing: View>: View {
   var tint: Color = .secondary
   @ViewBuilder var trailing: Trailing
   @Environment(\.onPage) private var onPage
+  @Environment(\.onPanel) private var onPanel
 
   var body: some View {
+    if onPanel {
+      // In the panel: Margin's eyebrow, an uppercase accent label.
+      HStack(spacing: 6) {
+        Text(title).eyebrow(tint == .red ? Meridian.red : Meridian.accent)
+        Spacer()
+        trailing.font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
+      }
+      .padding(.horizontal, 2)
+    } else {
+      pageHeader
+    }
+  }
+
+  var pageHeader: some View {
     // On a window page the header reads like a Tahoe form section: bold, primary, larger.
     HStack(spacing: onPage ? 8 : 6) {
       if let systemImage {
@@ -390,48 +468,6 @@ struct DayStrip: View {
       timeline.minutesUntilLeave.map { "\(spokenDuration($0)) until the next commitment. " }
       ?? ""
     return "Day timeline. \(timeline.blocks.count) commitments today. \(left)"
-  }
-}
-
-/// The pick's estimate against the time until you need to leave for the next commitment.
-struct FitBar: View {
-  let estimate: EstimateRange
-  let minutesFree: Int?
-  let wallLabel: String?
-
-  var body: some View {
-    let scale = Double(max(minutesFree ?? 0, estimate.max, 1))
-    let tight = minutesFree.map { estimate.likely > $0 } ?? false
-    VStack(spacing: 6) {
-      GeometryReader { geo in
-        let width = geo.size.width
-        ZStack(alignment: .leading) {
-          Capsule().fill(.primary.opacity(0.07))
-          Capsule().fill((tight ? Color.orange : .accentColor).opacity(0.25))
-            .frame(width: width * Double(estimate.max) / scale)
-          Capsule().fill((tight ? Color.orange : .accentColor).gradient)
-            .frame(width: width * Double(estimate.likely) / scale)
-          if let minutesFree {
-            RoundedRectangle(cornerRadius: 1.5).fill(.orange)
-              .frame(width: 3, height: 16)
-              .offset(x: width * Double(minutesFree) / scale - 3)
-          }
-        }
-      }
-      .frame(height: 8)
-      HStack {
-        Text("likely \(estimate.likely) min")
-        Spacer()
-        Text("up to \(estimate.max)")
-        if let wallLabel {
-          Spacer()
-          Text(wallLabel).foregroundStyle(.readable(.orange)).lineLimit(1)
-        }
-      }
-      .font(.number(11, weight: .semibold))
-      .foregroundStyle(.secondaryText)
-    }
-    .accessibilityElement(children: .combine)
   }
 }
 

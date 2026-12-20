@@ -15,6 +15,7 @@ struct InboxPane: View {
       Text("Inbox zero.").foregroundStyle(.secondaryText)
     } else {
       VStack(alignment: .leading, spacing: 8) {
+        Text("Inbox · \(items.count) left").eyebrow()
         VStack(alignment: .leading, spacing: 0) {
           ForEach(items, id: \.id) { item in
             VStack(alignment: .leading, spacing: 2) {

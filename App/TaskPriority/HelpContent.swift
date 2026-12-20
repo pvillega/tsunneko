@@ -77,7 +77,7 @@ extension HelpTopic {
       ),
       .heading("2. Capture everything"),
       .text(
-        "Type anything on your mind into the capture field at the top of the menu and press Return. It goes to the **Inbox**, not to Reminders yet. The line under the field shows what was understood, for example:"
+        "Type anything on your mind into the capture field under the pane and press Return or click **Add**. It goes to the **Inbox**, not to Reminders yet. The line under the field shows what was understood, for example:"
       ),
       .bullets([
         "`Call Ana friday 10am` sets a time on Friday.",
@@ -92,7 +92,7 @@ extension HelpTopic {
       ),
       .heading("4. Work from Now"),
       .text(
-        "The **Now** pane (⌘1) shows one task under “Do this next”, with a line saying why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. The **…** button (Change status) sends it to Waiting For, Someday or back to the inbox, or drops it."
+        "The **Now** pane (⌘1) shows one task, with a line above its title saying which project it belongs to and why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. The **More** button (Change status) sends it to Waiting For, Someday or back to the inbox, or drops it."
       ),
       .text(
         "Ten minutes before you need to leave for a calendar event, the row under the task becomes an orange countdown card. When it is time to leave, the event takes over the pane until it ends. If a project has been left behind, a line names it, says it is behind its share this week, and **Swap to this project** makes its next task the pick."
@@ -162,14 +162,15 @@ extension HelpTopic {
         "**Banners** for setup (with **Start**) and, when some of your lists have nothing left to do, one with **Review**.",
         "**The guide's bubble**, when your guide has something to say, with **Not today**. See *The guide*.",
         "After **Done**, when **Ask how long a task took after Done** is on, the question **Shorter**, **About right** or **Longer**.",
-        "**Banners** for rituals that are due, each with **Start** and **Skip**.",
-        "**Capture field** (with the blue plus): type and press Return to add to the inbox. See *Inbox and Clarify* for what it understands.",
-        "**Now**, **Today** and **Inbox** panes, also on ⌘1 to ⌘3. The Inbox tab shows how many items wait.",
+        "**Banners** for setup and for rituals that are due, each with **Start** and, for rituals, **Skip**.",
+        "Today's date and time, and the **Now**, **Today** and **Inbox** tabs, also on ⌘1 to ⌘3. The Inbox tab shows how many items wait.",
+        "The pane you chose.",
+        "**Capture field**: type and press Return or click **Add** to add to the inbox. See *Inbox and Clarify* for what it understands.",
         "Errors, if any, in red.",
-        "At the bottom: when it last synced and what changed, the circular-arrow button (**Sync now**), the window button (**Open the main window**: Goals, Projects board, Someday and Rituals), the question mark for Help, the gear for Settings, and the power button to quit.",
+        "At the bottom: when it last synced and what changed, then **Weekly Review** (starts it at any time), **Goals** (opens the main window on its Goals tab), the window button (**Open the main window**: Goals, Projects board, Someday, Rituals and Stats), the question mark for Help, and **More…** with **Sync now**, **Settings…** and **Quit Tsunneko**.",
       ]),
       .text(
-        "Tsunneko syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you click **Sync now**."
+        "Tsunneko syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you choose **Sync now** in **More…**."
       ),
       .text(
         "Without access to Reminders and Calendar, the window shows **Grant access** instead. If you denied access before, macOS does not ask again: turn Tsunneko on in System Settings › Privacy & Security › Reminders and in › Calendars."
@@ -186,21 +187,21 @@ extension HelpTopic {
     id: .now, title: "Now: one thing to do", symbol: "scope",
     blocks: [
       .text(
-        "The Now pane shows exactly one thing: the task to do next, or the calendar commitment that is about to start. Above it you may see today's all-day events and missed appointments, and a day strip with a line for now. Below it, the next commitment with a countdown, and a line for a project that is behind."
+        "The Now pane shows exactly one thing: the task to do next, or the calendar commitment that is about to start. Above it you may see today's all-day events and missed appointments, and a day strip with a line for now. Below it, the next commitment with a countdown, and a line for a project that is behind with **Swap to this project**."
       ),
       .heading("Heads-up before a commitment"),
       .bullets([
-        "In the 10 minutes before it is time to leave for the next commitment (its start, or its start minus travel time), the row under the task becomes an orange card with a ring that empties as the time runs out. It says **Next in N min**, or **Leave in N min** when the event has a travel time, and then shows three tiles: when to leave, how long the travel takes, and when it starts. The task stays where it is.",
+        "In the 10 minutes before it is time to leave for the next commitment (its start, or its start minus travel time), the countdown in the row under the task turns amber. It says **Next in N min** and when it starts, or **Leave in N min** and **Leave by** a time when the event has a travel time. The task stays where it is.",
         "In the menu bar, the icon becomes a clock during those 10 minutes, or a car when there is travel time; the car stays until the event starts.",
-        "When it is time to leave, the commitment takes over the pane. While you still need to get there it shows in red as **Time to go**; once it starts it shows **Happening now**.",
+        "When it is time to leave, the commitment takes over the pane. While you still need to get there it shows in red as **Time to go**, with when to leave if it has a travel time; once it starts it shows **Happening now**.",
       ]),
       .heading("The task card"),
       .bullets([
-        "Around the title: **N min free** until your next commitment starts, or until it is time to leave when it has a travel time (the same number as the menu-bar countdown), a chip with its project, and a chip saying why it was picked: “Its time has come”, “Untouched N working days”, “Behind its share”, or “First in your work plan” (or your plan).",
-        "A bar shows the task's likely and maximum estimate against those free minutes, so you see whether it fits. The orange mark is when to leave, which is also when the commitment takes over the Now pane. The bar turns orange when the likely estimate no longer fits.",
+        "Above the title: its project (or area, for a single action) and why it was picked: “Its time has come”, “Untouched N working days”, “Behind its share”, or “First in your work plan” (or your plan).",
+        "Under the title: the likely estimate and how many minutes it leaves spare before your next commitment starts, or before it is time to leave when it has a travel time (the same minutes as the menu-bar countdown). It turns amber and says how many minutes over when the likely estimate no longer fits.",
         "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
         "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
-        "**…** (Change status): **Waiting for** moves it to Tsunneko's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
+        "**More** (Change status): **Waiting for** moves it to Tsunneko's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
       ]),
       .heading("How the pick is made"),
       .steps([
@@ -213,10 +214,10 @@ extension HelpTopic {
       ]),
       .heading("Around the card"),
       .bullets([
-        "**Time to go / Happening now**: the commitment's start, and when to leave if it has a travel time, with tiles for leave, travel and start while you still need to get there. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
+        "**Time to go / Happening now**: the commitment's start, and its travel time while you still need to get there. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
         "**All-day events** for today show as a strip with **Done** and **Skip**.",
         "**Missed**: appointments from earlier days that were not done. Mark them **Done** or **Drop** them; they never move to another day by themselves.",
-        "**Next commitment**: under the card, the next event or appointment with a big countdown to its start, or to when to leave if it has a travel time.",
+        "**Next commitment**: under the task, the next event or appointment with its times on the left and a countdown on the right to its start, or to when to leave if it has a travel time.",
         "**“*Project* · Behind its share this week”**: a project behind its share that the pick did not serve. **Swap to this project** makes its next task the first in your plan. It does not override the work-hours rule.",
         "“Nothing to do right now” means no next action is available: clarify the inbox or take the break.",
       ]),
