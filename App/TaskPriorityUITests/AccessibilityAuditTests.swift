@@ -1,20 +1,32 @@
 import XCTest
 
 /// `performAccessibilityAudit()` on the menu-bar panel in its main states, on fake data at
-/// `PanelSmokeTests.now`. The findings that remain are listed by name, in `everywhere` and for
-/// each state; a finding not listed fails the test, and so does a listed one that has gone.
+/// `PanelSmokeTests.now`. The findings that remain are listed by name. A finding not listed fails
+/// the test. Findings from the app itself (`everywhere` and each state's `known`) must still
+/// appear, so a fixed one leaves the list; findings that depend on the machine (`mayAppear`) need
+/// not.
 final class AccessibilityAuditTests: XCTestCase {
-  /// Findings that remain in every state, by `name(_:)`. An entry ending in "…" matches names
-  /// that start with it.
+  /// App findings in every state, by `name(_:)`.
   static let everywhere: Set<String> = [
     // Reported against the panel's window as a whole, with no element to fix.
     "Parent/Child mismatch",
     // SwiftUI menus offer Show Menu rather than Press; VoiceOver still opens them.
     "Action is missing: Help",
-    // Text on the panel's Liquid Glass, whose tint comes from the wallpaper. Changing these
-    // colours is a design decision for the owner; so are the ones each test lists.
+  ]
+
+  /// Machine-dependent findings that may appear in every state. An entry ending in "…" matches
+  /// names that start with it.
+  static let mayAppearEverywhere: Set<String> = [
+    // Text on the panel's Liquid Glass. Glass takes its tint from the wallpaper, so each machine
+    // flags a slightly different set; each test lists the union of a satellite's and GitHub's
+    // runner's. Changing these colours is a design decision for the owner.
     "Contrast: Fake data",
     "Contrast: 20 reminders; …",
+    // macOS 27.0 (GitHub's runner) shows a system emoji & symbols control beside the focused
+    // capture field; macOS 27.2 doesn't.
+    "Element has no description",
+    "Element has no description: emoji & symbols",
+    "Action is missing: emoji & symbols",
   ]
 
   /// The finding's kind, with both contrast levels as one, and the element's label, title or
@@ -32,12 +44,13 @@ final class AccessibilityAuditTests: XCTestCase {
     entry == name || (entry.hasSuffix("…") && name.hasPrefix(entry.dropLast()))
   }
 
-  /// Audits the app with the panel open. It fails on a finding that neither `everywhere` nor
-  /// `known` lists, and on a listed one that no longer appears, so a fixed finding leaves the
-  /// list. `state` names the attached list of findings.
-  @MainActor func audit(_ app: XCUIApplication, _ state: String, known: Set<String> = [])
-    throws
-  {
+  /// Audits the app with the panel open. It fails on a finding no list names, and on an app
+  /// finding (`everywhere`, `known`) that no longer appears. `state` names the attached list of
+  /// findings.
+  @MainActor func audit(
+    _ app: XCUIApplication, _ state: String, known: Set<String> = [],
+    mayAppear: Set<String> = []
+  ) throws {
     var names: [String] = []
     try app.performAccessibilityAudit { issue in
       names.append(Self.name(issue))
@@ -47,10 +60,11 @@ final class AccessibilityAuditTests: XCTestCase {
     attachment.name = "Audit findings, \(state)"
     attachment.lifetime = .keepAlways
     add(attachment)
-    let listed = Self.everywhere.union(known)
+    let required = Self.everywhere.union(known)
+    let listed = required.union(Self.mayAppearEverywhere).union(mayAppear)
     let new = names.filter { name in !listed.contains { Self.matches($0, name) } }
     XCTAssertEqual(new, [], "new accessibility findings in \(state)")
-    for entry in listed.sorted() where !names.contains(where: { Self.matches(entry, $0) }) {
+    for entry in required.sorted() where !names.contains(where: { Self.matches(entry, $0) }) {
       XCTFail(
         "Known accessibility issue no longer reported in \(state); remove it from the list: \(entry)"
       )
@@ -76,16 +90,18 @@ final class AccessibilityAuditTests: XCTestCase {
     XCTAssertNotNil(Flow.bubble(panel), "the guide's bubble is part of the audit")
     try audit(
       app, "Now with a task",
-      known: [
-        "Action is missing: Change status",
+      known: ["Action is missing: Change status"],
+      mayAppear: [
         "Contrast: min free", "Contrast: Work", "Contrast: 5:00", "Contrast: h",
+        "Contrast: First in your work plan",
       ])
     panel.radioButtons["Today"].click()
     XCTAssertTrue(panel.staticTexts["Team standup"].waitForExistence(timeout: 5))
     try audit(
       app, "Today",
-      known: [
-        "Contrast: 0", "Contrast: Calendar", "Contrast: Personal · single actions",
+      mayAppear: [
+        "Contrast: 0", "Contrast: %", "Contrast: free today", "Contrast: in meetings",
+        "Contrast: planned load", "Contrast: Calendar", "Contrast: Personal · single actions",
         // The standup is over, so its row is dimmed on purpose. The time formatter puts a
         // narrow no-break space before AM.
         "Contrast: 9:30\u{202F}AM", "Contrast: Team standup",
@@ -97,6 +113,7 @@ final class AccessibilityAuditTests: XCTestCase {
     let app = PanelSmokeTests.launch(["TP_NOW": "2026-12-09T15:05:00+01:00"])
     let panel = Flow.openPanel(app)
     XCTAssertTrue(panel.staticTexts["Happening now"].exists)
-    try audit(app, "Commitment", known: ["Contrast: Happening now"])
+    try audit(
+      app, "Commitment", mayAppear: ["Contrast: Happening now", "Contrast: Started 3:00…"])
   }
 }
