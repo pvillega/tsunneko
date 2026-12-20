@@ -117,17 +117,32 @@ extension AppModel {
     return value
   }
 
+  /// The same streaks without the caches, for MCP calls, which arrive off the main thread.
+  nonisolated func uncachedStreaks(at now: Date) throws -> [Streak] {
+    let settings = AppSettings.load()
+    return try store.streaks(
+      config: Self.statsConfig(settings), now: now, workDays: settings.workDays,
+      holidays: (try? uncachedDaysOff(at: now)) ?? [])
+  }
+
   /// Holidays stored in the app, plus each day of calendar time off since stats data starts,
   /// through today. Streaks and the guide pause on these, as on a day that is not a work day.
   /// Kept per change and day, since the guide asks on every menu opening.
   func daysOff(at now: Date) -> [Holiday] {
     let key = "\(revision) \(LocalDay(now, calendar: .current).iso)"
     if let cached = daysOffCache, cached.key == key { return cached.value }
-    guard let context = try? engineContext(now: now) else { return [] }
+    guard let holidays = try? uncachedDaysOff(at: now) else { return [] }
+    daysOffCache = (key, holidays)
+    return holidays
+  }
+
+  nonisolated func uncachedDaysOff(at now: Date) throws -> [Holiday] {
+    let context = try engineContext(now: now)
     var holidays = context.holidays
     let calendar = Calendar.current
     let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))!
-    let start = (try? store.statsLogStart(statsConfig))?.start(in: calendar) ?? end
+    let config = Self.statsConfig(AppSettings.load())
+    let start = (try? store.statsLogStart(config))?.start(in: calendar) ?? end
     for event in bridge.events(in: DateInterval(start: min(start, end), end: end))
     where context.isDayOff(event) && context.marks[event.key] != .skipped {
       var day = calendar.startOfDay(for: event.start)
@@ -136,7 +151,6 @@ extension AppModel {
         day = calendar.date(byAdding: .day, value: 1, to: day)!
       }
     }
-    daysOffCache = (key, holidays)
     return holidays
   }
 
@@ -147,8 +161,10 @@ extension AppModel {
     let date = AppClock.now.formatted(.iso8601.year().month().day())
     panel.nameFieldStringValue = "Tsunneko stats \(date).csv"
     guard panel.runModal() == .OK, let url = panel.url else { return }
+    let now = AppClock.now
+    let streaks = streaks(at: now)
     perform {
-      let csv = try store.statsCSV(config: statsConfig, now: AppClock.now)
+      let csv = try store.statsCSV(config: statsConfig, now: now, streaks: streaks)
       try csv.write(to: url, atomically: true, encoding: .utf8)
     }
   }

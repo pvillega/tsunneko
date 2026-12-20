@@ -282,6 +282,32 @@ import Testing
     #expect(try store.statValues(old).isEmpty)
   }
 
+  @Test func csvAddsEachStreakAtTheEndOfEveryPeriodAfterTheCachedRows() throws {
+    let store = try seeded()
+    for day in ["07", "08"] {
+      try store.record(
+        HistoryRecord(
+          taskId: task, projectId: nil, kind: .done, at: date("2026-12-\(day)T10:00:00Z")))
+    }
+    let now = date("2026-12-09T10:00:00Z")
+    let streaks = try store.streaks(
+      config: config(), now: now, workDays: [2, 3, 4, 5, 6], holidays: [])
+    let lines = try store.statsCSV(config: config(), now: now, streaks: streaks)
+      .dropFirst().components(separatedBy: "\r\n")
+    #expect(lines.contains("day,2026-12-07,2026-12-07,streak.taskDone.current,all,,,1,days,false"))
+    #expect(lines.contains("day,2026-12-08,2026-12-08,streak.taskDone.best,all,,,2,days,false"))
+    // Today is still open, so the week stands at Tuesday's run.
+    #expect(lines.contains("week,2026-12-07,2026-12-13,streak.taskDone.current,all,,,2,days,true"))
+    #expect(lines.contains("year,2026-01-01,2026-12-31,streak.taskDone.best,all,,,2,days,true"))
+    #expect(
+      lines.contains("week,2026-12-07,2026-12-13,streak.weeklyReview.current,all,,,0,weeks,true"))
+    #expect(!lines.contains { $0.hasPrefix("day,") && $0.contains("streak.weeklyReview") })
+    // Streak rows follow the cached metrics of the same period.
+    let tuesday = lines.filter { $0.hasPrefix("day,2026-12-08,") }
+    #expect(tuesday.first?.contains("streak.") == false)
+    #expect(tuesday.filter { $0.contains(",streak.") } == Array(tuesday.suffix(6)))
+  }
+
   @Test func csvKeepsItsHeaderAndMarksOpenPeriodsPartial() throws {
     let store = try seeded()
     try store.record(

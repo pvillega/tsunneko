@@ -13,13 +13,18 @@ public struct IPCHandler: Sendable {
   public var clock: @Sendable () -> Date
   /// Where stats periods start, from the owner's settings.
   public var statsConfig: @Sendable () -> StatsConfig
+  /// Every habit streak as of a time, paused on the owner's days off. Without one, streaks
+  /// count Monday to Friday as work days and know no holidays.
+  public var streaks: (@Sendable (Date) throws -> [Streak])?
 
   public init(
     service: TaskService, engineContext: @escaping @Sendable (Date) throws -> EngineContext,
     changed: @escaping @Sendable () -> Void = {}, calendar: Calendar = .current,
     clock: @escaping @Sendable () -> Date = { Date() },
-    statsConfig: (@Sendable () -> StatsConfig)? = nil
+    statsConfig: (@Sendable () -> StatsConfig)? = nil,
+    streaks: (@Sendable (Date) throws -> [Streak])? = nil
   ) {
+    self.streaks = streaks
     self.service = service
     self.engineContext = engineContext
     self.changed = changed
@@ -105,11 +110,18 @@ public struct IPCHandler: Sendable {
       areas: areas.map(\.name))
   }
 
-  /// The same numbers and comparison as the Stats page.
+  /// The same numbers and comparison as the Stats page, then each streak's run and best run
+  /// at the end of the period and at the same point of the one before.
   private func stats(_ request: StatsRequest, now: Date) throws -> StatsSummary {
     guard request.period != .day else { throw StatsRequestError.period }
+    let config = statsConfig()
     let report = try service.store.statsReport(
-      request.period, offset: request.offset ?? 0, config: statsConfig(), now: now)
+      request.period, offset: request.offset ?? 0, config: config, now: now)
+    // Like the Stats page, a failure leaves streaks out rather than failing the call.
+    let streaks =
+      (try? streaks?(now)
+        ?? service.store.streaks(
+          config: config, now: now, workDays: [2, 3, 4, 5, 6], holidays: [])) ?? []
     return StatsSummary(
       period: report.period.kind, start: report.period.start.iso, end: report.period.end.iso,
       countedThrough: report.current.upperBound.iso,
@@ -119,7 +131,19 @@ public struct IPCHandler: Sendable {
         StatsSummary.Metric(
           id: metric.id, unit: metric.unit.rawValue, value: report.value(metric.id),
           previous: report.previousValue(metric.id))
-      })
+      }
+        + streaks.flatMap { streak in
+          let now = streak.standing(through: report.current.upperBound)
+          let before = streak.standing(through: report.previous.upperBound)
+          return [
+            StatsSummary.Metric(
+              id: streak.ids.current, unit: streak.unit, value: now.map { Double($0.current) },
+              previous: before.map { Double($0.current) }),
+            StatsSummary.Metric(
+              id: streak.ids.best, unit: streak.unit, value: now.map { Double($0.best) },
+              previous: before.map { Double($0.best) }),
+          ]
+        })
   }
 
   /// Active goals first, by horizon, then achieved and dropped ones.

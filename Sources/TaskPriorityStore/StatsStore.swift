@@ -258,8 +258,9 @@ extension Store {
   }
 
   /// Every cached period and metric as CSV, in the format the design promises to keep: columns
-  /// are only ever added at the end, and metric ids are never renamed or reused.
-  public func statsCSV(config: StatsConfig, now: Date) throws -> String {
+  /// are only ever added at the end, and metric ids are never renamed or reused. Each streak adds
+  /// its run and best run at the end of every period (days for the Weekly Review excepted).
+  public func statsCSV(config: StatsConfig, now: Date, streaks: [Streak] = []) throws -> String {
     try refreshStats(config, now: now)
     let today = config.day(now)
     return try writer.read { db in
@@ -278,19 +279,9 @@ extension Store {
       let groups = Dictionary(
         StatGroupKind.allCases.enumerated().map { ($0.element.rawValue, $0.offset) }
       ) { a, _ in a }
-      let rows = try Row.fetchAll(db, sql: "SELECT * FROM statBucket").sorted { lhs, rhs in
-        let l: (Int, String, Int, Int, String) = (
-          kinds[lhs["period"]] ?? 9, lhs["start"], order[lhs["metric"]] ?? 999,
-          groups[lhs["groupKind"]] ?? 9, (lhs["groupId"] as Data).base64EncodedString()
-        )
-        let r: (Int, String, Int, Int, String) = (
-          kinds[rhs["period"]] ?? 9, rhs["start"], order[rhs["metric"]] ?? 999,
-          groups[rhs["groupKind"]] ?? 9, (rhs["groupId"] as Data).base64EncodedString()
-        )
-        return l < r
-      }
-      var lines = ["period,start,end,metric,group,group_id,group_name,value,unit,partial"]
-      for row in rows {
+      typealias Key = (Int, String, Int, Int, String)
+      var entries: [(key: Key, fields: [String])] = []
+      for row in try Row.fetchAll(db, sql: "SELECT * FROM statBucket") {
         guard let kind = StatPeriodKind(rawValue: row["period"]),
           let start = LocalDay(iso: row["start"])
         else { continue }
@@ -300,12 +291,53 @@ extension Store {
         let id = UUID.fromDatabaseValue(groupID.databaseValue)
         let value: Double? = row["value"]
         let partial = (row["partial"] as Bool) || period.end >= today
-        lines.append(
-          [
-            kind.rawValue, period.start.iso, period.end.iso, metric, row["groupKind"],
-            id?.uuidString ?? "", names[groupID] ?? "", value.map(Self.csvNumber) ?? "",
-            StatMetric.named(metric)?.unit.rawValue ?? "", partial ? "true" : "false",
-          ].map(Self.csvField).joined(separator: ","))
+        entries.append(
+          (
+            (
+              kinds[kind.rawValue] ?? 9, period.start.iso, order[metric] ?? 999,
+              groups[row["groupKind"]] ?? 9, groupID.base64EncodedString()
+            ),
+            [
+              kind.rawValue, period.start.iso, period.end.iso, metric, row["groupKind"],
+              id?.uuidString ?? "", names[groupID] ?? "", value.map(Self.csvNumber) ?? "",
+              StatMetric.named(metric)?.unit.rawValue ?? "", partial ? "true" : "false",
+            ]
+          ))
+      }
+      // Streaks start on the first day with habit data, shared by every daily streak.
+      let streakStart = streaks.filter { $0.kind != .weeklyReview }
+        .compactMap { $0.marks.first?.period.start }.min()
+      for (index, streak) in streaks.enumerated() {
+        guard let first = streak.marks.first?.period.start else { continue }
+        let start = streakStart ?? first
+        for kind in StatPeriodKind.allCases where kind != .day || streak.kind != .weeklyReview {
+          for period in config.calendar.periods(kind, overlapping: max(first, start)...today) {
+            guard let standing = streak.standing(through: min(period.end, today)) else {
+              continue
+            }
+            let partial = period.end >= today || period.start < start
+            for (offset, (metric, value)) in [
+              (streak.ids.current, standing.current), (streak.ids.best, standing.best),
+            ].enumerated() {
+              entries.append(
+                (
+                  (
+                    kinds[kind.rawValue] ?? 9, period.start.iso,
+                    StatMetric.all.count + index * 2 + offset, 0, ""
+                  ),
+                  [
+                    kind.rawValue, period.start.iso, period.end.iso, metric, "all", "", "",
+                    String(value), streak.unit, partial ? "true" : "false",
+                  ]
+                ))
+            }
+          }
+        }
+      }
+      entries.sort { $0.key < $1.key }
+      var lines = ["period,start,end,metric,group,group_id,group_name,value,unit,partial"]
+      for entry in entries {
+        lines.append(entry.fields.map(Self.csvField).joined(separator: ","))
       }
       // A byte-order mark so Excel reads accents in names; CRLF line ends (RFC 4180).
       return "\u{FEFF}" + lines.joined(separator: "\r\n") + "\r\n"

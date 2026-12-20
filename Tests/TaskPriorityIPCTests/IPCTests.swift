@@ -298,6 +298,21 @@ final class Counter: @unchecked Sendable {
     #expect(stats.start == "2026-12-14" && stats.end == "2026-12-20" && !stats.finished)
     #expect(stats.comparedWith == "2026-12-07/2026-12-09")
     #expect(done.value == 1 && done.previous == 2)
+    // Tuesday 8 used the week's net, Friday 11 broke the run of 3, and Tuesday 15's miss on a
+    // new net ended the chance to heal it. Last Wednesday the run stood at 2.
+    let run = try #require(stats.metrics.first { $0.id == "streak.taskDone.current" })
+    let best = try #require(stats.metrics.first { $0.id == "streak.taskDone.best" })
+    #expect(run.unit == "days" && run.value == 1 && run.previous == 2)
+    #expect(best.value == 3 && best.previous == 2)
+    // A streak failure leaves the streaks out, as on the Stats page, and keeps the rest.
+    var failing = handler
+    failing.streaks = { _ in throw IPCError.badMessage("no calendar") }
+    guard case .stats(let partial) = failing.handle(.stats(StatsRequest(period: .week))) else {
+      Issue.record("stats failed when streaks failed")
+      return
+    }
+    #expect(partial.metrics.first { $0.id == "tasks.done" }?.value == 1)
+    #expect(!partial.metrics.contains { $0.id.hasPrefix("streak.") })
 
     // The previous week has ended, so it compares with the whole week before.
     guard

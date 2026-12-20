@@ -50,6 +50,27 @@ import Testing
     #expect(monday.current == 0)
   }
 
+  @Test func standingKeepsTheRunOfEachDayWhenALaterHealJoinsTheRuns() {
+    let streak = run(kept: [0, 1, 2, 5, 6, 7], today: 7)
+    #expect(streak.marks[4].mark == .healed)
+    #expect(streak.runs.map(\.current) == [1, 2, 3, 3, 0, 1, 2, 6])
+    #expect(streak.standing(through: monday.adding(days: -1)) == nil)
+    #expect(streak.standing(through: monday.adding(days: 4))! == (0, 3))
+    #expect(streak.standing(through: monday.adding(days: 9))! == (6, 6))
+    // A Weekly Review stands for its week from the week's first day.
+    let review = run(.weeklyReview, kept: [0, 10], today: 10)
+    #expect(review.standing(through: monday.adding(days: 7))! == (2, 2))
+    #expect(review.ids == ("streak.weeklyReview.current", "streak.weeklyReview.best"))
+    #expect(review.unit == "weeks" && streak.unit == "days")
+    // The week of 28 Dec ends in January, so its review on 1 Jan is not in December's standing.
+    let december = run(.weeklyReview, kept: [0, 7, 14, 25], today: 30)
+    #expect(december.standing(through: monday.adding(days: 24))! == (3, 3))
+    #expect(december.standing(through: monday.adding(days: 27))! == (4, 4))
+    // With Sunday weeks, the first week starts the day before data does.
+    let sunday = run(.weeklyReview, kept: [0], today: 14, firstWeekday: 1)
+    #expect(sunday.standing(through: monday.adding(days: -1)) == nil)
+  }
+
   @Test func daysOffNeitherCountNorBankUnusedNets() {
     let streak = run(.shutdown, kept: [0, 5], paused: Array(1...8), today: 11)
     #expect(streak.marks[1...8].allSatisfy { $0.mark == .paused })

@@ -307,7 +307,7 @@ extension HelpTopic {
         "Days that are not work days (Settings › General), holidays and calendar time off pause a streak: they neither add to it nor break it. A Weekly Review counts on any day of its week, and a whole week off needs none.",
         "Each week has one **safety net** for the daily habits, and each month one for the Weekly Review (the month the week ends in): the first miss is covered and the run goes on. A later miss ends the run, but keeping the habit three days in a row (two weeks for the Weekly Review) afterwards **heals** it and joins the runs back together. Another miss before then ends that chance, even when a safety net covers it.",
         "Only kept days add to a run; covered, healed and paused days only connect it.",
-        "Streaks show only on this page; they are not in the CSV export or the MCP **stats** tool.",
+        "The CSV export and the MCP **stats** tool also give each streak's run and best run as they stood at the end of each day, week, month and year (the Weekly Review has no day rows), as `streak.dailyPlanning`, `streak.shutdown`, `streak.taskDone` and `streak.weeklyReview` followed by `.current` or `.best`, in days (weeks for the Weekly Review). A run healed later keeps the number it had on the day, and a Weekly Review counts toward the month or year its week ends in.",
       ]),
       .heading("Estimates"),
       .text(
