@@ -73,7 +73,7 @@ extension HelpTopic {
         "Opening setup again later (main window › **Rituals** › **Set up (onboarding)** › **Open**) shows what is saved, with **Open** beside each section, so you change only what you need."
       ),
       .text(
-        "Then open **Settings** (the gear) and check your work days and hours, the ritual times, which calendars can take over the Now view, and on the Lists tab the role of each Reminders list, including which hold Someday / Maybe and Waiting For. On the General tab, **Create ritual reminders** makes Reminders notify you when a ritual is due."
+        "Then open **Settings…** (in **More…** at the bottom of the menu) and check your work days and hours, the ritual times, which calendars can take over the Now view, and on the Lists tab the role of each Reminders list, including which hold Someday / Maybe and Waiting For. On the General tab, **Create ritual reminders** makes Reminders notify you when a ritual is due."
       ),
       .heading("2. Capture everything"),
       .text(
@@ -92,10 +92,10 @@ extension HelpTopic {
       ),
       .heading("4. Work from Now"),
       .text(
-        "The **Now** pane (⌘1) shows one task, with a line above its title saying which project it belongs to and why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. The **More** button (Change status) sends it to Waiting For, Someday or back to the inbox, or drops it."
+        "The **Now** pane (⌘1) shows one task, with a line above its title saying which project it belongs to and why it was picked. Click **Done** (⌘Return) when it's finished. If you can't do it now, **Snooze…** hides it for a while and lets you leave a note on where you were. The **Change status…** menu sends it to Waiting For, Someday or back to the inbox, or drops it."
       ),
       .text(
-        "Ten minutes before you need to leave for a calendar event, the row under the task becomes an orange countdown card. When it is time to leave, the event takes over the pane until it ends. If a project has been left behind, a line names it, says it is behind its share this week, and **Swap to this project** makes its next task the pick."
+        "Ten minutes before you need to leave for a calendar event, the countdown in the row under the task turns amber. When it is time to leave, the event takes over the pane until it ends. If a project has been left behind, a line names it, says it is behind its share this week, and **Swap to this project** makes its next task the pick."
       ),
       .heading("5. Keep it current with rituals"),
       .bullets([
@@ -109,7 +109,7 @@ extension HelpTopic {
       ),
       .heading("6. Say what your projects are for"),
       .text(
-        "Click the window button at the bottom of the menu to open the main window, choose **Goals** and click **Add goal…**. Write the outcome, when it counts as done, and **why it matters to you**. Choose its area and horizon (**This year**, **Next two years** or **Long term**), and tick the projects that serve it. Goals do not change what Now picks; they make the Weekly Review ask whether your time goes where you want it."
+        "Click **Goals** at the bottom of the menu to open the main window on its Goals tab, and click **Add goal…**. Write the outcome, when it counts as done, and **why it matters to you**. Choose its area and horizon (**This year**, **Next two years** or **Long term**), and tick the projects that serve it. Goals do not change what Now picks; they make the Weekly Review ask whether your time goes where you want it."
       ),
       .heading("7. Look wider when you need to"),
       .text(
@@ -201,7 +201,7 @@ extension HelpTopic {
         "Under the title: the likely estimate and how many minutes it leaves spare before your next commitment starts, or before it is time to leave when it has a travel time (the same minutes as the menu-bar countdown). It turns amber and says how many minutes over when the likely estimate no longer fits.",
         "**Done** (⌘Return) completes the reminder. The task's likely estimate counts as time worked on its project; with no estimate, nothing is counted.",
         "**Snooze…** hides the task for an hour, until later today (3 hours), until tomorrow morning or until next week. Mornings start at your work start time. You can leave a ready-to-resume note; it shows with a bookmark when the task comes back.",
-        "**More** (Change status): **Waiting for** moves it to Tsunneko's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
+        "**Change status…**: **Waiting for** moves it to Tsunneko's Waiting For list, **Someday** to its Someday / Maybe list, **Back to inbox** returns it to the inbox, and **Drop** completes the reminder and marks it dropped. Dropping a routine asks first: **Skip this time** or **Stop repeating**. A reminder in one of your own lists stays there; only its status changes.",
       ]),
       .heading("How the pick is made"),
       .steps([
@@ -214,7 +214,7 @@ extension HelpTopic {
       ]),
       .heading("Around the card"),
       .bullets([
-        "**Time to go / Happening now**: the commitment's start, and its travel time while you still need to get there. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
+        "**Time to go / Happening now**: the commitment's start, and while you still need to get there, how long until it starts and its travel time. **Done** and **Skip** hide an event from the Now and Today panes; the calendar is not changed.",
         "**All-day events** for today show as a strip with **Done** and **Skip**.",
         "**Missed**: appointments from earlier days that were not done. Mark them **Done** or **Drop** them; they never move to another day by themselves.",
         "**Next commitment**: under the task, the next event or appointment with its times on the left and a countdown on the right to its start, or to when to leave if it has a travel time.",
@@ -362,7 +362,7 @@ extension HelpTopic {
       ]),
       .heading("The Goals tab"),
       .bullets([
-        "Goals are in the main window only, not in the menu-bar window: click the window button at the bottom of the menu and choose **Goals**.",
+        "Goals are in the main window only, not in the menu-bar window: click **Goals** at the bottom of the menu, or the window button and then **Goals**.",
         "Active goals grouped by horizon. Each card shows the area, the target year, why it matters, the latest check-in (**On track**, **Slow** or **Stuck**), the projects that serve it and the hours worked on them this week. “No project serves it yet” is orange.",
         "**Add goal…** (top right of the window) opens the goal form; click a card to edit it. **Achieved and dropped** folds closed goals away at the bottom.",
       ]),
@@ -746,11 +746,11 @@ extension HelpTopic {
       ),
       .term(
         "Takeover",
-        "When a commitment replaces the task in Now: from its start minus travel time (when it is time to leave) until it ends. A heads-up card shows for the 10 minutes before."
+        "When a commitment replaces the task in Now: from its start minus travel time (when it is time to leave) until it ends. For the 10 minutes before, the countdown under the task turns amber (the heads-up)."
       ),
       .term(
-        "Heads-up card",
-        "The orange countdown card that replaces the next-commitment row in Now for the 10 minutes before it is time to leave."
+        "Heads-up",
+        "The 10 minutes before it is time to leave for the next commitment, when the countdown under the task in Now turns amber."
       ),
       .term(
         "Travel time",

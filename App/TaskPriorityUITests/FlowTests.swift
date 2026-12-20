@@ -108,12 +108,11 @@ enum Flow {
     return String(button.label.dropLast(", Not today".count))
   }
 
-  /// The title on the Now card: the text right after "Do this next".
+  /// The title of the task in the Now pane, or nil when Now shows no task.
   @MainActor static func nowTitle(_ panel: XCUIElement) -> String? {
-    let texts = panel.staticTexts.allElementsBoundByIndex.map { $0.value as? String ?? $0.label }
-    guard let index = texts.firstIndex(of: "Do this next") else { return nil }
-    // Skips the minutes-free number and its caption when the card shows them.
-    return texts[(index + 1)...].first { Int($0) == nil && $0 != "min free" }
+    let title = panel.staticTexts.matching(identifier: "nowTitle").firstMatch
+    guard title.exists else { return nil }
+    return title.value as? String ?? title.label
   }
 }
 
@@ -370,10 +369,12 @@ final class FlowTests: XCTestCase {
     }
   }
 
-  /// The panel's Settings button opens Settings at its first tab.
+  /// Settings…, in the panel's More… menu, opens Settings at its first tab.
   @MainActor func testSettingsButtonOpensSettings() {
     let app = PanelSmokeTests.launch()
-    Flow.openPanel(app).buttons["Settings"].click()
+    let more = Flow.openPanel(app).menuButtons["More…"]
+    more.click()
+    more.menuItems["Settings…"].click()
     let window = app.windows["com_apple_SwiftUI_Settings_window"]
     XCTAssertTrue(window.waitForExistence(timeout: 5))
     XCTAssertEqual(window.title, "General")

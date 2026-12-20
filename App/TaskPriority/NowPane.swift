@@ -72,8 +72,9 @@ struct TaskCard: View {
   var body: some View {
     let record = model.record(pick.task.id)
     Focus(rule: Meridian.accent) {
-      Text(eyebrow).eyebrow()
+      Eyebrow(text: place.map { String(localized: "\($0) · \(why)") } ?? why)
       Text(pick.task.title)
+        .accessibilityIdentifier("nowTitle")
         .font(Meridian.title(30)).tracking(-0.6)
         .fixedSize(horizontal: false, vertical: true)
       fit
@@ -108,6 +109,7 @@ struct TaskCard: View {
         } label: {
           Text("Change status…")
         }
+        .accessibilityLabel("Change status")
         .menuStyle(.button)
         .menuIndicator(.hidden)
         .capsuleButton()
@@ -120,15 +122,10 @@ struct TaskCard: View {
     }
   }
 
-  /// The project (or the area, for single actions) and why the task was picked.
-  var eyebrow: String {
-    place.map { "\($0) · \(why)" } ?? why
-  }
-
   /// The likely estimate against the time until you need to leave for the next commitment (the
   /// same number as the menu-bar countdown), amber when it does not fit.
   @ViewBuilder var fit: some View {
-    let free = timeline?.next != nil ? timeline?.minutesUntilLeave : nil
+    let free = timeline?.minutesUntilLeave
     Group {
       if let likely = pick.task.estimate?.likely {
         if let free, likely > free {
@@ -153,10 +150,12 @@ struct TaskCard: View {
 
   var why: String {
     switch pick.reason {
-    case .cueDue: "Its time has come"
-    case .starving(_, let days?): "Untouched \(days) working days"
-    case .starving(_, nil): "Behind its share"
-    case .planOrder(let workHours): workHours ? "First in your work plan" : "First in your plan"
+    case .cueDue: String(localized: "Its time has come")
+    case .starving(_, let days?): String(localized: "Untouched \(days) working days")
+    case .starving(_, nil): String(localized: "Behind its share")
+    case .planOrder(let workHours):
+      workHours
+        ? String(localized: "First in your work plan") : String(localized: "First in your plan")
     }
   }
 }
@@ -230,7 +229,7 @@ struct CommitmentCard: View {
 
   var body: some View {
     Focus(rule: tint) {
-      Text(label).eyebrow(tint)
+      Eyebrow(text: label, color: tint)
       Text(commitment.title).font(Meridian.title(30)).tracking(-0.6)
         .fixedSize(horizontal: false, vertical: true)
       Text(detail).foregroundStyle(.secondaryText)
@@ -275,11 +274,13 @@ struct CommitmentCard: View {
 
   var detail: String {
     let time = start.formatted(date: .omitted, time: .shortened)
-    if case .event(let event) = commitment, let travel = event.travelMinutes, start > now {
-      return String(localized: "Starts \(time). \(travel) min travel.")
+    guard start > now else { return String(localized: "Started \(time).") }
+    // Counts down to the start, as the menu-bar countdown does once you are on your way.
+    let left = countdown(Int((start.timeIntervalSince(now) / 60).rounded(.up)))
+    if case .event(let event) = commitment, let travel = event.travelMinutes {
+      return String(localized: "Starts \(time), in \(left). \(travel) min travel.")
     }
-    return start > now
-      ? String(localized: "Starts \(time).") : String(localized: "Started \(time).")
+    return String(localized: "Starts \(time), in \(left).")
   }
 }
 
@@ -310,9 +311,9 @@ struct DepartureRow: View {
       VStack(alignment: .trailing, spacing: 2) {
         Group {
           if travel > 0 {
-            Text("Leave in \(spokenDuration(minutes))")
+            Text("Leave in \(countdown(minutes))")
           } else {
-            Text("Next in \(spokenDuration(minutes))")
+            Text("Next in \(countdown(minutes))")
           }
         }
         .font(.system(size: 20, weight: .semibold)).monospacedDigit()
@@ -334,10 +335,16 @@ struct DepartureRow: View {
   }
 
   var times: String {
-    "\(block.start.formatted(date: .omitted, time: .shortened))–\(block.end.formatted(date: .omitted, time: .shortened))"
+    (block.start..<block.end).formatted(.interval.hour().minute())
   }
 
   var travel: Int { Int(block.start.timeIntervalSince(block.leaveBy) / 60) }
+}
+
+/// Minutes as the locale writes a short duration, such as "35 min" or "1 hr, 20 min".
+func countdown(_ minutes: Int) -> String {
+  Duration.seconds(minutes * 60).formatted(
+    .units(allowed: [.hours, .minutes], width: .abbreviated))
 }
 
 struct AllDayStrip: View {

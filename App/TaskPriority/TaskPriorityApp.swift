@@ -173,6 +173,7 @@ struct MenuContent: View {
       Rectangle().fill(Meridian.line).frame(height: 1)
       HStack(spacing: 6) {
         Text(model.lastSyncSummary).font(.caption).foregroundStyle(.secondaryText).lineLimit(1)
+          .help(model.lastSyncSummary)
         Spacer(minLength: 0)
         // The panel's controls share one glass capsule, like a toolbar group.
         HStack(spacing: 0) {
@@ -205,7 +206,7 @@ struct MenuContent: View {
           .menuIndicator(.hidden)
           .fixedSize()
           .help("Help")
-          Menu("More…") {
+          Menu {
             Button("Sync now") { model.syncNow() }
             Button("Settings…") {
               NSApplication.shared.activate()
@@ -214,6 +215,8 @@ struct MenuContent: View {
             }
             Divider()
             Button("Quit Tsunneko") { NSApplication.shared.terminate(nil) }
+          } label: {
+            Text("More…")
           }
           .menuStyle(.borderlessButton)
           .menuIndicator(.hidden)

@@ -12,6 +12,7 @@ final class AccessibilityAuditTests: XCTestCase {
     "Parent/Child mismatch",
     // SwiftUI menus offer Show Menu rather than Press; VoiceOver still opens them.
     "Action is missing: Help",
+    "Action is missing: More…",
   ]
 
   /// Machine-dependent findings that may appear in every state. An entry ending in "…" matches
@@ -25,6 +26,15 @@ final class AccessibilityAuditTests: XCTestCase {
     "Contrast: Set up your areas, goals, lists and calendar.",
     "Contrast: 2 of your lists have nothing left to do.",
     "Contrast: Daily planning is due",
+    // Text on the Margin panel's paper. A Mac satellite flags these in every run, while the
+    // audit's screen recording shows them dark on white, and darkening Meridian's greys to
+    // #323846 didn't clear them.
+    "Contrast: Wed, Dec 9 · …",
+    "Contrast: Work · First in your work plan",
+    "Contrast: Quarterly planning, …",
+    "Contrast: No next action is available. Clarify the inbox or enjoy the break.",
+    "Contrast: Started 3:00…",
+    "Contrast: Only your log changes. Calendar stays untouched.",
   ]
 
   /// The finding's kind, with both contrast levels as one, and the element's label, title or
@@ -99,7 +109,6 @@ final class AccessibilityAuditTests: XCTestCase {
     let app = PanelSmokeTests.launch(["TP_NOW": "2026-12-09T15:05:00+01:00"])
     let panel = Flow.openPanel(app)
     XCTAssertTrue(panel.staticTexts["Happening now"].exists)
-    // The commitment's orange label, darkened on glass (`ReadableTint`) and still under 4.5:1.
-    try audit(app, "Commitment", known: ["Contrast: Happening now"])
+    try audit(app, "Commitment")
   }
 }

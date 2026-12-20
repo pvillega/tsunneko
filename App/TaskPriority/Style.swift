@@ -43,6 +43,9 @@ enum Surface {
 /// glass stays on its controls and its reading surfaces are solid.
 enum Meridian {
   static let accent = hex(light: 0x4B3FE0, dark: 0xC3BAFF)
+  /// The prominent button's fill: the same indigo in both modes, so its white label stays
+  /// readable (the dark-mode accent is a light lavender).
+  static let prime = Color(red: 0x49 / 255, green: 0x37 / 255, blue: 0xC9 / 255)
   static let violet = hex(light: 0xA23BE8, dark: 0xD9A8FF)
   static let ink = hex(light: 0x151D32, dark: 0xF6F6FF)
   static let sub = hex(light: 0x4E586E, dark: 0xC2CADF)
@@ -77,10 +80,17 @@ enum Meridian {
   }
 }
 
-extension Text {
-  /// An uppercase, tracked accent label above a title.
-  func eyebrow(_ color: Color = Meridian.accent) -> some View {
-    font(Meridian.eyebrow).tracking(1.3).textCase(.uppercase).foregroundStyle(color)
+/// An uppercase, tracked accent label above a title, such as "ATLAS · FIRST IN YOUR PLAN".
+/// It takes already-localized text and upper-cases it for the locale; VoiceOver and the UI tests
+/// read it in its normal case (`textCase` would change what they read too).
+struct Eyebrow: View {
+  let text: String
+  var color: Color = Meridian.accent
+
+  var body: some View {
+    Text(verbatim: text.localizedUppercase)
+      .font(Meridian.eyebrow).tracking(1.3).foregroundStyle(color)
+      .accessibilityLabel(Text(verbatim: text))
   }
 }
 
@@ -191,7 +201,7 @@ private struct CapsuleButton: ViewModifier {
   func body(content: Content) -> some View {
     switch (onPanel, prominent) {
     // Only the one prominent action per group carries the accent; the others are plain glass.
-    case (true, true): content.buttonStyle(.glassProminent).tint(Meridian.accent)
+    case (true, true): content.buttonStyle(.glassProminent).tint(Meridian.prime)
     case (true, false): content.buttonStyle(.glass)
     case (false, true): content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
     case (false, false): content.buttonStyle(.bordered).buttonBorderShape(.capsule)
@@ -321,7 +331,11 @@ struct GroupHeader<Trailing: View>: View {
     if onPanel {
       // In the panel: Margin's eyebrow, an uppercase accent label.
       HStack(spacing: 6) {
-        Text(title).eyebrow(tint == .red ? Meridian.red : Meridian.accent)
+        if let systemImage {
+          Image(systemName: systemImage).font(.caption.weight(.semibold))
+            .foregroundStyle(tint == .secondary ? Meridian.accent : tint)
+        }
+        Eyebrow(text: title, color: tint == .red ? Meridian.red : Meridian.accent)
         Spacer()
         trailing.font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
       }
@@ -526,7 +540,7 @@ struct MenuBarLabel: View {
     }
   }
 
-  /// In place of the icon: a clock while the Now pane shows the heads-up card, or a car when it is
+  /// In place of the icon: a clock during the Now pane's heads-up, or a car when it is
   /// time to leave, from the heads-up until the commitment starts.
   func headsUpSymbol(_ timeline: DayTimeline?) -> String? {
     guard let timeline else { return nil }

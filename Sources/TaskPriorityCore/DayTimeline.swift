@@ -1,7 +1,7 @@
 import Foundation
 
 /// Today against the clock: the commitments on the day strip, the next one to leave for, and how
-/// much free time is left. Drives the strip, the fit bar, the countdowns and the heads-up card.
+/// much free time is left. Drives the strip, the countdowns and the Now pane's spare minutes.
 public struct DayTimeline: Hashable, Sendable {
   public struct Block: Hashable, Sendable {
     public var commitment: Commitment
@@ -33,7 +33,7 @@ public struct DayTimeline: Hashable, Sendable {
     }
   }
 
-  /// The countdowns, and the Now card's "min free" and fit bar: whole minutes until `next`'s
+  /// The countdowns, and the Now pane's spare or over minutes: whole minutes until `next`'s
   /// leave-by time, rounded up so it never shows less time than there is; nil when nothing is left
   /// today.
   public var minutesUntilLeave: Int? { next.map { minutes(until: $0.leaveBy) } }
