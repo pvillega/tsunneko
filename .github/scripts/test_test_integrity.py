@@ -56,6 +56,30 @@ PANEL_SMOKE_TESTS = textwrap.dedent("""\
     }
     """)
 
+# Snapshot tests whose only checks are helper calls: one window snapshot, one panel check in a
+# trailing closure, and a test with two snapshots from swift-snapshot-testing.
+SNAPSHOT_TESTS = textwrap.dedent("""\
+    import SnapshotTesting
+    import XCTest
+
+    final class WindowSnapshotTests: XCTestCase {
+      func assertWindow(_ view: some View, size: CGSize) {
+        assertSnapshot(of: view, as: .image(size: size))
+      }
+
+      func testMainBoard() { assertWindow(BoardView(model: model), size: Self.pageSize) }
+
+      func testPanels() {
+        assertPanels { openPanel($0) }
+      }
+
+      func testHelp() {
+        assertSnapshot(of: help, as: .image)
+        verifySnapshot(of: glossary, as: .image)
+      }
+    }
+    """)
+
 RECURRENCE_RULE_TESTS = textwrap.dedent("""\
     import Testing
 
@@ -203,6 +227,21 @@ class TestIntegrityTests(unittest.TestCase):
         report = self.assertFails(self.repo.commit("Drop a check", {path: weakened}))
         self.assertIn("`PanelSmokeTests.testCaptureLandsInInbox` has fewer expectations: 2 → 1", report)
         self.assertNotIn("testMainWindowButtonOpensIt` has fewer", report)
+
+    def test_snapshot_helper_calls_count_as_expectations(self):
+        # Before, these tests had no expectations, so deleting a snapshot passed unreported.
+        path = "App/TaskPriorityTests/WindowSnapshotTests.swift"
+        report = self.assertPasses(self.repo.commit("Add snapshots", {path: SNAPSHOT_TESTS}))
+        self.assertIn("Added test `WindowSnapshotTests.testMainBoard` (1 expectation)", report)
+        self.assertIn("Added test `WindowSnapshotTests.testPanels` (1 expectation)", report)
+        self.assertIn("Added test `WindowSnapshotTests.testHelp` (2 expectations)", report)
+
+        weakened = SNAPSHOT_TESTS.replace("    verifySnapshot(of: glossary, as: .image)\n", "").replace(
+            "assertWindow(BoardView(model: model), size: Self.pageSize)", "_ = BoardView(model: model)")
+        report = self.assertFails(self.repo.commit("Drop two snapshots", {path: weakened}))
+        self.assertIn("`WindowSnapshotTests.testHelp` has fewer expectations: 2 → 1", report)
+        self.assertIn("`WindowSnapshotTests.testMainBoard` has fewer expectations: 1 → 0", report)
+        self.assertNotIn("testPanels` has fewer", report)
 
     def test_removed_tests_fail_and_are_each_listed(self):
         # Like c653867, which deleted RecurrenceRuleTests.swift and one FakeBridge test

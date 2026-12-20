@@ -35,7 +35,12 @@ EVENTKIT_ALLOWLIST = {
     "Sources/TaskPriorityApple/TravelTime.swift",
     "Sources/TaskPriorityApple/FakeData+EventKit.swift",
 }
-EXPECTATION = re.compile(r"#expect\b|#require\b|\bIssue\.record\b|\bXCT(?:Assert\w*|Fail|Unwrap)\b")
+# Snapshot checks count too: swift-snapshot-testing's assertSnapshot and verifySnapshot, and
+# helpers named assert<Something>, such as the app's assertWindow and assertPanels.
+EXPECTATION = re.compile(
+    r"#expect\b|#require\b|\bIssue\.record\b|\bXCT(?:Assert\w*|Fail|Unwrap)\b"
+    r"|\bassert[A-Z]\w*\b|\bverifySnapshot\b"
+)
 SKIP_MARKERS = re.compile(
     r"\.disabled\b|\.enabled\s*\(\s*if\s*:|\bwithKnownIssue\b|#expect\s*\(\s*true\s*\)|\bXCTSkip\w*\b"
 )

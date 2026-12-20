@@ -102,7 +102,7 @@ final class PanelSnapshotTests: XCTestCase {
   }
 
   /// Checks the panel in light and then dark mode, each on a new launch.
-  @MainActor func check(
+  @MainActor func assertPanels(
     file: StaticString = #filePath, testName: String = #function, line: UInt = #line,
     _ open: (String) -> XCUIElement
   ) {
@@ -113,19 +113,19 @@ final class PanelSnapshotTests: XCTestCase {
 
   /// At 10:00 Now shows a task, under the Daily planning banner.
   @MainActor func testNowWithTask() {
-    check { openPanel(at: Self.day("10:00"), $0) }
+    assertPanels { openPanel(at: Self.day("10:00"), $0) }
   }
 
   /// Eight minutes before Quarterly planning at 15:00, the heads-up card counts down under the task.
   @MainActor func testHeadsUp() {
-    check { openPanel(at: Self.day("14:52"), $0) }
+    assertPanels { openPanel(at: Self.day("14:52"), $0) }
   }
 
   /// Tomorrow's workshop at 10:00 takes over at its leave-by time, 09:35 with 25 minutes of travel.
   /// The sample is built around the first launch, so the second launch, a day later, reuses its
   /// data folder.
   @MainActor func testTimeToGo() {
-    check { appearance in
+    assertPanels { appearance in
       let folder = NSTemporaryDirectory() + "tp-uitest-\(UUID().uuidString)"
       _ = openPanel(at: Self.day("10:00"), appearance, folder: folder)
       XCUIApplication().terminate()
@@ -136,15 +136,15 @@ final class PanelSnapshotTests: XCTestCase {
 
   /// Before onboarding there is nothing to do, and the panel offers setup.
   @MainActor func testNothingToDo() {
-    check { openPanel(at: Self.day("10:00"), $0, setUp: false) }
+    assertPanels { openPanel(at: Self.day("10:00"), $0, setUp: false) }
   }
 
   @MainActor func testToday() {
-    check { openPanel(at: Self.day("10:00"), $0, pane: "today") }
+    assertPanels { openPanel(at: Self.day("10:00"), $0, pane: "today") }
   }
 
   @MainActor func testInbox() {
-    check { openPanel(at: Self.day("10:00"), $0, pane: "inbox") }
+    assertPanels { openPanel(at: Self.day("10:00"), $0, pane: "inbox") }
   }
 
   /// A missing small icon fails the comparison. At this size, swift-snapshot-testing's
@@ -182,6 +182,6 @@ final class PanelSnapshotTests: XCTestCase {
 
   /// At 17:40 the Shutdown ritual is due.
   @MainActor func testShutdownBanner() {
-    check { openPanel(at: Self.day("17:40"), $0) }
+    assertPanels { openPanel(at: Self.day("17:40"), $0) }
   }
 }
