@@ -320,7 +320,8 @@ extension HelpTopic {
       .bullets([
         "**Tasks**: **Done** (completed in Tsunneko or in Reminders; a task marked done and then reopened doesn't count, and marking it Done twice counts once), **Dropped**, **Merged as duplicates**, **Captured** and **Clarified**. **Median days to done** measures the whole time from capture to Done. **Median days in the inbox** and **Median days as a next action** use only finished tasks whose status Tsunneko tracked from capture. They include tasks that spent zero time in either status and leave out time in Waiting and Someday.",
         "**Delays**: **Delayed** adds up **Snoozes**, **Missed appointments** (an appointment reminder still open after its time) and **Missed deadlines** (a real deadline that passed with the task open, also when you finish it late before the app next syncs). It counts events, so a task snoozed twice counts twice, and shows “No data” unless all three have data.",
-        "**Plans and picks**: **Plan kept** (the share of the tasks in the day's plan, saved when you finish Daily planning, that were done that day), **Now picks finished** (the share of the tasks Now showed you that you finished the same day), **Projects left behind**, **Neglected projects revisited** and **Swaps**.",
+        "**Daily plan kept** and **Weekly plan kept** show the share of planned tasks you finished that day or week. **Done outside daily plans** and **Done outside weekly plans** count other tasks you finished on days or weeks with a saved plan. Each plan that overlaps the period counts once. Only work finished in the period counts toward it.",
+        "**Now picks finished** shows the share of tasks Now showed you that you finished the same day. You can also see **Projects left behind**, **Neglected projects revisited** and **Swaps**.",
         "**Inbox**: **Median days to clarify** measures time from capture for all tasks clarified in the period. **Inbox at period end** shows the size the last time the app ran in the period. **Days the inbox was empty** counts a day once if Tsunneko saw the inbox empty, even if it filled up again.",
         "**Goals**: **Goals achieved**, **Goals dropped** and the **Check-ins** answered On track, Slow and Stuck.",
         "**Rituals**: for each ritual, the times you did it, **Skipped** and **Expired** (the banner ran out with nothing done). Each ritual has at most one outcome a day.",
@@ -393,7 +394,7 @@ extension HelpTopic {
         "**Waiting for**: what you are waiting on, and from whom.",
       ]),
       .heading("Weekly Review"),
-      .text("Five steps. The duplicate check with Codex starts by itself when the review opens."),
+      .text("**This week so far** shows tasks done and how they fit your weekly plan. When you finish the review, Tsunneko saves all next actions in order for next week. If you finish another review this week, the latest plan replaces the earlier one. The duplicate check with Codex starts when the review opens."),
       .steps([
         "**Get clear**: how many items are in the inbox (clarify them from the Inbox pane), duplicates to merge, and tasks whose reminder was deleted or moved away in Reminders, which you can drop.",
         "**Get current**: Waiting For items (**Got it** turns one back into a next action, **Done** completes it), active projects without a next action, projects with availability windows, and limit warnings.",
@@ -406,7 +407,7 @@ extension HelpTopic {
         "Once a year, 1 January unless you choose another date in Settings › General. A new year, a birthday or the start of a season is a natural moment for a fresh start. Four steps:"
       ),
       .steps([
-        "**Look back**: goals achieved or dropped since the last review, then each active goal: **Achieved**, **Keep** or **Drop**. Your answer stays highlighted, and you can change it until you close the review.",
+        "**Look back**: **Last review year** shows tasks done and goals achieved in the last full year between Annual Review dates. Then you see goals achieved or dropped since the last review and each active goal: **Achieved**, **Keep** or **Drop**. Your answer stays highlighted, and you can change it until you close the review.",
         "**Reclassify**: goals whose target year now fits another horizon, with **Move to** the suggested one, and This year goals without a target year, which you can move or edit.",
         "**New goals**: your goals by horizon, **Edit…** and **Add goal…**.",
         "**Limits**: goals per area over your limit.",

@@ -603,7 +603,7 @@ extension Store {
       case .appointmentMissed: kind = .appointmentMissed
       case .projectStarving: kind = .projectStarving
       case .projectRecovered: kind = .projectRecovered
-      case .worked, .statusChanged, .reopened: continue
+      case .worked, .statusChanged, .reopened, .weeklyPlan: continue
       }
       if kind == .done || kind == .dropped, cancelled.contains(row["id"]) { continue }
       let at: Date = row["at"]
@@ -711,7 +711,8 @@ extension Store {
     }
     try calendarOutcomes(db, range: range, samples: &samples, daysOff: &daysOff)
     return StatsInput(
-      events: events, samples: samples, daysOff: daysOff, dataStart: try dataStart(db, config))
+      events: events, samples: samples, daysOff: daysOff,
+      weeklyPlans: try weeklyPlans(db, config, range: range), dataStart: try dataStart(db, config))
   }
 }
 

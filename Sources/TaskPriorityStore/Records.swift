@@ -274,6 +274,8 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
     case pickShown
     /// The task was in the day's plan when Daily planning was done.
     case planned
+    /// Weekly Review finished. Detail holds next week's ordered task IDs, including an empty list.
+    case weeklyPlan
     /// Logged once, at the deadline or appointment time, when it passed with the task still open.
     case deadlineMissed, appointmentMissed
     /// A project started or stopped starving (Q11).

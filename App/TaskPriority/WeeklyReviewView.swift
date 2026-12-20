@@ -45,6 +45,7 @@ struct WeeklyReviewView: View {
   // MARK: Steps
 
   @ViewBuilder var clear: some View {
+    ReviewStats(model: model, period: .week)
     RitualSection("Inbox", systemImage: "tray.fill", tint: .blue) {
       let count = model.inbox.count
       RitualRow(

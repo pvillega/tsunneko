@@ -272,6 +272,9 @@ public final class Store: Sendable {
   ) throws {
     try writer.write {
       try RitualLogRecord(kind: kind, trigger: trigger, outcome: outcome, at: now).insert($0)
+      if kind == .weeklyReview && outcome == .done {
+        try Self.snapshotWeeklyPlan($0, at: now)
+      }
     }
   }
 

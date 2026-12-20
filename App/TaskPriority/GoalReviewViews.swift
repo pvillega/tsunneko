@@ -164,6 +164,7 @@ struct AnnualReviewView: View {
   var goals: [Goal] { model.goals.map(\.goal) }
 
   @ViewBuilder var lookBack: some View {
+    ReviewStats(model: model, period: .year)
     let since =
       ((try? model.store.lastActed(.annualReview)) ?? nil)
       ?? Calendar.current.date(byAdding: .year, value: -1, to: AppClock.now)!

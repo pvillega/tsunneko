@@ -359,6 +359,10 @@ public struct StatMetric: Hashable, Sendable {
       StatMetric("picks.finished", .count, .newEvents),
       StatMetric("plan.planned", .count, .newEvents),
       StatMetric("plan.kept", .count, .newEvents),
+      StatMetric("plan.unplanned", .count, .newEvents),
+      StatMetric("weeklyPlan.planned", .count, .log),
+      StatMetric("weeklyPlan.kept", .count, .log),
+      StatMetric("weeklyPlan.unplanned", .count, .log),
       StatMetric("projects.starved", .count, .newEvents),
       StatMetric("projects.recovered", .count, .newEvents),
       StatMetric("projects.swapped"),
@@ -415,6 +419,7 @@ public struct StatsInput: Sendable {
   public var dataStart: [StatMetric.Source: LocalDay]
   /// (task, day) pairs with a done event, across the whole input.
   let doneOnDay: Set<TaskDay>
+  let weeklyPlans: [LocalDay: Set<UUID>]
 
   struct TaskDay: Hashable {
     var task: UUID
@@ -423,8 +428,9 @@ public struct StatsInput: Sendable {
 
   public init(
     events: [StatEvent], samples: [StatSample] = [], daysOff: [LocalDay: Double] = [:],
-    dataStart: [StatMetric.Source: LocalDay]
+    weeklyPlans: [LocalDay: Set<UUID>] = [:], dataStart: [StatMetric.Source: LocalDay]
   ) {
+    self.weeklyPlans = weeklyPlans
     self.events = events.sorted { ($0.day, $0.at) < ($1.day, $1.at) }
     self.samples = samples.sorted { $0.day < $1.day }
     self.daysOff = daysOff
@@ -532,6 +538,16 @@ public enum StatsEngine {
       })
     add("plan.planned", Double(planned.count))
     add("plan.kept", Double(planned.filter(input.doneOnDay.contains).count))
+    let daysPlanned = Set(planned.map(\.day))
+    let outside = done.filter { event in
+      guard let task = event.taskID, daysPlanned.contains(event.day) else { return false }
+      return !planned.contains(.init(task: task, day: event.day))
+    }
+    add("plan.unplanned", daysPlanned.isEmpty ? nil : Double(outside.count))
+    let weekly = input.weeklyAdherence(in: range)
+    add("weeklyPlan.planned", weekly?.planned)
+    add("weeklyPlan.kept", weekly?.kept)
+    add("weeklyPlan.unplanned", weekly?.unplanned)
     add("projects.starved", count(.projectStarving))
     add("projects.recovered", count(.projectRecovered))
     add("projects.swapped", count(.swapped))

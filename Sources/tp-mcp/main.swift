@@ -148,7 +148,9 @@ let tools = [
       A year runs from one Annual Review to the next; weeks start on the Mac's first weekday. \
       Each metric has `value` for the period so far and `previous` for the same point in the \
       previous period (the whole previous period once this one has ended). null means no data, \
-      not 0. Ratios: plan.kept / plan.planned, picks.finished / picks.shown. Counts of events: \
+      not 0. Ratios: plan.kept / plan.planned (daily), weeklyPlan.kept / weeklyPlan.planned \
+      (next week's plan saved at Weekly Review), picks.finished / picks.shown. plan.unplanned \
+      and weeklyPlan.unplanned count completions outside saved plans. Counts of events: \
       one task can be snoozed more than once. `groups` breaks Done and Dropped down by area, \
       project and goal where recorded. Merges are separate. Streaks come last in `metrics`: \
       streak.<dailyPlanning|shutdown|taskDone|weeklyReview>.current and .best are the run and \
