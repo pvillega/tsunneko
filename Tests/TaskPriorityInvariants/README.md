@@ -10,11 +10,16 @@ Each test here checks one rule from the requirements document (linked from `docs
 | NOW-5 | C5, C9, R4-Q1, R2-Q6 | The picked task can be done now: a next action, not deferred, snoozed or in the future, its project active and open, and no work on a day off |
 | NOW-6 | C4 | A plan-order pick comes from the tier the hour favours when that tier has a doable task |
 | NOW-7 | Q11 | The Waiting line never names the pick's project |
+| NOW-8 | C6, Q11 | More work on a project, in minutes or by working it now, never makes it starving |
+| TODAY-1 | C10, R2-Q4 | Today lists at most 3 tasks per project, each in its own project's group and doable at some point today, and has a group for whatever Now picks |
+| TIME-1 | One countdown rule, 10 Dec 2026 | The countdown runs to the next commitment's leave-by (start minus travel), in whole minutes rounded up; the heads-up shows in the 10 minutes before |
+| CAP-1 | Q14, R2-Q6 | Capacity is amber above 85% and red above 100%; marking a holiday never adds capacity (except OPEN-2) |
 | STORE-1 | Q4, C25 | No task row is ever hard-deleted, over any sequence of actions and syncs |
 | STORE-2 | C20, Q2 | Capture writes nothing to Reminders |
 | STORE-3 | Q9 | Sync never soft-deletes a row; a reminder missing from Reminders flags its open row as orphaned |
 | STORE-4 | Q9 | A second sync with unchanged Reminders changes nothing |
 | STORE-5 | C25, Q4 as decided 12 Dec 2026 | The app's Done and Drop complete the reminder at once; after a sync, done and dropped agree with the reminder, so un-completing it reopens the task |
+| STORE-6 | C21, plan section 6 | No reminder is created in, or moved into, one of the owner's own lists |
 | REC-1 | Repeat rules (section 4), `9aecd1b` | Every rule EventKit can build round-trips through snapshot RRULE text |
 | CAPTURE-1 | R3-Q4 | A pasted list gives one item per line, and no word vanishes except leading bullets and the grammar words `due` and `at` |
 
@@ -28,6 +33,10 @@ The full proposal, with the rules still to add, is the Amp document "Requirement
 - Inputs describe themselves from their raw fields, never from values the code under test computes.
 - Each property records which states its inputs reached and fails below a floor. If a generator change makes a floor fail, fix the generator, not the floor.
 - Leaving a case out of a rule while its requirement is undecided needs an `OPEN-n` name that links the open question, and must be as narrow as that question.
+
+## Open questions
+
+- **OPEN-2** (CAP-1): a half holiday marked on a day Calendar already shows as a day off (an all-day busy event) replaces that day off, so the day counts as half free and work is offered again. The requirements don't say whether the marked half holiday or the calendar's day off should win. CAP-1 leaves out only that case until the owner decides.
 
 ## When a rule fails
 

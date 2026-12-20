@@ -46,16 +46,26 @@ final class ModelReminders: ReminderWriter, @unchecked Sendable {
   var items: [String: Item] = [:]
   /// Every write the app makes, so a write where none belongs shows.
   var writes = 0
+  /// Lists the app created, and every list it put a reminder into or moved one out of, for
+  /// STORE-6.
+  var appLists: Set<String> = []
+  var writtenTo: [String] = []
   private var next = 0
 
   func createReminder(title: String, notes: String, listID: String) throws -> String {
     next += 1
     writes += 1
+    writtenTo.append(listID)
     items["R\(next)"] = Item(title: title, notes: notes, listID: listID)
     return "R\(next)"
   }
   func updateReminder(id: String, title: String?, notes: String?, listID: String?) throws {
     writes += 1
+    if let listID {
+      writtenTo.append(listID)
+      // A move out of a list counts against that list too.
+      if let from = items[id]?.listID { writtenTo.append(from) }
+    }
     if let title { items[id]?.title = title }
     if let notes { items[id]?.notes = notes }
     if let listID { items[id]?.listID = listID }
@@ -68,6 +78,7 @@ final class ModelReminders: ReminderWriter, @unchecked Sendable {
   func createList(title: String) throws -> String {
     next += 1
     writes += 1
+    appLists.insert("L\(next)")
     return "L\(next)"
   }
   func ownerAdd(title: String, listID: String) {
@@ -161,6 +172,17 @@ final class StoreRun {
       try sync()
     }
     checkNoHardDeletes()
+    // STORE-6 · C21, plan section 6: the app never adds a reminder to the owner's lists, and never
+    // moves one into or out of them.
+    for list in reminders.writtenTo where !reminders.appLists.contains(list) {
+      Issue.record("STORE-6 · C21: the app moved or added a reminder in the owner's list \(list)")
+    }
+    if reminders.items.values.contains(where: { $0.listID == Self.ownerList })
+      && tasks.contains(where: { $0.listID == Self.ownerList && $0.status != .inbox })
+    {
+      reached.insert("owner's reminder clarified")
+    }
+    reminders.writtenTo.removeAll()
     try checkClosedRemindersAreCompleted(after: action, tasks: tasks)
   }
 
@@ -254,7 +276,7 @@ let storeActionGen: Generator<StoreAction, AnySequence<Any>> = zip(
 
 @Suite struct StoreInvariants {
   @Test(
-    "STORE-1 · Q4 C25, STORE-2 · Q2, STORE-3 STORE-4 · Q9, STORE-5 · C25: Reminders and SQLite stay in step"
+    "STORE-1 · Q4 C25, STORE-2 · Q2, STORE-3 STORE-4 · Q9, STORE-5 · C25, STORE-6 · C21: Reminders and SQLite stay in step"
   )
   func actionsAndSyncsNeverDelete() async {
     let reach = Reach()
@@ -267,7 +289,8 @@ let storeActionGen: Generator<StoreAction, AnySequence<Any>> = zip(
     for shortfall in reach.shortfalls(
       after: 200,
       [
-        "owner reopens a closed task": 0.03, "closed in the app": 0.2, "orphan": 0.1,
+        "owner reopens a closed task": 0.03, "owner's reminder clarified": 0.05,
+        "closed in the app": 0.2, "orphan": 0.1,
         "merge of an item not in Reminders": 0.06,
         "import": 0.5,
       ])
