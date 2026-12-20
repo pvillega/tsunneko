@@ -48,7 +48,9 @@ public enum AvailabilityWindow: Hashable, Sendable, Codable {
       var day = calendar.startOfDay(for: range.start)
       while day < range.end {
         if weekdays.contains(calendar.component(.weekday, from: day)),
-          let opening = calendar.date(byAdding: .minute, value: start, to: day),
+          // By the clock, so a day with a daylight-saving change still opens at the right time.
+          let opening = calendar.date(
+            bySettingHour: start / 60, minute: start % 60, second: 0, of: day),
           opening >= range.start, opening < range.end
         {
           return opening

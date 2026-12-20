@@ -448,6 +448,22 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(tuesday.groups.map { $0.project?.name } == ["Course"])
     #expect(monday.groups.isEmpty)
   }
+
+  /// Found by TODAY-1: on the day the clocks go back, a window opening at 8:00 opened at 7:00 by
+  /// the clock, was found closed there, and left its tasks out of Today all day.
+  @Test func projectWindowOpensAtItsClockTimeOnADaylightSavingDay() {
+    var madrid = Calendar(identifier: .gregorian)
+    madrid.timeZone = TimeZone(identifier: "Europe/Madrid")!
+    // Sunday 25 Oct 2026, 00:00 in Madrid: the clocks go back at 3:00.
+    let midnight = madrid.date(from: DateComponents(year: 2026, month: 10, day: 25))!
+    let garden = Project(
+      name: "Garden", areaID: f.home.id, share: 0.5,
+      windows: [.weekly(weekdays: [1, 7], startMinute: 8 * 60, endMinute: 20 * 60)])
+    let context = EngineContext(
+      now: midnight, calendar: madrid, areas: [f.home], projects: [garden],
+      tasks: [f.task("Plant bulbs", garden)])
+    #expect(context.todayView().groups.map { $0.project?.name } == ["Garden"])
+  }
 }
 
 @Suite struct PlanningScenarios {
