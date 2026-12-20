@@ -140,6 +140,9 @@ extension AppModel {
     snapshot.applyWorkHours(
       context, workDays: settings.workDays, startMinute: settings.workStartMinute,
       endMinute: settings.workEndMinute)
+    snapshot.applyStreaksPause(
+      context, workDays: settings.workDays, streaks: streaks(at: now),
+      rituals: Set(settings.rituals.map(\.kind)))
     let day = calendar.startOfDay(for: now)
     if inboxPaneOpen { snapshot.openScreen = .inbox }
     if let ritual = activeRitual { snapshot.openScreen = .ritual(ritual) }

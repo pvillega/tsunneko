@@ -6,10 +6,10 @@ import TaskPriorityCore
 public enum GuideTrigger: String, CaseIterable, Codable, CodingKeyRepresentable, Sendable {
   case overdue, headsUp, ritualDue, overLimit, inboxGrowing, projectStarving, taskCompleted
   case freeGap, idle, endOfDay
-  // Reactions to an action (a `GuideEvent`), then two more unprompted remarks (welcomeBack,
-  // weekRecap).
+  // Reactions to an action (a `GuideEvent`), then three more unprompted remarks (welcomeBack,
+  // weekRecap, streaksSafe).
   case statsMilestone, achievementUnlocked, ritualFinished, goalClosed, goalCheckedIn
-  case inboxCleared, projectSwapped, taskDropped, welcomeBack, weekRecap
+  case inboxCleared, projectSwapped, taskDropped, welcomeBack, weekRecap, streaksSafe
 
   /// The placeholders the engine can fill for this trigger. A pack line may use only these.
   public var placeholders: Set<String> {
@@ -33,6 +33,7 @@ public enum GuideTrigger: String, CaseIterable, Codable, CodingKeyRepresentable,
     case .taskDropped: ["task", "days"]
     case .welcomeBack: ["days", "task"]
     case .weekRecap: ["done", "before"]
+    case .streaksSafe: []
     }
   }
 
@@ -55,7 +56,7 @@ public enum GuideTrigger: String, CaseIterable, Codable, CodingKeyRepresentable,
     case .welcomeBack: ["long", "backlog"]
     case .weekRecap: ["record", "better", "quiet"]
     case .inboxGrowing, .projectStarving, .achievementUnlocked, .inboxCleared, .projectSwapped,
-      .taskDropped:
+      .taskDropped, .streaksSafe:
       []
     }
   }
@@ -234,6 +235,9 @@ public struct GuideSnapshot: Sendable {
   public var nowIsEmpty = false
   /// Days since the menu was last opened on an earlier day.
   public var daysAway: Int?
+  /// Today is the last work day before days off, and a streak that they pause has a run going.
+  /// Set by `applyStreaksPause`.
+  public var streaksPauseNext = false
   public var stats = GuideStats()
 
   public init(menuOpenedAt: Date) {
@@ -260,6 +264,28 @@ extension GuideSnapshot {
     workHoursToday = DateInterval(
       start: day.addingTimeInterval(Double(startMinute) * 60),
       end: day.addingTimeInterval(Double(max(endMinute, startMinute)) * 60))
+  }
+
+  /// Sets `streaksPauseNext` when today is a work day, tomorrow is a day off (not a work day, a
+  /// full holiday or calendar time off, as Stats counts them) and a Daily planning, Shutdown or
+  /// A task done streak has a run going. Days off pause those streaks. They don't pause the
+  /// Weekly Review's, so it doesn't count. Rituals missing from `rituals` were turned off in
+  /// Settings, so their streaks don't count either.
+  public mutating func applyStreaksPause(
+    _ context: EngineContext, workDays: Set<Int>, streaks: [Streak], rituals: Set<Ritual.Kind>
+  ) {
+    let calendar = context.calendar
+    let today = calendar.startOfDay(for: context.now)
+    let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? today
+    let isWorkDay = { (day: Date) in
+      workDays.contains(calendar.component(.weekday, from: day)) && !context.isFullHoliday(day)
+    }
+    streaksPauseNext =
+      isWorkDay(today) && !isWorkDay(tomorrow)
+      && streaks.contains { streak in
+        guard streak.kind != .weeklyReview, streak.current > 0 else { return false }
+        return Ritual.Kind(rawValue: streak.kind.rawValue).map(rituals.contains) ?? true
+      }
   }
 }
 

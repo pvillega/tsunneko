@@ -188,8 +188,8 @@ private struct Rules {
   /// Every unprompted candidate, highest priority first. During a takeover only heads-ups speak.
   func unprompted() -> [Candidate] {
     let all =
-      overdue() + headsUp() + welcomeBack() + rituals() + limits() + inbox() + starving()
-      + weekRecap() + freeGap() + idle() + endOfDay()
+      overdue() + headsUp() + streaksSafe() + welcomeBack() + rituals() + limits() + inbox()
+      + starving() + weekRecap() + freeGap() + idle() + endOfDay()
     return snapshot.commitmentInProgress ? all.filter { $0.trigger == .headsUp } : all
   }
 
@@ -506,6 +506,13 @@ private struct Rules {
         "stats:dayRecord", "dayRecord", ["count": number(snapshot.doneToday)], daily: true)
     }
     return nil
+  }
+
+  /// On the last work day before days off, while a streak they pause is running: once a day, at
+  /// the first opening that no missed item or heads-up takes.
+  func streaksSafe() -> [Candidate] {
+    guard snapshot.streaksPauseNext, !firedToday("streaksSafe") else { return [] }
+    return [Candidate(trigger: .streaksSafe, key: "streaksSafe")]
   }
 
   /// When the menu was last opened at least 3 days ago. Once a day.

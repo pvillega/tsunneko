@@ -118,6 +118,7 @@ Event ids are the raw values of `GuideTrigger` (lowerCamelCase). Each event list
 | `taskDropped` | task, days (the task's age) | |
 | `welcomeBack` | days, task | long, backlog |
 | `weekRecap` | done, before | record, better, quiet (quiet leaves {done} unfilled) |
+| `streaksSafe` | | (the last work day before any kind of days off: lines say the days off pause the *daily* streaks, not the Weekly Review's, never excuse today, and don't name a weekend or holiday) |
 
 `taskCompleted` also sets `firstOfDay` and `clear` (nothing left on Now), alongside `milestone`. `GuideTrigger.placeholders` and `GuideTrigger.tags` are the source of truth for this table.
 

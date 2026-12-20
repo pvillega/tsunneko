@@ -236,6 +236,10 @@ private func done(_ id: String = "d", created: Date = at(0, 8)) -> GuideEvent {
       (.weekRecap, "recap record", snapshot(now, weekStats(9, 5, 6)), [], GuideMemory()),
       (.weekRecap, "recap better", snapshot(now, weekStats(6, 4, 8)), [], GuideMemory()),
       (.weekRecap, "recap quiet", snapshot(now, weekStats(0, 4, 8)), [], GuideMemory()),
+      (
+        .streaksSafe, "streaks safe before days off", snapshot(now) { $0.streaksPauseNext = true },
+        [], GuideMemory()
+      ),
     ]
     let finished = Ritual.Kind.allCases.flatMap { kind in
       [false, true].map { skipped in
@@ -712,6 +716,16 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
 }
 
 @Suite struct GuidePackTests {
+  /// Days off pause only the daily streaks, not the Weekly Review's, so each line must say whose
+  /// streaks are safe and why.
+  @Test func streaksSafeLinesNameDailyStreaksAndTheDaysOff() {
+    for line in packs.flatMap({ $0.lines[.streaksSafe] ?? [] }) + (generic[.streaksSafe] ?? []) {
+      let text = line.text.lowercased()
+      #expect(text.contains("daily streak"), "\(line.id): \(line.text)")
+      #expect(text.contains("days off") || text.contains("time off"), "\(line.id): \(line.text)")
+    }
+  }
+
   @Test func originalAnimalsCoverEverySharedOccasion() {
     let seasonal = Set(packs.filter { $0.theme == .seasonal }.map(\.id))
     let occasions = [
@@ -831,5 +845,184 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     #expect(decide(.normal, at: at(0, 10)) { $0.stats.doneLastWeek = 5 } == .weekRecap)
     #expect(decide(.normal, at: at(0, 13)) == .idle)
     #expect(decide(.normal, at: at(0, 18)) == .endOfDay)
+  }
+}
+
+/// The "streaks are safe" remark on the last work day before days off, with the clock frozen at
+/// 10:00 in Madrid as `TP_NOW` freezes the app's, and the snapshot built as the app builds it from
+/// the Stats streak rules.
+@Suite struct GuideStreaksSafeTests {
+  static let madrid: Calendar = {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: "Europe/Madrid")!
+    calendar.firstWeekday = 2
+    return calendar
+  }()
+
+  /// 10:00 in Madrid on `day` December 2026. 7 December is a Monday.
+  static func december(_ day: Int, _ hour: Int = 10) -> Date {
+    madrid.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
+  }
+
+  /// What is off besides weekends: stored holidays (full or half) and all-day calendar time off.
+  struct Off {
+    var holidays: [Int] = []
+    var halfHolidays: [Int] = []
+    var timeOff: [Int] = []
+  }
+
+  /// Monday to Friday, 9:00 to 17:30, at `now`.
+  static func context(_ off: Off, now: Date) -> EngineContext {
+    let day = { (day: Int) in madrid.startOfDay(for: december(day)) }
+    let events = off.timeOff.map { number in
+      CalendarEvent(
+        key: OccurrenceKey(externalIdentifier: "off", occurrenceDate: day(number)),
+        title: "Away", calendarID: "personal", start: day(number),
+        end: day(number + 1), isAllDay: true)
+    }
+    return EngineContext(
+      now: now, calendar: madrid,
+      workHours: [
+        .weekly(weekdays: [2, 3, 4, 5, 6], startMinute: 9 * 60, endMinute: 17 * 60 + 30)
+      ],
+      holidays: off.holidays.map { Holiday(day: day($0)) }
+        + off.halfHolidays.map { Holiday(day: day($0), isHalf: true) },
+      events: events, classifications: ["off": .timeOff])
+  }
+
+  /// Each streak computed by the Stats rules over the 3 days before `now`: kept every day for
+  /// the kinds in `running`, never for the others.
+  static func streaks(_ running: Set<StreakKind>, now: Date) -> [Streak] {
+    let today = LocalDay(now, calendar: madrid)
+    let days = Set((1...3).map { LocalDay(ordinal: today.ordinal - $0) })
+    return StreakKind.allCases.map { kind in
+      StreakEngine.compute(
+        kind, kept: running.contains(kind) ? days : [], paused: [],
+        calendar: StatsCalendar(firstWeekday: 2, yearStart: .newYear),
+        dataStart: LocalDay(ordinal: today.ordinal - 3), today: today)
+    }
+  }
+
+  static let allRituals = Set(Ritual.Kind.allCases)
+
+  static func snapshot(
+    at now: Date, off: Off = Off(), running: Set<StreakKind> = [.taskDone],
+    rituals: Set<Ritual.Kind> = allRituals
+  ) -> GuideSnapshot {
+    var snapshot = GuideSnapshot(menuOpenedAt: now)
+    let context = context(off, now: now)
+    snapshot.applyWorkHours(
+      context, workDays: [2, 3, 4, 5, 6], startMinute: 9 * 60, endMinute: 17 * 60 + 30)
+    snapshot.applyStreaksPause(
+      context, workDays: [2, 3, 4, 5, 6], streaks: streaks(running, now: now), rituals: rituals)
+    return snapshot
+  }
+
+  static let engine = GuideEngine(
+    pack: plain().pack, generic: plain().generic, calendar: madrid)
+
+  static func speaks(_ snapshot: GuideSnapshot, memory: inout GuideMemory) -> GuideTrigger? {
+    engine.decide(snapshot, memory: &memory, now: snapshot.menuOpenedAt)?.trigger
+  }
+
+  static func speaks(_ snapshot: GuideSnapshot) -> GuideTrigger? {
+    var memory = GuideMemory()
+    return speaks(snapshot, memory: &memory)
+  }
+
+  @Test func theLastWorkDayBeforeEachKindOfDaysOffSaysStreaksAreSafe() {
+    // Friday 11 Dec, before the weekend.
+    #expect(Self.speaks(Self.snapshot(at: Self.december(11))) == .streaksSafe)
+    // Monday 7 Dec, before a holiday on Tuesday.
+    #expect(
+      Self.speaks(Self.snapshot(at: Self.december(7), off: Off(holidays: [8]))) == .streaksSafe)
+    // Wednesday 9 Dec, before calendar time off on Thursday.
+    #expect(
+      Self.speaks(Self.snapshot(at: Self.december(9), off: Off(timeOff: [10]))) == .streaksSafe)
+    // Monday 7 Dec when Settings makes Tuesday a day off.
+    var snapshot = GuideSnapshot(menuOpenedAt: Self.december(7))
+    snapshot.applyStreaksPause(
+      Self.context(Off(), now: Self.december(7)), workDays: [2, 4, 5, 6],
+      streaks: Self.streaks([.taskDone], now: Self.december(7)), rituals: Self.allRituals)
+    #expect(Self.speaks(snapshot) == .streaksSafe)
+  }
+
+  @Test func ordinaryDaysAndDaysOffStayQuiet() {
+    // Wednesday 9 Dec, with Thursday a work day.
+    #expect(Self.speaks(Self.snapshot(at: Self.december(9))) == nil)
+    // A half-day holiday tomorrow is a normal day for streaks.
+    #expect(Self.speaks(Self.snapshot(at: Self.december(9), off: Off(halfHolidays: [10]))) == nil)
+    // The days off themselves: Saturday before Sunday, a holiday and time off before more of it.
+    #expect(Self.speaks(Self.snapshot(at: Self.december(12))) == nil)
+    #expect(Self.speaks(Self.snapshot(at: Self.december(8), off: Off(holidays: [8, 9]))) == nil)
+    #expect(Self.speaks(Self.snapshot(at: Self.december(10), off: Off(timeOff: [10, 11]))) == nil)
+    // Time off on Friday makes Thursday the last work day, not Friday.
+    #expect(Self.speaks(Self.snapshot(at: Self.december(11), off: Off(timeOff: [11]))) == nil)
+    #expect(
+      Self.speaks(Self.snapshot(at: Self.december(10), off: Off(timeOff: [11]))) == .streaksSafe)
+  }
+
+  @Test func itSpeaksOnceThatDay() {
+    var memory = GuideMemory()
+    #expect(Self.speaks(Self.snapshot(at: Self.december(11, 8)), memory: &memory) == .streaksSafe)
+    // Later openings leave room for the day's other remarks (idle at noon, the goodbye at 18:00).
+    #expect(Self.speaks(Self.snapshot(at: Self.december(11, 12)), memory: &memory) == .idle)
+    #expect(Self.speaks(Self.snapshot(at: Self.december(11, 18)), memory: &memory) == .endOfDay)
+    #expect(Self.speaks(Self.snapshot(at: Self.december(11, 20)), memory: &memory) == nil)
+    // The next last work day speaks again.
+    #expect(Self.speaks(Self.snapshot(at: Self.december(18, 8)), memory: &memory) == .streaksSafe)
+  }
+
+  @Test func itNeedsADailyStreakWithARunGoing() {
+    let friday = Self.december(11)
+    #expect(Self.speaks(Self.snapshot(at: friday, running: [])) == nil)
+    // Days off don't pause the Weekly Review's streak, so it alone isn't enough.
+    #expect(Self.speaks(Self.snapshot(at: friday, running: [.weeklyReview])) == nil)
+    #expect(Self.speaks(Self.snapshot(at: friday, running: [.shutdown])) == .streaksSafe)
+    #expect(Self.speaks(Self.snapshot(at: friday, running: [.dailyPlanning])) == .streaksSafe)
+  }
+
+  @Test func streaksOfRitualsTurnedOffInSettingsDontCount() {
+    let friday = Self.december(11)
+    var rituals = Self.allRituals
+    rituals.remove(.dailyPlanning)
+    #expect(
+      Self.speaks(Self.snapshot(at: friday, running: [.dailyPlanning], rituals: rituals)) == nil)
+    #expect(
+      Self.speaks(
+        Self.snapshot(at: friday, running: [.dailyPlanning, .shutdown], rituals: rituals))
+        == .streaksSafe)
+    // A task done is not a ritual, so it counts with every ritual off.
+    #expect(
+      Self.speaks(Self.snapshot(at: friday, running: [.taskDone], rituals: [])) == .streaksSafe)
+  }
+
+  @Test func missedItemsAndHeadsUpsComeFirstAndOtherRemarksAfter() {
+    let opening = { (hour: Int, edit: (inout GuideSnapshot) -> Void) in
+      var snapshot = Self.snapshot(at: Self.december(11, hour))
+      edit(&snapshot)
+      return snapshot
+    }
+    var memory = GuideMemory()
+    let missed = GuideSnapshot.Deadline(task: task("a"), due: Self.december(10, 15))
+    #expect(
+      Self.speaks(opening(9) { $0.missedAppointments = [missed] }, memory: &memory) == .overdue)
+    #expect(
+      Self.speaks(
+        opening(10) {
+          $0.missedAppointments = [missed]
+          $0.nextCommitment = .init(
+            id: "e", title: "Standup", takeover: Self.december(11, 10) + 600)
+        }, memory: &memory) == .headsUp)
+    // Then it outranks a due ritual and a welcome back.
+    let others = { (snapshot: inout GuideSnapshot) in
+      snapshot.missedAppointments = [missed]
+      snapshot.daysAway = 4
+      snapshot.dueRituals = [
+        .init(kind: .shutdown, trigger: Self.december(11, 11), expiryHours: 4)
+      ]
+    }
+    #expect(Self.speaks(opening(11, others), memory: &memory) == .streaksSafe)
+    #expect(Self.speaks(opening(12, others), memory: &memory) == .welcomeBack)
   }
 }

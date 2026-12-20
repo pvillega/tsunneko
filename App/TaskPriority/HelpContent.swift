@@ -452,6 +452,7 @@ extension HelpTopic {
       .steps([
         "A task past its deadline, or an appointment you missed on an earlier day.",
         "A heads-up: a commitment that takes over Now within 15 minutes, a cue reminder whose time came, or a Waiting For item whose follow-up date came.",
+        "On the last work day before days off (days that are not work days, holidays or calendar time off), that the days off pause your daily streaks, while a **Daily planning**, **Shutdown** or **A task done** streak in the Stats tab has a run going. The work day itself still counts, and the **Weekly Review** streak isn't paused by ordinary days off. Once that day.",
         "A welcome back, when you have not opened the menu for 3 days or more. Once a day.",
         "A ritual that is due: Daily planning, Shutdown, Weekly Review or Annual Review. It reminds you once, and once more halfway before the banner goes away.",
         "A limit you have gone over (Settings › Limits), or a week planned above 85% of its capacity.",
@@ -625,7 +626,7 @@ extension HelpTopic {
       ),
       .term(
         "Paused",
-        "A day off, holiday or calendar time off: it neither adds to a streak nor ends it."
+        "A day off, holiday or calendar time off: it neither adds to a daily streak nor ends it. The Weekly Review streak pauses only for a whole week off."
       ),
       .term(
         "Horizon",
