@@ -234,6 +234,56 @@ func pickedTitle(_ view: NowView) -> String? {
       now: Week.at(2, 11), tasks: tasks, holidays: [Holiday(day: Week.at(0, 0))],
       lastWorked: lastWorked, minutes: minutes)
     #expect(pickedTitle(withHoliday.nowView()) == "Alpha task")
+
+    // A personal project counts every day, the weekend too; a work project only working days.
+    let monday = f.context(
+      now: Week.at(0, 11), tasks: [],
+      lastWorked: [f.garden.id: Week.at(-3, 16), f.beta.id: Week.at(-3, 16)])
+    #expect(monday.unseenDays(f.garden) == 3)
+    #expect(monday.unseenDays(f.beta) == nil)
+  }
+
+  @Test func starvationNeedsANextTaskAndRanksByTheWorseOfDaysAndShare() {
+    // Thursday noon: exactly half of the week has gone.
+    let now = Week.at(3, 12)
+    // Free time is 8 h a week; a quarter of it is 60 min by Thursday noon, just the minimum.
+    let painting = Project(name: "Painting", areaID: f.fun.id, share: 0.25)
+    let piano = Project(name: "Piano", areaID: f.fun.id, share: 0.25)
+    // 150 min expected by now; unseen 4 days and 60 min worked.
+    let garden = f.garden
+    // Its share is too small to count, but it is unseen 3 days.
+    let reading = Project(name: "Reading", areaID: f.home.id, share: 0.1)
+    let projects = [painting, piano, garden, reading, f.beta]
+    let context = f.context(
+      now: now, tasks: projects.map { f.task("\($0.name) task", $0) },
+      lastWorked: [
+        painting.id: now, piano.id: now, garden.id: Week.at(-1, 12), reading.id: Week.at(0, 12),
+        f.beta.id: Week.at(-4, 12),
+      ],
+      minutes: [painting.id: 0, piano.id: 30, garden.id: 60, reading.id: 0, f.beta.id: 10_000],
+      projects: projects)
+    // Painting is below half its share; Piano has worked exactly half, which is not below.
+    // Beta is unseen 5 working days. Garden's 4 days beat its share score (0.6), and Reading's
+    // 3 days beat Painting's 1.
+    #expect(context.starvingProjects.map(\.name) == ["Beta", "Garden", "Reading", "Painting"])
+
+    // Beta is unseen, but with nothing to do it is not waiting for the owner.
+    var tasks = context.tasks
+    tasks[4].status = .done
+    tasks[3].projectID = nil
+    var idle = context
+    idle.tasks = tasks
+    #expect(idle.starvingProjects.map(\.name) == ["Garden", "Painting"])
+  }
+
+  @Test func planOrderIsRankThenDeadlineThenAge() {
+    let firstNew = f.task("First", f.alpha, rank: 1, created: Week.at(-1, 9))
+    let secondOld = f.task("Second", f.alpha, rank: 2, created: Week.at(-7, 9))
+    let unranked = f.task("Unranked", f.alpha, created: Week.at(-9, 9))
+    #expect(EngineContext.planOrder(firstNew, secondOld))
+    #expect(EngineContext.planOrder(firstNew, unranked))
+    #expect(!EngineContext.planOrder(unranked, firstNew))
+    #expect(!EngineContext.planOrder(unranked, unranked))
   }
 
   @Test func projectBelowItsShareWinsAndOthersShowAsWaiting() {
@@ -270,6 +320,7 @@ func pickedTitle(_ view: NowView) -> String? {
     }
     #expect(pick(Week.at(0, 17, 59)) == "Mow lawn")
     #expect(pick(Week.at(0, 18)) == "Call plumber")
+    #expect(pick(Week.at(0, 19)) == "Mow lawn")  // the hour's boost has ended
     // After the boost window it falls back into plan order (no rank, so after Mow lawn).
     #expect(pick(Week.at(0, 19, 1)) == "Mow lawn")
     // A cue never goes to Missed.
@@ -292,6 +343,15 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(pickedTitle(view(Week.at(0, 15, 30))) == "Write report")
     #expect(view(Week.at(0, 23, 59)).missed.isEmpty)
     #expect(view(Week.at(1, 9)).missed.map(\.title) == ["Dentist"])
+
+    // A done appointment is not missed, and one at midnight today is today's, not missed.
+    var done = dentist
+    done.status = .done
+    var midnight = f.task("Night feed", area: f.home)
+    midnight.time = Week.at(1, 0)
+    midnight.timedKind = .appointment
+    let later = f.context(now: Week.at(1, 9), tasks: [done, midnight]).nowView()
+    #expect(later.missed.isEmpty)
   }
 
   @Test func closedWindowDeferAndSnoozeHideTasks() {
@@ -314,6 +374,13 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(pick(Week.at(1, 20)) == "Deferred")
     #expect(pick(Week.at(2, 19, 30)) == "Deferred")  // Wednesday: window closed, defer passed
     #expect(pick(Week.at(1, 21, 30)) == "Deferred")
+    // A window closes at its end time exactly.
+    let window = evenings.windows[0]
+    #expect(window.contains(Week.at(1, 20, 59), calendar: Week.calendar))
+    #expect(!window.contains(Week.at(1, 21), calendar: Week.calendar))
+    // A snooze ends at its time exactly.
+    #expect(!f.context(now: Week.at(1, 20, 59), tasks: tasks).isEligibleNow(snoozed))
+    #expect(f.context(now: Week.at(1, 21), tasks: tasks).isEligibleNow(snoozed))
   }
 
   @Test func allDayEventsShowAsStripNotTakeover() {
@@ -331,11 +398,33 @@ func pickedTitle(_ view: NowView) -> String? {
 
     context.marks[birthday.key] = .done
     #expect(context.nowView().allDay.isEmpty)
+
+    // Only today's all-day events, by title: yesterday's ends and tomorrow's starts at midnight.
+    func allDay(_ title: String, day: Int) -> CalendarEvent {
+      event(title, start: Week.at(day, 0), minutes: 24 * 60, availability: .free, allDay: true)
+    }
+    context.events = [
+      allDay("Zoo trip", day: 4), allDay("Thursday fair", day: 3),
+      allDay("Saturday market", day: 5),
+      event("Coffee", start: Week.at(4, 15), availability: .free), birthday,
+    ]
+    #expect(context.nowView().allDay.map(\.title) == ["Zoo trip"])
+    context.marks = [:]
+    #expect(context.nowView().allDay.map(\.title) == ["Ana's birthday", "Zoo trip"])
   }
 }
 
 @Suite struct TodayViewScenarios {
   let f = Fixture()
+
+  @Test func aTaskDeferredToMidnightIsTomorrows() {
+    var midnight = f.task("Midnight", f.garden)
+    midnight.deferUntil = Week.at(2, 0)
+    var lateEvening = f.task("Late evening", f.garden)
+    lateEvening.deferUntil = Week.at(1, 23, 59)
+    let view = f.context(now: Week.at(1, 10), tasks: [midnight, lateEvening]).todayView()
+    #expect(view.groups.flatMap(\.tasks).map(\.title) == ["Late evening"])
+  }
 
   @Test func groupsNextThreeTasksPerProjectInShareOrder() {
     let now = Week.at(1, 10)
@@ -362,6 +451,28 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(view.groups[1].tasks.map(\.title) == ["Beta 1"])
     // A cue later today counts; its time is still to come.
     #expect(view.groups[3].tasks.map(\.title) == ["Book lunch"])
+    // Tasks without a project never starve, even while every project here does.
+    #expect(view.groups.map(\.isStarving) == [true, true, true, false])
+  }
+
+  @Test func todayListsOnlyTodaysCommitmentsAndGroupsByWeeklyHoursThenName() {
+    let zebra = Project(name: "Zebra", areaID: f.work.id, share: 0.3)
+    let apple = Project(name: "Apple", areaID: f.home.id, share: 0.5)
+    let mango = Project(name: "Mango", areaID: f.work.id, share: 0.3)
+    let projects = [apple, zebra, mango]
+    let events = [
+      event("Monday late", start: Week.at(0, 23)),
+      event("Lunch", start: Week.at(1, 13)),
+      event("Optional", start: Week.at(1, 14), availability: .free),
+      event("Wednesday early", start: Week.at(2, 0)),
+    ]
+    let view = f.context(
+      now: Week.at(1, 10), tasks: projects.map { f.task("\($0.name) task", $0) }, events: events,
+      projects: projects
+    ).todayView()
+    #expect(view.commitments.map(\.title) == ["Lunch"])
+    // Zebra and Mango both have 12 h a week, so their names decide; Apple has 5 h.
+    #expect(view.groups.map(\.project?.name) == ["Mango", "Zebra", "Apple"])
   }
 
   @Test func timelineCountsFreeTimeAndTheNextTakeover() {
@@ -390,6 +501,35 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(timeline.minutesUntilLeave == 45)
     // Alpha's share is 0.6 of 40 h; 10 of the week's 168 hours have passed: 85.7 expected, 30 worked.
     #expect(context.todayView().groups.first?.minutesBehindShare == 56)
+    // A project without a share has no share to fall behind on.
+    let unshared = Project(name: "Side quest", areaID: f.work.id, share: 0)
+    let side = f.context(
+      now: now, tasks: [f.task("Side 1", unshared)], projects: [unshared]
+    ).todayView()
+    #expect(side.groups.map(\.project?.name) == ["Side quest"])
+    #expect(side.groups.first?.minutesBehindShare == nil)
+  }
+
+  @Test func timelineShowsOnlyTodaysCommitmentsInStartOrder() {
+    var dentist = f.task("Dentist", area: f.home)
+    dentist.time = Week.at(1, 9)
+    dentist.timedKind = .appointment
+    var physio = f.task("Physio", area: f.home)
+    physio.time = Week.at(0, 11)
+    physio.timedKind = .appointment
+    let events = [
+      event("Sunday call", start: Week.at(-1, 10)),
+      // Ends exactly when Monday starts, and starts exactly when Tuesday starts.
+      event("Late Sunday", start: Week.at(-1, 23)),
+      event("Tuesday early", start: Week.at(1, 0)),
+      event("Review", start: Week.at(0, 15)),
+    ]
+    // Tomorrow's dentist comes first in the list and must not hide today's physio.
+    let timeline = f.context(now: Week.at(0, 10), tasks: [dentist, physio], events: events)
+      .dayTimeline()
+    #expect(timeline.blocks.map(\.commitment.title) == ["Physio", "Review"])
+    // Work hours end on the hour, and so does the strip.
+    #expect(timeline.range == DateInterval(start: Week.at(0, 9), end: Week.at(0, 17)))
   }
 
   @Test func minFreeAndCountdownReadTheSameMinutes() {
@@ -479,6 +619,7 @@ func pickedTitle(_ view: NowView) -> String? {
     let meetings = [
       event("Offsite", start: Week.at(1, 9), minutes: 8 * 60),
       event("Optional", start: Week.at(2, 9), minutes: 60, availability: .free),
+      event("Declined sync", start: Week.at(3, 9), minutes: 60, declined: true),
     ]
     func planned(_ minutes: Int) -> [TaskItem] {
       var task = f.task("Big", f.alpha)
@@ -486,7 +627,8 @@ func pickedTitle(_ view: NowView) -> String? {
       return [task]
     }
     let context = f.context(now: Week.at(0, 12), tasks: [], events: meetings)
-    // 40 + 10 + 8 h = 58 h; minus the 8 h offsite = 50 h = 3000 min. The free event is not busy.
+    // 40 + 10 + 8 h = 58 h; minus the 8 h offsite = 50 h = 3000 min. The free and declined
+    // events are not busy.
     #expect(context.capacity(week: week, planned: []).availableMinutes == 3000)
     #expect(context.capacity(week: week, planned: planned(2550)).level == .ok)  // 85%
     #expect(context.capacity(week: week, planned: planned(2551)).level == .amber)
@@ -497,6 +639,21 @@ func pickedTitle(_ view: NowView) -> String? {
       now: Week.at(0, 12), tasks: [],
       holidays: [Holiday(day: Week.at(3, 0)), Holiday(day: Week.at(4, 0), isHalf: true)])
     #expect(holidays.capacity(week: week, planned: []).availableMinutes == (28 + 18) * 60)
+    let halfDay = f.context(
+      now: Week.at(0, 12), tasks: [], holidays: [Holiday(day: Week.at(4, 0), isHalf: true)])
+    #expect(halfDay.capacity(week: week, planned: []).availableMinutes == (36 + 18) * 60)
+    // Without work days there is nothing to take a holiday from.
+    var noWorkDays = holidays
+    noWorkDays.workHours = []
+    #expect(noWorkDays.capacity(week: week, planned: []).availableMinutes == 58 * 60)
+    // Nothing planned is fine even with no time; anything planned then is over.
+    #expect(Capacity(availableMinutes: 0, plannedMinutes: 0).level == .ok)
+    #expect(Capacity(availableMinutes: 0, plannedMinutes: 30).level == .red)
+
+    // A day off in Calendar covers its own day only, not the next one it ends at.
+    let dayOff = event("Day off", start: Week.at(2, 0), minutes: 24 * 60, allDay: true)
+    let calendarOff = f.context(now: Week.at(0, 12), tasks: [], events: [dayOff])
+    #expect(calendarOff.capacity(week: week, planned: []).availableMinutes == (32 + 18) * 60)
   }
 
   @Test func limitsWarnOnlyAboveDefaults() {
@@ -518,6 +675,19 @@ func pickedTitle(_ view: NowView) -> String? {
         .goals(areaID: f.home.id, count: 3, limit: 2),
         .activeProjects(kind: .personal, count: 5, limit: 4),
         .plannedHours(load: 1.01, limit: 1),
+      ])
+
+    // Exactly at a limit is fine; free-time projects never count.
+    let sixWork = fiveWork + [Project(name: "W6", areaID: f.work.id, share: 0.1)]
+    let freeTime = (1...3).map { Project(name: "F\($0)", areaID: f.fun.id, share: 0.1) }
+    let twoGoals = (1...2).map { Goal(name: "G\($0)", areaID: f.work.id, horizon: .thisYear) }
+    let atLimits = limitWarnings(
+      areas: [f.work, f.home, f.fun], projects: sixWork + Array(fivePersonal.prefix(4)) + freeTime,
+      goals: twoGoals, capacity: Capacity(availableMinutes: 100, plannedMinutes: 100),
+      dailyPlanCount: 6)
+    #expect(
+      atLimits == [
+        .activeProjects(kind: .work, count: 6, limit: 5), .dailyPlan(count: 6, limit: 5),
       ])
   }
 
@@ -572,7 +742,9 @@ func pickedTitle(_ view: NowView) -> String? {
       planning.dueTrigger(now: Week.at(1, 9), lastActed: nil, calendar: calendar) == Week.at(1, 9))
     #expect(planning.dueTrigger(now: Week.at(1, 12, 59), lastActed: nil, calendar: calendar) != nil)
     #expect(planning.dueTrigger(now: Week.at(1, 13), lastActed: nil, calendar: calendar) == nil)
-    // Done or skipped after today's trigger hides it; acting yesterday does not.
+    // Done or skipped at or after today's trigger hides it; acting yesterday does not.
+    #expect(
+      planning.dueTrigger(now: Week.at(1, 10), lastActed: Week.at(1, 9), calendar: calendar) == nil)
     #expect(
       planning.dueTrigger(now: Week.at(1, 10), lastActed: Week.at(1, 9, 5), calendar: calendar)
         == nil)
@@ -597,4 +769,24 @@ func pickedTitle(_ view: NowView) -> String? {
   #expect(
     OccurrenceKey(externalIdentifier: "ABC/RID=123456", occurrenceDate: date)
       == OccurrenceKey(externalIdentifier: "ABC", occurrenceDate: date))
+}
+
+@Test func calendarLoadCountsOnlyWhatFallsOnTheDay() {
+  let f = Fixture()
+  let tuesday = LocalDay(year: 2026, month: 12, day: 8)
+  let mondayOff = event("Monday off", start: Week.at(0, 0), minutes: 24 * 60, allDay: true)
+  let tuesdayOff = event("Tuesday off", start: Week.at(1, 0), minutes: 24 * 60, allDay: true)
+  let wednesdayOff = event("Wednesday off", start: Week.at(2, 0), minutes: 24 * 60, allDay: true)
+  let monday = event("Monday call", start: Week.at(0, 20), travel: 5)
+  let overnight = event("Night shift", start: Week.at(0, 23, 30), travel: 10)
+  let meeting = event("Meeting", start: Week.at(1, 10), minutes: 45, travel: 15)
+  let wednesday = event("Wednesday call", start: Week.at(2, 9), travel: 20)
+  let load = f.context(now: Week.at(1, 12), tasks: []).calendarLoad(
+    [mondayOff, tuesdayOff, wednesdayOff, monday, overnight, meeting, wednesday], on: tuesday)
+  // Only Tuesday's half hour of the night shift counts; its travel stays on Monday.
+  #expect(load.minutes == 30 + 45)
+  #expect(load.travelMinutes == 15)
+  #expect(load.commitments == [meeting.key])
+  // An all-day event ends where the next day starts and still belongs to its own day.
+  #expect(load.timeOff == [tuesdayOff.key])
 }

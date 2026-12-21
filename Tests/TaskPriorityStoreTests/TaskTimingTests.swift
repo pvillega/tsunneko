@@ -54,6 +54,16 @@ import Testing
     #expect(csv.contains("day,2026-12-08,2026-12-08,inbox.zeroDays,all,,,1,count,"))
   }
 
+  @Test func deletingAnInboxTaskShrinksTheInbox() throws {
+    let store = try Store.inMemory()
+    let service = TaskService(store: store, reminders: FakeReminders())
+    let now = day(8)
+    let items = try service.capture("A\nB", calendar: .current, now: now)
+    try store.softDelete("task", id: items[0].id, at: now.addingTimeInterval(60))
+    let report = try store.statsReport(.week, config: config, now: now.addingTimeInterval(120))
+    #expect(report.value("inbox.size.end") == 1)
+  }
+
   @Test func completedTasksShareBothStageMediansAcrossWindows() throws {
     let store = try Store.inMemory()
     try store.writer.write {

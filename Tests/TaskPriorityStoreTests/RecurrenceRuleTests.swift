@@ -31,6 +31,9 @@ import Testing
       RecurrenceRule("FREQ=YEARLY;BYWEEKNO=20,-1;BYYEARDAY=1,-100;BYSETPOS=2")
         == RecurrenceRule(
           frequency: .yearly, weeksOfYear: [20, -1], yearDays: [1, -100], setPositions: [2]))
+    // Lowercase, with a line break after it, as text pasted from a file can be.
+    #expect(
+      RecurrenceRule("freq=daily;interval=3\n") == RecurrenceRule(frequency: .daily, interval: 3))
   }
 
   @Test func readsUntilInUTCLocalTimeAndAsAWholeDay() {
@@ -49,7 +52,8 @@ import Testing
     for text in [
       "FREQ=HOURLY", "FREQ=DAILY;BYHOUR=9", "FREQ=WEEKLY;BYDAY=XX", "FREQ=WEEKLY;BYDAY=0MO",
       "FREQ=DAILY;INTERVAL=0", "INTERVAL=2", "FREQ=YEARLY;BYMONTH=13", "FREQ=DAILY;UNTIL=2029",
-      "FREQ=DAILY;UNTIL=20291341",
+      "FREQ=DAILY;UNTIL=20291341", "FREQ=MONTHLY;BYMONTHDAY=1,,15", "FREQ=WEEKLY;BYDAY=MO,,WE",
+      "FREQ=DAILY;UNTIL=202912+3", "FREQ=DAILY;UNTIL=202912311", "FREQ=DAILY;UNTIL=20291231Z",
     ] {
       #expect(RecurrenceRule(text) == nil, "\(text)")
     }

@@ -53,11 +53,22 @@ private func utc(_ text: String) -> Date { ISO8601DateFormatter().date(from: tex
     #expect(
       calendar.comparison(for: march, today: day("2027-03-31")).previous.upperBound
         == day("2027-02-28"))
+    // On February's last day, still under way, January is compared up to the 28th too.
+    let february = calendar.period(.month, containing: day("2027-02-28"))
+    #expect(
+      calendar.comparison(for: february, today: day("2027-02-28")).previous
+        == day("2027-01-01")...day("2027-01-28"))
     // A finished period compares with the whole previous one.
     let week = calendar.period(.week, containing: day("2026-12-09"))
     let finished = calendar.comparison(for: week, today: day("2026-12-20"))
     #expect(finished.current == week.range)
     #expect(finished.previous == day("2026-11-30")...day("2026-12-06"))
+  }
+
+  @Test func onlyAFullDateReadsAsADay() {
+    #expect(LocalDay(iso: "2026-12-07") == LocalDay(year: 2026, month: 12, day: 7))
+    #expect(LocalDay(iso: "2026-12") == nil)
+    #expect(LocalDay(iso: "2026-12-07-01") == nil)
   }
 
   @Test func anEventStaysOnTheLocalDayItHappened() {
@@ -131,6 +142,92 @@ private func utc(_ text: String) -> Date { ISO8601DateFormatter().date(from: tex
     #expect(value(week, "plan.planned") == 2)
     #expect(value(week, "plan.kept") == 1)
     #expect(value(week, "tasks.done") == 2)
+  }
+
+  @Test func neglectCountsOnlyWhatHappensInTheRange() {
+    let project = UUID()
+    func log(_ kind: StatEvent.Kind, _ at: String) -> StatEvent {
+      let date = utc(at)
+      return StatEvent(
+        kind, day: LocalDay(date, utcOffset: 0, timeZone: .gmt), at: date, projectID: project)
+    }
+    var input = StatsInput(
+      events: [
+        // Two episodes on Monday, before the range.
+        log(.projectStarving, "2026-12-07T10:00:00Z"),
+        log(.projectRecovered, "2026-12-07T11:00:00Z"),
+        log(.projectStarving, "2026-12-07T14:00:00Z"),
+        log(.projectRecovered, "2026-12-07T15:00:00Z"),
+        // Starving from Tuesday night until Thursday, after the range ends.
+        log(.projectStarving, "2026-12-08T22:00:00Z"),
+        log(.projectRecovered, "2026-12-10T02:00:00Z"),
+      ], dataStart: [.newEvents: day("2026-12-01")])
+    input.timeZone = .gmt
+    let values = StatsEngine.compute(input, range: day("2026-12-08")...day("2026-12-09"))
+    func projectValue(_ metric: String) -> Double? {
+      values.first { $0.metric == metric && $0.group == .project && $0.groupID == project }?.value
+    }
+    #expect(projectValue("projects.starved") == 1)
+    #expect(projectValue("projects.recovered") == 0)
+    // Tuesday 22:00 to the end of Wednesday: still starving when the range ends.
+    #expect(projectValue("projects.neglectedMinutes") == 1560)
+    #expect(projectValue("projects.recoveryMinutes.mean") == nil)
+  }
+
+  @Test func unplannedCountsOnlyDaysWithAPlanAndZeroDaysOnlyTheInbox() {
+    let monday = day("2026-12-07")
+    let tuesday = day("2026-12-08")
+    let wednesday = day("2026-12-09")
+    let input = StatsInput(
+      events: [
+        StatEvent(.planned, day: monday, at: utc("2026-12-07T08:00:00Z"), taskID: task.a),
+        StatEvent(.done, day: monday, at: utc("2026-12-07T10:00:00Z"), taskID: task.b),
+        // No plan on Tuesday, so nothing done then is outside a plan.
+        StatEvent(.done, day: tuesday, at: utc("2026-12-08T10:00:00Z"), taskID: task.c),
+      ],
+      samples: [
+        StatSample(day: monday, metric: StatMetric.inboxSample, value: 3),
+        StatSample(day: monday, metric: "calendar.timeOffToday", value: 0),
+        StatSample(day: tuesday, metric: "calendar.unmarked", value: 0),
+        StatSample(day: wednesday, metric: StatMetric.inboxSample, value: 0),
+      ], dataStart: [.log: monday, .newEvents: monday, .samples: monday])
+    let values = StatsEngine.compute(input, range: monday...wednesday)
+    #expect(value(values, "plan.unplanned") == 1)
+    #expect(value(values, "inbox.zeroDays") == 1)
+  }
+
+  @Test func weeklyAdherenceUsesOnlyThePlansOfWeeksInTheRange() {
+    let monday = day("2026-12-07")
+    // A year of earlier weekly plans, none of them about this week.
+    var plans = Dictionary(
+      uniqueKeysWithValues: (1...52).map { (monday.adding(days: -7 * $0), Set([task.b])) })
+    plans[monday] = [task.a]
+    let input = StatsInput(
+      events: [
+        StatEvent(.done, day: day("2026-12-08"), at: utc("2026-12-08T10:00:00Z"), taskID: task.a)
+      ],
+      weeklyPlans: plans, dataStart: [.log: day("2025-01-01")])
+    let week = StatsEngine.compute(input, range: monday...day("2026-12-13"))
+    #expect(value(week, "weeklyPlan.planned") == 1)
+    #expect(value(week, "weeklyPlan.kept") == 1)
+  }
+
+  @Test func countsIncludeEventsWhateverTheirTag() {
+    let monday = day("2026-12-07")
+    let at = utc("2026-12-07T09:00:00Z")
+    let input = StatsInput(
+      events: [
+        StatEvent(.swapped, day: monday, at: at, projectID: UUID(), tag: "starving"),
+        StatEvent(.snoozed, day: monday, at: at, tag: "cueDue"),
+        StatEvent(.snoozed, day: monday, at: at),
+        // Only a check-in counts as one, whatever another event's tag says.
+        StatEvent(.checkIn, day: monday, at: at, goalID: UUID(), tag: "stuck"),
+        StatEvent(.goalDropped, day: monday, at: at, goalID: UUID(), tag: "stuck"),
+      ], dataStart: [.log: monday, .newEvents: monday])
+    let values = StatsEngine.compute(input, range: monday...monday)
+    #expect(value(values, "projects.swapped") == 1)
+    #expect(value(values, "tasks.snoozed") == 2)
+    #expect(value(values, "goals.checkIns.stuck") == 1)
   }
 
   @Test func newEventMetricsHaveNoDataBeforeTheyShipped() {

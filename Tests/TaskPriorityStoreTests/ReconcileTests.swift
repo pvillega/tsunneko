@@ -75,7 +75,7 @@ import Testing
       record("Write report", "R1"), record("Call Ana", "R2"), record("Old", "R3", status: .done),
     ])
     let completedAt = now.addingTimeInterval(-60)
-    _ = try sync(
+    let result = try sync(
       store,
       [
         ReminderEntry(id: "R1", listID: "L-alpha", title: "Write Q4 report", notes: "draft"),
@@ -94,6 +94,9 @@ import Testing
     // Un-completing in Reminders is a reopen, which cancels the done for stats.
     let r3 = try #require(try store.task(reminderID: "R3"))
     #expect(history.filter { $0.kind == .reopened }.map(\.taskId) == [r3.id])
+    // The sync report counts them.
+    #expect(result.completed.map(\.reminderID) == ["R2"])
+    #expect(result.reopened.map(\.reminderID) == ["R3"])
   }
 
   /// A drop is undone by un-completing its reminder, with no date change (Q4, decided 12 Dec 2026).
@@ -129,6 +132,12 @@ import Testing
 
     _ = try sync(store, [ReminderEntry(id: "R1", listID: "L-alpha", title: "Write report")])
     #expect(try store.task(reminderID: "R1")?.orphanedAt == nil)
+
+    // A closed task whose reminder is gone is not shown anywhere, so it is not flagged.
+    let closed = try seeded([
+      record("Filed", "R2", status: .done), record("Abandoned", "R3", status: .dropped),
+    ])
+    #expect(try sync(closed, []).orphaned.isEmpty)
   }
 
   @Test func remindersCreatedOutsideTheAppAreImportedByListRole() throws {
@@ -193,6 +202,26 @@ extension ReconcileTests {
     #expect(tasks.first { $0.reminderID == "H" }?.status == .inbox)
   }
 
+  @Test func onboardingTurnsOnlyInboxItemsWithAnAreaIntoNextActions() throws {
+    var loose = record("Sort photos", "I1", status: .inbox)
+    (loose.areaId, loose.projectId) = (nil, nil)
+    let store = try seeded([record("Learn piano", "S1", status: .someday), loose])
+    let result = try store.reconcile(
+      reminders: [
+        ReminderEntry(id: "S1", listID: "L-alpha", title: "Learn piano"),
+        ReminderEntry(id: "I1", listID: "L-alpha", title: "Sort photos"),
+      ], roles: roles, projectAreas: [alpha.id: work.id], importAsNext: ["L-alpha"], now: now)
+    try store.apply(result, at: now)
+    // A next action needs an area, and someday stays someday.
+    #expect(try store.task(reminderID: "S1")?.status == .someday)
+    #expect(try store.task(reminderID: "I1")?.status == .inbox)
+    // So a new reminder in a project list whose area is unknown arrives in the inbox.
+    let unknownArea = try store.reconcile(
+      reminders: [ReminderEntry(id: "N1", listID: "L-alpha", title: "Spec")], roles: roles,
+      projectAreas: [:], importAsNext: ["L-alpha"], now: now)
+    #expect(unknownArea.imported.map(\.status) == [.inbox])
+  }
+
   @Test func restoreRemapPointsRowsAtRecreatedReminders() throws {
     let store = try seeded([record("Write report", "OLD")])
     _ = try sync(store, [])  // the reminder went missing
@@ -223,6 +252,147 @@ extension ReconcileTests {
       store,
       [ReminderEntry(id: "R1", listID: "L-alpha", title: "Water the plants", isCompleted: true)])
     #expect(try store.task(reminderID: "R1")?.status == .done)
+  }
+
+  @Test func onlyTheRowChangedInTheAppWaitsAndTheRestOfThePassApplies() throws {
+    let store = try seeded([record("Water the plants", "R1"), record("Call Ana", "R2")])
+    let result = try store.reconcile(
+      reminders: [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Water the plants", isCompleted: true),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Call Ana", isCompleted: true),
+      ],
+      roles: roles, projectAreas: [alpha.id: work.id], now: now)
+    var snoozed = try #require(try store.task(reminderID: "R1"))
+    snoozed.snoozedUntil = now.addingTimeInterval(3_600)
+    try store.save(snoozed, at: now.addingTimeInterval(1))
+    try store.apply(result, at: now.addingTimeInterval(2))
+    #expect(try store.task(reminderID: "R1")?.status == .next)
+    let ana = try #require(try store.task(reminderID: "R2"))
+    #expect(ana.status == .done)
+    #expect(try store.history(since: .distantPast).map(\.taskId) == [ana.id])
+  }
+
+  @Test func aMovedDateIsNotDoneWorkEvenBesideAnOpenReminderOfTheSameName() throws {
+    var plants = record("Water plants", "R1")
+    plants.reminderDue = now
+    let store = try seeded([plants, record("Water plants", "R5", status: .done)])
+    // The owner moved the date and added another reminder with the same name, completing neither.
+    // An earlier one of that name, done in the app, is its own task, not a completed copy.
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(
+          id: "R1", listID: "L-alpha", title: "Water plants",
+          due: .day(now.addingTimeInterval(86_400))),
+        ReminderEntry(id: "N2", listID: "L-alpha", title: "Water plants"),
+        ReminderEntry(id: "R5", listID: "L-alpha", title: "Water plants", isCompleted: true),
+      ])
+    #expect(!result.history.contains { $0.kind == .done })
+  }
+
+  @Test func onlyAnOpenReminderMovedToAnotherDateClaimsACompletedCopy() throws {
+    let monday = now
+    let tuesday = now.addingTimeInterval(86_400)
+    func task(_ title: String, _ id: String, due: Date?) -> TaskRecord {
+      var task = record(title, id)
+      task.reminderDue = due
+      return task
+    }
+    let store = try seeded([
+      task("Same date", "R1", due: monday), task("Date set", "R2", due: nil),
+      task("Date cleared", "R3", due: monday), task("One-off", "R4", due: monday),
+    ])
+    // Each has a completed reminder of its name that SQLite does not know, as a completed copy of
+    // a routine would be; none of these reminders moved on as a routine does.
+    let names = ["Same date", "Date set", "Date cleared", "One-off"]
+    let copies = names.enumerated().map { index, title in
+      ReminderEntry(id: "C\(index)", listID: "L-alpha", title: title, isCompleted: true)
+    }
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Same date", due: .time(monday)),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Date set", due: .time(tuesday)),
+        ReminderEntry(id: "R3", listID: "L-alpha", title: "Date cleared"),
+        // Completed in Reminders after its date was moved: done once, by its own completion.
+        ReminderEntry(
+          id: "R4", listID: "L-alpha", title: "One-off", isCompleted: true, due: .time(tuesday)),
+      ] + copies)
+    let done = result.history.filter { $0.kind == .done }
+    let one = try #require(try store.task(reminderID: "R4"))
+    #expect(done.map(\.taskId) == [one.id])
+  }
+
+  @Test func aRemovedOrChangedDateClearsOnlyWhatItSet() throws {
+    let nine = now.addingTimeInterval(3_600)
+    func task(_ title: String, _ id: String, due: Date) -> TaskRecord {
+      var task = record(title, id)
+      task.reminderDue = due
+      return task
+    }
+    var call = task("Call", "R1", due: nine)
+    call.time = nine
+    var pay = task("Pay", "R2", due: nine)
+    pay.time = nine.addingTimeInterval(1_800)  // moved in the app
+    // Read under the old rule, which set a deadline at the end of the day.
+    let thursday = now.addingTimeInterval(86_400 * 3)
+    var renew = task("Renew", "R3", due: thursday.addingTimeInterval(86_399))
+    renew.deadline = renew.reminderDue
+    let store = try seeded([call, pay, renew])
+    let friday = now.addingTimeInterval(86_400 * 4)
+    _ = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Call"),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Pay"),
+        ReminderEntry(id: "R3", listID: "L-alpha", title: "Renew", due: .day(friday)),
+      ])
+    #expect(try store.task(reminderID: "R1")?.time == nil)
+    #expect(try store.task(reminderID: "R2")?.time == nine.addingTimeInterval(1_800))
+    let renewed = try #require(try store.task(reminderID: "R3"))
+    #expect(renewed.deadline == nil && renewed.deferUntil == friday)
+  }
+
+  @Test func aRoutineCompletedInRemindersRecordsItsOwnCompletedCopy() throws {
+    let monday = now
+    let tuesday = now.addingTimeInterval(86_400)
+    var water = record("Water", "W1")
+    water.reminderDue = monday.addingTimeInterval(9 * 3_600)
+    // Seen under the old rule: the end of Monday.
+    var bins = record("Bins", "B1")
+    bins.reminderDue = monday.addingTimeInterval(86_399)
+    let store = try seeded([water, bins])
+    let waterDone = monday.addingTimeInterval(10 * 3_600)
+    let binsDone = monday.addingTimeInterval(11 * 3_600)
+    let result = try sync(
+      store,
+      [
+        // Another completed reminder, not a copy of either routine.
+        ReminderEntry(id: "M1", listID: "L-alpha", title: "Buy milk", isCompleted: true),
+        ReminderEntry(
+          id: "W1", listID: "L-alpha", title: "Water",
+          due: .time(tuesday.addingTimeInterval(9 * 3_600))),
+        ReminderEntry(
+          id: "W2", listID: "L-alpha", title: "Water", isCompleted: true, completionDate: waterDone,
+          due: .time(monday.addingTimeInterval(9 * 3_600))),
+        ReminderEntry(id: "B1", listID: "L-alpha", title: "Bins", due: .day(tuesday)),
+        ReminderEntry(
+          id: "B2", listID: "L-alpha", title: "Bins", isCompleted: true, completionDate: binsDone,
+          due: .day(monday)),
+      ])
+    let done = result.history.filter { $0.kind == .done }
+    #expect(done.map(\.at) == [waterDone, binsDone])
+  }
+
+  @Test func aResultWithAnyChangeIsNotEmpty() {
+    #expect(ReconcileResult().isEmpty)
+    var updated = ReconcileResult()
+    updated.updated = [record("Write report", "R1")]
+    var imported = ReconcileResult()
+    imported.imported = [record("Pay rent", "N1")]
+    var history = ReconcileResult()
+    history.history = [HistoryRecord(taskId: UUID(), projectId: nil, kind: .done, at: now)]
+    #expect(!updated.isEmpty && !imported.isEmpty && !history.isEmpty)
   }
 
   @Test func dueDatesSetInRemindersReachTasksWithoutUndoingAppEdits() throws {

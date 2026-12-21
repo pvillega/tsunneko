@@ -38,6 +38,75 @@ import Testing
     try store.statValues(period).first { $0.metric == "tasks.done" && $0.group == .all }?.value
   }
 
+  @Test func onlyTheTimeOffSampleMarksADayOff() throws {
+    let store = try seeded()
+    let now = date("2026-12-08T10:00:00Z")
+    try store.record(
+      HistoryRecord(taskId: task, projectId: nil, kind: .captured, at: date("2026-12-01T10:00:00Z"))
+    )
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = utc
+    // One item in the inbox is a sample of 1, not a day off.
+    try store.recordStatsTick(
+      context: EngineContext(now: now, calendar: calendar), rituals: [], inboxCount: 1,
+      config: config())
+    let report = try store.statsReport(.week, config: config(), now: now)
+    #expect(report.value("calendar.daysOff") == 0)
+  }
+
+  @Test(arguments: [
+    ("Off all of today", "2026-12-08", "2026-12-09", true, nil, 1.0),
+    ("Off today but skipped", "2026-12-08", "2026-12-09", true, OccurrenceMark.skipped, 0),
+    ("Off from tomorrow", "2026-12-09", "2026-12-10", true, nil, 0),
+    ("Off until this morning", "2026-12-07", "2026-12-08", true, nil, 0),
+    ("Off starting now", "2026-12-08T10:00:00Z", "2026-12-09", true, nil, 1),
+    ("Off ending now", "2026-12-07", "2026-12-08T10:00:00Z", true, nil, 0),
+    ("A busy meeting now", "2026-12-08T09:00:00Z", "2026-12-08T11:00:00Z", false, nil, 0),
+  ])
+  func theTimeOffSampleNeedsAnUnskippedDayOffCoveringNow(
+    title: String, start: String, end: String, allDay: Bool, mark: OccurrenceMark?,
+    daysOff: Double
+  ) throws {
+    let store = try seeded()
+    let now = date("2026-12-08T10:00:00Z")
+    func at(_ text: String) -> Date { date(text.count == 10 ? text + "T00:00:00Z" : text) }
+    try store.record(
+      HistoryRecord(taskId: task, projectId: nil, kind: .captured, at: date("2026-12-01T10:00:00Z"))
+    )
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = utc
+    let key = OccurrenceKey(externalIdentifier: title, occurrenceDate: at(start))
+    let event = CalendarEvent(
+      key: key, title: title, calendarID: "work", start: at(start), end: at(end), isAllDay: allDay)
+    try store.recordStatsTick(
+      context: EngineContext(
+        now: now, calendar: calendar, events: [event], marks: mark.map { [key: $0] } ?? [:]),
+      rituals: [], inboxCount: 0, config: config())
+    let report = try store.statsReport(.week, config: config(), now: now)
+    #expect(report.value("calendar.daysOff") == daysOff)
+  }
+
+  @Test func aDayWhoseInboxNeverEmptiedIsNotAnInboxZeroDay() throws {
+    let store = try seeded()
+    let now = date("2026-12-08T10:00:00Z")
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = utc
+    let off = CalendarEvent(
+      key: OccurrenceKey(externalIdentifier: "Off", occurrenceDate: date("2026-12-08T00:00:00Z")),
+      title: "Off", calendarID: "work", start: date("2026-12-08T00:00:00Z"),
+      end: date("2026-12-09T00:00:00Z"), isAllDay: true)
+    // The inbox grows from 3 to 5 while the time-off sample goes from 0 to 1.
+    for (minute, count, events) in [(0, 3, []), (1, 5, [off])] {
+      try store.recordStatsTick(
+        context: EngineContext(
+          now: now.addingTimeInterval(Double(minute) * 60), calendar: calendar, events: events),
+        rituals: [], inboxCount: count, config: config())
+    }
+    let report = try store.statsReport(.week, config: config(), now: now.addingTimeInterval(120))
+    #expect(report.value("inbox.size.end") == 5)
+    #expect(report.value("inbox.zeroDays") == 0)
+  }
+
   @Test func streaksStartWithHabitDataAndReflectReopensAndTimeOff() throws {
     let store = try seeded()
     let monday = date("2026-12-07T10:00:00Z")
@@ -65,6 +134,25 @@ import Testing
     #expect(runs[3].marks.map(\.mark) == [.kept])
     try store.record(HistoryRecord(taskId: task, projectId: nil, kind: .reopened, at: saturday))
     #expect(try streaks()[2].best == 0)
+  }
+
+  @Test func streaksPauseOnStoredFullDaysOffAndCountDataThatStartsToday() throws {
+    let store = try seeded()
+    let monday = date("2026-12-07T10:00:00Z")
+    let wednesday = date("2026-12-09T10:00:00Z")
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = utc
+    func taskDone(_ now: Date) throws -> Streak {
+      try store.streaks(config: config(), now: now, workDays: [2, 3, 4, 5, 6], holidays: [])[2]
+    }
+    try store.record(HistoryRecord(taskId: task, projectId: nil, kind: .done, at: monday))
+    #expect(try taskDone(monday).marks.map(\.mark) == [.kept])
+    try store.setHoliday(
+      Holiday(day: date("2026-12-08T00:00:00Z")), calendar: calendar, at: monday)
+    try store.setHoliday(Holiday(day: wednesday, isHalf: true), calendar: calendar, at: monday)
+    let marks = try taskDone(wednesday).marks.map(\.mark)
+    #expect(marks.prefix(2) == [.kept, .paused])
+    #expect(marks[2] != .paused)
   }
 
   @Test func migrationPreservesKnownEstimatesWithoutInventingRanges() throws {
@@ -561,6 +649,84 @@ import Testing
     #expect(try store.statsCSV(config: config, now: now) == incremental)
   }
 
+  @Test func anUpdateOnTheFirstDayAddsNoPeriodsBeforeTheData() throws {
+    let store = try Store.inMemory()
+    let now = date("2026-12-09T12:00:00Z")
+    try store.record(
+      HistoryRecord(taskId: nil, projectId: nil, kind: .captured, at: date("2026-12-01T09:00:00Z")))
+    try store.refreshStats(config, now: now)
+    let fresh = try store.statsCSV(config: config, now: now)
+    try store.record(
+      HistoryRecord(taskId: nil, projectId: nil, kind: .done, at: date("2026-12-01T10:00:00Z")))
+    try store.refreshStats(config, now: now)
+    let updated = try store.statsCSV(config: config, now: now)
+    #expect(fresh.contains("day,2026-12-01,"))
+    #expect(!updated.contains("day,2026-11-30,") && !updated.contains("month,2026-11-01,"))
+  }
+
+  @Test func aReportOnThePeriodsLastDayIsUnfinishedAndShowsDataStartingThatDay() throws {
+    let store = try Store.inMemory()
+    let sunday = date("2026-12-13T12:00:00Z")
+    try store.record(HistoryRecord(taskId: nil, projectId: nil, kind: .captured, at: sunday))
+    let report = try store.statsReport(.week, config: config, now: sunday)
+    #expect(!report.finished)
+    #expect(report.starts[.log] == LocalDay(iso: "2026-12-13"))
+    #expect(
+      try store.statsCSV(config: config, now: sunday).contains(
+        "day,2026-12-13,2026-12-13,tasks.captured,all,,,1,count,true,2026-12-13"))
+    #expect(try store.statsReport(.week, offset: -1, config: config, now: sunday).finished)
+    #expect(throws: StatsOffsetError.self) {
+      try store.statsReport(.week, offset: 1, config: config, now: sunday)
+    }
+    #expect(throws: StatsOffsetError.self) {
+      try store.statsReport(.week, offset: -521, config: config, now: sunday)
+    }
+  }
+
+  @Test(arguments: ["history", "ritualLog", "goalCheckIn"])
+  func theLogStartsOnTheDayItsFirstRowHadWhereItWasLogged(table: String) throws {
+    let store = try Store.inMemory()
+    let late = date("2026-12-07T23:30:00Z")
+    switch table {
+    case "history":
+      try store.record(HistoryRecord(taskId: nil, projectId: nil, kind: .captured, at: late))
+    case "ritualLog":
+      try store.logRitual(.shutdown, trigger: late, outcome: .done, at: late)
+    default:
+      let saved = date("2026-12-09T09:00:00Z")
+      let area = Area(name: "Home", kind: .personal, weeklyHours: 10)
+      let goal = Goal(name: "Run", areaID: area.id, horizon: .thisYear)
+      try store.save(AreaRecord(area, at: saved), at: saved)
+      try store.save(GoalRecord(goal, at: saved), at: saved)
+      try store.record(GoalCheckIn(goalID: goal.id, rating: .onTrack, at: late))
+    }
+    // Logged an hour east of the zone the stats use: already Tuesday there.
+    try store.writer.write { try $0.execute(sql: "UPDATE \(table) SET utcOffset = 3600") }
+    let report = try store.statsReport(.week, config: config, now: date("2026-12-09T12:00:00Z"))
+    #expect(report.starts[.log] == LocalDay(iso: "2026-12-08"))
+  }
+
+  @Test func pickActionsTrackedBeforeTheLogStartWithTheLog() throws {
+    let store = try Store.inMemory()
+    try store.writer.write {
+      try $0.execute(
+        sql: "UPDATE statMeta SET value = ? WHERE key = 'pickActionsSince'",
+        arguments: [date("2026-11-01T00:00:00Z")])
+    }
+    try store.record(
+      HistoryRecord(taskId: nil, projectId: nil, kind: .captured, at: date("2026-12-08T09:00:00Z")))
+    let report = try store.statsReport(.week, config: config, now: date("2026-12-09T12:00:00Z"))
+    #expect(report.starts[.pickActions] == LocalDay(iso: "2026-12-08"))
+  }
+
+  @Test func csvWritesWholeNumbersWithoutAFractionUntilTheyGetHuge() {
+    #expect(Store.csvNumber(-3) == "-3")
+    #expect(Store.csvNumber(2.5) == "2.5")
+    #expect(Store.csvNumber(999_999_999_999_999) == "999999999999999")
+    #expect(Store.csvNumber(1e15) == "1000000000000000.0")
+    #expect(Store.csvNumber(1e20) == "1e+20")
+  }
+
   @Test func csvQuotesEveryLineBreak() {
     #expect(Store.csvField("A\r\nB") == "\"A\r\nB\"")
     #expect(Store.csvField("Plain") == "Plain")
@@ -603,6 +769,28 @@ import Testing
       ["tasks.done": 12, "appointments.missed": 1, "plan.kept": 9, "plan.planned": 10],
       ["appointments.missed": 1, "plan.kept": 5, "plan.planned": 10])
     #expect(appointments.highlights == [.done, .planKept])
+  }
+
+  @Test func highlightsShowAtMostThreeWithRoomForANewMiss() {
+    let plans: [String: Double?] = [
+      "plan.kept": 8, "plan.planned": 10, "picks.finished": 6, "picks.shown": 10,
+    ]
+    let before: [String: Double?] = [
+      "plan.kept": 5, "plan.planned": 10, "picks.finished": 5, "picks.shown": 10,
+    ]
+    let r = report(plans.merging(["tasks.done": 3, "goals.achieved": 1]) { $1 }, before)
+    #expect(r.percent("plan.kept", "plan.planned") == 80)
+    #expect(r.percent("plan.kept", "plan.planned", previous: true) == 50)
+    // Plan kept moved 30 points and Now picks 10: the bigger change wins the third place.
+    #expect(r.highlights == [.done, .goalsAchieved, .planKept])
+    // A new miss takes the third place instead.
+    let missed = report(
+      plans.merging(["tasks.done": 3, "goals.achieved": 1, "appointments.missed": 1]) { $1 },
+      before)
+    #expect(missed.highlights == [.done, .goalsAchieved, .appointmentsMissed])
+    // Without goals achieved, revisited projects show in their place.
+    let recovered = report(["projects.recovered": 2], [:])
+    #expect(recovered.highlights == [.projectsRecovered])
   }
 
   @Test func delayedNeedsEveryPart() {

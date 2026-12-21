@@ -183,6 +183,25 @@ private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
 }
 
 @Suite struct SnapshotTests {
+  @Test func aFolderNotMadeYetHasNoSnapshots() throws {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    #expect(try SnapshotStore(directory: dir).files().isEmpty)
+  }
+
+  @Test func aRestoreRebuildsOnlyRulesItCanSave() {
+    let due = ["year": 2026, "month": 12, "day": 8]
+    func rules(_ texts: [String], due: [String: Int]?) -> [RecurrenceRule]? {
+      ReminderSnapshot.Reminder(
+        identifier: "R1", title: "Water plants", dueDateComponents: due, recurrenceRules: texts
+      ).restorableRules
+    }
+    #expect(rules([], due: nil) == [])
+    #expect(rules(["FREQ=WEEKLY"], due: due) == [RecurrenceRule(frequency: .weekly)])
+    // EventKit refuses a repeating reminder without a due date, and a rule it cannot build.
+    #expect(rules(["FREQ=WEEKLY"], due: nil) == nil)
+    #expect(rules(["FREQ=HOURLY"], due: due) == nil)
+  }
+
   @Test func writesReadsBackIdenticallyAndKeepsTheNewestTen() throws {
     let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: dir) }
@@ -202,8 +221,13 @@ private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
     for hour in 1...11 {
       try store.write(ReminderSnapshot(takenAt: at(1, hour), reason: "bulk", lists: []))
     }
+    // Other files in the folder are not snapshots.
+    for name in ["notes.json", "reminders-draft.txt", ".DS_Store"] {
+      try Data().write(to: dir.appendingPathComponent(name))
+    }
     let files = try store.files()
     #expect(files.count == 10)
+    #expect(files.allSatisfy { $0.lastPathComponent.hasPrefix("reminders-") })
     #expect(try store.read(files[0]).takenAt == at(1, 11))
     #expect(try store.read(files[9]).takenAt == at(1, 2))
   }

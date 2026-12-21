@@ -29,6 +29,12 @@ import Testing
     late.time = tomorrow.addingTimeInterval(-1)
     try store.save(late, at: start)
     try service.complete(late.id, now: tomorrow)
+    // A cue done on its day is not an appointment kept.
+    var cue = TaskRecord(inbox: "Call back", at: start)
+    cue.timedKind = .cue
+    cue.time = start.addingTimeInterval(7200)
+    try store.save(cue, at: start)
+    try service.complete(cue.id, now: start.addingTimeInterval(7300))
 
     let away = CalendarEvent(
       key: OccurrenceKey(externalIdentifier: "leave", occurrenceDate: start),

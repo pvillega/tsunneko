@@ -98,6 +98,11 @@ import Testing
     try earlyService.complete(earlyID, now: date("2026-12-08T09:00:00Z"))
     try tick(early, now: date("2026-12-08T13:00:00Z"))
     #expect(try rows(early, .deadlineMissed) == 0)
+
+    // Done at the deadline itself: still in time.
+    let (onTime, onTimeService, onTimeID) = try seeded(deadline: deadline)
+    try onTimeService.complete(onTimeID, now: deadline)
+    #expect(try rows(onTime, .deadlineMissed) == 0)
   }
 
   func tick(_ store: Store, now: Date, rituals: [Ritual] = []) throws {
@@ -138,6 +143,32 @@ import Testing
     // 10 and 11 December expire at the new time.
     try tick(store, now: date("2026-12-11T15:00:00Z"), rituals: [ten])
     #expect(try expiries(store) == 41)
+  }
+
+  @Test func expiriesCountFromTheFirstTrackedTriggerAndNeverReachBackPastTheLastTick() throws {
+    let daily = Ritual(kind: .dailyPlanning, weekdays: Set(1...7), minute: 9 * 60, expiryHours: 4)
+    // Tracking started at a trigger; the tick lands exactly as the next one expires.
+    let store = try ritualStore()
+    try store.writer.write {
+      try $0.execute(
+        sql: "UPDATE statMeta SET value = ? WHERE key = 'newEventsSince'",
+        arguments: [date("2026-12-07T09:00:00Z")])
+    }
+    try tick(store, now: date("2026-12-08T13:00:00Z"), rituals: [daily])
+    #expect(try expiries(store) == 2)
+
+    // Monday only, then every day: Tuesday expired before the change was seen, so it stays settled.
+    let widened = try ritualStore()
+    try widened.writer.write {
+      try $0.execute(
+        sql: "UPDATE statMeta SET value = ? WHERE key = 'newEventsSince'",
+        arguments: [date("2026-12-07T00:00:00Z")])
+    }
+    let monday = Ritual(kind: .dailyPlanning, weekdays: [2], minute: 9 * 60, expiryHours: 4)
+    try tick(widened, now: date("2026-12-08T13:00:00Z"), rituals: [monday])
+    #expect(try expiries(widened) == 1)
+    try tick(widened, now: date("2026-12-08T14:00:00Z"), rituals: [daily])
+    #expect(try expiries(widened) == 1)
   }
 
   @Test func aDuplicateExpiryLoggedBeforeTheFixDoesNotCount() throws {

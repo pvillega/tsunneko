@@ -67,6 +67,11 @@ extension StatsStoreTests {
       try store.record(
         HistoryRecord(taskId: nil, projectId: project.id, kind: kind, at: at, utcOffset: 0))
     }
+    // An earlier event outside any project doesn't hide the episode that follows.
+    try store.record(
+      HistoryRecord(
+        taskId: nil, projectId: nil, kind: .captured, at: sunday.addingTimeInterval(-60),
+        utcOffset: 0))
     try log(.projectStarving, sunday)
     let initial = try store.statsReport(
       .week, config: config(), now: sunday.addingTimeInterval(600))
@@ -100,5 +105,31 @@ extension StatsStoreTests {
       csv.contains(
         "day,2026-12-06,2026-12-06,projects.neglectedMinutes,project,\(project.id),Alpha,60,minutes,"
       ))
+  }
+
+  @Test func aRangeSeesAnEpisodeThatStartedBeforeItButNotOtherEarlierEvents() throws {
+    let store = try tracking()
+    let project = Project(name: "Alpha", areaID: work.id, share: 0.5)
+    let start = date("2026-12-01T09:00:00Z")
+    try store.save(ProjectRecord(project, at: start), at: start)
+    try store.record(
+      HistoryRecord(
+        taskId: nil, projectId: project.id, kind: .projectStarving, at: start, utcOffset: 0))
+    // Inside the day and a half read either side of the range, but outside the range.
+    for (kind, at) in [
+      (HistoryRecord.Kind.done, "2026-12-09T23:00:00Z"),
+      (.projectRecovered, "2026-12-13T10:00:00Z"),
+    ] {
+      try store.record(
+        HistoryRecord(taskId: task, projectId: project.id, kind: kind, at: date(at), utcOffset: 0))
+    }
+    let range = LocalDay(iso: "2026-12-10")!...LocalDay(iso: "2026-12-12")!
+    let values = try store.statValues(range: range, config: config())
+    func value(_ metric: String) -> Double? {
+      values.first { $0.metric == metric && $0.group == .all }?.value
+    }
+    #expect(value("projects.neglectedMinutes") == 4320)
+    #expect(value("projects.recovered") == 0)
+    #expect(value("tasks.done") == 0)
   }
 }

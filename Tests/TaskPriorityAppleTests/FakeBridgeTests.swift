@@ -227,6 +227,8 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     try await sync.syncNow(now: now)
     let skipped = try #require(try store.task(reminderID: "rem-recycling"))
     #expect(skipped.status == .next && skipped.deferUntil == at(2026, 12, 28))
+    // The skipped occurrence's completed copy is not work done.
+    #expect(try done().count == 2)
 
     // Stopped: the reminder is completed without its repeat rule, kept, and stays dropped.
     try service.stopRoutine(routine.id, now: now)

@@ -31,6 +31,8 @@ import Testing
   let config = handler.statsConfig()
   let report = try store.statsReport(.week, config: config, now: now)
   #expect(report.goalCheckIns.count == 2)
+  // Check-ins have their own strips; without task metrics no goal gets a task group.
+  #expect(report.groups.isEmpty)
   let strip = try #require(report.goalCheckIns.first { $0.id == goal.id })
   #expect(strip.marks.map(\.rating) == [.slow, .stuck, .slow, .onTrack])
   let last = try store.statsReport(.week, offset: -1, config: config, now: now)

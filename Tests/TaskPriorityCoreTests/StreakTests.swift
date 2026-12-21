@@ -114,5 +114,13 @@ import Testing
     let streak = run(.weeklyReview, kept: [-1, 0, 16], paused: Array(7...13), today: 14)
     #expect(streak.marks.map(\.mark) == [.kept, .paused, .pending])
     #expect(streak.current == 1)
+    // A week off that is still under way may yet get its review.
+    let underWay = run(.weeklyReview, kept: [0], paused: Array(7...9), today: 9)
+    #expect(underWay.marks.map(\.mark) == [.kept, .pending])
+  }
+
+  @Test func theFirstDayCountsOnItsOwnDay() {
+    let first = run(kept: [0], today: 0)
+    #expect(first.current == 1 && first.dataStart == monday)
   }
 }

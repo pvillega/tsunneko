@@ -14,6 +14,8 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
   }
   var items: [String: Item] = [:]
   var lists: [String: String] = [:]
+  /// Calls to `updateReminder`; each one saves the reminder in the real writer.
+  var updates = 0
   private var next = 0
 
   func createReminder(title: String, notes: String, listID: String) throws -> String {
@@ -22,6 +24,7 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     return "R\(next)"
   }
   func updateReminder(id: String, title: String?, notes: String?, listID: String?) throws {
+    updates += 1
     if let title { items[id]!.title = title }
     if let notes { items[id]!.notes = notes }
     if let listID { items[id]!.listID = listID }
@@ -61,6 +64,9 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     #expect(items.allSatisfy { $0.status == .inbox && $0.reminderID == nil })
     #expect(items[0].projectId == alpha.id)
     #expect(reminders.items.isEmpty)
+    let captured = try service.store.history(since: now).filter { $0.kind == .captured }
+    #expect(captured.map(\.taskId) == items.map(\.id))
+    #expect(captured.first?.projectId == alpha.id)
   }
 
   @Test func clarifyCreatesTheReminderInTheProjectListOnce() throws {
@@ -91,6 +97,42 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     #expect(reminders.lists[reminder.listID] == "Waiting For · Tsunneko")
     #expect(reminder.notes == "Project: Alpha")
     #expect(clarified.waitingFor == "Bob")
+  }
+
+  @Test func aReminderInTheOwnersListIsNotWrittenWhenOnlyTheStatusChanges() throws {
+    var record = TaskRecord(inbox: "Imported", at: now)
+    record.status = .next
+    record.areaId = work.id
+    record.reminderID = try reminders.createReminder(title: "Imported", notes: "", listID: "Mine")
+    record.listID = "Mine"
+    try service.store.save(record, at: now)
+    for status in [TaskItem.Status.waiting, .someday, .next] {
+      try service.setStatus(record.id, status, now: now)
+    }
+    #expect(reminders.updates == 0)
+    #expect(reminders.items[record.reminderID!]?.listID == "Mine")
+  }
+
+  @Test func eachKindAndOwnerGetsItsOwnList() throws {
+    let beta = Project(name: "Beta", areaID: work.id, share: 0.5)
+    try service.store.save(ProjectRecord(beta, at: now), at: now)
+    let answers = [
+      Clarification(title: "Ask Bob", outcome: .waiting(who: "Bob", followUp: nil)),
+      Clarification(title: "Learn piano", outcome: .someday),
+      Clarification(title: "Spec", outcome: .next, projectID: alpha.id),
+      Clarification(title: "Launch", outcome: .next, projectID: beta.id),
+      Clarification(title: "Expenses", outcome: .next, areaID: work.id),
+    ]
+    var lists: [String] = []
+    for answer in answers {
+      let item = try service.capture(answer.title, calendar: calendar, now: now)[0]
+      lists.append(try service.clarify(item.id, answer, now: now).listID!)
+    }
+    #expect(
+      lists.map { reminders.lists[$0] } == [
+        "Waiting For · Tsunneko", "Someday / Maybe · Tsunneko", "Alpha · Tsunneko",
+        "Beta · Tsunneko", "Work · Tsunneko",
+      ])
   }
 
   @Test func nextActionWithoutAreaIsRefused() throws {
@@ -135,6 +177,27 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     #expect(actions.map(\.kind) == [drop ? .dropped : .done])
     #expect(actions.map(\.actionSource) == [.now])
     #expect(try store.task(id: task.id)?.status == (drop ? .dropped : .done))
+  }
+
+  @Test func closingAClosedTaskAgainLogsNothingAndReopeningUncompletesIt() throws {
+    for status in [TaskItem.Status.done, .dropped] {
+      let item = try service.capture("Close me", calendar: calendar, now: now)[0]
+      _ = try service.clarify(
+        item.id, Clarification(title: "Close me", outcome: .next, areaID: work.id), now: now)
+      try service.setStatus(item.id, status, now: now)
+      let logged = try service.store.history(since: now).filter { $0.taskId == item.id }.count
+      try service.setStatus(item.id, status, now: now.addingTimeInterval(60))
+      #expect(try service.store.history(since: now).filter { $0.taskId == item.id }.count == logged)
+      // Moving between Done and Drop is not a reopen.
+      let other: TaskItem.Status = status == .done ? .dropped : .done
+      try service.setStatus(item.id, other, now: now.addingTimeInterval(90))
+      #expect(
+        try service.store.history(since: now).last { $0.taskId == item.id }?.kind
+          == (other == .dropped ? .dropped : .statusChanged))
+      // Reopening un-completes the reminder.
+      let reopened = try service.setStatus(item.id, .next, now: now.addingTimeInterval(120))
+      #expect(reminders.items[reopened.reminderID!]?.completed == false)
+    }
   }
 
   @Test func completeAndSnoozeFeedHistoryAndTheEngine() throws {
@@ -210,6 +273,7 @@ extension TaskServiceTests {
     let kept = try service.merge(newer.id, into: older.id, now: now)
     #expect(kept.notes == "Merged: Ring dentist to book")
     #expect(reminders.items[kept.reminderID!]!.notes == "Merged: Ring dentist to book")
+    #expect(try service.store.task(id: older.id)?.notes == "Merged: Ring dentist to book")
     // The inbox-only duplicate is hidden but still in the database.
     #expect(try service.store.tasks(statuses: [.inbox]).isEmpty)
     #expect(try service.store.task(id: newer.id)?.deletedAt == now)
@@ -221,5 +285,18 @@ extension TaskServiceTests {
     _ = try service.merge(third.id, into: older.id, now: now)
     let dropped = try #require(try service.store.task(id: third.id))
     #expect(dropped.status == .dropped && reminders.items[dropped.reminderID!]!.completed)
+    // The kept task's flag clears only when it named the task merged into it.
+    let fourth = try service.capture("Dentist again", calendar: calendar, now: now)[0]
+    let fifth = try service.capture("Dentist once more", calendar: calendar, now: now)[0]
+    try service.flagDuplicate(older.id, of: fourth.id, now: now)
+    _ = try service.merge(fifth.id, into: older.id, now: now)
+    #expect(try service.store.task(id: older.id)?.possibleDuplicateOf == fourth.id)
+    _ = try service.merge(fourth.id, into: older.id, now: now)
+    #expect(try service.store.task(id: older.id)?.possibleDuplicateOf == nil)
+    // The merge logs one drop for it, saying where it went.
+    let drops = try service.store.history(since: now).filter {
+      $0.taskId == third.id && $0.kind == .dropped
+    }
+    #expect(drops.map(\.detail) == ["merged into \(older.id)"])
   }
 }

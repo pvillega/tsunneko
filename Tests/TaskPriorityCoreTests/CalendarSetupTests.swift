@@ -9,6 +9,9 @@ import Testing
       ("Summer vacation", .timeOff),
       ("Día festivo local", .timeOff),
       ("Out of office", .timeOff),
+      ("Team time off", .timeOff),
+      ("Day off", .timeOff),
+      ("Two days off", .timeOff),
       ("Ana & Luis's Anniversary", .anniversary),
       ("Cumpleaños de Ana", .birthday),
       ("Mum's b-day", .birthday),
@@ -22,6 +25,43 @@ import Testing
     for (name, expected) in cases {
       #expect(EventClassification.suggested(name: name) == expected, "\(name)")
     }
+  }
+
+  @Test func seriesListAllDayFirstByTitleAndShowTheNextOccurrence() {
+    func timed(_ title: String, day: Int, hour: Int) -> CalendarEvent {
+      CalendarEvent(
+        key: OccurrenceKey(externalIdentifier: title, occurrenceDate: Week.at(day, hour)),
+        title: title, calendarID: "work", start: Week.at(day, hour),
+        end: Week.at(day, hour + 1), isRecurring: true)
+    }
+    let holiday = CalendarEvent(
+      key: OccurrenceKey(externalIdentifier: "Vacation", occurrenceDate: Week.at(4, 0)),
+      title: "Vacation", calendarID: "work", start: Week.at(4, 0), end: Week.at(5, 0),
+      isAllDay: true)
+    let events = [
+      timed("Standup", day: 0, hour: 9), timed("Standup", day: 1, hour: 9),
+      timed("Standup", day: 2, hour: 9), timed("Retro", day: 3, hour: 15), holiday,
+    ]
+    // Tuesday's standup ends exactly now, so it is over and Wednesday's is next.
+    let series = CalendarSeries.group(events, now: Week.at(1, 10), calendar: Week.calendar)
+    #expect(series.map(\.title) == ["Vacation", "Retro", "Standup"])
+    #expect(series.last?.next == Week.at(2, 9))
+    #expect(series.last?.occurrences == 3)
+  }
+
+  @Test func onlyAllDaySeriesAreSameDayCandidates() {
+    let day = Week.at(2, 0)
+    func series(_ id: String, _ calendarID: String, allDay: Bool) -> CalendarSeries {
+      CalendarSeries(
+        id: id, title: id, calendarID: calendarID, isAllDay: allDay, occurrences: 1, next: day,
+        days: [day])
+    }
+    let holiday = series("Holiday", "work", allDay: true)
+    let festivo = series("Festivo", "spain", allDay: true)
+    let standup = series("Standup", "spain", allDay: false)
+    let all = [holiday, festivo, standup]
+    #expect(holiday.sameDayCandidates(in: all).map(\.id) == ["Festivo"])
+    #expect(standup.sameDayCandidates(in: all).isEmpty)
   }
 
   @Test func sameDayCandidatesAreAllDaySeriesInOtherCalendarsSharingADay() {
