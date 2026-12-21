@@ -265,6 +265,63 @@ import Testing
     #expect(byArea?.groupID == work.id)
   }
 
+  @Test func manualRebuildRestoresMissingPeriodsWithoutNewEvents() throws {
+    let store = try seeded()
+    let config = config()
+    let now = date("2026-12-09T10:00:00Z")
+    let day = LocalDay(iso: "2026-12-03")!
+    try store.record(
+      HistoryRecord(
+        taskId: task, projectId: nil, kind: .done, at: date("2026-12-03T18:00:00Z"), utcOffset: 0))
+    try store.writer.write { db in
+      try Store.sample(db, day: day, metric: StatMetric.commitmentsSample, 2, at: now)
+      try Store.sample(db, day: day, metric: StatMetric.commitmentMinutesSample, 45, at: now)
+    }
+    func sources() throws -> [Row] {
+      try store.writer.read { db in
+        try Row.fetchAll(db, sql: "SELECT * FROM history ORDER BY id")
+          + Row.fetchAll(db, sql: "SELECT * FROM statSample ORDER BY day, metric")
+      }
+    }
+    let original = try sources()
+    try store.refreshStats(config, now: now)
+    try store.writer.write { try $0.execute(sql: "DELETE FROM statBucket") }
+    try store.refreshStats(config, now: now)
+    #expect(try store.statValues(config.calendar.period(.day, containing: day)).isEmpty)
+
+    try store.refreshStats(config, now: now, forceRebuild: true)
+    #expect(try sources() == original)
+    for kind in StatPeriodKind.allCases {
+      #expect(try done(store, config.calendar.period(kind, containing: day)) == 1)
+    }
+  }
+
+  @Test func failedManualRebuildKeepsCachedTotalsAndPendingChanges() throws {
+    let store = try seeded()
+    let config = config()
+    let now = date("2026-12-09T10:00:00Z")
+    let day = config.calendar.period(.day, containing: LocalDay(iso: "2026-12-03")!)
+    try store.record(
+      HistoryRecord(
+        taskId: task, projectId: nil, kind: .done, at: date("2026-12-03T18:00:00Z"), utcOffset: 0))
+    try store.refreshStats(config, now: now)
+    try store.record(HistoryRecord(taskId: task, projectId: nil, kind: .reopened, at: now))
+    try store.writer.write {
+      try $0.execute(
+        sql: """
+          CREATE TEMP TRIGGER failRebuild BEFORE INSERT ON statBucket
+          BEGIN SELECT RAISE(ABORT, 'write failed'); END
+          """)
+    }
+    #expect(throws: DatabaseError.self) {
+      try store.refreshStats(config, now: now, forceRebuild: true)
+    }
+    #expect(try done(store, day) == 1)
+    try store.writer.write { try $0.execute(sql: "DROP TRIGGER failRebuild") }
+    try store.refreshStats(config, now: now)
+    #expect(try done(store, day) == 0)
+  }
+
   @Test func changingTheAnnualReviewDateRebuildsYears() throws {
     let store = try seeded()
     try store.record(

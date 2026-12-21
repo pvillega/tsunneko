@@ -179,7 +179,8 @@ extension Store {
   /// the Annual Review date or where a source's data starts changed (a late, backdated event can
   /// move it earlier); otherwise recomputes the periods around changed rows and adds the days up
   /// to today. Periods are computed through today only, never into the future.
-  public func refreshStats(_ config: StatsConfig, now: Date) throws {
+  /// Set `forceRebuild` to replace every cached period even when nothing has changed.
+  public func refreshStats(_ config: StatsConfig, now: Date, forceRebuild: Bool = false) throws {
     try writer.write { db in
       let today = config.day(now)
       let starts = try Self.dataStart(db, config)
@@ -189,7 +190,7 @@ extension Store {
       // come yet here, so it is rebuilt too.
       let built = try Self.meta(db, "builtThrough").flatMap(LocalDay.init(iso:))
       let rebuild =
-        try Self.meta(db, "fingerprint") != config.fingerprint
+        try forceRebuild || Self.meta(db, "fingerprint") != config.fingerprint
         || Self.meta(db, "dataStarts") != startsKey || built.map { $0 > today } ?? false
       var days = Set<LocalDay>()
       if rebuild {
@@ -279,7 +280,9 @@ extension Store {
           ($0.metric, $0.partial ? nil : $0.value)
         }),
       starts: starts,
-      goalCheckIns: try writer.read { try Self.goalCheckInStrips($0, config, range: windows.current) })
+      goalCheckIns: try writer.read {
+        try Self.goalCheckInStrips($0, config, range: windows.current)
+      })
     let names = try writer.read(Self.groupNames)
     for kind in StatGroupKind.allCases where kind != .all {
       var metrics = ["tasks.done", "tasks.dropped"]
@@ -404,7 +407,9 @@ extension Store {
         }
       }
       entries.sort { $0.key < $1.key }
-      var lines = ["period,start,end,metric,group,group_id,group_name,value,unit,partial,data_start"]
+      var lines = [
+        "period,start,end,metric,group,group_id,group_name,value,unit,partial,data_start"
+      ]
       for entry in entries {
         lines.append(entry.fields.map(Self.csvField).joined(separator: ","))
       }
@@ -521,7 +526,7 @@ extension Store {
     if let first = firsts.min() {
       result[.log] = first
       if let start = try Date.fetchOne(db, sql: "SELECT MIN(at) FROM taskStage") {
-        result[.taskStages] = config.day(start)
+        result[.taskStages] = max(config.day(start), first)
       }
       if let since = try Date.fetchOne(
         db, sql: "SELECT value FROM statMeta WHERE key = 'newEventsSince'")

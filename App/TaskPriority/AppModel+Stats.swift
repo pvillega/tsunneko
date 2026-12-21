@@ -148,6 +148,14 @@ extension AppModel {
     return calendarDaysOff.days(since: start.start(in: calendar), context: context)
   }
 
+  func rebuildStats() async throws {
+    let now = AppClock.now
+    try await Task.detached { [store, statsConfig] in
+      try store.refreshStats(statsConfig, now: now, forceRebuild: true)
+    }.value
+    revision += 1
+  }
+
   /// Settings › Data: saves every stats period as CSV where the owner chooses.
   func exportStatsCSV() {
     let panel = NSSavePanel()

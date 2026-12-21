@@ -501,7 +501,7 @@ extension HelpTopic {
         "**Guide**: which guide speaks, grouped by theme, or **Off**, with the chosen guide's picture and how it talks; **How much it talks** (Quiet, Normal or Chatty; Normal unless you change it), and when the inbox counts as too full (10 items, or an oldest item older than 3 days, unless you change them).",
         "**Limits**: how many goals per area (This year and Next two years only), active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
         "**Snapshots**: reminder snapshots and **Restore missing…**. See *Reminders and Calendar*.",
-        "**Data**: why your tasks are reminders, where the data lives, **Export Stats as CSV…**, and the fake data tools in development builds.",
+        "**Data**: why your tasks are reminders, where the data lives, **Export Stats as CSV…**, **Rebuild stats** and the fake data tools in development builds.",
       ]),
       .text(
         "Not editable in the app yet: project availability windows and the number of tasks per project in Today (3)."
@@ -545,7 +545,10 @@ extension HelpTopic {
       .text(
         "The database stays in `~/Library/Application Support/TaskPriority/` until you delete that folder."
       ),
-      .heading("Exporting stats"),
+      .heading("Rebuilding and exporting stats"),
+      .text(
+        "If the numbers look wrong, choose Settings › Data › **Rebuild stats**. Tsunneko recalculates every period from your saved history and samples without changing either. It does this automatically when the first day of the week or your Annual Review date changes."
+      ),
       .text(
         "Settings › Data › **Export Stats as CSV…** saves every day, week, month and Annual Review year as a CSV file, one row per number, for Numbers, Excel or a script. It holds totals only, never task titles. The columns are period, start, end, metric, group (all, area, project or goal), group id, group name, value, unit, partial and `data_start`. An empty value means no data for that period. Partial is true if the period is still under way or tracking began partway through it. `data_start` gives the first day of tracking for that measure (YYYY-MM-DD), or stays blank if tracking hasn't started. Later versions only add columns at the end and never rename a metric, so older files and scripts keep working."
       ),

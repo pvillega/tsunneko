@@ -20,7 +20,8 @@ import Testing
     // Madrid switches at 01:00 UTC. In October both instants read 02:30 locally.
     let before = ISO8601DateFormatter().date(from: "\(sunday.iso)T00:30:00Z")!
     let after = before.addingTimeInterval(3600)
-    for at in [start.addingTimeInterval(-1), start, before, after, end.addingTimeInterval(-1), end] {
+    for at in [start.addingTimeInterval(-1), start, before, after, end.addingTimeInterval(-1), end]
+    {
       var event = HistoryRecord(taskId: nil, projectId: nil, kind: .done, at: at)
       // Legacy events use the configured zone's offset at each instant.
       event.utcOffset = nil

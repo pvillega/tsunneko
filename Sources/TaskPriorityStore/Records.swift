@@ -327,7 +327,8 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
     estimateLikely = task.estimateLikely
     if let min = task.estimateMin, let max = task.estimateMax { estimateWidth = max - min }
     self.feedback = feedback
-    appointmentOnDay = task.timedKind == .appointment
+    appointmentOnDay =
+      task.timedKind == .appointment
       && task.time.map { Calendar.current.isDate($0, inSameDayAs: at) } == true
   }
 

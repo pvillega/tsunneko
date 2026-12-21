@@ -51,6 +51,8 @@ struct DataSettings: View {
   @State private var message: String?
   @State private var confirmCopy = false
   @State private var copying = false
+  @State private var rebuilding = false
+  @State private var rebuildStatus: LocalizedStringKey?
 
   var body: some View {
     Form {
@@ -99,14 +101,32 @@ struct DataSettings: View {
       }
       Section("Stats") {
         Text(
-          "Every day, week, month and Annual Review year in the Stats tab, one row per number. It holds totals only, never task titles."
+          "The CSV includes every day, week, month and Annual Review year, one row per number. It holds totals only, never task titles."
         )
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(.secondary)
         HStack {
           Button("Export Stats as CSV…") { model.exportStatsCSV() }
+          Button("Rebuild stats") {
+            rebuilding = true
+            rebuildStatus = "Rebuilding…"
+            Task {
+              do {
+                try await model.rebuildStats()
+                rebuildStatus = "Stats rebuilt."
+              } catch {
+                rebuildStatus = "Couldn’t rebuild stats. Your history is safe."
+              }
+              rebuilding = false
+            }
+          }
+          .help("Recalculate all stats without changing your history.")
+          if let rebuildStatus {
+            Text(rebuildStatus).font(.callout).foregroundStyle(.secondary)
+          }
           Spacer()
         }
+        .disabled(rebuilding)
       }
       if let message {
         Text(message).font(.callout)
