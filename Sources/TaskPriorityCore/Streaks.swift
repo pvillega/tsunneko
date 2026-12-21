@@ -33,9 +33,18 @@ public struct Streak: Sendable {
   /// after it. The week under way counts only from today, so an earlier day in it, such as the
   /// last day of a month, gets the same answer before and after the week ends.
   public func standing(through day: LocalDay) -> (current: Int, best: Int)? {
+    last(through: day).map { runs[$0] }
+  }
+
+  /// The marks that count by the end of `day`, by the same rule as `standing(through:)`.
+  public func marks(through day: LocalDay) -> ArraySlice<(period: StatPeriod, mark: Mark)> {
+    marks[..<(last(through: day).map { $0 + 1 } ?? 0)]
+  }
+
+  private func last(through day: LocalDay) -> Int? {
     marks.indices.last {
       marks[$0].period.end <= day || ($0 == marks.count - 1 && day >= today)
-    }.map { runs[$0] }
+    }
   }
 }
 

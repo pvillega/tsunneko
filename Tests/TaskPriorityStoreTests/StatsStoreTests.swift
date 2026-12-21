@@ -585,9 +585,24 @@ import Testing
   @Test func aMissShowsInAFirstWeekWithNothingToCompare() {
     let first = report(["deadlines.missed": 1, "tasks.done": 3], [:])
     #expect(first.highlights == [.done, .deadlinesMissed])
-    // Missed the week before as well: not new, no card.
+    // Missed the week before as well: a missed deadline still keeps its card.
     let again = report(["deadlines.missed": 1], ["deadlines.missed": 2])
-    #expect(again.highlights.isEmpty)
+    #expect(again.highlights == [.deadlinesMissed])
+  }
+
+  @Test func aMissedDeadlineKeepsTheLastOfThreeCards() {
+    let full = report(
+      [
+        "tasks.done": 12, "goals.achieved": 1, "deadlines.missed": 1, "appointments.missed": 1,
+        "plan.kept": 9, "plan.planned": 10,
+      ],
+      ["deadlines.missed": 3, "appointments.missed": 0, "plan.kept": 5, "plan.planned": 10])
+    #expect(full.highlights == [.done, .goalsAchieved, .deadlinesMissed])
+    // A missed appointment after one the week before is not new, so the change takes the slot.
+    let appointments = report(
+      ["tasks.done": 12, "appointments.missed": 1, "plan.kept": 9, "plan.planned": 10],
+      ["appointments.missed": 1, "plan.kept": 5, "plan.planned": 10])
+    #expect(appointments.highlights == [.done, .planKept])
   }
 
   @Test func delayedNeedsEveryPart() {

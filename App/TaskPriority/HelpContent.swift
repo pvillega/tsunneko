@@ -297,13 +297,13 @@ extension HelpTopic {
       ),
       .heading("Highlights"),
       .bullets([
-        "Up to three cards, what you finished first: **Done**, then **Goals achieved** (or **Neglected projects** you returned to), then a change of 10 points or more in **Daily plan** or **Now picks** when both periods had at least 10 tasks, and **Missed deadlines** or **Missed appointments** at the bottom, when the period before had none or has no data.",
+        "Up to three cards, what you finished first: **Done**, then **Goals achieved** (or **Neglected projects** you returned to), then a change of 10 points or more in **Daily plan** or **Now picks** when both periods had at least 10 tasks, and a miss at the bottom: **Missed deadlines** whenever you missed one, even if you also missed one the period before; otherwise **Missed appointments**, when the period before had none or has no data.",
         "While a period is under way, today included, it is compared with the same point in the period before: this week so far against last week up to the same day, this year so far against the same date last year. A finished period is compared with the whole period before.",
         "When the period before has no data, the page says so instead of comparing.",
       ]),
       .heading("Streaks"),
       .bullets([
-        "Below Highlights, **Streaks as of today** shows four habits, always as they stand today whichever period you are looking at: **Daily planning**, **Shutdown**, **A task done** (at least one task done that day) and **Weekly Review**. **This run** counts the days (weeks for the Weekly Review) kept in a row so far; **Best run** is the longest so far. The dots show the last two weeks, or eight weeks for the Weekly Review.",
+        "Below Highlights, **Streaks** shows four habits as they stood at the end of the period you are looking at, or today while it is under way (**Streaks as of today**): **Daily planning**, **Shutdown**, **A task done** (at least one task done that day) and **Weekly Review**. **This run** counts the days (weeks for the Weekly Review) kept in a row by then; **Best run** is the longest by then. The dots show the two weeks up to then, or eight weeks for the Weekly Review. These are the same numbers the CSV export and the MCP **stats** tool give for that period.",
         "Days that are not work days (Settings › General), holidays and calendar time off pause a streak: they neither add to it nor break it. A Weekly Review counts on any day of its week, and a whole week off needs none.",
         "Each week has one **safety net** for the daily habits, and each month one for the Weekly Review (the month the week ends in): the first miss is covered and the run goes on. A later miss ends the run, but keeping the habit three days in a row (two weeks for the Weekly Review) afterwards **heals** it and joins the runs back together. Another miss before then ends that chance, even when a safety net covers it.",
         "Only kept days add to a run; covered, healed and paused days only connect it.",

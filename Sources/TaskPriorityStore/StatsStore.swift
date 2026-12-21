@@ -85,8 +85,9 @@ public struct StatsReport: Sendable {
 
   /// What Highlights shows, most important first, at most three: done; goals achieved, or else
   /// neglected projects revisited; a change of 10 points or more in plan kept or Now picks when
-  /// both windows have at least 10 tasks; and a miss when the previous window had none or, as
-  /// the agreed layout does, when there is nothing to compare with.
+  /// both windows have at least 10 tasks; and a miss. Missed deadlines always keep the last
+  /// card; missed appointments get it only when the previous window had none or there is
+  /// nothing to compare with.
   public var highlights: [StatHighlight] {
     var cards: [StatHighlight] = []
     if (value("tasks.done") ?? 0) > 0 { cards.append(.done) }
@@ -98,9 +99,9 @@ public struct StatsReport: Sendable {
     let miss: StatHighlight? = [
       (StatHighlight.deadlinesMissed, "deadlines.missed"),
       (.appointmentsMissed, "appointments.missed"),
-    ].first { _, id in
+    ].first { card, id in
       guard (value(id) ?? 0) > 0 else { return false }
-      return previousValue(id).map { $0 == 0 } ?? true
+      return card == .deadlinesMissed || (previousValue(id).map { $0 == 0 } ?? true)
     }?.0
     if cards.count < (miss == nil ? 3 : 2) {
       let changes: [(StatHighlight, Double)] = [

@@ -37,16 +37,26 @@ struct StatsPane: View {
           Text("No milestones or large changes so far.").helperText().padding(.horizontal, 4)
         }
         ForEach(cards) { HighlightCard(card: $0, report: report, kind: kind) }
-        let streaks = model.streaks(at: model.clock).filter { !$0.marks.isEmpty }
+        // As the CSV and MCP report them: at the end of the period, or today while it runs.
+        let through = report.current.upperBound
+        let streaks = model.streaks(at: model.clock).filter { $0.standing(through: through) != nil }
         if !streaks.isEmpty {
-          GroupHeader(title: "Streaks as of today", systemImage: "flame").padding(.top, 8)
+          GroupHeader(
+            title: report.finished
+              ? String(
+                localized:
+                  "Streaks as of \(through.start(in: .current).formatted(date: .abbreviated, time: .omitted))"
+              )
+              : String(localized: "Streaks as of today"),
+            systemImage: "flame"
+          ).padding(.top, 8)
           if let start = streaks.first?.dataStart {
             Text(
               "Data since \(start.start(in: .current).formatted(date: .abbreviated, time: .omitted))"
             )
             .helperText().padding(.horizontal, 4)
           }
-          StreaksTable(streaks: streaks)
+          StreaksTable(streaks: streaks, through: through)
         }
         if !report.goalCheckIns.isEmpty {
           GoalCheckInStrips(strips: report.goalCheckIns)
@@ -493,10 +503,12 @@ struct StatsTable: View {
   }
 }
 
-/// Each habit's run so far and its best run, with the last two weeks (or eight weeks for the
-/// Weekly Review) as dots. A missed day ends a run but is never called a lost streak.
+/// Each habit's run and best run at the end of `through`, with the two weeks (or eight weeks for
+/// the Weekly Review) up to then as dots. A missed day ends a run but is never called a lost
+/// streak.
 struct StreaksTable: View {
   let streaks: [Streak]
+  let through: LocalDay
 
   var body: some View {
     Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 0) {
@@ -508,16 +520,18 @@ struct StreaksTable: View {
       }
       .font(.caption).foregroundStyle(.secondaryText).padding(.vertical, 8)
       ForEach(streaks, id: \.kind) { streak in
+        let standing = streak.standing(through: through) ?? (0, 0)
         Divider().gridCellUnsizedAxes(.horizontal)
         GridRow {
           Text(title(streak.kind))
           HStack(spacing: 3) {
-            ForEach(Array(streak.marks.suffix(streak.kind == .weeklyReview ? 8 : 14).enumerated()), id: \.offset) {
+            let recent = streak.marks(through: through).suffix(streak.kind == .weeklyReview ? 8 : 14)
+            ForEach(Array(recent.enumerated()), id: \.offset) {
               dot($0.element.mark)
             }
           }
-          Text(count(streak.current, streak.kind)).monospacedDigit()
-          Text(count(streak.best, streak.kind)).monospacedDigit().foregroundStyle(.secondaryText)
+          Text(count(standing.current, streak.kind)).monospacedDigit()
+          Text(count(standing.best, streak.kind)).monospacedDigit().foregroundStyle(.secondaryText)
         }
         .padding(.vertical, 8)
       }

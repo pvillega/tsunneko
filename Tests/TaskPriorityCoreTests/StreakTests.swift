@@ -76,6 +76,18 @@ import Testing
     #expect(newYear.standing(through: monday.adding(days: 25))! == (4, 4))
   }
 
+  @Test func marksThroughAPastDayStopWhereItsStandingDoes() {
+    let streak = run(kept: [0, 1, 2, 5, 6, 7], today: 7)
+    #expect(streak.marks(through: monday.adding(days: -1)).isEmpty)
+    let thursday = streak.marks(through: monday.adding(days: 3))
+    #expect(thursday.map(\.mark) == [.kept, .kept, .kept, .safetyNet])
+    #expect(streak.marks(through: monday.adding(days: 30)).count == 8)
+    // A review week counts once it has ended, or from today while it is under way.
+    let review = run(.weeklyReview, kept: [0, 10], today: 10)
+    #expect(review.marks(through: monday.adding(days: 9)).map(\.mark) == [.kept])
+    #expect(review.marks(through: monday.adding(days: 10)).map(\.mark) == [.kept, .kept])
+  }
+
   @Test func daysOffNeitherCountNorBankUnusedNets() {
     let streak = run(.shutdown, kept: [0, 5], paused: Array(1...8), today: 11)
     #expect(streak.marks[1...8].allSatisfy { $0.mark == .paused })
