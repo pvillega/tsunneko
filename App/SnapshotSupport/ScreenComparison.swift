@@ -1,7 +1,6 @@
 import AppKit
 
-/// How screen snapshots are compared with their baselines in `__Snapshots__`, in both the
-/// in-process window snapshots and the panel screenshots.
+/// How the window snapshots are compared with their baselines in `__Snapshots__`.
 ///
 /// The limit is a number of pixels, not a share of the image, so it means the same on a small
 /// card and on a full window: a missing 32×32 icon fails everywhere. A share of the image would

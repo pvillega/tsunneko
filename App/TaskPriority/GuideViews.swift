@@ -101,9 +101,9 @@ struct WindowOpenObserver: NSViewRepresentable {
     private var openings = 0
 
     /// Tells UI tests whether the window is key, and how many times it has become key, in its
-    /// accessibility identifier, which VoiceOver doesn't read: `key 2`, then `inactive 2`. A
-    /// screenshot of an inactive panel has grey controls and, since the guide speaks only when
-    /// it opens, may lack the bubble.
+    /// accessibility identifier, which VoiceOver doesn't read: `key 2`, then `inactive 2`. An
+    /// inactive panel has grey controls and, since the guide speaks only when it opens, may lack
+    /// the bubble, so tests wait for `key` before they act.
     private func mark(_ window: NSWindow) {
       window.setAccessibilityIdentifier("\(window.isKeyWindow ? "key" : "inactive") \(openings)")
     }

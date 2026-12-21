@@ -1,8 +1,7 @@
 import AppKit
 import SnapshotTesting
 
-/// swift-snapshot-testing's strategy for `ScreenComparison`. The panel tests compare without the
-/// package: Xcode 27.1 makes Swift Testing, which it imports, unavailable in UI test bundles.
+/// swift-snapshot-testing's strategy for `ScreenComparison`.
 extension Diffing where Value == NSImage {
   /// Compares images with `ScreenComparison`, and attaches the baseline, the new image and their
   /// difference when they don't match.
