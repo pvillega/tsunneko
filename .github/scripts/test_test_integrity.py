@@ -130,6 +130,25 @@ ENGINE_TESTS = textwrap.dedent("""\
     }
     """)
 
+# A takeover test in the style of NowViewScenarios: the fixture puts the check exactly at
+# leave-by, so moving it changes what the test proves without touching its expectations.
+NOW_VIEW_SCENARIOS = textwrap.dedent("""\
+    import Testing
+
+    struct NowViewScenarios {
+      static let travel = 10
+      static let early = -5
+
+      @Test func appointmentTakesOverAtLeaveBy() {
+        // Leave-by is 14:50: the 15:00 dentist minus 10 minutes of travel.
+        let dentist = Commitment(title: "Dentist", start: Week.at(0, 15), travel: Self.travel)
+        let view = NowView(at: Week.at(0, 14, 50), commitments: [dentist])
+        #expect(pickedTitle(view) == "commitment: Dentist")
+        #expect(view.minutesUntilLeave == 0)
+      }
+    }
+    """)
+
 PROJECT_YML = textwrap.dedent("""\
     name: TaskPriority
     schemes:
@@ -270,12 +289,60 @@ class TestIntegrityTests(unittest.TestCase):
             "Simplify", {"Tests/TaskPriorityCoreTests/EngineTests.swift": weakened}))
         self.assertIn("`EngineTests.picksTheOldestTask` has fewer expectations: 2 → 1", report)
 
-    def test_edit_that_keeps_the_count_is_reported_and_passes(self):
-        edited = ENGINE_TESTS.replace("engine.queue.count == 1", "engine.queue.count == 2")
+    def test_weakened_expectation_with_the_same_count_fails_unless_declared(self):
+        path = "Tests/TaskPriorityCoreTests/EngineTests.swift"
+        weakened = ENGINE_TESTS.replace("engine.queue.count == 1", "engine.queue.count >= 0")
+        report = self.assertFails(self.repo.commit("Loosen", {path: weakened}))
+        self.assertIn("`EngineTests.picksTheOldestTask` changed what it checks: 1 expectation rewritten; "
+                      "values 1 → 0", report)
+        self.assertIn("- #expect(engine.queue.count == 1)\n+ #expect(engine.queue.count >= 0)", report)
+
+        self.repo.git("reset", "-q", "--hard", self.base)
         report = self.assertPasses(self.repo.commit(
-            "Change the fixture", {"Tests/TaskPriorityCoreTests/EngineTests.swift": edited}))
-        self.assertIn("Edited `EngineTests.picksTheOldestTask`, 2 → 2 expectations", report)
-        self.assertIn("- #expect(engine.queue.count == 1)\n+ #expect(engine.queue.count == 2)", report)
+            "Loosen\n\nExpectation-Change: EngineTests.swift — R-NOW-2 lets the queue be empty", {path: weakened}))
+        self.assertIn("**Declared:**", report)
+
+    def test_moved_fixture_value_in_a_test_fails(self):
+        # The expectations stay word for word; only the time the test looks at moves off leave-by.
+        path = "Tests/TaskPriorityCoreTests/NowViewScenarios.swift"
+        self.repo.commit("Add Now scenarios", {path: NOW_VIEW_SCENARIOS})
+        later = NOW_VIEW_SCENARIOS.replace("Week.at(0, 14, 50)", "Week.at(0, 14, 55)")
+        report = self.assertFails(self.repo.commit("Tidy", {path: later}))
+        self.assertIn("`NowViewScenarios.appointmentTakesOverAtLeaveBy` changed what it checks: values 50 → 55", report)
+        self.assertNotIn("Changed values outside the tests", report)
+
+    def test_changed_fixture_value_outside_the_tests_fails(self):
+        path = "Tests/TaskPriorityCoreTests/NowViewScenarios.swift"
+        self.repo.commit("Add Now scenarios", {path: NOW_VIEW_SCENARIOS})
+        for old, new in [("travel = 10", "travel = 5"), ("early = -5", "early = 5")]:
+            with self.subTest(old=old):
+                report = self.assertFails(self.repo.commit("Tidy", {path: NOW_VIEW_SCENARIOS.replace(old, new)}))
+                self.assertIn(f"Changed values outside the tests in `{path}`, such as fixtures and helpers: "
+                              f"{old.split(' = ')[1]} → {new.split(' = ')[1]}", report)
+                self.assertNotIn("changed what it checks", report)
+                self.repo.git("reset", "-q", "--hard", "HEAD~1")
+
+    def test_new_tests_added_expectations_and_refactors_pass(self):
+        path = "Tests/TaskPriorityCoreTests/NowViewScenarios.swift"
+        self.repo.commit("Add Now scenarios", {path: NOW_VIEW_SCENARIOS})
+        # Reformat an expectation, edit a comment's numbers, move a line, and add a check.
+        refactored = NOW_VIEW_SCENARIOS
+        for old, new in [
+            ('    #expect(pickedTitle(view) == "commitment: Dentist")\n',
+             '    #expect(\n      pickedTitle(view) == "commitment: Dentist",\n    )\n'),
+            ("the 15:00 dentist minus 10 minutes of travel", "the dentist at three less the travel time"),
+            ("    #expect(view.minutesUntilLeave == 0)\n",
+             "    #expect(view.minutesUntilLeave == 0)\n    #expect(view.headsUp == nil)\n"),
+            ("  static let travel = 10\n  static let early = -5\n", "  static let early = -5\n  static let travel = 10\n"),
+        ]:
+            self.assertIn(old, refactored)
+            refactored = refactored.replace(old, new)
+        added = refactored.replace("}\n}\n", "}\n\n  @Test func nothingToDoShowsRest() {\n"
+                                   "    #expect(pickedTitle(NowView(at: Week.at(0, 9))) == \"rest\")\n  }\n}\n")
+        report = self.assertPasses(self.repo.commit("Add a check and a test", {path: added}))
+        self.assertIn("Edited `NowViewScenarios.appointmentTakesOverAtLeaveBy`, 2 → 3 expectations", report)
+        self.assertIn("Added test `NowViewScenarios.nothingToDoShowsRest` (1 expectation)", report)
+        self.assertNotIn("- #expect", report)
 
     def test_changed_argument_list_fails(self):
         edited = ENGINE_TESTS.replace('["Buy stamps", "Call Ana"]', '["Buy stamps"]')
