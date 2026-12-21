@@ -372,7 +372,7 @@ extension HelpTopic {
         "**Obstacle (optional)**: what could get in the way, so you can plan around it.",
         "**Area**, **Target year** and **Horizon**. A target year picks the horizon for you; you can still choose another.",
         "**Projects that serve it**: tick them. Ticking a project that serves another goal moves it to this one.",
-        "**Achieved** and **Drop** close the goal; **Make active again** reopens it. Dropping a goal you no longer want is a good outcome, not a failure.",
+        "**Achieved** and **Drop** close the goal; **Make active again** reopens it. Dropping a goal you no longer want is a good outcome, not a failure. Closing a goal unlinks its projects, so you can link them to another goal (in the Annual Review, when you press **Finish review**); **Make active again** doesn't link them back.",
       ]),
       .heading("Goals and other things"),
       .bullets([
@@ -412,7 +412,7 @@ extension HelpTopic {
       .steps([
         "**Get clear**: how many items are in the inbox (clarify them from the Inbox pane), duplicates to merge, and tasks whose reminder was deleted or moved away in Reminders, which you can drop.",
         "**Get current**: Waiting For items (**Got it** turns one back into a next action, **Done** completes it), active projects without a next action, projects with availability windows, and limit warnings.",
-        "**Goals**: for each This year and Next two years goal, the projects serving it, hours this week and when they were last worked, then a check-in: **On track**, **Slow** or **Stuck**, with an optional note. Check-ins are recorded, because writing progress down helps. A goal with no active project lists its Someday projects with **Activate**. Long-term goals are listed without a check-in. Last, **Active projects that serve no goal**, each with a goal picker; upkeep is fine there.",
+        "**Goals**: for each This year and Next two years goal, the projects serving it, hours this week and when they were last worked, then a check-in: **On track**, **Slow** or **Stuck**, with an optional note. Check-ins are recorded, because writing progress down helps. A goal with no active project lists its Someday projects with **Activate**. Long-term goals are listed without a check-in. Last, **Active projects that serve no goal**, each with a goal picker, including projects whose goal you achieved or dropped; upkeep is fine there.",
         "**Plan the week**: capacity (planned hours against available hours) and **Start FVP** to order all next actions for the week.",
         "**Get creative**: Someday projects to **Activate**, and Someday / Maybe items to turn into next actions.",
       ]),
@@ -421,7 +421,7 @@ extension HelpTopic {
         "Once a year, 1 January unless you choose another date in Settings › General. A new year, a birthday or the start of a season is a natural moment for a fresh start. Four steps:"
       ),
       .steps([
-        "**Look back**: **Last review year** shows tasks done and goals achieved in the last full year between Annual Review dates. Then you see goals achieved or dropped since the last review and each active goal: **Achieved**, **Keep** or **Drop**. Your answer stays highlighted, and you can change it until you close the review.",
+        "**Look back**: **Last review year** shows tasks done and goals achieved in the last full year between Annual Review dates. Then you see goals achieved or dropped since the last review and each active goal: **Achieved**, **Keep** or **Drop**. Your answer stays highlighted, and you can change it until you close the review. The goal's projects stay linked while the review is open. **Finish review** unlinks the projects of every achieved or dropped goal; a goal changed back to **Keep** keeps them, and closing the review without **Finish review** leaves every link as it was.",
         "**Reclassify**: goals whose target year now fits another horizon, with **Move to** the suggested one, and This year goals without a target year, which you can move or edit.",
         "**New goals**: your goals by horizon, **Edit…** and **Add goal…**.",
         "**Limits**: goals per area over your limit.",
@@ -531,7 +531,7 @@ extension HelpTopic {
     blocks: [
       .bullets([
         "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, and **Show the Now task in the menu bar**, on by default); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates and **Ask how long a task took after Done**; **Earn achievements** (on by default; see *Achievements*); **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
-        "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent), the goal it serves (**No goal** or one active goal) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
+        "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent), the goal it serves (**No goal** or one active goal; closing a goal sets its projects to **No goal**) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
         "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**. Below it, **Check for unused lists every 15 days** (on by default) flags your lists with nothing left to do; see *Reminders and Calendar*.",
         "**Guide**: which guide speaks, grouped by theme, or **Off**, with the chosen guide's picture and how it talks; **How much it talks** (Quiet, Normal or Chatty; Normal unless you change it), and when the inbox counts as too full (10 items, or an oldest item older than 3 days, unless you change them).",
         "**Limits**: how many goals per area (This year and Next two years only), active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
