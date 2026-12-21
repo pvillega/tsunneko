@@ -10,6 +10,15 @@ enum Flow {
     item.click()
     let panel = app.dialogs.firstMatch
     XCTAssertTrue(panel.textFields.firstMatch.waitForExistence(timeout: 5))
+    // Until the panel is key it is grey and the guide hasn't spoken (`WindowOpenObserver`). The
+    // guide's bubble goes 8 seconds after it appears, and the click can return 5 seconds after
+    // the panel opened, so this checks often rather than waiting on an expectation.
+    let deadline = Date().addingTimeInterval(5)
+    while !panel.identifier.hasPrefix("key "), Date() < deadline {
+      Thread.sleep(forTimeInterval: 0.1)
+    }
+    XCTAssertTrue(
+      panel.identifier.hasPrefix("key "), "The panel is not the key window: \(panel.identifier)")
     return panel
   }
 

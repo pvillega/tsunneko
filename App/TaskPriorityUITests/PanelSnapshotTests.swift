@@ -54,13 +54,42 @@ final class PanelSnapshotTests: XCTestCase {
     return app.dialogs.firstMatch
   }
 
-  /// Compares the panel with `<test>.<appearance>.png`, after its open animation settles.
+  /// The panel's state as the app reports it: `key <n>` while it is the key window for the nth
+  /// time, `inactive <n>` once it no longer is (`WindowOpenObserver`), and whether the guide's
+  /// bubble shows.
+  @MainActor func state(_ panel: XCUIElement) -> String {
+    let bubble = panel.buttons.matching(NSPredicate(format: "label ENDSWITH ', Not today'"))
+      .firstMatch.exists
+    return "\(panel.identifier), \(bubble ? "with" : "without") the guide's bubble"
+  }
+
+  /// A screenshot of the panel after its open animation settles, or nil when the panel was not
+  /// in its first key session with the guide's bubble as `bubble` says, before and after the
+  /// capture. When another app's window takes focus, the panel stays open but turns grey, and
+  /// its bubble goes; when the panel becomes key again, the guide speaks as if it had just
+  /// opened, and may stay quiet. The bubble also goes 8 seconds after it appears. The discarded
+  /// screenshot is attached.
+  @MainActor func capture(_ panel: XCUIElement, bubble: Bool) -> NSImage? {
+    let ready = "key 1, \(bubble ? "with" : "without") the guide's bubble"
+    let deadline = Date().addingTimeInterval(5)
+    while state(panel) != ready, Date() < deadline { Thread.sleep(forTimeInterval: 0.2) }
+    Thread.sleep(forTimeInterval: 1)
+    let before = state(panel)
+    let image = panel.screenshot().image
+    let after = state(panel)
+    if before == ready, after == ready { return image }
+    let discarded = XCTAttachment(image: image)
+    discarded.name = "Discarded capture: \(before), then \(after)"
+    discarded.lifetime = .keepAlways
+    add(discarded)
+    return nil
+  }
+
+  /// Compares `image` with `<test>.<appearance>.png`.
   @MainActor func assertPanel(
-    _ panel: XCUIElement, _ appearance: String,
+    _ image: NSImage, _ appearance: String,
     file: StaticString = #filePath, testName: String = #function, line: UInt = #line
   ) {
-    Thread.sleep(forTimeInterval: 1)
-    let image = panel.screenshot().image
     let name =
       testName.replacingOccurrences(of: "\\W+", with: "-", options: .regularExpression)
       .replacingOccurrences(of: "^-|-$", with: "", options: .regularExpression)
@@ -82,7 +111,7 @@ final class PanelSnapshotTests: XCTestCase {
     }
     guard let data = try? Data(contentsOf: baseline), let reference = NSImage(data: data) else {
       attach()
-      XCTFail("No baseline at \(path). Record it with the Record baselines job.", line: line)
+      XCTFail("No baseline at \(path). Record it on a Mac satellite (AGENTS.md).", line: line)
       return
     }
     if let failure = ScreenComparison.mismatch(reference.cgImage, image.cgImage) {
@@ -101,13 +130,24 @@ final class PanelSnapshotTests: XCTestCase {
     }
   }
 
-  /// Checks the panel in light and then dark mode, each on a new launch.
+  /// Checks the panel in light and then dark mode, each on a new launch, with the guide's bubble
+  /// unless `bubble` is false.
   @MainActor func assertPanels(
+    bubble: Bool = true,
     file: StaticString = #filePath, testName: String = #function, line: UInt = #line,
     _ open: (String) -> XCUIElement
   ) {
     for appearance in ["light", "dark"] {
-      assertPanel(open(appearance), appearance, file: file, testName: testName, line: line)
+      // A capture the panel's state spoiled is taken again on a new launch, up to three times.
+      var image: NSImage?
+      for _ in 1...3 where image == nil { image = capture(open(appearance), bubble: bubble) }
+      guard let image else {
+        XCTFail(
+          "The panel was not ready to capture in 3 launches, \(appearance)",
+          line: line)
+        continue
+      }
+      assertPanel(image, appearance, file: file, testName: testName, line: line)
     }
   }
 
@@ -125,7 +165,7 @@ final class PanelSnapshotTests: XCTestCase {
   /// The sample is built around the first launch, so the second launch, a day later, reuses its
   /// data folder.
   @MainActor func testTimeToGo() {
-    assertPanels { appearance in
+    assertPanels(bubble: false) { appearance in
       let folder = NSTemporaryDirectory() + "tp-uitest-\(UUID().uuidString)"
       _ = openPanel(at: Self.day("10:00"), appearance, folder: folder)
       XCUIApplication().terminate()
@@ -136,7 +176,7 @@ final class PanelSnapshotTests: XCTestCase {
 
   /// Before onboarding there is nothing to do, and the panel offers setup.
   @MainActor func testNothingToDo() {
-    assertPanels { openPanel(at: Self.day("10:00"), $0, setUp: false) }
+    assertPanels(bubble: false) { openPanel(at: Self.day("10:00"), $0, setUp: false) }
   }
 
   @MainActor func testToday() {

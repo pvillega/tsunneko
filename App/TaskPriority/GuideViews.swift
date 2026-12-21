@@ -98,6 +98,15 @@ struct WindowOpenObserver: NSViewRepresentable {
     var closed: () -> Void = {}
     private var token: NSObjectProtocol?
     private var closeToken: NSObjectProtocol?
+    private var openings = 0
+
+    /// Tells UI tests whether the window is key, and how many times it has become key, in its
+    /// accessibility identifier, which VoiceOver doesn't read: `key 2`, then `inactive 2`. A
+    /// screenshot of an inactive panel has grey controls and, since the guide speaks only when
+    /// it opens, may lack the bubble.
+    private func mark(_ window: NSWindow) {
+      window.setAccessibilityIdentifier("\(window.isKeyWindow ? "key" : "inactive") \(openings)")
+    }
 
     override func viewDidMoveToWindow() {
       super.viewDidMoveToWindow()
@@ -110,15 +119,26 @@ struct WindowOpenObserver: NSViewRepresentable {
       window.contentView?.setAccessibilityLabel(name)
       closeToken = NotificationCenter.default.addObserver(
         forName: NSWindow.didResignKeyNotification, object: window, queue: .main
-      ) { [weak self] _ in
-        MainActor.assumeIsolated { self?.closed() }
+      ) { [weak self, weak window] _ in
+        MainActor.assumeIsolated {
+          window.map { self?.mark($0) }
+          self?.closed()
+        }
       }
       token = NotificationCenter.default.addObserver(
         forName: NSWindow.didBecomeKeyNotification, object: window, queue: .main
-      ) { [weak self] _ in
-        MainActor.assumeIsolated { self?.opened() }
+      ) { [weak self, weak window] _ in
+        MainActor.assumeIsolated {
+          self?.openings += 1
+          window.map { self?.mark($0) }
+          self?.opened()
+        }
       }
-      if window.isKeyWindow { opened() }
+      if window.isKeyWindow {
+        openings += 1
+        opened()
+      }
+      mark(window)
     }
   }
 
