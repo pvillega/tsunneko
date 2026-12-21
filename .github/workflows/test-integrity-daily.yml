@@ -1,0 +1,50 @@
+name: Test integrity (daily)
+
+# Fails when the "Test integrity" step of "Swift (Linux)" did not run and pass for a push to main
+# in the last two days, or when that workflow is disabled, so switching the check off or skipping
+# it does not go unnoticed. A push still running is left to the next day's run. Each push is
+# checked on two runs, so one that finishes late is still checked once.
+on:
+  schedule:
+    # 07:00 UTC: 08:00 in Madrid in winter, 09:00 in summer.
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Check every push to main ran the test integrity check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          failed=0
+          fail() { echo "::error::$1"; echo "- ❌ $1" >> "$GITHUB_STEP_SUMMARY"; failed=1; }
+          ok() { echo "$1"; echo "- ✅ $1" >> "$GITHUB_STEP_SUMMARY"; }
+
+          state=$(gh api "repos/$REPO/actions/workflows/swift-linux.yml" --jq .state) || state="missing"
+          [[ "$state" == active ]] && ok "Swift (Linux) is active" || fail "Swift (Linux) is $state"
+
+          # The repository activity feed lists every update to main, force pushes and merges included.
+          since=$(date -u -d '48 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          heads=$(gh api "repos/$REPO/activity?ref=refs/heads/main&time_period=week&per_page=100" \
+            --jq ".[] | select(.timestamp >= \"$since\" and .activity_type != \"branch_deletion\") | .after")
+          [[ -n "$heads" ]] || ok "No pushes to main since $since"
+
+          for sha in $heads; do
+            run=$(gh api "repos/$REPO/actions/runs?head_sha=$sha&event=push" \
+              --jq '[.workflow_runs[] | select(.path == ".github/workflows/swift-linux.yml")] | max_by(.run_attempt) // empty | "\(.id) \(.status)"')
+            if [[ -z "$run" ]]; then fail "${sha:0:10}: no Swift (Linux) run"; continue; fi
+            read -r id status <<< "$run"
+            if [[ "$status" != completed ]]; then echo "${sha:0:10}: run $id is $status; the next daily run checks it"; continue; fi
+            step=$(gh api "repos/$REPO/actions/runs/$id/jobs" \
+              --jq '[.jobs[].steps[] | select(.name == "Test integrity") | .conclusion] | first // "missing"')
+            [[ "$step" == success ]] && ok "${sha:0:10}: Test integrity passed" \
+              || fail "${sha:0:10}: Test integrity $step in run $id"
+          done
+          exit $failed
