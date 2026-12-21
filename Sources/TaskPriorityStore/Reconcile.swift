@@ -53,6 +53,7 @@ public enum ListRole: Hashable, Sendable {
 /// The store changes one reconcile pass makes. Reconcile never writes to Reminders: it only
 /// brings SQLite in line with what the owner did there (Q9).
 public struct ReconcileResult: Hashable, Sendable {
+  fileprivate var originals: [UUID: TaskRecord] = [:]
   public var updated: [TaskRecord] = []
   public var imported: [TaskRecord] = []
   public var completed: [TaskRecord] = []
@@ -94,7 +95,9 @@ extension Store {
   ) throws -> ReconcileResult {
     var result = ReconcileResult()
     let byID = Dictionary(reminders.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-    let known = try writer.read { try TaskRecord.fetchAll($0) }.filter { $0.deletedAt == nil }
+    let known = try completionLock.withLock {
+      try writer.read { try TaskRecord.fetchAll($0) }
+    }.filter { $0.deletedAt == nil }
     let knownIDs = Set(known.compactMap(\.reminderID))
     // Completed occurrences of recurring reminders: new identifiers, never imported (M0 spike 2).
     var copies = reminders.filter { $0.isCompleted && !knownIDs.contains($0.id) }
@@ -106,6 +109,7 @@ extension Store {
         if task.orphanedAt == nil && task.status != .done && task.status != .dropped {
           next.orphanedAt = now
           result.orphaned.append(next)
+          result.originals[task.id] = task
           result.updated.append(next)
         }
         continue
@@ -175,7 +179,10 @@ extension Store {
         // An earlier pass (such as a sync that was already running) imported it into the inbox.
         next.status = .next
       }
-      if next != task { result.updated.append(next) }
+      if next != task {
+        result.originals[task.id] = task
+        result.updated.append(next)
+      }
     }
 
     for reminder in reminders where !reminder.isCompleted && !knownIDs.contains(reminder.id) {
@@ -267,14 +274,13 @@ extension Store {
   /// Applies a reconcile result in one transaction. Rows the app changed after reconcile read
   /// them are left as the app saved them, with their history entries.
   public func apply(_ result: ReconcileResult, at now: Date) throws {
+    completionLock.lock()
+    defer { completionLock.unlock() }
     try writer.write { db in
       var skipped = Set<UUID>()
       for var record in result.updated {
-        // Changed in the app since reconcile read it, such as Done while this sync ran: the app's
-        // change wins, and the next pass works from both.
-        if let current = try TaskRecord.fetchOne(db, key: record.id),
-          current.updatedAt != record.updatedAt
-        {
+        // Two saves can share a timestamp, so updatedAt alone cannot detect a concurrent Done.
+        if try TaskRecord.fetchOne(db, key: record.id) != result.originals[record.id] {
           skipped.insert(record.id)
           continue
         }

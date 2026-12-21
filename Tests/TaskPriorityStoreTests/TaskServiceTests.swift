@@ -113,6 +113,30 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     #expect(!reminder.completed && reminders.lists[reminder.listID] == "Work · Tsunneko")
   }
 
+  @Test(arguments: [false, true])
+  func staleSyncDoesNotCountAnExternalDoneAtTheSameTimestamp(drop: Bool) throws {
+    let item = try service.capture("Review", calendar: calendar, now: now)[0]
+    let task = try service.clarify(
+      item.id, Clarification(title: "Review", outcome: .next, areaID: work.id), now: now)
+    let store = service.store
+    // The notification saw a completed reminder while SQLite still had the open task.
+    let entry = ReminderEntry(
+      id: try #require(task.reminderID), listID: try #require(task.listID), title: task.title,
+      isCompleted: true)
+    let pending = try store.reconcile(reminders: [entry], roles: [:], projectAreas: [:], now: now)
+    #expect(pending.history.map(\.detail) == ["completed in Reminders"])
+    if drop {
+      try service.from(.now).setStatus(task.id, .dropped, now: now)
+    } else {
+      try service.from(.now).complete(task.id, now: now)
+    }
+    try store.apply(pending, at: now)
+    let actions = try store.history(since: now).filter { $0.kind == .done || $0.kind == .dropped }
+    #expect(actions.map(\.kind) == [drop ? .dropped : .done])
+    #expect(actions.map(\.actionSource) == [.now])
+    #expect(try store.task(id: task.id)?.status == (drop ? .dropped : .done))
+  }
+
   @Test func completeAndSnoozeFeedHistoryAndTheEngine() throws {
     let item = try service.capture("draft spec", calendar: calendar, now: now)[0]
     _ = try service.clarify(

@@ -233,6 +233,8 @@ public struct TaskService: Sendable {
   ) throws
     -> TaskRecord
   {
+    store.completionLock.lock()
+    defer { store.completionLock.unlock() }
     var record = try task(id)
     if feedback != nil && record.estimateLikely == nil {
       throw TaskServiceError.feedbackUnavailable
@@ -290,6 +292,8 @@ public struct TaskService: Sendable {
 
   /// `log: false` leaves the history row to the caller, as a merge does.
   func setStatus(_ id: UUID, _ status: TaskItem.Status, now: Date, log: Bool) throws -> TaskRecord {
+    store.completionLock.lock()
+    defer { store.completionLock.unlock() }
     var record = try task(id)
     let previous = record.status
     // Closing a closed task again changes nothing and logs no second done or drop.

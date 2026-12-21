@@ -8,6 +8,10 @@ import TaskPriorityCore
 public final class Store: Sendable {
   public let writer: any DatabaseWriter
 
+  // A Reminders write can trigger sync before the corresponding SQLite save. Keep the
+  // notification's task read and any pending sync writes outside that gap.
+  let completionLock = NSLock()
+
   /// Opens or creates the database at `path` and migrates it.
   public convenience init(path: String) throws {
     try self.init(writer: DatabasePool(path: path))
