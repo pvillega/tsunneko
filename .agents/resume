@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Runs after an orb starts and every time it wakes (Amp waits up to 10 seconds).
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# Runs .github/scripts/test-integrity on the commits each push sends, so a lost or
+# weakened test stops the push instead of turning CI red after it (AGENTS.md, "Test integrity check").
+# This lives here, not in .agents/setup: Amp sets the global core.hooksPath after setup has run,
+# and orbs made before the hook existed never rerun setup. Rewriting it on every wake also keeps it current.
+# The hook does nothing in other repositories.
+install_pre_push_hook() {
+  local hooks
+  hooks="$(git -C "$repo_root" config --get core.hooksPath || echo "$repo_root/.git/hooks")"
+  hooks="${hooks/#\~/$HOME}"
+  mkdir -p "$hooks"
+  if [[ -e "$hooks/pre-push" ]] && ! grep -q test-integrity "$hooks/pre-push"; then
+    echo "another pre-push hook exists in $hooks; not replacing it"
+    return
+  fi
+  cat > "$hooks/pre-push" <<'HOOK'
+#!/usr/bin/env bash
+# Installed by task-priority's .agents/resume.
+script="$(git rev-parse --show-toplevel)/.github/scripts/test-integrity"
+[[ -x "$script" ]] || exit 0
+status=0
+while read -r _ local_sha _ remote_sha; do
+  [[ "$local_sha" =~ ^0+$ ]] && continue  # deleting a ref
+  if [[ "$remote_sha" =~ ^0+$ ]]; then
+    remote_sha="$(git merge-base origin/main "$local_sha")"  # a new branch
+  fi
+  "$script" "$remote_sha" "$local_sha" || status=1
+done
+exit $status
+HOOK
+  chmod +x "$hooks/pre-push"
+  echo "installed $hooks/pre-push"
+}
+
+install_pre_push_hook

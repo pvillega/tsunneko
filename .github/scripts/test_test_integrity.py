@@ -416,6 +416,10 @@ class TestIntegrityTests(unittest.TestCase):
             "Faster CI", {".github/workflows/swift-linux.yml": "name: Swift (Linux)\non: push\n"}))
         self.assertIn("Changed protected file `.github/workflows/swift-linux.yml`", report)
 
+    def test_editing_the_hook_installer_fails_as_a_protected_path(self):
+        report = self.assertFails(self.repo.commit("No hook", {".agents/resume": "#!/usr/bin/env bash\n"}))
+        self.assertIn("Added protected file `.agents/resume`", report)
+
     def test_macos_runner_fails_even_when_declared(self):
         trailer = "\n\nExpectation-Change: .github/ — the owner asked for it"
         cases = {
