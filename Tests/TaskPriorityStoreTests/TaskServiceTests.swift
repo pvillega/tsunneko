@@ -29,7 +29,12 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     if let notes { items[id]!.notes = notes }
     if let listID { items[id]!.listID = listID }
   }
-  func setCompleted(id: String, _ completed: Bool) throws { items[id]!.completed = completed }
+  /// Runs after each completion change, like the change notification that starts a sync.
+  var onSetCompleted: (() -> Void)?
+  func setCompleted(id: String, _ completed: Bool) throws {
+    items[id]!.completed = completed
+    onSetCompleted?()
+  }
   func stopRepeating(id: String) throws {}
   func createList(title: String) throws -> String {
     next += 1
@@ -349,6 +354,36 @@ final class SyncingReminders: ReminderWriter, @unchecked Sendable {
     let context = EngineContext(
       now: now, calendar: calendar, areas: [work], projects: [alpha], tasks: [later, ready])
     #expect(try service.swap(to: alpha.id, context: context)?.id == ready.id)
+  }
+
+  @Test func aSyncStartedByDoneDoesNotCountItTwice() throws {
+    let item = try service.capture("Review", calendar: calendar, now: now)[0]
+    let task = try service.clarify(
+      item.id, Clarification(title: "Review", outcome: .next, areaID: work.id), now: now)
+    let (store, now) = (service.store, now)
+    let entry = ReminderEntry(
+      id: try #require(task.reminderID), listID: try #require(task.listID), title: task.title,
+      isCompleted: true)
+    // Reminders has the completion, and the sync it starts runs on its own thread. Given the
+    // chance, it finishes before Done saves.
+    let sync = DispatchGroup()
+    reminders.onSetCompleted = {
+      sync.enter()
+      Thread.detachNewThread {
+        if let result = try? store.reconcile(
+          reminders: [entry], roles: [:], projectAreas: [:], now: now)
+        {
+          try? store.apply(result, at: now)
+        }
+        sync.leave()
+      }
+      _ = sync.wait(timeout: .now() + 0.5)
+    }
+    try service.from(.now).complete(task.id, now: now)
+    sync.wait()
+    let done = try store.history(since: now).filter { $0.kind == .done }
+    #expect(done.map(\.actionSource) == [.now])
+    #expect(try store.task(id: task.id)?.status == .done)
   }
 
   @Test func completeAndSnoozeFeedHistoryAndTheEngine() throws {
