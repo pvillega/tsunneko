@@ -41,8 +41,15 @@ public struct StatsReport: Sendable {
   public var values: [String: Double?]
   /// Values for `previous`; nil when that window has no data or only part of it does.
   public var previousValues: [String: Double?]
+  var starts: [StatMetric.Source: LocalDay]
   /// The first day any stats data exists, or nil when there is none yet.
-  public var dataStart: LocalDay?
+  public var dataStart: LocalDay? { starts.values.min() }
+
+  /// A combined measure has coverage only once all its parts are tracked.
+  public func dataStart(for metrics: [String]) -> LocalDay? {
+    let days = metrics.compactMap { id in StatMetric.named(id).flatMap { starts[$0.source] } }
+    return days.count == metrics.count ? days.max() : nil
+  }
 
   public struct Group: Sendable {
     public let kind: StatGroupKind
@@ -261,7 +268,7 @@ extension Store {
     let windows = config.calendar.comparison(for: period, today: today)
     let values = try statValues(period)
     let previous = try statValues(range: windows.previous, config: config)
-    let start = try writer.read { try Self.dataStart($0, config).values.min() }
+    let starts = try writer.read { try Self.dataStart($0, config) }
     var report = StatsReport(
       period: period, current: windows.current, previous: windows.previous,
       finished: today > period.end,
@@ -271,7 +278,7 @@ extension Store {
         uniqueKeysWithValues: previous.filter { $0.group == .all }.map {
           ($0.metric, $0.partial ? nil : $0.value)
         }),
-      dataStart: start,
+      starts: starts,
       goalCheckIns: try writer.read { try Self.goalCheckInStrips($0, config, range: windows.current) })
     let names = try writer.read(Self.groupNames)
     for kind in StatGroupKind.allCases where kind != .all {
@@ -331,6 +338,7 @@ extension Store {
     let today = config.day(now)
     return try writer.read { db in
       let names = try Self.groupNames(db)
+      let starts = try Self.dataStart(db, config)
       let order = Dictionary(
         StatMetric.all.enumerated().map { ($0.element.id, $0.offset) }
       ) { first, _ in first }
@@ -348,6 +356,7 @@ extension Store {
         else { continue }
         let period = config.calendar.period(kind, containing: start)
         let metric: String = row["metric"]
+        let definition = StatMetric.named(metric)
         let groupID: Data = row["groupId"]
         let id = UUID.fromDatabaseValue(groupID.databaseValue)
         let value: Double? = row["value"]
@@ -363,18 +372,15 @@ extension Store {
               id?.uuidString ?? "",
               id.flatMap { names[StatGroupKind(rawValue: row["groupKind"]) ?? .all]?[$0] } ?? "",
               value.map(Self.csvNumber) ?? "",
-              StatMetric.named(metric)?.unit.rawValue ?? "", partial ? "true" : "false",
+              definition?.unit.rawValue ?? "", partial ? "true" : "false",
+              definition.flatMap { starts[$0.source] }?.iso ?? "",
             ]
           ))
       }
-      // Streaks start on the first day with habit data, shared by every daily streak.
-      let streakStart = streaks.filter { $0.kind != .weeklyReview }
-        .compactMap { $0.marks.first?.period.start }.min()
       for (index, streak) in streaks.enumerated() {
-        guard let first = streak.marks.first?.period.start else { continue }
-        let start = streakStart ?? first
+        guard let start = streak.dataStart else { continue }
         for kind in StatPeriodKind.allCases where kind != .day || streak.kind != .weeklyReview {
-          for period in config.calendar.periods(kind, overlapping: max(first, start)...today) {
+          for period in config.calendar.periods(kind, overlapping: start...today) {
             guard let standing = streak.standing(through: min(period.end, today)) else {
               continue
             }
@@ -390,7 +396,7 @@ extension Store {
                   ),
                   [
                     kind.rawValue, period.start.iso, period.end.iso, metric, "all", "", "",
-                    String(value), streak.unit, partial ? "true" : "false",
+                    String(value), streak.unit, partial ? "true" : "false", start.iso,
                   ]
                 ))
             }
@@ -398,7 +404,7 @@ extension Store {
         }
       }
       entries.sort { $0.key < $1.key }
-      var lines = ["period,start,end,metric,group,group_id,group_name,value,unit,partial"]
+      var lines = ["period,start,end,metric,group,group_id,group_name,value,unit,partial,data_start"]
       for entry in entries {
         lines.append(entry.fields.map(Self.csvField).joined(separator: ","))
       }

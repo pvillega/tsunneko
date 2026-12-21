@@ -315,6 +315,9 @@ extension HelpTopic {
       ),
       .heading("All stats"),
       .text(
+        "**Data since** shows when Tsunneko started tracking each measure. A bold date falls after the start of the selected period. If tracking began on Thursday, the first week's total covers only Thursday onward. **No data** in this column means tracking hasn't started."
+      ),
+      .text(
         "Compare this period with the one before. Below the totals, **By area**, **By project** and **By goal** show **Done** and **Dropped** where those links were recorded at the time. Merges never count as drops. A task can appear in all three breakdowns, so don't add them together."
       ),
       .text(
@@ -544,7 +547,7 @@ extension HelpTopic {
       ),
       .heading("Exporting stats"),
       .text(
-        "Settings › Data › **Export Stats as CSV…** saves every day, week, month and Annual Review year as a CSV file, one row per number, for Numbers, Excel or a script. It holds totals only, never task titles. The columns are period, start, end, metric, group (all, area, project or goal), group id, group name, value, unit and partial; an empty value means no data, and partial is true for a period still under way or one that data starts partway through. Later versions only add columns at the end and never rename a metric, so older files and scripts keep working."
+        "Settings › Data › **Export Stats as CSV…** saves every day, week, month and Annual Review year as a CSV file, one row per number, for Numbers, Excel or a script. It holds totals only, never task titles. The columns are period, start, end, metric, group (all, area, project or goal), group id, group name, value, unit, partial and `data_start`. An empty value means no data for that period. Partial is true if the period is still under way or tracking began partway through it. `data_start` gives the first day of tracking for that measure (YYYY-MM-DD), or stays blank if tracking hasn't started. Later versions only add columns at the end and never rename a metric, so older files and scripts keep working."
       ),
       .heading("Snapshots"),
       .text(

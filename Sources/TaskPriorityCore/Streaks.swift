@@ -8,6 +8,8 @@ public struct Streak: Sendable {
   }
 
   public let kind: StreakKind
+  /// The first tracked day, which can fall partway through the first review week.
+  public let dataStart: LocalDay?
   /// Only kept periods add to a run. Protected and healed gaps connect runs without adding credit.
   public let current: Int
   public let best: Int
@@ -45,7 +47,8 @@ public enum StreakEngine {
     dataStart: LocalDay?, today: LocalDay
   ) -> Streak {
     guard let dataStart, dataStart <= today else {
-      return Streak(kind: kind, current: 0, best: 0, marks: [], runs: [], today: today)
+      return Streak(
+        kind: kind, dataStart: nil, current: 0, best: 0, marks: [], runs: [], today: today)
     }
     let weekly = kind == .weeklyReview
     var marks: [(period: StatPeriod, mark: Streak.Mark)] = []
@@ -92,6 +95,7 @@ public enum StreakEngine {
       runs.append((current, best))
     }
     return Streak(
-      kind: kind, current: current, best: best, marks: marks, runs: runs, today: today)
+      kind: kind, dataStart: dataStart, current: current, best: best, marks: marks, runs: runs,
+      today: today)
   }
 }

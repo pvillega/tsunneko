@@ -51,6 +51,6 @@ import Testing
     $0.hasPrefix("day,2026-12-14,2026-12-14,goals.checkIns.slow,goal,\(goal.id),")
   }
   #expect(rows.count == 1)
-  #expect(rows.first?.hasSuffix("Private aim,2,count,false") == true)
+  #expect(rows.first?.hasSuffix("Private aim,2,count,false,2026-12-13") == true)
   #expect(!csv.contains("Secret"))
 }

@@ -40,6 +40,12 @@ struct StatsPane: View {
         let streaks = model.streaks(at: model.clock).filter { !$0.marks.isEmpty }
         if !streaks.isEmpty {
           GroupHeader(title: "Streaks as of today", systemImage: "flame").padding(.top, 8)
+          if let start = streaks.first?.dataStart {
+            Text(
+              "Data since \(start.start(in: .current).formatted(date: .abbreviated, time: .omitted))"
+            )
+            .helperText().padding(.horizontal, 4)
+          }
           StreaksTable(streaks: streaks)
         }
         if !report.goalCheckIns.isEmpty {
@@ -160,6 +166,15 @@ struct HighlightCard: View {
       HStack(spacing: 8) {
         SymbolTile(systemName: symbol, color: card.tint, size: 24)
         Text(title).font(.callout.weight(.semibold)).foregroundStyle(.secondaryText)
+        if case .count(let id) = card.metric, let start = report.dataStart(for: [id]),
+          start > report.period.start
+        {
+          Spacer()
+          Text(
+            "Data since \(start.start(in: .current).formatted(date: .abbreviated, time: .omitted))"
+          )
+          .font(.caption).foregroundStyle(.secondaryText)
+        }
       }
       Text(story).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
       if let bars { bars }
@@ -276,6 +291,7 @@ struct StatsTable: View {
         Text("Measure").frame(maxWidth: .infinity, alignment: .leading)
         Text("This period").gridColumnAlignment(.trailing)
         Text("Before").gridColumnAlignment(.trailing)
+        Text("Data since").gridColumnAlignment(.trailing)
       }
       .font(.caption).foregroundStyle(.secondaryText).padding(.vertical, 8)
       section("Tasks")
@@ -357,7 +373,8 @@ struct StatsTable: View {
       section(title)
       ForEach(groups, id: \.id) { group in
         let name = group.name ?? group.id.uuidString
-        row("\(name)", ("", ""))
+        Divider().gridCellUnsizedAxes(.horizontal)
+        GridRow { Text(name).gridCellColumns(4).padding(.vertical, 8) }
         row("Done", pair(group, "tasks.done"), part: true)
         row("Dropped", pair(group, "tasks.dropped"), part: true)
         if kind == .project {
@@ -371,12 +388,16 @@ struct StatsTable: View {
     }
   }
 
-  func pair(_ group: StatsReport.Group, _ id: String) -> Pair {
+  func pair(_ group: StatsReport.Group, _ id: String) -> Values {
     let text = StatMetric.named(id)?.unit == .minutes ? minuteText : format
-    return (text(group.values[id]), text(group.previousValues[id]))
+    return (text(group.values[id]), text(group.previousValues[id]), report.dataStart(for: [id]))
   }
 
-  typealias Pair = (now: String, before: String)
+  typealias Values = (now: String, before: String, start: LocalDay?)
+
+  func values(_ id: String, format: (Double?) -> String) -> Values {
+    (format(report.value(id)), format(report.previousValue(id)), report.dataStart(for: [id]))
+  }
 
   @AppStorage(AppModel.estimateTapKey, store: .app) private var estimateTap = false
 
@@ -394,64 +415,78 @@ struct StatsTable: View {
   }
 
   /// A stored percentage, such as coverage, rounded to a whole number.
-  func percent(_ id: String) -> Pair {
+  func percent(_ id: String) -> Values {
     let text = { (value: Double?) in value.map { "\(Int($0.rounded()))%" } ?? none }
-    return (text(report.value(id)), text(report.previousValue(id)))
+    return values(id, format: text)
   }
 
   func minuteText(_ value: Double?) -> String {
     value.map { String(localized: "\(Int($0.rounded())) min") } ?? none
   }
 
-  func minutes(_ id: String) -> Pair {
-    (minuteText(report.value(id)), minuteText(report.previousValue(id)))
+  func minutes(_ id: String) -> Values {
+    values(id, format: minuteText)
   }
 
   var none: String { String(localized: "No data") }
 
   func format(_ value: Double?) -> String { value.map { $0.formatted() } ?? none }
 
-  func count(_ id: String) -> Pair { (format(report.value(id)), format(report.previousValue(id))) }
+  func count(_ id: String) -> Values { values(id, format: format) }
 
-  func days(_ id: String) -> Pair {
-    let text = { (value: Double?) in value.map { String(localized: "\($0.formatted()) d") } ?? none }
-    return (text(report.value(id)), text(report.previousValue(id)))
+  func days(_ id: String) -> Values {
+    let text = { (value: Double?) in value.map { String(localized: "\($0.formatted()) d") } ?? none
+    }
+    return values(id, format: text)
   }
 
   /// Calendar minutes as hours, such as \"12.5 h\".
-  func hours(_ id: String) -> Pair {
+  func hours(_ id: String) -> Values {
     let text = { (value: Double?) in
-      value.map { String(localized: "\(($0 / 60).formatted(.number.precision(.fractionLength(0...1)))) h") }
+      value.map {
+        String(localized: "\(($0 / 60).formatted(.number.precision(.fractionLength(0...1)))) h")
+      }
         ?? none
     }
-    return (text(report.value(id)), text(report.previousValue(id)))
+    return values(id, format: text)
   }
 
   /// Only when every part has data; see `StatsReport.delayed`.
-  var delayed: Pair { (format(report.delayed), format(report.previousDelayed)) }
+  var delayed: Values {
+    (
+      format(report.delayed), format(report.previousDelayed),
+      report.dataStart(for: StatsReport.delayedParts)
+    )
+  }
 
-  func ratio(_ part: String, _ whole: String) -> Pair {
+  func ratio(_ part: String, _ whole: String) -> Values {
     (
       Ratio(report, part, whole).map { "\(Int($0.percent))%" } ?? none,
-      Ratio(previous: report, part, whole).map { "\(Int($0.percent))%" } ?? none
+      Ratio(previous: report, part, whole).map { "\(Int($0.percent))%" } ?? none,
+      report.dataStart(for: [part, whole])
     )
   }
 
   @ViewBuilder func section(_ title: LocalizedStringKey) -> some View {
     GridRow {
       Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
-        .gridCellColumns(3)
+        .gridCellColumns(4)
     }
     .padding(.top, 14).padding(.bottom, 2)
   }
 
-  @ViewBuilder func row(_ title: LocalizedStringKey, _ values: Pair, part: Bool = false) -> some View {
+  @ViewBuilder func row(_ title: LocalizedStringKey, _ values: Values, part: Bool = false)
+    -> some View
+  {
     Divider().gridCellUnsizedAxes(.horizontal).opacity(part ? 0 : 1)
     GridRow {
       Text(title).padding(.leading, part ? 14 : 0)
         .foregroundStyle(part ? AnyShapeStyle(.secondaryText) : AnyShapeStyle(.primary))
       Text(values.now).monospacedDigit()
       Text(values.before).monospacedDigit().foregroundStyle(.secondaryText)
+      Text(values.start?.start(in: .current).formatted(date: .abbreviated, time: .omitted) ?? none)
+        .font(.callout).monospacedDigit().foregroundStyle(.secondaryText)
+        .fontWeight(values.start.map { $0 > report.period.start } == true ? .semibold : .regular)
     }
     .font(part ? .callout : .body)
     .padding(.vertical, part ? 3 : 8)

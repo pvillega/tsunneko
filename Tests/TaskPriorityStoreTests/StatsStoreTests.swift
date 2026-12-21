@@ -294,13 +294,22 @@ import Testing
       config: config(), now: now, workDays: [2, 3, 4, 5, 6], holidays: [])
     let lines = try store.statsCSV(config: config(), now: now, streaks: streaks)
       .dropFirst().components(separatedBy: "\r\n")
-    #expect(lines.contains("day,2026-12-07,2026-12-07,streak.taskDone.current,all,,,1,days,false"))
-    #expect(lines.contains("day,2026-12-08,2026-12-08,streak.taskDone.best,all,,,2,days,false"))
-    // Today is still open, so the week stands at Tuesday's run.
-    #expect(lines.contains("week,2026-12-07,2026-12-13,streak.taskDone.current,all,,,2,days,true"))
-    #expect(lines.contains("year,2026-01-01,2026-12-31,streak.taskDone.best,all,,,2,days,true"))
     #expect(
-      lines.contains("week,2026-12-07,2026-12-13,streak.weeklyReview.current,all,,,0,weeks,true"))
+      lines.contains(
+        "day,2026-12-07,2026-12-07,streak.taskDone.current,all,,,1,days,false,2026-12-07"))
+    #expect(
+      lines.contains("day,2026-12-08,2026-12-08,streak.taskDone.best,all,,,2,days,false,2026-12-07")
+    )
+    // Today is still open, so the week stands at Tuesday's run.
+    #expect(
+      lines.contains(
+        "week,2026-12-07,2026-12-13,streak.taskDone.current,all,,,2,days,true,2026-12-07"))
+    #expect(
+      lines.contains("year,2026-01-01,2026-12-31,streak.taskDone.best,all,,,2,days,true,2026-12-07")
+    )
+    #expect(
+      lines.contains(
+        "week,2026-12-07,2026-12-13,streak.weeklyReview.current,all,,,0,weeks,true,2026-12-07"))
     #expect(!lines.contains { $0.hasPrefix("day,") && $0.contains("streak.weeklyReview") })
     // Streak rows follow the cached metrics of the same period.
     let tuesday = lines.filter { $0.hasPrefix("day,2026-12-08,") }
@@ -324,12 +333,13 @@ import Testing
         .first { $0.hasPrefix(period) && $0.contains(",streak.weeklyReview.current,") }
     }
     // Partial because data starts on 21 December.
-    let december = "month,2026-12-01,2026-12-31,streak.weeklyReview.current,all,,,1,weeks,true"
+    let december =
+      "month,2026-12-01,2026-12-31,streak.weeklyReview.current,all,,,1,weeks,true,2026-12-21"
     #expect(try row("month,2026-12-01", at: "2027-01-01T12:00:00Z") == december)
     #expect(try row("month,2026-12-01", at: "2027-01-04T12:00:00Z") == december)
     #expect(
       try row("month,2027-01-01", at: "2027-01-01T12:00:00Z")
-        == "month,2027-01-01,2027-01-31,streak.weeklyReview.current,all,,,2,weeks,true")
+        == "month,2027-01-01,2027-01-31,streak.weeklyReview.current,all,,,2,weeks,true,2026-12-21")
   }
 
   @Test func csvKeepsItsHeaderAndMarksOpenPeriodsPartial() throws {
@@ -339,13 +349,53 @@ import Testing
     let csv = try store.statsCSV(config: config(), now: date("2026-12-09T10:00:00Z"))
     let lines = csv.dropFirst().components(separatedBy: "\r\n")
     // Columns are only ever added at the end; old files and scripts depend on this order.
-    #expect(lines[0] == "period,start,end,metric,group,group_id,group_name,value,unit,partial")
-    #expect(lines.contains("week,2026-12-07,2026-12-13,tasks.done,all,,,1,count,true"))
-    #expect(lines.contains("day,2026-12-08,2026-12-08,tasks.done,all,,,1,count,false"))
+    #expect(
+      lines[0] == "period,start,end,metric,group,group_id,group_name,value,unit,partial,data_start")
+    #expect(lines.contains("week,2026-12-07,2026-12-13,tasks.done,all,,,1,count,true,2026-12-08"))
+    #expect(lines.contains("day,2026-12-08,2026-12-08,tasks.done,all,,,1,count,false,2026-12-08"))
     #expect(
       lines.contains(
-        "week,2026-12-07,2026-12-13,tasks.done,area,\(work.id.uuidString),Work,1,count,true"))
+        "week,2026-12-07,2026-12-13,tasks.done,area,\(work.id.uuidString),Work,1,count,true,2026-12-08"
+      ))
     #expect(csv.hasPrefix("\u{FEFF}"))
+  }
+
+  @Test func reportAndCSVKeepSourceStartsAcrossPeriods() throws {
+    let store = try seeded()
+    let now = date("2026-12-15T10:00:00Z")
+    try store.record(
+      HistoryRecord(taskId: task, projectId: nil, kind: .captured, at: date("2026-12-07T10:00:00Z"))
+    )
+    try store.record(
+      HistoryRecord(taskId: task, projectId: nil, kind: .done, at: date("2026-12-08T10:00:00Z")))
+    try store.writer.write { db in
+      try db.execute(
+        sql: "UPDATE statMeta SET value = ? WHERE key = 'newEventsSince'",
+        arguments: [date("2026-12-09T10:00:00Z")])
+      try Store.sample(
+        db, day: LocalDay(iso: "2026-12-10")!, metric: StatMetric.inboxSample, 0, at: now)
+    }
+    let report = try store.statsReport(.week, offset: -1, config: config(), now: now)
+    #expect(report.dataStart?.iso == "2026-12-07")
+    #expect(report.dataStart(for: ["tasks.done"])?.iso == "2026-12-07")
+    #expect(report.dataStart(for: StatsReport.delayedParts)?.iso == "2026-12-09")
+    #expect(report.dataStart(for: ["inbox.size.end"])?.iso == "2026-12-10")
+    #expect(report.dataStart(for: ["calendar.commitments"]) == nil)
+    let streaks = try store.streaks(
+      config: config(), now: now, workDays: [2, 3, 4, 5, 6], holidays: [])
+    let lines = try store.statsCSV(config: config(), now: now, streaks: streaks)
+      .components(separatedBy: "\r\n")
+    #expect(lines.contains("week,2026-12-07,2026-12-13,tasks.done,all,,,1,count,false,2026-12-07"))
+    #expect(
+      lines.contains("week,2026-12-07,2026-12-13,tasks.clarified,all,,,0,count,true,2026-12-09"))
+    #expect(
+      lines.contains("week,2026-12-07,2026-12-13,inbox.size.end,all,,,0,count,true,2026-12-10"))
+    #expect(lines.contains("week,2026-12-07,2026-12-13,calendar.commitments,all,,,,count,false,"))
+    #expect(
+      lines.contains("day,2026-12-07,2026-12-07,inbox.size.end,all,,,,count,false,2026-12-10"))
+    #expect(
+      lines.contains(
+        "week,2026-12-07,2026-12-13,streak.weeklyReview.best,all,,,0,weeks,true,2026-12-08"))
   }
 }
 
@@ -443,7 +493,8 @@ import Testing
     try store.record(
       HistoryRecord(taskId: nil, projectId: nil, kind: .done, at: date("2026-12-01T09:00:00Z")))
     let incremental = try store.statsCSV(config: config, now: now)
-    #expect(incremental.contains("day,2026-12-06,2026-12-06,tasks.done,all,,,0,count,false"))
+    #expect(
+      incremental.contains("day,2026-12-06,2026-12-06,tasks.done,all,,,0,count,false,2026-12-01"))
     try store.writer.write { try $0.execute(sql: "DELETE FROM statMeta WHERE key = 'fingerprint'") }
     #expect(try store.statsCSV(config: config, now: now) == incremental)
   }
@@ -466,7 +517,7 @@ import Testing
     return StatsReport(
       period: StatPeriod(kind: .week, start: day, end: day.adding(days: 6)),
       current: day...day, previous: day...day, finished: false, values: now,
-      previousValues: before, dataStart: day)
+      previousValues: before, starts: [.log: day])
   }
 
   @Test func aMissShowsInAFirstWeekWithNothingToCompare() {
