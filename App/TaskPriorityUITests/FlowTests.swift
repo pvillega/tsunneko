@@ -99,10 +99,12 @@ enum Flow {
   }()
 
   /// The guide's bubble in the panel: one element whose label is its text, then "Not today".
-  @MainActor static func bubble(_ panel: XCUIElement) -> String? {
+  /// Where a bubble must show, pass a longer `timeout`: the guide can take a few seconds after the
+  /// panel opens. The short default keeps checks that may find no bubble fast.
+  @MainActor static func bubble(_ panel: XCUIElement, timeout: TimeInterval = 2) -> String? {
     let button = panel.buttons.matching(NSPredicate(format: "label ENDSWITH ', Not today'"))
       .firstMatch
-    guard button.waitForExistence(timeout: 2) else { return nil }
+    guard button.waitForExistence(timeout: timeout) else { return nil }
     return String(button.label.dropLast(", Not today".count))
   }
 
@@ -199,7 +201,7 @@ final class FlowTests: XCTestCase {
     XCTAssertTrue(panel.staticTexts[task].waitForNonExistence(timeout: 5))
     let next = Flow.nowTitle(panel)
     XCTAssertNotNil(next, panel.debugDescription)
-    XCTAssertNotNil(Flow.bubble(panel), "the guide reacts to Done")
+    XCTAssertNotNil(Flow.bubble(panel, timeout: 10), "the guide reacts to Done")
 
     Flow.relaunch(app)
     panel = Flow.openPanel(app)

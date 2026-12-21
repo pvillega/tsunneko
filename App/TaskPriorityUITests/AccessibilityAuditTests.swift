@@ -82,7 +82,7 @@ final class AccessibilityAuditTests: XCTestCase {
     let app = Flow.launchSetUp()
     let panel = Flow.openPanel(app)
     XCTAssertNotNil(Flow.nowTitle(panel))
-    XCTAssertNotNil(Flow.bubble(panel), "the guide's bubble is part of the audit")
+    XCTAssertNotNil(Flow.bubble(panel, timeout: 10), "the guide's bubble is part of the audit")
     try audit(app, "Now with a task", known: ["Action is missing: Change status"])
     panel.radioButtons["Today"].click()
     XCTAssertTrue(panel.staticTexts["Team standup"].waitForExistence(timeout: 5))
