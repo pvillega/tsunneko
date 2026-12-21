@@ -39,3 +39,5 @@ The full proposal, with the rules still to add, is the Amp document "Requirement
 The failure prints the shrunk input and a line such as ``Add `.fixedSeed("…")` to the Test to reproduce this issue.`` Add that trait after the test's display name, as in `@Test("NOW-2 · …", .fixedSeed("…"))`, to replay it while you fix the bug. The seed replays only with the same generators and the same PropertyBased version, so once the bug is fixed, remove the trait and add the shrunk input as an ordinary example test in the matching test target (such as `EngineTests` or `ReconcileTests`), named after the rule, so it outlives library and generator changes.
 
 Inputs are random on each run, so a failure can first show up on an unrelated push. Treat it as a real bug found late.
+
+Properties call `checkRule` (`Seeds.swift`) rather than `propertyCheck`. With `TP_PROPERTY_SEED` set to a number, as `.github/mutation.sh` does, every property draws the same inputs on every run, so a mutant counts as killed only by a failure that repeats. Such a failure prints the input as drawn, without shrinking; run the tests with the same `TP_PROPERTY_SEED` to replay it.

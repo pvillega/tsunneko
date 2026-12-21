@@ -64,7 +64,7 @@ let ruleGen = zip(
 @Suite struct RecurrenceInvariants {
   @Test("REC-1 · Repeat rules (section 4, 9aecd1b): every rule EventKit can build round-trips")
   func rulesRoundTripThroughSnapshotText() async {
-    await propertyCheck(count: 1000, input: ruleGen) { draw in
+    await checkRule(count: 1000, input: ruleGen) { draw in
       let rule = draw.rule
       // A UNTIL written in UTC reads the same whatever time zone the restore runs in.
       let zone = TimeZone(identifier: draw.timeZone)!

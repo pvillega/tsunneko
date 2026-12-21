@@ -42,7 +42,7 @@ let moreWorkGen = zip(pickGen, Gen.int(in: 0...2), Gen.int(in: 0...3000), Gen.bo
   @Test("NOW-8 · C6, Q11: more work on a project never makes it starving")
   func moreWorkNeverStarves() async {
     let reach = Reach()
-    await propertyCheck(count: 1000, input: moreWorkGen) { draw, index, extra, justNow in
+    await checkRule(count: 1000, input: moreWorkGen) { draw, index, extra, justNow in
       let world = PickWorld(draw)
       let project = world.projects[index]
       var busier = world.context
@@ -64,7 +64,7 @@ let moreWorkGen = zip(pickGen, Gen.int(in: 0...2), Gen.int(in: 0...3000), Gen.bo
     "TODAY-1 · C10, R2-Q4: Today lists up to 3 doable tasks per project, and Now's pick's group")
   func todayListsDoableTasks() async {
     let reach = Reach()
-    await propertyCheck(count: 2000, input: pickGen) { draw in
+    await checkRule(count: 2000, input: pickGen) { draw in
       let world = PickWorld(draw)
       let today = world.context.todayView()
       var states: Set<String> = []
@@ -107,7 +107,7 @@ let moreWorkGen = zip(pickGen, Gen.int(in: 0...2), Gen.int(in: 0...3000), Gen.bo
   @Test("TIME-1 · one countdown rule, 10 Dec 2026: countdowns end at leave-by, minutes rounded up")
   func countdownsEndAtLeaveBy() async {
     let reach = Reach()
-    await propertyCheck(count: 2000, input: zip(pickGen, Gen.int(in: 0...59))) {
+    await checkRule(count: 2000, input: zip(pickGen, Gen.int(in: 0...59))) {
       draw, pastTheMinute in
       let world = PickWorld(draw)
       // Seconds past the minute, so rounding up and rounding down give different minutes.
@@ -159,7 +159,7 @@ let moreWorkGen = zip(pickGen, Gen.int(in: 0...2), Gen.int(in: 0...3000), Gen.bo
   @Test("CAP-1 · Q14, R2-Q6: amber above 85%, red above 100%; a holiday never adds capacity")
   func capacityLevelsAndHolidays() async {
     let reach = Reach()
-    await propertyCheck(
+    await checkRule(
       count: 1000, input: zip(pickGen, Gen.int(in: 0...6), Gen.bool, Gen.int(in: 1...60))
     ) {
       draw, day, isHalf, scale in

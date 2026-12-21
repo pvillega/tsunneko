@@ -106,7 +106,7 @@ let nowGen = zip(
     "NOW-2 · C3, Q7 as changed 10 Dec 2026: a commitment takes over from leave-by until it ends")
   func takeoverRunsFromLeaveByToEnd() async {
     let reach = Reach()
-    await propertyCheck(count: 1000, input: nowGen) { draw in
+    await checkRule(count: 1000, input: nowGen) { draw in
       let context = draw.context
       let now = context.now
       let inWindow = context.events.filter { Requirement.leaveBy($0) <= now && now < $0.end }

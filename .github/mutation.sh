@@ -26,6 +26,10 @@ if [ ! -x "$tool/.build/debug/xcmutate" ]; then
 fi
 
 mkdir -p mutation-report
+# Every generated-input test draws the same inputs on every run (Tests/TaskPriorityInvariants/
+# Seeds.swift), so a mutant is killed only by a failure that repeats. Normal test runs keep a
+# fresh seed each time.
+export TP_PROPERTY_SEED="${TP_PROPERTY_SEED:-20261225}"
 # xcmutate 0.18.0 finds the test products of SwiftPM's native build system only on Linux.
 # Two compile jobs keep the build inside a small runner's memory.
 "$tool/.build/debug/xcmutate" run --package . --runner swiftpm \

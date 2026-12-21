@@ -221,7 +221,7 @@ let pickGen = zip(
   )
   func nowPicksOneDoableTask() async {
     let reach = Reach()
-    await propertyCheck(count: 2000, input: pickGen) { draw in
+    await checkRule(count: 2000, input: pickGen) { draw in
       let world = PickWorld(draw)
       let context = world.context
       let view = context.nowView()

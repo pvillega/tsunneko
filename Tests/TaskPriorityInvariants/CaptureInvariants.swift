@@ -17,7 +17,7 @@ let captureWordGen = Gen<String>.oneOf(
     let reach = Reach()
     let parser = CaptureParser(calendar: Calendar(identifier: .gregorian), areas: [], projects: [])
     let now = Date(timeIntervalSince1970: 1_797_000_000)
-    await propertyCheck(count: 1000, input: captureWordGen.array(of: 1...6).array(of: 1...4)) {
+    await checkRule(count: 1000, input: captureWordGen.array(of: 1...6).array(of: 1...4)) {
       lines in
       let text = lines.map { $0.joined(separator: " ") }
       let parses = parser.parseList(text.joined(separator: "\n"), now: now)

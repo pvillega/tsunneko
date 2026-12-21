@@ -280,7 +280,7 @@ let storeActionGen: Generator<StoreAction, AnySequence<Any>> = zip(
   )
   func actionsAndSyncsNeverDelete() async {
     let reach = Reach()
-    await propertyCheck(count: 200, input: storeActionGen.array(of: 0...30)) { actions in
+    await checkRule(count: 200, input: storeActionGen.array(of: 0...30)) { actions in
       let run = try StoreRun()
       for action in actions { try run.run(action) }
       try run.sync()
