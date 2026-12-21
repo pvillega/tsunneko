@@ -26,7 +26,7 @@ struct InboxPane: View {
               if let other = item.possibleDuplicateOf.flatMap(model.record) {
                 HStack(spacing: 6) {
                   Text("Possible duplicate of “\(other.title)”")
-                    .font(.caption).foregroundStyle(.orange).lineLimit(1)
+                    .font(.caption).foregroundStyle(.readable(.orange)).lineLimit(1)
                   Spacer()
                   Button("Merge") { model.merge([other.id, item.id]) }.capsuleButton()
                     .controlSize(.mini)
@@ -70,7 +70,8 @@ struct DuplicateGroups: View {
           systemImage: "square.on.square"
         )
         .font(.caption.weight(.semibold))
-        .foregroundStyle(groups.isEmpty ? AnyShapeStyle(.secondaryText) : AnyShapeStyle(.orange))
+        .foregroundStyle(
+          groups.isEmpty ? AnyShapeStyle(.secondaryText) : AnyShapeStyle(.readable(.orange)))
         ForEach(groups, id: \.self) { group in
           HStack(alignment: .top) {
             VStack(alignment: .leading) {

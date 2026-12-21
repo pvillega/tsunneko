@@ -69,6 +69,8 @@ extension XCTestCase {
       let window = NSWindow(
         contentRect: host.frame, styleMask: [.borderless], backing: .buffered, defer: false)
       window.appearance = NSAppearance(named: appearance)
+      // sRGB, not the screen's profile, which differs between Mac satellites and shifted colours.
+      window.colorSpace = .sRGB
       window.contentView = host
       host.layoutSubtreeIfNeeded()
       settle(host)

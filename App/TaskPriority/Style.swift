@@ -60,8 +60,9 @@ struct PanelGrey: ShapeStyle {
       return tertiary ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.secondary)
     }
     // Fixed greys: glass remaps the system's dynamic label colours, whatever their opacity.
+    // Dark enough on light glass, and light enough on dark glass, for 4.5:1 contrast.
     let dark = environment.colorScheme == .dark
-    let white: Double = tertiary ? (dark ? 0.72 : 0.42) : (dark ? 0.86 : 0.3)
+    let white: Double = tertiary ? (dark ? 0.82 : 0.3) : (dark ? 0.92 : 0.2)
     return AnyShapeStyle(Color(white: white))
   }
 }
@@ -69,6 +70,24 @@ struct PanelGrey: ShapeStyle {
 extension ShapeStyle where Self == PanelGrey {
   static var secondaryText: PanelGrey { PanelGrey(tertiary: false) }
   static var tertiaryText: PanelGrey { PanelGrey(tertiary: true) }
+}
+
+/// A coloured text style, such as orange for a warning, that stays readable on the panel's glass:
+/// there it is mixed toward black, or toward white in dark mode. Elsewhere it is the colour itself.
+struct ReadableTint: ShapeStyle {
+  let color: Color
+
+  func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
+    guard environment.onGlass else { return color }
+    let dark = environment.colorScheme == .dark
+    return color.mix(with: dark ? .white : .black, by: dark ? 0.5 : 0.55)
+  }
+}
+
+extension ShapeStyle where Self == ReadableTint {
+  /// Text in `color`, darkened or lightened on the panel's glass. Use it for coloured text, not
+  /// for fills.
+  static func readable(_ color: Color) -> ReadableTint { ReadableTint(color: color) }
 }
 
 extension View {
@@ -406,7 +425,7 @@ struct FitBar: View {
         Text("up to \(estimate.max)")
         if let wallLabel {
           Spacer()
-          Text(wallLabel).foregroundStyle(.orange).lineLimit(1)
+          Text(wallLabel).foregroundStyle(.readable(.orange)).lineLimit(1)
         }
       }
       .font(.number(11, weight: .semibold))
@@ -428,7 +447,7 @@ struct BigNumber: View {
       Text(text.dropLast()).font(.number(size))
       Text(String(text.last!)).font(.number(size / 2, weight: .semibold))
     }
-    .foregroundStyle(color)
+    .foregroundStyle(.readable(color))
   }
 }
 

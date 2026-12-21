@@ -39,7 +39,8 @@ struct FakeDataBadge: View {
       .foregroundStyle(.white)
       .padding(.horizontal, 8)
       .padding(.vertical, 3)
-      .background(.orange, in: Capsule())
+      // Dark enough behind the white text for 4.5:1 contrast.
+      .background(Color.orange.mix(with: .black, by: 0.35), in: Capsule())
       .help(
         "This build uses a fake data set, not your Reminders and Calendar. See Settings > Data.")
   }

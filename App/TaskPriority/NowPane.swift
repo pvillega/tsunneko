@@ -184,7 +184,9 @@ struct Chip: View {
       Text(text).lineLimit(1)
     }
     .font(.caption.weight(.medium))
-    .foregroundStyle(tint == .secondary ? AnyShapeStyle(.secondaryText) : AnyShapeStyle(tint))
+    .foregroundStyle(
+      tint == .secondary ? AnyShapeStyle(.secondaryText) : AnyShapeStyle(.readable(tint))
+    )
     .padding(.horizontal, 8)
     .frame(height: 22)
     .background(tint.opacity(0.12), in: Capsule())
@@ -228,7 +230,7 @@ struct CommitmentCard: View {
       HStack {
         Label(label, systemImage: start > now ? "car.fill" : "calendar")
           .font(.caption.weight(.semibold))
-          .foregroundStyle(tint)
+          .foregroundStyle(.readable(tint))
         Spacer()
         if start > now {
           BigNumber(
@@ -336,7 +338,7 @@ struct HeadsUpCard: View {
               Text("Next in \(minutes) min")
             }
           }
-          .font(.headline).foregroundStyle(.orange)
+          .font(.headline).foregroundStyle(.readable(.orange))
           Text(block.commitment.title).fontWeight(.semibold).lineLimit(1)
           Text(
             "\(block.start.formatted(date: .omitted, time: .shortened))–\(block.end.formatted(date: .omitted, time: .shortened))"

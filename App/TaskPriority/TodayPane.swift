@@ -80,7 +80,7 @@ struct TodayStats: View {
           Text("\(Int((load * 100).rounded()))").font(.number(22))
           Text("%").font(.number(12, weight: .semibold)).foregroundStyle(.secondaryText)
         }
-        .foregroundStyle(loadColor)
+        .foregroundStyle(.readable(loadColor))
         Text("planned load").font(.caption).foregroundStyle(.secondaryText)
         ProgressView(value: min(load, 1)).tint(loadColor).controlSize(.small)
       }
@@ -113,14 +113,14 @@ struct ShareStatus: View {
   var body: some View {
     if let behind = group.minutesBehindShare, group.project != nil {
       if behind == 0 {
-        Text("on share").foregroundStyle(.green)
+        Text("on share").foregroundStyle(.readable(.green))
       } else {
         Text("−\(behind / 60):\(String(format: "%02d", behind % 60)) behind")
           .foregroundStyle(
-            group.isStarving ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondaryText))
+            group.isStarving ? AnyShapeStyle(.readable(.orange)) : AnyShapeStyle(.secondaryText))
       }
     } else if group.isStarving {
-      Text("behind").foregroundStyle(.orange)
+      Text("behind").foregroundStyle(.readable(.orange))
     }
   }
 }
@@ -165,7 +165,7 @@ struct CommitmentRow: View {
       Spacer()
       if isNext, start > now {
         Text("in \(compactDuration(Int(start.timeIntervalSince(now) / 60)))")
-          .font(.number(11.5, weight: .semibold)).foregroundStyle(.orange)
+          .font(.number(11.5, weight: .semibold)).foregroundStyle(.readable(.orange))
       } else if case .event(let event) = commitment, let travel = event.travelMinutes, start > now {
         Label(
           start.addingTimeInterval(-Double(travel) * 60).formatted(
