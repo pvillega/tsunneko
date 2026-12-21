@@ -116,12 +116,12 @@ extension AppModel {
     return value
   }
 
-  /// The same streaks without the caches, for MCP calls, which arrive off the main thread.
-  nonisolated func uncachedStreaks(at now: Date) throws -> [Streak] {
+  /// MCP reads completions and stored holidays fresh, sharing only the calendar scan.
+  nonisolated func mcpStreaks(at now: Date) throws -> [Streak] {
     let settings = AppSettings.load()
     return try store.streaks(
       config: Self.statsConfig(settings), now: now, workDays: settings.workDays,
-      holidays: (try? uncachedDaysOff(at: now)) ?? [])
+      holidays: try calendarHolidays(at: now, settings: settings))
   }
 
   /// Holidays stored in the app, plus each day of calendar time off since stats data starts,
@@ -130,27 +130,22 @@ extension AppModel {
   func daysOff(at now: Date) -> [Holiday] {
     let key = "\(revision) \(LocalDay(now, calendar: .current).iso)"
     if let cached = daysOffCache, cached.key == key { return cached.value }
-    guard let holidays = try? uncachedDaysOff(at: now) else { return [] }
+    guard let holidays = try? store.holidays() + calendarHolidays(at: now, settings: settings)
+    else { return [] }
     daysOffCache = (key, holidays)
     return holidays
   }
 
-  nonisolated func uncachedDaysOff(at now: Date) throws -> [Holiday] {
-    let context = try engineContext(now: now)
-    var holidays = context.holidays
+  private nonisolated func calendarHolidays(at now: Date, settings: AppSettings) throws -> [Holiday]
+  {
     let calendar = Calendar.current
-    let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now))!
-    let config = Self.statsConfig(AppSettings.load())
-    let start = (try? store.statsLogStart(config))?.start(in: calendar) ?? end
-    for event in bridge.events(in: DateInterval(start: min(start, end), end: end))
-    where context.isDayOff(event) && context.marks[event.key] != .skipped {
-      var day = calendar.startOfDay(for: event.start)
-      while day < event.end && day < end {
-        holidays.append(Holiday(day: day))
-        day = calendar.date(byAdding: .day, value: 1, to: day)!
-      }
-    }
-    return holidays
+    guard let start = try store.statsLogStart(Self.statsConfig(settings)) else { return [] }
+    let context = EngineContext(
+      now: now, calendar: calendar,
+      commitmentCalendarIDs: settings.commitmentCalendarIDs.isEmpty
+        ? nil : settings.commitmentCalendarIDs,
+      marks: try store.marks(), classifications: try store.classifications())
+    return calendarDaysOff.days(since: start.start(in: calendar), context: context)
   }
 
   /// Settings › Data: saves every stats period as CSV where the owner chooses.

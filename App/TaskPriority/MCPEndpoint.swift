@@ -20,7 +20,7 @@ enum MCPEndpoint {
       },
       clock: { AppClock.now },
       statsConfig: { AppModel.statsConfig(AppSettings.load()) },
-      streaks: { now in try model.uncachedStreaks(at: now) })
+      streaks: { now in try model.mcpStreaks(at: now) })
     let server = IPCServer(
       path: model.dataDirectory.appendingPathComponent(IPCSocket.fileName).path, handler: handler)
     do {

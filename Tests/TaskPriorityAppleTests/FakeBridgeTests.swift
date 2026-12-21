@@ -30,6 +30,44 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     try FakeBridge(fileURL: file, calendar: calendar, clock: { now })
   }
 
+  @Test func historicalDaysOffFollowCalendarAndOccurrenceChanges() throws {
+    let bridge = try open()
+    defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+    let cache = CalendarDaysOff(bridge: bridge)
+    let start = at(2017, 12, 1)
+    let first = at(2018, 1, 1)
+    let last = at(2026, 12, 7)
+    var data = bridge.current
+    data.events = [
+      .init(
+        id: "old", calendarID: "work", title: "Holiday", start: first, end: at(2018, 1, 2),
+        isAllDay: true),
+      .init(
+        id: "leave", calendarID: "home", title: "Leave", start: last, end: at(2026, 12, 9),
+        isAllDay: true),
+    ]
+    try bridge.replace(with: data)
+    var context = EngineContext(now: now, calendar: calendar)
+    func days() -> Set<Date> { Set(cache.days(since: start, context: context).map(\.day)) }
+    #expect(days() == [first, last])
+    context.now = at(2026, 12, 7, 15)
+    #expect(days() == [first, last])
+    context.commitmentCalendarIDs = ["work"]
+    #expect(days() == [first])
+    context.classifications["leave"] = .timeOff
+    #expect(days() == [first, last])
+    context.marks[OccurrenceKey(externalIdentifier: "old", occurrenceDate: first)] = .skipped
+    #expect(days() == [last])
+    context.now = at(2026, 12, 8)
+    #expect(days() == [last, at(2026, 12, 8)])
+    data.events.removeLast()
+    try bridge.replace(with: data)
+    #expect(days().isEmpty)
+    context.marks = [:]
+    #expect(cache.days(since: at(2019, 1, 1), context: context).isEmpty)
+    #expect(days() == [first])
+  }
+
   @Test func fakeLocationsNeverRequestLiveRoutes() throws {
     let bridge = try open()
     defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }

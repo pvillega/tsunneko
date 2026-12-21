@@ -12,6 +12,7 @@ import TaskPriorityStore
 final class AppModel {
   /// Real EventKit, or the fake data set in Debug builds (see `DataSource`).
   let bridge: any RemindersBridge
+  let calendarDaysOff: CalendarDaysOff
   let travel = TravelEstimator()
   private let location = CLLocationManager()
   let store: Store
@@ -61,6 +62,7 @@ final class AppModel {
     try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
     dataDirectory = base
     bridge = DataSource.current.makeBridge(dataDirectory: base)
+    calendarDaysOff = CalendarDaysOff(bridge: bridge)
     do {
       store = try Store(path: base.appendingPathComponent("task-priority.sqlite").path)
     } catch {
