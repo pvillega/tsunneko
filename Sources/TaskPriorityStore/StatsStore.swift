@@ -269,7 +269,7 @@ extension Store {
     let windows = config.calendar.comparison(for: period, today: today)
     let values = try statValues(period)
     let previous = try statValues(range: windows.previous, config: config)
-    let starts = try writer.read { try Self.dataStart($0, config) }
+    let starts = try writer.read { try Self.dataStart($0, config).filter { $0.value <= today } }
     var report = StatsReport(
       period: period, current: windows.current, previous: windows.previous,
       finished: today > period.end,
@@ -341,7 +341,7 @@ extension Store {
     let today = config.day(now)
     return try writer.read { db in
       let names = try Self.groupNames(db)
-      let starts = try Self.dataStart(db, config)
+      let starts = try Self.dataStart(db, config).filter { $0.value <= today }
       let order = Dictionary(
         StatMetric.all.enumerated().map { ($0.element.id, $0.offset) }
       ) { first, _ in first }

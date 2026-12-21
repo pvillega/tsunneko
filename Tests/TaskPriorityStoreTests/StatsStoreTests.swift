@@ -438,6 +438,11 @@ import Testing
     #expect(report.dataStart(for: StatsReport.delayedParts)?.iso == "2026-12-09")
     #expect(report.dataStart(for: ["inbox.size.end"])?.iso == "2026-12-10")
     #expect(report.dataStart(for: ["calendar.commitments"]) == nil)
+    let earlier = date("2026-12-08T12:00:00Z")
+    let beforeTracking = try store.statsReport(.week, config: config(), now: earlier)
+    #expect(beforeTracking.dataStart(for: ["tasks.clarified"]) == nil)
+    let earlyCSV = try store.statsCSV(config: config(), now: earlier)
+    #expect(earlyCSV.contains("week,2026-12-07,2026-12-13,tasks.clarified,all,,,,count,true,\r\n"))
     let streaks = try store.streaks(
       config: config(), now: now, workDays: [2, 3, 4, 5, 6], holidays: [])
     let lines = try store.statsCSV(config: config(), now: now, streaks: streaks)
