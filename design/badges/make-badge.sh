@@ -63,12 +63,16 @@ else
 fi
 
 # 4. Exports: 512 px for the app (256 pt @2x), flattened 1024 px for Game Center (it masks a
-#    circle the size of the image), and a preview of the locked state the app draws at run time.
+#    circle the size of the image), and a preview of the locked state the app draws at run time
+#    (visible badges only).
 names=("$id")
 for ((k = 1; k <= tiers; k++)); do names+=("$id-t$k"); done
 for n in "${names[@]}"; do
   magick "out/$n.png" -resize 512x512 "out/$n@512.png"
   magick "out/$n.png" -background '#4B3FE0' -flatten -alpha off "out/gc/$n.png"
 done
-magick "out/$id.png" -modulate 100,0 -channel A -evaluate multiply 0.45 +channel "out/$id-locked.png"
+# Hidden badges show nothing until earned, so they get no locked preview.
+if [ "$(echo "$b" | jq -r '.hidden // false')" != true ]; then
+  magick "out/$id.png" -modulate 100,0 -channel A -evaluate multiply 0.45 +channel "out/$id-locked.png"
+fi
 echo "made out/$id.png ($tiers tiers)"

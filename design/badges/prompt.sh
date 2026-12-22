@@ -15,7 +15,8 @@ fi
 jq -r --rawfile t prompt-template.txt --argjson b "$b" '
   . as $d
   | (if $b.mascot
-     then "The \($b.mascot) is the mascot from the first reference image, identical design: \($d.mascots[$b.mascot].description). "
+     then ($d.mascots[$b.mascot].name // "the \($b.mascot)") as $n
+       | "\($n[:1] | ascii_upcase)\($n[1:]) is the mascot from the first reference image, identical design: \($d.mascots[$b.mascot].description). "
      else "" end) as $mascot
   | $t | rtrimstr("\n")
   | gsub("\\{subject\\}"; $b.subject)

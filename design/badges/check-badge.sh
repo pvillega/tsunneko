@@ -50,7 +50,9 @@ rule "$(awk -v c=$cover 'BEGIN { print (c >= 0.20 && c <= 0.60) }')" \
 
 # Palette. "Coloured" pixels are opaque and not grey or lavender white. Among them:
 #   indigo-violet must dominate (approved arts 83 to 96%), not counting the mascot's own colours,
-#   the group accent stays a detail (approved 4 to 14%),
+#   the group accent stays a detail (approved 4 to 14%), not counting pixels that match the
+#   mascot's own colours: a brown, orange or yellow guide would otherwise read as all accent, so
+#   for those guides the contact sheet judges the accent,
 #   and almost nothing falls outside indigo-violet, the accent and the mascot colours (approved 0 to 3%).
 ah=$(hue "$accent")
 mh=""
@@ -63,7 +65,7 @@ m_near=$(near $mh)
 n_col=$(count "$coloured")
 n_own=$(count "$coloured && !($base) && $m_near")
 n_base=$(count "$coloured && $base")
-n_acc=$(count "$coloured && !($base) && $(near $ah)")
+n_acc=$(count "$coloured && !($base) && $(near $ah) && !$m_near")
 n_off=$(count "$coloured && !($base || $(near $ah $mh))")
 s_base=$(frac $n_base "$(awk -v c=$n_col -v o=$n_own 'BEGIN { print c - o }')")
 s_acc=$(frac $n_acc $n_col)
