@@ -132,4 +132,22 @@ extension StatsStoreTests {
     #expect(value("projects.recovered") == 0)
     #expect(value("tasks.done") == 0)
   }
+
+  @Test func anEpisodeThatEndedBeforeTheRangeAddsNoNeglect() throws {
+    let store = try tracking()
+    let project = Project(name: "Alpha", areaID: work.id, share: 0.5)
+    let start = date("2026-12-01T09:00:00Z")
+    try store.save(ProjectRecord(project, at: start), at: start)
+    for (kind, at) in [
+      (HistoryRecord.Kind.projectStarving, "2026-12-08T09:00:00Z"),
+      (.projectRecovered, "2026-12-09T20:00:00Z"),
+    ] {
+      try store.record(
+        HistoryRecord(taskId: nil, projectId: project.id, kind: kind, at: date(at), utcOffset: 0))
+    }
+    let range = LocalDay(iso: "2026-12-10")!...LocalDay(iso: "2026-12-12")!
+    let values = try store.statValues(range: range, config: config())
+    #expect(
+      values.first { $0.metric == "projects.neglectedMinutes" && $0.group == .all }?.value == 0)
+  }
 }

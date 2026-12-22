@@ -200,6 +200,19 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     }
   }
 
+  @Test func swappingToAProjectPicksItsFirstTaskThatCanBeDoneNow() throws {
+    // Ranked first but deferred to tomorrow: not one to swap to.
+    let later = TaskItem(
+      title: "Later", areaID: work.id, projectID: alpha.id, createdAt: now,
+      deferUntil: now.addingTimeInterval(86_400), planRank: 0)
+    let ready = TaskItem(
+      title: "Ready", areaID: work.id, projectID: alpha.id, createdAt: now, planRank: 1)
+    for item in [later, ready] { try service.store.save(TaskRecord(item, at: now), at: now) }
+    let context = EngineContext(
+      now: now, calendar: calendar, areas: [work], projects: [alpha], tasks: [later, ready])
+    #expect(try service.swap(to: alpha.id, context: context)?.id == ready.id)
+  }
+
   @Test func completeAndSnoozeFeedHistoryAndTheEngine() throws {
     let item = try service.capture("draft spec", calendar: calendar, now: now)[0]
     _ = try service.clarify(

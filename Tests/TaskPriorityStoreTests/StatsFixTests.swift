@@ -103,6 +103,11 @@ import Testing
     let (onTime, onTimeService, onTimeID) = try seeded(deadline: deadline)
     try onTimeService.complete(onTimeID, now: deadline)
     #expect(try rows(onTime, .deadlineMissed) == 0)
+
+    // A sync at the deadline itself: not missed yet.
+    let (atDeadline, _, _) = try seeded(deadline: deadline)
+    try tick(atDeadline, now: deadline)
+    #expect(try rows(atDeadline, .deadlineMissed) == 0)
   }
 
   func tick(_ store: Store, now: Date, rituals: [Ritual] = []) throws {

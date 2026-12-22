@@ -84,4 +84,16 @@ extension StatsStoreTests {
     #expect(try planned("2026-12-06", "2026-12-06") == 1)
     #expect(try planned("2026-12-14", "2026-12-20") == nil)
   }
+
+  @Test func replanningAddsTasksThatFollowOneAlreadyPlanned() throws {
+    let store = try seeded()
+    let monday = date("2026-12-07T09:00:00Z")
+    var later = TaskRecord(inbox: "Added later", at: monday)
+    later.status = .next
+    try store.save(later, at: monday)
+    try store.recordPlan([task], at: monday, config: config())
+    try store.recordPlan([task, later.id], at: monday.addingTimeInterval(60), config: config())
+    let planned = try store.history(since: monday).filter { $0.kind == .planned }
+    #expect(planned.map(\.taskId) == [task, later.id])
+  }
 }

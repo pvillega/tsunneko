@@ -791,6 +791,15 @@ func pickedTitle(_ view: NowView) -> String? {
   #expect(load.timeOff == [tuesdayOff.key])
 }
 
+@Test func aCommitmentStartingAtMidnightCountsWithItsTravelOnThatDay() {
+  let f = Fixture()
+  let flight = event("Early flight", start: Week.at(1, 0), minutes: 30, travel: 40)
+  let load = f.context(now: Week.at(1, 12), tasks: []).calendarLoad(
+    [flight], on: LocalDay(year: 2026, month: 12, day: 8))
+  #expect(load.commitments == [flight.key])
+  #expect(load.travelMinutes == 40)
+}
+
 @Test func aWeekWithNoHoursAndNothingPlannedIsNotOverCapacity() {
   let empty = Capacity(availableMinutes: 0, plannedMinutes: 0)
   // Weekly review hides a load that is not finite; it is never NaN.

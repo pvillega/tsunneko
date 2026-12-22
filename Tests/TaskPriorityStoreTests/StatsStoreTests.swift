@@ -793,6 +793,24 @@ import Testing
     #expect(recovered.highlights == [.projectsRecovered])
   }
 
+  @Test func aChangeOfExactlyTenPointsShowsAndPlanKeptWinsATie() {
+    let before: [String: Double?] = [
+      "plan.kept": 5, "plan.planned": 10, "picks.finished": 5, "picks.shown": 10,
+    ]
+    let picks = report(
+      ["plan.kept": 5, "plan.planned": 10, "picks.finished": 6, "picks.shown": 10], before)
+    #expect(picks.highlights == [.picksFinished])
+    let both = report(
+      ["plan.kept": 7, "plan.planned": 10, "picks.finished": 7, "picks.shown": 10], before)
+    #expect(both.highlights == [.planKept])
+  }
+
+  @Test func aShareOfNothingPlannedHasNoValue() {
+    let r = report(["plan.kept": 0, "plan.planned": 0], ["plan.kept": 1, "plan.planned": 4])
+    #expect(r.percent("plan.kept", "plan.planned") == nil)
+    #expect(r.percent("plan.kept", "plan.planned", previous: true) == 25)
+  }
+
   @Test func delayedNeedsEveryPart() {
     let r = report(
       ["tasks.snoozed": 4, "appointments.missed": 1, "deadlines.missed": 0],
