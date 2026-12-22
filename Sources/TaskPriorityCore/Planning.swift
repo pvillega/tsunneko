@@ -102,7 +102,8 @@ public func limitWarnings(
     warnings.append(
       .activeProjects(kind: .personal, count: personal, limit: limits.activePersonalProjects))
   }
-  if let capacity, capacity.load > limits.plannedCapacityFraction {
+  // Nothing planned is never over capacity, even in a week with no hours (as in `level`).
+  if let capacity, capacity.plannedMinutes > 0, capacity.load > limits.plannedCapacityFraction {
     warnings.append(.plannedHours(load: capacity.load, limit: limits.plannedCapacityFraction))
   }
   if dailyPlanCount > limits.tasksInDailyPlan {

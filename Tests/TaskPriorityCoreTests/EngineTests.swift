@@ -790,3 +790,11 @@ func pickedTitle(_ view: NowView) -> String? {
   // An all-day event ends where the next day starts and still belongs to its own day.
   #expect(load.timeOff == [tuesdayOff.key])
 }
+
+@Test func aWeekWithNoHoursAndNothingPlannedIsNotOverCapacity() {
+  let empty = Capacity(availableMinutes: 0, plannedMinutes: 0)
+  // Weekly review hides a load that is not finite; it is never NaN.
+  #expect(empty.load == .infinity)
+  #expect(
+    limitWarnings(areas: [], projects: [], goals: [], capacity: empty, dailyPlanCount: 0).isEmpty)
+}
