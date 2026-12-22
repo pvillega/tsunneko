@@ -1,0 +1,444 @@
+{
+  "accepted" : [
+    {
+      "acceptedAt" : "2026-12-22T02:25:39Z",
+      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:)::boundary::65f7bf8668a2785e",
+      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:34:50 < -> <=",
+      "reason" : "min(by:) with <= picks the last of occurrences that start at the same moment; one series never has two occurrences with the same start, so the same one is picked."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:11Z",
+      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:)::boundary::ae7a152ffff5f51b",
+      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:50:47 < -> <=",
+      "reason" : "Series sort: < to <= only changes the order of two series with the same kind and title, which Dictionary grouping already leaves unspecified."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:)::boundary::dd7f6a53155ee998",
+      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:35:67 < -> <=",
+      "reason" : "min(by:) with <= picks the last of occurrences that start at the same moment; one series never has two occurrences with the same start, so the same one is picked."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:11Z",
+      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.sameDayCandidates(in:)::operand-removal::69b9a16091c11dca",
+      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:58:22 $0.id != id -> true",
+      "reason" : "A series is always in its own calendar, so the calendarID check already leaves it out of its own candidates."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:11Z",
+      "key" : "Sources/TaskPriorityCore/DayTimeline.swift::extension EngineContext.dayTimeline()::boundary::76334987840e9550",
+      "location" : "Sources/TaskPriorityCore/DayTimeline.swift:62:28 < -> <=",
+      "reason" : "Sorting blocks by start with <= only reorders blocks that start at the same moment, whose order is already arbitrary."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:11Z",
+      "key" : "Sources/TaskPriorityCore/DayTimeline.swift::extension EngineContext.dayTimeline()::loop-control::d50d6f469d6b3464",
+      "location" : "Sources/TaskPriorityCore/DayTimeline.swift:69:9 break -> continue",
+      "reason" : "The strip uses the day's first work window; break and continue differ only with two windows on one weekday, and the app builds a single weekly window (AppSettings.workHours)."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:11Z",
+      "key" : "Sources/TaskPriorityCore/DayTimeline.swift::extension EngineContext.union(_:)::boundary::238a2f9b12cc5b7f",
+      "location" : "Sources/TaskPriorityCore/DayTimeline.swift:109:49 <= -> <",
+      "reason" : "With < two touching intervals stay separate instead of merging; union only feeds summed durations, which are the same."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:11Z",
+      "key" : "Sources/TaskPriorityCore/DayTimeline.swift::extension EngineContext.union(_:)::boundary::bbce04e1a90389cf",
+      "location" : "Sources/TaskPriorityCore/DayTimeline.swift:108:53 < -> <=",
+      "reason" : "union sorts by start; with <= intervals that start together may swap, and they merge into the same interval either way."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.allDayToday::boundary::e8cf8dc4aa7c71c8",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:203:25 < -> <=",
+      "reason" : "Sorting the all-day strip by title with <= only reorders events with the same title."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.currentCommitment()::boundary::ff8d2fbb464ba695",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:216:51 < -> <=",
+      "reason" : "When two current commitments start at the same moment, either may show; <= only picks the other one."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:11Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.holiday(on:)::condition-constant::ea85ba877ee72e10",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:132:20 !marked.isHalf -> false",
+      "reason" : "Skipping the early return for a full marked holiday still ends in a full holiday: a Calendar day off on that day gives one, and otherwise the marked one is returned."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.isCueDue(_:)::operand-removal::8064508378653530",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:248:12 time <= now -> true",
+      "reason" : "isCueDue only sees eligible tasks, and a task whose time is still to come is not eligible, so time <= now always holds there."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.isWorkDay(_:)::boolean-literal::6b7b2244692cac80",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:158:14 false -> true",
+      "reason" : "Work hours are always one weekly window (AppSettings.workHours), so the closure's return for any other window never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.missedAppointments::boolean-literal::82cfb3951102476c",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:221:92 false -> true",
+      "reason" : "isAppointment requires a time, so task.time is never nil here and the ?? fallback never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.missedAppointments::boundary::3b450603077d7618",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:222:25 < -> <=",
+      "reason" : "Sorts missed appointments by time; <= differs from < only for two at the same time, whose order is arbitrary either way."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.nowView()::boundary::d3a3622e8af487fb",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:340:66 < -> <=",
+      "reason" : "Sorting due cues by time with <= only changes which of two cues due at the same moment wins."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.planOrder(_:_:)::boundary::40f194ccbb77f868",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:266:50 < -> <=",
+      "reason" : "The case requires l != r, so < and <= agree on every deadline that reaches it."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.planOrder(_:_:)::boundary::cf0024f60b6a024d",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:260:50 < -> <=",
+      "reason" : "The case already requires l != r, so l <= r and l < r agree."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Engine.swift::extension EngineContext.starvingProjects::boundary::02e93ae147083708",
+      "location" : "Sources/TaskPriorityCore/Engine.swift:321:20 > -> >=",
+      "reason" : "Sorting starving projects with >= only reorders projects with equal scores."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Models.swift::AvailabilityWindow.firstOpening(in:calendar:)::boundary::471efd0c933e8e27",
+      "location" : "Sources/TaskPriorityCore/Models.swift:54:19 >= -> >",
+      "reason" : "An opening exactly at the range start means the window is open then, and the contains check above already returned it."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Models.swift::AvailabilityWindow.firstOpening(in:calendar:)::boundary::c1abb57a1db96702",
+      "location" : "Sources/TaskPriorityCore/Models.swift:54:43 < -> <=",
+      "reason" : "The only caller searches up to midnight, and openings are found from day starts before it, so an opening never equals the range end."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Models.swift::AvailabilityWindow.firstOpening(in:calendar:)::boundary::f1901fdaf72f0cc0",
+      "location" : "Sources/TaskPriorityCore/Models.swift:49:17 < -> <=",
+      "reason" : "The extra day that <= allows starts at the range end, so its opening fails the opening < range.end check anyway."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityCore/NeglectStats.swift::extension StatsEngine.neglectStats(_:range:add:)::boundary::b2b9e9928591aacf",
+      "location" : "Sources/TaskPriorityCore/NeglectStats.swift:55:66 < -> <=",
+      "reason" : "Sorts dictionary keys, which are distinct; < and <= agree on distinct UUID strings."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityCore/NeglectStats.swift::extension StatsEngine.neglectStats(_:range:add:)::loop-control::451fb708949b0599",
+      "location" : "Sources/TaskPriorityCore/NeglectStats.swift:25:41 break -> continue",
+      "reason" : "neglectEvents is sorted by day, so every event after the first one past the range is past it too; continue skips them one by one where break stops, with the same result."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityCore/NeglectStats.swift::extension StatsEngine.neglectStats(_:range:add:)::loop-control::480796eb1b6568de",
+      "location" : "Sources/TaskPriorityCore/NeglectStats.swift:26:45 continue -> break",
+      "reason" : "Every neglect event has a project: starving and recovered rows are logged per project, and a swap is logged with the project swapped to (TaskService), so this guard never skips one."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityCore/Planning.swift::extension EngineContext.capacity(week:planned:)::boolean-literal::efbf8b18cf5197bd",
+      "location" : "Sources/TaskPriorityCore/Planning.swift:34:16 false -> true",
+      "reason" : "Work hours are always one weekly window (AppSettings.workHours), so the closure's return for any other window never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Planning.swift::extension EngineContext.capacity(week:planned:)::operand-removal::c87694183a3f10f3",
+      "location" : "Sources/TaskPriorityCore/Planning.swift:48:52 $0.availability != .free -> true",
+      "reason" : "isCommitment already leaves out free events, so the availability != .free check is redundant."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityCore/Stats.swift::StatsEngine.compute(_:range:)::boundary::16670217fbee42fa",
+      "location" : "Sources/TaskPriorityCore/Stats.swift:516:66 < -> <=",
+      "reason" : "Sorts dictionary keys, which are distinct; < and <= agree on distinct UUID strings."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Stats.swift::StatsEngine.compute(_:range:)::boundary::49c5fb01cd3fabee",
+      "location" : "Sources/TaskPriorityCore/Stats.swift:578:66 < -> <=",
+      "reason" : "Goal IDs are unique keys, so sorting them with <= gives the same order."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Stats.swift::StatsInput.init(events:samples:daysOff:weeklyPlans:dataStart:)::boundary::c764283b744884c2",
+      "location" : "Sources/TaskPriorityCore/Stats.swift:449:44 < -> <=",
+      "reason" : "Samples sorted by day with <= only reorder samples of the same day, which are of different metrics (one row per day and metric) and are read per metric."
+    },
+    {
+      "acceptedAt" : "2026-12-22T03:07:06Z",
+      "key" : "Sources/TaskPriorityCore/Streaks.swift::Streak.last(through:)::operand-removal::9bca213fb93223d9",
+      "location" : "Sources/TaskPriorityCore/Streaks.swift:46:39 $0 == marks.count - 1 -> true",
+      "reason" : "Dropping $0 == marks.count - 1 makes every mark match once day >= today, and indices.last still picks the last one, as before."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityCore/Today.swift::extension EngineContext.todayView(tasksPerProject:)::boundary::49211ef4f5cfe745",
+      "location" : "Sources/TaskPriorityCore/Today.swift:75:49 < -> <=",
+      "reason" : "Groups with the same weekly hours sort by name; <= differs from < only for two projects with the same name, whose order is arbitrary either way."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Today.swift::extension EngineContext.todayView(tasksPerProject:)::boundary::ad62035a56ae4d5c",
+      "location" : "Sources/TaskPriorityCore/Today.swift:57:73 < -> <=",
+      "reason" : "Sorting commitments by start with <= only reorders commitments that start at the same moment."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:12Z",
+      "key" : "Sources/TaskPriorityCore/Today.swift::extension EngineContext.todayView(tasksPerProject:)::boundary::bb324f5023d5458b",
+      "location" : "Sources/TaskPriorityCore/Today.swift:75:25 > -> >=",
+      "reason" : "Project groups with equal weekly hours are ordered by name; <= differs only for two projects with the same name."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityCore/WeeklyAdherence.swift::extension StatsInput.weeklyAdherence(in:)::loop-control::06c414418028a778",
+      "location" : "Sources/TaskPriorityCore/WeeklyAdherence.swift:20:46 continue -> break",
+      "reason" : "Done events are always logged with their task (TaskService.complete and Reconcile), so this guard never skips one."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityStore/CalendarStats.swift::extension Store.calendarOutcomes(_:range:samples:daysOff:)::loop-control::78ec4963bed6082d",
+      "location" : "Sources/TaskPriorityStore/CalendarStats.swift:52:56 continue -> break",
+      "reason" : "statSample.day is written by the app as an ISO date, so it always parses and this guard never skips a row."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityStore/Reconcile.swift::extension Store.reconcile(reminders:roles:projectAreas:importAsNext:now:)::loop-control::05f72bf155b4eab7",
+      "location" : "Sources/TaskPriorityStore/Reconcile.swift:207:9 break -> continue",
+      "reason" : "The guard at the top of the import loop already skips reminders in the Rituals list, so this case never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/RecurrenceRule.swift::RecurrenceRule.date(_:timeZone:).number(_:_:)::operand-removal::b8e24bc4659b0474",
+      "location" : "Sources/TaskPriorityStore/RecurrenceRule.swift:154:34 $0.isASCII -> true",
+      "reason" : "Int(_:) reads only ASCII digits, so a non-ASCII digit is rejected without the isASCII check."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/RecurrenceRule.swift::RecurrenceRule.init?(_:timeZone:)::operand-removal::5c769907ece15433",
+      "location" : "Sources/TaskPriorityStore/RecurrenceRule.swift:69:48 $0 == \" \" -> false",
+      "reason" : "Not dropping spaces after RRULE changes nothing: the fields are trimmed of whitespace before they are split."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/Snapshot.swift::SnapshotStore.files()::boundary::8866a2547b6439f0",
+      "location" : "Sources/TaskPriorityStore/Snapshot.swift:123:36 > -> >=",
+      "reason" : "Snapshot file names are unique, so sorting them with >= gives the same order."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.dataStart(_:_:)::boolean-literal::602ba1b0025342be",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:511:9 false -> true",
+      "reason" : "Goal rows have no utcOffset column, so reading it gives nil and the day uses the stats zone either way."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.dataStart(_:_:)::boolean-literal::ae743b0889658467",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:519:9 false -> true",
+      "reason" : "Occurrence marks have no utcOffset column, so reading it gives nil and the day uses the stats zone either way."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.input(_:_:range:).add(_:)::boundary::3300d80e72741dbc",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:621:23 < -> <=",
+      "reason" : "Events on the range's first day already pass range.contains, so < and <= keep the same events."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:14Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.input(_:_:range:).add(_:)::logical-connector::3ad98ac36547fd00",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:622:11 && -> ||",
+      "reason" : "Only adds other events from the read margin before the range; StatsEngine counts by day within the range, so values are unchanged (checked with a done event the evening before)."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:14Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.input(_:_:range:).add(_:)::operand-removal::1e30e5b5020761f3",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:622:14 (event.kind == .projectStarving || event.kind == .projectRecovered) -> true",
+      "reason" : "Same as #1295: extra events before the range are ignored by StatsEngine."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.input(_:_:range:).add(_:)::operand-removal::272ff3ef136dd1bd",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:621:13 event.day < range.lowerBound -> true",
+      "reason" : "Only adds starving/recovered events from outside the range (after it, within the read margin); StatsEngine counts events by day within the range, so values are unchanged (checked with a recovery the day after the range)."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:42Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.logMissed(_:_:task:project:at:)::boolean-literal::9f84a0ea56135458",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:894:54 false -> true",
+      "reason" : "SELECT EXISTS always returns one row, so fetchOne never returns nil and the ?? fallback never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recompute(_:_:days:today:now:)::condition-constant::76166b28fb0fd190",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:470:10 event.kind == .projectRecovered -> false",
+      "reason" : "The open set only decides whether openNeglectMinute is kept; keeping it stale makes later refreshes recompute today again with the same values."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recompute(_:_:days:today:now:)::condition-constant::e4c2d7e203a3b922",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:472:8 open.isEmpty -> false",
+      "reason" : "Keeping a stale openNeglectMinute only makes later refreshes recompute today again, which gives the same values; extra work, same cache."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recompute(_:_:days:today:now:)::side-effect-removal::0dcf950a26d146c5",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:473:7 remove `try db.execute(sql: \"DELETE FROM statMeta WHERE key = 'openNeglectMinute'\")`",
+      "reason" : "Same as #1261: a leftover openNeglectMinute causes an idempotent recompute of today."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recompute(_:_:days:today:now:)::side-effect-removal::8fe378cca178adba",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:470:44 remove `open.remove(id)`",
+      "reason" : "A recovery left in the open set only keeps openNeglectMinute, which makes later refreshes recompute today again with the same values."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:42Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recordPickShown(_:at:config:)::boolean-literal::6dce22931a68ab8b",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:917:51 false -> true",
+      "reason" : "SELECT EXISTS always returns one row, so fetchOne never returns nil and the ?? fallback never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:42Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recordPlan(_:at:config:)::boolean-literal::0b6827e612c70b1e",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:937:43 false -> true",
+      "reason" : "SELECT EXISTS always returns one row, so fetchOne never returns nil and the ?? fallback never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:42Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recordStatsTick(context:rituals:inboxCount:config:)::boolean-literal::47f48a9e61aa2b95",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:857:84 false -> true",
+      "reason" : "SELECT EXISTS always returns one row, so fetchOne never returns nil and the ?? fallback never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recordStatsTick(context:rituals:inboxCount:config:)::boundary::57ec123aa1100af7",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:822:83 < -> <=",
+      "reason" : "Sorts the members of a set, which are distinct; < and <= agree on distinct UUID strings."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recordStatsTick(context:rituals:inboxCount:config:)::boundary::e956806f28de0eb0",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:817:83 < -> <=",
+      "reason" : "Sorts the members of a set, which are distinct; < and <= agree on distinct UUID strings."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:14Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recordStatsTick(context:rituals:inboxCount:config:)::loop-control::247ec79a91413fd1",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:842:18 break -> continue",
+      "reason" : "With continue, every later pass meets the same trigger before `since` and fails the guard again, so nothing more is logged; it only spends the remaining passes of the 400-pass cap."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recordStatsTick(context:rituals:inboxCount:config:)::loop-control::9af73c8dea2dadcb",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:791:43 continue -> break",
+      "reason" : "view.missed holds missed appointments, which always have a time (missedAppointments filters on it), so this guard never skips one."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:14Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.recordStatsTick(context:rituals:inboxCount:config:)::loop-control::c5bfd302842e06b8",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:845:34 break -> continue",
+      "reason" : "Earlier triggers expire even earlier, so continue reaches only expiries at or before `checked`, which hit the same check; nothing more is logged."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.refreshStats(_:now:forceRebuild:)::boolean-literal::06c82e979478a704",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:194:84 false -> true",
+      "reason" : "builtThrough is written in the same transaction as fingerprint and dataStarts, so when both match it is present and the ?? fallback never runs."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.refreshStats(_:now:forceRebuild:)::boundary::8add7b9148f29ccc",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:212:29 < -> <=",
+      "reason" : "With built == today the range adds only today, which is recomputed to the same values; extra work, same cache."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.refreshStats(_:now:forceRebuild:)::boundary::ce36069cd8412d00",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:187:55 < -> <=",
+      "reason" : "Sorting dictionary keys, which are unique, so < and <= give the same order."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.refreshStats(_:now:forceRebuild:)::condition-constant::86007d57e3c4db50",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:215:19 built == nil -> false",
+      "reason" : "refreshStats writes builtThrough and fingerprint together, so a missing builtThrough always comes with a fingerprint mismatch and a rebuild; this branch cannot change the cache."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.refreshStats(_:now:forceRebuild:)::equality-flip::b411b4bde3a5d2b0",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:215:25 == -> !=",
+      "reason" : "Same as #1184: the branch is not reached without a rebuild, and when built is set today is already covered."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:14Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.sample(_:day:metric:_:at:)::guard-removal::04e2156559e982f5",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:969:11 current != value -> true",
+      "reason" : "Rewriting a sample with the value it already has only refreshes takenAt, which stats never read, and triggers a recompute that gives the same values."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.statsCSV(config:now:streaks:)::boundary::b48937d299891ff9",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:409:29 < -> <=",
+      "reason" : "CSV sort keys are unique (period, start, metric order, group kind, group id, or a distinct streak index), so < and <= order them the same."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.statsCSV(config:now:streaks:)::loop-control::25eb55a36db02c22",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:384:51 continue -> break",
+      "reason" : "Every streak gets the same data start (Store.streaks), so when one has none they all have none; break and continue agree."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:41Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.statsCSV(config:now:streaks:)::loop-control::db8b36bdbac9bff9",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:359:16 continue -> break",
+      "reason" : "statBucket rows are written only by refreshStats with a valid period kind and ISO start, so this guard never skips a row."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:13Z",
+      "key" : "Sources/TaskPriorityStore/StatsStore.swift::extension Store.statsReport(_:offset:config:now:)::boundary::190ede03d3f732eb",
+      "location" : "Sources/TaskPriorityStore/StatsStore.swift:308:49 < -> <=",
+      "reason" : "Sort key ends with the group UUID, which is unique, so < and <= give the same order."
+    },
+    {
+      "acceptedAt" : "2026-12-21T19:40:14Z",
+      "key" : "Sources/TaskPriorityStore/TaskService.swift::TaskService.clarify(_:_:now:)::guard-removal::3e63fcd6a22ac33f",
+      "location" : "Sources/TaskPriorityStore/TaskService.swift:146:13 record.areaId != nil -> true",
+      "reason" : "Without an area, placeReminder throws the same needsArea before anything is saved, so the outcome is identical."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityStore/TaskService.swift::TaskService.placeReminder(_:title:notes:now:)::logical-connector::6ea8702bb4670704",
+      "location" : "Sources/TaskPriorityStore/TaskService.swift:191:24 || -> &&",
+      "reason" : "placeReminder's callers pass title and notes together (clarify) or neither (setStatus), so && and || agree."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityStore/TaskService.swift::TaskService.placeReminder(_:title:notes:now:)::operand-removal::cbc23de90eeb5d4f",
+      "location" : "Sources/TaskPriorityStore/TaskService.swift:191:27 notes != nil -> false",
+      "reason" : "placeReminder's callers pass title and notes together (clarify) or neither (setStatus), so notes != nil adds nothing beside title != nil."
+    },
+    {
+      "acceptedAt" : "2026-12-22T02:25:40Z",
+      "key" : "Sources/TaskPriorityStore/TaskService.swift::TaskService.placeReminder(_:title:notes:now:)::operand-removal::d8cf4a7e8a77d83c",
+      "location" : "Sources/TaskPriorityStore/TaskService.swift:191:11 title != nil -> false",
+      "reason" : "placeReminder's callers pass title and notes together (clarify) or neither (setStatus), so title != nil adds nothing beside notes != nil."
+    }
+  ],
+  "keyVersion" : 2,
+  "version" : 1
+}
