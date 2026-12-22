@@ -278,8 +278,15 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
     case weeklyPlan
     /// Logged once, at the deadline or appointment time, when it passed with the task still open.
     case deadlineMissed, appointmentMissed
-    /// A project started or stopped starving (Q11).
+    /// A project started or stopped starving (Q11). A recovery's `causeId` names the work that
+    /// caused it, when that work alone did.
     case projectStarving, projectRecovered
+    /// Clarifying took the inbox from nonempty to empty; logged with the clarification.
+    case inboxCleared
+    /// A project's or goal's status changed (detail: `active → done`), logged with the save.
+    case projectStatus, goalStatus
+    /// A goal saved for the first time, at its creation time.
+    case goalCreated
   }
 
   public var id: UUID
@@ -297,6 +304,12 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
   /// A swap's taskId is the destination. Only the displaced task counts as swapped away.
   public var displacedTaskId: UUID?
   public var detail: String?
+  /// A done row whose time is a sync's, because Reminders gave no completion date.
+  public var timeUnknown: Bool?
+  /// A done row's occurrence: the routine's due date as ISO 8601, "" for a task without one.
+  public var occurrence: String?
+  /// A recovery's cause: the done or worked row that brought the project out of starvation.
+  public var causeId: UUID?
   /// Seconds from UTC where it happened, so the event stays on its local day after travel.
   public var utcOffset: Int?
   /// The task's area and the project's goal at that moment; filled in when the row is written.
@@ -327,6 +340,7 @@ public struct HistoryRecord: Codable, Hashable, Sendable, FetchableRecord, Persi
     estimateLikely = task.estimateLikely
     if let min = task.estimateMin, let max = task.estimateMax { estimateWidth = max - min }
     self.feedback = feedback
+    occurrence = task.reminderDue.map { ISO8601DateFormatter().string(from: $0) } ?? ""
     appointmentOnDay =
       task.timedKind == .appointment
       && task.time.map { Calendar.current.isDate($0, inSameDayAs: at) } == true

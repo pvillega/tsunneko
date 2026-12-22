@@ -306,6 +306,44 @@ enum Schema {
         sql: "INSERT INTO statMeta (key, value) VALUES ('pickActionsSince', ?)", arguments: [Date()]
       )
     }
+    migrator.registerMigration("v13: achievement evidence") { db in
+      try db.alter(table: "history") { t in
+        // A sync time stood in for a completion time Reminders didn't give.
+        t.add(column: "timeUnknown", .boolean)
+        // The completed occurrence: a routine's due date, "" without one.
+        t.add(column: "occurrence", .text)
+        // A recovery's cause: the work row that brought the project out of starvation.
+        t.add(column: "causeId", .blob)
+      }
+      // Older Reminders completions kept no record of whether the sync time stood in.
+      try db.execute(
+        sql: """
+          UPDATE history SET timeUnknown = 1
+          WHERE kind = 'done' AND detail = 'completed in Reminders'
+          """)
+      // The permanent ledger: a row is never deleted, and its date only ever moves earlier.
+      try db.create(table: "achievementAward") { t in
+        t.column("badgeId", .text).notNull()
+        t.column("tier", .integer).notNull()
+        t.column("threshold", .integer).notNull()
+        t.column("earnedAt", .datetime).notNull()
+        t.column("utcOffset", .integer)
+        // The crossing event, such as history:<uuid>, and the rule that awarded it.
+        t.column("evidence", .text).notNull()
+        t.column("rule", .text).notNull()
+        t.column("discoveredAt", .datetime).notNull()
+        // Earned before achievements were on, so found by replay rather than as it happened.
+        t.column("backfill", .boolean).notNull()
+        // Spoken, or silenced by turning achievements off.
+        t.column("announced", .boolean).notNull().defaults(to: false)
+        t.primaryKey(["badgeId", "tier"])
+      }
+      // Inbox clearances, project and goal transitions, recovery causes and occurrences exist
+      // only from here on.
+      try db.execute(
+        sql: "INSERT OR REPLACE INTO statMeta (key, value) VALUES ('evidenceSince', ?)",
+        arguments: [Date()])
+    }
     return migrator
   }
 

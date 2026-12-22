@@ -47,10 +47,29 @@ public final class Store: Sendable {
     }
   }
 
+  /// Saves a goal and, in the same transaction, logs its creation or a change of status: the
+  /// dated transitions that achievements count, which `closedAt` loses on a reopen.
   public func save(_ record: GoalRecord, at now: Date) throws {
     var record = record
     record.updatedAt = now
-    try writer.write { try record.save($0) }
+    try writer.write { db in
+      let old = try GoalRecord.fetchOne(db, key: record.id)
+      try record.save(db)
+      var event: HistoryRecord
+      if let old {
+        guard old.status != record.status else { return }
+        // Closing uses closedAt, the moment Stats counts; reopening has no date of its own.
+        event = HistoryRecord(
+          taskId: nil, projectId: nil, kind: .goalStatus,
+          at: record.status == .active ? now : record.closedAt ?? now,
+          detail: "\(old.status.rawValue) → \(record.status.rawValue)")
+      } else {
+        event = HistoryRecord(taskId: nil, projectId: nil, kind: .goalCreated, at: record.createdAt)
+      }
+      event.goalId = record.id
+      event.areaId = record.areaId
+      try event.insert(db)
+    }
   }
 
   public func goals() throws -> [GoalRecord] {
@@ -70,10 +89,20 @@ public final class Store: Sendable {
     }
   }
 
+  /// Saves a project and, in the same transaction, logs a change of status.
   public func save(_ record: ProjectRecord, at now: Date) throws {
     var record = record
     record.updatedAt = now
-    try writer.write { try record.save($0) }
+    try writer.write { db in
+      let old = try ProjectRecord.fetchOne(db, key: record.id)
+      try record.save(db)
+      if let old, old.status != record.status {
+        try HistoryRecord(
+          taskId: nil, projectId: record.id, kind: .projectStatus, at: now,
+          detail: "\(old.status.rawValue) → \(record.status.rawValue)"
+        ).insertWithFacts(db)
+      }
+    }
   }
 
   public func projects() throws -> [ProjectRecord] {
@@ -82,13 +111,17 @@ public final class Store: Sendable {
     }
   }
 
-  /// Soft-deletes a row of `table` (area, goal, project or task).
-  public func softDelete(_ table: String, id: UUID, at now: Date) throws {
+  /// Soft-deletes a row of `table` (area, goal, project or task), with `history` in the same
+  /// transaction.
+  public func softDelete(
+    _ table: String, id: UUID, at now: Date, logging history: [HistoryRecord] = []
+  ) throws {
     try writer.write { db in
       try db.execute(
         sql: "UPDATE \(table) SET deletedAt = ?, updatedAt = ? WHERE id = ?",
         arguments: [now, now, id])
       if table == "task" { try Self.sampleInbox(db, at: now) }
+      for entry in history { try entry.insertWithFacts(db) }
     }
   }
 
@@ -110,14 +143,28 @@ public final class Store: Sendable {
 
   // MARK: Tasks
 
-  public func save(_ record: TaskRecord, at now: Date) throws {
+  /// Saves a task with the history that records the change, in one transaction, so a crash
+  /// never leaves a finished task without its dated event. A clarification that empties the
+  /// inbox also logs `inboxCleared`.
+  public func save(_ record: TaskRecord, at now: Date, logging history: [HistoryRecord] = [])
+    throws
+  {
     var record = record
     record.updatedAt = now
     try writer.write { db in
       let old = try TaskRecord.fetchOne(db, key: record.id)
+      let inboxBefore = try Self.inboxCount(db)
       try record.save(db)
       if old?.status == .inbox || record.status == .inbox {
         try Self.sampleInbox(db, at: now)
+      }
+      for entry in history { try entry.insertWithFacts(db) }
+      if let clarified = history.first(where: { $0.kind == .clarified }), inboxBefore > 0,
+        try Self.inboxCount(db) == 0
+      {
+        try HistoryRecord(
+          taskId: record.id, projectId: record.projectId, kind: .inboxCleared, at: clarified.at
+        ).insertWithFacts(db)
       }
     }
   }

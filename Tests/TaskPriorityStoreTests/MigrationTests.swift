@@ -15,6 +15,7 @@ import Testing
     "v10: calendar outcomes",
     "v11: task timing",
     "v12: pick actions",
+    "v13: achievement evidence",
   ]
 
   let area = UUID()
@@ -192,6 +193,17 @@ import Testing
       let unknown = try Bool.fetchOne(
         db, sql: "SELECT estimateUnknown FROM history WHERE id = ?", arguments: [historyIDs[1]])
       #expect(unknown == (ran("v9: unknown estimates by row") ? true : nil))
+      // A Reminders completion from before v13 may carry a sync time; an app Done doesn't.
+      let timeUnknown = try Row.fetchAll(
+        db, sql: "SELECT id, timeUnknown FROM history WHERE kind = 'done'"
+      ).reduce(into: [UUID: Bool?]()) { $0[$1["id"]] = $1["timeUnknown"] as Bool? }
+      let v13 = ran("v13: achievement evidence")
+      #expect(timeUnknown[historyIDs[1]] == .some(v13 ? true : nil))
+      #expect(timeUnknown[historyIDs[0]] == .some(nil))
+      #expect(try db.tableExists("achievementAward"))
+      #expect(
+        try Date.fetchOne(db, sql: "SELECT value FROM statMeta WHERE key = 'evidenceSince'")
+          != nil)
       #expect(rows.first { $0.id == historyIDs[2] }?.detail == "2026-11-04T09:00:00Z")
       // v6 adds a capture for each live task, v7 for deleted ones; never one twice.
       let captures = try HistoryRecord.filter(Column("kind") == "captured").fetchAll(db)
@@ -210,6 +222,18 @@ import Testing
       timeZone: TimeZone(identifier: "UTC")!)
     let report = try store.statsReport(.week, config: config, now: now)
     #expect(report.value("tasks.done") == 2)
+
+    // Achievements backfill from the upgraded rows with their own dates: the goal's creation
+    // earns North Star; the ritual has no recorded offset, so its local day proves nothing; the
+    // Reminders completion's time is unknown, so only the app's Done counts.
+    let awards = try store.evaluateAchievements(calendar: config.calendar, now: now)
+    #expect(awards.map(\.badgeID) == ["north-star"])
+    #expect(awards.first?.earnedAt == created && awards.first?.backfill == true)
+    let statuses = try store.achievementStatuses(calendar: config.calendar)
+    #expect(
+      statuses.first { $0.badge.id == "getting-things-done" }?.count
+        == (ran("v13: achievement evidence") ? 1 : 2))
+    #expect(statuses.first { $0.badge.id == "full-house" }?.count == 0)
 
     // Opening it again runs nothing and changes nothing.
     let before = try store.writer.read { try Int.fetchOne($0, sql: "SELECT COUNT(*) FROM history") }

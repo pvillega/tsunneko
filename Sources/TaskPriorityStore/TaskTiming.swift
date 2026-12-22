@@ -27,14 +27,18 @@ extension Store {
   /// A local edit can empty and refill the inbox between two syncs. As in AppModel.inbox,
   /// orphaned reminders wait for review and are not in the inbox.
   static func sampleInbox(_ db: Database, at now: Date) throws {
-    let count = try Int.fetchOne(
+    let count = try inboxCount(db)
+    try sample(
+      db, day: LocalDay(now, calendar: .current), metric: StatMetric.inboxSample,
+      Double(count), at: now)
+  }
+
+  static func inboxCount(_ db: Database) throws -> Int {
+    try Int.fetchOne(
       db,
       sql: """
         SELECT COUNT(*) FROM task WHERE status = 'inbox' AND deletedAt IS NULL AND orphanedAt IS NULL
         """)!
-    try sample(
-      db, day: LocalDay(now, calendar: .current), metric: StatMetric.inboxSample,
-      Double(count), at: now)
   }
 
   /// Read the whole lifetime, even for a one-day report. A Reminders completion can predate

@@ -129,10 +129,10 @@ extension Store {
       {
         // Completed in Reminders, not in the app: record the work the app would have recorded.
         let copy = copies.remove(at: index)
-        result.history.append(
-          HistoryRecord(
-            done: task, at: copy.completionDate ?? now,
-            detail: "completed in Reminders"))
+        var done = HistoryRecord(
+          done: task, at: copy.completionDate ?? now, detail: "completed in Reminders")
+        done.timeUnknown = copy.completionDate == nil
+        result.history.append(done)
       }
       // The list's role applies only when the reminder arrives in a list, so a project or status
       // set in task-priority for a reminder left in the owner's list survives later passes.
@@ -156,10 +156,10 @@ extension Store {
         next.status = .done
         result.completed.append(next)
         // Counts its likely estimate, as a Done in the app does.
-        result.history.append(
-          HistoryRecord(
-            done: next, at: reminder.completionDate ?? now,
-            detail: "completed in Reminders"))
+        var done = HistoryRecord(
+          done: next, at: reminder.completionDate ?? now, detail: "completed in Reminders")
+        done.timeUnknown = reminder.completionDate == nil
+        result.history.append(done)
       } else if !reminder.isCompleted && (next.status == .done || next.status == .dropped) {
         // Un-completed in Reminders, or a routine dropped as "skip this time" that Reminders
         // moved to its next date: dropping is undone by reopening the reminder (Q4, OPEN-1).

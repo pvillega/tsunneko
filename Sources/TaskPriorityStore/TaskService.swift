@@ -81,9 +81,13 @@ public struct TaskService: Sendable {
   }
 
   private func recordAction(_ event: HistoryRecord) throws {
+    try store.record(sourced(event))
+  }
+
+  private func sourced(_ event: HistoryRecord) -> HistoryRecord {
     var event = event
     event.actionSource = source
-    try store.record(event)
+    return event
   }
 
   public init(store: Store, reminders: any ReminderWriter) {
@@ -114,9 +118,11 @@ public struct TaskService: Sendable {
       record.deferUntil = parse.deferUntil
       record.time = parse.time
       record.deadline = parse.deadline
-      try store.save(record, at: now)
-      try store.record(
-        HistoryRecord(taskId: record.id, projectId: record.projectId, kind: .captured, at: now))
+      try store.save(
+        record, at: now,
+        logging: [
+          HistoryRecord(taskId: record.id, projectId: record.projectId, kind: .captured, at: now)
+        ])
       created.append(record)
     }
     return created
@@ -155,13 +161,14 @@ public struct TaskService: Sendable {
       record.status = .someday
     }
     try placeReminder(&record, title: record.title, notes: record.notes, now: now)
-    try store.save(record, at: now)
-    if wasInbox {
-      try store.record(
-        HistoryRecord(
-          taskId: id, projectId: record.projectId, kind: .clarified, at: now,
-          detail: record.status.rawValue))
-    }
+    try store.save(
+      record, at: now,
+      logging: wasInbox
+        ? [
+          HistoryRecord(
+            taskId: id, projectId: record.projectId, kind: .clarified, at: now,
+            detail: record.status.rawValue)
+        ] : [])
     switch answer.outcome {
     case .done: return try complete(id, now: now)
     case .drop: return try setStatus(id, .dropped, now: now)
@@ -246,8 +253,10 @@ public struct TaskService: Sendable {
     if let reminderID = record.reminderID { try reminders.setCompleted(id: reminderID, true) }
     record.status = .done
     record.snoozedUntil = nil
-    try store.save(record, at: now)
-    try recordAction(HistoryRecord(done: record, at: now, feedback: feedback, id: completionID))
+    try store.save(
+      record, at: now,
+      logging: [sourced(HistoryRecord(done: record, at: now, feedback: feedback, id: completionID))]
+    )
     return record
   }
 
@@ -274,11 +283,14 @@ public struct TaskService: Sendable {
     var record = try task(id)
     record.snoozedUntil = until
     if let resumeNote, !resumeNote.isEmpty { record.resumeNote = resumeNote }
-    try store.save(record, at: now)
-    try recordAction(
-      HistoryRecord(
-        taskId: id, projectId: record.projectId, kind: .snoozed, at: now,
-        detail: ISO8601DateFormatter().string(from: until)))
+    try store.save(
+      record, at: now,
+      logging: [
+        sourced(
+          HistoryRecord(
+            taskId: id, projectId: record.projectId, kind: .snoozed, at: now,
+            detail: ISO8601DateFormatter().string(from: until)))
+      ])
     return record
   }
 
@@ -290,15 +302,20 @@ public struct TaskService: Sendable {
     try setStatus(id, status, now: now, log: true)
   }
 
-  /// `log: false` leaves the history row to the caller, as a merge does.
-  func setStatus(_ id: UUID, _ status: TaskItem.Status, now: Date, log: Bool) throws -> TaskRecord {
+  /// `log: false` replaces the status row with `instead`, as a merge does.
+  func setStatus(
+    _ id: UUID, _ status: TaskItem.Status, now: Date, log: Bool, instead: HistoryRecord? = nil
+  ) throws -> TaskRecord {
     store.completionLock.lock()
     defer { store.completionLock.unlock() }
     var record = try task(id)
     let previous = record.status
     // Setting the status a task already has changes nothing: no history row, no reminder move,
     // and closing a closed task again logs no second done or drop.
-    if previous == status { return record }
+    if previous == status {
+      if let instead { try store.record(instead) }
+      return record
+    }
     record.status = status
     switch status {
     case .waiting, .someday:
@@ -317,17 +334,18 @@ public struct TaskService: Sendable {
     case .inbox:
       break
     }
-    try store.save(record, at: now)
-    guard log else { return record }
     let closed: Set<TaskItem.Status> = [.done, .dropped]
     let kind: HistoryRecord.Kind =
       status == .dropped
       ? .dropped
       : closed.contains(previous) && !closed.contains(status) ? .reopened : .statusChanged
-    try recordAction(
-      HistoryRecord(
-        taskId: id, projectId: record.projectId, kind: kind, at: now,
-        detail: "\(previous.rawValue) → \(status.rawValue)"))
+    let event =
+      log
+      ? sourced(
+        HistoryRecord(
+          taskId: id, projectId: record.projectId, kind: kind, at: now,
+          detail: "\(previous.rawValue) → \(status.rawValue)")) : instead
+    try store.save(record, at: now, logging: event.map { [$0] } ?? [])
     return record
   }
 
@@ -355,15 +373,15 @@ public struct TaskService: Sendable {
       try reminders.updateReminder(id: reminderID, title: nil, notes: keep.notes, listID: nil)
     }
     try store.save(keep, at: now)
+    // The drop and its merge marker are saved together.
+    let marker = HistoryRecord(
+      taskId: duplicateID, projectId: duplicate.projectId, kind: .dropped, at: now,
+      detail: "merged into \(keepID)")
     if duplicate.reminderID != nil {
-      try setStatus(duplicateID, .dropped, now: now, log: false)
+      try setStatus(duplicateID, .dropped, now: now, log: false, instead: marker)
     } else {
-      try store.softDelete("task", id: duplicateID, at: now)
+      try store.softDelete("task", id: duplicateID, at: now, logging: [marker])
     }
-    try store.record(
-      HistoryRecord(
-        taskId: duplicateID, projectId: duplicate.projectId, kind: .dropped, at: now,
-        detail: "merged into \(keepID)"))
     return keep
   }
 

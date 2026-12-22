@@ -657,7 +657,9 @@ extension Store {
       case .statusChanged:
         guard detail == "next → inbox" else { continue }
         kind = .sentBack
-      case .worked, .reopened, .weeklyPlan: continue
+      case .worked, .reopened, .weeklyPlan, .inboxCleared, .projectStatus, .goalStatus,
+        .goalCreated:
+        continue
       }
       if kind == .done || kind == .dropped, cancelled.contains(row["id"]) { continue }
       let at: Date = row["at"]
@@ -822,8 +824,10 @@ extension Store {
       }
       for project in wasStarving.subtracting(starving).sorted(by: { $0.uuidString < $1.uuidString })
       {
-        try HistoryRecord(taskId: nil, projectId: project, kind: .projectRecovered, at: now)
-          .insertWithFacts(db)
+        var recovered = HistoryRecord(
+          taskId: nil, projectId: project, kind: .projectRecovered, at: now)
+        recovered.causeId = try Self.recoveryCause(db, project: project, context: context)
+        try recovered.insertWithFacts(db)
       }
 
       // Rituals whose banner expired with nothing done, since stats shipped. Only expiries that
@@ -874,6 +878,43 @@ extension Store {
       try Self.sample(
         db, day: config.day(now), metric: "calendar.timeOffToday", off ? 1 : 0, at: now)
     }
+  }
+
+  /// The work that brought `project` out of starvation: the first done or worked row since it
+  /// started starving, when undoing that work and everything after it would leave the project
+  /// starving now. A recovery from a share change, deactivation or time passing has no cause.
+  static func recoveryCause(_ db: Database, project: UUID, context: EngineContext) throws -> UUID? {
+    guard
+      let starvedAt = try Date.fetchOne(
+        db,
+        sql: "SELECT MAX(at) FROM history WHERE kind = 'projectStarving' AND projectId = ?",
+        arguments: [project])
+    else { return nil }
+    let undone = try cancelled(db)
+    let work = try Row.fetchAll(
+      db,
+      sql: """
+        SELECT id, taskId, kind, at, minutes FROM history
+        WHERE projectId = ? AND kind IN ('done', 'worked') ORDER BY at, rowid
+        """, arguments: [project]
+    ).filter { !undone.contains($0["id"]) }
+    guard let cause = work.first(where: { ($0["at"] as Date) >= starvedAt }) else { return nil }
+    let causeAt: Date = cause["at"]
+    let undoneWork = work.filter { ($0["at"] as Date) >= causeAt }
+    var before = context
+    before.lastWorked[project] = work.map { $0["at"] as Date }.filter { $0 < causeAt }.max()
+    let weekStart = context.calendar.dateInterval(of: .weekOfYear, for: context.now)?.start
+    let minutes = undoneWork.filter { row in weekStart.map { (row["at"] as Date) >= $0 } ?? false }
+      .reduce(0) { $0 + ($1["minutes"] as Int) }
+    before.minutesWorkedThisWeek[project] = max(
+      0, (context.minutesWorkedThisWeek[project] ?? 0) - minutes)
+    let finished = Set(
+      undoneWork.filter { $0["kind"] as String == "done" }.compactMap { $0["taskId"] as UUID? })
+    for index in before.tasks.indices
+    where finished.contains(before.tasks[index].id) && before.tasks[index].status == .done {
+      before.tasks[index].status = .next
+    }
+    return before.starvingProjects.contains { $0.id == project } ? cause["id"] : nil
   }
 
   /// A task closed after its deadline missed it, even when no sync ran in between.
