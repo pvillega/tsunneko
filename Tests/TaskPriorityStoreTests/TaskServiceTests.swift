@@ -200,6 +200,20 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     }
   }
 
+  @Test func settingTheStatusATaskAlreadyHasChangesNothing() throws {
+    for status in [TaskItem.Status.next, .waiting, .someday, .inbox] {
+      let item = try service.capture("Keep me", calendar: calendar, now: now)[0]
+      _ = try service.clarify(
+        item.id, Clarification(title: "Keep me", outcome: .next, areaID: work.id), now: now)
+      try service.setStatus(item.id, status, now: now)
+      let before = try #require(try service.store.task(id: item.id))
+      let logged = try service.store.history(since: now).filter { $0.taskId == item.id }.count
+      try service.setStatus(item.id, status, now: now.addingTimeInterval(60))
+      #expect(try service.store.history(since: now).filter { $0.taskId == item.id }.count == logged)
+      #expect(try service.store.task(id: item.id)?.updatedAt == before.updatedAt)
+    }
+  }
+
   @Test func swappingToAProjectPicksItsFirstTaskThatCanBeDoneNow() throws {
     // Ranked first but deferred to tomorrow: not one to swap to.
     let later = TaskItem(

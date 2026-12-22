@@ -296,8 +296,9 @@ public struct TaskService: Sendable {
     defer { store.completionLock.unlock() }
     var record = try task(id)
     let previous = record.status
-    // Closing a closed task again changes nothing and logs no second done or drop.
-    if previous == status && (status == .done || status == .dropped) { return record }
+    // Setting the status a task already has changes nothing: no history row, no reminder move,
+    // and closing a closed task again logs no second done or drop.
+    if previous == status { return record }
     record.status = status
     switch status {
     case .waiting, .someday:
