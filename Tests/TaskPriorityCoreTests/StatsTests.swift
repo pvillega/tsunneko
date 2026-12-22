@@ -71,6 +71,12 @@ private func utc(_ text: String) -> Date { ISO8601DateFormatter().date(from: tex
     #expect(LocalDay(iso: "2026-12-07-01") == nil)
   }
 
+  @Test func aDayIsStoredAsItsDate() throws {
+    let data = try JSONEncoder().encode([day("2026-12-07")])
+    #expect(String(decoding: data, as: UTF8.self) == #"["2026-12-07"]"#)
+    #expect(try JSONDecoder().decode([LocalDay].self, from: data) == [day("2026-12-07")])
+  }
+
   @Test func anEventStaysOnTheLocalDayItHappened() {
     // 23:30 in Madrid (UTC+1) is 22:30 UTC.
     let lateEvening = utc("2026-12-09T22:30:00Z")

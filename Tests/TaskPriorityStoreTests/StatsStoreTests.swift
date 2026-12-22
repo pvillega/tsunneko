@@ -86,6 +86,73 @@ import Testing
     #expect(report.value("calendar.daysOff") == daysOff)
   }
 
+  @Test func aProjectIsLoggedOnceWhenItStartsStarvingAndOnceWhenItRecovers() throws {
+    let store = try seeded()
+    let alpha = Project(name: "Alpha", areaID: work.id, share: 0.5)
+    try store.save(
+      ProjectRecord(alpha, at: date("2026-12-01T09:00:00Z")), at: date("2026-12-01T09:00:00Z"))
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = utc
+    let spec = TaskItem(
+      title: "Spec", areaID: work.id, projectID: alpha.id, createdAt: date("2026-12-01T09:00:00Z"))
+    func tick(_ now: String, lastWorked: String) throws {
+      try store.recordStatsTick(
+        context: EngineContext(
+          now: date(now), calendar: calendar,
+          workHours: [.weekly(weekdays: [2, 3, 4, 5, 6], startMinute: 9 * 60, endMinute: 17 * 60)],
+          areas: [work], projects: [alpha], tasks: [spec],
+          lastWorked: [alpha.id: date(lastWorked)], minutesWorkedThisWeek: [alpha.id: 10_000]),
+        rituals: [], inboxCount: 0, config: config())
+    }
+    func logged() throws -> [HistoryRecord.Kind] {
+      try store.history(since: .distantPast).map(\.kind).filter {
+        $0 == .projectStarving || $0 == .projectRecovered
+      }
+    }
+    // Unseen for five working days, on two syncs in a row.
+    try tick("2026-12-08T10:00:00Z", lastWorked: "2026-12-01T10:00:00Z")
+    try tick("2026-12-08T11:00:00Z", lastWorked: "2026-12-01T10:00:00Z")
+    #expect(try logged() == [.projectStarving])
+    try tick("2026-12-08T12:00:00Z", lastWorked: "2026-12-08T11:30:00Z")
+    try tick("2026-12-08T13:00:00Z", lastWorked: "2026-12-08T11:30:00Z")
+    #expect(try logged() == [.projectStarving, .projectRecovered])
+  }
+
+  @Test func aTaskWithNoDeadlineDoesNotHideALaterMissedOne() throws {
+    let store = try seeded()
+    let now = date("2026-12-08T10:00:00Z")
+    var late = TaskRecord(inbox: "Send invoice", at: date("2026-12-01T09:00:00Z"))
+    late.areaId = work.id
+    late.status = .next
+    late.deadline = date("2026-12-07T17:00:00Z")
+    try store.save(late, at: date("2026-12-01T09:00:00Z"))
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = utc
+    let open = TaskItem(title: "Write report", areaID: work.id, createdAt: now)
+    try store.recordStatsTick(
+      context: EngineContext(now: now, calendar: calendar, tasks: [open, try #require(late.item)]),
+      rituals: [],
+      inboxCount: 0, config: config())
+    let missed = try store.history(since: .distantPast).filter { $0.kind == .deadlineMissed }
+    #expect(missed.map(\.taskId) == [late.id])
+  }
+
+  @Test func theWeeklyReviewStreakShowsInTheMonthAfterOneWithNoFinishedWeek() throws {
+    let store = try seeded()
+    // Data starts on Monday 30 Nov, and that week ends in December, so November has no standing.
+    try store.record(
+      HistoryRecord(taskId: task, projectId: nil, kind: .done, at: date("2026-11-30T10:00:00Z")))
+    let now = date("2026-12-09T10:00:00Z")
+    let streaks = try store.streaks(
+      config: config(), now: now, workDays: [2, 3, 4, 5, 6], holidays: [])
+    let csv = try store.statsCSV(config: config(), now: now, streaks: streaks)
+    let review = csv.split(whereSeparator: \.isNewline).filter {
+      $0.contains(",streak.weeklyReview.current,")
+    }
+    #expect(!review.contains { $0.hasPrefix("month,2026-11-01,") })
+    #expect(review.contains { $0.hasPrefix("month,2026-12-01,") })
+  }
+
   @Test func aDayWhoseInboxNeverEmptiedIsNotAnInboxZeroDay() throws {
     let store = try seeded()
     let now = date("2026-12-08T10:00:00Z")

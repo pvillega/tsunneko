@@ -70,6 +70,36 @@ import Testing
     #expect(row.status == .waiting && row.projectId == nil && row.listID == "L-waiting")
   }
 
+  @Test func aReminderMovedIntoAProjectSomedayOrWaitingListTakesThatRole() throws {
+    func task(_ title: String, _ id: String, status: TaskItem.Status) -> TaskRecord {
+      var task = record(title, id, status: status)
+      task.projectId = nil
+      task.areaId = home.id
+      task.listID = "L-home"
+      return task
+    }
+    let store = try seeded([
+      task("Spec", "R1", status: .next), task("Piano", "R2", status: .next),
+      task("Guitar", "R3", status: .inbox), task("Invoice", "R4", status: .next),
+      task("Refund", "R5", status: .inbox),
+    ])
+    _ = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Spec"),
+        ReminderEntry(id: "R2", listID: "L-someday", title: "Piano"),
+        ReminderEntry(id: "R3", listID: "L-someday", title: "Guitar"),
+        ReminderEntry(id: "R4", listID: "L-waiting", title: "Invoice"),
+        ReminderEntry(id: "R5", listID: "L-waiting", title: "Refund"),
+      ])
+    let spec = try #require(try store.task(reminderID: "R1"))
+    #expect(spec.projectId == alpha.id && spec.areaId == work.id)
+    #expect(try store.task(reminderID: "R2")?.status == .someday)
+    #expect(try store.task(reminderID: "R3")?.status == .someday)
+    #expect(try store.task(reminderID: "R4")?.status == .waiting)
+    #expect(try store.task(reminderID: "R5")?.status == .waiting)
+  }
+
   @Test func editsMovesAndCompletionInRemindersReachSQLite() throws {
     let store = try seeded([
       record("Write report", "R1"), record("Call Ana", "R2"), record("Old", "R3", status: .done),
@@ -382,6 +412,22 @@ extension ReconcileTests {
       ])
     let done = result.history.filter { $0.kind == .done }
     #expect(done.map(\.at) == [waterDone, binsDone])
+  }
+
+  @Test func aCompletedCopyWithNoDueDateCountsForTheRoutine() throws {
+    var water = record("Water", "W1")
+    water.reminderDue = now
+    let store = try seeded([water])
+    let doneAt = now.addingTimeInterval(3_600)
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(
+          id: "W1", listID: "L-alpha", title: "Water", due: .time(now.addingTimeInterval(86_400))),
+        ReminderEntry(
+          id: "W2", listID: "L-alpha", title: "Water", isCompleted: true, completionDate: doneAt),
+      ])
+    #expect(result.history.filter { $0.kind == .done }.map(\.at) == [doneAt])
   }
 
   @Test func aResultWithAnyChangeIsNotEmpty() {

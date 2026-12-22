@@ -74,6 +74,22 @@ private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
     #expect(try store.task(id: inbox.id)?.deletedAt == at(0, 10))
   }
 
+  @Test func anEditedGoalKeepsWhenItWasCreated() throws {
+    let store = try Store.inMemory()
+    let health = Area(name: "Health", kind: .personal, weeklyHours: 4)
+    try store.save(AreaRecord(health, at: at(0, 9)), at: at(0, 9))
+    let goal = Goal(name: "Run a 10k", areaID: health.id, horizon: .nextTwoYears)
+    try store.save(GoalRecord(goal, at: at(0, 9)), at: at(0, 9))
+    var edited = goal
+    edited.name = "Run a half marathon"
+    var record = try #require(try store.goals().first)
+    record.apply(edited)
+    try store.save(record, at: at(2, 9))
+    let saved = try #require(try store.goals().first)
+    #expect(saved.goal == edited)
+    #expect(saved.createdAt == at(0, 9))
+  }
+
   @Test func tasksCreatedTogetherComeBackInTitleOrder() throws {
     let store = try Store.inMemory()
     let now = at(0, 9)

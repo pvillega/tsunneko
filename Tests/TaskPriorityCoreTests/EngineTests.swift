@@ -609,6 +609,33 @@ func pickedTitle(_ view: NowView) -> String? {
       tasks: [f.task("Plant bulbs", garden)])
     #expect(context.todayView().groups.map { $0.project?.name } == ["Garden"])
   }
+
+  @Test func aProjectWhoseAreaIsGoneDoesNotHideTheProjectsAfterIt() {
+    let lost = Project(name: "Lost", areaID: UUID(), share: 0.5)
+    let tasks = [f.task("Orphan", lost), f.task("Weed beds", f.garden)]
+    let today = f.context(now: Week.at(1, 10), tasks: tasks, projects: [lost, f.garden])
+    #expect(today.todayView().groups.map { $0.project?.name } == ["Garden"])
+  }
+
+  /// A project window can be a stretch of dates, such as a trip, instead of weekly hours.
+  @Test func aProjectWindowOfDatesIsOpenOnlyWithinThem() {
+    let trip = Project(
+      name: "Trip", areaID: f.home.id, share: 0.3,
+      windows: [.interval(DateInterval(start: Week.at(1, 18), end: Week.at(1, 20)))])
+    let tasks = [f.task("Pack", trip, rank: 1), f.task("Fallback", area: f.home, rank: 2)]
+    let projects = [f.alpha, f.beta, f.garden, trip]
+    func context(_ now: Date) -> EngineContext {
+      f.context(now: now, tasks: tasks, projects: projects)
+    }
+    func today(_ now: Date) -> [String?] {
+      context(now).todayView().groups.map { $0.project?.name }
+    }
+    #expect(pickedTitle(context(Week.at(1, 19)).nowView()) == "Pack")
+    #expect(pickedTitle(context(Week.at(1, 20, 30)).nowView()) == "Fallback")
+    // Today lists it while the stretch is still to come, and not from the moment it ends.
+    #expect(today(Week.at(1, 10)).contains("Trip"))
+    #expect(!today(Week.at(1, 20)).contains("Trip"))
+  }
 }
 
 @Suite struct PlanningScenarios {
@@ -806,4 +833,32 @@ func pickedTitle(_ view: NowView) -> String? {
   #expect(empty.load == .infinity)
   #expect(
     limitWarnings(areas: [], projects: [], goals: [], capacity: empty, dailyPlanCount: 0).isEmpty)
+}
+
+@Test func planOrderPutsADeadlineFirstWhenNeitherTaskIsRanked() {
+  let f = Fixture()
+  // By age alone the older task would come first.
+  var older = f.task("Older", f.alpha, created: Week.at(-9, 9))
+  var newer = f.task("Newer", f.alpha, created: Week.at(-1, 9))
+  newer.deadline = Week.at(2, 17)
+  #expect(EngineContext.planOrder(newer, older))
+  #expect(!EngineContext.planOrder(older, newer))
+  older.deadline = Week.at(4, 17)
+  #expect(EngineContext.planOrder(newer, older))
+  #expect(!EngineContext.planOrder(older, newer))
+}
+
+@Test func onlyEventsInTheChosenCalendarsAreCommitments() {
+  let f = Fixture()
+  let standup = event("Standup", start: Week.at(1, 9))
+  var dinner = event("Dinner", start: Week.at(1, 19))
+  dinner.calendarID = "family"
+  var context = f.context(now: Week.at(1, 8), tasks: [])
+  let tuesday = LocalDay(year: 2026, month: 12, day: 8)
+  #expect(
+    Set(context.calendarLoad([standup, dinner], on: tuesday).commitments) == [
+      standup.key, dinner.key,
+    ])
+  context.commitmentCalendarIDs = ["cal"]
+  #expect(context.calendarLoad([standup, dinner], on: tuesday).commitments == [standup.key])
 }
