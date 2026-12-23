@@ -2,6 +2,8 @@
 
 Source art, generation templates and the 3D rig for Tsunneko's guide mascots. The approved style is the **painted** soft vinyl-toy cat (an image model's 3D-looking render). The Blender rig is a secondary tool: rougher than the painting, useful for idle loops and turnarounds. The decisions behind the look, behaviour and lines are in the Amp document [Guide mascot and name](https://ampcode.com/artifacts/guide-mascot-and-name-92813fb2-c6af-40aa-bd20-f5d8b58e6fd8).
 
+How the guides of December 2026 were made, and what was still open, is in *The New Mascots archive review* below.
+
 ## Files
 
 - `reference/cat.png`: the approved cat (direction A), full body, transparent, 1199 × 1312. The first reference image for every new piece of art.
@@ -23,7 +25,7 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - Shared brand detail: a collar with a frosted glass checkmark tag. Only the collar colour changes.
 - Match the three-quarter pose in `reference/cat.png`. The guide sits to the left of the text and looks toward it.
 - Every guide ships seven full-body stills: idle, smug, pleased, annoyed, worried, sleepy and proud. Keep the camera and proportions consistent across all seven.
-- Deliver tightly trimmed transparent RGBA PNGs, about 400–512 px on the long side or larger. Include the whole silhouette, even tall hats, ears and tails. The exporter fits it inside 448 × 448 px, centered horizontally in a transparent 512 × 512 px cell with its feet at y=472, so the guide stays level beside its speech. It then scales the cell to 176 × 176 px, @2x of the 88 pt portrait that the menu and Settings draw. Keep the design files at full size: they are the source for a larger export if the portrait grows.
+- Deliver tightly trimmed transparent RGBA PNGs, about 400–512 px on the long side or larger. Include the whole silhouette, even tall hats, ears and tails. The exporter fits it inside 448 × 448 px, centered horizontally in a transparent 512 × 512 px cell with its feet at y=472, so the guide stays level beside its speech. It then scales the cell to 176 × 176 px, @2x of the 88 pt portrait that the menu and Settings draw. Keep the design files at full size: they are the source for a larger export if the portrait grows. The images are lossless. Apple's lossy compression would cut the compiled catalog from 23.0 to 11.3 MB with slightly softer fine lines; it was offered in December 2026 and the owner hasn't chosen it.
 - Palette anchors: the app icon's indigo `#4B3FE0` to violet `#A23BE8`. Cat fur `#EEEAFB`, the animal guides as in their table; colour cats red `#E8676B`, yellow `#F5D565`, green `#A9D49B`, blue `#86BDF0`, pink `#F5A3C7`, slate `#7A809C`, orange `#FF9138`, purple `#AB70EC`, black `#292438`, white (snow white with silver ear tips and icy blue eyes), turquoise `#1AC4C6`, cocoa `#995D40`. A new guide picks a fur colour that differs clearly from these and reads on light and dark menus.
 - Each guide has one personality line (the cat is a tsundere: harsh, then sweet, always useful) that its pack's lines follow.
 
@@ -78,6 +80,36 @@ for o in spring summer autumn winter newyear lunarnewyear valentine stpatrick ea
 ```
 
 `dress.py` writes the full-size poses to `outfits/build/<id>/` (not committed), and `export-app-art.sh` reads them from there. A new accessory or occasion is painted with the "outfit or accessory" template below onto a sheet, and needs the owner's approval like a new guide. Tsunneko's own occasions are painted, not dressed.
+
+The owner approved the dressed outfits on 23 Dec 2026, from these Amp review pages with their contact sheets:
+
+- [Newer animals' outfits](https://ampcode.com/artifacts/newer-animals-outfits-b7f5da9e-f546-44b4-a7d4-311ca5b877cb): the 160 outfits of Fuku, Pico, Wani, Kame, Rascal, Mitsu, Dot, Tako, Fugu and Yoru, and how each accessory is fitted to them. pvillega: "Approved, but move Yoru's Easter egg clip to bunny ears", so `placements/bat.json` has no `eggclip` swap and Yoru wears the default bunny ears.
+- [Colour cat outfits approval](https://ampcode.com/artifacts/colour-cat-outfits-approval-de112a4f-ae01-44a4-93bf-401620af130f): the 192 colour-cat outfits, the ten repainted annoyed poses, and the eight collars that take another colour where the occasion's colour nearly matches the fur (the `collars` overrides in the colour cats' placement files). pvillega: "Approved, ship the annoyed fixes and all 192 outfits including the replacement colalrs when there are clashes".
+
+The repository is the source of truth for the outfits: `dress.py --sheet` regenerates the contact sheets those pages show.
+
+## The New Mascots archive review
+
+The Amp document [New Mascots archive review](https://ampcode.com/artifacts/new-mascots-archive-review-b48716d4-658b-4c73-945a-077a153c76a2) checks the 141 guides at [`2229923e`](https://github.com/Miren-fleet/task-priority/commit/2229923e343857ddc17486e07d7d868b0b47865cea70f0b6f727a6ee050adf9f), thread by thread and commit by commit. Its two art findings and the missing outfits were fixed later: the original six animals' outfits on their current poses, with Yamo's head spots, in `08919946`; the ten cats' annoyed pose in `03a0410c`; and the outfits for the newer animals and every colour cat in `c21d7e7c`. Its other questions are still the owner's to answer: lossy compression (see *Rules every guide follows*), idle loops, sign-off on the base looks of the 20 guides added after the first six animals, and whether Tsunneko's Diwali, Eid al-Fitr and Hanukkah outfits get their own names.
+
+The review shows each art finding in an image. Its original files were made in the reviewing thread's orb and are kept only in that document. Both were ImageMagick montages of the app's 176 px images at `2229923e`, and this rebuilds equivalent images from that commit (same inputs, order and layout; it gives the originals' sizes, 828 × 414 and 540 × 540, but was not compared with them pixel by pixel):
+
+```sh
+rev=2229923e343857ddc17486e07d7d868b0b47865cea70f0b6f727a6ee050adf9f   # a later commit shows the fixes
+out=$PWD; d=$(mktemp -d)
+git archive $rev App/TaskPriority/Assets.xcassets | tar -x -C $d
+cd $d/App/TaskPriority/Assets.xcassets
+# Idle then annoyed: Tsunneko, Kuro, Cacao, Nagi, Shiro, Sumire, Deng, Clover, Hinoko.
+f=; for i in tsunneko tsunneko-black tsunneko-cocoa tsunneko-turquoise tsunneko-white tsunneko-purple \
+  tsunneko-lunarnewyear tsunneko-stpatrick tsunneko-red; do f="$f $i-idle.imageset/$i-idle.png $i-annoyed.imageset/$i-annoyed.png"; done
+magick montage $f -background '#2a2a2e' -tile 6x -geometry 132x132+3+3 $out/themed-cats-annoyed.png
+# Rows base Yamo, Spring, Christmas; columns smug, annoyed, worried.
+f=; for i in gecko gecko-spring gecko-christmas; do for m in smug annoyed worried; do f="$f $i-$m.imageset/$i-$m.png"; done; done
+magick montage $f -background '#cfcfd4' -tile 3x -geometry 176x176+2+2 $out/gecko-base-vs-seasonal.png
+rm -rf $d
+```
+
+At `2229923e` the first image shows the newer cats' annoyed heads wider than their idle, with flat ears, and the second shows seasonal Yamo without the base gecko's teal head spots. Full-size sources at the same commit are under `design/mascot/siblings/` and `design/mascot/expressions/` (such as `tsunneko-black-annoyed.png`, `gecko-spring-smug.png`).
 
 ## Painting templates
 

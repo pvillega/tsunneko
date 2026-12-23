@@ -131,7 +131,7 @@ When an event speaks, the engine pools the chosen mascot's lines for that event 
 
 A placeholder-free, tag-free line is eligible in every case of its event, so it must read well in all of them.
 
-`achievementUnlocked` is the exception: a line tagged `several` (two or more unlocks at once; {achievement} is the first, {count} all of them) or `adoration` (a rare achievement) wins over the untagged praise lines whenever one fits. Shared lines never have `adoration`: adoration is said in the mascot's own voice, and a mascot without adoration lines falls back to its own praise lines. Tsunneko has both kinds; the other mascots fall back for now.
+`achievementUnlocked` is the exception: a line tagged `several` (two or more unlocks at once; {achievement} is the first, {count} all of them) or `adoration` (a rare achievement) wins over the untagged praise lines whenever one fits. Shared lines never have `adoration`: adoration is said in the mascot's own voice, and a mascot without adoration lines falls back to its own praise lines. Tsunneko has both kinds; the other mascots fall back for now. The design behind achievement bubbles (the unlock queue, bursts, what happens when either feature is off, and the tone) is in the "Mascot reactions to achievements" section of the Amp document [Achievement system research](https://ampcode.com/artifacts/achievement-system-research-f9ce51a7-954c-4cd7-8bb0-0e3e913e368e). Some of it was not built, such as lines keyed by achievement id; where it differs from this file and the engine, they win.
 
 ## What every pack must pass
 
