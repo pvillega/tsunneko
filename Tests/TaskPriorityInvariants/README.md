@@ -23,7 +23,7 @@ Each test here checks one rule from the requirements document (linked from `docs
 | REC-1 | Repeat rules (section 4), `9aecd1b` | Every rule EventKit can build round-trips through snapshot RRULE text |
 | CAPTURE-1 | R3-Q4 | A pasted list gives one item per line, and no word vanishes except leading bullets and the grammar words `due` and `at` |
 
-The full proposal, with the rules still to add, is the Amp document "Requirement invariants proposal".
+The full proposal is the Amp document [Requirement invariants proposal](https://ampcode.com/artifacts/requirement-invariants-proposal-bb88e47b-cd29-4c63-9157-cdf06970ac00); all of its rules are built. [`docs/regression-safety.md`](../../docs/regression-safety.md) records what shipped from it and the related decisions.
 
 ## Rules for changing this target
 

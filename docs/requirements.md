@@ -9,3 +9,5 @@ Read it with Amp's artifact tool (or open it in a browser) before planning or im
 The model comparison harness and its December 2026 results are kept here, in [`research/model-eval/`](research/model-eval/), because they are files rather than prose.
 
 The v1 implementation plan is a separate Amp document: https://ampcode.com/artifacts/task-priority-v1-implementation-plan-3a0c9b9a-b786-41cf-a02b-91d451920c49
+
+The regression safety research, proposals and decisions (test integrity, invariants, mutation testing, app testing) are indexed in [`regression-safety.md`](regression-safety.md), which says which parts shipped and which stayed proposals.

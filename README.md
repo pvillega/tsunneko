@@ -7,6 +7,10 @@ Calendar and Reminders permission and existing data carry over.
 
 Requirements and research: the Amp document linked from [docs/requirements.md](docs/requirements.md) (v2 items in section 8).
 
+Regression safety (test integrity check, requirement invariants, mutation testing, app snapshots and UI tests):
+what shipped, the decisions behind it and links to the original proposals are in
+[docs/regression-safety.md](docs/regression-safety.md).
+
 ## MCP server (Codex and ChatGPT desktop)
 
 The app bundle contains `tp-mcp`, a stdio MCP server with the tools `capture`, `now`, `today`,
