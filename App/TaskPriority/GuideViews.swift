@@ -38,7 +38,8 @@ struct GuideBubbleRow: View {
       Button {
         model.guideBubble = nil
       } label: {
-        Image(systemName: "xmark").frame(width: 20, height: 20).contentShape(.circle)
+        Label("Close", systemImage: "xmark").labelStyle(.iconOnly)
+          .frame(width: 20, height: 20).contentShape(.circle)
       }
       .buttonStyle(.borderless)
       .help("Close")
@@ -72,7 +73,8 @@ struct EstimatePromptRow: View {
         Button {
           model.estimatePrompt = nil
         } label: {
-          Image(systemName: "xmark").frame(width: 20, height: 20).contentShape(.circle)
+          Label("Close", systemImage: "xmark").labelStyle(.iconOnly)
+            .frame(width: 20, height: 20).contentShape(.circle)
         }
         .buttonStyle(.borderless)
         .help("Close")

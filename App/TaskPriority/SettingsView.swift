@@ -132,7 +132,7 @@ struct GeneralSettings: View {
             }
           }
           NumberField(
-            value: $model.settings.annualReview.day, in: 1...31, step: 1, format: .number)
+            Text("Annual Review day"), value: $model.settings.annualReview.day, in: 1...31, step: 1, format: .number)
         }
         Text(
           "Goals' \"This year\" runs until this date. 1 January unless you change it; a birthday or the start of a season works too."
@@ -213,6 +213,7 @@ struct AreasSettings: View {
               .font(.caption).foregroundStyle(.secondary)
             Spacer()
             NumberField(
+              Text("Share of \(project.name)"),
               value: Binding(
                 get: { Int((project.share * 100).rounded()) },
                 set: {
@@ -261,6 +262,7 @@ struct AreasSettings: View {
           Text("Share for new projects, here and in onboarding")
           Spacer()
           NumberField(
+            Text("Share for new projects"),
             value: Binding(
               get: { Int((model.settings.newProjectShare * 100).rounded()) },
               set: { model.settings.newProjectSharePercent = $0 }),
@@ -365,7 +367,7 @@ struct LimitsSettings: View {
       HStack {
         Text(title)
         Spacer()
-        NumberField(value: value, in: range, step: 1, format: .number)
+        NumberField(Text(title), value: value, in: range, step: 1, format: .number)
       }
       Text(why).font(.caption).foregroundStyle(.secondary)
       Link(source, destination: link).font(.caption)
@@ -450,14 +452,14 @@ struct GuideSettingsTab: View {
             Text("Remind me at")
             Spacer()
             NumberField(
-              value: $model.settings.guide.inboxItems, in: 1...99, step: 1, format: .number,
+              Text("Remind me at"), value: $model.settings.guide.inboxItems, in: 1...99, step: 1, format: .number,
               unit: "items")
           }
           HStack {
             Text("or when the oldest item is older than")
             Spacer()
             NumberField(
-              value: $model.settings.guide.inboxDays, in: 1...30, step: 1, format: .number,
+              Text("Oldest item older than"), value: $model.settings.guide.inboxDays, in: 1...30, step: 1, format: .number,
               unit: "days")
           }
         }
@@ -510,7 +512,7 @@ struct SnapshotSettings: View {
         get: { confirming != nil }, set: { if !$0 { confirming = nil } })
     ) {
       Button("Restore") {
-        if let file = confirming { summary = model.restore(from: file) }
+        if let file = confirming { Task { summary = await model.restore(from: file) } }
         confirming = nil
       }
     }

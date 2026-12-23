@@ -61,22 +61,25 @@ struct GoalsPane: View {
         DisclosureGroup("Achieved and dropped (\(closed.count))", isExpanded: $showsClosed) {
           VStack(spacing: 0) {
             ForEach(closed) { goal in
-              HStack {
-                Image(
-                  systemName: goal.status == .achieved
-                    ? "checkmark.seal.fill" : "xmark.circle"
-                )
-                .foregroundStyle(goal.status == .achieved ? .green : .secondary)
-                Text(goal.name).lineLimit(1)
-                Spacer()
-                if let closedAt = goal.closedAt {
-                  Text(closedAt.formatted(date: .abbreviated, time: .omitted))
-                    .font(.caption).foregroundStyle(.secondary)
+              // A button, so VoiceOver and the keyboard reach Make active again too.
+              Button { editing = goal } label: {
+                HStack {
+                  Image(
+                    systemName: goal.status == .achieved
+                      ? "checkmark.seal.fill" : "xmark.circle"
+                  )
+                  .foregroundStyle(goal.status == .achieved ? .green : .secondary)
+                  Text(goal.name).lineLimit(1)
+                  Spacer()
+                  if let closedAt = goal.closedAt {
+                    Text(closedAt.formatted(date: .abbreviated, time: .omitted))
+                      .font(.caption).foregroundStyle(.secondary)
+                  }
                 }
+                .padding(.vertical, 6).padding(.horizontal, 10)
+                .contentShape(.rect)
               }
-              .padding(.vertical, 6).padding(.horizontal, 10)
-              .contentShape(.rect)
-              .onTapGesture { editing = goal }
+              .buttonStyle(.plain)
             }
           }
           .group()

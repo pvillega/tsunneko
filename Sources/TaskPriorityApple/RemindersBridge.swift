@@ -92,13 +92,6 @@ extension RemindersBridge {
   public func events(in interval: DateInterval) -> [CalendarEvent] {
     events(in: interval, calendarIDs: nil)
   }
-
-  public func createRecurringReminder(
-    title: String, listID: String, weekdays: Set<Int>, minute: Int
-  ) throws {
-    try createRecurringReminder(
-      title: title, listID: listID, weekdays: weekdays, minute: minute, now: Date())
-  }
 }
 
 /// Date components as stored in snapshots and fake data, such as `["year": 2026, "month": 12]`.

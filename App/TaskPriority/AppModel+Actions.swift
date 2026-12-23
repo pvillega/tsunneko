@@ -160,17 +160,24 @@ struct RestoreSummary: Equatable {
 
 extension AppModel {
   /// Restore drill (C25): recreates reminders missing since `snapshotURL` and remaps SQLite rows.
-  func restore(from snapshotURL: URL) -> RestoreSummary {
+  func restore(from snapshotURL: URL) async -> RestoreSummary {
     var summary = RestoreSummary(snapshot: snapshotURL.lastPathComponent)
     do {
       let snapshot = try sync.snapshots.read(snapshotURL)
-      let result = try bridge.restoreMissing(from: snapshot)
-      try store.remapReminderIDs(result.mapping, now: AppClock.now)
-      summary.restored = result.restored
-      summary.listsCreated = result.listsCreated
-      summary.recurrenceDropped = result.recurrenceDropped
+      // Recreate and remap while holding the sync, so no pass imports the recreated reminders
+      // as new tasks before their rows point at them (SyncService.syncNow).
+      nonisolated(unsafe) var restored: ReminderRestoreResult?
+      try await sync.syncNow(now: AppClock.now) { @MainActor in
+        let result = try self.bridge.restoreMissing(from: snapshot)
+        try self.store.remapReminderIDs(result.mapping, now: AppClock.now)
+        restored = result
+      }
+      if let result = restored {
+        summary.restored = result.restored
+        summary.listsCreated = result.listsCreated
+        summary.recurrenceDropped = result.recurrenceDropped
+      }
       changed()
-      syncNow()
     } catch {
       summary.error = "\(error)"
     }

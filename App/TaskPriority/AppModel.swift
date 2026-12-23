@@ -131,6 +131,13 @@ final class AppModel {
   func start() async {
     if !hasAccess {
       do { try await bridge.requestAccess() } catch { lastError = "\(error)" }
+      // After a denial macOS asks no more, so the button alone would do nothing.
+      if !hasAccess, lastError == nil {
+        lastError = String(
+          localized:
+            "Tsunneko has no access to Reminders or Calendar. Turn it on in System Settings › Privacy & Security › Reminders and in › Calendars."
+        )
+      }
     }
     MCPEndpoint.start(self)
     guard hasAccess, !started else { return }

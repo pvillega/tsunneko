@@ -15,6 +15,9 @@
       var result = RestoreResult(
         mapping: [:], restored: [], recurrenceDropped: [], listsCreated: [])
       let lists = store.calendars(for: .reminder)
+      // Lists are created first: creating one commits the store, which would also commit the
+      // reminders saved so far and keep them if a later step failed.
+      var targets: [(target: EKCalendar, missing: [ReminderSnapshot.Reminder])] = []
       for list in snapshot.lists {
         let missing = list.reminders.filter {
           store.calendarItem(withIdentifier: $0.identifier) == nil
@@ -31,37 +34,48 @@
           target = store.calendar(withIdentifier: id)!
           result.listsCreated.append(target.title)
         }
-        // The snapshot keeps the deleted reminder's old identifier, so a reminder restored earlier
-        // still looks missing. Skip it when a reminder with the same title and notes is in the list.
-        var copies = fetchSync(in: target).map { Self.restoreKey($0.title, $0.notes) }
-        for saved in missing {
-          if let index = copies.firstIndex(of: Self.restoreKey(saved.title, saved.notes)) {
-            copies.remove(at: index)
-            continue
-          }
-          let reminder = EKReminder(eventStore: store)
-          reminder.calendar = target
-          reminder.title = saved.title
-          reminder.notes = saved.notes
-          reminder.url = saved.url.flatMap(URL.init(string:))
-          reminder.priority = saved.priority
-          reminder.startDateComponents = Self.dateComponents(saved.startDateComponents)
-          reminder.dueDateComponents = Self.dateComponents(saved.dueDateComponents)
-          for date in saved.alarmDates { reminder.addAlarm(EKAlarm(absoluteDate: date)) }
-          for offset in saved.alarmOffsets { reminder.addAlarm(EKAlarm(relativeOffset: offset)) }
-          reminder.isCompleted = saved.isCompleted
-          if saved.isCompleted { reminder.completionDate = saved.completionDate }
-          if let rules = saved.restorableRules {
-            for rule in rules { reminder.addRecurrenceRule(Self.recurrenceRule(rule)) }
-          } else {
-            result.recurrenceDropped.append(saved.title)
-          }
-          try store.save(reminder, commit: false)
-          result.mapping[saved.identifier] = reminder.calendarItemIdentifier
-          result.restored.append(.init(title: saved.title, list: target.title))
-        }
+        targets.append((target, missing))
       }
-      try store.commit()
+      do {
+        for (target, missing) in targets {
+          // The snapshot keeps the deleted reminder's old identifier, so a reminder restored
+          // earlier still looks missing. Skip it when one with the same title and notes is there.
+          var copies = fetchSync(in: target).map { Self.restoreKey($0.title, $0.notes) }
+          for saved in missing {
+            if let index = copies.firstIndex(of: Self.restoreKey(saved.title, saved.notes)) {
+              copies.remove(at: index)
+              continue
+            }
+            let reminder = EKReminder(eventStore: store)
+            reminder.calendar = target
+            reminder.title = saved.title
+            reminder.notes = saved.notes
+            reminder.url = saved.url.flatMap(URL.init(string:))
+            reminder.priority = saved.priority
+            reminder.startDateComponents = Self.dateComponents(saved.startDateComponents)
+            reminder.dueDateComponents = Self.dateComponents(saved.dueDateComponents)
+            for date in saved.alarmDates { reminder.addAlarm(EKAlarm(absoluteDate: date)) }
+            for offset in saved.alarmOffsets {
+              reminder.addAlarm(EKAlarm(relativeOffset: offset))
+            }
+            reminder.isCompleted = saved.isCompleted
+            if saved.isCompleted { reminder.completionDate = saved.completionDate }
+            if let rules = saved.restorableRules {
+              for rule in rules { reminder.addRecurrenceRule(Self.recurrenceRule(rule)) }
+            } else {
+              result.recurrenceDropped.append(saved.title)
+            }
+            try store.save(reminder, commit: false)
+            result.mapping[saved.identifier] = reminder.calendarItemIdentifier
+            result.restored.append(.init(title: saved.title, list: target.title))
+          }
+        }
+        try store.commit()
+      } catch {
+        // Drop the uncommitted saves, or the next save elsewhere would commit them unmapped.
+        store.reset()
+        throw error
+      }
       return result
     }
 

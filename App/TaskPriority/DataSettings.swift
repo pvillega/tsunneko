@@ -9,7 +9,7 @@ extension AppModel {
   func resetFakeData() -> String {
     guard let fakeData else { return "Not on fake data." }
     do {
-      try fakeData.replace(with: .sample())
+      try fakeData.replace(with: .sample(now: AppClock.now))
       return "The fake data is back to the sample set."
     } catch {
       return "Reset failed: \(error)"

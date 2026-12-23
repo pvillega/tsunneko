@@ -159,8 +159,10 @@ extension HelpTopic {
         "Click the Tsunneko icon in the menu bar to open Tsunneko. From top to bottom:"
       ),
       .bullets([
+        "**Banners** for setup (with **Start**) and, when some of your lists have nothing left to do, one with **Review**.",
         "**The guide's bubble**, when your guide has something to say, with **Not today**. See *The guide*.",
-        "**Banners** for setup and for rituals that are due, each with **Start** and, for rituals, **Skip**.",
+        "After **Done**, when **Ask how long a task took after Done** is on, the question **Shorter**, **About right** or **Longer**.",
+        "**Banners** for rituals that are due, each with **Start** and **Skip**.",
         "**Capture field** (with the blue plus): type and press Return to add to the inbox. See *Inbox and Clarify* for what it understands.",
         "**Now**, **Today** and **Inbox** panes, also on ⌘1 to ⌘3. The Inbox tab shows how many items wait.",
         "Errors, if any, in red.",
@@ -168,6 +170,9 @@ extension HelpTopic {
       ]),
       .text(
         "Tsunneko syncs with Reminders and Calendar when they change, every 5 minutes, when the Mac wakes, and when you click **Sync now**."
+      ),
+      .text(
+        "Without access to Reminders and Calendar, the window shows **Grant access** instead. If you denied access before, macOS does not ask again: turn Tsunneko on in System Settings › Privacy & Security › Reminders and in › Calendars."
       ),
       .text(
         "With **Show countdown in the menu bar** on (Settings › General › Menu bar), the menu-bar icon shows the minutes until your next commitment starts, such as “45m”, or until it is time to leave when the event has a travel time, from the time you choose in **Start counting down**."
@@ -524,7 +529,7 @@ extension HelpTopic {
     id: .settings, title: "Settings", symbol: "gearshape",
     blocks: [
       .bullets([
-        "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, and **Show the Now task in the menu bar**, on by default); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates; **Earn achievements** (on by default; see *Achievements*); **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
+        "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, and **Show the Now task in the menu bar**, on by default); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates and **Ask how long a task took after Done**; **Earn achievements** (on by default; see *Achievements*); **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
         "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent), the goal it serves (**No goal** or one active goal) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
         "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**. Below it, **Check for unused lists every 15 days** (on by default) flags your lists with nothing left to do; see *Reminders and Calendar*.",
         "**Guide**: which guide speaks, grouped by theme, or **Off**, with the chosen guide's picture and how it talks; **How much it talks** (Quiet, Normal or Chatty; Normal unless you change it), and when the inbox counts as too full (10 items, or an oldest item older than 3 days, unless you change them).",

@@ -146,10 +146,10 @@ struct ClarifyForm: View {
         }
         Picker("Project", selection: $projectID) {
           Text("Single action").tag(UUID?.none)
-          ForEach(model.projects.filter { $0.areaId == areaID && $0.status == .active }, id: \.id) {
-            Text($0.name).tag(Optional($0.id))
-          }
+          ForEach(areaProjects, id: \.id) { Text($0.name).tag(Optional($0.id)) }
         }
+        // Save sends the project, so it must be one the picker shows.
+        .onChange(of: areaID) { dropHiddenProject() }
       }
       if choice == .next {
         Toggle("Not before", isOn: $hasDefer)
@@ -168,7 +168,10 @@ struct ClarifyForm: View {
         }
         TextField("Estimate in minutes: min-likely-max, e.g. 15-30-60", text: $estimate)
           .textFieldStyle(.roundedBorder)
-        if !estimateNote.isEmpty {
+        if estimateIsInvalid {
+          Text("Write three numbers, smallest first, such as 15-30-60.")
+            .font(.caption).foregroundStyle(.red)
+        } else if !estimateNote.isEmpty {
           Text(estimateNote).font(.caption).foregroundStyle(.secondaryText)
         }
         // Secondary on purpose: a date on a reminder means "not before"; real deadlines are rare.
@@ -187,7 +190,7 @@ struct ClarifyForm: View {
       HStack {
         Button("Save") { save() }
           .capsuleButton(prominent: true)
-          .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
+          .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty || estimateIsInvalid)
           .keyboardShortcut(.return, modifiers: .command)
         Button("Cancel", action: close).capsuleButton()
       }
@@ -215,6 +218,7 @@ struct ClarifyForm: View {
     title = record.title
     areaID = record.areaId
     projectID = record.projectId
+    dropHiddenProject()
     // A date on the item's reminder means "available from", so Not before starts there.
     deferUntil = record.deferUntil ?? record.reminderDue ?? AppClock.now
     hasDefer = record.deferUntil != nil
@@ -231,6 +235,20 @@ struct ClarifyForm: View {
     {
       estimate = "\(min)-\(likely)-\(max)"
     }
+  }
+
+  var areaProjects: [ProjectRecord] {
+    model.projects.filter { $0.areaId == areaID && $0.status == .active }
+  }
+
+  func dropHiddenProject() {
+    if !areaProjects.contains(where: { $0.id == projectID }) { projectID = nil }
+  }
+
+  /// A typo would otherwise save no estimate and clear the one the task had.
+  var estimateIsInvalid: Bool {
+    choice == .next && !estimate.trimmingCharacters(in: .whitespaces).isEmpty
+      && parsedEstimate == nil
   }
 
   var parsedEstimate: EstimateRange? {

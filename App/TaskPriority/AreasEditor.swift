@@ -27,7 +27,7 @@ struct AreasEditor: View {
               Button(role: .destructive) {
                 model.removeArea(area)
               } label: {
-                Image(systemName: "minus.circle")
+                Label("Remove this area", systemImage: "minus.circle").labelStyle(.iconOnly)
               }
               .buttonStyle(.borderless)
               .help("Remove this area")
@@ -87,6 +87,7 @@ struct AreaEditor: View {
         .disabled(model.isLastWorkArea(area))
         Text("Hours per week").padding(.leading, 16)
         NumberField(
+          Text("Hours per week"),
           value: Binding(get: { area.weeklyHours }, set: { h in save { $0.weeklyHours = h } }),
           in: 0...100, step: 1, format: .number)
       }

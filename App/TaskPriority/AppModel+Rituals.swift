@@ -58,7 +58,10 @@ extension AppModel {
   func createRitualReminders() {
     perform {
       let listID: String
-      if let existing = UserDefaults.app.string(forKey: "list.rituals") {
+      // A list deleted in Reminders is created again rather than failing every time.
+      if let existing = UserDefaults.app.string(forKey: "list.rituals"),
+        bridge.reminderLists().contains(where: { $0.id == existing })
+      {
         listID = existing
       } else {
         listID = try bridge.createList(title: "Rituals")
@@ -68,7 +71,7 @@ extension AppModel {
       for ritual in settings.rituals where ritual.yearly == nil {
         try bridge.createRecurringReminder(
           title: Self.ritualTitles[ritual.kind]!, listID: listID, weekdays: ritual.weekdays,
-          minute: ritual.minute)
+          minute: ritual.minute, now: AppClock.now)
       }
     }
   }

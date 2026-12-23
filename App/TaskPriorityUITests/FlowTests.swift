@@ -353,16 +353,14 @@ final class FlowTests: XCTestCase {
   }
 
   /// A ritual banner's Start opens that ritual; finishing it closes the window and the banner.
-  /// Before setup no area has hours, so daily planning says there is no capacity this week
-  /// (formatting that infinite load used to stop the app).
+  /// Before setup no area has hours and nothing is planned, so daily planning has no tasks and no
+  /// planned-hours warning (formatting that infinite load used to stop the app).
   @MainActor func testRitualBannerStartsTheRitual() {
     let app = PanelSmokeTests.launch()
     var panel = Flow.openPanel(app)
     XCTAssertTrue(panel.staticTexts["Daily planning is due"].exists)
     startDailyPlanning(app, panel)
-    XCTAssertTrue(
-      app.windows["ritual"].staticTexts["This week has no hours available for planned work."]
-        .exists)
+    XCTAssertTrue(app.windows["ritual"].staticTexts["No tasks are available today."].exists)
     finishRitual(app)
 
     for _ in 0..<2 {
