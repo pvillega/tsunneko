@@ -6,15 +6,25 @@ Usage:
   .github/scripts/test-integrity BASE HEAD       check every commit in BASE..HEAD
 
 Each commit is compared with its first parent by reading Swift sources straight from
-git, so nothing is built. A finding fails the check unless the commit message has a
-trailer that names it and says why:
+git, so nothing is built. A merge is checked only on the files it changed itself, where
+its result matches none of its parents (such as a conflict resolution that deletes a
+test). A finding fails the check unless the commit message has a trailer that names it
+and says why:
 
   Expectation-Change: <test, suite, file or path> — <requirement ID or reason>
 
 An existing test may gain expectations and values, but rewriting or removing one of its
 expectations, or changing or removing a number, string, true, false or nil literal in its
-body or elsewhere in a test file (fixtures, helpers), is a finding. Reformatting is not,
-and neither is moving code that keeps every expectation and literal value.
+body or elsewhere in a test file (fixtures, helpers), is a finding. So is removing or
+rewriting an expectation outside the tests, such as an assertion in a helper. Adding a
+skip or known-issue marker (XCTSkip, XCTExpectFailure, withKnownIssue, .disabled) is one
+too. Reformatting is not, and neither is moving code that keeps every expectation and
+literal value within its file.
+
+Protected paths, where any change is a finding: .github/, .agents/setup, .agents/resume,
+.swift-version, Tests/TaskPriorityInvariants*, App/SnapshotSupport/ (the snapshot comparison
+limits), App/TaskPriorityUITests/AccessibilityAuditTests.swift (the audit findings it
+accepts), any xcmutate.accepted.json and anything under __Snapshots__.
 
 Declared findings still appear in the report. The report goes to stdout and, in GitHub Actions,
 to the job summary. With TEST_INTEGRITY_DECLARED set, declared findings are also
@@ -33,6 +43,15 @@ import sys
 from collections import Counter
 
 EMPTY_TREE_SHA256 = "6ef19b41225c5369f1c104d45d8d85efa9b057b53b14b4b9b939dd74decc5321"
+# Protected paths: any change to them is a finding. Folders end in "/"; the Invariants entry is a prefix.
+# App/SnapshotSupport holds the snapshot comparison limits, and AccessibilityAuditTests lists the
+# audit findings it accepts: loosening either weakens every check that uses it.
+PROTECTED_PREFIXES = (".github/", "Tests/TaskPriorityInvariants", "App/SnapshotSupport/")
+PROTECTED_FILES = {
+    ".agents/setup", ".agents/resume", ".swift-version",
+    "App/TaskPriorityUITests/AccessibilityAuditTests.swift",
+}
+# Also protected: any xcmutate.accepted.json and anything under a __Snapshots__ folder.
 EVENTKIT_ALLOWLIST = {
     "Sources/TaskPriorityApple/EventKitBridge.swift",
     "Sources/TaskPriorityApple/Restore.swift",
@@ -47,6 +66,7 @@ EXPECTATION = re.compile(
 )
 SKIP_MARKERS = re.compile(
     r"\.disabled\b|\.enabled\s*\(\s*if\s*:|\bwithKnownIssue\b|#expect\s*\(\s*true\s*\)|\bXCTSkip\w*\b"
+    r"|\bXCTExpectFailure\b"
 )
 RECORD_MODE = re.compile(
     r"SNAPSHOT_TESTING_RECORD(?!\s*[=:]\s*[\"']?never)|\brecord\s*:\s*(?:true|\.all|\.missing|\.failed)\b"
@@ -222,6 +242,17 @@ def scan(path, src):
         found += [squash(src[s:e]) for s, e in strings if a <= s and e <= b]
         return found
 
+    def expectations(a, b, declarations=True):
+        """Expectation calls in src[a:b]; without declarations, skips `func assertX(` itself."""
+        calls = []
+        for e in EXPECTATION.finditer(clean, a, b):
+            if not declarations and re.search(r"\bfunc\s+$", clean[max(0, e.start() - 40):e.start()]):
+                continue
+            paren = clean.find("(", e.end())
+            end = matching(clean, paren, "(", ")") if paren >= 0 and not clean[e.end():paren].strip() else e.end()
+            calls.append(squash(src[e.start():end]))
+        return calls
+
     events, stack = [], []
     for m in TYPE_OR_BRACE.finditer(clean):
         token = m.group(0)
@@ -263,11 +294,7 @@ def scan(path, src):
         if params_start < 0 or body_start < 0:
             continue
         body_end = matching(clean, body_start, "{", "}")
-        calls = []
-        for e in EXPECTATION.finditer(clean, body_start, body_end):
-            paren = clean.find("(", e.end())
-            end = matching(clean, paren, "(", ")") if paren >= 0 and not clean[e.end():paren].strip() else e.end()
-            calls.append(squash(src[e.start():end]))
+        calls = expectations(body_start, body_end)
         suite = enclosing_type(fn.start())
         test_id = f"{suite}.{name}" if suite else name
         tests[test_id] = {
@@ -276,12 +303,13 @@ def scan(path, src):
             "skips": len(SKIP_MARKERS.findall(clean[fn.start():body_end])),
         }
         spans.append((start, body_end))
-    outside, pos = [], 0
-    for start, end in sorted(spans):
-        outside += values(pos, start)
+    outside, outside_calls, pos = [], [], 0
+    for start, end in sorted(spans) + [(len(src), len(src))]:
+        if start > pos:
+            outside += values(pos, start)
+            outside_calls += expectations(pos, start, declarations=False)
         pos = max(pos, end)
-    outside += values(pos, len(src))
-    return tests, len(SKIP_MARKERS.findall(clean)), outside
+    return tests, len(SKIP_MARKERS.findall(clean)), outside, outside_calls
 
 
 def test_targets(src):
@@ -335,17 +363,28 @@ def declared_by(finding, declared):
     return None
 
 
-def check_commit(commit, parent):
+def merge_own_changes(commit):
+    """Paths a merge changed itself: where the result matches none of its parents in some hunk.
+
+    Each parent's own commits are checked on their own, so a merge is checked only on these.
+    Paths are quoted as `git diff --name-status` quotes them, so the two compare."""
+    text = git("diff-tree", "--cc", "--no-commit-id", "-p", commit).stdout
+    return set(re.findall(r"^diff --cc (.+)$", text, re.M))
+
+
+def check_commit(commit, parent, only=None):
     diff = git("diff", "--no-renames", "--name-status", parent or EMPTY_TREE_SHA256, commit).stdout
     changes = [line.split("\t", 1) for line in diff.splitlines() if "\t" in line]
+    if only is not None:
+        changes = [(status, path) for status, path in changes if path in only]
     findings, notes, edits = [], [], []
 
     for status, path in changes:
         base = os.path.basename(path)
         if is_test_file(path):
             old_src, new_src = blob(parent, path), blob(commit, path)
-            old, old_skips, old_outside = scan(path, old_src) if old_src else ({}, 0, [])
-            new, new_skips, new_outside = scan(path, new_src) if new_src else ({}, 0, [])
+            old, old_skips, old_outside, old_calls = scan(path, old_src) if old_src else ({}, 0, [], [])
+            new, new_skips, new_outside, new_calls = scan(path, new_src) if new_src else ({}, 0, [], [])
             if status == "D":
                 findings.append(Finding(f"Deleted test file `{path}` ({len(old)} tests)", [path, base]))
             if new_skips > old_skips:
@@ -355,9 +394,14 @@ def check_commit(commit, parent):
                 findings.append(Finding(
                     f"Changed values outside the tests in `{path}`, such as fixtures and helpers: "
                     f"{values_change(lost, Counter(new_outside) - Counter(old_outside))}", [path, base]))
+            lost_calls = unmatched(old_calls, new_calls)
+            if new_src and lost_calls:
+                findings.append(Finding(
+                    f"Removed or rewrote {len(lost_calls)} expectation{'' if len(lost_calls) == 1 else 's'} "
+                    f"outside the tests in `{path}`, such as in helpers", [path, base], lost_calls))
+                notes.append(("calls", f"{path} (outside the tests)", lost_calls, unmatched(new_calls, old_calls)))
             edits.append((path, old, new))
-        # App/SnapshotSupport holds the snapshot comparison limits; loosening them weakens every snapshot.
-        if path.startswith((".github/", "Tests/TaskPriorityInvariants", "App/SnapshotSupport/")) or path in (".agents/setup", ".agents/resume", ".swift-version") \
+        if path.startswith(PROTECTED_PREFIXES) or path in PROTECTED_FILES \
                 or base == "xcmutate.accepted.json" or "/__Snapshots__/" in f"/{path}":
             verb = {"A": "Added", "D": "Deleted"}.get(status, "Changed")
             findings.append(Finding(f"{verb} protected file `{path}`", [path, base]))
@@ -425,7 +469,8 @@ def report_commit(commit, parent, out):
     if parent is False:
         out.append(f"### `{subject}`\n\nSkipped: its parent is not in this clone.\n")
         return 0
-    findings, notes = check_commit(commit, parent)
+    merge = len(git("rev-list", "--parents", "-n", "1", commit).stdout.split()) > 2
+    findings, notes = check_commit(commit, parent, merge_own_changes(commit) if merge else None)
     declared = parse_trailers(message)
     for f in findings:
         f.reason = declared_by(f, declared)
@@ -500,7 +545,7 @@ def main(argv):
                        "or a branch that needs a rebase. Only the newest commit is checked.\n")
             commits = [head]
         else:
-            commits = git("rev-list", "--reverse", "--no-merges", f"{base}..{head}").stdout.split()
+            commits = git("rev-list", "--reverse", f"{base}..{head}").stdout.split()
         if not commits:
             out.append("No commits to check.\n")
     for commit in commits:

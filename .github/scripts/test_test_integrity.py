@@ -262,6 +262,46 @@ class TestIntegrityTests(unittest.TestCase):
         self.assertIn("`WindowSnapshotTests.testMainBoard` has fewer expectations: 1 → 0", report)
         self.assertNotIn("testPanels` has fewer", report)
 
+    def test_removed_expectation_in_a_helper_fails(self):
+        # The tests still call assertWindow and openPanel, but the helpers no longer check anything.
+        snapshots = "App/TaskPriorityTests/WindowSnapshotTests.swift"
+        panel = "App/TaskPriorityUITests/PanelSmokeTests.swift"
+        start = self.repo.commit("Add tests", {snapshots: SNAPSHOT_TESTS, panel: PANEL_SMOKE_TESTS})
+        for path, source, old, new in [
+            (snapshots, SNAPSHOT_TESTS, "    assertSnapshot(of: view, as: .image(size: size))\n", ""),
+            (panel, PANEL_SMOKE_TESTS, "XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 5))",
+             "_ = app.textFields.firstMatch.waitForExistence(timeout: 5)"),
+        ]:
+            with self.subTest(path=path):
+                self.repo.git("reset", "-q", "--hard", start)
+                self.assertIn(old, source)
+                report = self.assertFails(self.repo.commit("Simplify", {path: source.replace(old, new)}))
+                self.assertIn(f"Removed or rewrote 1 expectation outside the tests in `{path}`", report)
+                self.assertIn(f"- {old.strip()}", report)
+
+    def test_added_or_reformatted_helper_expectations_pass(self):
+        path = "App/TaskPriorityUITests/PanelSmokeTests.swift"
+        self.repo.commit("Add panel smoke tests", {path: PANEL_SMOKE_TESTS})
+        edited = PANEL_SMOKE_TESTS
+        for old, new in [
+            ("XCTAssertTrue(app.statusItems.firstMatch.waitForExistence(timeout: 10))",
+             "XCTAssertTrue(\n      app.statusItems.firstMatch.waitForExistence(timeout: 10),\n    )"),
+            ("    return app\n", "    XCTAssertTrue(app.dialogs.firstMatch.exists)\n    return app\n"),
+        ]:
+            self.assertIn(old, edited)
+            edited = edited.replace(old, new)
+        report = self.assertPasses(self.repo.commit("Check the panel opens", {path: edited}))
+        self.assertNotIn("outside the tests", report)
+
+        # A new parameter changes the helper's declaration, which is not an expectation.
+        snapshots = "App/TaskPriorityTests/WindowSnapshotTests.swift"
+        self.repo.commit("Add snapshots", {snapshots: SNAPSHOT_TESTS})
+        widened = SNAPSHOT_TESTS.replace("func assertWindow(_ view: some View, size: CGSize)",
+                                         "func assertWindow(_ view: some View, size: CGSize, dark: Bool = false)")
+        self.assertNotEqual(widened, SNAPSHOT_TESTS)
+        report = self.assertPasses(self.repo.commit("Add a parameter", {snapshots: widened}))
+        self.assertNotIn("outside the tests", report)
+
     def test_removed_tests_fail_and_are_each_listed(self):
         # Like c653867, which deleted RecurrenceRuleTests.swift and one FakeBridge test
         # while adding a test elsewhere.
@@ -388,6 +428,16 @@ class TestIntegrityTests(unittest.TestCase):
             "Skip", {"Tests/TaskPriorityCoreTests/EngineTests.swift": disabled}))
         self.assertIn("New skip or known-issue marker in `Tests/TaskPriorityCoreTests/EngineTests.swift`", report)
 
+    def test_new_xctexpectfailure_fails(self):
+        path = "App/TaskPriorityUITests/PanelSmokeTests.swift"
+        self.repo.commit("Add panel smoke tests", {path: PANEL_SMOKE_TESTS})
+        flaky = PANEL_SMOKE_TESTS.replace("    let app = openPanel()\n    app.textFields",
+                                          '    XCTExpectFailure("flaky")\n    let app = openPanel()\n    app.textFields')
+        self.assertNotEqual(flaky, PANEL_SMOKE_TESTS)
+        report = self.assertFails(self.repo.commit("Quiet a flaky test", {path: flaky}))
+        self.assertIn(f"New skip or known-issue marker in `{path}`", report)
+        self.assertIn("New skip marker in `PanelSmokeTests.testCaptureLandsInInbox`", report)
+
     def test_markers_in_comments_and_strings_are_ignored(self):
         edited = ENGINE_TESTS.replace(
             "    #expect(engine.queue.count == 1)\n",
@@ -431,6 +481,43 @@ class TestIntegrityTests(unittest.TestCase):
         self.repo.git("reset", "-q", "--hard", start)
         self.assertPasses(self.repo.commit(
             "Loosen\n\nExpectation-Change: App/SnapshotSupport/ — the owner asked for it", loosened))
+
+    def test_editing_the_accessibility_audit_lists_fails(self):
+        # Adding a finding to an allow-list silences the audit without touching an expectation.
+        path = "App/TaskPriorityUITests/AccessibilityAuditTests.swift"
+        audit = ('import XCTest\n\nfinal class AccessibilityAuditTests: XCTestCase {\n'
+                 '  static let mayAppearEverywhere: Set<String> = ["Contrast: primary text on glass"]\n\n'
+                 '  func testPanel() { XCTAssertEqual(findings(), []) }\n}\n')
+        start = self.repo.commit(f"Audit\n\nExpectation-Change: {path} — new", {path: audit})
+        widened = {path: audit.replace('glass"]', 'glass", "Contrast: …"]')}
+        report = self.assertFails(self.repo.commit("Quiet the audit", widened))
+        self.assertIn(f"Changed protected file `{path}`", report)
+        self.repo.git("reset", "-q", "--hard", start)
+        self.assertPasses(self.repo.commit(
+            f"Quiet the audit\n\nExpectation-Change: {path} — the owner asked for it", widened))
+
+    def test_merge_that_deletes_a_test_file_fails(self):
+        path = "Tests/TaskPriorityCoreTests/EngineTests.swift"
+        self.repo.git("checkout", "-q", "-b", "side")
+        self.repo.commit("Side work", {"Sources/TaskPriorityCore/B.swift": "let b = 1\n"})
+        self.repo.git("checkout", "-q", "main")
+        self.repo.commit("Main work", {"Sources/TaskPriorityCore/A.swift": "let a = 1\n"})
+        main = self.repo.git("rev-parse", "HEAD")
+
+        # A clean merge changes nothing itself, so it passes and the side commit is checked on its own.
+        self.repo.git("merge", "-q", "--no-ff", "-m", "Merge side", "side")
+        report = self.assertPasses(self.base, "HEAD")
+        self.assertIn("Merge side`\n\nNo test or protected-file changes.", report)
+
+        self.repo.git("reset", "-q", "--hard", main)
+        self.repo.git("merge", "-q", "--no-ff", "--no-commit", "side")
+        self.repo.git("rm", "-q", path)
+        self.repo.git("commit", "-q", "-m", "Merge side")
+        report = self.assertFails(self.base, "HEAD")
+        self.assertIn("Merge side`", report)
+        self.assertIn(f"Deleted test file `{path}` (1 tests)", report)
+        self.assertNotIn("A.swift", report)
+        self.assertFails("HEAD")
 
     def test_macos_runner_fails_even_when_declared(self):
         trailer = "\n\nExpectation-Change: .github/ — the owner asked for it"
