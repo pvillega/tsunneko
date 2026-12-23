@@ -2,6 +2,7 @@
 # Writes a guide's app image sets from its design files (docs/mascot-packs.md):
 #   siblings/<id>.png             -> <id>-idle.imageset
 #   expressions/<id>-<mood>.png   -> <id>-<mood>.imageset, for the six moods
+# An outfit reads its seven poses from outfits/build/<id>/<mood>.png instead (outfits/dress.py).
 # Fit the whole silhouette into a 512 px cell with a shared foot line, then scale the cell to
 # 176 px: @2x of the 88 pt GuidePortrait, the only place the app draws guides. Larger images only
 # grow the app. Needs ImageMagick 7.
@@ -27,6 +28,13 @@ EOF
 }
 
 source_id=$id
+outfit="$here/outfits/build/$id"
+if [ -d "$outfit" ]; then
+  for mood in idle smug pleased annoyed worried sleepy proud; do
+    export_one "$outfit/$mood.png" "$id-$mood"
+  done
+  exit 0
+fi
 if [ "$id" = tsunneko ]; then
   source_id=cat
   export_one "$here/reference/cat.png" "$id-idle"
