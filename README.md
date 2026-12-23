@@ -11,6 +11,9 @@ Regression safety (test integrity check, requirement invariants, mutation testin
 what shipped, the decisions behind it and links to the original proposals are in
 [docs/regression-safety.md](docs/regression-safety.md).
 
+Achievements (the badge engine, art and guide reactions): what shipped, the decisions behind it and
+links to the research and launch catalogue are in [docs/achievements.md](docs/achievements.md).
+
 ## MCP server (Codex and ChatGPT desktop)
 
 The app bundle contains `tp-mcp`, a stdio MCP server with the tools `capture`, `now`, `today`,
