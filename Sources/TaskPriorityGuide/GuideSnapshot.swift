@@ -328,7 +328,9 @@ public struct GuideStats: Equatable, Sendable {
           break
         }
       }
-      day = calendar.date(byAdding: .day, value: -1, to: day) ?? .distantPast
+      // Back to midnight each step: where DST starts at midnight, a day can start at 01:00.
+      day =
+        calendar.date(byAdding: .day, value: -1, to: day).map(calendar.startOfDay) ?? .distantPast
     }
     let perWeek = Dictionary(grouping: dates) {
       calendar.dateInterval(of: .weekOfYear, for: $0)?.start ?? $0

@@ -49,6 +49,23 @@ import Testing
     #expect(series.last?.occurrences == 3)
   }
 
+  /// Santiago's clocks go forward at midnight on 6 Sep 2026, yet each later day is still its
+  /// midnight, so a holiday on 7 Sep matches the trip's day.
+  @Test func allDayDaysStayMidnightsAcrossAMidnightClockChange() {
+    let santiago = calendar(in: "America/Santiago")
+    let trip = CalendarEvent(
+      key: OccurrenceKey(
+        externalIdentifier: "trip", occurrenceDate: clock(santiago, 2026, 9, 5, 0)),
+      title: "Trip", calendarID: "a",
+      start: santiago.startOfDay(for: clock(santiago, 2026, 9, 5, 12)),
+      end: santiago.startOfDay(for: clock(santiago, 2026, 9, 8, 12)), isAllDay: true)
+    let days =
+      CalendarSeries.group([trip], now: clock(santiago, 2026, 9, 1, 12), calendar: santiago)
+      .first?.days ?? []
+    #expect(
+      days == Set((5...7).map { santiago.startOfDay(for: clock(santiago, 2026, 9, $0, 12)) }))
+  }
+
   @Test func onlyAllDaySeriesAreSameDayCandidates() {
     let day = Week.at(2, 0)
     func series(_ id: String, _ calendarID: String, allDay: Bool) -> CalendarSeries {

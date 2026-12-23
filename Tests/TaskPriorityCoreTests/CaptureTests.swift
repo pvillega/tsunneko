@@ -100,6 +100,14 @@ import Testing
     #expect(parse.deferUntil == nil && parse.deadline == nil)
   }
 
+  /// A signed minute is no time, so it stays in the title instead of stopping the app.
+  @Test func aSignedMinuteIsNotATime() {
+    for text in ["Call 0:-1", "Call 12:-1am", "Call 5:-3"] {
+      let parse = parser.parse(text, now: now)
+      #expect(parse.title == text && parse.time == nil, "\(text)")
+    }
+  }
+
   /// On the day the clocks go forward, 9am is 9:00 by the clock.
   @Test func aTimeOnADaylightSavingDayIsItsClockTime() {
     let berlin = calendar(in: "Europe/Berlin")

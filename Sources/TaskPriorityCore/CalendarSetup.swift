@@ -39,7 +39,8 @@ public struct CalendarSeries: Identifiable, Hashable, Sendable {
           var day = calendar.startOfDay(for: event.start)
           repeat {
             days.insert(day)
-            day = calendar.date(byAdding: .day, value: 1, to: day)!
+            // Back to midnight each step, as a day after a midnight DST change starts at 01:00.
+            day = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: day)!)
           } while day < event.end
         }
       }

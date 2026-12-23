@@ -1325,3 +1325,17 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     #expect(Self.speaks(opening(12, others), memory: &memory) == .welcomeBack)
   }
 }
+
+/// Santiago's clocks go forward at midnight on 6 Sep 2026; a Done every day still counts as an
+/// unbroken streak across it.
+@Test func streakSpansAMidnightClockChange() {
+  var santiago = Calendar(identifier: .gregorian)
+  santiago.timeZone = TimeZone(identifier: "America/Santiago")!
+  func noon(_ day: Int) -> Date {
+    santiago.date(from: DateComponents(year: 2026, month: 9, day: day, hour: 12))!
+  }
+  let stats = GuideStats(
+    doneAt: (1...10).map(noon), workDays: Set(1...7), now: noon(10).addingTimeInterval(3600),
+    calendar: santiago)
+  #expect(stats.streakDays == 10)
+}

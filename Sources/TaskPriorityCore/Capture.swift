@@ -175,7 +175,9 @@ public struct CaptureParser: Sendable {
     }
     let parts = text.split(separator: ":").map(String.init)
     guard (1...2).contains(parts.count), hasSuffix || parts.count == 2,
-      let hour = Int(parts[0]), parts.allSatisfy({ Int($0) != nil })
+      let hour = Int(parts[0]),
+      // Digits only: Int("-1") would let "0:-1" through as minute -1.
+      parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy { $0.isASCII && $0.isNumber } })
     else { return nil }
     let minute = parts.count == 2 ? Int(parts[1])! : 0
     guard minute < 60, parts.count == 1 || parts[1].count == 2 else { return nil }
