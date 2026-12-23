@@ -25,8 +25,13 @@ public struct DayTimeline: Hashable, Sendable {
   /// `EngineSettings.headsUpMinutes`.
   public var headsUpMinutes: Int
 
-  /// The first commitment whose leave-by time is still to come: it has not taken over yet.
-  public var next: Block? { blocks.first { $0.leaveBy > now } }
+  /// The commitment with the earliest leave-by time still to come: it has not taken over yet.
+  /// Travel can make a later commitment's leave-by come first; equal leave-by times go by start.
+  public var next: Block? {
+    blocks.filter { $0.leaveBy > now }.min {
+      ($0.leaveBy, $0.start) < ($1.leaveBy, $1.start)
+    }
+  }
 
   /// The countdowns, and the Now card's "min free" and fit bar: whole minutes until `next`'s
   /// leave-by time, rounded up so it never shows less time than there is; nil when nothing is left
@@ -69,8 +74,8 @@ extension EngineContext {
         break
       }
     }
-    var lower = startOfToday.addingTimeInterval(Double(hours.start) * 60)
-    var upper = startOfToday.addingTimeInterval(Double(hours.end) * 60)
+    var lower = calendar.date(atMinute: hours.start, of: startOfToday)!
+    var upper = calendar.date(atMinute: hours.end, of: startOfToday)!
     for block in blocks {
       lower = min(lower, block.start)
       upper = max(upper, block.end)

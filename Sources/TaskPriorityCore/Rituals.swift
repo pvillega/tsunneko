@@ -51,7 +51,7 @@ public struct Ritual: Hashable, Sendable {
       let year = calendar.component(.year, from: now)
       for candidate in [year, year - 1] {
         let day = yearly.date(in: candidate, calendar: calendar)
-        if let trigger = calendar.date(byAdding: .minute, value: minute, to: day), trigger <= now {
+        if let trigger = calendar.date(atMinute: minute, of: day), trigger <= now {
           return trigger
         }
       }
@@ -60,7 +60,7 @@ public struct Ritual: Hashable, Sendable {
     var day = calendar.startOfDay(for: now)
     for _ in 0..<15 {
       if weekdays.contains(calendar.component(.weekday, from: day)),
-        let trigger = calendar.date(byAdding: .minute, value: minute, to: day), trigger <= now
+        let trigger = calendar.date(atMinute: minute, of: day), trigger <= now
       {
         return trigger
       }

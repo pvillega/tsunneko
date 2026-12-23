@@ -125,9 +125,21 @@ public struct GuideLine: Codable, Hashable, Sendable {
     return rest.contains("}") ? nil : names
   }
 
+  /// `text` with each `{name}` placeholder that `values` has replaced, in one pass, so a value
+  /// that itself contains `{name}` stays as it is.
   func filled(with values: [String: String]) -> String {
-    values.reduce(text) { text, value in
-      text.replacingOccurrences(of: "{\(value.key)}", with: value.value)
+    var result = ""
+    var rest = Substring(text)
+    while let close = rest.firstIndex(of: "}") {
+      if let open = rest[..<close].lastIndex(of: "{") {
+        result += rest[..<open]
+        result +=
+          values[String(rest[rest.index(after: open)..<close])] ?? String(rest[open...close])
+      } else {
+        result += rest[...close]
+      }
+      rest = rest[rest.index(after: close)...]
     }
+    return result + rest
   }
 }

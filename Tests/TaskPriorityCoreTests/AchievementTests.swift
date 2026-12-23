@@ -236,6 +236,20 @@ import Testing
     #expect(earned("got-it", result) == [1: Self.at(Self.nov(3)), 2: Self.at(Self.nov(7))])
   }
 
+  /// A into B, C into B, then B into C: A makes the chain, whichever merge into B is looked at
+  /// first. Fresh ids each round, since the order of earlier merges must not matter.
+  @Test func russianDollsFindsTheChainAmongSeveralMergesIntoTheTask() {
+    for _ in 0..<20 {
+      let (a, b, c) = (UUID(), UUID(), UUID())
+      let events = [
+        Self.event(.merged(into: b), Self.nov(1), task: a),
+        Self.event(.merged(into: b), Self.nov(2), task: c),
+        Self.event(.merged(into: c), Self.nov(3), task: b),
+      ]
+      #expect(earnedOnce("russian-dolls", events) == Self.at(Self.nov(3)))
+    }
+  }
+
   @Test func mergesEarnSeeingDoubleRussianDollsAndRascalOnlyForTheKeptTask() {
     let (a, b, c, kept) = (UUID(), UUID(), UUID(), UUID())
     let dolls = [

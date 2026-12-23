@@ -73,6 +73,41 @@ struct FakeCodex: CommandRunner {
     }
   }
 
+  /// A reply whose last "}" comes before its first "{" is unreadable, not a crash.
+  @Test func aReplyWithBracesBackToFrontIsABadResponse() {
+    #expect {
+      try ModelJSON.decode(ModelJSON.Estimates.self, from: "} sorry {")
+    } throws: { error in
+      if case IntelligenceError.badResponse = error { return true }
+      return false
+    }
+  }
+
+  /// More output than a pipe holds (64 KB on Linux and macOS) must not stop the command from
+  /// exiting. Waits at most 30 seconds, so a deadlock fails the test instead of hanging it.
+  @Test func processRunnerReadsOutputLargerThanAPipe() async throws {
+    final class Finished: @unchecked Sendable {
+      let lock = NSLock()
+      var value: Result<(status: Int32, output: String), any Error>?
+    }
+    let finished = Finished()
+    let size = 300_000
+    Task {
+      let ran = await Result {
+        try await ProcessRunner().run(
+          URL(fileURLWithPath: "/bin/sh"),
+          arguments: ["-c", "head -c \(size) /dev/zero | tr '\\0' a"])
+      }
+      finished.lock.withLock { finished.value = ran }
+    }
+    for _ in 0..<300 where finished.lock.withLock({ finished.value == nil }) {
+      try await Task.sleep(nanoseconds: 100_000_000)
+    }
+    let ran = try #require(finished.lock.withLock { finished.value }).get()
+    #expect(ran.status == 0)
+    #expect(ran.output.count == size)
+  }
+
   @Test func locateFindsCodexOnPathOrReportsMissing() throws {
     let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

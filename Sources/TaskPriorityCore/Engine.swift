@@ -276,10 +276,14 @@ extension EngineContext {
   /// Working days after the day `since` up to and including today. For non-work areas every day counts.
   func daysSince(_ since: Date, workOnly: Bool) -> Int {
     var count = 0
-    var day = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: since))!
+    // Back to the start of each day, which is not midnight where daylight saving starts at midnight.
+    func dayAfter(_ day: Date) -> Date {
+      calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: day)!)
+    }
+    var day = dayAfter(calendar.startOfDay(for: since))
     while day <= startOfToday {
       if !workOnly || isWorkDay(day) { count += 1 }
-      day = calendar.date(byAdding: .day, value: 1, to: day)!
+      day = dayAfter(day)
     }
     return count
   }

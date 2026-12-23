@@ -633,13 +633,19 @@ private struct Rules {
       return Candidate(
         trigger: .statsMilestone, key: key, values: values, tags: [tag], alsoFires: ["completed"])
     }
+    // A total milestone outranks the streak, even once it has spoken. A milestone that has
+    // already spoken leaves the records their turn.
     if Self.totalMilestones.contains(stats.doneTotal) {
-      return candidate(
+      if let candidate = candidate(
         "stats:total:\(stats.doneTotal)", "total", ["count": number(stats.doneTotal)])
-    }
-    if Self.streakMilestones.contains(stats.streakDays) {
-      return candidate(
+      {
+        return candidate
+      }
+    } else if Self.streakMilestones.contains(stats.streakDays),
+      let candidate = candidate(
         "stats:streak:\(stats.streakDays)", "streak", ["days": number(stats.streakDays)])
+    {
+      return candidate
     }
     if snapshot.doneThisWeek >= 10, snapshot.doneThisWeek > stats.bestWeekBefore,
       let candidate = candidate(

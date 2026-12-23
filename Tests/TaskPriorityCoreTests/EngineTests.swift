@@ -23,6 +23,19 @@ struct Week {
   ]
 }
 
+/// A Gregorian calendar in `zone`, for days when the clocks change.
+func calendar(in zone: String, firstWeekday: Int = 1) -> Calendar {
+  var calendar = Calendar(identifier: .gregorian)
+  calendar.timeZone = TimeZone(identifier: zone)!
+  calendar.firstWeekday = firstWeekday
+  return calendar
+}
+
+/// A clock time in `calendar`'s zone, from its date components.
+func clock(_ calendar: Calendar, _ year: Int, _ month: Int, _ day: Int, _ hour: Int) -> Date {
+  calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour))!
+}
+
 struct Fixture {
   let work = Area(name: "Work", kind: .work, weeklyHours: 40)
   let home = Area(name: "Home", kind: .personal, weeklyHours: 10)
@@ -241,6 +254,20 @@ func pickedTitle(_ view: NowView) -> String? {
       lastWorked: [f.garden.id: Week.at(-3, 16), f.beta.id: Week.at(-3, 16)])
     #expect(monday.unseenDays(f.garden) == 3)
     #expect(monday.unseenDays(f.beta) == nil)
+  }
+
+  /// In Santiago the clocks go forward at midnight on 6 Sep 2026, so that day starts at 1:00.
+  /// Last worked Friday 4 Sep: Saturday, Sunday and Monday 7 Sep make 3 days.
+  @Test func unseenDaysCountTheDayThatStartsAfterMidnight() {
+    let santiago = calendar(in: "America/Santiago")
+    let garden = Project(name: "Garden", areaID: f.home.id, share: 0)
+    var settings = EngineSettings()
+    settings.starvationWorkingDays = 1
+    let context = EngineContext(
+      now: clock(santiago, 2026, 9, 7, 12), calendar: santiago, areas: [f.home],
+      projects: [garden], lastWorked: [garden.id: clock(santiago, 2026, 9, 4, 12)],
+      settings: settings)
+    #expect(context.unseenDays(garden) == 3)
   }
 
   @Test func starvationNeedsANextTaskAndRanksByTheWorseOfDaysAndShare() {
@@ -540,6 +567,30 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(day.minutesUntilLeave == 42)
   }
 
+  /// A later commitment with travel can need leaving before an earlier one without.
+  @Test func nextIsTheCommitmentToLeaveForFirstNotTheFirstToStart() {
+    let call = event("Call", start: Week.at(0, 10))
+    // Starts at 10:15 with an hour of travel: leave at 9:15.
+    let visit = event("Site visit", start: Week.at(0, 10, 15), travel: 60)
+    let day = f.context(now: Week.at(0, 9, 10), tasks: [], events: [call, visit]).dayTimeline()
+    #expect(day.blocks.map(\.commitment.title) == ["Call", "Site visit"])
+    #expect(day.next?.commitment.title == "Site visit")
+    #expect(day.minutesUntilLeave == 5)
+    #expect(day.isHeadsUp)
+  }
+
+  /// On the day the clocks go forward, work hours 9:00 to 17:00 are those clock times.
+  @Test func timelineRangeKeepsClockTimesOnADaylightSavingDay() {
+    let berlin = calendar(in: "Europe/Berlin")
+    // Sunday 28 Mar 2027: Berlin goes from 2:00 to 3:00.
+    let context = EngineContext(
+      now: clock(berlin, 2027, 3, 28, 8), calendar: berlin,
+      workHours: [.weekly(weekdays: [1], startMinute: 9 * 60, endMinute: 17 * 60)])
+    #expect(
+      context.dayTimeline().range
+        == DateInterval(start: clock(berlin, 2027, 3, 28, 9), end: clock(berlin, 2027, 3, 28, 17)))
+  }
+
   @Test func headsUpCoversTheTenMinutesBeforeLeaveByAndTheTaskStays() {
     let review = event("Review", start: Week.at(0, 11), minutes: 45)
     let lunch = event("Lunch", start: Week.at(0, 13, 30), travel: 15)
@@ -729,6 +780,32 @@ func pickedTitle(_ view: NowView) -> String? {
     #expect(SnoozePreset.nextWeek.until(from: Week.at(1, 10), calendar: calendar) == Week.at(7, 9))
   }
 
+  /// Overlapping meetings take their time once, and marking one done or skipped does not give
+  /// its time back: marks affect outcomes, not scheduled load.
+  @Test func capacityCountsOverlapsOnceAndIgnoresMarks() {
+    let week = Week.calendar.dateInterval(of: .weekOfYear, for: Week.at(0, 12))!
+    let meetings = [
+      event("Sync", start: Week.at(1, 10), minutes: 60),
+      event("Overlap", start: Week.at(1, 10, 30), minutes: 60),
+      event("Done talk", start: Week.at(2, 10), minutes: 120),
+    ]
+    var context = f.context(now: Week.at(0, 12), tasks: [], events: meetings)
+    context.marks = [meetings[2].key: .done]
+    // 58 h = 3480 min, minus 10:00 to 11:30 (90) and the marked talk's 120.
+    #expect(context.capacity(week: week, planned: []).availableMinutes == 3480 - 90 - 120)
+  }
+
+  /// Tomorrow and Next week land at 9:00 by the clock on the day the clocks go forward.
+  @Test func snoozeMorningsKeepClockTimeOnADaylightSavingDay() {
+    let newYork = calendar(in: "America/New_York")
+    // Sunday 14 Mar 2027: New York goes from 2:00 to 3:00.
+    let nineOnSunday = clock(newYork, 2027, 3, 14, 9)
+    let saturday = clock(newYork, 2027, 3, 13, 20)
+    #expect(SnoozePreset.tomorrow.until(from: saturday, calendar: newYork) == nineOnSunday)
+    let wednesday = clock(newYork, 2027, 3, 10, 20)
+    #expect(SnoozePreset.nextWeek.until(from: wednesday, calendar: newYork) == nineOnSunday)
+  }
+
   @Test func fvpOrdersByRepeatedPreferenceChains() {
     // Forster's worked example shape: the owner's true preference is the reverse alphabet,
     // except "a" which they always want least. FVP must recover the full preference order.
@@ -780,6 +857,16 @@ func pickedTitle(_ view: NowView) -> String? {
         == Week.at(1, 9))
     // Not on weekends.
     #expect(planning.dueTrigger(now: Week.at(5, 10), lastActed: nil, calendar: calendar) == nil)
+  }
+
+  /// A ritual on the day the clocks go forward triggers at its clock time.
+  @Test func ritualsTriggerAtClockTimeOnADaylightSavingDay() {
+    let berlin = TaskPriorityCoreTests.calendar(in: "Europe/Berlin")
+    let evening = clock(berlin, 2027, 3, 28, 18)
+    let review = Ritual.weeklyReview(weekday: 1, minute: 15 * 60)
+    #expect(review.lastTrigger(before: evening, calendar: berlin) == clock(berlin, 2027, 3, 28, 15))
+    let annual = Ritual.annualReview(date: MonthDay(month: 3, day: 28), minute: 15 * 60)
+    #expect(annual.lastTrigger(before: evening, calendar: berlin) == clock(berlin, 2027, 3, 28, 15))
   }
 
   @Test func weeklyReviewStaysUpToTwoDays() {

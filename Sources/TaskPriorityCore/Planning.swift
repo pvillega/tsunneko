@@ -45,11 +45,17 @@ extension EngineContext {
       if area.kind == .work, workDays > 0 { hours *= 1 - holidayDays / Double(workDays) }
       minutes += hours * 60
     }
-    let busy = events.filter { isCommitment($0) && $0.availability != .free }
-      .reduce(0.0) { total, event in
-        let span = DateInterval(start: event.start, end: max(event.start, event.end))
-        return total + (span.intersection(with: week)?.duration ?? 0) / 60
-      }
+    // Marks affect outcomes, not scheduled load (as in `calendarLoad`); overlaps count once.
+    var unmarked = self
+    unmarked.marks = [:]
+    let busy =
+      Self.union(
+        events.filter { unmarked.isCommitment($0) && $0.availability != .free }
+          .compactMap {
+            DateInterval(start: $0.start, end: max($0.start, $0.end)).intersection(with: week)
+          }
+      )
+      .reduce(0.0) { $0 + $1.duration / 60 }
     let plannedMinutes = planned.filter { $0.status == .next }
       .reduce(0) { $0 + ($1.estimate?.likely ?? 0) }
     return Capacity(
@@ -122,8 +128,7 @@ public enum SnoozePreset: String, CaseIterable, Sendable {
   public func until(from now: Date, calendar: Calendar, morningMinute: Int = 9 * 60) -> Date {
     let today = calendar.startOfDay(for: now)
     let tomorrowMorning = calendar.date(
-      byAdding: .minute, value: morningMinute,
-      to: calendar.date(byAdding: .day, value: 1, to: today)!)!
+      atMinute: morningMinute, of: calendar.date(byAdding: .day, value: 1, to: today)!)!
     switch self {
     case .oneHour:
       return now.addingTimeInterval(3600)
@@ -134,7 +139,7 @@ public enum SnoozePreset: String, CaseIterable, Sendable {
       return tomorrowMorning
     case .nextWeek:
       let week = calendar.dateInterval(of: .weekOfYear, for: now)!
-      return calendar.date(byAdding: .minute, value: morningMinute, to: week.end)!
+      return calendar.date(atMinute: morningMinute, of: week.end)!
     }
   }
 }

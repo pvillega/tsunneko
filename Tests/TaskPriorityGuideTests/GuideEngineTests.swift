@@ -565,6 +565,39 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     #expect(record(at(1, 10), today: 5, week: 11) == .statsMilestone)
   }
 
+  /// A total or streak that already spoke does not hide a record the same Done sets.
+  @Test func aMilestoneThatAlreadySpokeLeavesTheRecordsTheirTurn() {
+    var memory = GuideMemory()
+    let reached = { (snapshot: inout GuideSnapshot) in
+      snapshot.doneToday = 1
+      snapshot.stats.doneTotal = 100
+      snapshot.stats.streakDays = 10
+    }
+    #expect(speak(plain(), at(0, 10), [done()], memory: &memory, reached) == .statsMilestone)
+    // The next day, still at 100 total and a streak of 10, a fifth Done beats the best day of 4.
+    let record = { (snapshot: inout GuideSnapshot) in
+      reached(&snapshot)
+      snapshot.doneToday = 5
+      snapshot.stats.bestDayBefore = 4
+    }
+    #expect(speak(plain(), at(1, 10), [done()], memory: &memory, record) == .statsMilestone)
+
+    // The same for a streak of 5 that spoke yesterday, with no total milestone.
+    var streak = GuideMemory()
+    let five = { (snapshot: inout GuideSnapshot) in
+      snapshot.doneToday = 1
+      snapshot.stats.doneTotal = 99
+      snapshot.stats.streakDays = 5
+    }
+    #expect(speak(plain(), at(0, 10), [done()], memory: &streak, five) == .statsMilestone)
+    let weekRecord = { (snapshot: inout GuideSnapshot) in
+      five(&snapshot)
+      snapshot.doneThisWeek = 10
+      snapshot.stats.bestWeekBefore = 9
+    }
+    #expect(speak(plain(), at(1, 10), [done()], memory: &streak, weekRecord) == .statsMilestone)
+  }
+
   @Test func quietKeepsTheDoneRemarksAndDropsTheOtherReactions() {
     var memory = GuideMemory()
     let milestone = { (snapshot: inout GuideSnapshot) in
@@ -1004,6 +1037,17 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     }
   }
 
+  /// A filled-in value that contains a placeholder's name stays as it is.
+  @Test func placeholdersFillInOnePass() throws {
+    let json = #"{"id": "t.1", "mood": "smug", "text": "{task} before {event}."}"#
+    let line = try JSONDecoder().decode(GuideLine.self, from: Data(json.utf8))
+    // Each value names the other placeholder, so filling one after the other goes wrong in
+    // either order.
+    let values = ["task": "Plan {event}", "event": "{task} review"]
+    #expect(line.filled(with: values) == "Plan {event} before {task} review.")
+    #expect(line.filled(with: ["event": "lunch"]) == "{task} before lunch.")
+  }
+
   @Test func problemsNameWhatIsWrong() throws {
     var pack = tsunneko
     pack.lines[.freeGap] = []
@@ -1085,6 +1129,22 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     #expect(decide(.normal, at: at(0, 13)) == .idle)
     #expect(decide(.normal, at: at(0, 18)) == .endOfDay)
   }
+}
+
+/// On the day the clocks go forward, work hours are their clock times.
+@Test func workHoursKeepClockTimesOnADaylightSavingDay() {
+  var newYork = Calendar(identifier: .gregorian)
+  newYork.timeZone = TimeZone(identifier: "America/New_York")!
+  func clock(_ hour: Int, _ minute: Int = 0) -> Date {
+    newYork.date(from: DateComponents(year: 2027, month: 3, day: 14, hour: hour, minute: minute))!
+  }
+  // Sunday 14 Mar 2027: New York goes from 2:00 to 3:00.
+  let context = EngineContext(
+    now: clock(10), calendar: newYork,
+    workHours: [.weekly(weekdays: [1], startMinute: 9 * 60, endMinute: 17 * 60 + 30)])
+  var snapshot = GuideSnapshot(menuOpenedAt: clock(10))
+  snapshot.applyWorkHours(context, workDays: [1], startMinute: 9 * 60, endMinute: 17 * 60 + 30)
+  #expect(snapshot.workHoursToday == DateInterval(start: clock(9), end: clock(17, 30)))
 }
 
 /// The "streaks are safe" remark on the last work day before days off, with the clock frozen at

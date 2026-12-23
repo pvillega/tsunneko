@@ -86,6 +86,29 @@ import Testing
     }
   }
 
+  /// Punctuation after the day does not stop `due` from making a deadline.
+  @Test func dueReadsADayFollowedByPunctuation() {
+    let parse = parser.parse("Report due friday, 5pm", now: now)
+    #expect(parse.title == "Report")
+    #expect(parse.deadline == Week.at(4, 17) && parse.time == nil)
+  }
+
+  /// A date the month does not have stays in the title instead of rolling into the next month.
+  @Test func anImpossibleDateIsNotADate() {
+    let parse = parser.parse("Pay rent 2027-02-30", now: now)
+    #expect(parse.title == "Pay rent 2027-02-30")
+    #expect(parse.deferUntil == nil && parse.deadline == nil)
+  }
+
+  /// On the day the clocks go forward, 9am is 9:00 by the clock.
+  @Test func aTimeOnADaylightSavingDayIsItsClockTime() {
+    let berlin = calendar(in: "Europe/Berlin")
+    let friday = clock(berlin, 2027, 3, 26, 12)
+    let parse = CaptureParser(calendar: berlin, areas: [], projects: [])
+      .parse("Call mum sunday 9am", now: friday)
+    #expect(parse.time == clock(berlin, 2027, 3, 28, 9))
+  }
+
   @Test func pastedListBecomesOneItemPerLine() {
     let items = parser.parseList("- Milk\n\n* Eggs tomorrow\n• Bread\n- [ ] Jam\n", now: now)
     #expect(items.map(\.title) == ["Milk", "Eggs", "Bread", "Jam"])

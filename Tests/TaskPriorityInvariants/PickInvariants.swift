@@ -206,7 +206,7 @@ let pickEventGen = zip(
 }
 
 let pickGen = zip(
-  Gen.int(in: 0...2), Gen.int(in: 0...2), Gen.int(in: 0...(7 * 24 * 60 - 1)),
+  Gen.int(in: NowDraw.weeks.indices), Gen.int(in: 0...2), Gen.int(in: 0...(7 * 24 * 60 - 1)),
   pickTaskGen.array(of: 0...8), pickEventGen.array(of: 0...3),
   Gen.int(in: 0...6).optional.array(of: 3), Gen.int(in: 0...3000).array(of: 3)
 ).map { week, zone, minute, tasks, events, unseen, worked in

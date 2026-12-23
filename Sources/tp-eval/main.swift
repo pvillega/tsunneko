@@ -138,7 +138,7 @@ case "codex-sol-low", "codex-terra-low":
     ?? []
   {
     guard let text = try? String(contentsOf: file, encoding: .utf8),
-      let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"),
+      let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"), start < end,
       let result = try? JSONDecoder().decode(CloudResult.self, from: Data(text[start...end].utf8))
     else { continue }
     for item in result.estimates { cloud[item.id, default: []].append(item.likely) }

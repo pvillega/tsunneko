@@ -74,7 +74,9 @@ public struct CaptureParser: Sendable {
         result.recognized.append(word)
         keep[index] = false
       } else if lower == "due", index + 1 < words.count,
-        Self.day(words[index + 1].lowercased(), now: now, calendar: calendar) != nil
+        Self.day(
+          words[index + 1].lowercased().trimmingCharacters(in: .punctuationCharacters), now: now,
+          calendar: calendar) != nil
       {
         due = true
         keep[index] = false
@@ -101,7 +103,7 @@ public struct CaptureParser: Sendable {
     if day != nil || minute != nil {
       let baseDay = day ?? calendar.startOfDay(for: now)
       if let minute {
-        var date = calendar.date(byAdding: .minute, value: minute, to: baseDay)!
+        var date = calendar.date(atMinute: minute, of: baseDay)!
         // A bare time already past today means tomorrow.
         if day == nil && date <= now { date = calendar.date(byAdding: .day, value: 1, to: date)! }
         if due { result.deadline = date } else { result.time = date }
@@ -148,8 +150,15 @@ public struct CaptureParser: Sendable {
       return calendar.date(byAdding: .day, value: ahead, to: today)
     }
     let parts = word.split(separator: "-").compactMap { Int($0) }
-    if parts.count == 3, word.count == 10 {
-      return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    if parts.count == 3, word.count == 10,
+      let date = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    {
+      // A day the month doesn't have, such as 2027-02-30, would roll over into the next month.
+      let found = calendar.dateComponents([.year, .month, .day], from: date)
+      guard found.year == parts[0], found.month == parts[1], found.day == parts[2] else {
+        return nil
+      }
+      return date
     }
     return nil
   }

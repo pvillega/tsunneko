@@ -18,6 +18,17 @@ public struct Area: Identifiable, Hashable, Sendable {
   }
 }
 
+extension Calendar {
+  /// `minute` minutes after midnight on `day`, by the clock, so a day with a daylight-saving
+  /// change still gets the right time. 24 * 60 is the next day's midnight.
+  public func date(atMinute minute: Int, of day: Date) -> Date? {
+    guard let base = date(byAdding: .day, value: minute / (24 * 60), to: startOfDay(for: day))
+    else { return nil }
+    let rest = minute % (24 * 60)
+    return date(bySettingHour: rest / 60, minute: rest % 60, second: 0, of: base)
+  }
+}
+
 /// When a project is actionable (C5): weekly on some days and times, or within a date interval.
 public enum AvailabilityWindow: Hashable, Sendable, Codable {
   /// `weekdays` uses `Calendar` numbering (1 = Sunday). Minutes count from midnight; `end` is exclusive.

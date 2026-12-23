@@ -45,6 +45,7 @@ enum ModelJSON {
   static func decode<T: Decodable>(_ type: T.Type, from text: String) throws -> T {
     var body = text.trimmingCharacters(in: .whitespacesAndNewlines)
     if let start = body.firstIndex(of: "{"), let end = body.lastIndex(of: "}") {
+      guard start < end else { throw IntelligenceError.badResponse("No JSON object in: \(body)") }
       body = String(body[start...end])
     }
     do {
@@ -119,13 +120,30 @@ public struct ProcessRunner: CommandRunner {
       process.standardOutput = pipe
       process.standardError = pipe
       process.standardInput = FileHandle.nullDevice
-      process.terminationHandler = { process in
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        continuation.resume(
-          returning: (process.terminationStatus, String(decoding: data, as: UTF8.self)))
+      // Read the output while the process runs: a full pipe would block it from exiting.
+      let output = Output()
+      let done = DispatchGroup()
+      done.enter()
+      process.terminationHandler = { _ in done.leave() }
+      do { try process.run() } catch {
+        continuation.resume(throwing: error)
+        return
       }
-      do { try process.run() } catch { continuation.resume(throwing: error) }
+      done.enter()
+      DispatchQueue.global().async {
+        output.data = pipe.fileHandleForReading.readDataToEndOfFile()
+        done.leave()
+      }
+      done.notify(queue: .global()) {
+        continuation.resume(
+          returning: (process.terminationStatus, String(decoding: output.data, as: UTF8.self)))
+      }
     }
+  }
+
+  /// Written once by the reader before `done` is left, and read only after it is.
+  private final class Output: @unchecked Sendable {
+    var data = Data()
   }
 }
 

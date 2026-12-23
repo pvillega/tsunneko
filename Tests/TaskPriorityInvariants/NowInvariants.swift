@@ -24,10 +24,12 @@ struct NowDraw: CustomStringConvertible {
     }
   }
 
-  /// A normal week and the weeks of both 2026 daylight-saving changes in Europe and the US.
+  /// A normal week and the weeks of both 2026 daylight-saving changes in Europe (29 Mar, 25 Oct)
+  /// and the US (8 Mar, 1 Nov).
   static let weeks = [
     DateComponents(year: 2026, month: 12, day: 7), DateComponents(year: 2026, month: 3, day: 23),
-    DateComponents(year: 2026, month: 10, day: 19),
+    DateComponents(year: 2026, month: 10, day: 19), DateComponents(year: 2026, month: 3, day: 2),
+    DateComponents(year: 2026, month: 10, day: 26),
   ]
   static let zones = ["UTC", "Europe/Madrid", "America/New_York"]
 
@@ -97,7 +99,8 @@ let nowEventGen = zip(
 }
 
 let nowGen = zip(
-  Gen.int(in: 0...2), Gen.int(in: 0...2), Gen.int(in: 0...(7 * 24 * 60 - 1)), Gen.int(in: 0...2),
+  Gen.int(in: NowDraw.weeks.indices), Gen.int(in: 0...2), Gen.int(in: 0...(7 * 24 * 60 - 1)),
+  Gen.int(in: 0...2),
   nowEventGen.array(of: 0...3)
 ).map { NowDraw(week: $0, zone: $1, minute: $2, tasks: $3, events: $4) }
 

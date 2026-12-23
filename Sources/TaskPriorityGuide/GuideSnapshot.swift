@@ -263,8 +263,8 @@ extension GuideSnapshot {
     else { return }
     let day = calendar.startOfDay(for: now)
     workHoursToday = DateInterval(
-      start: day.addingTimeInterval(Double(startMinute) * 60),
-      end: day.addingTimeInterval(Double(max(endMinute, startMinute)) * 60))
+      start: calendar.date(atMinute: startMinute, of: day)!,
+      end: calendar.date(atMinute: max(endMinute, startMinute), of: day)!)
   }
 
   /// Sets `streaksPauseNext` when today is a work day, tomorrow is a day off (not a work day, a

@@ -313,7 +313,7 @@ private struct Replay {
       closings[task, default: []].append((false, nil, event.at))
       once("seeing-double", event)
       // A then B: the duplicate kept earlier was itself merged away into a third task.
-      if let earlier = mergedIntoChain(task, before: event.at), earlier != keep, task != keep {
+      if task != keep, mergedIntoChain(task, before: event.at, notFrom: keep) {
         once("russian-dolls", event)
       }
       if let revived = toNext[.someday]?[keep], revived < event.at {
@@ -438,9 +438,11 @@ private struct Replay {
 
   var merges: [UUID: (into: UUID, at: Date)] = [:]
 
-  /// The task that `keep` itself was merged away from: for a merge of B into C, the A that was
-  /// earlier merged into B. Nil when no earlier merge kept B.
-  func mergedIntoChain(_ task: UUID, before: Date) -> UUID? {
-    merges.first { $0.value.into == task && $0.value.at < before && $0.key != task }?.key
+  /// Whether a third task was merged into `task` before `before`: for a merge of B into C, an A
+  /// other than C that was earlier merged into B.
+  func mergedIntoChain(_ task: UUID, before: Date, notFrom keep: UUID) -> Bool {
+    merges.contains {
+      $0.value.into == task && $0.value.at < before && $0.key != task && $0.key != keep
+    }
   }
 }
