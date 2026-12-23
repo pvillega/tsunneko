@@ -440,7 +440,7 @@ extension HelpTopic {
     id: .guide, title: "The guide", symbol: "cat",
     blocks: [
       .text(
-        "Tsunneko is the default guide. Choose another guide in Settings › Guide, or look under Seasonal for an outfit and matching remarks. You can keep a favourite all year."
+        "Tsunneko is the default guide. Choose another guide in Settings › Guide, or look under Seasonal, where each guide's outfits sit in a submenu named after the guide, for an outfit and matching remarks. You can keep a favourite all year."
       ),
       .text(
         "Your guide speaks in a bubble at the top of the menu and changes expression to match the remark. The guide stays quiet while the menu is closed. Reminders and Calendar still send every alert."

@@ -41,6 +41,21 @@ public struct GuidePack: Codable, Sendable, Identifiable {
     return all.sorted { (order($0), $0.name) < (order($1), $1.name) }
   }
 
+  /// The seasonal outfits in `packs` grouped by the guide they dress, in the order of `packs`.
+  /// An outfit's id is its guide's id and an occasion (`fox-christmas`, `tsunneko-red-christmas`),
+  /// so its guide is the other mascot with the longest id it starts with.
+  public static func outfitsByGuide(_ packs: [GuidePack]) -> [(
+    guide: GuidePack, outfits: [GuidePack]
+  )] {
+    let guides = packs.filter { $0.theme != .seasonal }
+    let outfits = packs.filter { $0.theme == .seasonal }
+    let guideOf = { (outfit: GuidePack) in
+      guides.filter { outfit.id.hasPrefix("\($0.id)-") }.max { $0.id.count < $1.id.count }?.id
+    }
+    return guides.map { guide in (guide, outfits.filter { guideOf($0) == guide.id }) }
+      .filter { !$0.outfits.isEmpty }
+  }
+
   /// The lines every mascot can say, from `Packs/generic.json`.
   public static func generic() throws -> GuideLines {
     struct File: Codable { var lines: GuideLines }

@@ -145,7 +145,7 @@ A placeholder-free, tag-free line is eligible in every case of its event, so it 
 
 ## Choosing a mascot
 
-Settings › Guide has a Guide picker listing the bundled mascots by theme (Classic first, then Colour, Seasonal, Animal), plus Off. The chosen mascot's full-body art and tone show under it.
+Settings › Guide has a Guide picker listing the bundled mascots by theme (Classic first, then Colour, Seasonal, Animal), plus Off. Seasonal has one submenu per guide, named after it, holding that guide's outfits. The chosen mascot's full-body art and tone show under it.
 
 ## Art delivery
 

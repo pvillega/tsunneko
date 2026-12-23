@@ -373,13 +373,27 @@ struct GuideSettingsTab: View {
   var body: some View {
     Form {
       Section {
-        Picker("Guide", selection: $model.settings.guidePackID) {
+        Picker(selection: $model.settings.guidePackID) {
           ForEach(GuidePack.Theme.allCases, id: \.self) { theme in
             let packs = AppModel.guidePacks.filter { $0.theme == theme }
             if !packs.isEmpty {
               Section {
-                ForEach(packs) { pack in
-                  Text(verbatim: pack.name).tag(String?.some(pack.id))
+                if theme == .seasonal {
+                  // Hundreds of outfits: one submenu per guide, named after the guide.
+                  ForEach(GuidePack.outfitsByGuide(AppModel.guidePacks), id: \.guide.id) { group in
+                    Picker(selection: $model.settings.guidePackID) {
+                      ForEach(group.outfits) { pack in
+                        Text(verbatim: pack.name).tag(String?.some(pack.id))
+                      }
+                    } label: {
+                      Text(verbatim: group.guide.name)
+                    }
+                    .pickerStyle(.menu)
+                  }
+                } else {
+                  ForEach(packs) { pack in
+                    Text(verbatim: pack.name).tag(String?.some(pack.id))
+                  }
                 }
               } header: {
                 themeName(theme)
@@ -388,6 +402,10 @@ struct GuideSettingsTab: View {
           }
           Divider()
           Text("Off").tag(String?.some(""))
+        } label: {
+          Text("Guide")
+        } currentValueLabel: {
+          if let pack = model.guidePack { Text(verbatim: pack.name) } else { Text("Off") }
         }
         .onAppear {
           if model.settings.guidePackID == nil {

@@ -941,6 +941,21 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     }
   }
 
+  /// The Settings picker shows each guide's outfits in its own submenu, so every outfit needs
+  /// exactly one guide, and a colour cat's outfits are not filed under Tsunneko.
+  @Test func everySeasonalOutfitIsGroupedUnderItsGuide() throws {
+    let groups = GuidePack.outfitsByGuide(packs)
+    let grouped = groups.flatMap { $0.outfits.map(\.id) }
+    #expect(grouped.sorted() == packs.filter { $0.theme == .seasonal }.map(\.id).sorted())
+    let byGuide = Dictionary(uniqueKeysWithValues: groups.map { ($0.guide.id, $0.outfits) })
+    #expect(byGuide["tsunneko"]?.contains { $0.id == "tsunneko-christmas" } == true)
+    #expect(byGuide["tsunneko"]?.contains { $0.id == "tsunneko-red-christmas" } == false)
+    #expect(byGuide["tsunneko-red"]?.count == 16)
+    #expect(byGuide["fox"]?.allSatisfy { $0.name.hasPrefix("Kitsu · ") } == true)
+    #expect(groups.first?.guide.id == "tsunneko")
+    #expect(groups.allSatisfy { $0.guide.theme != .seasonal })
+  }
+
   @Test func bundledPacksCanShip() throws {
     #expect(packs.map(\.id).contains("tsunneko"))
     #expect(GuidePack.problems(generic, prefix: "generic.").isEmpty)
