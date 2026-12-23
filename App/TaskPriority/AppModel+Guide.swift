@@ -63,13 +63,17 @@ extension AppModel {
   /// The achievements engine calls this with everything one evaluation unlocked, so a burst
   /// gives one bubble. Nothing calls it yet. The unlocks wait in the guide's saved memory, so
   /// they survive a closed menu and a relaunch; with the guide off nothing is kept.
-  func guideAchievementsUnlocked(_ unlocks: [GuideAchievement]) {
+  ///
+  /// `earnedBy` is the history row of the action that earned them, as in an award's
+  /// `history:<id>` evidence; for a Done in the menu it is that Done's `completionID`. Only then
+  /// does the bubble replace that Done's reaction instead of counting as a second bubble.
+  func guideAchievementsUnlocked(_ unlocks: [GuideAchievement], earnedBy action: UUID? = nil) {
     guard guidePack != nil, !unlocks.isEmpty else { return }
     if guideMenuOpen {
       guideSpeak(
         events: unlocks.map {
           .achievementUnlocked(id: $0.id, name: $0.name, adoration: $0.adoration)
-        })
+        }, action: action)
     } else {
       var memory = guideMemory
       for unlock in unlocks { memory.queue(unlock, at: AppClock.now) }
@@ -94,7 +98,8 @@ extension AppModel {
   }
 
   /// Asks the engine, and shows its bubble if it has one.
-  func guideSpeak(events: [GuideEvent]) {
+  /// `action` names the action the events come from (`GuideEngine.decide`).
+  func guideSpeak(events: [GuideEvent], action: UUID? = nil) {
     guard let pack = guidePack, let opened = guideOpenedAt else { return }
     let now = AppClock.now
     let engine = GuideEngine(
@@ -105,9 +110,13 @@ extension AppModel {
     if AppClock.fixed != nil {
       // With the clock frozen by TP_NOW, the line choice repeats too, so screenshots match.
       var random = AppClock.SeededRandom()
-      bubble = engine.decide(snapshot, events: events, memory: &memory, now: now, using: &random)
+      bubble = engine.decide(
+        snapshot, events: events, memory: &memory, now: now, action: action?.uuidString,
+        shown: guideBubble, using: &random)
     } else {
-      bubble = engine.decide(snapshot, events: events, memory: &memory, now: now)
+      bubble = engine.decide(
+        snapshot, events: events, memory: &memory, now: now, action: action?.uuidString,
+        shown: guideBubble)
     }
     guideMemory = memory
     if let bubble { guideBubble = bubble }
@@ -140,7 +149,9 @@ extension AppModel {
       estimate = EstimateRange(min: min, likely: likely, max: max)
     }
     let task = GuideTask(id: record.id.uuidString, title: record.title)
-    guideSpeak(events: [.completed(task, createdAt: record.createdAt, estimate: estimate)])
+    guideSpeak(
+      events: [.completed(task, createdAt: record.createdAt, estimate: estimate)],
+      action: completionID)
   }
 
   func guideSnapshot(opened: Date, now: Date) -> GuideSnapshot {

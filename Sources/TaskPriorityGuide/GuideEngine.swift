@@ -16,6 +16,9 @@ public struct GuideMemory: Codable, Equatable, Sendable {
   var achievements: [Queued] = []
   /// When each praise bubble for an achievement spoke, for the daily limit.
   var praiseSpoken: [Date] = []
+  /// When each achievement bubble spoke. They count toward the caps but leave an opening its
+  /// unprompted remark.
+  var achievementBubbles: [Date] = []
 
   struct Queued: Codable, Equatable, Sendable {
     var achievement: GuideAchievement
@@ -36,6 +39,8 @@ public struct GuideMemory: Codable, Equatable, Sendable {
     inboxPeak = try container.decodeIfPresent(Int.self, forKey: .inboxPeak)
     achievements = try container.decodeIfPresent([Queued].self, forKey: .achievements) ?? []
     praiseSpoken = try container.decodeIfPresent([Date].self, forKey: .praiseSpoken) ?? []
+    achievementBubbles =
+      try container.decodeIfPresent([Date].self, forKey: .achievementBubbles) ?? []
   }
 
   /// Keeps an unlock for the guide's next chance to speak, unless it is already waiting or was
@@ -70,6 +75,7 @@ public struct GuideMemory: Codable, Equatable, Sendable {
       $0.at > now.addingTimeInterval(-($0.achievement.adoration ? 60 : 7) * 86400)
     }
     praiseSpoken = praiseSpoken.filter { $0 > now.addingTimeInterval(-2 * 86400) }
+    achievementBubbles = achievementBubbles.filter { $0 > now.addingTimeInterval(-86400) }
   }
 }
 
@@ -117,14 +123,23 @@ public struct GuideEngine: Sendable {
   /// A completion gets its own reaction; anything else speaks at most once per opening, and only
   /// the highest-priority trigger that is true and off cooldown speaks.
   public func decide(
-    _ snapshot: GuideSnapshot, events: [GuideEvent] = [], memory: inout GuideMemory, now: Date
+    _ snapshot: GuideSnapshot, events: [GuideEvent] = [], memory: inout GuideMemory, now: Date,
+    action: String? = nil, shown: GuideBubble? = nil
   ) -> GuideBubble? {
     var random = SystemRandomNumberGenerator()
-    return decide(snapshot, events: events, memory: &memory, now: now, using: &random)
+    return decide(
+      snapshot, events: events, memory: &memory, now: now, action: action, shown: shown,
+      using: &random)
   }
 
+  /// `action` names the owner's action these events or unlocks come from, such as a Done's
+  /// completion id, and `shown` is the bubble on screen. One action gets one bubble, counted
+  /// once: an unlock replaces the same action's Done reaction, which stops counting toward the
+  /// caps, and a Done whose unlock already spoke says nothing. Bubbles from other actions, or
+  /// with no action, keep their place in the count.
   public func decide(
     _ snapshot: GuideSnapshot, events: [GuideEvent] = [], memory: inout GuideMemory, now: Date,
+    action: String? = nil, shown: GuideBubble? = nil,
     using random: inout some RandomNumberGenerator
   ) -> GuideBubble? {
     memory.prune(now)
@@ -133,24 +148,36 @@ public struct GuideEngine: Sendable {
       memory.inboxPeak =
         snapshot.inboxCount == 0 ? nil : max(memory.inboxPeak ?? 0, snapshot.inboxCount)
     }
+    let sameAction = action != nil && shown?.action == action
+    if sameAction, shown?.trigger == .achievementUnlocked { return nil }
+    let canReplace =
+      sameAction && [.taskCompleted, .statsMilestone].contains(shown?.trigger)
+      && !memory.bubbles.isEmpty
     let lastHour = memory.bubbles.filter { $0 > now.addingTimeInterval(-3600) }.count
-    guard lastHour < settings.chattiness.hourlyCap,
-      memory.bubbles.count < settings.chattiness.dailyCap
-    else { return nil }
+    let today = memory.bubbles.count
+    let underCaps = { (freed: Int) in
+      lastHour - freed < settings.chattiness.hourlyCap
+        && today - freed < settings.chattiness.dailyCap
+    }
+    guard underCaps(canReplace ? 1 : 0) else { return nil }
     let candidates = candidates(snapshot, events: events, memory: memory, now: now)
     for candidate in candidates where (memory.mutedUntil[candidate.trigger] ?? now) <= now {
-      guard let line = line(for: candidate, memory: memory, now: now, using: &random) else {
-        continue
-      }
+      let replaces = canReplace && candidate.trigger == .achievementUnlocked
+      guard replaces || underCaps(0),
+        let line = line(for: candidate, memory: memory, now: now, using: &random)
+      else { continue }
       for key in [candidate.key] + candidate.alsoFires { memory.fired[key] = now }
       memory.counts.merge(candidate.counts) { $1 }
       memory.lineUsed[line.id] = now
+      // The Done reaction on screen is the latest bubble; the unlock takes its place.
+      if replaces { memory.bubbles.removeLast() }
       memory.bubbles.append(now)
       memory.achievements.removeAll { candidate.achievements.contains($0.achievement.id) }
       if candidate.praise { memory.praiseSpoken.append(now) }
+      if candidate.trigger == .achievementUnlocked { memory.achievementBubbles.append(now) }
       return GuideBubble(
         trigger: candidate.trigger, lineID: line.id, text: line.filled(with: candidate.values),
-        mood: line.mood)
+        mood: line.mood, action: action)
     }
     return nil
   }
@@ -165,8 +192,10 @@ public struct GuideEngine: Sendable {
     queue(events, in: &memory, now: now)
     let rules = Rules(engine: self, snapshot: snapshot, memory: memory, now: now)
     var unprompted: [Candidate] = []
+    // Achievement bubbles don't use up the opening's one unprompted remark.
+    let since = { (dates: [Date]) in dates.filter { $0 >= snapshot.menuOpenedAt }.count }
     if settings.chattiness != .quiet,
-      !memory.bubbles.contains(where: { $0 >= snapshot.menuOpenedAt })
+      since(memory.bubbles) <= since(memory.achievementBubbles)
     {
       unprompted = rules.unprompted()
     }

@@ -712,6 +712,80 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     #expect(old == GuideMemory())
   }
 
+  @Test func anUnlockLeavesTheOpeningItsUnpromptedRemark() {
+    var memory = queued(["a"], at: at(0, 10))
+    let opening = snapshot(at(0, 10), fullInbox)
+    #expect(
+      plain().decide(opening, memory: &memory, now: at(0, 10))?.trigger == .achievementUnlocked)
+    #expect(plain().decide(opening, memory: &memory, now: at(0, 10, 1))?.trigger == .inboxGrowing)
+    #expect(plain().decide(opening, memory: &memory, now: at(0, 10, 2)) == nil)
+  }
+
+  /// Bubbles at 9:30 onwards, so `count` of Normal's 6 an hour are used at 10:20.
+  private func busyHour(_ count: Int) -> GuideMemory {
+    var memory = GuideMemory()
+    memory.bubbles = (0..<count).map { at(0, 9, 30 + $0 * 10) }
+    return memory
+  }
+
+  private func react(
+    _ events: [GuideEvent], _ now: Date, memory: inout GuideMemory, action: String? = nil,
+    shown: GuideBubble? = nil
+  ) -> GuideBubble? {
+    plain().decide(
+      snapshot(now), events: events, memory: &memory, now: now, action: action, shown: shown)
+  }
+
+  private func swap(_ id: String, _ now: Date, memory: inout GuideMemory) -> GuideTrigger? {
+    react([.swapped(projectID: id, name: "Garden")], now, memory: &memory)?.trigger
+  }
+
+  /// One Done that unlocks something gives one bubble that counts once, whichever speaks first:
+  /// with 4 of 6 used this hour, one more reaction fits afterwards and a second doesn't.
+  @Test func aDoneAndItsUnlockCountOnceInEitherOrder() {
+    for doneFirst in [true, false] {
+      var memory = busyHour(4)
+      let now = at(0, 10, 20)
+      let first = react(doneFirst ? [done()] : [unlock("a")], now, memory: &memory, action: "d1")
+      #expect(first?.trigger == (doneFirst ? .taskCompleted : .achievementUnlocked))
+      let second = react(
+        doneFirst ? [unlock("a")] : [done()], now, memory: &memory, action: "d1", shown: first)
+      #expect(
+        second?.trigger == (doneFirst ? .achievementUnlocked : nil), "done first: \(doneFirst)")
+      #expect(
+        swap("p", at(0, 10, 21), memory: &memory) == .projectSwapped, "done first: \(doneFirst)")
+      #expect(swap("q", at(0, 10, 22), memory: &memory) == nil, "done first: \(doneFirst)")
+    }
+  }
+
+  /// An unlock from another action, or from no named action, while a Done is on screen is a
+  /// second bubble: the Done keeps its place in the count.
+  @Test func anUnrelatedUnlockLeavesAVisibleDoneCounted() {
+    for other in ["other", nil] as [String?] {
+      var memory = busyHour(4)
+      let now = at(0, 10, 20)
+      let shown = react([done()], now, memory: &memory, action: "d1")
+      #expect(shown?.trigger == .taskCompleted)
+      let unlocked = react([unlock("a")], now, memory: &memory, action: other, shown: shown)
+      #expect(unlocked?.trigger == .achievementUnlocked, "\(other ?? "no action")")
+      #expect(swap("p", at(0, 10, 21), memory: &memory) == nil, "\(other ?? "no action")")
+    }
+  }
+
+  /// A Done that takes the hour's last slot: its own unlock still speaks in its place, and
+  /// the hour stays full; another action's unlock has to wait.
+  @Test func anUnlockReplacesItsDoneInTheHoursLastSlot() {
+    for (action, expected) in [("d1", GuideTrigger.achievementUnlocked), ("other", nil)] {
+      var memory = busyHour(5)
+      let now = at(0, 10, 20)
+      let shown = react([done()], now, memory: &memory, action: "d1")
+      #expect(shown?.trigger == .taskCompleted)
+      let unlocked = react([unlock("a")], now, memory: &memory, action: action, shown: shown)
+      #expect(unlocked?.trigger == expected, "\(action)")
+      #expect(swap("p", at(0, 10, 21), memory: &memory) == nil, "\(action)")
+    }
+  }
+
   @Test func aFinishedShutdownSilencesEndOfDayButASkippedOneDoesNot() {
     for (skipped, expected) in [(false, nil), (true, GuideTrigger.endOfDay)] {
       var memory = GuideMemory()

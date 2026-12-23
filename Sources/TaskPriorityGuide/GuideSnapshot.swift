@@ -385,4 +385,6 @@ public struct GuideBubble: Hashable, Sendable {
   public var lineID: String
   public var text: String
   public var mood: GuideMood
+  /// The owner's action this bubble answers, as passed to `GuideEngine.decide`.
+  public var action: String?
 }
