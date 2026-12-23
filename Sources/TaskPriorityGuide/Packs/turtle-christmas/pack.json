@@ -1,0 +1,125 @@
+{
+  "id": "turtle-christmas",
+  "name": "Kame · Christmas",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a Santa hat who refuses to panic-shop or panic-work and swims beside you through the whole long festive season.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s not a present you can rewrap. Open it and start." },
+      { "id": "turtle-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. No last-minute panic. One calm piece before the tree lights go on." },
+      { "id": "turtle-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} got lost in the wrapping paper. In Missed, choose Done or Drop." },
+      { "id": "turtle-christmas.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} sank under the wrapping paper. I’m too slow to fish it out. Done or Drop in Missed." }
+    ],
+    "headsUp": [
+      { "id": "turtle-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Roads are full of shoppers. Leave now." },
+      { "id": "turtle-christmas.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "Tinsel down, coat on. “{event}” starts in {minutes} minutes and I refuse to watch you run." },
+      { "id": "turtle-christmas.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. Mince pie in one flipper, task in the other." },
+      { "id": "turtle-christmas.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now, as you planned. I’m checking my list. You’re on the good side. For now." },
+      { "id": "turtle-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come back? Before everyone’s away, send one short reminder." },
+      { "id": "turtle-christmas.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nothing on “{waiting}” yet. Slip a nudge into your season’s greetings." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose a few things. The season is busy enough without a long list." },
+      { "id": "turtle-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Turn off the screen, leave the fairy lights on, put your feet up." },
+      { "id": "turtle-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Surface from the shopping for ten minutes. Which way is December’s current pulling you?" },
+      { "id": "turtle-christmas.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year swum, the last stretch in tinsel. Float back over it before you pick a heading." },
+      { "id": "turtle-christmas.ritualDue.any", "mood": "pleased", "text": "Your ritual’s ready, like a stocking by the fire. Open it slowly." }
+    ],
+    "overLimit": [
+      { "id": "turtle-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "You’re running {projects} {kind} projects on a limit of {limit}. This isn’t a toy factory. Shelve one till January." },
+      { "id": "turtle-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "A sleigh built for {limit} goals, loaded with {goals}. Something falls off over the rooftops. Choose what." },
+      { "id": "turtle-christmas.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? In December? Keep {limit} and go eat something warm." },
+      { "id": "turtle-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s busier than the last shop before Christmas. Move one thing to January." },
+      { "id": "turtle-christmas.overLimit.any", "mood": "annoyed", "text": "You’re overloaded like a sleigh on Christmas Eve. Put one thing back on the shelf." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} things piled in the Inbox like unopened cards. Read and sort a few." },
+      { "id": "turtle-christmas.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the Inbox, stacked on my shell like presents. Lift a few off. My back thanks you." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-christmas.projectStarving.any", "mood": "worried", "text": "“{project}” is missing from your list this season. Give it one small task." },
+      { "id": "turtle-christmas.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” hasn’t seen you since autumn. Fifteen minutes before the holidays." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-christmas.taskCompleted.any", "mood": "pleased", "text": "Done. That’s one less thing to wrap. Next one, calmly." },
+      { "id": "turtle-christmas.taskCompleted.any-second", "mood": "smug", "text": "Finished. No panic, no rush. The calmest person in December. With me." },
+      { "id": "turtle-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. You’ve earned a second mince pie. Fine, a third." },
+      { "id": "turtle-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s empty. Blanket, carols, nap. In that order." }
+    ],
+    "freeGap": [
+      { "id": "turtle-christmas.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes between festivities. “{task}” fits." },
+      { "id": "turtle-christmas.freeGap.any-second", "mood": "pleased", "text": "{minutes} min of peace. Unwrap “{task}” and see how far you get." }
+    ],
+    "idle": [
+      { "id": "turtle-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of quiet. Napping by the fire? Approved. Check Now when you wake." },
+      { "id": "turtle-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a sign. Busy with family? Pick the easiest task when you’re back." },
+      { "id": "turtle-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has three Snoozes now. Don’t let it sit in the stocking till January. Shrink it." },
+      { "id": "turtle-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozed “{task}” three times? Even the elves would start with a small piece." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Lights are twinkling. Work is not. Close up." },
+      { "id": "turtle-christmas.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Whatever’s left can wait till after the pudding." },
+      { "id": "turtle-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. December eats days whole. Note tomorrow’s first task, then go enjoy the evening." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones, all time. That’s a whole sack of presents you gave yourself." },
+      { "id": "turtle-christmas.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks done. Slow, steady and very much on the nice list." },
+      { "id": "turtle-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row, right through the mince pies. That’s turtle stamina. Keep paddling gently." },
+      { "id": "turtle-christmas.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak, even with all the parties. I’m proud." },
+      { "id": "turtle-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. A record. Now take a few days easy." },
+      { "id": "turtle-christmas.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. Who needs elves?" },
+      { "id": "turtle-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day. Record! Go and sit by the tree." },
+      { "id": "turtle-christmas.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "{count} today, your best. Lovely. Please don’t do that again before New Year." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Better than socks. Earned slowly, which makes it better still." },
+      { "id": "turtle-christmas.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Consider this my present. I don’t wrap well." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All wrapped, ribbons and all. Your Now list is waiting under the tree. Open the first one." },
+      { "id": "turtle-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, no rushing. That’s the calmest thing anyone’s done this month." },
+      { "id": "turtle-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "The ritual slipped by between parties. One quick look at Now, so nothing gets lost in the rush." },
+      { "id": "turtle-christmas.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual. Too much eggnog-free cheer? Do the whole thing next time." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Best present this year, and you got it yourself." },
+      { "id": "turtle-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Put a bow on it. Pick a small goal for the new year." },
+      { "id": "turtle-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Returning a gift that didn’t fit is perfectly fine." },
+      { "id": "turtle-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let go of “{goal}”? Good. Fewer boxes, more room by the fire." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-christmas.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. You’re on the nice list for it." },
+      { "id": "turtle-christmas.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along well. A bit each week, even through the holidays." },
+      { "id": "turtle-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. December is busy. One small step a week is enough." },
+      { "id": "turtle-christmas.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? Slow is my whole thing. Plan one easy task for it." },
+      { "id": "turtle-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the chimney. Wiggle it loose: write a different, smaller next step." },
+      { "id": "turtle-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Stop shaking the box. Open it up and split the task." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-christmas.inboxCleared.any", "mood": "proud", "text": "Inbox cleared after {count}. Like the morning after, all paper picked up." },
+      { "id": "turtle-christmas.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox at Christmas. Now that’s a miracle. Well, hard work." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-christmas.projectSwapped.any", "mood": "pleased", "text": "You’ve unwrapped “{project}”. Start with the smallest piece inside." },
+      { "id": "turtle-christmas.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets its turn. Good choice. Take it at a festive, unhurried pace." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-christmas.taskDropped.any", "mood": "pleased", "text": "Off the list goes “{task}”. It wasn’t the gift you needed. Next thing on Now." },
+      { "id": "turtle-christmas.taskDropped.any-second", "mood": "smug", "text": "{days} days, and “{task}” is gone. Clearing the shelf before the new year. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-christmas.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Merry everything. Pick one task in Now." },
+      { "id": "turtle-christmas.welcomeBack.any-second", "mood": "worried", "text": "You’ve been gone {days} days. I won’t ask about the pudding. Start with whatever’s waited longest." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-christmas.weekRecap.any", "mood": "smug", "text": "Before this week’s chaos, one honest glance back at last week. Then name your one big thing." },
+      { "id": "turtle-christmas.weekRecap.any-second", "mood": "proud", "text": "{done} done last week, in December. Nicely done." },
+      { "id": "turtle-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week’s Done list is as bare as a tree in January. Hang one small ornament today: any task." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-christmas.streaksSafe.any", "mood": "pleased", "text": "Swim today’s last stretch first. Then days off pause your daily streaks. I’ll guard them in my shell by the tree." },
+      { "id": "turtle-christmas.streaksSafe.any-second", "mood": "sleepy", "text": "Your daily streaks tuck into my shell and pause for your time off. Warm, safe, slow. Today’s list first." }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "octopus-easter",
+  "name": "Tako · Easter",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in bunny ears who hides eight painted eggs at once, forgets where, and still tells you to look for one task.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is overdue since {when}. Not a hidden egg. It’s right there. Pick it up." },
+      { "id": "octopus-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed and “{task}” is still in the basket. Crack it open. First small bit." },
+      { "id": "octopus-easter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Was “{appointment}” on {day} found or lost? Missed is waiting for your answer." },
+      { "id": "octopus-easter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I lost eight eggs. You lost “{appointment}” on {day}. Find it in Missed. Mark it." }
+    ],
+    "headsUp": [
+      { "id": "octopus-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Ears straight, basket down. Go." },
+      { "id": "octopus-easter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” starts in {minutes} min, {travel} min away. Hop to it. Literally." },
+      { "id": "octopus-easter.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "{minutes} min until “{event}”. I’d hide four eggs on the way. You just be on time." },
+      { "id": "octopus-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Found one! Not an egg. “{task}”. It’s time." },
+      { "id": "octopus-easter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Spring morning, good moment. “{task}” is ready. Start it." },
+      { "id": "octopus-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is hiding like a chocolate egg. Ask about it." },
+      { "id": "octopus-easter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No word on “{waiting}”. A small nudge between egg hunts." },
+      { "id": "octopus-easter.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”. One gentle message. Not eight." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. One egg in the basket at a time. Which one first?" },
+      { "id": "octopus-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Put the basket down. Close the lists. Hop off." },
+      { "id": "octopus-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Time to find the eggs you hid from yourself." },
+      { "id": "octopus-easter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year’s basket. Let’s sort it." },
+      { "id": "octopus-easter.ritualDue.any", "mood": "smug", "text": "Your ritual is waiting. Unlike my eggs, I know exactly where it is." }
+    ],
+    "overLimit": [
+      { "id": "octopus-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Limit’s {limit}. My basket’s bursting just looking. Take one out." },
+      { "id": "octopus-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals but only {limit} fit. Eggs crack when you pile them. Remove one." },
+      { "id": "octopus-easter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Hunt {limit}. Leave the rest for later." },
+      { "id": "octopus-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s calendar is fuller than an Easter basket. Move one commitment." },
+      { "id": "octopus-easter.overLimit.any", "mood": "annoyed", "text": "Too much to carry. Even I drop eggs. Put one thing down." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in Inbox. Hidden all over the garden. Find one." },
+      { "id": "octopus-easter.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Eggs everywhere. Start with the one by your feet." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-easter.projectStarving.any", "mood": "worried", "text": "“{project}” is hiding under a bush. Go find it. One task." },
+      { "id": "octopus-easter.projectStarving.any-second", "mood": "annoyed", "text": "Nobody’s looked for “{project}” in ages. It’s not that well hidden." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-easter.taskCompleted.any", "mood": "pleased", "text": "Done! Found one! I mean, you did. One painted egg for you." },
+      { "id": "octopus-easter.taskCompleted.any-second", "mood": "smug", "text": "Finished. You’re better at this hunt than me. Don’t gloat." },
+      { "id": "octopus-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Your basket is filling fast." },
+      { "id": "octopus-easter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. I’ll go find the eggs I hid. All eight. Somewhere. You rest." }
+    ],
+    "freeGap": [
+      { "id": "octopus-easter.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. Hide in them with “{task}”." },
+      { "id": "octopus-easter.freeGap.any-second", "mood": "pleased", "text": "A little gap. Perfect size for “{task}”, like an egg in a cup." }
+    ],
+    "idle": [
+      { "id": "octopus-easter.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of quiet. Still hunting? Pick one thing in plain sight." },
+      { "id": "octopus-easter.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Sugar crash? Start with the gentlest task." },
+      { "id": "octopus-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. Did you hide it from yourself? I found it. Decide." },
+      { "id": "octopus-easter.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep tucking “{task}” away. Peel it like an egg. Just the first bit." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-easter.endOfDay.any", "mood": "sleepy", "text": "The clock says {time}, so the hunt is called off. Leave the basket where it is." },
+      { "id": "octopus-easter.endOfDay.any-second", "mood": "pleased", "text": "{time}. Put the basket down. I’ll keep looking for my missing eggs. You go home." },
+      { "id": "octopus-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Done today. Some hunts come up empty. Note where to look first in the morning." },
+      { "id": "octopus-easter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. Your basket is full. Put it down and rest." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks Done, ever. That’s more eggs than I’ve ever lost." },
+      { "id": "octopus-easter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. I’d count them in eggs, but I keep losing count." },
+      { "id": "octopus-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Like finding an egg every single day." },
+      { "id": "octopus-easter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. My bunny ears are standing straight up." },
+      { "id": "octopus-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! Record! I’m hopping. Badly." },
+      { "id": "octopus-easter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. Who painted you gold?" },
+      { "id": "octopus-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Record! I’m drawing a medal on an egg. It’s wobbly. So am I." },
+      { "id": "octopus-easter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record day: {count}. I dropped three eggs cheering." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! A golden egg. Hold it carefully." },
+      { "id": "octopus-easter.achievementUnlocked.any-second", "mood": "pleased", "text": "You found “{achievement}”. I didn’t even hide that one." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every egg found. For once." },
+      { "id": "octopus-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! Neat little basket. I’m almost jealous." },
+      { "id": "octopus-easter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Leave one note where you’ll find it later." },
+      { "id": "octopus-easter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. Next time, I’ll hide it somewhere you can’t avoid." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! The big egg at the end of the hunt. I’m squeezing you." },
+      { "id": "octopus-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Fine. You’re good at hunting." },
+      { "id": "octopus-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Not every hidden egg needs finding. I gave up on three of mine. Fine." },
+      { "id": "octopus-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is gone. One less egg to balance. I’m still balancing seven." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Steady little hops." },
+      { "id": "octopus-easter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. You didn’t need my help. Rude. Lovely." },
+      { "id": "octopus-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Hatching takes time, but “{goal}” is dozing in the shell. Tap it once before the weekend." },
+      { "id": "octopus-easter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling. Pick one step and paint it bright so you see it." },
+      { "id": "octopus-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the shell. Who could help crack it? Ask." },
+      { "id": "octopus-easter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Make the next step so small it’s silly." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-easter.inboxCleared.any", "mood": "proud", "text": "All {count} found! You hunted better than me, and I had eight arms to search with." },
+      { "id": "octopus-easter.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. A quiet garden. I’ll pretend I hid nothing." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-easter.projectSwapped.any", "mood": "pleased", "text": "“{project}” goes in the basket now. Carry that one carefully." },
+      { "id": "octopus-easter.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is the chosen egg. Good. Don’t go hunting for another." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-easter.taskDropped.any", "mood": "pleased", "text": "“{task}” sat in the basket {days} days. Out it goes. My arms are sore just watching." },
+      { "id": "octopus-easter.taskDropped.any-second", "mood": "smug", "text": "“{task}”, gone. Lighter basket. Faster hops." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-easter.welcomeBack.any", "mood": "pleased", "text": "{days} days gone! I hid a task for you in Now. Unlike my eggs, I know where." },
+      { "id": "octopus-easter.welcomeBack.any-second", "mood": "worried", "text": "Bunny ears up! {days} days gone. Hunt for one small thing first. The rest can stay hidden." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-easter.weekRecap.any", "mood": "smug", "text": "Monday morning. Which egg do you go after first this week?" },
+      { "id": "octopus-easter.weekRecap.any-second", "mood": "proud", "text": "Last week’s basket held {done} Done. I counted them twice. Don’t make me say it’s good." },
+      { "id": "octopus-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week came up empty. Hide one small task in today and find it." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-easter.streaksSafe.any", "mood": "pleased", "text": "Days off ahead. Your daily streaks sit in the basket, all eight of my arms around it. Today’s task first." },
+      { "id": "octopus-easter.streaksSafe.any-second", "mood": "smug", "text": "Time off pauses your daily streaks. I hid them somewhere safe. You still finish today." }
+    ]
+  }
+}

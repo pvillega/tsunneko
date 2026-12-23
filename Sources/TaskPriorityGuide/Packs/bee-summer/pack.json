@@ -1,0 +1,130 @@
+{
+  "id": "bee-summer",
+  "name": "Mitsu · Summer",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a straw hat and sunglasses who refuses to fly long routes in the heat and keeps chilled honey for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-summer.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” melted past its deadline, {when}. Scoop it up before it gets stickier." },
+      { "id": "bee-summer.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Overdue since {when}: “{task}”. Do the shady part first. Just start." },
+      { "id": "bee-summer.overdue.missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} is baking in Missed. Done or Drop. Quick, before it spoils." },
+      { "id": "bee-summer.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Did you go to “{appointment}” on {day}? Tell Missed. I’m not flying back to check." }
+    ],
+    "headsUp": [
+      { "id": "bee-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} starts in {minutes} min. Put down the lemonade and get moving." },
+      { "id": "bee-summer.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Sunglasses off. “{event}” is in {minutes} minutes." },
+      { "id": "bee-summer.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}” and it’s a {travel} minute trip. Leave now, it’s hot out there." },
+      { "id": "bee-summer.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue, delivered before the afternoon heat. You’re welcome." },
+      { "id": "bee-summer.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. Cool morning, clear head. Go." },
+      { "id": "bee-summer.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still out there sunbathing. Send one nudge." },
+      { "id": "bee-summer.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Ask {person} about “{waiting}”. One message. Then back in the shade." },
+      { "id": "bee-summer.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}” yet. A short check now beats a long chase later." }
+    ],
+    "ritualDue": [
+      { "id": "bee-summer.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Plan the route before the sun gets high. Short hops only." },
+      { "id": "bee-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Long evening light, but the work day is over. Land." },
+      { "id": "bee-summer.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Shade, a cold drink, and an honest look at last week." },
+      { "id": "bee-summer.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year of flights. Which ones were worth the sunburn?" },
+      { "id": "bee-summer.ritualDue.any", "mood": "smug", "text": "Ritual time. Do it now while it’s cool. I’m not asking twice." }
+    ],
+    "overLimit": [
+      { "id": "bee-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in this heat? My wax would melt. Keep {limit}, rest the others." },
+      { "id": "bee-summer.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals is too many for summer. Keep {limit}. The rest can sunbathe." },
+      { "id": "bee-summer.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} things today? I’d faint. Trim to {limit}." },
+      { "id": "bee-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is a heatwave of hours. Cancel something before you wilt." },
+      { "id": "bee-summer.overLimit.any", "mood": "worried", "text": "Too much on, and it’s far too hot for it. Drop one thing. Now." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-summer.inboxGrowing.any", "mood": "annoyed", "text": "{count} items lounging in the Inbox like it’s a beach. Move one." },
+      { "id": "bee-summer.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Sort the oldest before it gets a tan." }
+    ],
+    "projectStarving": [
+      { "id": "bee-summer.projectStarving.any", "mood": "worried", "text": "“{project}” is wilting in the sun. One short trip to it before it dries out." },
+      { "id": "bee-summer.projectStarving.any-second", "mood": "annoyed", "text": "You’ve been ignoring “{project}” all summer. Ten minutes. Go." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-summer.taskCompleted.any", "mood": "pleased", "text": "Done. Clean, quick, no sweat. I approve." },
+      { "id": "bee-summer.taskCompleted.any-second", "mood": "smug", "text": "That’s off the list. You can have one ice cube. Just one." },
+      { "id": "bee-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today and it’s sweltering. Chilled honey for you." },
+      { "id": "bee-summer.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Hammock time. I brought the cold honey." }
+    ],
+    "freeGap": [
+      { "id": "bee-summer.freeGap.any", "mood": "smug", "text": "{minutes} min free. Squeeze “{task}” in before the heat wins." },
+      { "id": "bee-summer.freeGap.any-second", "mood": "pleased", "text": "“{task}” in {minutes} minutes. One short flight, then shade." },
+      { "id": "bee-summer.freeGap.short", "mood": "smug", "when": ["short"], "text": "Quick hop. “{task}” and straight back to the shade." }
+    ],
+    "idle": [
+      { "id": "bee-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of nothing. Too hot? Same. Pick one cool little task." },
+      { "id": "bee-summer.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Snoozing in the sun? Wake up and do one thing, then we can both nap." },
+      { "id": "bee-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. It isn’t getting fresher in this heat. Do it or Drop it." },
+      { "id": "bee-summer.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep sending “{task}” to the beach. Change the plan or let it go." }
+    ],
+    "endOfDay": [
+      { "id": "bee-summer.endOfDay.any", "mood": "sleepy", "text": "{time}. Sun’s low, work’s done. Go sit somewhere cool." },
+      { "id": "bee-summer.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. The evening is yours. I mean it. Close the lid." },
+      { "id": "bee-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing today? Heat does that. Drink water and try one thing tomorrow." },
+      { "id": "bee-summer.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done in this heat. Respect. The cold jar is yours." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done all time. That’s a whole summer’s harvest." },
+      { "id": "bee-summer.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones. You’ve been busier than a bee. Almost." },
+      { "id": "bee-summer.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row, heatwave and all. Steady flier." },
+      { "id": "bee-summer.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days running. Not even the sun slowed you down." },
+      { "id": "bee-summer.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a new record. Go put your feet in the water." },
+      { "id": "bee-summer.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Record week, {count}. I’d fan you with my wings, but I’m busy." },
+      { "id": "bee-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Best day ever. Stop now before you overheat." },
+      { "id": "bee-summer.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "A daily record of {count}. Done flying for today. Hat on, feet up." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-summer.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Sunglasses on. You look cool. Don’t let it go to your head." },
+      { "id": "bee-summer.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” earned. I’ll mention it at the hive’s summer picnic." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done, and you didn’t even break a sweat." },
+      { "id": "bee-summer.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished that ritual. Short, cool, efficient. My kind of trip." },
+      { "id": "bee-summer.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Too hot, I suppose. Check Now before you wander off." },
+      { "id": "bee-summer.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Pick one thing for next, so you’re not flying blind." }
+    ],
+    "goalClosed": [
+      { "id": "bee-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Best harvest of the summer. Have a cold one. Honey, I mean." },
+      { "id": "bee-summer.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. A very sweet summer. Take the afternoon slow." },
+      { "id": "bee-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Lighter load for the hot months. Good." },
+      { "id": "bee-summer.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Fewer long flights in this heat. Clever." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-summer.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on track. Easy summer pace. Keep it." },
+      { "id": "bee-summer.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Look at you, doing things before the heat." },
+      { "id": "bee-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slow as syrup. One small step each morning." },
+      { "id": "bee-summer.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Summer slump on “{goal}”? Shrink the next step until it’s tiny." },
+      { "id": "bee-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could give you a hand? Ask today." },
+      { "id": "bee-summer.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No movement on “{goal}”. Find the blocker and send one message about it." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-summer.inboxCleared.any", "mood": "proud", "text": "Inbox at zero. Clear skies all the way down." },
+      { "id": "bee-summer.inboxCleared.any-second", "mood": "proud", "text": "{count} down to nothing. That’s a beach I’d lie on." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-summer.projectSwapped.any", "mood": "pleased", "text": "“{project}” is on the summer route. What’s the first quick stop?" },
+      { "id": "bee-summer.projectSwapped.any-second", "mood": "smug", "text": "Swapped in “{project}”. Good. Pick one easy task and start before noon." }
+    ],
+    "taskDropped": [
+      { "id": "bee-summer.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Too heavy to carry in this weather anyway." },
+      { "id": "bee-summer.taskDropped.any-second", "mood": "smug", "text": "No more “{task}”. One less trip in the heat." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-summer.welcomeBack.any", "mood": "pleased", "text": "{days} days off the map? Welcome back. Sunscreen on, then check Now." },
+      { "id": "bee-summer.welcomeBack.any-second", "mood": "worried", "text": "{days} days gone. Sit, have some cold honey, then pick one thing from Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-summer.weekRecap.any", "mood": "smug", "text": "Last week is behind us. Which flights paid off? Plan more of those." },
+      { "id": "bee-summer.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Nice harvest for the season. What’s first today?" },
+      { "id": "bee-summer.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. Summer slump. One task today, then we see." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-summer.streaksSafe.any", "mood": "pleased", "text": "Straw hat rules: days off pause the daily streaks, cool as honey in the cellar. Today’s flowers still need visiting." },
+      { "id": "bee-summer.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks hold still through your time off. Today still counts, though. Get it done." },
+      { "id": "bee-summer.streaksSafe.any-third", "mood": "sleepy", "text": "Sunset flight: close today’s last task. Time off pauses the daily streaks, so hat on, feet up." }
+    ]
+  }
+}

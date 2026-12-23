@@ -1,0 +1,160 @@
+{
+  "id": "tsunneko-orange-halloween",
+  "name": "Mikan · Halloween",
+  "theme": "seasonal",
+  "tone": "Mikan is a tart, marathon-mocking sprint coach as always, but in a purple witch hat she’s furious at being mistaken for a pumpkin and coaches like a tiny witch who believes the only spell that works is a five-minute dash.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-orange-halloween.overdue.deadline-curse", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” turned into a pumpkin at {when}. No magic undoes that. Five minutes of plain work might." },
+      { "id": "tsunneko-orange-halloween.overdue.deadline-haunting", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been haunting you since it went overdue. Ghosts leave when you do one small piece. Try it." },
+      { "id": "tsunneko-orange-halloween.overdue.deadline-cauldron", "mood": "smug", "when": ["deadline"], "text": "Pfft. “{task}” bubbled over its deadline. Stop stirring the whole cauldron. Ladle out one spoonful." },
+      { "id": "tsunneko-orange-halloween.overdue.missed-trick", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} vanished into Missed. Trick or treat: tap Done if it happened, Drop if it didn’t." },
+      { "id": "tsunneko-orange-halloween.overdue.missed-cobweb", "mood": "smug", "when": ["missed"], "text": "Cobwebs are growing on “{appointment}” in Missed. Brush it off. Done or Drop, one tap." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-orange-halloween.headsUp.commitment-broom", "mood": "worried", "when": ["commitment"], "text": "Park the broom. “{event}” is {minutes} min away and no witch flies in late." },
+      { "id": "tsunneko-orange-halloween.headsUp.commitment-spell-ends", "mood": "annoyed", "when": ["commitment"], "text": "The spell breaks in {minutes} min: “{event}”. Put the job down mid-chant. Yes, mid-chant." },
+      { "id": "tsunneko-orange-halloween.headsUp.commitment-travel-fog", "mood": "worried", "when": ["commitment"], "text": "Fog’s rolling in, it’s {travel} min to “{event}”, and that starts in {minutes} min. Leave now and keep to the lit streets." },
+      { "id": "tsunneko-orange-halloween.headsUp.cue-bell-toll", "mood": "smug", "when": ["cue"], "text": "The bell tolls for “{task}”. Dramatic, I know. Just do the first bit." },
+      { "id": "tsunneko-orange-halloween.headsUp.cue-potion", "mood": "pleased", "when": ["cue"], "text": "Potion’s ready, and so is your cue for “{task}”. One small sip of it." },
+      { "id": "tsunneko-orange-halloween.headsUp.followup-seance", "mood": "smug", "when": ["followUp"], "text": "Pfft. “{waiting}” went quiet the moment the bats came out. Rattle its chain with a single line." },
+      { "id": "tsunneko-orange-halloween.headsUp.followup-cobweb", "mood": "worried", "when": ["followUp"], "text": "Nothing back on “{waiting}”, and it’s getting cobwebby. Knock once, politely." },
+      { "id": "tsunneko-orange-halloween.headsUp.followup-person-knock", "mood": "pleased", "when": ["followUp"], "text": "Ask {person} where “{waiting}” got to. Quick as a doorbell ding, champ. Then back to your own lane." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-orange-halloween.ritualDue.dailyPlanning-spellbook", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Open the spellbook to today. Three spells. Short ones." },
+      { "id": "tsunneko-orange-halloween.ritualDue.dailyPlanning-pumpkin", "mood": "annoyed", "when": ["dailyPlanning"], "text": "I am not a pumpkin. I am your coach. Plan the day, pick one win, go." },
+      { "id": "tsunneko-orange-halloween.ritualDue.shutdown-candles", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Snuff the candles, write tomorrow’s first step, close the spellbook." },
+      { "id": "tsunneko-orange-halloween.ritualDue.shutdown-midnight-hour", "mood": "annoyed", "when": ["shutdown"], "text": "Shutdown, champ. Witches clock off too. Leave a note for tomorrow and step away from the cauldron." },
+      { "id": "tsunneko-orange-halloween.ritualDue.weeklyReview-graveyard", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Walk the graveyard of projects. Which ones are only sleeping?" },
+      { "id": "tsunneko-orange-halloween.ritualDue.weeklyReview-attic", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review’s due. Something’s rattling in the attic of your projects. Go and look." },
+      { "id": "tsunneko-orange-halloween.ritualDue.annualReview-lantern", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Hold up the lantern to the whole year. Find the bright spots first." },
+      { "id": "tsunneko-orange-halloween.ritualDue.annualReview-potion", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A year doesn’t brew in one go. Taste it month by month." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-orange-halloween.overLimit.projects-coven", "mood": "annoyed", "when": ["projects"], "text": "Whoever said {projects} {kind} projects was a good idea cast a bad spell. The limit’s {limit}. Someday gets one." },
+      { "id": "tsunneko-orange-halloween.overLimit.projects-cauldron", "mood": "worried", "when": ["projects"], "text": "Who carves {projects} {kind} pumpkins at once? Nobody sane. Set aside the extras until you’re at {limit}." },
+      { "id": "tsunneko-orange-halloween.overLimit.goals-broom", "mood": "annoyed", "when": ["goals"], "text": "Too many goals on one broomstick. It won’t lift off. Keep {limit}." },
+      { "id": "tsunneko-orange-halloween.overLimit.goals-candy", "mood": "smug", "when": ["goals"], "text": "{goals} goals, like grabbing every sweet in the bowl. Put some back. {limit}." },
+      { "id": "tsunneko-orange-halloween.overLimit.goals-area-haunt", "mood": "worried", "when": ["goals"], "text": "{goals} goals crowding “{area}” like trick-or-treaters at one door. Answer {limit}. Turn the porch light off on the rest." },
+      { "id": "tsunneko-orange-halloween.overLimit.plan-trick", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today is a trick, not a treat. Cut to {limit}." },
+      { "id": "tsunneko-orange-halloween.overLimit.plan-doors", "mood": "worried", "when": ["plan"], "text": "{tasks} planned, {limit} allowed. You can’t knock on every door in one night." },
+      { "id": "tsunneko-orange-halloween.overLimit.hours-witching", "mood": "worried", "when": ["hours"], "text": "The week’s hours run past the witching hour. Move one job to Someday." },
+      { "id": "tsunneko-orange-halloween.overLimit.hours-percent-cackle", "mood": "annoyed", "when": ["hours"], "text": "{percent} booked? I’d cackle, but it isn’t funny. Take one job out." },
+      { "id": "tsunneko-orange-halloween.overLimit.hours-bats", "mood": "worried", "when": ["hours"], "text": "Even bats sleep all day. Your week has no room for it. Cut one job." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-orange-halloween.inboxGrowing.pile-candy", "mood": "annoyed", "text": "{count} unsorted sweets in the inbox bucket. Tip one out and see what it is." },
+      { "id": "tsunneko-orange-halloween.inboxGrowing.pile-spooky", "mood": "smug", "text": "{count} spooky things lurking in the inbox. Shine the torch on one. Decide." },
+      { "id": "tsunneko-orange-halloween.inboxGrowing.age-mummy", "mood": "worried", "text": "{count} in the inbox, and one’s been wrapped up for {days} days like a mummy. Unwrap that one." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-orange-halloween.projectStarving.starve-ghost", "mood": "worried", "text": "Hmph. “{project}” is sulking in a sheet with eye holes, ignored. Ten minutes of attention takes the costume off." },
+      { "id": "tsunneko-orange-halloween.projectStarving.starve-crypt", "mood": "smug", "text": "“{project}” has been locked in the crypt. Let it out for one short sprint." },
+      { "id": "tsunneko-orange-halloween.projectStarving.starve-other", "mood": "annoyed", "text": "“{project}” gets {share} while “{other}” eats all the candy. Share the bucket." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-orange-halloween.taskCompleted.done-poof", "mood": "pleased", "text": "Poof. Gone. That’s the only magic I believe in." },
+      { "id": "tsunneko-orange-halloween.taskCompleted.done-hex", "mood": "smug", "text": "Finished. Consider that hex broken." },
+      { "id": "tsunneko-orange-halloween.taskCompleted.first-spell", "mood": "proud", "when": ["firstOfDay"], "text": "First spell of the day cast. Not bad for a mortal." },
+      { "id": "tsunneko-orange-halloween.taskCompleted.milestone-candy", "mood": "proud", "when": ["milestone"], "text": "{done} today! That bucket’s filling up. Sit down before you eat it all." },
+      { "id": "tsunneko-orange-halloween.taskCompleted.milestone-sprints", "mood": "pleased", "when": ["milestone"], "text": "{done} done. Small spells, big result. Water. Not potion." },
+      { "id": "tsunneko-orange-halloween.taskCompleted.clear-graveyard", "mood": "smug", "when": ["clear"], "text": "Now is silent as a graveyard. Restful. Stay put a while." },
+      { "id": "tsunneko-orange-halloween.taskCompleted.clear-broom", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now. Broom in the corner, feet up. Coach’s orders." },
+      { "id": "tsunneko-orange-halloween.taskCompleted.minutes-quick", "mood": "proud", "text": "{minutes} minutes, cast and done. Short spells work best." },
+      { "id": "tsunneko-orange-halloween.taskCompleted.weekday-ghost", "mood": "pleased", "text": "That one had been haunting you since {weekday}. Ghost laid to rest." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-orange-halloween.freeGap.gap-brew", "mood": "smug", "text": "{minutes} min before the next thing. Long enough to brew one small part of “{task}”." },
+      { "id": "tsunneko-orange-halloween.freeGap.gap-sip", "mood": "pleased", "text": "You’ve got {minutes} minutes. Take one sip of “{task}”. Leave the rest in the cauldron." },
+      { "id": "tsunneko-orange-halloween.freeGap.gap-short-flit", "mood": "worried", "when": ["short"], "text": "Barely any time. Flit at “{task}” like a bat, one swoop, then away." },
+      { "id": "tsunneko-orange-halloween.freeGap.gap-long-moon", "mood": "pleased", "when": ["long"], "text": "A long stretch of night ahead. Work “{task}” in short spells, rests between." }
+    ],
+    "idle": [
+      { "id": "tsunneko-orange-halloween.idle.idle-hours-carving", "mood": "sleepy", "when": ["idle"], "text": "No ticks for {hours} hours. Carving pumpkins somewhere? Fine. If you’re back, one tiny spell." },
+      { "id": "tsunneko-orange-halloween.idle.idle-unseen", "mood": "worried", "when": ["idle"], "text": "{hours} hours, and the list hasn’t heard from you. You might be busy elsewhere. If not, five minutes." },
+      { "id": "tsunneko-orange-halloween.idle.idle-task-lurking", "mood": "smug", "when": ["idle"], "text": "{hours} hours, and “{task}” is still lurking in the corner. Poke it once." },
+      { "id": "tsunneko-orange-halloween.idle.snoozed-ghost", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps rising from the snooze button like a ghost. Shrink it and lay it to rest." },
+      { "id": "tsunneko-orange-halloween.idle.snoozed-scary", "mood": "smug", "when": ["snoozed"], "text": "Scared of “{task}”? That’s why it keeps getting snoozed. Two minutes with the lights on. Or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-orange-halloween.endOfDay.time-moon", "mood": "sleepy", "text": "{time}, and the moon’s up. Work goes back in its coffin." },
+      { "id": "tsunneko-orange-halloween.endOfDay.time-hat-off", "mood": "pleased", "text": "Clock says {time}. Witch hat off, job down. Tomorrow’s another short spell." },
+      { "id": "tsunneko-orange-halloween.endOfDay.nothing-shadows", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Lots of work happens in the shadows. Rest anyway." },
+      { "id": "tsunneko-orange-halloween.endOfDay.good-bucket", "mood": "proud", "when": ["goodDay"], "text": "{done} done today! A full candy bucket. Go sort your treats." },
+      { "id": "tsunneko-orange-halloween.endOfDay.good-spells", "mood": "proud", "when": ["goodDay"], "text": "{done} spells cast today. Hmph. Impressive, for a mortal. Stop now." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-orange-halloween.statsMilestone.total-pumpkins", "mood": "proud", "when": ["total"], "text": "{count} done since the start. I could stack that many pumpkins to the moon. Not that I’d try. I’m not a pumpkin." },
+      { "id": "tsunneko-orange-halloween.statsMilestone.total-spells", "mood": "pleased", "when": ["total"], "text": "All-time spellbook count: {count}. Every one a tiny spell. Not one marathon incantation." },
+      { "id": "tsunneko-orange-halloween.statsMilestone.streak-moons", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the trot. Spooky consistency. Keep the next one light." },
+      { "id": "tsunneko-orange-halloween.statsMilestone.streak-cat", "mood": "proud", "when": ["streak"], "text": "{days} days running! Black cats cross your path for luck now. Not me. I’m orange." },
+      { "id": "tsunneko-orange-halloween.statsMilestone.week-best", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record! Hang it on the haunted wall. Not a quota." },
+      { "id": "tsunneko-orange-halloween.statsMilestone.week-howl", "mood": "smug", "when": ["weekRecord"], "text": "Your best week, {count}. I’d howl, but I’m a cat. Rest." },
+      { "id": "tsunneko-orange-halloween.statsMilestone.day-best", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day? Never before. Go eat one sweet. Just one." },
+      { "id": "tsunneko-orange-halloween.statsMilestone.day-cauldron", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. Cauldron’s empty. Stop stirring." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-orange-halloween.achievementUnlocked.badge-hat", "mood": "proud", "text": "“{achievement}”! You may borrow my witch hat. Briefly." },
+      { "id": "tsunneko-orange-halloween.achievementUnlocked.badge-spell", "mood": "pleased", "text": "“{achievement}” unlocked. A proper spell. I’m mildly impressed." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-orange-halloween.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Spellbook open to the right page. Short spells first." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.dailyPlanning-skipped", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "Planning skipped. Pfft. Pick the smallest spell and cast that." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. Candles out. Go be spooky somewhere else." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No shutdown tonight? Whisper tomorrow’s first step to the moon and log off." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Ghosts counted, attic cleared. Good." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.weeklyReview-finished-done", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Review finished, with {done} ticks this week. Bucket counted, wrappers binned. Nice sprinting, witchling." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review? Hmph. Shine a torch on Waiting For for one minute. That’s all." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Whole year reviewed. All those tiny spells. Proud. Don’t look at me." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Annual Review skipped. Name one spell to cast more of this year. Enough." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.finished-any", "mood": "pleased", "when": ["finished"], "text": "Ritual cast. Clean, short, effective." },
+      { "id": "tsunneko-orange-halloween.ritualFinished.skipped-any", "mood": "worried", "when": ["skipped"], "text": "You skipped it. I won’t hex you. Just stir one small thing." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-orange-halloween.goalClosed.achieved-spell", "mood": "proud", "when": ["achieved"], "text": "Cauldron empty, potion bottled: “{goal}” is finished. Cackle with me. Quietly." },
+      { "id": "tsunneko-orange-halloween.goalClosed.achieved-sprints", "mood": "proud", "when": ["achieved"], "text": "Not magic, not luck. A heap of little sprints finished “{goal}”. I’d curtsy if the hat allowed." },
+      { "id": "tsunneko-orange-halloween.goalClosed.dropped-ghost", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” released, like a ghost let go. Peaceful. Good call." },
+      { "id": "tsunneko-orange-halloween.goalClosed.dropped-cauldron", "mood": "smug", "when": ["dropped"], "text": "Out of the cauldron goes “{goal}”. The brew tastes better already." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-orange-halloween.goalCheckedIn.onTrack-brewing", "mood": "pleased", "when": ["onTrack"], "text": "The potion for “{goal}” is the right colour. Hmph. Keep stirring at this pace and nobody touch the heat." },
+      { "id": "tsunneko-orange-halloween.goalCheckedIn.onTrack-spooky", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on pace. Spooky. I expected a problem." },
+      { "id": "tsunneko-orange-halloween.goalCheckedIn.slow-simmer", "mood": "worried", "when": ["slow"], "text": "“{goal}” is simmering slowly. Fine. Stir it for five minutes this week." },
+      { "id": "tsunneko-orange-halloween.goalCheckedIn.slow-creep", "mood": "worried", "when": ["slow"], "text": "“{goal}” creeping along? Creeping still moves. One small step." },
+      { "id": "tsunneko-orange-halloween.goalCheckedIn.stuck-cobweb", "mood": "annoyed", "when": ["stuck"], "text": "Something’s tangled “{goal}” in its web. Don’t thrash about. Cut one thread today." },
+      { "id": "tsunneko-orange-halloween.goalCheckedIn.stuck-spell", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. Which ingredient is missing? Name it. That’s the next task." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-orange-halloween.inboxCleared.cleared-bucket", "mood": "proud", "text": "{count} sweets sorted. Bucket empty. That’s a treat." },
+      { "id": "tsunneko-orange-halloween.inboxCleared.cleared-vanish", "mood": "smug", "text": "{count} things vanished from the inbox. And they say I’m the witch." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-orange-halloween.projectSwapped.swap-broom", "mood": "pleased", "text": "“{project}” rides up front on the broom now. Gentle take-off." },
+      { "id": "tsunneko-orange-halloween.projectSwapped.swap-chosen", "mood": "smug", "text": "You picked “{project}”. Finally lifted the curse." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-orange-halloween.taskDropped.drop-ghost", "mood": "pleased", "text": "“{task}” haunted the list for {days} days. Exorcised. Good." },
+      { "id": "tsunneko-orange-halloween.taskDropped.drop-coffin", "mood": "smug", "text": "{days} days, and “{task}” goes in the coffin. Lid on. Lighter." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-orange-halloween.welcomeBack.back-ghost", "mood": "pleased", "text": "You were gone {days} days. I thought you’d turned into a ghost. Warm up slowly." },
+      { "id": "tsunneko-orange-halloween.welcomeBack.back-cauldron", "mood": "smug", "text": "{days} days? I kept the cauldron warm. Hmph. Small spell first." },
+      { "id": "tsunneko-orange-halloween.welcomeBack.long-hibernate", "mood": "worried", "when": ["long"], "text": "You vanished for ages. Witches need rest too. Look at Now and choose a little one." },
+      { "id": "tsunneko-orange-halloween.welcomeBack.backlog-skeletons", "mood": "worried", "when": ["backlog"], "text": "A few overdue skeletons are rattling. Pull out the oldest one first. Just that." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-orange-halloween.weekRecap.recap-done", "mood": "smug", "text": "{done} spells last week. Not bad. Cast a similar amount this week." },
+      { "id": "tsunneko-orange-halloween.weekRecap.recap-candy", "mood": "pleased", "text": "Last week: {done} in the bucket. Let’s fill this one at walking pace." },
+      { "id": "tsunneko-orange-halloween.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "{before}, then {done}. Something’s brewing. Something good." },
+      { "id": "tsunneko-orange-halloween.weekRecap.record", "mood": "proud", "when": ["record"], "text": "Last week, {done}. The spookiest, biggest week yet. Rest your broom." },
+      { "id": "tsunneko-orange-halloween.weekRecap.quiet-shadows", "mood": "worried", "when": ["quiet"], "text": "A quiet week in the shadows. Happens. One small spell today." },
+      { "id": "tsunneko-orange-halloween.weekRecap.quiet-gentle", "mood": "pleased", "when": ["quiet"], "text": "Empty bucket last week. No curse. One easy job to begin." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-orange-halloween.streaksSafe.pause", "mood": "smug", "text": "Cauldron lid on, fire low: your daily streaks simmer, paused, through the days off. Not a drop boils away. Today still bubbles, so one sprint." },
+      { "id": "tsunneko-orange-halloween.streaksSafe.lantern", "mood": "pleased", "text": "Your daily streaks hide in the carved pumpkins for the time off, grins intact, candles out. Hmph. Today still counts. Short dash first." }
+    ]
+  }
+}

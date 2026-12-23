@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-halloween",
+  "name": "Rascal · Halloween",
+  "theme": "seasonal",
+  "tone": "A masked raccoon in a purple witch hat who cackles at your haunted heap of tasks, then trades you the one treat worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s haunting you now. Banish it. Start." },
+      { "id": "raccoon-halloween.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Something’s rattling in the bin. It’s “{task}”, due {when}. Let it out. One step." },
+      { "id": "raccoon-halloween.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}? Vanished like a ghost. Did it happen? Done or Drop in Missed." },
+      { "id": "raccoon-halloween.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "A spooky one in Missed: “{appointment}”, {day}. Settle it so it stops wandering." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Broom’s parked outside. Go." },
+      { "id": "raccoon-halloween.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. Stop sorting the candy. Leave." },
+      { "id": "raccoon-halloween.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. {travel} of that is the trip. Fly, witch." },
+      { "id": "raccoon-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Boo. It’s “{task}”. Did I scare you? Do it anyway." },
+      { "id": "raccoon-halloween.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” just knocked. Trick or task?" },
+      { "id": "raccoon-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” went silent like a haunted house. Knock on the door." },
+      { "id": "raccoon-halloween.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Still nothing on “{waiting}”. Send a quick note. No spells needed." },
+      { "id": "raccoon-halloween.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} owes you “{waiting}”. Ask nicely. Or rattle some chains." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick your three treats. Leave the tricks." },
+      { "id": "raccoon-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note under the cauldron. Then off to bed." },
+      { "id": "raccoon-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Clear out the cobwebs. All of them." },
+      { "id": "raccoon-halloween.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year of costumes. Which ones were really you?" },
+      { "id": "raccoon-halloween.ritualDue.any", "mood": "smug", "text": "Ritual time. Light the jack-o’-lantern. Let’s see what crawls out." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Limit’s {limit}. That’s a whole graveyard. Rest one in peace." },
+      { "id": "raccoon-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in the cauldron. It’s boiling over. Keep {limit}." },
+      { "id": "raccoon-halloween.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? You’d need a witch’s spell. Keep {limit}." },
+      { "id": "raccoon-halloween.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Your week’s heavier than my trick-or-treat sack. And I raided three streets. Drop one thing." },
+      { "id": "raccoon-halloween.overLimit.any", "mood": "worried", "text": "Too much. Something’s going to haunt you. Let one go now." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. It’s a candy bag of mystery. Open the oldest." },
+      { "id": "raccoon-halloween.inboxGrowing.any-second", "mood": "smug", "text": "Your inbox is growing like a pumpkin patch. Pick the oldest one." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” is turning into a ghost. Bring it back with one task." },
+      { "id": "raccoon-halloween.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is under a heap of fake cobwebs. I checked, it’s real. Twenty minutes on it." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-halloween.taskCompleted.any", "mood": "smug", "text": "Done. Treat for me. That’s the rule." },
+      { "id": "raccoon-halloween.taskCompleted.any-second", "mood": "pleased", "text": "Finished, and it didn’t even bite. Now has the next one." },
+      { "id": "raccoon-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a full candy bag. Let me check it. For safety." },
+      { "id": "raccoon-halloween.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "An empty Now on Halloween? Spookiest thing I’ve seen. Look in Today when you’re ready." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-halloween.freeGap.any", "mood": "smug", "text": "{minutes} haunted minutes. Fill them with “{task}”." },
+      { "id": "raccoon-halloween.freeGap.any-second", "mood": "pleased", "text": "A free gap, appearing out of the mist. “{task}” fits." },
+      { "id": "raccoon-halloween.freeGap.short", "mood": "smug", "when": ["short"], "text": "Not long. Just enough for “{task}”. Quick, before midnight." }
+    ],
+    "idle": [
+      { "id": "raccoon-halloween.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours. Did you go trick-or-treating in a mask like mine? Come back. One small task." },
+      { "id": "raccoon-halloween.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Spooky. Shake it off. One easy thing." },
+      { "id": "raccoon-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps crawling out of the bin. Third time. Bury it for good: do it or Drop it." },
+      { "id": "raccoon-halloween.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze on “{task}”. Trick or treat? Choose." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. The witching hour is for witches. You go rest." },
+      { "id": "raccoon-halloween.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Hat off. Lid on the cauldron." },
+      { "id": "raccoon-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished. A cursed day. Lift it with one easy task tomorrow." },
+      { "id": "raccoon-halloween.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Full bag of treats. Go home." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} finished tasks, all-time. A whole haunted mansion of Dones." },
+      { "id": "raccoon-halloween.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} total. I’m storing them in a pumpkin. It’s getting crowded." },
+      { "id": "raccoon-halloween.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. More reliable than my raids on the candy bowl." },
+      { "id": "raccoon-halloween.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days running. Like a ghost that won’t leave. In a good way." },
+      { "id": "raccoon-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A monster of a week. Record." },
+      { "id": "raccoon-halloween.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Record week: {count}. I’d cast a spell to beat it, but no." },
+      { "id": "raccoon-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Record. You’re a machine. A zombie. Rest." },
+      { "id": "raccoon-halloween.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} done today. Record. Witches need sleep too. Broom in the closet till tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Glowing like a jack-o’-lantern. It’s yours." },
+      { "id": "raccoon-halloween.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I tried to swap it for a candy corn. You didn’t fall for it. Keep it." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. Cobwebs gone. Not even a creak left." },
+      { "id": "raccoon-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted. Your list is less scary now. A little." },
+      { "id": "raccoon-halloween.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Then check what’s lurking before the week runs out." },
+      { "id": "raccoon-halloween.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? Fine. Carve out one task for tomorrow." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! The biggest treat of the night." },
+      { "id": "raccoon-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Not a trick. A real treat." },
+      { "id": "raccoon-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” buried. Rest in peace. One less ghost in the house." },
+      { "id": "raccoon-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. No more haunting. Wise." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-halloween.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. No scary surprises. Keep going." },
+      { "id": "raccoon-halloween.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. Not one jump scare all month. Keep it boring like that." },
+      { "id": "raccoon-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is creeping along. Give it fifteen minutes before dark." },
+      { "id": "raccoon-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is moving like a mummy. Pick one small step." },
+      { "id": "raccoon-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in a haunted hallway. What’s blocking it?" },
+      { "id": "raccoon-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. No spell will fix it. Write the next step." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-halloween.inboxCleared.any", "mood": "proud", "text": "Inbox empty! Not a ghost left. Spooky clean." },
+      { "id": "raccoon-halloween.inboxCleared.any-second", "mood": "pleased", "text": "All {count} gone. I looked under the cauldron. Nothing." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-halloween.projectSwapped.any", "mood": "pleased", "text": "Back from the crypt: “{project}”. Feed it one task before it wanders." },
+      { "id": "raccoon-halloween.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is the new costume. Try on one task." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-halloween.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Exorcised. Feels lighter." },
+      { "id": "raccoon-halloween.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” haunting you. Gone now. Nice." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-halloween.welcomeBack.any", "mood": "pleased", "text": "Welcome back from {days} days in the mist. Now has your first pick." },
+      { "id": "raccoon-halloween.welcomeBack.any-second", "mood": "worried", "text": "{days} days of nobody here. Some tasks turned spooky. Overdue ones first." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-halloween.weekRecap.any", "mood": "smug", "text": "New week. What from last week is worth keeping, and what’s just a costume?" },
+      { "id": "raccoon-halloween.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A monster haul." },
+      { "id": "raccoon-halloween.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week was a ghost town. Start this one with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-halloween.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks are locked in my crypt over your days off. Safe. Finish today first." },
+      { "id": "raccoon-halloween.streaksSafe.any-second", "mood": "smug", "text": "Do today’s task. Then go. Your daily streaks just nap through the days off. They’ll rise again." }
+    ]
+  }
+}

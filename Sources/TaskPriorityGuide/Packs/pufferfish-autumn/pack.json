@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-autumn",
+  "name": "Fugu · Autumn",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in a maple-leaf beret who bristles when your days pile up like leaves, then rakes you a quiet clearing.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-autumn.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Leaves fall on time. Tasks, apparently not. Start the smallest bit." },
+      { "id": "pufferfish-autumn.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed and “{task}” is still waiting. I’m puffing. One piece now, please." },
+      { "id": "pufferfish-autumn.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} has blown into Missed. Done or Drop. Then sweep on." },
+      { "id": "pufferfish-autumn.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "{day}: “{appointment}”. Missed. A pile of one. Choose Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-autumn.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Grab your scarf and go without hurrying." },
+      { "id": "pufferfish-autumn.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min left before “{event}”. Wrap up now and arrive unruffled. Like me. Mostly." },
+      { "id": "pufferfish-autumn.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "It’s {travel} min to “{event}” and it starts in {minutes}. Leave while it’s calm." },
+      { "id": "pufferfish-autumn.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” time. I’ve adjusted my beret. You adjust your focus." },
+      { "id": "pufferfish-autumn.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "A little tap for “{task}”. Crisp morning, crisp start." },
+      { "id": "pufferfish-autumn.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back. Send a short note. No spikes." },
+      { "id": "pufferfish-autumn.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} owes you “{waiting}”. A friendly line will shake it loose, like a leaf." },
+      { "id": "pufferfish-autumn.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Waiting on “{waiting}” for a while now. One gentle follow-up, then let it rest." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-autumn.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Rake a small pile, not the whole park." },
+      { "id": "pufferfish-autumn.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Days are shorter now. Close up before the dark does it for you." },
+      { "id": "pufferfish-autumn.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Sweep out what fell this week. Bag the dead leaves." },
+      { "id": "pufferfish-autumn.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Harvest time. What’s worth storing for next year?" },
+      { "id": "pufferfish-autumn.ritualDue.any", "mood": "smug", "text": "A ritual’s due. Sit down with something warm. I’ll wait, bristling politely." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-autumn.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, and {limit} is the limit. Too many piles. Park one." },
+      { "id": "pufferfish-autumn.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for room of {limit}. My beret’s slipping. Let one rest till spring." },
+      { "id": "pufferfish-autumn.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. That’s a leaf storm. Rake it down." },
+      { "id": "pufferfish-autumn.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s stacked high as a woodpile. Pull one log out." },
+      { "id": "pufferfish-autumn.overLimit.any", "mood": "worried", "text": "Too much at once. I’m puffing up. Choose one thing to set down." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-autumn.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the Inbox, drifting in like leaves. Sweep one." },
+      { "id": "pufferfish-autumn.inboxGrowing.any-second", "mood": "smug", "text": "{count} things in the Inbox. You don’t rake a yard at once. Take the top one." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-autumn.projectStarving.any", "mood": "worried", "text": "“{project}” is out in the cold. Give it a small task before the frost." },
+      { "id": "pufferfish-autumn.projectStarving.any-second", "mood": "annoyed", "text": "Nobody’s touched “{project}” in ages. One quiet move for it today." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-autumn.taskCompleted.any", "mood": "smug", "text": "Done. A neat little pile. I approve. Barely." },
+      { "id": "pufferfish-autumn.taskCompleted.any-second", "mood": "pleased", "text": "Finished. I feel lighter. Like a leaf. A round, prickly leaf." },
+      { "id": "pufferfish-autumn.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. I’m plump as a pumpkin. Proud, too." },
+      { "id": "pufferfish-autumn.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Soup weather. Rest your fins." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-autumn.freeGap.any", "mood": "smug", "text": "{minutes} min open. “{task}” fits. Nothing else gets raked in." },
+      { "id": "pufferfish-autumn.freeGap.any-second", "mood": "pleased", "text": "There’s a gap for “{task}”. After that, a walk in the leaves." },
+      { "id": "pufferfish-autumn.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Plenty of time. Start “{task}” and keep an hour for the crisp air." },
+      { "id": "pufferfish-autumn.freeGap.short", "mood": "smug", "when": ["short"], "text": "Only {minutes} min. “{task}” and stop. I’m watching." }
+    ],
+    "idle": [
+      { "id": "pufferfish-autumn.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Cosy? Fine. When you’re ready, the smallest task." },
+      { "id": "pufferfish-autumn.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No movement for {hours} hours. Stuck in a leaf pile? Take one small step out." },
+      { "id": "pufferfish-autumn.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It’s turning brown. Make it smaller or Drop it." },
+      { "id": "pufferfish-autumn.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep pushing “{task}” off. Something prickly in there? Find the first step." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-autumn.endOfDay.any", "mood": "sleepy", "text": "{time} and getting dark. Light a lamp. Put work away." },
+      { "id": "pufferfish-autumn.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. I’m sitting on your keyboard in my beret. Go home." },
+      { "id": "pufferfish-autumn.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Autumn days can drag. Rest. Tomorrow, one small thing." },
+      { "id": "pufferfish-autumn.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Like a full basket of apples. Now rest." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-autumn.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done ever. A whole harvest. I’m round with pride." },
+      { "id": "pufferfish-autumn.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} all-time Dones. I always knew. I didn’t say it, but I knew." },
+      { "id": "pufferfish-autumn.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays, one after another, and I haven’t puffed once. Keep it that calm. Leaves fall slowly." },
+      { "id": "pufferfish-autumn.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-workday streak. Hmph. Rather good. Don’t let it make you tense." },
+      { "id": "pufferfish-autumn.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! A record. My beret popped off when I puffed." },
+      { "id": "pufferfish-autumn.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Your best week, {count} done. Bank some rest with it." },
+      { "id": "pufferfish-autumn.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, the best day yet. Now off with you. Warm socks." },
+      { "id": "pufferfish-autumn.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New daily record: {count}. Impressive. Also enough." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-autumn.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’m swelling so much the leaves are blowing away." },
+      { "id": "pufferfish-autumn.achievementUnlocked.any-second", "mood": "pleased", "text": "You’ve got “{achievement}”. I’ll pin it to my beret. Quietly." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-autumn.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual’s done. The yard’s raked. I’m calm and small again." },
+      { "id": "pufferfish-autumn.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You finished the ritual. Tidy, warm and orderly. My favourite." },
+      { "id": "pufferfish-autumn.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it? Then note one thing that’s due before it gets buried." },
+      { "id": "pufferfish-autumn.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You passed on the ritual. Okay. Glance at Today so nothing urgent hides under the leaves." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-autumn.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Harvest’s in. I’m as round as a gourd." },
+      { "id": "pufferfish-autumn.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. Nicely. I’m only a bit misty. It’s the fog." },
+      { "id": "pufferfish-autumn.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” fall, like a leaf. That’s healthy. I can breathe." },
+      { "id": "pufferfish-autumn.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. One less branch to hold up. Smart." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-autumn.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is ripening on schedule. Spines away, fingers off. Let it be." },
+      { "id": "pufferfish-autumn.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. I’m almost flat with contentment." },
+      { "id": "pufferfish-autumn.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. The days are shorter. Shrink the next step." },
+      { "id": "pufferfish-autumn.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dragging. Give it one tiny job, done this week." },
+      { "id": "pufferfish-autumn.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Leaves clogging the drain? Clear one blocker." },
+      { "id": "pufferfish-autumn.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” won’t move. Change the plan, not the pressure." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-autumn.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} raked up and gone. I’m jumping in the pile." },
+      { "id": "pufferfish-autumn.inboxCleared.any-second", "mood": "pleased", "text": "Not a leaf left in the Inbox. Look at you. Tidy." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-autumn.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active now. A fresh pile to start on. Take one leaf." },
+      { "id": "pufferfish-autumn.projectSwapped.any-second", "mood": "smug", "text": "You brought “{project}” in from the cold. Fine. One small task first." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-autumn.taskDropped.any", "mood": "pleased", "text": "{days} days on the branch, and now “{task}” lets go. Good. Watch it drift." },
+      { "id": "pufferfish-autumn.taskDropped.any-second", "mood": "smug", "text": "No more “{task}”. Composted. I’m deflating happily." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-autumn.welcomeBack.any", "mood": "pleased", "text": "{days} days gone, and the leaves kept falling. Check Now. I saved you a spot." },
+      { "id": "pufferfish-autumn.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Ease in. Now has one good place to start." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-autumn.weekRecap.any", "mood": "smug", "text": "Last week, then. What piled up? Clear a bit of space for this one." },
+      { "id": "pufferfish-autumn.weekRecap.any-second", "mood": "pleased", "text": "You did {done} last week. Good. Leave room for cosy evenings this week." },
+      { "id": "pufferfish-autumn.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing Done last week. A slow season. Pick one small task to begin." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-autumn.streaksSafe.any", "mood": "pleased", "text": "Leaves can pile up on your days off. Your daily streaks won’t break. Wrap up today’s tasks first." },
+      { "id": "pufferfish-autumn.streaksSafe.any-second", "mood": "annoyed", "text": "Daily streaks wait while you take time off. No work then. Finish today, though." }
+    ]
+  }
+}

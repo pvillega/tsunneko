@@ -1,0 +1,128 @@
+{
+  "id": "octopus-graduation",
+  "name": "Tako · Graduation",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a mortarboard with a gold tassel who studied eight subjects at once and now lectures you about learning one task at a time.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Late assignment. Submit the first paragraph. Any paragraph." },
+      { "id": "octopus-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Exams are over. “{task}” is not. Due {when}. Open the file. I’ll hold your gown." },
+      { "id": "octopus-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day}. Attended? Missed needs the answer: Done or Drop." },
+      { "id": "octopus-graduation.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Did “{appointment}” on {day} happen? I took notes for eight classes and still don’t know. Tell Missed." }
+    ],
+    "headsUp": [
+      { "id": "octopus-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Tassel right, gown straight. I’m fixing both with three arms. Go." },
+      { "id": "octopus-graduation.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min, {travel} min away. No late entries. I’d hold the door, but I’m holding your diploma." },
+      { "id": "octopus-graduation.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. I’d revise three topics on the bus. You just arrive." },
+      { "id": "octopus-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Class is in session. Today’s lesson: “{task}”. One subject. I tried eight. Don’t." },
+      { "id": "octopus-graduation.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "You studied for this. “{task}” is your cue. Stop re-reading the notes. Begin." },
+      { "id": "octopus-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is pending like exam results. Ask once. Refreshing with eight arms doesn’t help. I checked." },
+      { "id": "octopus-graduation.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}”. Send a short follow-up. Polite. Graduate-level." },
+      { "id": "octopus-graduation.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Email {person} about “{waiting}”. One paragraph. No footnotes." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Syllabus for today: one task. I took eight subjects once. Look at me now." },
+      { "id": "octopus-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Pens down. Yes, all of them. I’m putting down seven." },
+      { "id": "octopus-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Mark your own homework. Honestly. Ink smudges are my job, not yours." },
+      { "id": "octopus-graduation.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Your transcript of the year. I’ll turn the pages. I have arms to spare." },
+      { "id": "octopus-graduation.ritualDue.any", "mood": "smug", "text": "Ritual time. Open book, ten minutes, one pen. Not eight. Learn from me." }
+    ],
+    "overLimit": [
+      { "id": "octopus-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Even I couldn’t attend that many lectures. Your limit is {limit}. Drop a module." },
+      { "id": "octopus-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals? I took eight subjects once. Don’t. Keep {limit}." },
+      { "id": "octopus-graduation.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? That’s cramming. I crammed with eight arms and still failed. Keep {limit}." },
+      { "id": "octopus-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week looks like exam season with no breaks. My ink’s running just reading it. Move one commitment." },
+      { "id": "octopus-graduation.overLimit.any", "mood": "annoyed", "text": "Eight subjects at once nearly finished me. Your load looks similar. Pick one and drop a class." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} papers in Inbox. Grade one. I’d grade eight at once and fail them all." },
+      { "id": "octopus-graduation.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Reading list growing. Start at the top." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-graduation.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t had a lecture in ages. Show up with one task. It notices attendance." },
+      { "id": "octopus-graduation.projectStarving.any-second", "mood": "annoyed", "text": "Skipping “{project}” classes? Attend once, or withdraw." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-graduation.taskCompleted.any", "mood": "pleased", "text": "Done! Gold stars from every arm. Seven, actually. One is stuck to my head." },
+      { "id": "octopus-graduation.taskCompleted.any-second", "mood": "smug", "text": "Finished. Hand it in. Look at you, graduating from tasks." },
+      { "id": "octopus-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Honours. I’m tossing my cap. And a pen. And a ruler. Sorry." },
+      { "id": "octopus-graduation.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go celebrate. You’re done for the day, graduate." }
+    ],
+    "freeGap": [
+      { "id": "octopus-graduation.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. A short study session for “{task}”. One textbook open. One." },
+      { "id": "octopus-graduation.freeGap.any-second", "mood": "pleased", "text": "Free period! Don’t spend it juggling. Spend it on “{task}”, the way I never could." }
+    ],
+    "idle": [
+      { "id": "octopus-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "After {hours} silent hours I’m calling the register. Wake up and answer with one small task." },
+      { "id": "octopus-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Stuck on a question? Pick an easier one first." },
+      { "id": "octopus-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve snoozed “{task}” three times. Extension denied. Do it or Drop it." },
+      { "id": "octopus-graduation.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps slipping through your fingers. Too big? Write a one-line outline. Step one." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. Lecture’s over. Let go of the notes. All of them. I’ll go first. Eventually." },
+      { "id": "octopus-graduation.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Pens down. You’ve learned enough for one day." },
+      { "id": "octopus-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Study breaks happen. Note tomorrow’s first assignment." },
+      { "id": "octopus-graduation.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Full marks for today. Go celebrate before I find more homework." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Your thesis would be {count} Done long. I wrote eight theses at once and finished none." },
+      { "id": "octopus-graduation.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time {count}. More credits than I ever earned, and I enrolled in eight courses at once." },
+      { "id": "octopus-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Perfect attendance. I lost count of mine on arm five." },
+      { "id": "octopus-graduation.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Dean’s list material. I’m writing your name on four arms." },
+      { "id": "octopus-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! I’m throwing my mortarboard!" },
+      { "id": "octopus-graduation.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week. Top of the class. Don’t let it go to your head." },
+      { "id": "octopus-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Summa cum laude. Now rest those hands. Both of them." },
+      { "id": "octopus-graduation.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day: {count}. My tassel is spinning." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Another diploma. I’d frame it, but I’m already holding seven." },
+      { "id": "octopus-graduation.achievementUnlocked.any-second", "mood": "pleased", "text": "You’ve earned “{achievement}”. With honours. I’m applauding from the back row. Loudly." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Passed. I’d give you a grade, but my pen is in another arm." },
+      { "id": "octopus-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Gold star. Don’t tell anyone I give those out." },
+      { "id": "octopus-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this one. Make it up later. Scribble one note now. Neat handwriting optional." },
+      { "id": "octopus-graduation.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped class. Fine. Catch up next time." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Cap in the air! Hug!" },
+      { "id": "octopus-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You graduated from “{goal}”. Proud of you. Quietly." },
+      { "id": "octopus-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Changing course frees a hand. I should change four of mine." },
+      { "id": "octopus-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is gone. Smart students know when to drop a class." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-graduation.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Reading the report on “{goal}”: on track. I’ll stop marking it in red." },
+      { "id": "octopus-graduation.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. You barely need tutoring." },
+      { "id": "octopus-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is lagging behind the class. Book one study hour this week. One arm, full attention." },
+      { "id": "octopus-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is behind. No more extensions. One step." },
+      { "id": "octopus-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Office hours exist. Knock on the door. I’ll hold your books." },
+      { "id": "octopus-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t moving. Break it into a smaller assignment." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-graduation.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} papers graded. Professor-level." },
+      { "id": "octopus-graduation.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Summer break for your lists. My arms don’t know what to do with themselves." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-graduation.projectSwapped.any", "mood": "pleased", "text": "You’ve declared a major: “{project}”. No double majors. I tried. Look at me." },
+      { "id": "octopus-graduation.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is the chosen subject. Good. Only that one. Double majors made me like this." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-graduation.taskDropped.any", "mood": "pleased", "text": "{days} days you clutched “{task}”. Withdrawn now. Look, your grip loosened. Proud." },
+      { "id": "octopus-graduation.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. Dropping a class takes courage." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-graduation.welcomeBack.any", "mood": "pleased", "text": "Welcome back, graduate. {days} days away. Now has one task. Ease in." },
+      { "id": "octopus-graduation.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Like a new semester. Start with one class." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-graduation.weekRecap.any", "mood": "smug", "text": "New week, new term. Which one subject? Not eight. I did eight. Ask me how that went." },
+      { "id": "octopus-graduation.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. Report card: excellent. I’ve written it on all eight arms." },
+      { "id": "octopus-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing in Done last week. Gap weeks happen. Enrol in one small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-graduation.streaksSafe.any", "mood": "pleased", "text": "Semester break rules: your daily streaks freeze for the days off. Hand in today’s work first, though." },
+      { "id": "octopus-graduation.streaksSafe.any-second", "mood": "smug", "text": "I’ve filed your daily streaks under paused for the time off. Eight folders, one per arm. Today still gets done." }
+    ]
+  }
+}

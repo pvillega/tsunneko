@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-eid",
+  "name": "Dot · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug with a gold crescent and star clip who checks every detail of the visiting plans and secretly tallies your wins like gifts in little envelopes.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-eid.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Before the visits, one small detail: “{task}”, due {when}. Ten minutes and it’s tidy." },
+      { "id": "ladybug-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed for “{task}”. One step, then go enjoy the day." },
+      { "id": "ladybug-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "{day}’s “{appointment}” is waiting in Missed. A quick Done or Drop clears it." },
+      { "id": "ladybug-eid.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I noticed “{appointment}” from {day} left unmarked. Missed has the answer buttons." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Best clothes on? “{event}” is in {minutes} min. Off you go." },
+      { "id": "ladybug-eid.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes before “{event}”. The sweets aren’t going anywhere. Get ready." },
+      { "id": "ladybug-eid.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. Quick and tidy, then back to the celebrations." },
+      { "id": "ladybug-eid.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Cue for “{task}”. I’ve polished it. It’s ready for you." },
+      { "id": "ladybug-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”. A kind message with your greetings may hurry it." },
+      { "id": "ladybug-eid.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}”. A short message, warmly worded." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-eid.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Leave room for visits. Choose fewer tasks." },
+      { "id": "ladybug-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Clear the desk and go join everyone. Tomorrow’s first step goes on a sticky note." },
+      { "id": "ladybug-eid.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Let’s tidy the week like a house before guests." },
+      { "id": "ladybug-eid.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year of wins, wrapped in gold. I kept them all." },
+      { "id": "ladybug-eid.ritualDue.any", "mood": "annoyed", "text": "A ritual is due. Small, neat and waiting. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{limit} is the limit for {kind} projects. You have {projects}. Kindly ask one to come back later." },
+      { "id": "ladybug-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "Visiting everyone in one afternoon never works. Neither do {goals} goals with a limit of {limit}. Choose." },
+      { "id": "ladybug-eid.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? Today has {limit} places. The rest wait politely." },
+      { "id": "ladybug-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is too full to breathe. Free up one slot." },
+      { "id": "ladybug-eid.overLimit.any", "mood": "annoyed", "text": "It doesn’t all fit. Even the sweets come out in batches. Pick what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-eid.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. Like shoes at the door. Sort one pair." },
+      { "id": "ladybug-eid.inboxGrowing.any-second", "mood": "smug", "text": "{count} items waiting. I spotted the oldest. Clarify it." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-eid.projectStarving.any", "mood": "worried", "text": "Pay “{project}” a visit with one small task. It’s been a while." },
+      { "id": "ladybug-eid.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is waiting by the door. Let it in. One step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-eid.taskCompleted.any", "mood": "pleased", "text": "Finished. Into the envelope with the others. You don’t get to see the count." },
+      { "id": "ladybug-eid.taskCompleted.any-second", "mood": "smug", "text": "Ticked. Neat and pressed, like new clothes." },
+      { "id": "ladybug-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’m beaming. Behind the clip. You can’t see." },
+      { "id": "ladybug-eid.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now has nothing in it. Not a crumb, I checked. Go and greet your guests." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-eid.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Then the dates and tea." },
+      { "id": "ladybug-eid.freeGap.any-second", "mood": "pleased", "text": "A neat {minutes}-minute gap. Just right for “{task}”." }
+    ],
+    "idle": [
+      { "id": "ladybug-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of rest. Well deserved. Now one small task." },
+      { "id": "ladybug-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No ticks for {hours} hours. Pick the gentlest task." },
+      { "id": "ladybug-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozing “{task}” again won’t tidy it. Split it into two small jobs." },
+      { "id": "ladybug-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozed again? “{task}” is too big for this week. Cut off a small first piece." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. Put the laptop away and pour the tea." },
+      { "id": "ladybug-eid.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close up neatly. Tomorrow I’ll check the corners." },
+      { "id": "ladybug-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Celebrations count too. One small task tomorrow." },
+      { "id": "ladybug-eid.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} finished before {time}. Generous with your effort today. Now be generous with rest." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all-time. A very full envelope." },
+      { "id": "ladybug-eid.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones in total. I’ve kept them like gifts. Neatly." },
+      { "id": "ladybug-eid.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays, and my crescent-clip tally has a dot for each. Not one missing." },
+      { "id": "ladybug-eid.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "I looked under every cushion for a missed day in your {days}-day streak. None." },
+      { "id": "ladybug-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. Shining like the crescent." },
+      { "id": "ladybug-eid.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. Sweeter than the dates on the table." },
+      { "id": "ladybug-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. That’s your best day ever, in a festive week too. I’m sparkling. Quietly." },
+      { "id": "ladybug-eid.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day, {count}. Expected. Still lovely." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Wrapped in gold. Eid Mubarak, and well done." },
+      { "id": "ladybug-eid.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” earned. I’ve tucked a little star beside it." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. The house is tidy. Guests welcome." },
+      { "id": "ladybug-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Spotless. I checked every corner, then the corners of the corners." },
+      { "id": "ladybug-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Jot one thing down so the busy days don’t swallow it." },
+      { "id": "ladybug-eid.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "So the ritual can wait for the visits. Fair. Open Today for one minute before you go." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A real reason to celebrate. I’m counting it twice." },
+      { "id": "ladybug-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. My crescent is shining for you." },
+      { "id": "ladybug-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. You’ll walk into the celebrations lighter. A wise choice." },
+      { "id": "ladybug-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Room for things that matter more." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-eid.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Steady and bright." },
+      { "id": "ladybug-eid.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "I polished my glasses twice to find a flaw in “{goal}”. Nothing. It’s on course." },
+      { "id": "ladybug-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Gentle progress on “{goal}”. Between visits, fit in one small step." },
+      { "id": "ladybug-eid.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” lagging. Give it a step and a day." },
+      { "id": "ladybug-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Ask a relative over tea. Fresh eyes help." },
+      { "id": "ladybug-eid.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Name what’s blocking it. Out loud." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-eid.inboxCleared.any", "mood": "proud", "text": "Inbox empty! It peaked at {count}. Now it’s as neat as a fresh tablecloth." },
+      { "id": "ladybug-eid.inboxCleared.any-second", "mood": "pleased", "text": "Your inbox is as tidy as the good room before visitors. Not one thing out of place." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-eid.projectSwapped.any", "mood": "pleased", "text": "Welcome “{project}” in. Offer it a first task, like tea." },
+      { "id": "ladybug-eid.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is active. A good guest. First step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-eid.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter load for the visits." },
+      { "id": "ladybug-eid.taskDropped.any-second", "mood": "smug", "text": "{days} days that “{task}” lingered. Let go. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-eid.welcomeBack.any", "mood": "pleased", "text": "Eid Mubarak, and welcome back after {days} days. Ease in with one task." },
+      { "id": "ladybug-eid.welcomeBack.any-second", "mood": "worried", "text": "You were away {days} days, visiting, I expect. Ease back with a single task." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-eid.weekRecap.any", "mood": "smug", "text": "Last week’s done. Which task felt good to finish? More like that." },
+      { "id": "ladybug-eid.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A generous week. I counted." },
+      { "id": "ladybug-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A blank week behind you. No scolding. Start this one gently, with one task." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-eid.streaksSafe.any", "mood": "pleased", "text": "Today’s tasks deserve finishing. After that your daily streaks hold still for all your days off. Gold-clip promise." },
+      { "id": "ladybug-eid.streaksSafe.any-second", "mood": "smug", "text": "I’ll check your daily streaks myself while time off keeps them paused. Close out today’s list before you leave." }
+    ]
+  }
+}

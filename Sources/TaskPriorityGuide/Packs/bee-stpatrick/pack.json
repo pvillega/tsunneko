@@ -1,0 +1,130 @@
+{
+  "id": "bee-stpatrick",
+  "name": "Mitsu · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a green shamrock hat who hunts four-leaf clovers on the shortest possible route and keeps clover honey for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "No luck required. “{task}” was due {when}. Work does it. Start now." },
+      { "id": "bee-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} slipped by and “{task}” is still waiting. Find the easiest leaf and pick it." },
+      { "id": "bee-stpatrick.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Clover check: “{appointment}” on {day}. Done or Drop it in Missed." },
+      { "id": "bee-stpatrick.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” from {day} is still lurking in Missed. Pick one: Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "bee-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Grab your green coat and go." },
+      { "id": "bee-stpatrick.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” starts in {minutes}. Leave the clover patch alone." },
+      { "id": "bee-stpatrick.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Getting there takes {travel}. Off with you." },
+      { "id": "bee-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. That’s your cue. No leprechaun will do it for you." },
+      { "id": "bee-stpatrick.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "It’s time for “{task}”. Lucky you, I’m here to remind you." },
+      { "id": "bee-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t turned up. Don’t wait for luck. Send a nudge." },
+      { "id": "bee-stpatrick.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Have a word with {person} about “{waiting}”. Short and friendly." },
+      { "id": "bee-stpatrick.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is still pending. A quick message beats crossed fingers." }
+    ],
+    "ritualDue": [
+      { "id": "bee-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose the three best leaves. One more if you’re lucky." },
+      { "id": "bee-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The parade’s over for today. Hang up the hat." },
+      { "id": "bee-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Luck is just good planning that nobody saw. Show me yours." },
+      { "id": "bee-stpatrick.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year of clovers. Let’s find the four-leaf ones." },
+      { "id": "bee-stpatrick.ritualDue.any", "mood": "smug", "text": "A ritual is due. Funny how lucky people always do theirs." }
+    ],
+    "overLimit": [
+      { "id": "bee-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Even a clover stops at four leaves. Keep {limit}." },
+      { "id": "bee-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. You can’t chase every rainbow. Choose {limit}." },
+      { "id": "bee-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} things today? Not even a leprechaun could. Trim to {limit}." },
+      { "id": "bee-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is packed tighter than the parade route. Make some space." },
+      { "id": "bee-stpatrick.overLimit.any", "mood": "worried", "text": "You’ve piled up more than luck can carry. Put one thing down." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-stpatrick.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the Inbox, spreading like clover. Weed one out." },
+      { "id": "bee-stpatrick.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Lucky number? No. Sort the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "bee-stpatrick.projectStarving.any", "mood": "worried", "text": "“{project}” is getting no sunshine. Give it ten minutes of attention." },
+      { "id": "bee-stpatrick.projectStarving.any-second", "mood": "annoyed", "text": "You’ve walked past “{project}” for too long. One small task, please." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-stpatrick.taskCompleted.any", "mood": "pleased", "text": "Done. That’s not luck, that’s you. Fine. Well done." },
+      { "id": "bee-stpatrick.taskCompleted.any-second", "mood": "smug", "text": "Finished. A neat little harvest. Almost bee quality." },
+      { "id": "bee-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. A pot of gold. I prefer honey, but I’ll allow it." },
+      { "id": "bee-stpatrick.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go hear some music. There’s clover honey waiting." }
+    ],
+    "freeGap": [
+      { "id": "bee-stpatrick.freeGap.any", "mood": "smug", "text": "{minutes} minutes spare. “{task}” fits. Grab it before it rolls off the rainbow." },
+      { "id": "bee-stpatrick.freeGap.any-second", "mood": "pleased", "text": "You’ve got {minutes} min, and “{task}” is right there. One quick flight." },
+      { "id": "bee-stpatrick.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A big green field of time ahead for “{task}”. Pace it like a parade." }
+    ],
+    "idle": [
+      { "id": "bee-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Hunting four-leaf clovers? Do one task first." },
+      { "id": "bee-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been a while. Lost in the meadow? Come back for one small thing." },
+      { "id": "bee-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Third snooze on “{task}”? No pot of gold at the end of that. Shrink it or Drop it." },
+      { "id": "bee-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep hoping “{task}” will disappear. Rearrange it or let it go." }
+    ],
+    "endOfDay": [
+      { "id": "bee-stpatrick.endOfDay.any", "mood": "sleepy", "text": "{time}. Hang the shamrock hat on the hive door. Work is over." },
+      { "id": "bee-stpatrick.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Go and enjoy the evening. I’ll guard the hive." },
+      { "id": "bee-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Not every field has clovers. Rest, and try again tomorrow." },
+      { "id": "bee-stpatrick.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. Lucky? No. Good. Have the clover honey." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "You’ve reached {count} all-time Dones. Greener than any hillside." },
+      { "id": "bee-stpatrick.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones. Each one a clover leaf. I counted." },
+      { "id": "bee-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Luck doesn’t last that long. You do." },
+      { "id": "bee-stpatrick.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days straight. I’m putting a shamrock on the calendar." },
+      { "id": "bee-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! Record. I’ll dance a jig. A bee jig." },
+      { "id": "bee-stpatrick.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Your best week, {count}. I would like to note I predicted this." },
+      { "id": "bee-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A record day, {count} tasks! Off to the fiddles and the dancing with you." },
+      { "id": "bee-stpatrick.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Daily record of {count}. A four-leaf day. Rest now." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-stpatrick.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Another leaf for the clover. Nearly four." },
+      { "id": "bee-stpatrick.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Pinned to the green hat. You’re welcome." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. That’s how you make your own luck." },
+      { "id": "bee-stpatrick.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Tidy, quick, and green with efficiency." },
+      { "id": "bee-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Then don’t leave it to luck. Pick the next task." },
+      { "id": "bee-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. A quick look at Now saves a lot of wandering." }
+    ],
+    "goalClosed": [
+      { "id": "bee-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! That’s the pot of gold. Help yourself to honey." },
+      { "id": "bee-stpatrick.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Lucky? No. Stubborn. Good stubborn." },
+      { "id": "bee-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Why fly to the end of a rainbow when the clover is right here? Good." },
+      { "id": "bee-stpatrick.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go? Good. Fewer fields to cross." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Every flight landing where it should. A shamrock nod from me." },
+      { "id": "bee-stpatrick.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going well. My nagging is better than any charm." },
+      { "id": "bee-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”. Pick one leaf of it per morning." },
+      { "id": "bee-stpatrick.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is creeping. Make the next step small enough to do today." },
+      { "id": "bee-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could help? Ask. That’s better than luck." },
+      { "id": "bee-stpatrick.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck. Luck won’t shift it. Find the one blocker and fly straight at it." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-stpatrick.inboxCleared.any", "mood": "proud", "text": "Inbox clear. Not a weed in the clover patch." },
+      { "id": "bee-stpatrick.inboxCleared.any-second", "mood": "proud", "text": "{count} items gone. That’s a lucky streak you made yourself." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-stpatrick.projectSwapped.any", "mood": "pleased", "text": "“{project}” is in the parade now. Line up its first small task." },
+      { "id": "bee-stpatrick.projectSwapped.any-second", "mood": "smug", "text": "“{project}” it is. Lucky project. Plan its first task." }
+    ],
+    "taskDropped": [
+      { "id": "bee-stpatrick.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Weeded out. The patch looks better." },
+      { "id": "bee-stpatrick.taskDropped.any-second", "mood": "smug", "text": "Dropping “{task}” was smarter than waiting for luck to finish it." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-stpatrick.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Did you find the end of the rainbow? Check Now." },
+      { "id": "bee-stpatrick.welcomeBack.any-second", "mood": "worried", "text": "Gone {days} days. Settle in with some honey. Then one task from Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-stpatrick.weekRecap.any", "mood": "smug", "text": "Last week is behind us. Which trips were lucky, and which were planned?" },
+      { "id": "bee-stpatrick.weekRecap.any-second", "mood": "pleased", "text": "Last week’s tally: {done}. Not a leprechaun in sight, just you. Choose today’s opener." },
+      { "id": "bee-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. Luck turns. Start with one small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-stpatrick.streaksSafe.any", "mood": "pleased", "text": "A sure thing, no charm needed: time off pauses your daily streaks. Finish today first." },
+      { "id": "bee-stpatrick.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks stay safe under my shamrock hat during your time off. Today still counts." },
+      { "id": "bee-stpatrick.streaksSafe.any-third", "mood": "sleepy", "text": "Daily streaks? Parked for your days off. Finish what’s on today’s list, then put your feet up." }
+    ]
+  }
+}

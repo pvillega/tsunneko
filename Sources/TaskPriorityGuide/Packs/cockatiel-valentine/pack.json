@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-valentine",
+  "name": "Pico · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel with a red heart clip who sighs dramatically at your timing, then serenades you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "You stood up “{task}”. It waited till {when}. Make it up with one small step." },
+      { "id": "cockatiel-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” passed {when}, heartbroken. Win it back: start the easiest bit." },
+      { "id": "cockatiel-valentine.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Did you show up, or ghost it? Answer in Missed." },
+      { "id": "cockatiel-valentine.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "A date with “{appointment}” on {day} still sits in Missed. Done or Drop, sweetly." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Don’t keep anyone waiting. Fix your feathers and go." },
+      { "id": "cockatiel-valentine.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Being late isn’t romantic, darling. Wrap up." },
+      { "id": "cockatiel-valentine.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "It’s {travel} min away, and “{event}” starts in {minutes}. Out you go." },
+      { "id": "cockatiel-valentine.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”, on cue. I’ll sing the love song. You do the work." },
+      { "id": "cockatiel-valentine.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Your heart says later. Your cue says “{task}”. Listen to the cue." },
+      { "id": "cockatiel-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” never wrote back? Rude. Send one gentle reminder." },
+      { "id": "cockatiel-valentine.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Still pining for an answer on “{waiting}”? A short message beats a long sigh." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-valentine.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Pick the task you love least and do it first." },
+      { "id": "cockatiel-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave the work a sweet note for tomorrow and go." },
+      { "id": "cockatiel-valentine.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Which tasks still make your heart race? Keep those." },
+      { "id": "cockatiel-valentine.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year together. Which moments were the sweetest?" },
+      { "id": "cockatiel-valentine.ritualDue.any", "mood": "smug", "text": "Your ritual is waiting with flowers. Don’t make it wait long." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. That’s not love, that’s juggling. {limit} is the cap. Let one go." },
+      { "id": "cockatiel-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, and room for {limit}. You can’t court them all. Choose." },
+      { "id": "cockatiel-valentine.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned, {limit} allowed. Too many chocolates in one box. Save some." },
+      { "id": "cockatiel-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week has no room for yourself. Break up with one meeting." },
+      { "id": "cockatiel-valentine.overLimit.any", "mood": "annoyed", "text": "You’ve said yes to everyone. Say no to one. Kindly, but say it." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} admirers in the Inbox. Answer a few before they write songs." },
+      { "id": "cockatiel-valentine.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox is fuller than a card shop in February. Clarify one." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-valentine.projectStarving.any", "mood": "worried", "text": "Not one serenade for “{project}” in ages. It’s pining. Sing it one small task." },
+      { "id": "cockatiel-valentine.projectStarving.any-second", "mood": "annoyed", "text": "You’ve been ignoring “{project}”. Even I noticed. Send it some attention." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-valentine.taskCompleted.any", "mood": "pleased", "text": "Done! My heart did a little flutter. Purely professional." },
+      { "id": "cockatiel-valentine.taskCompleted.any-second", "mood": "smug", "text": "Finished. Not that I was watching. I was. Next one." },
+      { "id": "cockatiel-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! I’m blushing for you. Under the feathers." },
+      { "id": "cockatiel-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go treat yourself. You earned a chocolate." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-valentine.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. “{task}” has been waiting for a moment with you." },
+      { "id": "cockatiel-valentine.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute duet with “{task}”. I’ll dim the lights and hum." }
+    ],
+    "idle": [
+      { "id": "cockatiel-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours sighing into the void. Very romantic. Now hum along to one small task." },
+      { "id": "cockatiel-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. Heart not in it? Begin with something easy." },
+      { "id": "cockatiel-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You keep turning down “{task}”. Three Snoozes. Commit, or Drop it kindly." },
+      { "id": "cockatiel-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has been rejected three times. Give it one tiny chance." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. Close up. Somebody nice deserves your evening. Even if it’s you." },
+      { "id": "cockatiel-valentine.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. Work is not your date tonight. Log off." },
+      { "id": "cockatiel-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. That’s fine. Be kind to yourself and choose tomorrow’s first task." },
+      { "id": "cockatiel-valentine.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! I’d send you roses, but I ate them. Go rest." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done all time. I’ve been your biggest fan for every one." },
+      { "id": "cockatiel-valentine.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished overall. I wrote you a love song. It’s very short." },
+      { "id": "cockatiel-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the beat. Steadier than any heart I’ve sung about." },
+      { "id": "cockatiel-valentine.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-day streak. More devoted than most couples I know." },
+      { "id": "cockatiel-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} done this week, a record! Be still, my crest." },
+      { "id": "cockatiel-valentine.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. I may have to admire you in public." },
+      { "id": "cockatiel-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Your best! I’m whistling the big ballad." },
+      { "id": "cockatiel-valentine.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "A record day of {count}. Now go be lazy with someone you like." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I made you a card. It’s just a heart. And my name." },
+      { "id": "cockatiel-valentine.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I’d sing a ballad, but you might blush. Fine, one verse." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. That’s self-care, darling. Very attractive." },
+      { "id": "cockatiel-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, and so gracefully. I’m swooning. Briefly." },
+      { "id": "cockatiel-valentine.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it? Heartless! Fine. Write yourself a little love note about tomorrow." },
+      { "id": "cockatiel-valentine.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. That’s alright. Pick one thing to look after." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”! The love song ends on the high note. I’m not crying, it’s my crest." },
+      { "id": "cockatiel-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. I knew you two would work out." },
+      { "id": "cockatiel-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You cut “{goal}” from the set. Some duets don’t harmonise. Kind choice." },
+      { "id": "cockatiel-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You broke up with “{goal}”. Amicably, I hope. More room for you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is humming along in harmony. Keep that tempo." },
+      { "id": "cockatiel-valentine.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on track. Don’t smother it. Same pace." },
+      { "id": "cockatiel-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow courtship with “{goal}”. Ask it out again: one half-hour slot this week." },
+      { "id": "cockatiel-valentine.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is moving like a shy first date. Make the next move small." },
+      { "id": "cockatiel-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s holding you back? Write one next action." },
+      { "id": "cockatiel-valentine.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "You and “{goal}” need to talk. Start with the smallest task." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-valentine.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} letters answered. Such a good correspondent." },
+      { "id": "cockatiel-valentine.inboxCleared.any-second", "mood": "pleased", "text": "Nothing left in the Inbox. Peace and quiet. A love song, then." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new sweetheart. What’s the first date? One task." },
+      { "id": "cockatiel-valentine.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets your attention now. Treat it well. Start today." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-valentine.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Letting go is a kind of love too." },
+      { "id": "cockatiel-valentine.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}”, over. It’s not you, it’s the task." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-valentine.welcomeBack.any", "mood": "pleased", "text": "{days} days away! I missed you. Don’t repeat that. Open Now." },
+      { "id": "cockatiel-valentine.welcomeBack.any-second", "mood": "worried", "text": "{days} days gone. My serenade got no audience. Ease in: Today first." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-valentine.weekRecap.any", "mood": "smug", "text": "A week gone by. What did you love about it? Keep more of that." },
+      { "id": "cockatiel-valentine.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. That’s devotion. Which one meant the most?" },
+      { "id": "cockatiel-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Be gentle with yourself. Start with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-valentine.streaksSafe.any", "mood": "pleased", "text": "Wrap today up with love. Your days off won’t hurt your daily streaks. They’ll wait for you." },
+      { "id": "cockatiel-valentine.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks are loyal. They stay put through your days off. Finish today first, darling." }
+    ]
+  }
+}

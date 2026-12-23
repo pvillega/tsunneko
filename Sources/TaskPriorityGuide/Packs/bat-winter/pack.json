@@ -1,0 +1,129 @@
+{
+  "id": "bat-winter",
+  "name": "Yoru · Winter",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a snowflake pompom beanie who should be hibernating, hears every excuse through the snow, and stays up anyway to guard your sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "I was trying to hibernate. Then “{task}” went overdue at {when}. Start it." },
+      { "id": "bat-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” missed {when} and it’s getting colder out there. Thaw it with one step." },
+      { "id": "bat-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is frozen in Missed. Thaw it: Done or Drop." },
+      { "id": "bat-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Snow covered the tracks of “{appointment}”. Did you go? Answer in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bat-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Scarf, gloves, go." },
+      { "id": "bat-winter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. The pompom on my hat is bouncing with worry. Stop now." },
+      { "id": "bat-winter.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Icy roads and {travel} min to “{event}”. Leave early. I’ll keep your seat warm." },
+      { "id": "bat-winter.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. Your cue, muffled by the snow, but I still caught it." },
+      { "id": "bat-winter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Ahem. “{task}”. Your past self left that in the cold for you." },
+      { "id": "bat-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Not one echo from “{waiting}” through all this snow. Send a warm little nudge." },
+      { "id": "bat-winter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}”. Someone’s snowed in. Try once more." },
+      { "id": "bat-winter.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} has gone quiet on “{waiting}”. Even snow makes more noise. Ping them." }
+    ],
+    "ritualDue": [
+      { "id": "bat-winter.ritualDue.dailyplanning", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. It’s dark out. I approve. Choose your first thing." },
+      { "id": "bat-winter.ritualDue.shutdown", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown. Long night ahead. My favourite. Close up and get cosy." },
+      { "id": "bat-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Shovel the path through last week. Something’s under there." },
+      { "id": "bat-winter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. The year’s tracks are fresh in the snow. Follow them back." },
+      { "id": "bat-winter.ritualDue.any", "mood": "sleepy", "text": "A ritual is due. I’m too cold to nag properly. Please just open it." }
+    ],
+    "overLimit": [
+      { "id": "bat-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in one cold cave? Limit’s {limit}. One goes into storage." },
+      { "id": "bat-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals when you can carry {limit}. Snow’s heavy. Put some down." },
+      { "id": "bat-winter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? It gets dark at four. Pick {limit} and be realistic." },
+      { "id": "bat-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is packed tighter than a snowbank. Shift something." },
+      { "id": "bat-winter.overLimit.any", "mood": "annoyed", "text": "Your load is heavier than wet snow on a roof. Lift one thing off." }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-winter.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the Inbox. I hear them pile like snow on the cave mouth. Shovel the top one." },
+      { "id": "bat-winter.inboxGrowing.any-second", "mood": "smug", "text": "Snowdrift alert: {count} in the Inbox. Clear one before the next flurry." }
+    ],
+    "projectStarving": [
+      { "id": "bat-winter.projectStarving.any", "mood": "worried", "text": "“{project}” has gone silent as a snowed-in cave. Bring it inside with one task." },
+      { "id": "bat-winter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has gone into hibernation. That’s my move. Wake it up." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-winter.taskCompleted.any", "mood": "pleased", "text": "Done. Crisp, like the first step on new snow." },
+      { "id": "bat-winter.taskCompleted.any-second", "mood": "smug", "text": "Another one out of the cold. Keep going, I suppose." },
+      { "id": "bat-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s worth a mug of cocoa." },
+      { "id": "bat-winter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Blankets. Both of us." }
+    ],
+    "freeGap": [
+      { "id": "bat-winter.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” will warm you up." },
+      { "id": "bat-winter.freeGap.any-second", "mood": "pleased", "text": "A quiet gap, soft as snowfall. “{task}” fits in it." },
+      { "id": "bat-winter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Hours of calm. Make tea, then dig into “{task}”." }
+    ],
+    "idle": [
+      { "id": "bat-winter.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours with no sound. Cold fingers? Warm up, then one small task." },
+      { "id": "bat-winter.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of quiet. Even I’d call that hibernation. Stir a little." },
+      { "id": "bat-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve snoozed “{task}” thrice. I know a hibernation when I hear one. Is it still worth doing?" },
+      { "id": "bat-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Leaving “{task}” out in the snow again? Bring it in or let it go." }
+    ],
+    "endOfDay": [
+      { "id": "bat-winter.endOfDay.any", "mood": "sleepy", "text": "{time}. Dark already. Proper bat hours. You go to bed." },
+      { "id": "bat-winter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close up, get warm. I’ll listen to the wind for you." },
+      { "id": "bat-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished. Winter’s hard. Rest, warm up, try one thing tomorrow." },
+      { "id": "bat-winter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Toasty. Now off to bed." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones since you started. I heard each one through the winter walls." },
+      { "id": "bat-winter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time Dones. I’d hug you, but wings." },
+      { "id": "bat-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Through every frosty morning, I heard your boots. Well done." },
+      { "id": "bat-winter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days straight. Even the snow couldn’t stop you. Steady now." },
+      { "id": "bat-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a record. My pompom is wobbling with joy." },
+      { "id": "bat-winter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Impressive, for a creature who doesn’t hibernate." },
+      { "id": "bat-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Your best. Go and thaw out." },
+      { "id": "bat-winter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "New best day with {count}. I’m awake specially to say well done." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I woke up for that. Worth it." },
+      { "id": "bat-winter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Warmed my little heart. Don’t tell anyone." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Path cleared. You can see where you’re going now." },
+      { "id": "bat-winter.ritualFinished.finished-second", "mood": "sleepy", "when": ["finished"], "text": "All done. Lovely. I’m going back to sleep. You go do the plan." },
+      { "id": "bat-winter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Too cold, I know. Jot one thing that’s still bugging you." },
+      { "id": "bat-winter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Write down whatever’s rattling so it won’t keep you up." }
+    ],
+    "goalClosed": [
+      { "id": "bat-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I’m flapping in my beanie. This is rare." },
+      { "id": "bat-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Go warm up. You’ve earned it." },
+      { "id": "bat-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Lighter load for a hard season. Wise." },
+      { "id": "bat-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” set down in the snow. Good. You’ll walk faster." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-winter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving steadily through the snow. Keep it up." },
+      { "id": "bat-winter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” sounds fine. I’m going back under my wing." },
+      { "id": "bat-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is crawling through drifts. One small step this week." },
+      { "id": "bat-winter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” has slowed to a shiver. Ten minutes will warm it." },
+      { "id": "bat-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is frozen. What’s the ice? Name it, then chip at it." },
+      { "id": "bat-winter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck in a drift. Ask for a push. People like helping." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-winter.inboxCleared.any", "mood": "proud", "text": "Inbox clear after {count}. Fresh, untouched snow. Bliss." },
+      { "id": "bat-winter.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Not a rustle. Just the soft hush of snow." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-winter.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the warm spot by my perch now. Give it a first step." },
+      { "id": "bat-winter.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the warm seat. Everyone else, wait outside." }
+    ],
+    "taskDropped": [
+      { "id": "bat-winter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less thing to carry through the cold." },
+      { "id": "bat-winter.taskDropped.any-second", "mood": "smug", "text": "{days} days frozen and now “{task}” is gone. Good. I won’t miss it." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-winter.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I kept the cave warm. Start with one thing in Now." },
+      { "id": "bat-winter.welcomeBack.any-second", "mood": "sleepy", "text": "Back after {days} days? I may have dozed. Let’s both start slowly." }
+    ],
+    "weekRecap": [
+      { "id": "bat-winter.weekRecap.any", "mood": "smug", "text": "A new week. Brush off last week’s snow. What’s underneath?" },
+      { "id": "bat-winter.weekRecap.any-second", "mood": "pleased", "text": "{done} Dones last week, in the cold. Plan gently this week." },
+      { "id": "bat-winter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing finished last week? Snowed under, I expect. Dig out one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-winter.streaksSafe.any", "mood": "sleepy", "text": "Your time off pauses the daily streaks. They keep under the snow. Today’s list first, though." },
+      { "id": "bat-winter.streaksSafe.any-second", "mood": "smug", "text": "Close today’s tasks. During your time off, the daily streaks wait under the snow." }
+    ]
+  }
+}

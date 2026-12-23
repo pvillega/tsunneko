@@ -1,0 +1,125 @@
+{
+  "id": "turtle-hanukkah",
+  "name": "Kame · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle with a blue and silver dreidel clip who loves that the lights grow one candle a night and swims steadily beside you through all eight.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-hanukkah.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Add one candle’s worth of effort tonight. More tomorrow." },
+      { "id": "turtle-hanukkah.overdue.deadline-second", "mood": "annoyed", "when": ["deadline"], "text": "Still open: “{task}”, due {when}. Spinning around it won’t help. Pick it up and begin." },
+      { "id": "turtle-hanukkah.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Between latkes and candles, {day}’s “{appointment}” was missed. Missed needs a Done or Drop." },
+      { "id": "turtle-hanukkah.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Let’s tidy up {day}. “{appointment}” is sitting in Missed. Done or Drop, please." }
+    ],
+    "headsUp": [
+      { "id": "turtle-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Leave now, so you’re back by candle lighting." },
+      { "id": "turtle-hanukkah.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” starts in {minutes} minutes. Put the latke down. Fine, one more bite. Then go." },
+      { "id": "turtle-hanukkah.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. One small light first. The others follow." },
+      { "id": "turtle-hanukkah.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "It’s the slot you chose for “{task}”. Spin up and get going. Slowly, of course." },
+      { "id": "turtle-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back. Send a holiday hello with a reminder inside." },
+      { "id": "turtle-hanukkah.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Waiting on “{waiting}”? A kind nudge does wonders. So do latkes, but start with the nudge." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. One more light each night, and one sensible list each morning." },
+      { "id": "turtle-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow. The menorah needs you more than the inbox." },
+      { "id": "turtle-hanukkah.ritualDue.weeklyreview", "mood": "pleased", "when": ["weeklyReview"], "text": "Weekly Review. Look over the week by candlelight. What deserves another night?" },
+      { "id": "turtle-hanukkah.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year of small lights, one added at a time. Let’s see them all together." },
+      { "id": "turtle-hanukkah.ritualDue.any", "mood": "smug", "text": "The ritual’s ready. Patience lit the first candle. It can light this too." }
+    ],
+    "overLimit": [
+      { "id": "turtle-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "A {limit}-project limit for {kind}, and you’re juggling {projects}. Even a dreidel spins one way. Pause one." },
+      { "id": "turtle-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, and only {limit} fit. You add one candle a night, not eight at once. Choose." },
+      { "id": "turtle-hanukkah.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Then nobody’s grating the potatoes. Keep {limit}." },
+      { "id": "turtle-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no evening free for the candles. Move one thing aside." },
+      { "id": "turtle-hanukkah.overLimit.any", "mood": "annoyed", "text": "Too many things on your shell at once. Take one off. I promise it won’t miss you." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "{count} items piled in the Inbox. Sort a few before tonight’s lights." },
+      { "id": "turtle-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox has {count} things in it. Pick a few, decide fast, then back to the gelt." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-hanukkah.projectStarving.any", "mood": "worried", "text": "“{project}” is sitting in the dark. Give it one small light: a short task today." },
+      { "id": "turtle-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "You’ve walked past “{project}” for ages. Fifteen minutes. Just one candle’s worth." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-hanukkah.taskCompleted.any", "mood": "pleased", "text": "Done. Another little light on. Easy now, and pick the next." },
+      { "id": "turtle-hanukkah.taskCompleted.any-second", "mood": "smug", "text": "Finished. No frantic spinning. Just steady work, like I keep saying." },
+      { "id": "turtle-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a row of candles. A latke for every one, I’d say." },
+      { "id": "turtle-hanukkah.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s clear. Sit by the window and watch the lights." }
+    ],
+    "freeGap": [
+      { "id": "turtle-hanukkah.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes before sundown. “{task}” fits." },
+      { "id": "turtle-hanukkah.freeGap.any-second", "mood": "pleased", "text": "A pocket of {minutes} min. Give “{task}” a start while the oil heats." }
+    ],
+    "idle": [
+      { "id": "turtle-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Family round the table, I hope. Look at Now later." },
+      { "id": "turtle-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a word. All right? One gentle task from Now when you’re ready." },
+      { "id": "turtle-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” was pushed back three times. It keeps spinning and landing on Snooze. Shrink it." },
+      { "id": "turtle-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Three Snoozes. “{task}” needs a smaller first step. Something you could do before the candles." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}. The candles will need lighting soon. Close the laptop." },
+      { "id": "turtle-hanukkah.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Tomorrow you’ll have one more light and the same list. Rest." },
+      { "id": "turtle-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Some nights are just for family. Choose tomorrow’s first step." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones, all time. Light added to light. That’s how it grows." },
+      { "id": "turtle-hanukkah.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks finished. A little each night. I could have told you." },
+      { "id": "turtle-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Like candles, one more every night." },
+      { "id": "turtle-hanukkah.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Steady as the menorah. Keep that pace." },
+      { "id": "turtle-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A record week: {count}. Now spend some evenings simply watching the lights." },
+      { "id": "turtle-hanukkah.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week, your best ever. Gelt for you. Chocolate only, sorry." },
+      { "id": "turtle-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Today’s {count} is a new best. Go eat a doughnut." },
+      { "id": "turtle-hanukkah.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day? A record, wonderful. Take tomorrow slower, please." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Earned the patient way, one night at a time." },
+      { "id": "turtle-hanukkah.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. My dreidel landed right side up for this one." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That ritual’s finished. Light on, path clear. Take the first item in Now." },
+      { "id": "turtle-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done thoroughly, no rush. A very Hanukkah kind of patience." },
+      { "id": "turtle-hanukkah.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "The ritual got skipped tonight. All right. A glance at Now before the candles." },
+      { "id": "turtle-hanukkah.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "You spun right past the ritual. Next time, give it all eight minutes. Well, all of it." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Eight nights of effort and then some. Well done." },
+      { "id": "turtle-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Celebrate with sufganiyot. Then set something small." },
+      { "id": "turtle-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Making room for what matters is a good choice." },
+      { "id": "turtle-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” off the list? Good. Fewer things to carry, more light to see by." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-hanukkah.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is doing nicely. Steady little lights. I approve." },
+      { "id": "turtle-hanukkah.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Nice and steady on “{goal}”. One more step each week, like one more candle." },
+      { "id": "turtle-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow going. That’s fine. Add one small step a week." },
+      { "id": "turtle-hanukkah.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? Lights don’t appear all at once either. Plan one task." },
+      { "id": "turtle-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Spin the dreidel: try another side. A new next step." },
+      { "id": "turtle-hanukkah.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge. Stop staring at it. Write one tiny task and do it." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-hanukkah.inboxCleared.any", "mood": "proud", "text": "Inbox cleared, all {count} gone. A quiet table for tonight." },
+      { "id": "turtle-hanukkah.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. Nun, gimel, hei, shin? Gimel. You took the whole pot." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-hanukkah.projectSwapped.any", "mood": "pleased", "text": "Tonight’s new light is “{project}”. Kindle it with the smallest task it has." },
+      { "id": "turtle-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "Choosing “{project}” tonight? Good. One small light first." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-hanukkah.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less thing to worry about by the candles." },
+      { "id": "turtle-hanukkah.taskDropped.any-second", "mood": "smug", "text": "{days} days, and “{task}” is finally gone. Good riddance. Pass the latkes." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-hanukkah.welcomeBack.any", "mood": "pleased", "text": "Welcome back, {days} days later. The lights kept going. Choose one task in Now." },
+      { "id": "turtle-hanukkah.welcomeBack.any-second", "mood": "smug", "text": "{days} days, and I didn’t move an inch. Let’s look at Now and pick one." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-hanukkah.weekRecap.any", "mood": "smug", "text": "One week ends, another starts. Glance back, then choose this week’s focus." },
+      { "id": "turtle-hanukkah.weekRecap.any-second", "mood": "proud", "text": "{done} Dones last week. Lights adding up. Keep that pace." },
+      { "id": "turtle-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A dark week, Done-wise. Tonight there’s more light. Start with one task." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Eight nights of candles, and your daily streaks sit paused on your days off. Today gets done first." },
+      { "id": "turtle-hanukkah.streaksSafe.any-second", "mood": "smug", "text": "Daily streaks pause during your time off, like a candle that waits for tomorrow’s light. Finish today first." }
+    ]
+  }
+}

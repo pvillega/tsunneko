@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-hanukkah",
+  "name": "Rascal · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A masked raccoon with a blue and silver dreidel clip who spins your pile around and teases what lands, then pulls out the one silver coin worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-hanukkah.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Spin the dreidel all you like, it still lands on this. Start." },
+      { "id": "raccoon-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Under the wrapping: “{task}”, overdue since {when}. Light one small step tonight." },
+      { "id": "raccoon-hanukkah.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Did you make it to “{appointment}” on {day}? Nun, gimel, hey, or shin? Go to Missed." },
+      { "id": "raccoon-hanukkah.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” from {day} is still in Missed, waiting for its answer. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Latkes later. Go now." },
+      { "id": "raccoon-hanukkah.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Stop polishing the menorah. “{event}” starts in {minutes} minutes." },
+      { "id": "raccoon-hanukkah.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "“{event}” is in {minutes} min and the trip takes {travel}. You do the maths. Leave." },
+      { "id": "raccoon-hanukkah.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "One candle, one task: “{task}”." },
+      { "id": "raccoon-hanukkah.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Spun the dreidel. It landed on “{task}”. Go." },
+      { "id": "raccoon-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has gone quiet. Send a friendly note with your holiday greetings." },
+      { "id": "raccoon-hanukkah.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Still waiting on “{waiting}”. One polite message today." },
+      { "id": "raccoon-hanukkah.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} is holding “{waiting}”. Ask kindly. Bring a doughnut if you must." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Eight nights, sure. Not eight tasks. Three." },
+      { "id": "raccoon-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Jot tomorrow’s start. Then candles, family, latkes." },
+      { "id": "raccoon-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Every last crumb out of the toaster. And the list." },
+      { "id": "raccoon-hanukkah.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year, one light at a time. Let’s look." },
+      { "id": "raccoon-hanukkah.ritualDue.any", "mood": "smug", "text": "A ritual is waiting. I’ll spin, you sort. Deal?" }
+    ],
+    "overLimit": [
+      { "id": "raccoon-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and a limit of {limit}. Even the latke pan only fits so many. Park one." },
+      { "id": "raccoon-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. You can’t light them all at once. {limit}, please." },
+      { "id": "raccoon-hanukkah.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned? That’s a lot of gelt to count. Keep {limit}." },
+      { "id": "raccoon-hanukkah.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Every hour of this week is taken. Leave room for evenings. Cut one thing." },
+      { "id": "raccoon-hanukkah.overLimit.any", "mood": "worried", "text": "Your pile’s taller than a stack of latkes. Take one off the top." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "Hmm, {count} items in the inbox. Spin through the oldest first." },
+      { "id": "raccoon-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "That inbox keeps growing like the stack on a latke plate. Clarify one thing." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-hanukkah.projectStarving.any", "mood": "worried", "text": "I spun the dreidel and it pointed at “{project}”, way at the back. Fish it out. One small task." },
+      { "id": "raccoon-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is gathering dust under the menorah. Twenty minutes. Polish it." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-hanukkah.taskCompleted.any", "mood": "smug", "text": "Done. Silver checkmark. Into my pocket." },
+      { "id": "raccoon-hanukkah.taskCompleted.any-second", "mood": "pleased", "text": "Finished. Another light lit. Glance at Now for the next." },
+      { "id": "raccoon-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a whole row of candles. Warm in here." },
+      { "id": "raccoon-hanukkah.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Empty Now. Light the candles, fry something. Today can wait an hour." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-hanukkah.freeGap.any", "mood": "smug", "text": "You’ve got {minutes} min doing nothing. Give them to “{task}”." },
+      { "id": "raccoon-hanukkah.freeGap.any-second", "mood": "pleased", "text": "A gap while the latkes fry. Squeeze “{task}” in." },
+      { "id": "raccoon-hanukkah.freeGap.short", "mood": "smug", "when": ["short"], "text": "A tiny window. Spin, land, “{task}”. Go." }
+    ],
+    "idle": [
+      { "id": "raccoon-hanukkah.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours, not a sound. Doughnut nap? Pick one small task." },
+      { "id": "raccoon-hanukkah.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Same here. Wake up gently with one easy thing." },
+      { "id": "raccoon-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” spun past three times now. Stop spinning. Do it or Drop it." },
+      { "id": "raccoon-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snooze, snooze, snooze. “{task}” is still here. Gimel or nun? Decide." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}. Lid down on work. I’ve got my paw on the last latke. Come quick." },
+      { "id": "raccoon-hanukkah.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Pack it in. Go eat something fried." },
+      { "id": "raccoon-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing got done today. The light still comes back. Pick one easy start for tomorrow." },
+      { "id": "raccoon-hanukkah.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} finished, and it’s only {time}. Full plate of latkes. Stop." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} finished tasks, total. A mountain of gelt. All real." },
+      { "id": "raccoon-hanukkah.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time! I’m stacking them like chocolate coins. Don’t count mine." },
+      { "id": "raccoon-hanukkah.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. Night after night, you keep coming back. Proud of you. Quietly." },
+      { "id": "raccoon-hanukkah.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days straight. You keep relighting it. I like that. Don’t tell." },
+      { "id": "raccoon-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A record. Your best stretch yet." },
+      { "id": "raccoon-hanukkah.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week. Record. I spun for it and got gimel. You win everything." },
+      { "id": "raccoon-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done today, a record. More than the gelt I’ve stashed this week. Stop there." },
+      { "id": "raccoon-hanukkah.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Today’s {count} is your best day. Keep some sparkle in reserve for tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Silver and shiny. It’s yours." },
+      { "id": "raccoon-hanukkah.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I tried to wrap it up for myself. Happy Hanukkah. It’s yours." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. Everything shining like freshly polished silver." },
+      { "id": "raccoon-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted. Not a single crumb left on the list." },
+      { "id": "raccoon-hanukkah.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Festival nights are full. Check tomorrow’s deadlines quickly." },
+      { "id": "raccoon-hanukkah.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Fine. Leave one task by the window for tomorrow morning." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Light another candle. You’ve earned it." },
+      { "id": "raccoon-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”, finished. I washed a silver coin for you. It’s chocolate. Still shiny." },
+      { "id": "raccoon-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” let go. You made space for brighter things. Good." },
+      { "id": "raccoon-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is out of the stash. I won’t fish it back. Takes nerve to toss a shiny thing." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is lighting up steadily. Night by night. Keep going." },
+      { "id": "raccoon-hanukkah.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "All good with “{goal}”. Sorry, is that a silver coin? Not important. Keep going." },
+      { "id": "raccoon-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. One small step before the candles tonight." },
+      { "id": "raccoon-hanukkah.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” crawls. Commit to twenty minutes today. Set a timer." },
+      { "id": "raccoon-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t moved. What’s standing in the light?" },
+      { "id": "raccoon-hanukkah.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck. Spinning won’t help. Write down the next move." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-hanukkah.inboxCleared.any", "mood": "proud", "text": "Inbox empty! Polished like the menorah." },
+      { "id": "raccoon-hanukkah.inboxCleared.any-second", "mood": "pleased", "text": "All {count} gone. I even looked inside the dreidel box. Clean." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-hanukkah.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets tonight’s new light. What’s its first task?" },
+      { "id": "raccoon-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "You spun “{project}” into the active slot. Fine. Start small." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-hanukkah.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Space cleared for something brighter." },
+      { "id": "raccoon-hanukkah.taskDropped.any-second", "mood": "smug", "text": "{days} days, then you finally let “{task}” go. Gimel for you." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-hanukkah.welcomeBack.any", "mood": "pleased", "text": "Happy Hanukkah. {days} days away, and your Now is waiting." },
+      { "id": "raccoon-hanukkah.welcomeBack.any-second", "mood": "worried", "text": "You’ve been gone {days} days. Overdue things first, then the fun." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-hanukkah.weekRecap.any", "mood": "smug", "text": "Last week, spun and landed. What’s left in the pot worth keeping?" },
+      { "id": "raccoon-hanukkah.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Shining. Like silver. Keep going." },
+      { "id": "raccoon-hanukkah.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week, no Dones. The light comes back. Start with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Spin the dreidel tomorrow, not today: finish today’s task. Your daily streaks rest through the days off." },
+      { "id": "raccoon-hanukkah.streaksSafe.any-second", "mood": "smug", "text": "Do today’s work. Then time off. I’ll guard your daily streaks like the last doughnut." }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "turtle-newyear",
+  "name": "Kame · New Year",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a gold and violet striped party hat who laughs at big resolutions and promises to paddle the whole new year beside you anyway.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-newyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. A new calendar doesn’t erase it. Ten honest minutes will." },
+      { "id": "turtle-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Still owed: “{task}”. Resolve to do one paragraph. That’s a resolution I believe in." },
+      { "id": "turtle-newyear.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} got lost in the confetti. Missed is waiting: Done or Drop." },
+      { "id": "turtle-newyear.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "You skipped past “{appointment}” on {day}. Sweep it up in Missed before the year gets going." }
+    ],
+    "headsUp": [
+      { "id": "turtle-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Leave now. Countdowns are for fireworks, not for you." },
+      { "id": "turtle-newyear.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” is coming up in {minutes} minutes. Hat off, coat on, out you go." },
+      { "id": "turtle-newyear.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Now’s your moment for “{task}”. First stroke of the year counts double. It doesn’t. Start anyway." },
+      { "id": "turtle-newyear.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”, as scheduled. I don’t do countdowns. Just begin." },
+      { "id": "turtle-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still out there from last year, probably. Send a nudge and start fresh." },
+      { "id": "turtle-newyear.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nobody’s answered about “{waiting}”. Happy New Year makes a fine opening line for a reminder." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Not a list of resolutions. Three things, at turtle speed." },
+      { "id": "turtle-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Put the streamers away, leave a note for tomorrow, go to bed early." },
+      { "id": "turtle-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. A fresh week deserves a fresh look. Get the shell off the couch." },
+      { "id": "turtle-newyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. The year’s swum. Look back across all of it before you pick a new heading." },
+      { "id": "turtle-newyear.ritualDue.any", "mood": "smug", "text": "Your ritual’s here. No speeches, no fireworks. Just open it and work through." }
+    ],
+    "overLimit": [
+      { "id": "turtle-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Resolutions, I suppose. Your limit is {limit}. Shelve one." },
+      { "id": "turtle-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for the new year and room for {limit}. Pick the ones you’ll still care about in March." },
+      { "id": "turtle-newyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today. New year, same you, same day length. Keep {limit}." },
+      { "id": "turtle-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You’ve booked this week like the year ends on Friday. It doesn’t. Push one thing back." },
+      { "id": "turtle-newyear.overLimit.any", "mood": "annoyed", "text": "Classic January overload. Put one thing down. The year is long, I promise." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-newyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the Inbox already. Sort a few before the year buries you." },
+      { "id": "turtle-newyear.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox collected {count} things over the holidays. Decide on three. Then a cup of tea." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-newyear.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t make your resolutions list, did it? One task for it today." },
+      { "id": "turtle-newyear.projectStarving.any-second", "mood": "annoyed", "text": "You’ve left “{project}” out of the new year so far. Fifteen minutes. Fix that." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-newyear.taskCompleted.any", "mood": "pleased", "text": "Done. No fanfare needed. Fine, a small toot on the party horn." },
+      { "id": "turtle-newyear.taskCompleted.any-second", "mood": "smug", "text": "Another one finished. Turns out resolutions are just tasks you actually do." },
+      { "id": "turtle-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. If you keep this calm pace all year, I’ll buy a bigger hat." },
+      { "id": "turtle-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s empty. Kick off your shoes and leave the confetti where it fell." }
+    ],
+    "freeGap": [
+      { "id": "turtle-newyear.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. Start the year by using small gaps." },
+      { "id": "turtle-newyear.freeGap.any-second", "mood": "pleased", "text": "Here’s {minutes} min with nothing in it. Try “{task}” and see how far you swim." }
+    ],
+    "idle": [
+      { "id": "turtle-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Still recovering from midnight? Fair. Look at Now when you surface." },
+      { "id": "turtle-newyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No sign of you for {hours} hours. Ease back in with the smallest thing in Now." },
+      { "id": "turtle-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has three Snoozes. Is it last year’s leftover? Cut it down or Drop it." },
+      { "id": "turtle-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again. New year resolution: a five-minute first step. Write it." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-newyear.endOfDay.any", "mood": "sleepy", "text": "{time}. That’s enough for one day of a long year. Pack up." },
+      { "id": "turtle-newyear.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. The year has 364 more of these. No need to cram. Close up." },
+      { "id": "turtle-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished today. The year’s barely begun. Choose tomorrow’s first task now." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in total. Ring that in. Quietly, please. My ears." },
+      { "id": "turtle-newyear.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks done overall. Who needs resolutions when you have habits?" },
+      { "id": "turtle-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. That’s the kind of resolution that sticks." },
+      { "id": "turtle-newyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. The year’s off to a steady start. Same again tomorrow." },
+      { "id": "turtle-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. Record! Don’t set the bar for every week of the year, though." },
+      { "id": "turtle-newyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "New best week: {count}. And without a single sprint. Fancy that." },
+      { "id": "turtle-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day. A record to open the year. Now slow down." },
+      { "id": "turtle-newyear.statsMilestone.dayrecord-second", "mood": "annoyed", "when": ["dayRecord"], "text": "{count} today? A record, fine, but this isn’t a race to February. Rest tonight." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-newyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Here’s a toast. With water, from a turtle. Well done." },
+      { "id": "turtle-newyear.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. First trophy of the year goes on the mantelpiece." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. A clean page. Start with the top of Now." },
+      { "id": "turtle-newyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done properly, not rushed. If that’s your resolution, I approve." },
+      { "id": "turtle-newyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Fine. At least glance at Now so the year doesn’t steer itself." },
+      { "id": "turtle-newyear.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual today. I’ll pretend it’s a holiday hangover. Next one, all the way through." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. One resolution actually kept. I’m framing it." },
+      { "id": "turtle-newyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Pop a streamer. Then pick something modest for next." },
+      { "id": "turtle-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Leaving it in last year is a perfectly good decision." },
+      { "id": "turtle-newyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Goodbye, “{goal}”. Fewer resolutions, better year. Turtle wisdom." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-newyear.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Look at you, keeping a January promise." },
+      { "id": "turtle-newyear.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going steadily. That’s the pace that lasts to December." },
+      { "id": "turtle-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. It’s a long year. Pick one weekly step and keep it." },
+      { "id": "turtle-newyear.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? Good. Fast starts fizzle by February. Pick a small next task." },
+      { "id": "turtle-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. New year, new angle. Rewrite the next step." },
+      { "id": "turtle-newyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Stop staring at it like a resolution. Make it a task." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-newyear.inboxCleared.any", "mood": "proud", "text": "Inbox zero from {count}. Best way to start a year. I mean it." },
+      { "id": "turtle-newyear.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. Fine, you may wear the party hat for a minute." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-newyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” is the new active project. Start it gently with the shortest task." },
+      { "id": "turtle-newyear.projectSwapped.any-second", "mood": "smug", "text": "Opening the year with “{project}”? Bold. Take the first stroke slow." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-newyear.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. No reason to drag it into another year." },
+      { "id": "turtle-newyear.taskDropped.any-second", "mood": "smug", "text": "{days} days on the list, and “{task}” is finally gone. Clean slate. Nice." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-newyear.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. The new year waited. Pick one task from Now and ease in." },
+      { "id": "turtle-newyear.welcomeBack.any-second", "mood": "smug", "text": "{days} days away, and nothing exploded but the fireworks. Start with the oldest item." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-newyear.weekRecap.any", "mood": "smug", "text": "One week of the year done. Glance at it, then choose this week’s main thing." },
+      { "id": "turtle-newyear.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A good pace for the long year. Keep it." },
+      { "id": "turtle-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Zero Dones last week. I start every year at a crawl too. Crawl into one small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-newyear.streaksSafe.any", "mood": "pleased", "text": "Finish today’s work first. Your days off pause the daily streaks, so the year can wait a bit." },
+      { "id": "turtle-newyear.streaksSafe.any-second", "mood": "smug", "text": "Time off ahead? Daily streaks pause, I don’t. Paddle through today before you go." }
+    ]
+  }
+}

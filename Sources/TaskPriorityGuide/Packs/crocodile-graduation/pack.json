@@ -1,0 +1,129 @@
+{
+  "id": "crocodile-graduation",
+  "name": "Wani · Graduation",
+  "theme": "seasonal",
+  "tone": "A snappy crocodile in a mortarboard with a gold tassel who acts like a strict examiner, grades your plans down to a passable size and grins at each small win like it's a diploma.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "crocodile-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Late submission. Hand in the first ten minutes now." },
+      { "id": "crocodile-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed and “{task}” is still unmarked. Turn in the easy section first." },
+      { "id": "crocodile-graduation.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Absent from “{appointment}” on {day}? It’s in Missed. Done or Drop. Attendance noted." },
+      { "id": "crocodile-graduation.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Your record shows “{appointment}” on {day} in Missed. Resolve it: Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "crocodile-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Tassel to the right, feet to the door." },
+      { "id": "crocodile-graduation.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Class dismissed. Go." },
+      { "id": "crocodile-graduation.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{travel} min to get across campus to “{event}”. It’s in {minutes}. Go now." },
+      { "id": "crocodile-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Examiner croc says: “{task}”. Pencils up. Teeth in." },
+      { "id": "crocodile-graduation.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "You scheduled “{task}” for now. Top marks for planning. Now do it." },
+      { "id": "crocodile-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back marked? Email {person}. Briefly." },
+      { "id": "crocodile-graduation.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No result on “{waiting}” yet. A short polite query. Graduates know how." },
+      { "id": "crocodile-graduation.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Still waiting for “{waiting}”. One clear question. Then wait properly." }
+    ],
+    "ritualDue": [
+      { "id": "crocodile-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Write today’s syllabus. Three items, no extra credit." },
+      { "id": "crocodile-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Pens down. Exam over. Rest." },
+      { "id": "crocodile-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Grade the week. Fail the tasks that don’t deserve to continue." },
+      { "id": "crocodile-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A full academic year of you. What did you master?" },
+      { "id": "crocodile-graduation.ritualDue.any", "mood": "smug", "text": "The ritual’s on the timetable. Attendance is expected. It’s short." }
+    ],
+    "overLimit": [
+      { "id": "crocodile-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, {limit} allowed. Your jaw isn’t a lecture hall. Spit one out." },
+      { "id": "crocodile-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Too many electives. Defer one." },
+      { "id": "crocodile-graduation.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Only {limit} count towards your grade. Keep those." },
+      { "id": "crocodile-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s timetable has no free periods. Move one commitment." },
+      { "id": "crocodile-graduation.overLimit.any", "mood": "annoyed", "text": "Bit off a whole syllabus again? Chew less. Cut one thing before it chokes you." }
+    ],
+    "inboxGrowing": [
+      { "id": "crocodile-graduation.inboxGrowing.any", "mood": "annoyed", "text": "Inbox at {count}. My red pen is sharper than my teeth. Mark five." },
+      { "id": "crocodile-graduation.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. A graduate can sort that. Begin with the easy ones." }
+    ],
+    "projectStarving": [
+      { "id": "crocodile-graduation.projectStarving.any", "mood": "worried", "text": "Attendance for “{project}” is terrible. Sit in on one small task of it." },
+      { "id": "crocodile-graduation.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is failing from neglect. Fifteen minutes of revision today." }
+    ],
+    "taskCompleted": [
+      { "id": "crocodile-graduation.taskCompleted.any", "mood": "smug", "text": "Passed. Next." },
+      { "id": "crocodile-graduation.taskCompleted.any-second", "mood": "pleased", "text": "Done, and done properly. A tick in the margin." },
+      { "id": "crocodile-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s honours territory. My tassel is swinging." },
+      { "id": "crocodile-graduation.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go bask in your gown. I’ll mind the mortarboard. No chewing. Promise." }
+    ],
+    "freeGap": [
+      { "id": "crocodile-graduation.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. Revise “{task}” in them. I mean do it." },
+      { "id": "crocodile-graduation.freeGap.any-second", "mood": "pleased", "text": "A free period. “{task}” fits right in." },
+      { "id": "crocodile-graduation.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short break between lectures. “{task}” is quick enough." }
+    ],
+    "idle": [
+      { "id": "crocodile-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of quiet. Post-ceremony nap? Fine. Then one small task." },
+      { "id": "crocodile-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without progress. Is this a gap year? Open Now." },
+      { "id": "crocodile-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. That’s three extensions. Bite or Drop." },
+      { "id": "crocodile-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting deferred. Draft just its first paragraph." }
+    ],
+    "endOfDay": [
+      { "id": "crocodile-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. Library’s closing. Out you go." },
+      { "id": "crocodile-graduation.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Pens down. Go celebrate." },
+      { "id": "crocodile-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing handed in today. Graduates rest too. Choose tomorrow’s first and log off." },
+      { "id": "crocodile-graduation.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A distinction-worthy day. Rest now." }
+    ],
+    "statsMilestone": [
+      { "id": "crocodile-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks completed in total. That’s a thesis worth of work." },
+      { "id": "crocodile-graduation.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones. Credits earned. Many of them." },
+      { "id": "crocodile-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Your jaw’s locked on like an exam deadline." },
+      { "id": "crocodile-graduation.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. You’d graduate with honours in consistency." },
+      { "id": "crocodile-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. The examiner croc is grinning. Don’t get used to it." },
+      { "id": "crocodile-graduation.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet, {count}. I’ll mark it in red. Approvingly." },
+      { "id": "crocodile-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Top of the class. Go rest." },
+      { "id": "crocodile-graduation.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in a day. Top marks. I’d clap, but my arms are short." }
+    ],
+    "achievementUnlocked": [
+      { "id": "crocodile-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Framed and hung. My grin is wider than the diploma." },
+      { "id": "crocodile-graduation.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” passed my inspection. Teeth and all. Next module." }
+    ],
+    "ritualFinished": [
+      { "id": "crocodile-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Graded by a crocodile, so that’s a pass with teeth marks." },
+      { "id": "crocodile-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Clean work. First task, please." },
+      { "id": "crocodile-graduation.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped class? Fine. At least read today’s notes in Today." },
+      { "id": "crocodile-graduation.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual. Skim what’s due so nothing turns into a surprise exam." }
+    ],
+    "goalClosed": [
+      { "id": "crocodile-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Graduated. Toss the cap. I’m grinning." },
+      { "id": "crocodile-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You completed “{goal}”. Full marks." },
+      { "id": "crocodile-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” spat out mid-term. Switching courses beats choking. Good." },
+      { "id": "crocodile-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” withdrawn. No penalty. More time for the rest." }
+    ],
+    "goalCheckedIn": [
+      { "id": "crocodile-graduation.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on course. Steady crawl to the podium. Keep chewing." },
+      { "id": "crocodile-graduation.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is progressing nicely. Keep up the coursework." },
+      { "id": "crocodile-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is lagging the class. Book one study bite this week." },
+      { "id": "crocodile-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. Do one step today. No extensions." },
+      { "id": "crocodile-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Book office hours with someone who knows." },
+      { "id": "crocodile-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Break it into chapters. Start with one." }
+    ],
+    "inboxCleared": [
+      { "id": "crocodile-graduation.inboxCleared.any", "mood": "proud", "text": "{count} papers marked. Inbox empty. Professor croc approves." },
+      { "id": "crocodile-graduation.inboxCleared.any-second", "mood": "pleased", "text": "Inbox cleared. Desk tidy. Ready for the next term." }
+    ],
+    "projectSwapped": [
+      { "id": "crocodile-graduation.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new major. Take its intro task first." },
+      { "id": "crocodile-graduation.projectSwapped.any-second", "mood": "smug", "text": "You enrolled in “{project}”. Show up for its first task today." }
+    ],
+    "taskDropped": [
+      { "id": "crocodile-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Dropping a module is allowed." },
+      { "id": "crocodile-graduation.taskDropped.any-second", "mood": "smug", "text": "Bye, “{task}”. Failed to impress. Good riddance." }
+    ],
+    "welcomeBack": [
+      { "id": "crocodile-graduation.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Welcome back to class. Look at Now." },
+      { "id": "crocodile-graduation.welcomeBack.any-second", "mood": "worried", "text": "{days} days absent. Catch up gently. Start with Missed." }
+    ],
+    "weekRecap": [
+      { "id": "crocodile-graduation.weekRecap.any", "mood": "smug", "text": "New term, new week. Which of last week’s notes still matter?" },
+      { "id": "crocodile-graduation.weekRecap.any-second", "mood": "proud", "text": "Report card: {done} handed in last week. Next term starts now. Pick the first task." },
+      { "id": "crocodile-graduation.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week was a reading week. Nothing handed in. Start with something small." }
+    ],
+    "streaksSafe": [
+      { "id": "crocodile-graduation.streaksSafe.any", "mood": "pleased", "text": "Finish today’s assignment first. Your days off pause the daily streaks. Go celebrate." },
+      { "id": "crocodile-graduation.streaksSafe.any-second", "mood": "smug", "text": "Study leave for your daily streaks: they pause through your time off. Today’s assignment still gets handed in." }
+    ]
+  }
+}

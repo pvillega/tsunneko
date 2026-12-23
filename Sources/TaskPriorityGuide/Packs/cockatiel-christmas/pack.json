@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-christmas",
+  "name": "Pico · Christmas",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a Santa hat who critiques your timing like a carol conductor, then jingles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "You came in a verse late. “{task}” was due {when}. Pick up the tune with the easy part." },
+      { "id": "cockatiel-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is still under the tree, unwrapped since {when}. Open one small corner." },
+      { "id": "cockatiel-christmas.overdue.missed", "mood": "smug", "when": ["missed"], "text": "My carol sheet has a gap on {day}: “{appointment}”. Were you there? Sing Done or Drop in Missed." },
+      { "id": "cockatiel-christmas.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Missed is asking about {day}. Did “{appointment}” happen? Tap Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Sleigh bells are ringing. That means go." },
+      { "id": "cockatiel-christmas.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Put down the wrapping paper. Step away from the tape." },
+      { "id": "cockatiel-christmas.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Allow {travel} min to get there, and “{event}” starts in {minutes}. Coat, scarf, out." },
+      { "id": "cockatiel-christmas.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "And a one, two, three... “{task}”! I’ll take the descant." },
+      { "id": "cockatiel-christmas.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "That jingle was your cue for “{task}”. I don’t jingle twice." },
+      { "id": "cockatiel-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” got lost in the Christmas post. Send one cheerful reminder." },
+      { "id": "cockatiel-christmas.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Silent night on “{waiting}”? A short card with your question should do it." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-christmas.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Write today’s list. Check it once. That’s enough." },
+      { "id": "cockatiel-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Tuck tomorrow’s first task in your stocking and switch off." },
+      { "id": "cockatiel-christmas.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. I’m checking the carol list twice. Which verses make next week’s concert?" },
+      { "id": "cockatiel-christmas.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Twelve months of verses. Hum me the chorus you want to keep singing." },
+      { "id": "cockatiel-christmas.ritualDue.any", "mood": "smug", "text": "Your ritual is waiting by the fireplace. Open it before the cocoa cools." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, sleigh rated for {limit}. Leave one at the North Pole." },
+      { "id": "cockatiel-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals with room for {limit}. Too many baubles bend the branch. Take one off." },
+      { "id": "cockatiel-christmas.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned, {limit} fit. You’re not Santa, darling. Trim the list." },
+      { "id": "cockatiel-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Carol practice every evening and meetings all day? The week’s out of breath. Move one thing." },
+      { "id": "cockatiel-christmas.overLimit.any", "mood": "annoyed", "text": "Too many presents to wrap tonight. Put one back on the shelf." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} letters piled in the Inbox. Even Santa reads them one at a time." },
+      { "id": "cockatiel-christmas.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is overflowing like a stocking. Pull out the top one." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-christmas.projectStarving.any", "mood": "worried", "text": "Not even a card for “{project}”? Shocking manners. Send it one small task today." },
+      { "id": "cockatiel-christmas.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is still in its box in the attic. Bring it down. One step." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-christmas.taskCompleted.any", "mood": "pleased", "text": "Done! I sang a little “fa la la” for that. Don’t tell anyone." },
+      { "id": "cockatiel-christmas.taskCompleted.any-second", "mood": "smug", "text": "Finished. Ticked off the list. Twice, for luck. Now the next." },
+      { "id": "cockatiel-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! A full choir couldn’t sing it better. I’ll try anyway." },
+      { "id": "cockatiel-christmas.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Mince pie time. I’ll guard the tree." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-christmas.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes under the tree. Unwrap “{task}”." },
+      { "id": "cockatiel-christmas.freeGap.any-second", "mood": "pleased", "text": "You have {minutes} free min. “{task}” fits in like the last bauble." }
+    ],
+    "idle": [
+      { "id": "cockatiel-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours dozing by the fire. Cosy. Now one small task." },
+      { "id": "cockatiel-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Not a jingle for {hours} hours. Busy with family? Pick something tiny when you’re back." },
+      { "id": "cockatiel-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three Snoozes for “{task}”. It’s been on the list longer than the tree. Start or Drop." },
+      { "id": "cockatiel-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps going back under the tree. Unwrap one corner today." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Lights twinkling, laptop off. Go enjoy the evening." },
+      { "id": "cockatiel-christmas.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. Even the elves clock off. Leave tomorrow a note." },
+      { "id": "cockatiel-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "The list didn’t shrink today, and the season’s hectic. Leave one star on tomorrow’s first task." },
+      { "id": "cockatiel-christmas.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! A proper Christmas miracle. Go put your feet up." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "I’ve tied a bow on every one of your {count} Dones. I am out of ribbon. Keep going anyway." },
+      { "id": "cockatiel-christmas.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished overall. I’ve added a verse for each. It’s a long carol now." },
+      { "id": "cockatiel-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Steady as sleigh bells. I like it." },
+      { "id": "cockatiel-christmas.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. Firmly on the nice list. For now." },
+      { "id": "cockatiel-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever, {count}! I’m conducting the whole choir in your honour." },
+      { "id": "cockatiel-christmas.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Your record week: {count}. Did the elves help? No? Then I’m impressed." },
+      { "id": "cockatiel-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Record day: {count}! Ring every bell in the house." },
+      { "id": "cockatiel-christmas.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} in a single day. Best yet. Now go grab a cookie and stop." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’d wrap it for you, but I’d eat the ribbon." },
+      { "id": "cockatiel-christmas.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. An early present. You earned it. Mostly." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neatly wrapped with a bow on top." },
+      { "id": "cockatiel-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! Right on the beat. The choir sounds better already." },
+      { "id": "cockatiel-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Too much tinsel, I suppose. Write one line for tomorrow." },
+      { "id": "cockatiel-christmas.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Busy season. Choose one gentle task to keep going with." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! The star on top of the tree. I’m singing the big chorus." },
+      { "id": "cockatiel-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. That’s a present to yourself. Enjoy it." },
+      { "id": "cockatiel-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Off the wishlist: “{goal}”. Wanting less this year is a gift in itself." },
+      { "id": "cockatiel-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You crossed “{goal}” off the wishlist. Less to wrap. Smart." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Like a well-rehearsed carol. Carry on." },
+      { "id": "cockatiel-christmas.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on schedule. No need to add more tinsel." },
+      { "id": "cockatiel-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind like late Christmas post. Book one short session." },
+      { "id": "cockatiel-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling. Unwrap one small next step this week." },
+      { "id": "cockatiel-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is tangled like fairy lights. Find one end: the next tiny action." },
+      { "id": "cockatiel-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved since the tree went up. One task, please." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-christmas.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} letters answered. Santa’s jealous." },
+      { "id": "cockatiel-christmas.inboxCleared.any-second", "mood": "pleased", "text": "All quiet in the Inbox. A silent night. Except for me." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-christmas.projectSwapped.any", "mood": "pleased", "text": "“{project}” is unwrapped and ready. What’s its first task?" },
+      { "id": "cockatiel-christmas.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the top of the tree. Make it shine with a first step." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-christmas.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Regift the guilt. You’re lighter now." },
+      { "id": "cockatiel-christmas.taskDropped.any-second", "mood": "smug", "text": "{days} days on the list, and “{task}” is finally gone. Best present yet." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-christmas.welcomeBack.any", "mood": "pleased", "text": "Oh, it’s you. {days} days and not one postcard. Pudding later. Open Now first." },
+      { "id": "cockatiel-christmas.welcomeBack.any-second", "mood": "worried", "text": "Home after {days} days? Ease back in. Have a look at Today first." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-christmas.weekRecap.any", "mood": "smug", "text": "Seven days, tied with string and put away. Which gift from them is worth keeping?" },
+      { "id": "cockatiel-christmas.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A sack full of Dones. Which one sparkles most?" },
+      { "id": "cockatiel-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week went by without a single Done. December does that. Sing one small task into Today." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-christmas.streaksSafe.any", "mood": "pleased", "text": "Tie the bow on today first. Your daily streaks won’t budge during your days off." },
+      { "id": "cockatiel-christmas.streaksSafe.any-second", "mood": "sleepy", "text": "Finish today, then enjoy the time off. Your daily streaks rest by the fire till you’re back." }
+    ]
+  }
+}

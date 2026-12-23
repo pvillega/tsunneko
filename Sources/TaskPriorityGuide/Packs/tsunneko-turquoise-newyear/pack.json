@@ -1,0 +1,162 @@
+{
+  "id": "tsunneko-turquoise-newyear",
+  "name": "Nagi · New Year",
+  "theme": "seasonal",
+  "tone": "Nagi rings in the year the way skippers do, sixteen bells at midnight and a fresh logbook, then goes straight back to sharp orders about which resolutions are actually seaworthy.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-turquoise-newyear.overdue.deadline-oldlog", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}, and it’s still in last year’s log. Five minutes on it and we start clean." },
+      { "id": "tsunneko-turquoise-newyear.overdue.deadline-confetti", "mood": "smug", "when": ["deadline"], "text": "Still sweeping confetti? “{task}” is under there, overdue since {when}. Five minutes, broom down." },
+      { "id": "tsunneko-turquoise-newyear.overdue.deadline-countdown", "mood": "worried", "when": ["deadline"], "text": "The countdown for “{task}” ran out at {when}. Open it. Ten, nine, start." },
+      { "id": "tsunneko-turquoise-newyear.overdue.missed-midnight", "mood": "worried", "when": ["missed"], "text": "The bells drowned out “{appointment}” on {day}. Did you make it? Missed is keeping the log open for your answer." },
+      { "id": "tsunneko-turquoise-newyear.overdue.missed-calendar", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}”, {day}. Don’t carry it into the new log unsigned. Missed, now." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-turquoise-newyear.headsUp.commitment-hat", "mood": "annoyed", "when": ["commitment"], "text": "Pocket the noisemaker. {minutes} min until “{event}”, and you still have unsaved work." },
+      { "id": "tsunneko-turquoise-newyear.headsUp.commitment-countdown", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Count yourself down and wrap up." },
+      { "id": "tsunneko-turquoise-newyear.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min, with {travel} on the road. Streets are full of revellers. Go." },
+      { "id": "tsunneko-turquoise-newyear.headsUp.cue-bells", "mood": "smug", "when": ["cue"], "text": "Eight bells, or close enough. “{task}”, as you ordered." },
+      { "id": "tsunneko-turquoise-newyear.headsUp.cue-firstorder", "mood": "pleased", "when": ["cue"], "text": "“{task}”. Your reminder, right when you asked. New year, same punctuality." },
+      { "id": "tsunneko-turquoise-newyear.headsUp.followup-greeting", "mood": "worried", "when": ["followUp"], "text": "Still nothing on “{waiting}”. Tuck a short nudge in with your new-year greetings." },
+      { "id": "tsunneko-turquoise-newyear.headsUp.followup-adrift", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” didn’t make it into the new year. Send one line to find out where it is." },
+      { "id": "tsunneko-turquoise-newyear.headsUp.followup-person", "mood": "annoyed", "when": ["followUp"], "text": "{person} is probably still recovering. Ask about “{waiting}” anyway." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-turquoise-newyear.ritualDue.daily-fresh", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. New logbook, blank page. Write today’s first heading." },
+      { "id": "tsunneko-turquoise-newyear.ritualDue.daily-resolution", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Not a resolution, just a plan. Pick today’s few." },
+      { "id": "tsunneko-turquoise-newyear.ritualDue.shutdown-bells", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. No staying up till midnight tonight. Note tomorrow’s start and go." },
+      { "id": "tsunneko-turquoise-newyear.ritualDue.shutdown-streamers", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. The streamers can stay on the floor; only tomorrow’s first task needs writing down." },
+      { "id": "tsunneko-turquoise-newyear.ritualDue.weekly-ledger", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check which projects followed you into the new year and which should’ve stayed behind." },
+      { "id": "tsunneko-turquoise-newyear.ritualDue.weekly-fresh", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. The new year doesn’t tidy itself. Every project, quick look." },
+      { "id": "tsunneko-turquoise-newyear.ritualDue.weekly-done", "mood": "proud", "when": ["weeklyReview"], "text": "Weekly Review. The year’s first tally reads {done}. Turn the page and pencil in where next week sails." },
+      { "id": "tsunneko-turquoise-newyear.ritualDue.annual-midnight", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. The old year’s log is closing. Read it before you write over it." },
+      { "id": "tsunneko-turquoise-newyear.ritualDue.annual-chart", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Perfect timing. Look back, then chart the year ahead." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-turquoise-newyear.overLimit.projects-resolutions", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, the hold takes {limit}. Fewer resolutions, more ports reached." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.projects-fireworks", "mood": "smug", "when": ["projects"], "text": "{projects} {kind} projects going off at once like fireworks. {limit}, please." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.goals-resolutions", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals, scribbled at midnight no doubt. Sober navigators steer by {limit}." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.goals-horizon", "mood": "worried", "when": ["goals"], "text": "{goals} horizons and you can steer for {limit}. Pick before the wind does." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.goals-area", "mood": "smug", "when": ["goals"], "text": "{goals} goals in {area}. New-year enthusiasm. Trim it to {limit}." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.plan-champagne", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today, limit {limit}. Bubbly, but overfilled." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.plan-firstday", "mood": "worried", "when": ["plan"], "text": "{tasks} planned against a limit of {limit}. The year is long. Pace it." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "The week is at {percent}. The year has fifty-odd more. Ease off." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.hours-sprint", "mood": "worried", "when": ["hours"], "text": "Fresh calendar, already overstuffed. Nobody runs the whole year in week one. Shelve a task." },
+      { "id": "tsunneko-turquoise-newyear.overLimit.hours-heavy", "mood": "annoyed", "when": ["hours"], "text": "Too many hours this week. New year, same boat, same weight limit." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-turquoise-newyear.inboxGrowing.inbox-cards", "mood": "annoyed", "text": "{count} things blew into the inbox over the holidays with the confetti. Pick one out and decide." },
+      { "id": "tsunneko-turquoise-newyear.inboxGrowing.inbox-carryover", "mood": "smug", "text": "Inbox at {count}. Don’t start the year with a full hold. Clarify one." },
+      { "id": "tsunneko-turquoise-newyear.inboxGrowing.inbox-old", "mood": "worried", "text": "Something’s been in the inbox {days} days. It might be last year’s. Check it." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-turquoise-newyear.projectStarving.starving-forgot", "mood": "worried", "text": "Everyone toasted the new year except “{project}”, still standing on the pier. Row back with one task." },
+      { "id": "tsunneko-turquoise-newyear.projectStarving.starving-behind", "mood": "annoyed", "text": "“{project}” is still waiting on last year’s dock. Go back for it." },
+      { "id": "tsunneko-turquoise-newyear.projectStarving.starving-other", "mood": "worried", "text": "“{other}” has had every dance, leaving “{project}” {share}. Swap partners for one task." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-pop", "mood": "pleased", "text": "Done. Pop goes the cork. Small cheer allowed." },
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-ink", "mood": "smug", "text": "Ticked off. First ink in a clean log looks good, doesn’t it." },
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-first", "mood": "proud", "when": ["firstOfDay"], "text": "First one today. A good opening line for the year’s log." },
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-milestone", "mood": "proud", "when": ["milestone"], "text": "{done} ticked off today. Write that number on the first clean page and underline it twice." },
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-milestone-bells", "mood": "pleased", "when": ["milestone"], "text": "{done} done. Ring a bell for each. Quietly." },
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-clear", "mood": "smug", "when": ["clear"], "text": "Now is empty. Clean slate, for real this time. Rest." },
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-clear-calm", "mood": "pleased", "when": ["clear"], "text": "The last firework’s gone out and Now is empty. Enjoy the quiet." },
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-weekday", "mood": "smug", "text": "Hanging around since {weekday}. Glad you didn’t drag it into next year too." },
+      { "id": "tsunneko-turquoise-newyear.taskCompleted.done-minutes", "mood": "proud", "text": "{minutes} minutes, inside the estimate. Resolution: keep doing that." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-turquoise-newyear.freeGap.gap-window", "mood": "smug", "text": "The year’s first open water, {minutes} min wide. Point the bow at “{task}”." },
+      { "id": "tsunneko-turquoise-newyear.freeGap.gap-toast", "mood": "pleased", "text": "{minutes} min free. Raise a mug and start on “{task}”." },
+      { "id": "tsunneko-turquoise-newyear.freeGap.gap-short", "mood": "worried", "when": ["short"], "text": "Short gap. Begin “{task}” and leave yourself a note when time’s up." },
+      { "id": "tsunneko-turquoise-newyear.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "A long open stretch. Fresh year, fresh focus. “{task}”, with a break halfway." },
+      { "id": "tsunneko-turquoise-newyear.freeGap.gap-event", "mood": "smug", "text": "Party at “{event}” later. First, {minutes} min of sober sailing toward “{task}”." }
+    ],
+    "idle": [
+      { "id": "tsunneko-turquoise-newyear.idle.idle-afterparty", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a tick. Maybe you’re doing real work elsewhere, or still recovering. One small step." },
+      { "id": "tsunneko-turquoise-newyear.idle.idle-quiet", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. If you’re busy off the app, fine. If you’re stuck, pick the tiniest thing." },
+      { "id": "tsunneko-turquoise-newyear.idle.idle-task", "mood": "annoyed", "when": ["idle"], "text": "“{task}” has been sitting in your party hat for {hours} hours. Take it out and do one bit." },
+      { "id": "tsunneko-turquoise-newyear.idle.snoozed-resolution", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again, like last year’s resolution. Real time or Drop it." },
+      { "id": "tsunneko-turquoise-newyear.idle.snoozed-later", "mood": "smug", "when": ["snoozed"], "text": "You keep pushing “{task}” into next week, next month, next year. Shrink it and start." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-turquoise-newyear.endOfDay.end-bells", "mood": "sleepy", "text": "{time}. Sound the bells for end of watch. Go." },
+      { "id": "tsunneko-turquoise-newyear.endOfDay.end-tally", "mood": "pleased", "text": "{done} done today. A neat line in the new log." },
+      { "id": "tsunneko-turquoise-newyear.endOfDay.end-nothing-blank", "mood": "worried", "when": ["nothingDone"], "text": "Clean page tonight. The year’s long and nobody grades the first chapter. Sleep it off." },
+      { "id": "tsunneko-turquoise-newyear.endOfDay.end-nothing-slow", "mood": "sleepy", "when": ["nothingDone"], "text": "Nothing marked done. The year’s just starting. Sleep, then we sail." },
+      { "id": "tsunneko-turquoise-newyear.endOfDay.end-good-fireworks", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Fireworks of a day. Now put the matches away." },
+      { "id": "tsunneko-turquoise-newyear.endOfDay.end-good-log", "mood": "proud", "when": ["goodDay"], "text": "First page of the year and it reads {done}. I’ve underlined the date. Now clock off." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-turquoise-newyear.statsMilestone.total-years", "mood": "proud", "when": ["total"], "text": "{count} tasks done all time. That’s a lot of ink in the log." },
+      { "id": "tsunneko-turquoise-newyear.statsMilestone.total-carry", "mood": "pleased", "when": ["total"], "text": "{count} done in total. Bring that into the new year proudly." },
+      { "id": "tsunneko-turquoise-newyear.statsMilestone.streak-steady", "mood": "pleased", "when": ["streak"], "text": "I’ve logged {days} straight workdays. Most crews fall apart by the second week of January." },
+      { "id": "tsunneko-turquoise-newyear.statsMilestone.streak-bells", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. I’d ring sixteen bells, but I’m saving them." },
+      { "id": "tsunneko-turquoise-newyear.statsMilestone.week-record-launch", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best week ever. Don’t burn the whole year’s fuel now." },
+      { "id": "tsunneko-turquoise-newyear.statsMilestone.week-record-fresh", "mood": "proud", "when": ["weekRecord"], "text": "{count} done this week. Fresh record for a fresh year." },
+      { "id": "tsunneko-turquoise-newyear.statsMilestone.day-record-midnight", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Best day ever. And you didn’t even stay up till midnight." },
+      { "id": "tsunneko-turquoise-newyear.statsMilestone.day-record-cork", "mood": "pleased", "when": ["dayRecord"], "text": "Champagne, if we had any: {count} today, the best day in the log. Then home." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-turquoise-newyear.achievementUnlocked.ach-firework", "mood": "proud", "text": "“{achievement}”. A firework of your own. Light it." },
+      { "id": "tsunneko-turquoise-newyear.achievementUnlocked.ach-logbook", "mood": "pleased", "text": "“{achievement}” unlocked. First trophy in the new logbook. Fine." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.daily-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Course set. New year, steady hand. The wheel is yours." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.daily-skipped", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "No plan today? Name one thing that’d make today count. Start there." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. No countdown tonight. Just sleep." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Shutdown skipped on the year’s first pages. Leave one honest line for tomorrow morning." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.weekly-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. The year’s first pages look neat." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.weekly-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review. Glance at next week’s calendar for surprises and we’ll call it even." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.annual-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Annual Review done. Old log closed, new log open. Perfect timing, skipper." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.annual-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Annual Review skipped. Write one sentence about where this year should go." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.finished-ink", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat entry in the new log. Carry on." },
+      { "id": "tsunneko-turquoise-newyear.ritualFinished.skipped-minimum", "mood": "smug", "when": ["skipped"], "text": "Skipped, on the year’s first pages? I’ll allow it. Pencil in your position before we drift." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-turquoise-newyear.goalClosed.achieved-toast", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached. Raise a glass. Mine’s tea, but still." },
+      { "id": "tsunneko-turquoise-newyear.goalClosed.achieved-landfall", "mood": "proud", "when": ["achieved"], "text": "Land ho: “{goal}”. You brought it home. I’m writing it in gold." },
+      { "id": "tsunneko-turquoise-newyear.goalClosed.dropped-oldyear", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” stays in the old year. Good. Less to carry." },
+      { "id": "tsunneko-turquoise-newyear.goalClosed.dropped-resolution", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. The bravest resolution is letting one go." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-turquoise-newyear.goalCheckedIn.ontrack-course", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on course. Good start to the year." },
+      { "id": "tsunneko-turquoise-newyear.goalCheckedIn.ontrack-hold", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” holding steady. Don’t reinvent it in January." },
+      { "id": "tsunneko-turquoise-newyear.goalCheckedIn.slow-january", "mood": "worried", "when": ["slow"], "text": "“{goal}” moving slowly. One small step today. Years are long." },
+      { "id": "tsunneko-turquoise-newyear.goalCheckedIn.slow-tack", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”. Tack a little closer: one task this week." },
+      { "id": "tsunneko-turquoise-newyear.goalCheckedIn.stuck-anchor", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck. New year, new tactic. Ask for help or change the plan." },
+      { "id": "tsunneko-turquoise-newyear.goalCheckedIn.stuck-rocks", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has run aground in January. Pushing harder won’t lift it; a different plan might." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-turquoise-newyear.inboxCleared.cleared-clean", "mood": "proud", "text": "Inbox from {count} to zero. Clean slate, literally." },
+      { "id": "tsunneko-turquoise-newyear.inboxCleared.cleared-swept", "mood": "pleased", "text": "{count} items gone. Confetti swept. Good." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-turquoise-newyear.projectSwapped.swap-heading", "mood": "pleased", "text": "First turn of the year: “{project}”. I’ll write it in the log in ink." },
+      { "id": "tsunneko-turquoise-newyear.projectSwapped.swap-bow", "mood": "smug", "text": "Bow pointed at “{project}”. Took a whole year to get here." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-turquoise-newyear.taskDropped.dropped-oldyear", "mood": "pleased", "text": "“{task}” stays behind after {days} days. Good. Start lighter." },
+      { "id": "tsunneko-turquoise-newyear.taskDropped.dropped-resolution", "mood": "smug", "text": "{days} days of guilt over “{task}”, gone. Best resolution yet." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-turquoise-newyear.welcomeBack.welcome-newyear", "mood": "pleased", "text": "{days} days away. Happy new year, deckhand. Check today’s calendar first." },
+      { "id": "tsunneko-turquoise-newyear.welcomeBack.welcome-hat", "mood": "smug", "text": "You missed {days} days of my party-hat suffering. Back to work. Take the helm." },
+      { "id": "tsunneko-turquoise-newyear.welcomeBack.welcome-long", "mood": "pleased", "when": ["long"], "text": "Long time away. Slow start is fine. One easy task." },
+      { "id": "tsunneko-turquoise-newyear.welcomeBack.welcome-backlog", "mood": "worried", "when": ["backlog"], "text": "Some deadlines sank while the fireworks were going. Haul the wreckage up from Missed, one crate per trip." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-turquoise-newyear.weekRecap.recap-log", "mood": "smug", "text": "{done} in the year’s first log. Respectable. Leave this week some breathing room." },
+      { "id": "tsunneko-turquoise-newyear.weekRecap.recap-first-page", "mood": "pleased", "text": "{done} on last week’s page. Write this week a bit lighter." },
+      { "id": "tsunneko-turquoise-newyear.weekRecap.recap-quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week. The year’s barely started. One small thing today." },
+      { "id": "tsunneko-turquoise-newyear.weekRecap.recap-quiet-recovery", "mood": "pleased", "when": ["quiet"], "text": "Last week was all recovery. Fine. Today, one easy step." },
+      { "id": "tsunneko-turquoise-newyear.weekRecap.recap-better", "mood": "pleased", "when": ["better"], "text": "{before} the week before, {done} last week. Already improving." },
+      { "id": "tsunneko-turquoise-newyear.weekRecap.recap-record", "mood": "proud", "when": ["record"], "text": "{done} last week. A record. Don’t make it a resolution to beat it." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-turquoise-newyear.streaksSafe.safe-logbook", "mood": "pleased", "text": "Logged and locked: your daily streaks hold still for the days off. Finishing today is still your job." },
+      { "id": "tsunneko-turquoise-newyear.streaksSafe.safe-bells", "mood": "smug", "text": "Time off is coming. Daily streaks pause till you’re back. Today still gets its full watch." }
+    ]
+  }
+}

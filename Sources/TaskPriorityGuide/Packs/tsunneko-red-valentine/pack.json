@@ -1,0 +1,153 @@
+{
+  "id": "tsunneko-red-valentine",
+  "name": "Hinoko · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "Hinoko yells first and blushes second, and with a heart clip on she spends all of Valentine’s Day insisting she doesn’t care about you while slipping you a fix like a folded note.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-red-valentine.overdue.love-letter-late", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}! Even a love letter gets sent on TIME! …Okay. Write the first line of it." },
+      { "id": "tsunneko-red-valentine.overdue.not-for-you", "mood": "worried", "when": ["deadline"], "text": "{when}?! “{task}” is LATE?! …I’m not worried for YOU. I’m worried for the task. Ten minutes." },
+      { "id": "tsunneko-red-valentine.overdue.stood-up", "mood": "smug", "when": ["deadline"], "text": "You stood up “{task}”! It waited since {when}! …Apologise by doing one small bit." },
+      { "id": "tsunneko-red-valentine.overdue.missed-date", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” from {day}, STILL in Missed?! Were you stood up, or did you stand it up?! …Done or Drop." },
+      { "id": "tsunneko-red-valentine.overdue.missed-dont-ask", "mood": "smug", "when": ["missed"], "text": "WHO were you with on {day} instead of “{appointment}”?! …Never mind. It’s in Missed. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-red-valentine.headsUp.hair-check", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min! Fix your FUR! …Er, hair. Save your work first." },
+      { "id": "tsunneko-red-valentine.headsUp.heart-pounding", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to {event}! My heart’s pounding! …For the schedule. Only the schedule. Wrap up." },
+      { "id": "tsunneko-red-valentine.headsUp.travel-flowers", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min with {travel} to get there! No time to buy roses! …Just go." },
+      { "id": "tsunneko-red-valentine.headsUp.cue-not-a-date", "mood": "annoyed", "when": ["cue"], "text": "“{task}”! NOW! It’s not a date, but you set the time! …So show up." },
+      { "id": "tsunneko-red-valentine.headsUp.cue-note", "mood": "pleased", "when": ["cue"], "text": "A little note for you: “{task}”. NOW! …Too loud? It’s a reminder, not a love letter." },
+      { "id": "tsunneko-red-valentine.headsUp.followup-unanswered", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” and still NO reply?! How rude! …Send a polite nudge. No hearts." },
+      { "id": "tsunneko-red-valentine.headsUp.followup-shy", "mood": "worried", "when": ["followUp"], "text": "Still nothing on “{waiting}”?! …Don’t be shy. A short message. Today." },
+      { "id": "tsunneko-red-valentine.headsUp.followup-person", "mood": "smug", "when": ["followUp"], "text": "Message {person} about “{waiting}”! TODAY! …Sign it however you like." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-red-valentine.ritualDue.daily-love-yourself", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Daily planning! Show your day some LOVE! …Gross. Fine. Five minutes." },
+      { "id": "tsunneko-red-valentine.ritualDue.shutdown-someone-waiting", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Someone’s waiting for you! Even if it’s just the sofa! …Note where you stopped." },
+      { "id": "tsunneko-red-valentine.ritualDue.weekly-attention", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Your lists want ATTENTION! …Like me. No, not like me. Inbox first." },
+      { "id": "tsunneko-red-valentine.ritualDue.weekly-done-val", "mood": "proud", "when": ["weeklyReview"], "text": "{done} done this week! I’m not swooning! …Review it. Calmly. Calendar first." },
+      { "id": "tsunneko-red-valentine.ritualDue.annual-relationship", "mood": "worried", "when": ["annualReview"], "text": "Annual Review! A whole year with your goals! …Don’t panic. Start with the ones you love." },
+      { "id": "tsunneko-red-valentine.ritualDue.ritual-heart-clip", "mood": "smug", "text": "RITUAL! …I straightened my heart clip. Not for you. Open it." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-red-valentine.overLimit.projects-too-many-crushes", "mood": "annoyed", "when": ["projects"], "text": "Juggling {projects} {kind} projects?! The limit’s {limit}! That’s a love triangle times two! …Let one go to Someday." },
+      { "id": "tsunneko-red-valentine.overLimit.goals-hearts", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals?! Limit {limit}! That’s too many hearts to carry! …Keep your favourites. Park the rest." },
+      { "id": "tsunneko-red-valentine.overLimit.plan-val", "mood": "worried", "when": ["plan"], "text": "{tasks} tasks?! Your day has a crush on overwork! …Keep {limit}. Let the others down gently." },
+      { "id": "tsunneko-red-valentine.overLimit.hours-val", "mood": "annoyed", "when": ["hours"], "text": "Your week has NO room for anything nice! …Okay. Move one thing out." },
+      { "id": "tsunneko-red-valentine.overLimit.hours-percent-val", "mood": "worried", "when": ["hours"], "text": "{percent}?! You’re overcommitted! …Even romantics trim. One task out." },
+      { "id": "tsunneko-red-valentine.overLimit.overlimit-val", "mood": "annoyed", "text": "ENOUGH! Your list is clingy! …Okay. Let one thing go." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-red-valentine.inboxGrowing.inbox-valentines", "mood": "annoyed", "text": "{count} items in the inbox?! More than I got valentines! …Not that I care. Clarify one." },
+      { "id": "tsunneko-red-valentine.inboxGrowing.inbox-love-notes", "mood": "worried", "text": "The inbox is filling with notes! None of them are love notes! …Open one. Decide." },
+      { "id": "tsunneko-red-valentine.inboxGrowing.inbox-days-val", "mood": "annoyed", "text": "Something’s waited in the inbox {days} days for an answer! …Answer the oldest first." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-red-valentine.projectStarving.starving-neglected", "mood": "annoyed", "text": "{project} feels NEGLECTED! …Give it one task today. Some attention." },
+      { "id": "tsunneko-red-valentine.projectStarving.starving-ghosted", "mood": "worried", "text": "Poor {project} keeps checking its messages and you NEVER text! …Swap to it. One task." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-red-valentine.taskCompleted.done-blush", "mood": "proud", "text": "DONE! YES! …I’m not blushing. I’m always this red." },
+      { "id": "tsunneko-red-valentine.taskCompleted.done-chocolate", "mood": "pleased", "text": "Finished?! GOOD! …Have a chocolate. It’s not a gift. It was spare." },
+      { "id": "tsunneko-red-valentine.taskCompleted.done-arrow", "mood": "smug", "text": "HA! Struck down! …Okay. Calm. Like Cupid, but useful." },
+      { "id": "tsunneko-red-valentine.taskCompleted.milestone-roses", "mood": "proud", "when": ["milestone"], "text": "{done} today! A dozen roses would be jealous! …Shh. Don’t tell them." },
+      { "id": "tsunneko-red-valentine.taskCompleted.milestone-admirer", "mood": "smug", "when": ["milestone"], "text": "{done} done! A secret admirer would be impressed! …Not me. Them." },
+      { "id": "tsunneko-red-valentine.taskCompleted.clear-date-night", "mood": "sleepy", "when": ["clear"], "text": "Now is EMPTY! …Go have a nice evening. With anyone. Or no one. Rest." },
+      { "id": "tsunneko-red-valentine.taskCompleted.clear-heart-full", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now?! My heart is— …never mind. Go rest." },
+      { "id": "tsunneko-red-valentine.taskCompleted.first-val", "mood": "annoyed", "when": ["firstOfDay"], "text": "First tick today! I was starting to think you didn’t care! …Sorry. Good start." },
+      { "id": "tsunneko-red-valentine.taskCompleted.minutes-val", "mood": "proud", "text": "{minutes} minutes! DONE! …Quicker than I write a card. Not that I write cards." },
+      { "id": "tsunneko-red-valentine.taskCompleted.weekday-val", "mood": "annoyed", "text": "Since {weekday}?! That one waited like a lovesick puppy! …Anyway. Done. Good." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-red-valentine.freeGap.gap-val", "mood": "annoyed", "text": "{minutes} free minutes and you’re daydreaming?! …About “{task}”, I hope. It fits." },
+      { "id": "tsunneko-red-valentine.freeGap.gap-val-pleased", "mood": "pleased", "text": "“{task}” fits in {minutes} min! …Give it a little attention. Start it." },
+      { "id": "tsunneko-red-valentine.freeGap.gap-long-val", "mood": "smug", "when": ["long"], "text": "A LONG gap! Spend it with “{task}”! …Phone face down. Even if they text." },
+      { "id": "tsunneko-red-valentine.freeGap.gap-short-val", "mood": "annoyed", "when": ["short"], "text": "{minutes} min! A quick moment with “{task}”! …Just the first step." }
+    ],
+    "idle": [
+      { "id": "tsunneko-red-valentine.idle.idle-val", "mood": "worried", "when": ["idle"], "text": "{hours} hours, no ticks?! …Maybe you’re busy. Or in love. Either way, drink some water." },
+      { "id": "tsunneko-red-valentine.idle.idle-val-sleepy", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours! Are you writing a sonnet?! …Fine. When you surface, one small task." },
+      { "id": "tsunneko-red-valentine.idle.snoozed-val", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed AGAIN?! You’re breaking its heart! …What’s the first small step?" },
+      { "id": "tsunneko-red-valentine.idle.snoozed-val-breakup", "mood": "worried", "when": ["snoozed"], "text": "You keep snoozing “{task}”! …Maybe it’s time to break up. Drop it, or shrink it." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-red-valentine.endOfDay.eod-val", "mood": "sleepy", "text": "{time}! WORK’S OVER! …Go see someone you like. Or a cat. Same thing." },
+      { "id": "tsunneko-red-valentine.endOfDay.eod-val-done", "mood": "pleased", "text": "{done} things got your full attention today, and now it’s {time}! …Give the rest of it to someone nice." },
+      { "id": "tsunneko-red-valentine.endOfDay.eod-val-nothing", "mood": "worried", "when": ["nothingDone"], "text": "No ticks?! …Wait. Some days are for caring, not ticking. Rest." },
+      { "id": "tsunneko-red-valentine.endOfDay.eod-val-zero", "mood": "sleepy", "when": ["nothingDone"], "text": "ZERO?! …It’s fine. I still— never mind. Go rest." },
+      { "id": "tsunneko-red-valentine.endOfDay.eod-val-good", "mood": "proud", "when": ["goodDay"], "text": "{done} done! I’m SWOONING! …Ahem. Over the numbers. Rest now." },
+      { "id": "tsunneko-red-valentine.endOfDay.eod-val-great", "mood": "pleased", "when": ["goodDay"], "text": "{done} today?! What a SWEETHEART of a day! …Okay, I’ll stop. Go relax." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-red-valentine.statsMilestone.total-val", "mood": "proud", "when": ["total"], "text": "{count} tasks EVER?! …I could write you a card. I won’t. Proud of you, though." },
+      { "id": "tsunneko-red-valentine.statsMilestone.total-val-hearts", "mood": "proud", "when": ["total"], "text": "{count} ALL TIME! Hearts EVERYWHERE! …Ugh, I said that out loud." },
+      { "id": "tsunneko-red-valentine.statsMilestone.streak-val", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row! Devoted! …Small tasks keep the spark going." },
+      { "id": "tsunneko-red-valentine.statsMilestone.streak-val-care", "mood": "pleased", "when": ["streak"], "text": "{days} straight! YES! …Taking care of yourself too? You’d better be." },
+      { "id": "tsunneko-red-valentine.statsMilestone.week-val", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! RECORD! …I might like you a little. A LITTLE." },
+      { "id": "tsunneko-red-valentine.statsMilestone.week-val-smug", "mood": "smug", "when": ["weekRecord"], "text": "{count}! Your BEST week! …Don’t let it go to your head." },
+      { "id": "tsunneko-red-valentine.statsMilestone.day-val", "mood": "proud", "when": ["dayRecord"], "text": "A one-day record of {count}! I’m swooning! …Ahem. Stop there. Go do something sweet." },
+      { "id": "tsunneko-red-valentine.statsMilestone.day-val-worried", "mood": "worried", "when": ["dayRecord"], "text": "{count} today! My heart can’t TAKE it! …Neither can yours. Close up shop." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-red-valentine.achievementUnlocked.ach-val", "mood": "proud", "text": "“{achievement}”! YES! …It’s not like I’m proud. I’m extremely proud. Whatever." },
+      { "id": "tsunneko-red-valentine.achievementUnlocked.ach-val-smug", "mood": "smug", "text": "“{achievement}”?! …Hmph. I had a feeling about you." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-red-valentine.ritualFinished.daily-val", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned! GOOD! …Your day feels cared for. Ew. Nice." },
+      { "id": "tsunneko-red-valentine.ritualFinished.daily-skip-val", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No plan?! ARGH! …Fine. One thing you’d regret not doing today. Do that." },
+      { "id": "tsunneko-red-valentine.ritualFinished.shutdown-val", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down! Go! …Someone nice is waiting. Even if it’s dinner." },
+      { "id": "tsunneko-red-valentine.ritualFinished.shutdown-skip-val", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "No shutdown?! …Okay. Leave tomorrow-you a note. Be kind in it." },
+      { "id": "tsunneko-red-valentine.ritualFinished.weekly-val", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "You finished the Weekly Review! I could KISS— …the calendar. Good work." },
+      { "id": "tsunneko-red-valentine.ritualFinished.weekly-skip-val", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "You ghosted the Weekly Review?! …Fine. Just read next week’s deadlines. Enough." },
+      { "id": "tsunneko-red-valentine.ritualFinished.annual-val", "mood": "proud", "when": ["annualReview", "finished"], "text": "You reviewed the WHOLE year?! …I think I have a crush on your planning. Ugh." },
+      { "id": "tsunneko-red-valentine.ritualFinished.annual-skip-val", "mood": "worried", "when": ["annualReview", "skipped"], "text": "You stood up the Annual Review?! …Okay. Just name one goal you love. Keep it." },
+      { "id": "tsunneko-red-valentine.ritualFinished.finished-val", "mood": "pleased", "when": ["finished"], "text": "DONE! …My heart rate’s back to normal. Nice work." },
+      { "id": "tsunneko-red-valentine.ritualFinished.skipped-val", "mood": "annoyed", "when": ["skipped"], "text": "SKIPPED?! …Fine. Check Now once, then get on with it." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-red-valentine.goalClosed.achieved-val", "mood": "proud", "when": ["achieved"], "text": "“{goal}” ACHIEVED! …The red cheeks are my fur. ONLY my fur." },
+      { "id": "tsunneko-red-valentine.goalClosed.achieved-val-yes", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”! YES! …I’d hug you, but I’m a tsundere. Here’s a nod." },
+      { "id": "tsunneko-red-valentine.goalClosed.dropped-val", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”?! …Good. Not every match is meant to be." },
+      { "id": "tsunneko-red-valentine.goalClosed.dropped-val-smart", "mood": "smug", "when": ["dropped"], "text": "“{goal}”, let go?! …Smart. You deserve goals that love you back." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-red-valentine.goalCheckedIn.ontrack-val", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track! I’m NOT getting misty! …Keep the same pace, okay?" },
+      { "id": "tsunneko-red-valentine.goalCheckedIn.ontrack-val-smug", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going fine?! …Hmph. You two are cute. Keep it up." },
+      { "id": "tsunneko-red-valentine.goalCheckedIn.slow-val", "mood": "worried", "when": ["slow"], "text": "“{goal}” is SLOW! …Every relationship has slow weeks. One small step." },
+      { "id": "tsunneko-red-valentine.goalCheckedIn.slow-val-dating", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” wants a second date and you keep cancelling! …Book fifteen minutes this week." },
+      { "id": "tsunneko-red-valentine.goalCheckedIn.stuck-val", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” STUCK?! …Okay. Talk to someone about it. That helps." },
+      { "id": "tsunneko-red-valentine.goalCheckedIn.stuck-val-step", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is giving you the cold shoulder?! …Sorry. Try a smaller first move. Write it down." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-red-valentine.inboxCleared.cleared-val", "mood": "proud", "text": "{count} items, ALL GONE! …My heart. I mean, good work." },
+      { "id": "tsunneko-red-valentine.inboxCleared.cleared-val-empty", "mood": "pleased", "text": "The inbox is EMPTY! …That’s the nicest thing anyone’s done for me all day." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-red-valentine.projectSwapped.swap-val", "mood": "pleased", "text": "“{project}” first! FINALLY! …It’s been pining. One task." },
+      { "id": "tsunneko-red-valentine.projectSwapped.swap-val-smug", "mood": "smug", "text": "You chose “{project}”?! …Sorry, I’m just happy for it. Go." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-red-valentine.taskDropped.dropped-val-task", "mood": "smug", "text": "{days} days with “{task}”! BROKEN UP! …Good. It wasn’t right for you." },
+      { "id": "tsunneko-red-valentine.taskDropped.dropped-val-task-good", "mood": "pleased", "text": "“{task}” dropped after {days} days?! …Good. Letting go is self-love. Ugh." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-red-valentine.welcomeBack.back-val", "mood": "annoyed", "text": "{days} days! Not ONE letter! …Hmph. Fine. Welcome back. Open Now with me." },
+      { "id": "tsunneko-red-valentine.welcomeBack.back-val-pleased", "mood": "pleased", "text": "You’re back! …I wasn’t waiting by the window. Start with one thing." },
+      { "id": "tsunneko-red-valentine.welcomeBack.back-val-long", "mood": "worried", "when": ["long"], "text": "{days} days away?! …Welcome back. Inbox first. I’m not hugging you." },
+      { "id": "tsunneko-red-valentine.welcomeBack.back-val-backlog", "mood": "annoyed", "when": ["backlog"], "text": "Overdue things everywhere, like unanswered letters! …Okay. Answer the oldest. One at a time." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-red-valentine.weekRecap.recap-val", "mood": "smug", "text": "{done} last week! …I’m waving a tiny flag. Secretly. Don’t overbook this week." },
+      { "id": "tsunneko-red-valentine.weekRecap.recap-val-what", "mood": "annoyed", "text": "{done} done last week! What broke your heart? …Do less of that." },
+      { "id": "tsunneko-red-valentine.weekRecap.recap-val-quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing last week? I’m not mad. I’m NOT. …Be kind to yourself. One easy thing today." },
+      { "id": "tsunneko-red-valentine.weekRecap.recap-val-fresh", "mood": "pleased", "when": ["quiet"], "text": "Nothing ticked last week? …Fresh start. I still— never mind. Small step." },
+      { "id": "tsunneko-red-valentine.weekRecap.recap-val-better", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}! BETTER! …I’m falling for these numbers." },
+      { "id": "tsunneko-red-valentine.weekRecap.recap-val-record", "mood": "proud", "when": ["record"], "text": "{done}! RECORD WEEK! …Be still, my heart." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-red-valentine.streaksSafe.streak-val", "mood": "annoyed", "text": "Your daily streaks will wait for you through the days off. Loyally! …Ahem. Today’s not off. Tick it first." },
+      { "id": "tsunneko-red-valentine.streaksSafe.streak-val-smug", "mood": "smug", "text": "A daily streak is faithful: it pauses for your time off and waits! …Today still counts. Finish it first." }
+    ]
+  }
+}

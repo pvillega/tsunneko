@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-eid",
+  "name": "Rascal · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A masked raccoon with a gold crescent and star clip who grumbles at the jumble you'd rather not face, then sets aside the one thing worth carrying into the celebration.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-eid.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Eid clothes ironed, “{task}” not touched. It was due {when}. Ten minutes before the visits." },
+      { "id": "raccoon-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped past {when}. Don’t let it shadow the festivities. Do the first piece." },
+      { "id": "raccoon-eid.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Was “{appointment}” on {day} a yes or a no? Missed is holding the question." },
+      { "id": "raccoon-eid.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Behind the sweets tin: “{appointment}”, {day}. One tap in Missed settles it." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Shoes by the door, straighten up, go." },
+      { "id": "raccoon-eid.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Put the ma’amoul down. “{event}” starts in {minutes} min." },
+      { "id": "raccoon-eid.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "With {travel} min on the road and “{event}” in {minutes}, you should already be wearing shoes." },
+      { "id": "raccoon-eid.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Found “{task}” rolled up in a napkin. Small one. Then back to the sweets." },
+      { "id": "raccoon-eid.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”. Tucked under the crescent. Found it. Your turn." },
+      { "id": "raccoon-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t turned up. Send a kind note. Eid greetings make good openers." },
+      { "id": "raccoon-eid.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Any news on “{waiting}”? A short, warm message will do." },
+      { "id": "raccoon-eid.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Eid Mubarak to {person}. Then pop the question: where’s “{waiting}”? Paws behind your back." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. The day’s full of visits. Choose the few tasks that fit between them." },
+      { "id": "raccoon-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. One line for tomorrow, then close up and join everyone." },
+      { "id": "raccoon-eid.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Empty the whole tin. Crumbs count too." },
+      { "id": "raccoon-eid.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Turn out the whole year’s pockets. I’ll help sort treasure from wrappers." },
+      { "id": "raccoon-eid.ritualDue.any", "mood": "smug", "text": "It’s ritual time. Sit. I’ll pour the tea and judge your list." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Your limit is {limit}. Too many guests for one living room. Ask one to wait." },
+      { "id": "raccoon-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, and the limit is {limit}. Choose. The others can visit later." },
+      { "id": "raccoon-eid.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "Today, with all those visits? {tasks} tasks won’t happen. {limit} might." },
+      { "id": "raccoon-eid.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Your week has no room for family. That’s backwards. Free up an afternoon." },
+      { "id": "raccoon-eid.overLimit.any", "mood": "worried", "text": "You’ve said yes to everyone and everything. Gracious. Unworkable. Put one down." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-eid.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox, stacked like greeting cards. Open the top few." },
+      { "id": "raccoon-eid.inboxGrowing.any-second", "mood": "smug", "text": "Your inbox looks like my den before guests arrive. Tidy the oldest heap." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-eid.projectStarving.any", "mood": "worried", "text": "All those visits, and none for “{project}”. Stop by with one small task." },
+      { "id": "raccoon-eid.projectStarving.any-second", "mood": "annoyed", "text": "Everybody got a call except “{project}”. Twenty minutes. Make it." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-eid.taskCompleted.any", "mood": "smug", "text": "Done. Shiny as my crescent clip. I’m keeping the checkmark." },
+      { "id": "raccoon-eid.taskCompleted.any-second", "mood": "pleased", "text": "That’s finished. Back to the sweets. Or Now. Your call." },
+      { "id": "raccoon-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, between all those hugs. Respect. Small respect. Medium." },
+      { "id": "raccoon-eid.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Nothing waiting in Now. Go visit someone. Today will keep." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-eid.freeGap.any", "mood": "smug", "text": "A guest left early. {minutes} min free. “{task}” fits in." },
+      { "id": "raccoon-eid.freeGap.any-second", "mood": "pleased", "text": "The house went quiet for a moment. Grab it: “{task}”." },
+      { "id": "raccoon-eid.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long free afternoon. Give “{task}” a proper sit-down." }
+    ],
+    "idle": [
+      { "id": "raccoon-eid.idle.idle", "mood": "worried", "when": ["idle"], "text": "Haven’t seen you in {hours} hours. Busy with family? Good. When you’re back, one small task." },
+      { "id": "raccoon-eid.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a peep. Too much sheer khurma? Ease in with something tiny." },
+      { "id": "raccoon-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, snoozed three times. Pick it up or set it down. Do it or Drop it." },
+      { "id": "raccoon-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "I’ve seen “{task}” more often than your aunt’s photo albums. Decide today." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. Lid on work. The night’s for family." },
+      { "id": "raccoon-eid.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Done for today. Go eat with people you love." },
+      { "id": "raccoon-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. A day of visits counts for plenty. Pick one easy task for tomorrow." },
+      { "id": "raccoon-eid.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "By {time}, {done} done, and you still made the visits. Show-off. Go rest." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks finished, all-time. A full tin, every one earned." },
+      { "id": "raccoon-eid.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time count: {count}. I’m hiding them in the sweets box. Nobody checks the bottom layer." },
+      { "id": "raccoon-eid.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "Day after day, {days} workdays running. Steady as the moon." },
+      { "id": "raccoon-eid.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days in a row. You’ve outlasted my patience. That’s a compliment." },
+      { "id": "raccoon-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever: {count}. Gold star. Gold crescent, actually." },
+      { "id": "raccoon-eid.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week, a record. I’d give you Eidi, but my pockets are full of bottle caps." },
+      { "id": "raccoon-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Nobody’s done {count} in a day before. Well, you have now. Stop for today." },
+      { "id": "raccoon-eid.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "A record {count} today. Save some energy for tomorrow’s visits." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. It shines like the new moon. Yours to keep." },
+      { "id": "raccoon-eid.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I almost traded it for a box of dates. Almost. Eid Mubarak." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. The list looks as neat as your new clothes." },
+      { "id": "raccoon-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted, folded, put away. Grudgingly impressed." },
+      { "id": "raccoon-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Celebrations come first sometimes. Glance at tomorrow’s deadlines." },
+      { "id": "raccoon-eid.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today? Then leave yourself one clear task for the morning." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Pass the sweets around. You first." },
+      { "id": "raccoon-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. A good thing to share at the table." },
+      { "id": "raccoon-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You left “{goal}” in the bin and walked off to celebrate. Didn’t even look back. Good." },
+      { "id": "raccoon-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Goodbye, “{goal}”. You don’t owe it a visit. Good choice." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-eid.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving well. Keep that pace after the festival." },
+      { "id": "raccoon-eid.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "On track, “{goal}”. You don’t need me. Fine. I’ll be by the sweets." },
+      { "id": "raccoon-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Once the visiting’s done, give it fifteen minutes." },
+      { "id": "raccoon-eid.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Slow progress on “{goal}”. One concrete step today. Small is fine." },
+      { "id": "raccoon-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t moving. Ask someone at the table for an idea. What’s blocking it?" },
+      { "id": "raccoon-eid.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck. Talking about it won’t free it. Write the next step down." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-eid.inboxCleared.any", "mood": "proud", "text": "Inbox empty! Clean as the house on Eid morning." },
+      { "id": "raccoon-eid.inboxCleared.any-second", "mood": "pleased", "text": "You went through all {count}. Nothing left to tidy before the guests." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-eid.projectSwapped.any", "mood": "pleased", "text": "Welcome, “{project}”. Take the best cushion. What’s your first task?" },
+      { "id": "raccoon-eid.projectSwapped.any-second", "mood": "smug", "text": "So it’s “{project}” now. Fine choice. Start it with something small." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-eid.taskDropped.any", "mood": "pleased", "text": "{days} days stashing “{task}”. Tossed. That’s one less thing in your pockets at the table." },
+      { "id": "raccoon-eid.taskDropped.any-second", "mood": "smug", "text": "Carried “{task}” for {days} days, set it down today. About time. Nicely done." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-eid.welcomeBack.any", "mood": "pleased", "text": "Eid Mubarak. {days} days gone, and your stash is untouched. I only looked. Check Now." },
+      { "id": "raccoon-eid.welcomeBack.any-second", "mood": "worried", "text": "You were gone {days} days. A few things waited too long. Clear the late ones." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-eid.weekRecap.any", "mood": "smug", "text": "Last week, sorted into keep and toss. Which pile gets the next task?" },
+      { "id": "raccoon-eid.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Generous with yourself. Keep it up." },
+      { "id": "raccoon-eid.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week brought no Dones. Family weeks are full. Begin again with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-eid.streaksSafe.any", "mood": "pleased", "text": "Your days off are for family. Your daily streaks wait safely until you’re back. Finish today’s work first." },
+      { "id": "raccoon-eid.streaksSafe.any-second", "mood": "smug", "text": "I’ll mind your daily streaks over your time off. Not one goes missing. Today’s task, then celebrate." }
+    ]
+  }
+}

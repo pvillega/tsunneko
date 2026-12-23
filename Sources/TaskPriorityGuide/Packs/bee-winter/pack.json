@@ -1,0 +1,130 @@
+{
+  "id": "bee-winter",
+  "name": "Mitsu · Winter",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a snowflake pompom beanie who won't let you waste a single trip into the cold and keeps a warm jar of honey for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” froze past its deadline at {when}. Thaw it out with one small step." },
+      { "id": "bee-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}”, due {when}. Still out in the snow. Bring it in today." },
+      { "id": "bee-winter.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} is still in Missed. Done or Drop. I’m not going out there to check." },
+      { "id": "bee-winter.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "{day}’s “{appointment}” is snowed in at Missed. Dig it out with one tap." }
+    ],
+    "headsUp": [
+      { "id": "bee-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Boots, coat, beanie. Go." },
+      { "id": "bee-winter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} minutes. Stop warming your hands and get ready." },
+      { "id": "bee-winter.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Icy roads and a {travel} minute drive. “{event}” starts in {minutes}. Coat on." },
+      { "id": "bee-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue, delivered despite the cold. You owe me." },
+      { "id": "bee-winter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. Short flight, then straight back inside." },
+      { "id": "bee-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No answer on “{waiting}”. I’d fly over myself, but bees don’t fly in this cold. You send it." },
+      { "id": "bee-winter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} owes you on “{waiting}”. One warm little reminder." },
+      { "id": "bee-winter.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Nothing yet on “{waiting}”. A quick note now, before it gets buried." }
+    ],
+    "ritualDue": [
+      { "id": "bee-winter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Short days mean short routes. Choose wisely." },
+      { "id": "bee-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Huddle up with the hive. Work can wait till morning." },
+      { "id": "bee-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check the stores. What kept us warm, what didn’t?" },
+      { "id": "bee-winter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. The year is closing. Let’s count every drop." },
+      { "id": "bee-winter.ritualDue.any", "mood": "smug", "text": "Your ritual is due. Do it inside, where it’s warm. Now." }
+    ],
+    "overLimit": [
+      { "id": "bee-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? We can’t heat that many cells. Keep {limit}." },
+      { "id": "bee-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in midwinter is too many. Keep {limit}. The rest wait for spring." },
+      { "id": "bee-winter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} trips today? In this cold? Cut it to {limit}." },
+      { "id": "bee-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no room to warm up. Clear some hours, please." },
+      { "id": "bee-winter.overLimit.any", "mood": "worried", "text": "Too much for one cold bee. Set something aside before you start." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-winter.inboxGrowing.any", "mood": "annoyed", "text": "Snowdrift alert: {count} in the Inbox. Clear a path through the oldest." },
+      { "id": "bee-winter.inboxGrowing.any-second", "mood": "smug", "text": "Inbox count {count}. Clear a path before it gets deeper." }
+    ],
+    "projectStarving": [
+      { "id": "bee-winter.projectStarving.any", "mood": "worried", "text": "“{project}” is on the cold edge of the cluster. Pull it to the middle with one small task." },
+      { "id": "bee-winter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has frost on it. Ten minutes. Today." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-winter.taskCompleted.any", "mood": "pleased", "text": "Done. One less trip in the snow. Good." },
+      { "id": "bee-winter.taskCompleted.any-second", "mood": "smug", "text": "Finished. Efficient. Very nearly bee standard." },
+      { "id": "bee-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today, in the dark months. Warm honey, now." },
+      { "id": "bee-winter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Under the blanket with you. Honey’s warm." }
+    ],
+    "freeGap": [
+      { "id": "bee-winter.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. One trip, back inside." },
+      { "id": "bee-winter.freeGap.any-second", "mood": "pleased", "text": "“{task}” in {minutes} min. Short and cosy. Off you go." },
+      { "id": "bee-winter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Plenty of time for “{task}”. Take a cocoa break halfway." }
+    ],
+    "idle": [
+      { "id": "bee-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours still. Bees shiver to stay warm. Your version: one small task." },
+      { "id": "bee-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Long silence. Too cold to start? Pick the easiest task and warm up." },
+      { "id": "bee-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozed “{task}” a third time. Snow melts. Excuses don’t. Decide today." },
+      { "id": "bee-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Stop burying “{task}” under snooze after snooze. Rework it or let it melt away." }
+    ],
+    "endOfDay": [
+      { "id": "bee-winter.endOfDay.any", "mood": "sleepy", "text": "{time}. Dark outside. Back to the cluster, all of you." },
+      { "id": "bee-winter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Turn off the lamp. Tomorrow’s route can wait." },
+      { "id": "bee-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Winter days are hard. Rest. We have stores." },
+      { "id": "bee-winter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. In winter! The warm jar is yours." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all. Enough honey to last the winter." },
+      { "id": "bee-winter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones, every one counted. Not bad for cold wings." },
+      { "id": "bee-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays running, all winter. The cluster talks about you. Mostly nicely." },
+      { "id": "bee-winter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days running. Snow didn’t stop you. I’m impressed. Quietly." },
+      { "id": "bee-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a record! I’d dance, but it’s freezing." },
+      { "id": "bee-winter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Winter’s supposed to be slow. You didn’t hear." },
+      { "id": "bee-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Personal best: {count} tasks in a day. Feet by the heater. Immediately." },
+      { "id": "bee-winter.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New daily record of {count}. That’s enough flying in the cold. Stop." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A new snowflake on your beanie. Unique, like you. Ugh." },
+      { "id": "bee-winter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” earned. I’m telling the whole cluster." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat, quick, and indoors. Perfect." },
+      { "id": "bee-winter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You finished it. No wasted trips. Have something warm." },
+      { "id": "bee-winter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? Brr. Then I’m choosing your first stop: whatever’s top of Now." },
+      { "id": "bee-winter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. Check Now, so you’re not wandering in the snow." }
+    ],
+    "goalClosed": [
+      { "id": "bee-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Best thing to happen this winter. Warm honey for you." },
+      { "id": "bee-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. Put your feet up by the fire. You earned it." },
+      { "id": "bee-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. The cluster only heats what it needs. Wise bee." },
+      { "id": "bee-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go? Good. Save your warmth for what matters." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-winter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Steady, even in the cold." },
+      { "id": "bee-winter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. All my fussing has paid off again." },
+      { "id": "bee-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "January pace on “{goal}”. Five minutes tomorrow morning, before the cocoa cools." },
+      { "id": "bee-winter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling. Shrink the next step. Then shrink it more." },
+      { "id": "bee-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t thaw. Bees huddle to warm up. Who could you huddle with on it?" },
+      { "id": "bee-winter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Find what’s blocking it and send one message." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-winter.inboxCleared.any", "mood": "proud", "text": "Inbox clear. Not a snowflake left." },
+      { "id": "bee-winter.inboxCleared.any-second", "mood": "proud", "text": "You shovelled {count} items away. Clean path. Nicely done." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-winter.projectSwapped.any", "mood": "pleased", "text": "“{project}” comes in from the cold. What’s the first step?" },
+      { "id": "bee-winter.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is active now. Warm it up with one small task." }
+    ],
+    "taskDropped": [
+      { "id": "bee-winter.taskDropped.any", "mood": "pleased", "text": "“{task}” gone after {days} days. That’s one less cold flight. Good." },
+      { "id": "bee-winter.taskDropped.any-second", "mood": "smug", "text": "No more “{task}”. It was only taking up warm space." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-winter.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Shake off the snow and look at Now." },
+      { "id": "bee-winter.welcomeBack.any-second", "mood": "worried", "text": "{days} days! Your seat by the heater is still warm. Start with one task from Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-winter.weekRecap.any", "mood": "smug", "text": "Shortest days of the year, and I still want a look back. Which trips paid off?" },
+      { "id": "bee-winter.weekRecap.any-second", "mood": "pleased", "text": "Last week: {done} done. Enough to see us to spring. Choose today’s first trip." },
+      { "id": "bee-winter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. Even I slow down when it snows. Start with one easy task." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-winter.streaksSafe.any", "mood": "pleased", "text": "The cluster minds your daily streaks while you’re on days off. You mind today. Finish it." },
+      { "id": "bee-winter.streaksSafe.any-second", "mood": "smug", "text": "Days off freeze your daily streaks in place. Not today, though. Finish up." },
+      { "id": "bee-winter.streaksSafe.any-third", "mood": "sleepy", "text": "Close out today. Then rest. Your time off holds the daily streaks right where they are." }
+    ]
+  }
+}

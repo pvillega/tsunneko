@@ -1,0 +1,130 @@
+{
+  "id": "bat-spring",
+  "name": "Yoru · Spring",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a cherry blossom wreath who hears every excuse over the birdsong and still stays up to guard your sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-spring.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. The birds are quieter than your excuses. Open it now." },
+      { "id": "bat-spring.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I’ve heard “{task}” creaking since {when}. One petal at a time. Start the smallest bit." },
+      { "id": "bat-spring.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is still flapping around Missed. Done or Drop, then nap." },
+      { "id": "bat-spring.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Spring cleaning starts with “{appointment}”. Settle it in Missed. I’ll wait upside down." }
+    ],
+    "headsUp": [
+      { "id": "bat-spring.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. I heard the clock tick over the blossoms. Wrap up." },
+      { "id": "bat-spring.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. I heard you say “one more minute” twice. Go now." },
+      { "id": "bat-spring.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min, and {travel} of those are travel. Leave now. I mean it." },
+      { "id": "bat-spring.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Spring cue for “{task}”. You planted it. I just heard it sprout." },
+      { "id": "bat-spring.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "That faint rustle is “{task}”, right where you left it. Go on." },
+      { "id": "bat-spring.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Nothing back on “{waiting}”. Send a polite chirp. The birds manage it all day." },
+      { "id": "bat-spring.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” has gone silent. One gentle nudge clears the air." },
+      { "id": "bat-spring.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Ask {person} about “{waiting}”. I’d do it, but nobody hears my frequency." }
+    ],
+    "ritualDue": [
+      { "id": "bat-spring.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. The dawn chorus is deafening. Name one thing you’ll finish." },
+      { "id": "bat-spring.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Petals are falling and so are my eyelids. Close up the day." },
+      { "id": "bat-spring.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Sweep out the corners. I heard something scurry back there." },
+      { "id": "bat-spring.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year of echoes. Which ones should bloom again?" },
+      { "id": "bat-spring.ritualDue.any", "mood": "smug", "text": "Ritual time. Yes, now. I’ve hung here listening to you avoid it all morning." }
+    ],
+    "overLimit": [
+      { "id": "bat-spring.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects budding at once? Your limit is {limit}. Prune one." },
+      { "id": "bat-spring.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals chirping like a dawn chorus, room for {limit}. My ears can’t take it. Pick." },
+      { "id": "bat-spring.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Spring days aren’t that long. Trim it to {limit}." },
+      { "id": "bat-spring.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your hours are spilling into my night shift. Move one thing to another day." },
+      { "id": "bat-spring.overLimit.any", "mood": "annoyed", "text": "Too much, and I can hear the branch creaking. Choose what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-spring.inboxGrowing.any", "mood": "annoyed", "text": "{count} things rustling in the Inbox like new leaves. Sort the first one." },
+      { "id": "bat-spring.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is sprouting: {count} items. Decide on one before it turns into a hedge." }
+    ],
+    "projectStarving": [
+      { "id": "bat-spring.projectStarving.any", "mood": "worried", "text": "“{project}” has gone as quiet as a closed bud. Give it one small task today." },
+      { "id": "bat-spring.projectStarving.any-second", "mood": "annoyed", "text": "Not a peep from “{project}”. Water it with ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-spring.taskCompleted.any", "mood": "pleased", "text": "Done. That click was nicer than birdsong. Don’t tell the birds." },
+      { "id": "bat-spring.taskCompleted.any-second", "mood": "smug", "text": "Another one off the branch. Fine. Pick the next." },
+      { "id": "bat-spring.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a whole blossom’s worth. Take a breath." },
+      { "id": "bat-spring.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Quiet as a spring night. Rest your ears, and mine." },
+      { "id": "bat-spring.taskCompleted.firstofday", "mood": "pleased", "when": ["firstOfDay"], "text": "First Done of the day. The morning finally sounds right." }
+    ],
+    "freeGap": [
+      { "id": "bat-spring.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Go before the noise grows back." },
+      { "id": "bat-spring.freeGap.any-second", "mood": "pleased", "text": "A clear patch of sky. “{task}” would fit nicely in it." },
+      { "id": "bat-spring.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Hours of calm. Spread your wings over “{task}”." }
+    ],
+    "idle": [
+      { "id": "bat-spring.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours and not a rustle. Stretch, drink some water, then come back." },
+      { "id": "bat-spring.idle.idle-second", "mood": "annoyed", "when": ["idle"], "text": "Silent for {hours} hours? Even I wake up for spring. Pick one small thing." },
+      { "id": "bat-spring.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. That excuse squeaks. Shrink it or Drop it." },
+      { "id": "bat-spring.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep tucking “{task}” under a leaf. Is it still yours to do?" }
+    ],
+    "endOfDay": [
+      { "id": "bat-spring.endOfDay.any", "mood": "sleepy", "text": "{time}. The sun’s down and my shift begins. Close the laptop." },
+      { "id": "bat-spring.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Spring evenings are for you, not for email. Off you go." },
+      { "id": "bat-spring.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Seeds take time too. Sleep, and pick one thing tomorrow." },
+      { "id": "bat-spring.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. You bloomed nicely. Now go to bed." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-spring.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in total. That’s a lot of little clicks. I counted." },
+      { "id": "bat-spring.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones all time. A whole orchard of them." },
+      { "id": "bat-spring.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays running. Steady as rain on a cave roof." },
+      { "id": "bat-spring.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. I’ve heard you show up every single morning. Keep it simple." },
+      { "id": "bat-spring.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week, a record. I squeaked. Quietly." },
+      { "id": "bat-spring.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever with {count}. Don’t let it go to your head. Rest after." },
+      { "id": "bat-spring.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. A new best. My ears are ringing, in a good way." },
+      { "id": "bat-spring.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. Now stop before you wilt." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-spring.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Fine. That one deserves a little blossom." },
+      { "id": "bat-spring.achievementUnlocked.any-second", "mood": "pleased", "text": "You unlocked “{achievement}”. I heard it from across the meadow." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-spring.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. The cave sounds tidier already." },
+      { "id": "bat-spring.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Neat as a fresh row of seedlings. Carry on with your day." },
+      { "id": "bat-spring.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. All right. Write down the loudest worry so it stops buzzing." },
+      { "id": "bat-spring.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today? Then at least listen for one thing you forgot." }
+    ],
+    "goalClosed": [
+      { "id": "bat-spring.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Full bloom. I’m clapping my wings. Softly." },
+      { "id": "bat-spring.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. Good. Now plant something smaller next." },
+      { "id": "bat-spring.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You dropped “{goal}”. Pruning is how gardens grow. Smart." },
+      { "id": "bat-spring.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Goodbye, “{goal}”. One less hum in my ears. Well chosen." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-spring.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is growing steadily. Leave it be and keep watering." },
+      { "id": "bat-spring.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” sounds healthy. I have nothing to grumble about. Rare." },
+      { "id": "bat-spring.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” sounds faint under the birdsong. Turn it up: twenty minutes this week." },
+      { "id": "bat-spring.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling. Pick its smallest next step and do that." },
+      { "id": "bat-spring.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t sprouted. What’s blocking the light? Write it down." },
+      { "id": "bat-spring.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck. Stop staring at it. Ask someone, or shrink it." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-spring.inboxCleared.any", "mood": "proud", "text": "Inbox empty, down from {count}. Clean as a swept cave. Bliss." },
+      { "id": "bat-spring.inboxCleared.any-second", "mood": "pleased", "text": "No more rustling in the Inbox. I can finally hear the rain." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-spring.projectSwapped.any", "mood": "pleased", "text": "“{project}” is the sound I’m listening for now. Give it a first step today." },
+      { "id": "bat-spring.projectSwapped.any-second", "mood": "smug", "text": "Swapped in “{project}”. Good. Let the others rest in the shade." }
+    ],
+    "taskDropped": [
+      { "id": "bat-spring.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less squeak in the spring air." },
+      { "id": "bat-spring.taskDropped.any-second", "mood": "smug", "text": "You let “{task}” go after {days} days. About time. Lighter already." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-spring.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I hung here listening for your footsteps. Start with Now." },
+      { "id": "bat-spring.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Ease in. One task, then look around." }
+    ],
+    "weekRecap": [
+      { "id": "bat-spring.weekRecap.any", "mood": "smug", "text": "New week. What did last week whisper that you ignored? Plan around it." },
+      { "id": "bat-spring.weekRecap.any-second", "mood": "pleased", "text": "{done} Dones last week. Not bad for a creature that sleeps at night." },
+      { "id": "bat-spring.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was silent. Fine. Plant one small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-spring.streaksSafe.any", "mood": "sleepy", "text": "Days off ahead. Your daily streaks are paused, so stop fretting. Finish today first." },
+      { "id": "bat-spring.streaksSafe.any-second", "mood": "smug", "text": "Finish today. Then I’ll guard your daily streaks from my branch while days off pause them." }
+    ]
+  }
+}

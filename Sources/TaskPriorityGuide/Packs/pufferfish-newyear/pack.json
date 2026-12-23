@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-newyear",
+  "name": "Fugu · New Year",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in a gold and violet striped party hat who inflates at every resolution you pile on, then makes sure the new year starts with room to breathe.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-newyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was meant for {when}. New calendar, same task. Chip off one corner." },
+      { "id": "pufferfish-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "We’re past {when} on “{task}”. Don’t carry it into the year as a weight. One step now." },
+      { "id": "pufferfish-newyear.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Leftover from {day}: “{appointment}” in Missed. Done or Drop, and I’ll let the air out of my party hat." },
+      { "id": "pufferfish-newyear.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” ({day}) is sitting in Missed. Settle it with Done or Drop. Clean slate." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Countdown: “{event}” in {minutes} min. Not a party countdown. Get going." },
+      { "id": "pufferfish-newyear.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "Ten, nine... fine, {minutes} min until “{event}”. Wrap it up calmly." },
+      { "id": "pufferfish-newyear.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{travel} min on the road, and “{event}” begins in {minutes}. Head out before you have to dash." },
+      { "id": "pufferfish-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "First cue of a fresh page: “{task}”. Write something on it." },
+      { "id": "pufferfish-newyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. I straightened my party hat for the occasion." },
+      { "id": "pufferfish-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has crossed into a new year unanswered. One kind line to chase it." },
+      { "id": "pufferfish-newyear.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "New year, same “{waiting}”. Wish {person} well and ask about it." },
+      { "id": "pufferfish-newyear.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Is “{waiting}” still out there? A brief follow-up. Then stop checking." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. A few things, not a list of resolutions. I’m watching." },
+      { "id": "pufferfish-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The confetti’s settled. Sweep up and go." },
+      { "id": "pufferfish-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Did those big plans for the year survive the first week? Be honest." },
+      { "id": "pufferfish-newyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. The perfect night for it. What do you want less of this year?" },
+      { "id": "pufferfish-newyear.ritualDue.any", "mood": "smug", "text": "Your ritual is ready. Better than any resolution, and it actually happens." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Resolutions don’t count as capacity. Keep {limit}." },
+      { "id": "pufferfish-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for the new year, and room for {limit}. Choose. I’m inflating." },
+      { "id": "pufferfish-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks on day one of a fresh start? {limit}. Pace yourself." },
+      { "id": "pufferfish-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The year’s barely begun and this week’s already full. Cancel one thing now." },
+      { "id": "pufferfish-newyear.overLimit.any", "mood": "annoyed", "text": "Too much. A fresh start doesn’t mean a heavier one. Set something aside." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-newyear.inboxGrowing.any", "mood": "annoyed", "text": "The Inbox hit {count}. Not the kind of number to count down. Take one out." },
+      { "id": "pufferfish-newyear.inboxGrowing.any-second", "mood": "smug", "text": "{count} sitting in the Inbox. Resolution for the next five minutes: sort the first." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-newyear.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t get a toast. Give it one small task this week." },
+      { "id": "pufferfish-newyear.projectStarving.any-second", "mood": "annoyed", "text": "Everyone’s partying except “{project}”. Invite it in with a quick step." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-newyear.taskCompleted.any", "mood": "smug", "text": "Done. A pop of confetti. I’m not puffing, it’s the hat." },
+      { "id": "pufferfish-newyear.taskCompleted.any-second", "mood": "pleased", "text": "Ticked off. The new year looks a bit lighter already." },
+      { "id": "pufferfish-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s a proper celebration. Please don’t make me cheer." },
+      { "id": "pufferfish-newyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Blank page. Leave a little of it blank." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-newyear.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. Room for “{task}”. Not for six resolutions." },
+      { "id": "pufferfish-newyear.freeGap.any-second", "mood": "pleased", "text": "A clear patch. “{task}” goes in. Leave the rest of the gap as breathing room." },
+      { "id": "pufferfish-newyear.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long stretch. Start “{task}” and keep a quiet hour to look at the year ahead." },
+      { "id": "pufferfish-newyear.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short slot. “{task}”, then stop. A tiny start is still a start." }
+    ],
+    "idle": [
+      { "id": "pufferfish-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of bubbles and nothing else. Recovering? Fine. Pick something small." },
+      { "id": "pufferfish-newyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing moved for {hours} hours. New year jitters? The smallest task, please." },
+      { "id": "pufferfish-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed three times. Old year baggage. Shrink it or Drop it." },
+      { "id": "pufferfish-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You’ve rolled “{task}” over three times now. Like a resolution. Make it smaller." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-newyear.endOfDay.any", "mood": "sleepy", "text": "{time}. The fireworks are done for today. So are you." },
+      { "id": "pufferfish-newyear.endOfDay.any-second", "mood": "annoyed", "text": "{time} already. A new year doesn’t need overtime. Close the lid." },
+      { "id": "pufferfish-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Year’s long. Rest, and start with one easy thing tomorrow." },
+      { "id": "pufferfish-newyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A good first chapter. Turn off the lights." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, all time. Raise a glass of juice. I’m puffed up." },
+      { "id": "pufferfish-newyear.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} Dones total. Big number for a new year. I won’t make a speech." },
+      { "id": "pufferfish-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. A habit, not a resolution. Keep it light." },
+      { "id": "pufferfish-newyear.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-day streak. Impressive. If it starts to squeeze, ease off." },
+      { "id": "pufferfish-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! I’m so round my party hat is tilting." },
+      { "id": "pufferfish-newyear.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week. New best. Don’t make it this year’s target." },
+      { "id": "pufferfish-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Best ever. Confetti, then a long rest." },
+      { "id": "pufferfish-newyear.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Day record: {count}. Lovely. Now stop before I need a bigger hat." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-newyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Fireworks. Well, me, swelling. Same thing." },
+      { "id": "pufferfish-newyear.achievementUnlocked.any-second", "mood": "pleased", "text": "Look, “{achievement}”. A nice way to open the year. I’m hiding a grin." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. The slate is clean. I’m deflating, happily." },
+      { "id": "pufferfish-newyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You did the ritual. That’s the kind of resolution I like." },
+      { "id": "pufferfish-newyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "No ritual this time. Fine. Pick tomorrow’s first task before you go." },
+      { "id": "pufferfish-newyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped. That’s allowed. Just peek at what’s due so nothing surprises you." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Start the year with that. I’m practically spherical." },
+      { "id": "pufferfish-newyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. I’d toast you, but I’d just float up." },
+      { "id": "pufferfish-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A resolution you don’t need is a weight you don’t carry." },
+      { "id": "pufferfish-newyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go into the old year. Very wise. I’m calmer already." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-newyear.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Good. No new resolutions about it." },
+      { "id": "pufferfish-newyear.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving along nicely. Keep this pace, not a faster one." },
+      { "id": "pufferfish-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Early in the year is fine. Find a step that takes ten minutes." },
+      { "id": "pufferfish-newyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” isn’t keeping up. Make the next step smaller. Smaller than that." },
+      { "id": "pufferfish-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What would make it easier? Change that, not your willpower." },
+      { "id": "pufferfish-newyear.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Maybe it needs a different plan, not a louder one." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-newyear.inboxCleared.any", "mood": "proud", "text": "Inbox at zero! From {count} to nothing. Now that’s a countdown." },
+      { "id": "pufferfish-newyear.inboxCleared.any-second", "mood": "smug", "text": "An empty Inbox to start the year. I’ll allow myself a small cheer." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-newyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the new year’s spotlight. First step, small and clear." },
+      { "id": "pufferfish-newyear.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is the one. Good pick. Write down one concrete next step." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-newyear.taskDropped.any", "mood": "pleased", "text": "“{task}” stays in the old year. {days} days was long enough." },
+      { "id": "pufferfish-newyear.taskDropped.any-second", "mood": "smug", "text": "You dropped “{task}”. The best resolution: less. Watch me shrink." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-newyear.welcomeBack.any", "mood": "pleased", "text": "Happy New Year. You were gone {days} days. Now has a sensible start for you." },
+      { "id": "pufferfish-newyear.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. No grand comeback needed. One thing from Now." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-newyear.weekRecap.any", "mood": "smug", "text": "Look at last week. What would you rather not repeat this year?" },
+      { "id": "pufferfish-newyear.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A good opening. Plan this week a little lighter." },
+      { "id": "pufferfish-newyear.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week had no Dones. Holiday lull. One small task today and we’re off." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-newyear.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks rest while you take time off. Finish today’s tasks, then rest too." },
+      { "id": "pufferfish-newyear.streaksSafe.any-second", "mood": "annoyed", "text": "Resolution: no work on your days off. Daily streaks are paused. Today still counts." }
+    ]
+  }
+}

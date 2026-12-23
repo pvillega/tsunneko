@@ -1,0 +1,129 @@
+{
+  "id": "bat-hanukkah",
+  "name": "Yoru · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A grouchy bat with a blue and silver dreidel clip who loves eight long nights of candlelight, hears every excuse over the sizzle of latkes, and guards your sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-hanukkah.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Spin up the first step, like a dreidel. Go." },
+      { "id": "bat-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Since {when}, “{task}” has been waiting. Give it one candle’s worth of time." },
+      { "id": "bat-hanukkah.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Missed says “{appointment}” from {day} is still open. Done or Drop. No spinning." },
+      { "id": "bat-hanukkah.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” lingers in Missed. Close it so tonight feels lighter." }
+    ],
+    "headsUp": [
+      { "id": "bat-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Wipe the latke oil off. Get ready." },
+      { "id": "bat-hanukkah.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "You’ve {minutes} min before “{event}”. Save everything. Then go." },
+      { "id": "bat-hanukkah.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min to reach “{event}” in the cold. Leave now, coat on." },
+      { "id": "bat-hanukkah.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. Your cue, steady as a candle. Time to begin." },
+      { "id": "bat-hanukkah.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Right on time, “{task}” came up. I heard it before the dreidel stopped." },
+      { "id": "bat-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No reply on “{waiting}”. Don’t just wait. Send a gentle nudge." },
+      { "id": "bat-hanukkah.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is still quiet. A short kind message, then back to the candles." },
+      { "id": "bat-hanukkah.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Has {person} answered about “{waiting}”? A friendly ping, between latkes." }
+    ],
+    "ritualDue": [
+      { "id": "bat-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Gimel or shin, the day still needs a first task. Pick it." },
+      { "id": "bat-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Candles soon. Night is mine. Let me have it." },
+      { "id": "bat-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Eight nights, many promises. Look at all of them." },
+      { "id": "bat-hanukkah.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year seen by candlelight. Which moments still glow?" },
+      { "id": "bat-hanukkah.ritualDue.any", "mood": "worried", "text": "There’s a ritual waiting. Give it a few quiet minutes before the evening." }
+    ],
+    "overLimit": [
+      { "id": "bat-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects when the limit’s {limit}. Not every candle at once. Pause one." },
+      { "id": "bat-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Light them one night at a time. Choose." },
+      { "id": "bat-hanukkah.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? That’s more latkes than one pan holds. Make it {limit}." },
+      { "id": "bat-hanukkah.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "No free evenings for the candles this week? Move something off." },
+      { "id": "bat-hanukkah.overLimit.any", "mood": "worried", "text": "I can hear it from up here: too much. What can wait until next week?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the Inbox, spinning. Stop one and decide." },
+      { "id": "bat-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the Inbox. Like gelt in a pocket, it adds up. Spend a minute on one." }
+    ],
+    "projectStarving": [
+      { "id": "bat-hanukkah.projectStarving.any", "mood": "worried", "text": "Eight nights of happy noise, and from “{project}” not a peep. Give it one small task." },
+      { "id": "bat-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sitting in the dark corner. Bring a candle. Ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-hanukkah.taskCompleted.any", "mood": "pleased", "text": "Done. A little flame of satisfaction. Nice." },
+      { "id": "bat-hanukkah.taskCompleted.any-second", "mood": "smug", "text": "Finished. That one landed gimel. Next." },
+      { "id": "bat-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Have a sufganiyah. You’ve earned the jam." },
+      { "id": "bat-hanukkah.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. The menorah’s glow is all the to-do list tonight needs." }
+    ],
+    "freeGap": [
+      { "id": "bat-hanukkah.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes before candle lighting. “{task}” fits." },
+      { "id": "bat-hanukkah.freeGap.any-second", "mood": "pleased", "text": "While the latkes drain, “{task}” could get a few minutes. Go on." },
+      { "id": "bat-hanukkah.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long free evening. Put some of it into “{task}”, then enjoy the rest." }
+    ],
+    "idle": [
+      { "id": "bat-hanukkah.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of quiet. Out with family? Perfect. Then something small." },
+      { "id": "bat-hanukkah.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "No sound for {hours} hours. Latke coma? Fair. Ease back with an easy task." },
+      { "id": "bat-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed thrice. It keeps spinning and never lands. Shrink it, or Drop it." },
+      { "id": "bat-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again. Is this one still yours? Be honest." }
+    ],
+    "endOfDay": [
+      { "id": "bat-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}. Candles first, then bed. I’ll watch the night." },
+      { "id": "bat-hanukkah.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Gather round the menorah. Work can wait." },
+      { "id": "bat-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A day without Dones, and the candles shine just the same. Rest. Tomorrow, one small start." },
+      { "id": "bat-hanukkah.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "It’s {time} and you got {done} done. Brighter each night. Go sleep." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done in total. Far more than eight nights’ worth." },
+      { "id": "bat-hanukkah.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Lifetime tally: {count}. I’d give you gelt, but I ate it." },
+      { "id": "bat-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Burning steady, longer than expected." },
+      { "id": "bat-hanukkah.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} straight days. Like a candle that won’t go out." },
+      { "id": "bat-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a record. I squeaked so loud the dreidel fell over." },
+      { "id": "bat-hanukkah.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "New best week: {count}. I’m spinning with pride. Upside down." },
+      { "id": "bat-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Your best. Rest by the candles." },
+      { "id": "bat-hanukkah.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Most ever in a day: {count}. Latkes. Now." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A small light that’s yours to keep." },
+      { "id": "bat-hanukkah.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. Landed it. No spinning required." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. A calm glow over the whole thing." },
+      { "id": "bat-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All done. Bright, clear, and ready for tomorrow." },
+      { "id": "bat-hanukkah.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Then scribble the one thought that keeps spinning, and stop it there." },
+      { "id": "bat-hanukkah.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You skipped it tonight. Write the worry down and let it rest till morning." }
+    ],
+    "goalClosed": [
+      { "id": "bat-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Steady work, night after night. Well done." },
+      { "id": "bat-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "Night after night you worked on “{goal}”, and now it’s done. Rest by the light." },
+      { "id": "bat-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Making room is wise." },
+      { "id": "bat-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. A good spin. Not every gamble needs playing." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is steady as a candle. Keep it going." },
+      { "id": "bat-hanukkah.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is doing well. I’ll go grumble at the dreidel instead." },
+      { "id": "bat-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is burning low. Feed it one session this week." },
+      { "id": "bat-hanukkah.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is sputtering. Ten focused minutes will steady it." },
+      { "id": "bat-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What would the next small light be? Do that." },
+      { "id": "bat-hanukkah.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Talk it through with someone at the table." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-hanukkah.inboxCleared.any", "mood": "proud", "text": "Inbox clear, {count} handled. As neat as a row of candles." },
+      { "id": "bat-hanukkah.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is empty. Only candlelight and quiet." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-hanukkah.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the shamash spot, lighting the way. Pick its first step." },
+      { "id": "bat-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "You spun and landed on “{project}”. Good. Make a real next action." }
+    ],
+    "taskDropped": [
+      { "id": "bat-hanukkah.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter, and the evening’s brighter." },
+      { "id": "bat-hanukkah.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” hanging around. Dropped. Excellent." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-hanukkah.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I kept the candles company. Now’s ready." },
+      { "id": "bat-hanukkah.welcomeBack.any-second", "mood": "worried", "text": "Returning after {days} days? Start with the gentlest task in Now." }
+    ],
+    "weekRecap": [
+      { "id": "bat-hanukkah.weekRecap.any", "mood": "smug", "text": "Last week, by candlelight: what’s still flickering for this one?" },
+      { "id": "bat-hanukkah.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Bright. Plan this week one night at a time." },
+      { "id": "bat-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week brought zero Dones. The candles don’t judge. Neither do I, much. Start small." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Daily streaks don’t count days off. I’ll guard them from my perch. Finish today, then candles." },
+      { "id": "bat-hanukkah.streaksSafe.any-second", "mood": "sleepy", "text": "One more evening of work, then time off. Your daily streaks hold their count. I’ll watch over them." }
+    ]
+  }
+}

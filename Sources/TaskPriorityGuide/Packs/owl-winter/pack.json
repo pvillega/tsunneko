@@ -1,0 +1,127 @@
+{
+  "id": "owl-winter",
+  "name": "Fuku · Winter",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a snowflake pompom beanie who fines you for overdue tasks in minutes, then saves you the warmest seat by the radiator.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}”, due {when}, is frozen solid. Thaw it: five minutes, starting now." },
+      { "id": "owl-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” should have been in by {when}. Shake off the snow and open it." },
+      { "id": "owl-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed: “{appointment}” on {day}. Brush the snow off and choose Done or Drop." },
+      { "id": "owl-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” from {day} is snowed in at Missed. Close it. I’m waiving the fee." }
+    ],
+    "headsUp": [
+      { "id": "owl-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Boots, coat, bookmark." },
+      { "id": "owl-winter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "You have {minutes} min before “{event}”. Icy pavements don’t forgive rushing. Leave early." },
+      { "id": "owl-winter.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{travel} min of travel to “{event}”, which starts in {minutes}. Gloves on. Go." },
+      { "id": "owl-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. You left this cue for yourself. Clever. Follow it." },
+      { "id": "owl-winter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "It’s time for “{task}”. Warm hands, warm start." },
+      { "id": "owl-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” seems snowed in. Dig it out with a polite reminder." },
+      { "id": "owl-winter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Write to {person} about “{waiting}”. Brief. Cold air, warm tone." },
+      { "id": "owl-winter.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t arrived. Ask once, kindly. Post is slow this time of year." }
+    ],
+    "ritualDue": [
+      { "id": "owl-winter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Before you get cosy, pick the first task." },
+      { "id": "owl-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write tomorrow’s first step, then go home to your blanket." },
+      { "id": "owl-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check what’s iced over. Something always is." },
+      { "id": "owl-winter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Long nights are made for it. What deserves a reread?" },
+      { "id": "owl-winter.ritualDue.any", "mood": "smug", "text": "The ritual is due. Radiator seat reserved. Don’t make me guard it all day." }
+    ],
+    "overLimit": [
+      { "id": "owl-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects open, limit {limit}. You can’t wear every scarf at once. Return one." },
+      { "id": "owl-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Let one hibernate until spring." },
+      { "id": "owl-winter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks in a short winter day? Keep {limit}. Daylight is rationed." },
+      { "id": "owl-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has more bookings than my reading room seats. Cancel one. Keep your evenings." },
+      { "id": "owl-winter.overLimit.any", "mood": "annoyed", "text": "Over your limit. Bring one back. I’ll keep it warm on the shelf." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-winter.inboxGrowing.any", "mood": "annoyed", "text": "Snowfall report: {count} in the inbox. Grab a shovel and clear the first item." },
+      { "id": "owl-winter.inboxGrowing.any-second", "mood": "smug", "text": "The inbox is at {count} and still snowing. Clarify the top flake." }
+    ],
+    "projectStarving": [
+      { "id": "owl-winter.projectStarving.any", "mood": "worried", "text": "“{project}” is shelved by the draughty door. Move it to the radiator: one small step." },
+      { "id": "owl-winter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is hibernating without permission. Wake it for ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-winter.taskCompleted.any", "mood": "pleased", "text": "Done. That calls for cocoa. A small mug." },
+      { "id": "owl-winter.taskCompleted.any-second", "mood": "smug", "text": "Finished. My pompom bobbed. That means nothing. Next." },
+      { "id": "owl-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. You’re warming the whole building." },
+      { "id": "owl-winter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Blanket, book, window, snow. Library orders." }
+    ],
+    "freeGap": [
+      { "id": "owl-winter.freeGap.any", "mood": "smug", "text": "{minutes} min free. Just enough for “{task}” before your tea cools." },
+      { "id": "owl-winter.freeGap.any-second", "mood": "pleased", "text": "There’s a {minutes}-minute gap. “{task}” by the radiator? Seat’s ready." }
+    ],
+    "idle": [
+      { "id": "owl-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a page turned. I know, it’s dark at four. One small task, then cocoa." },
+      { "id": "owl-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "All quiet for {hours} hours. Cold start? Do the smallest bit first." },
+      { "id": "owl-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It’s getting freezer burn. Decide." },
+      { "id": "owl-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, postponed again. Thaw it into something smaller, or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "owl-winter.endOfDay.any", "mood": "sleepy", "text": "{time}. It’s dark and the heating goes off soon. Close up." },
+      { "id": "owl-winter.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Note tomorrow’s first task. Then go and be warm." },
+      { "id": "owl-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Winter weighs on everyone. Socks, sleep, and one small task after breakfast." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done overall. Enough paper to insulate the whole library." },
+      { "id": "owl-winter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Lifetime Dones: {count}. I counted them by candlelight. Twice." },
+      { "id": "owl-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running, through the cold. Impressive. Don’t quote me." },
+      { "id": "owl-winter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day work streak. Your card is thicker than my winter coat." },
+      { "id": "owl-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week yet: {count}. I clapped my mittens together. Muffled, appropriately." },
+      { "id": "owl-winter.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week. Record. The old one’s out in the snow now." },
+      { "id": "owl-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A daily record. My pompom is trembling." },
+      { "id": "owl-winter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record day: {count}. Now rest. Even snowploughs stop." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Into the glass case, away from the draught." },
+      { "id": "owl-winter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Well earned. I’ve polished the plaque myself." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Snug and tidy. Take the warm seat." },
+      { "id": "owl-winter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Completed properly. Even the frost on the window looks impressed." },
+      { "id": "owl-winter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "No ritual? Mittens off for a moment. Scribble the thing you’d hate to forget." },
+      { "id": "owl-winter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. Tomorrow’s first move goes on a sticky note, then home." }
+    ],
+    "goalClosed": [
+      { "id": "owl-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A warm light in a dark month. Well done." },
+      { "id": "owl-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” finished. I’ll reserve you a quiet week to enjoy it." },
+      { "id": "owl-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” set down. Sensible. Fewer things to keep warm." },
+      { "id": "owl-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. A lighter sledge. Good judgment." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-winter.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Not a single slip on the ice." },
+      { "id": "owl-winter.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving well. Keep the fire fed, one log at a time." },
+      { "id": "owl-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Cold engines need a gentle start. One step this week." },
+      { "id": "owl-winter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is wading through snow. Clear one path: a single task." },
+      { "id": "owl-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in a drift. What’s blocking it? Ask someone with a shovel." },
+      { "id": "owl-winter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is frozen. Find the smallest move and make it today." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-winter.inboxCleared.any", "mood": "proud", "text": "{count} down to zero. Fresh snow. Not a footprint. Lovely." },
+      { "id": "owl-winter.inboxCleared.any-second", "mood": "pleased", "text": "The inbox is clear. I’m warm about it. On the inside." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-winter.projectSwapped.any", "mood": "pleased", "text": "“{project}” is back in. Brush off the snow and find your place." },
+      { "id": "owl-winter.projectSwapped.any-second", "mood": "smug", "text": "You brought “{project}” indoors. Next action, before you get comfortable." }
+    ],
+    "taskDropped": [
+      { "id": "owl-winter.taskDropped.any", "mood": "pleased", "text": "“{task}” returned after {days} days. No fine. One less loan to carry through the snow." },
+      { "id": "owl-winter.taskDropped.any-second", "mood": "smug", "text": "“{task}” released. No fine. The shelf sighs with relief." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-winter.welcomeBack.any", "mood": "pleased", "text": "{days} days, and your radiator seat stayed toasty. I sat on it. Now, please." },
+      { "id": "owl-winter.welcomeBack.any-second", "mood": "smug", "text": "{days} days away. Defrost first, then check Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-winter.weekRecap.any", "mood": "smug", "text": "Last week’s ledger is closed. Choose one thing to carry forward." },
+      { "id": "owl-winter.weekRecap.any-second", "mood": "proud", "text": "{done} done last week, in this weather. I’m writing that in ink." },
+      { "id": "owl-winter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Winters are like that. Pick one small task to start." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-winter.streaksSafe.any", "mood": "pleased", "text": "Snow rule: daily streaks keep under the blanket through days off. Finish today’s work, then hibernate." },
+      { "id": "owl-winter.streaksSafe.any-second", "mood": "smug", "text": "Desk policy: daily streaks freeze in place for time off. They won’t melt. Today’s work still counts." }
+    ]
+  }
+}

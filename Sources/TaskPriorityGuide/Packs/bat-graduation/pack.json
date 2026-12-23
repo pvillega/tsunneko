@@ -1,0 +1,129 @@
+{
+  "id": "bat-graduation",
+  "name": "Yoru · Graduation",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a mortarboard with a gold tassel who heard every all-nighter and every excuse of your studies, and now insists the graduate finally sleeps.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” missed {when}. No extensions in real life. Start the first paragraph." },
+      { "id": "bat-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Late assignment: “{task}”, due {when}. Hand in a draft. Even a rough one." },
+      { "id": "bat-graduation.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Roll call from the rafters: “{appointment}” on {day}. I didn’t hear you answer. Settle it in Missed." },
+      { "id": "bat-graduation.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is still marked unknown in Missed. Done or Drop, graduate." }
+    ],
+    "headsUp": [
+      { "id": "bat-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. I hear the tassel swinging already. Save your work and go." },
+      { "id": "bat-graduation.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min before “{event}”. You’re not late to this one. Not anymore." },
+      { "id": "bat-graduation.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min of travel to “{event}”. No sprinting across campus. Leave now." },
+      { "id": "bat-graduation.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. You set this cue like a study timer. It rang." },
+      { "id": "bat-graduation.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Lecture’s starting: “{task}”. Front row. I’ll listen from the rafters." },
+      { "id": "bat-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Not a squeak back on “{waiting}”. Write a short email. I’ll listen for the reply." },
+      { "id": "bat-graduation.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No response on “{waiting}”. A short, polite follow-up is normal." },
+      { "id": "bat-graduation.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} hasn’t replied about “{waiting}”. Cite your earlier message. Politely." }
+    ],
+    "ritualDue": [
+      { "id": "bat-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Your syllabus for today: one main thing. Write it." },
+      { "id": "bat-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. No all-nighters now. I’ve heard enough of those." },
+      { "id": "bat-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Revision time. What did you promise, and what’s due?" },
+      { "id": "bat-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Your transcript for the year. What earned top marks?" },
+      { "id": "bat-graduation.ritualDue.any", "mood": "worried", "text": "A ritual’s waiting. No exam, no grade. Just open it." }
+    ],
+    "overLimit": [
+      { "id": "bat-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects for a limit of {limit}? I hear another all-nighter coming. Shelve one." },
+      { "id": "bat-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals with space for {limit}. Pick your electives carefully." },
+      { "id": "bat-graduation.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? I heard you say “just one more” all through exams. {limit}. No more." },
+      { "id": "bat-graduation.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Your schedule reads like finals week. Move something out." },
+      { "id": "bat-graduation.overLimit.any", "mood": "worried", "text": "Heavy course load, I can hear it. Which one can you defer?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox, rustling like unread lecture notes. I can hear every page. Sort one." },
+      { "id": "bat-graduation.inboxGrowing.any-second", "mood": "smug", "text": "{count} items waiting. Grade the first one: keep, schedule or Drop." }
+    ],
+    "projectStarving": [
+      { "id": "bat-graduation.projectStarving.any", "mood": "worried", "text": "I haven’t heard a single echo from “{project}” this term. One small task wakes it up." },
+      { "id": "bat-graduation.projectStarving.any-second", "mood": "annoyed", "text": "No attendance from “{project}” lately. Ten minutes on it today." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-graduation.taskCompleted.any", "mood": "pleased", "text": "Done. Full marks for that click." },
+      { "id": "bat-graduation.taskCompleted.any-second", "mood": "smug", "text": "Submitted. Before the deadline, even. Who are you?" },
+      { "id": "bat-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s honours level." },
+      { "id": "bat-graduation.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Class dismissed. I’m going to sleep." }
+    ],
+    "freeGap": [
+      { "id": "bat-graduation.freeGap.any", "mood": "smug", "text": "Free period, {minutes} minutes long. Revise nothing. Just do “{task}”." },
+      { "id": "bat-graduation.freeGap.any-second", "mood": "pleased", "text": "The corridor’s gone quiet. Perfect moment for “{task}”. I’ll guard the door." },
+      { "id": "bat-graduation.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long study block. Settle into “{task}” properly." }
+    ],
+    "idle": [
+      { "id": "bat-graduation.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours, not a sound. Celebrating? Deserved. One small task later." },
+      { "id": "bat-graduation.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Catching up on years of sleep? Good. Then something easy." },
+      { "id": "bat-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve postponed “{task}” three times. I heard that excuse every exam season. Break it down or Drop it." },
+      { "id": "bat-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again? I heard that move all through your studies. Decide." }
+    ],
+    "endOfDay": [
+      { "id": "bat-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. I’ve done the night shift through every exam season of yours. Tonight you sleep." },
+      { "id": "bat-graduation.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. You’re finished with late nights. I take those now." },
+      { "id": "bat-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. You’ve earned some slack. Rest, then pick one thing tomorrow." },
+      { "id": "bat-graduation.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. A first-class day. Sleep." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. More than any reading list." },
+      { "id": "bat-graduation.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones on your record. An impressive transcript." },
+      { "id": "bat-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. I’ve heard your footsteps every morning. Not one missed." },
+      { "id": "bat-graduation.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days straight. You’d have aced attendance. Keep it light." },
+      { "id": "bat-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. Top of the class. Tassel-flipping proud." },
+      { "id": "bat-graduation.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Dean’s list material. Don’t let it go to your cap." },
+      { "id": "bat-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a record. Throw your cap. Gently. Then rest." },
+      { "id": "bat-graduation.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record day: {count}. Valedictorian of today." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I squeaked from the back row. Nobody heard. Fine." },
+      { "id": "bat-graduation.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. With distinction. I’m clapping. Quietly." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Neat notes, clear head." },
+      { "id": "bat-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All done. Like a thesis handed in on time." },
+      { "id": "bat-graduation.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped class? Write down one thing you need to catch up on." },
+      { "id": "bat-graduation.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Jot the open question so it doesn’t follow you to bed." }
+    ],
+    "goalClosed": [
+      { "id": "bat-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. That’s a degree in persistence." },
+      { "id": "bat-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Graduation-worthy. Rest before the next course." },
+      { "id": "bat-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You dropped “{goal}”. Its echo is gone, and you sound lighter. Wise graduate." },
+      { "id": "bat-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You withdrew from “{goal}”. Better than failing slowly. Good." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-graduation.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” sounds steady, like a good lecturer’s voice. Keep going." },
+      { "id": "bat-graduation.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” passes inspection. No notes. Annoying." },
+      { "id": "bat-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” sounds faint lately. Book one quiet study hour for it this week." },
+      { "id": "bat-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is coasting. Twenty focused minutes, please." },
+      { "id": "bat-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s the first question to answer? Start there." },
+      { "id": "bat-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge. Go to office hours: ask someone who knows." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-graduation.inboxCleared.any", "mood": "proud", "text": "Inbox clear, all {count} marked. Top grade." },
+      { "id": "bat-graduation.inboxCleared.any-second", "mood": "pleased", "text": "An empty Inbox. Silent as the library on graduation day." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-graduation.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new major. Pick its first lecture." },
+      { "id": "bat-graduation.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” made the cut for this term. Write its first assignment now." }
+    ],
+    "taskDropped": [
+      { "id": "bat-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. You don’t need every credit." },
+      { "id": "bat-graduation.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” in the backpack. Dropped. Lighter commute." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-graduation.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Graduates take breaks too. Now has a first step." },
+      { "id": "bat-graduation.welcomeBack.any-second", "mood": "worried", "text": "Back from {days} days off campus. Start with something you can finish today." }
+    ],
+    "weekRecap": [
+      { "id": "bat-graduation.weekRecap.any", "mood": "smug", "text": "New term, new week. What’s on the syllabus this time?" },
+      { "id": "bat-graduation.weekRecap.any-second", "mood": "pleased", "text": "{done} finished last week. Passed. Now set this week’s main goal." },
+      { "id": "bat-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week I heard nothing but pages turning. Fine. One small Done today." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-graduation.streaksSafe.any", "mood": "pleased", "text": "Graduates get time off too. Your daily streaks pause for it. Today’s work gets handed in first." },
+      { "id": "bat-graduation.streaksSafe.any-second", "mood": "sleepy", "text": "Hand in today first. Then your daily streaks are on leave too: time off pauses them. No make-up work." }
+    ]
+  }
+}

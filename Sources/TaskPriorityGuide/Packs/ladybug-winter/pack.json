@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-winter",
+  "name": "Dot · Winter",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a snowflake pompom beanie who spots every flake out of line and secretly tallies your wins in frost on the window.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s frozen solid now. Chip off one corner." },
+      { "id": "ladybug-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} slid past for “{task}”. Don’t let it snow over. Five minutes." },
+      { "id": "ladybug-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is buried in Missed. Done or Drop it before it drifts." },
+      { "id": "ladybug-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I spotted “{appointment}” from {day}, half under the snow. Settle it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Boots, gloves, the lot. Go." },
+      { "id": "ladybug-winter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes before “{event}”. Warm up and wrap up." },
+      { "id": "ladybug-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” now. I’ve warmed the chair. Don’t waste it." },
+      { "id": "ladybug-winter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Here’s your cue for “{task}”. Cold start, quick finish." },
+      { "id": "ladybug-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still frozen. Thaw it with a polite nudge." },
+      { "id": "ladybug-winter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing back on “{waiting}”. A short note keeps it from icing over." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-winter.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Short days. Pick fewer things and finish them." },
+      { "id": "ladybug-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave tomorrow a note on the frosty window. Then cocoa." },
+      { "id": "ladybug-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Shovel the week clear. I’ll spot the icy bits." },
+      { "id": "ladybug-winter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year sits in my frost tally. Come look." },
+      { "id": "ladybug-winter.ritualDue.any", "mood": "smug", "text": "Ritual due. I’ve knocked the snow off it. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. The sled holds {limit}. Something gets off." },
+      { "id": "ladybug-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and only {limit} mittens. Pick the warmest ones." },
+      { "id": "ladybug-winter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks in a short winter day? I see room for {limit}." },
+      { "id": "ladybug-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "I checked this week through frosted glass. No gap at all. Shovel one thing off." },
+      { "id": "ladybug-winter.overLimit.any", "mood": "annoyed", "text": "Too much piled up. Even snowmen have a height limit. Choose." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-winter.inboxGrowing.any", "mood": "annoyed", "text": "The inbox drifts at {count}. Shovel out one before it blocks the door." },
+      { "id": "ladybug-winter.inboxGrowing.any-second", "mood": "worried", "text": "{count} in the inbox now. My pompom droops. Clarify one item." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-winter.projectStarving.any", "mood": "worried", "text": "“{project}” has a frost dot on it from neglect. Warm it with one task." },
+      { "id": "ladybug-winter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” hasn’t seen a fire all season. One step today." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-winter.taskCompleted.any", "mood": "pleased", "text": "Done. One more frost dot on my window. Don’t breathe on it." },
+      { "id": "ladybug-winter.taskCompleted.any-second", "mood": "smug", "text": "Ticked off. Crisp work. I searched for a slip. Too icy to find one." },
+      { "id": "ladybug-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a whole snowman of Dones. I’m almost warm." },
+      { "id": "ladybug-winter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Not a flake on it. Go thaw your toes." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-winter.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits like a mitten." },
+      { "id": "ladybug-winter.freeGap.any-second", "mood": "pleased", "text": "A clear {minutes}-minute patch. Perfect for “{task}”." }
+    ],
+    "idle": [
+      { "id": "ladybug-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of hibernation. One small task, then nap." },
+      { "id": "ladybug-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Still for {hours} hours. Frozen? Wiggle one little task loose." },
+      { "id": "ladybug-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” won’t melt by itself, however often you snooze it. Break off a smaller piece." },
+      { "id": "ladybug-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snooze, snooze, snooze on “{task}”. Three dots in the frost. Make it smaller." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-winter.endOfDay.any", "mood": "sleepy", "text": "{time}. It’s dark already. Fire’s lit. Stop." },
+      { "id": "ladybug-winter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. I’m drawing a line in the snow. Work stays on that side." },
+      { "id": "ladybug-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Cold days are slow. One small one tomorrow." },
+      { "id": "ladybug-winter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Every one checked. Cocoa is deserved." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all. More than snowflakes on my beanie. I counted those too." },
+      { "id": "ladybug-winter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones ever. The window’s full of frost dots. I’m starting a second pane." },
+      { "id": "ladybug-winter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. Footprints in fresh snow, every one." },
+      { "id": "ladybug-winter.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. Not one day snowed in." },
+      { "id": "ladybug-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I’m knitting it into a scarf." },
+      { "id": "ladybug-winter.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week yet: {count}. Even the icicles are impressed." },
+      { "id": "ladybug-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. My pompom is bouncing. Don’t look." },
+      { "id": "ladybug-winter.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in one day. New best. Saw it coming. Like snow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}” unlocked. I’m putting a snowflake sticker on it." },
+      { "id": "ladybug-winter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Earned fair and square. I checked the ice." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. Neat as fresh snow. Nobody step on it." },
+      { "id": "ladybug-winter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done. I swept for mistakes. Only snow. Well done." },
+      { "id": "ladybug-winter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Jot one thing down so it doesn’t freeze in your head." },
+      { "id": "ladybug-winter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today. Then check Today once before you hibernate." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Warmest dot of the season." },
+      { "id": "ladybug-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”, done. I’m wrapping it in a scarf for safekeeping." },
+      { "id": "ladybug-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. I’ve crossed it out on the frosty window. Sensible." },
+      { "id": "ladybug-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}”, let go. A lighter sled goes further." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-winter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is gliding along. Keep the same pace." },
+      { "id": "ladybug-winter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. Not one wobble on the ice." },
+      { "id": "ladybug-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” moving like a snail in snow. One small step this week." },
+      { "id": "ladybug-winter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling. Put the next step on the calendar." },
+      { "id": "ladybug-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is iced in. What’s the one thing that would thaw it?" },
+      { "id": "ladybug-winter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is frozen. I spotted a crack. Who could help you widen it?" }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-winter.inboxCleared.any", "mood": "proud", "text": "Inbox empty. It drifted up to {count}. Now: fresh snow." },
+      { "id": "ladybug-winter.inboxCleared.any-second", "mood": "pleased", "text": "Not one item left. Not even a stray flake." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-winter.projectSwapped.any", "mood": "pleased", "text": "“{project}” by the fire now. Warm it up with one task." },
+      { "id": "ladybug-winter.projectSwapped.any-second", "mood": "smug", "text": "“{project}” active? Good choice for long evenings. First step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-winter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter boots. Good." },
+      { "id": "ladybug-winter.taskDropped.any-second", "mood": "smug", "text": "{days} days “{task}” sat in the cold. Letting it go was kind." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-winter.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. I kept the porch light on. Pick one task." },
+      { "id": "ladybug-winter.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Snow piled up. Dig out one thing at a time." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-winter.weekRecap.any", "mood": "smug", "text": "Last week’s tracks are in the snow. Which way were they heading?" },
+      { "id": "ladybug-winter.weekRecap.any-second", "mood": "proud", "text": "{done} last week. Frost dots everywhere. Keep that pace." },
+      { "id": "ladybug-winter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week hibernated. Fair. One small step today wakes it up." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-winter.streaksSafe.any", "mood": "pleased", "text": "I’ve counted every frost dot of your daily streaks. Days off pause them, not melt them. Clear today’s list first." },
+      { "id": "ladybug-winter.streaksSafe.any-second", "mood": "smug", "text": "Days off pause your daily streaks. They won’t freeze. Finish today first." }
+    ]
+  }
+}

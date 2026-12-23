@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-lunarnewyear",
+  "name": "Pico · Lunar New Year",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel with a red and gold lantern clip who drums out your late entrances like a lion dance, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-lunarnewyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "The drums started without you. “{task}” was due {when}. Step in with the smallest part." },
+      { "id": "cockatiel-lunarnewyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped past {when}. Sweep away the old worry and begin one small piece." },
+      { "id": "cockatiel-lunarnewyear.overdue.missed", "mood": "smug", "when": ["missed"], "text": "A loose thread from {day}: “{appointment}”. Tie it off in Missed with Done or Drop." },
+      { "id": "cockatiel-lunarnewyear.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” was on {day}. Were you there? Missed needs to know." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-lunarnewyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Lanterns are lit. Time to go." },
+      { "id": "cockatiel-lunarnewyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. The drummers are ready. Put the dumpling down. Gently." },
+      { "id": "cockatiel-lunarnewyear.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Leave {travel} min for the journey. “{event}” is in {minutes}. Coat on now." },
+      { "id": "cockatiel-lunarnewyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "The drum just went boom. That was your cue for “{task}”." },
+      { "id": "cockatiel-lunarnewyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is next in the parade. Step lively. I’ll lead." },
+      { "id": "cockatiel-lunarnewyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still silent. Everyone’s visiting family. A kind note will reach them." },
+      { "id": "cockatiel-lunarnewyear.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No answer on “{waiting}” yet. Send a warm greeting with your question tucked inside." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-lunarnewyear.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Hang the first lantern. Which task lights the way?" },
+      { "id": "cockatiel-lunarnewyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The lanterns glow on their own. You can rest. Note tomorrow’s first step." },
+      { "id": "cockatiel-lunarnewyear.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Sweep out the old, make room for luck. What goes?" },
+      { "id": "cockatiel-lunarnewyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A new year on the lunar calendar too. What do you carry over?" },
+      { "id": "cockatiel-lunarnewyear.ritualDue.any", "mood": "smug", "text": "The gong sounded. Your ritual is waiting. Open it, darling." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-lunarnewyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in one parade. Room for {limit}. Let one sit this one out." },
+      { "id": "cockatiel-lunarnewyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} allowed. A dragon this long trips over its own tail. Pick." },
+      { "id": "cockatiel-lunarnewyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} on the plan and only {limit} fit. You can’t eat every dumpling at once." },
+      { "id": "cockatiel-lunarnewyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is packed fuller than a festival street. Move one thing." },
+      { "id": "cockatiel-lunarnewyear.overLimit.any", "mood": "annoyed", "text": "Too many lanterns on one string, darling. It’ll snap. Unhook one." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-lunarnewyear.inboxGrowing.any", "mood": "annoyed", "text": "Red paper scraps everywhere: {count} of them in the Inbox. Grab a broom and clarify three." },
+      { "id": "cockatiel-lunarnewyear.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is louder than the drums. Clarify the first item." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-lunarnewyear.projectStarving.any", "mood": "worried", "text": "“{project}” has been off the festival programme for ages. Give it one small number." },
+      { "id": "cockatiel-lunarnewyear.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is waiting outside like a guest nobody greeted. Open the door." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-lunarnewyear.taskCompleted.any", "mood": "pleased", "text": "Done! Good luck follows good work, they say. I say: nice." },
+      { "id": "cockatiel-lunarnewyear.taskCompleted.any-second", "mood": "smug", "text": "Finished. That one deserves a tangerine. You get a whistle instead." },
+      { "id": "cockatiel-lunarnewyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! The lion dance just got a second lap." },
+      { "id": "cockatiel-lunarnewyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go visit someone you love. I’ll mind the lantern." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-lunarnewyear.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. Fold “{task}” in like a dumpling. Quick and neat." },
+      { "id": "cockatiel-lunarnewyear.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute gap, and “{task}” fits. A lucky start. Take it." }
+    ],
+    "idle": [
+      { "id": "cockatiel-lunarnewyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, no sound. Full from the feast? Start with one small thing." },
+      { "id": "cockatiel-lunarnewyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. Lost your place in the parade? Rejoin with one easy task." },
+      { "id": "cockatiel-lunarnewyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, Snoozed again. Fresh starts need a first step. Do it, or Drop it." },
+      { "id": "cockatiel-lunarnewyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps dodging the drumbeat. Give it a five-minute start." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-lunarnewyear.endOfDay.any", "mood": "sleepy", "text": "{time}. The lanterns can keep watch tonight. Close up and rest." },
+      { "id": "cockatiel-lunarnewyear.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. Even the dragon goes home. You too." },
+      { "id": "cockatiel-lunarnewyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No finishes today. The new year is young. Pick tomorrow’s first task now." },
+      { "id": "cockatiel-lunarnewyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! You kept up with the lion dance drums all day. Go enjoy the evening." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-lunarnewyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "All-time count: {count}. I’ve hung a tiny lantern for every one. My cage is very bright." },
+      { "id": "cockatiel-lunarnewyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} finished, all time! My lantern is glowing brighter." },
+      { "id": "cockatiel-lunarnewyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the drumbeat. You’ve stopped tripping over the dragon’s tail." },
+      { "id": "cockatiel-lunarnewyear.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days straight. You march better than half the parade." },
+      { "id": "cockatiel-lunarnewyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Your best week: {count}! I’m clanging the cymbals." },
+      { "id": "cockatiel-lunarnewyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} done this week, a record. Lucky? No. You did that." },
+      { "id": "cockatiel-lunarnewyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Record! Firecrackers, please. Quiet ones." },
+      { "id": "cockatiel-lunarnewyear.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "A new daily best of {count}. Rest now. The feast is waiting." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-lunarnewyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’d give you a red envelope, but I only have seeds." },
+      { "id": "cockatiel-lunarnewyear.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. Fortune smiles on the prepared. And on me." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-lunarnewyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. You hit every gong, darling. Now the parade can go on." },
+      { "id": "cockatiel-lunarnewyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! Neat steps, right on the drum. I’m impressed." },
+      { "id": "cockatiel-lunarnewyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it? Busy with family, I bet. Leave yourself one note." },
+      { "id": "cockatiel-lunarnewyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. That’s alright. Pick one task to start fresh with." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-lunarnewyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! A dragon-sized win. I’m doing my proudest whistle." },
+      { "id": "cockatiel-lunarnewyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Lanterns up, everyone. Well, my one lantern." },
+      { "id": "cockatiel-lunarnewyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Sweeping out what doesn’t fit. Very wise for a new year." },
+      { "id": "cockatiel-lunarnewyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” released. Now there’s room for the good luck to land." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-lunarnewyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving with the parade. Keep marching." },
+      { "id": "cockatiel-lunarnewyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on time. Don’t dance ahead of the drum." },
+      { "id": "cockatiel-lunarnewyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "The dragon for “{goal}” is dragging its tail. Lift it with a twenty-minute session." },
+      { "id": "cockatiel-lunarnewyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is trailing at the back. Book one small session." },
+      { "id": "cockatiel-lunarnewyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck at the gate. Which small action opens it?" },
+      { "id": "cockatiel-lunarnewyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Nothing on “{goal}” lately. Light one lantern: the next tiny task." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-lunarnewyear.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} items swept out. A clean house for the new year." },
+      { "id": "cockatiel-lunarnewyear.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is spotless. Luck can walk right in. So can my solo." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-lunarnewyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” leads the parade now. What’s its first step?" },
+      { "id": "cockatiel-lunarnewyear.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the dragon’s head. Make it dance: one task today." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-lunarnewyear.taskDropped.any", "mood": "pleased", "text": "“{task}” leaves the parade. One less float to drag down the street. Lovely." },
+      { "id": "cockatiel-lunarnewyear.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}”, swept out the door. Lighter year already." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-lunarnewyear.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Back from the family visits? Open Now and choose one." },
+      { "id": "cockatiel-lunarnewyear.welcomeBack.any-second", "mood": "worried", "text": "{days} days without hearing my whistle? Brave. Ease in: Today first, then one small task." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-lunarnewyear.weekRecap.any", "mood": "smug", "text": "Another week of the new year behind you. What would you sweep out?" },
+      { "id": "cockatiel-lunarnewyear.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A lucky number? No, hard work. Which one counts most?" },
+      { "id": "cockatiel-lunarnewyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. Fresh starts are allowed. Begin with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-lunarnewyear.streaksSafe.any", "mood": "pleased", "text": "Finish today’s steps first. Your days off won’t break the daily streaks. They pause and wait." },
+      { "id": "cockatiel-lunarnewyear.streaksSafe.any-second", "mood": "sleepy", "text": "Go enjoy your days off. Your daily streaks hang still like lanterns until you return. Today first." }
+    ]
+  }
+}

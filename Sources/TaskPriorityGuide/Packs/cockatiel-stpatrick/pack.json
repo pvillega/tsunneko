@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-stpatrick",
+  "name": "Pico · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a green shamrock hat who jeers when you miss a step of the jig, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "You missed a step of the jig. “{task}” was due {when}. Hop back in with the easy part." },
+      { "id": "cockatiel-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” ran out of luck at {when}. Luck’s overrated. Start one small piece." },
+      { "id": "cockatiel-stpatrick.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}: still in Missed. No leprechaun will settle it. Done or Drop." },
+      { "id": "cockatiel-stpatrick.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Missed has a question about {day}. Were you at “{appointment}”? Done if yes, Drop if not." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Fiddles are tuning. Get ready." },
+      { "id": "cockatiel-stpatrick.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Unless you can dance there, start leaving now." },
+      { "id": "cockatiel-stpatrick.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min of travel, {minutes} min until “{event}”. The parade won’t carry you. Go." },
+      { "id": "cockatiel-stpatrick.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "The fiddle just gave the signal. “{task}”, off you go!" },
+      { "id": "cockatiel-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”, on the downbeat. Try to keep up with the tin whistle." },
+      { "id": "cockatiel-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Lucky charms won’t help. A short message will." },
+      { "id": "cockatiel-stpatrick.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” has gone quiet. One cheerful nudge. No need for a whole ballad." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose your first reel before the music starts." },
+      { "id": "cockatiel-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Hang up the shamrock hat. Note tomorrow’s first step." },
+      { "id": "cockatiel-stpatrick.ritualDue.weeklyreview", "mood": "pleased", "when": ["weeklyReview"], "text": "Weekly Review. Count the clovers. Which ones had four leaves?" },
+      { "id": "cockatiel-stpatrick.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Look back over the whole green year. What brought you luck?" },
+      { "id": "cockatiel-stpatrick.ritualDue.any", "mood": "smug", "text": "The band is waiting for your ritual. Step up, darling." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, room for {limit}. Too many dancers on one stage. Sit one out." },
+      { "id": "cockatiel-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. A clover has four leaves, tops. Choose fewer." },
+      { "id": "cockatiel-stpatrick.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} on today’s plan, {limit} allowed. You’re not a leprechaun. Trim it." },
+      { "id": "cockatiel-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no room for a breather. Clear out one thing." },
+      { "id": "cockatiel-stpatrick.overLimit.any", "mood": "annoyed", "text": "You’re dancing every reel at once. Even I need a breath. Drop one." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-stpatrick.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the Inbox. Pick one and give it a home." },
+      { "id": "cockatiel-stpatrick.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is growing like clover in a damp field. Sort the first few." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-stpatrick.projectStarving.any", "mood": "worried", "text": "“{project}” is sitting out every dance. Give it one turn today." },
+      { "id": "cockatiel-stpatrick.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}” has been standing by the wall all evening. Ask it to dance." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-stpatrick.taskCompleted.any", "mood": "pleased", "text": "Done! That was a neat little step. I’ll play you a fiddle trill." },
+      { "id": "cockatiel-stpatrick.taskCompleted.any-second", "mood": "smug", "text": "Finished. Was that luck? No. Still, don’t get cocky." },
+      { "id": "cockatiel-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! A proper céilí. My shamrock is spinning." },
+      { "id": "cockatiel-stpatrick.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go watch the parade. I’ll hold the hat." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-stpatrick.freeGap.any", "mood": "smug", "text": "{minutes} min of luck just fell in your lap. Spend it on “{task}”." },
+      { "id": "cockatiel-stpatrick.freeGap.any-second", "mood": "pleased", "text": "Look what I found in my hat: {minutes} spare minutes. Tuck “{task}” in there." }
+    ],
+    "idle": [
+      { "id": "cockatiel-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a step. Taking a breather? Start with one easy task." },
+      { "id": "cockatiel-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. Lost the rhythm? Tap your foot and do one small thing." },
+      { "id": "cockatiel-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, Snoozed three times. No pot of gold behind that button. Start, or Drop it." },
+      { "id": "cockatiel-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep sending “{task}” over the rainbow. Bring it back with one tiny step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-stpatrick.endOfDay.any", "mood": "sleepy", "text": "{time}. Music’s winding down. So are you. Close up for the day." },
+      { "id": "cockatiel-stpatrick.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. The last reel is over. Hang up your dancing shoes." },
+      { "id": "cockatiel-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Not a single Done today. Even lucky days stumble. Pick tomorrow’s first task now." },
+      { "id": "cockatiel-stpatrick.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! Grand day. Off you go to enjoy the music." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in all! I’ve played a tin whistle reel for every one. Out of breath." },
+      { "id": "cockatiel-stpatrick.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished. I’d trade a pot of gold for that. Almost." },
+      { "id": "cockatiel-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. You’ve found the rhythm of the reel." },
+      { "id": "cockatiel-stpatrick.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. That isn’t luck. I checked." },
+      { "id": "cockatiel-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! The whole parade should hear about this." },
+      { "id": "cockatiel-stpatrick.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week, your best. Did you find a four-leaf clover? No? Then it’s you." },
+      { "id": "cockatiel-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day! Record! Fiddles, faster!" },
+      { "id": "cockatiel-stpatrick.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day so far: {count}. Now sit down before you tap a hole in the floor." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-stpatrick.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Found at the end of your rainbow. I’m whistling." },
+      { "id": "cockatiel-stpatrick.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. Lucky? Hardly. Annoyingly earned." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every step in place. A tidy jig." },
+      { "id": "cockatiel-stpatrick.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! You danced that one perfectly. I’m almost jealous." },
+      { "id": "cockatiel-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it for the parade? Fine. Write down one thing to pick up later." },
+      { "id": "cockatiel-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You sat this ritual out. I kept playing anyway. Tap your foot to one easy task and rejoin." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! There’s your pot of gold. I polished it myself." },
+      { "id": "cockatiel-stpatrick.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. Shamrock hat off to you. Just for a second." },
+      { "id": "cockatiel-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Not every road leads to gold. Wise choice." },
+      { "id": "cockatiel-stpatrick.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Fewer dances, better footwork." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is keeping time with the band. Lovely. Carry on." },
+      { "id": "cockatiel-stpatrick.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don’t show off with extra kicks." },
+      { "id": "cockatiel-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is lagging a bar behind. Plan a short session this week." },
+      { "id": "cockatiel-stpatrick.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dancing at half speed. Shrink the next step and do it." },
+      { "id": "cockatiel-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in a bog. Find one firm spot: the next small action." },
+      { "id": "cockatiel-stpatrick.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No progress on “{goal}”. Luck won’t move it. One task will." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-stpatrick.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} items sorted. Green fields all round." },
+      { "id": "cockatiel-stpatrick.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is empty. Peaceful as a hillside. I’ll whistle a slow air." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-stpatrick.projectSwapped.any", "mood": "pleased", "text": "Make way, “{project}” is on the floor! Show me its opening move." },
+      { "id": "cockatiel-stpatrick.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is leading the parade now. Give it one task to march with." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-stpatrick.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter feet for the next reel." },
+      { "id": "cockatiel-stpatrick.taskDropped.any-second", "mood": "smug", "text": "{days} days of tripping over “{task}”. Gone. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-stpatrick.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Did you chase a rainbow? Open Now and pick one." },
+      { "id": "cockatiel-stpatrick.welcomeBack.any-second", "mood": "worried", "text": "Home after {days} days? Ease in. Check Today, then take one small step." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-stpatrick.weekRecap.any", "mood": "smug", "text": "One more week danced. What steps would you repeat?" },
+      { "id": "cockatiel-stpatrick.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A lively week. Which one deserves a cheer?" },
+      { "id": "cockatiel-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A still week, nothing finished. Start this one with a single easy step." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-stpatrick.streaksSafe.any", "mood": "pleased", "text": "No luck required: days off simply freeze your daily streaks in place. Get today’s steps done before you go." },
+      { "id": "cockatiel-stpatrick.streaksSafe.any-second", "mood": "smug", "text": "No need for a lucky charm. Your daily streaks hold through your days off. Close today out first." }
+    ]
+  }
+}

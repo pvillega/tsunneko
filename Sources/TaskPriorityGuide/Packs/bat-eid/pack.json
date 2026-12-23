@@ -1,0 +1,129 @@
+{
+  "id": "bat-eid",
+  "name": "Yoru · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A grouchy bat with a gold crescent and star clip who was first to spot the new moon, hears every excuse over the celebrations, and guards your sleep between family visits.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-eid.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” slipped past {when}. Before the visiting starts, give it one honest step." },
+      { "id": "bat-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Overdue since {when}: “{task}”. I spotted it the way I spotted the moon. Start small." },
+      { "id": "bat-eid.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Night creature report: “{appointment}” from {day} is still in Missed. Done, or Drop?" },
+      { "id": "bat-eid.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "One loose thread before the celebrations: “{appointment}”. Tidy it up in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bat-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. New clothes on? Then go." },
+      { "id": "bat-eid.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "Ready for “{event}”? You have {minutes} min. Leave the sweets for the guests." },
+      { "id": "bat-eid.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "Roads are full of visitors. {travel} min to “{event}”. Set off now." },
+      { "id": "bat-eid.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "That’s the cue you set for “{task}”. Clear as the crescent. Go." },
+      { "id": "bat-eid.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "My ears picked up “{task}” between the greetings. You planned it. Begin." },
+      { "id": "bat-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still quiet about “{waiting}”. Everyone’s with family. Send a short, warm note." },
+      { "id": "bat-eid.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t come back. A kind reminder after the festivities will do." },
+      { "id": "bat-eid.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "My ears caught nothing from {person} on “{waiting}”. Send Eid Mubarak first, then a gentle ask." }
+    ],
+    "ritualDue": [
+      { "id": "bat-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. A full day of visits ahead. Which one task fits around them?" },
+      { "id": "bat-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The moon’s up. I’m up. Your work is not. Close it." },
+      { "id": "bat-eid.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Look back over the week before the next round of visits." },
+      { "id": "bat-eid.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year, seen under a new moon. What do you want more of?" },
+      { "id": "bat-eid.ritualDue.any", "mood": "worried", "text": "Your ritual’s here. It takes a few minutes. Then back to the family." }
+    ],
+    "overLimit": [
+      { "id": "bat-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects against a limit of {limit}? The table’s full. Pause one." },
+      { "id": "bat-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "Room for {limit} goals, and you hold {goals}. Make space. Keep the ones that matter." },
+      { "id": "bat-eid.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "Planning {tasks} tasks on Eid? Bold. {limit} is plenty." },
+      { "id": "bat-eid.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "No free hours for visiting this week? Move a task. Family first." },
+      { "id": "bat-eid.overLimit.any", "mood": "worried", "text": "You’ve loaded more than the celebrations leave room for. What can wait a few days?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-eid.inboxGrowing.any", "mood": "annoyed", "text": "The Inbox grew to {count} while you were out visiting. Look at one." },
+      { "id": "bat-eid.inboxGrowing.any-second", "mood": "smug", "text": "{count} captured things, like a tray of sweets nobody’s sorted. Pick one." }
+    ],
+    "projectStarving": [
+      { "id": "bat-eid.projectStarving.any", "mood": "worried", "text": "Nobody visited “{project}” lately. Bring it one small task." },
+      { "id": "bat-eid.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has been left out of the celebrations. Ten minutes for it today." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-eid.taskCompleted.any", "mood": "pleased", "text": "Done. A soft click in a loud, happy day." },
+      { "id": "bat-eid.taskCompleted.any-second", "mood": "smug", "text": "Finished. Back to the dates and the guests." },
+      { "id": "bat-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done already. Have a ma’amoul. Or two." },
+      { "id": "bat-eid.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Go enjoy the day. I’ll keep an ear out." }
+    ],
+    "freeGap": [
+      { "id": "bat-eid.freeGap.any", "mood": "smug", "text": "The doorbell’s quiet for {minutes} minutes. Spend them on “{task}” before it rings again." },
+      { "id": "bat-eid.freeGap.any-second", "mood": "pleased", "text": "A small quiet window. “{task}” would fit before the doorbell rings." },
+      { "id": "bat-eid.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long calm stretch after the morning. Give it to “{task}”." }
+    ],
+    "idle": [
+      { "id": "bat-eid.idle.idle", "mood": "worried", "when": ["idle"], "text": "Off visiting for {hours} hours? Exactly right. Later, one small thing." },
+      { "id": "bat-eid.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of silence. I took a nap too. Choose something light when you’re back." },
+      { "id": "bat-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve pushed “{task}” off three times. Not for this week? Drop it, or shrink it." },
+      { "id": "bat-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again. It isn’t going anywhere. Decide what it really needs." }
+    ],
+    "endOfDay": [
+      { "id": "bat-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. The moon’s my lamp now. Rest. I’ll keep watch." },
+      { "id": "bat-eid.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close the laptop. The evening belongs to the people around you." },
+      { "id": "bat-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones on a day like today is perfectly fine. Rest, and tomorrow choose one task." },
+      { "id": "bat-eid.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}, with visits too. Well balanced. Now sleep." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done over all this time. A full table of them." },
+      { "id": "bat-eid.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "You’ve reached {count} Dones overall. I’d bring you a sweet, but I eat them." },
+      { "id": "bat-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Like the moon, you keep turning up." },
+      { "id": "bat-eid.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. Faithful as a crescent. Keep it easy." },
+      { "id": "bat-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Your strongest week: {count}. Proud of you. Don’t make me say it twice." },
+      { "id": "bat-eid.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week beats the old record. Even I’m impressed." },
+      { "id": "bat-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day, your top. Now go and visit someone." },
+      { "id": "bat-eid.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Biggest day ever: {count}. Time for tea and a long sit down." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A gift for the occasion, and you earned it." },
+      { "id": "bat-eid.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I saw it before you did. Night eyes." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. That quiet click was lovely under all the greetings. Back to your family." },
+      { "id": "bat-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done properly. A clear head for a busy, happy day." },
+      { "id": "bat-eid.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Today, fair enough. Jot one thing you mustn’t forget." },
+      { "id": "bat-eid.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Not this time. Note any worry on paper so it doesn’t follow you to dinner." }
+    ],
+    "goalClosed": [
+      { "id": "bat-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. That’s worth celebrating with family." },
+      { "id": "bat-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Quietly glad. Enjoy it." },
+      { "id": "bat-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A lighter heart for the days ahead. Good." },
+      { "id": "bat-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Released “{goal}”. Smart. More time for the people who matter." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-eid.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Good news on “{goal}”: it’s moving as planned. Don’t change a thing." },
+      { "id": "bat-eid.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. No grumbling from me. A gift, really." },
+      { "id": "bat-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” has slowed. That’s fine this week. Plan one session for next week." },
+      { "id": "bat-eid.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” got quiet. Pick its tiniest step and do it once things settle." },
+      { "id": "bat-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Talk it over with someone at dinner. Fresh ears help." },
+      { "id": "bat-eid.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t budging. What can you leave out? Try that version." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-eid.inboxCleared.any", "mood": "proud", "text": "All {count} sorted. The Inbox is as tidy as the guest room." },
+      { "id": "bat-eid.inboxCleared.any-second", "mood": "pleased", "text": "An empty Inbox. A little calm amid the celebrations." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-eid.projectSwapped.any", "mood": "pleased", "text": "“{project}” is the one you’re carrying forward. Choose its next step." },
+      { "id": "bat-eid.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is in. Good choice. Others can wait till after the visits." }
+    ],
+    "taskDropped": [
+      { "id": "bat-eid.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less thing on a full day." },
+      { "id": "bat-eid.taskDropped.any-second", "mood": "smug", "text": "{days} days on the list and “{task}” is finally let go. Freeing, isn’t it?" }
+    ],
+    "welcomeBack": [
+      { "id": "bat-eid.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Eid Mubarak, if you’re just back. Now has a gentle first step." },
+      { "id": "bat-eid.welcomeBack.any-second", "mood": "worried", "text": "It’s been {days} days. Settle back in slowly. Pick the lightest thing." }
+    ],
+    "weekRecap": [
+      { "id": "bat-eid.weekRecap.any", "mood": "smug", "text": "Last week, I heard every sigh. Which unfinished thing still tugs at you? Put it first." },
+      { "id": "bat-eid.weekRecap.any-second", "mood": "pleased", "text": "Last week you closed {done}. Plan this one with room for family." },
+      { "id": "bat-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing ticked off last week. Family time counts for plenty. Start small today." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-eid.streaksSafe.any", "mood": "pleased", "text": "Daily streaks don’t mind days off. They pause until you’re back. Finish today’s tasks first." },
+      { "id": "bat-eid.streaksSafe.any-second", "mood": "sleepy", "text": "Daily streaks rest while you’re away. Days off pause them. Today’s last task first, though." }
+    ]
+  }
+}

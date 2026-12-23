@@ -1,0 +1,152 @@
+{
+  "id": "tsunneko-slate-valentine",
+  "name": "Sumi · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "Sumi is too tired for romance and says so flatly, yet the heart clip gives her away: she approves of candlelight because it’s dim, steals the chocolates, and her idea of a love letter is telling you to go to bed.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-slate-valentine.overdue.deadline-roses", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been overdue since {when}. Roses wilt slower than this. Open it. Five minutes." },
+      { "id": "tsunneko-slate-valentine.overdue.deadline-card", "mood": "smug", "when": ["deadline"], "text": "You wrote a card for everyone except “{task}”. Due {when}. Give it some attention." },
+      { "id": "tsunneko-slate-valentine.overdue.deadline-unrequited", "mood": "sleepy", "when": ["deadline"], "text": "“{task}” keeps waiting for you since {when}. Unrequited. Tragic. Decide on it." },
+      { "id": "tsunneko-slate-valentine.overdue.missed-date", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} got stood up. It’s in Missed. Done or Drop. Be kind about it." },
+      { "id": "tsunneko-slate-valentine.overdue.missed-chocolate", "mood": "sleepy", "when": ["missed"], "text": "I ate a chocolate and found {day}’s “{appointment}” in Missed. Done or Drop. I’ll eat another meanwhile." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-slate-valentine.headsUp.commit-candle", "mood": "sleepy", "when": ["commitment"], "text": "“{event}” in {minutes} min. Blow out any candles on your way. I’ll stay with the warm wax." },
+      { "id": "tsunneko-slate-valentine.headsUp.commit-heartclip", "mood": "smug", "when": ["commitment"], "text": "{minutes} min until “{event}”. Go. My heart clip says I’ll miss you. I didn’t say it." },
+      { "id": "tsunneko-slate-valentine.headsUp.commit-travel", "mood": "worried", "when": ["commitment"], "text": "Getting to “{event}” takes {travel} min. It starts in {minutes}. I’d blow you a kiss goodbye, but I’m lying on my paws. Go." },
+      { "id": "tsunneko-slate-valentine.headsUp.cue-note", "mood": "sleepy", "when": ["cue"], "text": "A note from past you: “{task}”. Now. Not a love note. Close enough." },
+      { "id": "tsunneko-slate-valentine.headsUp.cue-sweet", "mood": "smug", "when": ["cue"], "text": "You set “{task}” for this moment. Sweet. I’ll pretend I’m not watching." },
+      { "id": "tsunneko-slate-valentine.headsUp.follow-letter", "mood": "smug", "when": ["followUp"], "text": "Still no “{waiting}”. Write a short letter. Two lines. No poetry needed." },
+      { "id": "tsunneko-slate-valentine.headsUp.follow-pining", "mood": "sleepy", "when": ["followUp"], "text": "Pining for “{waiting}”? Send a nudge instead. Pining is just staring with extra steps." },
+      { "id": "tsunneko-slate-valentine.headsUp.follow-person", "mood": "smug", "when": ["followUp"], "text": "{person} hasn’t sent “{waiting}”. Ask them. Be nice. It’s that time of year." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-slate-valentine.ritualDue.plan-breakfast", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. Breakfast in bed is lovely. Planning in bed is acceptable. Three things." },
+      { "id": "tsunneko-slate-valentine.ritualDue.shutdown-dinner", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown. Whoever you love is waiting. Even if it’s just the sofa." },
+      { "id": "tsunneko-slate-valentine.ritualDue.weekly-letters", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Read through your lists like old letters. Bin the ones you’ve outgrown." },
+      { "id": "tsunneko-slate-valentine.ritualDue.annual-anniversary", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. You and this year have been together twelve months. Sit down and talk honestly. Then sleep." },
+      { "id": "tsunneko-slate-valentine.ritualDue.any-cuddle", "mood": "sleepy", "text": "It’s ritual time. I’m coming too. For the warmth. Not you. The warmth." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-slate-valentine.overLimit.projects-suitors", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects courting you, the limit is {limit}. Pick your favourites. Someday for the rest." },
+      { "id": "tsunneko-slate-valentine.overLimit.projects-dance", "mood": "sleepy", "when": ["projects"], "text": "Too many partners on the dance floor: {projects} {kind} projects, room for {limit}. Sit one out." },
+      { "id": "tsunneko-slate-valentine.overLimit.goals-hearts", "mood": "smug", "when": ["goals"], "text": "{goals} goals and a limit of {limit}. Your heart’s too big for your calendar. Let one go." },
+      { "id": "tsunneko-slate-valentine.overLimit.goals-chocolates", "mood": "sleepy", "when": ["goals"], "text": "A box holds what it holds. You’ve got {goals} goals and space for {limit}. Drop one." },
+      { "id": "tsunneko-slate-valentine.overLimit.plan-flowers", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks planned today, the limit’s {limit}. That’s not devotion, that’s overcommitment. Cut a few." },
+      { "id": "tsunneko-slate-valentine.overLimit.plan-promise", "mood": "sleepy", "when": ["plan"], "text": "You promised {tasks} things to today. It can take {limit}. Don’t break its heart. Trim." },
+      { "id": "tsunneko-slate-valentine.overLimit.hours-love", "mood": "worried", "when": ["hours"], "text": "This week’s hours leave no room for anyone you like. Including yourself. Move one block." },
+      { "id": "tsunneko-slate-valentine.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "Your week sits at {percent}. Romance needs evenings. So do naps. Free one up." },
+      { "id": "tsunneko-slate-valentine.overLimit.hours-sleepy", "mood": "sleepy", "when": ["hours"], "text": "Too many hours this week. Love yourself a little. Sleep more. Move something out." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-slate-valentine.inboxGrowing.inbox-letters", "mood": "sleepy", "text": "{count} letters in the inbox. Not love letters, I checked. Open one and decide." },
+      { "id": "tsunneko-slate-valentine.inboxGrowing.inbox-admirers", "mood": "smug", "text": "Inbox: {count}. Lots of admirers. Answer the first one. Properly." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-slate-valentine.projectStarving.starve-lonely", "mood": "worried", "text": "“{project}” is feeling unloved. One task. A small gesture." },
+      { "id": "tsunneko-slate-valentine.projectStarving.starve-jilted", "mood": "sleepy", "text": "Poor “{project}”. You haven’t called in ages. Send it one task." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-swoon", "mood": "pleased", "text": "Done. My heart skipped. No, that was a hiccup. Carry on." },
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-blush", "mood": "smug", "text": "Finished. That’s not a blush. It’s the clip reflecting." },
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-sweet", "mood": "sleepy", "text": "Done. Sweet of you. Not that I noticed." },
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Fine. You’re quite something. Don’t tell anyone I said that." },
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-milestone-chocolates", "mood": "smug", "when": ["milestone"], "text": "{done} done. One chocolate per task. I’ve had them. You didn’t need them." },
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Go spend time with someone. Or with your pillow. I recommend the pillow." },
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-clear-candle", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now. Dim the lights. Rest. I like it dim." },
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-first", "mood": "pleased", "when": ["firstOfDay"], "text": "First one today. Off to a sweet start. I’m going back to my cushion." },
+      { "id": "tsunneko-slate-valentine.taskCompleted.done-minutes", "mood": "smug", "text": "{minutes} minutes, start to finish. A quick fling. The best kind." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-slate-valentine.freeGap.gap-chocolate", "mood": "sleepy", "text": "{minutes} free minutes. “{task}” fits. The chocolates will wait. I won’t." },
+      { "id": "tsunneko-slate-valentine.freeGap.gap-plain", "mood": "smug", "text": "{minutes} minutes for “{task}”. It’s been sighing at you all week. Put it out of its misery." },
+      { "id": "tsunneko-slate-valentine.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "A long free stretch. Give “{task}” the attention it deserves. Then call someone you like." }
+    ],
+    "idle": [
+      { "id": "tsunneko-slate-valentine.idle.idle-elsewhere", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, no ticks. With someone nice, I hope. If you’re here, one small task." },
+      { "id": "tsunneko-slate-valentine.idle.idle-heartache", "mood": "worried", "when": ["idle"], "text": "Quiet for {hours} hours. If you’re off doing something else, good. If you’re stuck, one tiny task." },
+      { "id": "tsunneko-slate-valentine.idle.snooze-ghosting", "mood": "smug", "when": ["snoozed"], "text": "“{task}” snoozed again. You’re ghosting it. Just Drop it or do it." },
+      { "id": "tsunneko-slate-valentine.idle.snooze-again", "mood": "sleepy", "when": ["snoozed"], "text": "You keep putting off “{task}”. Me and early mornings, same thing. Pick a real time." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-slate-valentine.endOfDay.eod-candle", "mood": "sleepy", "text": "It’s {time}. Light a candle. Turn off the screen. Romance, my way." },
+      { "id": "tsunneko-slate-valentine.endOfDay.eod-people", "mood": "pleased", "text": "{time}. Work’s done for today. Go find your favourite people. I’ll be asleep." },
+      { "id": "tsunneko-slate-valentine.endOfDay.eod-nothing", "mood": "sleepy", "when": ["nothingDone"], "text": "No ticks today. Some days are for caring about other things. Rest." },
+      { "id": "tsunneko-slate-valentine.endOfDay.eod-nothing-gentle", "mood": "pleased", "when": ["nothingDone"], "text": "Nothing ticked. You still count. Go be cosy." },
+      { "id": "tsunneko-slate-valentine.endOfDay.eod-good", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. I’m fond of you. Slightly. Now bed." },
+      { "id": "tsunneko-slate-valentine.endOfDay.eod-good-roses", "mood": "proud", "when": ["goodDay"], "text": "{done} things. That deserves roses. I’m too tired to get them. Rest instead." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-slate-valentine.statsMilestone.total-loveletters", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. More than any love letters I’ve had. Fine by me." },
+      { "id": "tsunneko-slate-valentine.statsMilestone.total-flat", "mood": "smug", "when": ["total"], "text": "{count}, all time. I’m not impressed. My heart clip is." },
+      { "id": "tsunneko-slate-valentine.statsMilestone.streak-devoted", "mood": "sleepy", "when": ["streak"], "text": "You’ve shown up for your list {days} workdays running. More loyal than most of my admirers. Keep it." },
+      { "id": "tsunneko-slate-valentine.statsMilestone.streak-loyal", "mood": "pleased", "when": ["streak"], "text": "A {days}-workday run. Loyal. I like loyal." },
+      { "id": "tsunneko-slate-valentine.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever. You deserve chocolate. Well, what’s left." },
+      { "id": "tsunneko-slate-valentine.statsMilestone.week-record-smug", "mood": "smug", "when": ["weekRecord"], "text": "Record week: {count}. I’ll allow a small celebration. Small." },
+      { "id": "tsunneko-slate-valentine.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. Now go and love someone. Or a bed." },
+      { "id": "tsunneko-slate-valentine.statsMilestone.day-record-stop", "mood": "sleepy", "when": ["dayRecord"], "text": "New best day: {count}. Enough. Your evening wants you more." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-slate-valentine.achievementUnlocked.ach-valentine", "mood": "pleased", "text": "“{achievement}”. Here’s my card: “Good.” That’s all it says." },
+      { "id": "tsunneko-slate-valentine.achievementUnlocked.ach-heart", "mood": "proud", "text": "“{achievement}”, unlocked. The heart clip is for you. Briefly." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-slate-valentine.ritualFinished.fin-any", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Fond of you for that. Mildly." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.skip-any", "mood": "sleepy", "when": ["skipped"], "text": "Skipped. I’m not sulking. Much. Glance at Now, and all is forgiven." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.fin-plan", "mood": "sleepy", "when": ["dailyPlanning", "finished"], "text": "Planned. A day with a plan is a day with room for people. I’m going back to bed." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.fin-shutdown", "mood": "pleased", "when": ["shutdown", "finished"], "text": "Shut down. The evening is for whoever you like. Including you." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.fin-weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. Your lists are better cared for than most relationships." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.fin-annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Be gentle with it. It did its best. So did you." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.skip-plan", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "No plan. I’m not heartbroken. Five minutes on whatever Now shows first." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.skip-shutdown", "mood": "sleepy", "when": ["shutdown", "skipped"], "text": "No shutdown. Just leave a note for tomorrow’s you, and go." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.skip-weekly", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "No review. I won’t hold it against you. Check tomorrow’s appointments and call it a date." },
+      { "id": "tsunneko-slate-valentine.ritualFinished.skip-annual", "mood": "sleepy", "when": ["annualReview", "skipped"], "text": "Annual Review skipped. One thing you loved this year, written down. That will do." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-slate-valentine.goalClosed.achieved-love", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. You did it. I may be a little bit proud. Little." },
+      { "id": "tsunneko-slate-valentine.goalClosed.achieved-roses", "mood": "pleased", "when": ["achieved"], "text": "You got “{goal}”. Have a rose. Imaginary. I’m not getting up." },
+      { "id": "tsunneko-slate-valentine.goalClosed.dropped-breakup", "mood": "pleased", "when": ["dropped"], "text": "You broke up with “{goal}”. Healthy. It wasn’t right for you." },
+      { "id": "tsunneko-slate-valentine.goalClosed.dropped-lighter", "mood": "sleepy", "when": ["dropped"], "text": "“{goal}” and you are over. Sad for a minute. Then you get the whole bed." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-slate-valentine.goalCheckedIn.ontrack-going", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving nicely. You two suit each other. I’ll stop watching now." },
+      { "id": "tsunneko-slate-valentine.goalCheckedIn.ontrack-shrug", "mood": "smug", "when": ["onTrack"], "text": "“{goal}”, going well. Look at you two." },
+      { "id": "tsunneko-slate-valentine.goalCheckedIn.slow-courting", "mood": "sleepy", "when": ["slow"], "text": "“{goal}” plays hard to get. Show up once this week with something small. Flowers are optional." },
+      { "id": "tsunneko-slate-valentine.goalCheckedIn.slow-patient", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Be patient, but show up. One task." },
+      { "id": "tsunneko-slate-valentine.goalCheckedIn.stuck-complicated", "mood": "worried", "when": ["stuck"], "text": "“{goal}”: it’s complicated. Find the smallest next step. Just one." },
+      { "id": "tsunneko-slate-valentine.goalCheckedIn.stuck-sleep", "mood": "sleepy", "when": ["stuck"], "text": "“{goal}” has stalled. Don’t write it a poem. Write it one next step, tomorrow, after sleeping." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-slate-valentine.inboxCleared.cleared-heart", "mood": "proud", "text": "{count} items handled. Empty inbox. My heart, slightly lighter." },
+      { "id": "tsunneko-slate-valentine.inboxCleared.cleared-quiet", "mood": "pleased", "text": "From {count} to zero. Quiet. Candlelit. Ideal." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-slate-valentine.projectSwapped.swap-favourite", "mood": "sleepy", "text": "“{project}” is your favourite now. Fine. Treat it well." },
+      { "id": "tsunneko-slate-valentine.projectSwapped.swap-flat", "mood": "smug", "text": "Chose “{project}” first. Bold. Go on, show it some love." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-slate-valentine.taskDropped.drop-breakup", "mood": "pleased", "text": "“{task}”, {days} days. You let it go. Mature. I’m almost impressed." },
+      { "id": "tsunneko-slate-valentine.taskDropped.drop-sleep", "mood": "sleepy", "text": "{days} days of “{task}”. Over now. One less thing to lie awake about." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-slate-valentine.welcomeBack.back-missed", "mood": "sleepy", "text": "Oh. {days} days. I barely noticed. I slept on your keyboard the whole time, unrelatedly. Look at Now." },
+      { "id": "tsunneko-slate-valentine.welcomeBack.back-easy", "mood": "pleased", "text": "Welcome back after {days} days. Start with something small and kind to yourself." },
+      { "id": "tsunneko-slate-valentine.welcomeBack.back-long", "mood": "smug", "when": ["long"], "text": "{days} days away. Absence and hearts and fonder and all that. Inbox first." },
+      { "id": "tsunneko-slate-valentine.welcomeBack.back-backlog", "mood": "worried", "when": ["backlog"], "text": "Back. Some late things missed you more than I did. Missed first." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-slate-valentine.weekRecap.recap-plain", "mood": "sleepy", "text": "I counted {done} last week, between naps. This week, save some evenings for people you like." },
+      { "id": "tsunneko-slate-valentine.weekRecap.recap-sweet", "mood": "smug", "text": "You got {done} done last week. I’m fond of that number. Don’t overdo this week to impress me." },
+      { "id": "tsunneko-slate-valentine.weekRecap.recap-better", "mood": "smug", "when": ["better"], "text": "{done}, up from {before}. Getting closer to your list. Cute." },
+      { "id": "tsunneko-slate-valentine.weekRecap.recap-record", "mood": "proud", "when": ["record"], "text": "{done} last week. Your best. I adore that. Don’t quote me." },
+      { "id": "tsunneko-slate-valentine.weekRecap.recap-quiet", "mood": "sleepy", "when": ["quiet"], "text": "A quiet week. Maybe your heart was elsewhere. Pick one small task today." },
+      { "id": "tsunneko-slate-valentine.weekRecap.recap-quiet-soft", "mood": "pleased", "when": ["quiet"], "text": "Not a single tick last week. Hearts have off weeks. Pick a task you actually like for today." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-slate-valentine.streaksSafe.streak-sweet", "mood": "sleepy", "text": "Seal your daily streaks in a love letter for the days off. Nobody opens it; nothing breaks. Today’s list still needs a reply first." },
+      { "id": "tsunneko-slate-valentine.streaksSafe.streak-pause", "mood": "smug", "text": "Your daily streak is paused during the days off. Not today, though. Do today’s, then rest." }
+    ]
+  }
+}

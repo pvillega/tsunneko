@@ -1,0 +1,130 @@
+{
+  "id": "bee-spring",
+  "name": "Mitsu · Spring",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a cherry blossom wreath who scolds you for wasted trips across the orchard, then saves you the first spring honey for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-spring.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. The blossoms didn’t wait and neither should you. Land on it now." },
+      { "id": "bee-spring.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} came and went for “{task}”. Pick the smallest petal of it and start there." },
+      { "id": "bee-spring.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} is sitting in Missed. Done or Drop. One flap, not two." },
+      { "id": "bee-spring.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "You flew past “{appointment}” on {day}. Settle it in Missed so I can stop circling." }
+    ],
+    "headsUp": [
+      { "id": "bee-spring.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Fold up the picnic blanket and head over." },
+      { "id": "bee-spring.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. No detours through the orchard. Go straight there." },
+      { "id": "bee-spring.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min, and the trip takes {travel}. Wings on. Now." },
+      { "id": "bee-spring.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue, buzzed fresh this spring morning. Off you go." },
+      { "id": "bee-spring.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Right on time for “{task}”. The orchard is open. Start the first row." },
+      { "id": "bee-spring.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still nothing back on “{waiting}”? One polite buzz will do. No swarming." },
+      { "id": "bee-spring.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} hasn’t answered about “{waiting}”. Drop them a note on your way past." },
+      { "id": "bee-spring.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” has gone quiet. A short message now saves a long trip later." }
+    ],
+    "ritualDue": [
+      { "id": "bee-spring.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Map the blossoms before you fly. Which one opens first?" },
+      { "id": "bee-spring.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The petals are closing for the night. Yours should too." },
+      { "id": "bee-spring.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Out with the dead blossoms. I’m counting every wasted trip, so be ready." },
+      { "id": "bee-spring.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year of seasons. Show me which ones made honey." },
+      { "id": "bee-spring.ritualDue.any", "mood": "smug", "text": "Your ritual is ready. Quick visit, then back to the blossoms." }
+    ],
+    "overLimit": [
+      { "id": "bee-spring.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in bloom. The limit is {limit}. Prune one back." },
+      { "id": "bee-spring.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals sprouting at once. Keep {limit} and let the others wait for summer." },
+      { "id": "bee-spring.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} stops on today’s route? Cut it to {limit}. Even spring days end." },
+      { "id": "bee-spring.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is planted far too thick. Thin it out before anything wilts." },
+      { "id": "bee-spring.overLimit.any", "mood": "worried", "text": "Too many blossoms, not enough bee. Cross something off before you start." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-spring.inboxGrowing.any", "mood": "annoyed", "text": "{count} things blown into the Inbox like petals. Sweep up one." },
+      { "id": "bee-spring.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox has {count} visitors. Greet the oldest and send it somewhere useful." }
+    ],
+    "projectStarving": [
+      { "id": "bee-spring.projectStarving.any", "mood": "worried", "text": "“{project}” is still in its winter coat. Give it ten minutes of sunshine." },
+      { "id": "bee-spring.projectStarving.any-second", "mood": "annoyed", "text": "Nobody has watered “{project}” in ages. One small task. Today." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-spring.taskCompleted.any", "mood": "pleased", "text": "Done! That one went in the comb. Next blossom, please." },
+      { "id": "bee-spring.taskCompleted.any-second", "mood": "smug", "text": "Finished. Neat flight. I’d have done it faster, but fine." },
+      { "id": "bee-spring.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today and the orchard isn’t even fully open yet. Have some honey." },
+      { "id": "bee-spring.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Sit under the cherry tree. I saved you the sweet spot." }
+    ],
+    "freeGap": [
+      { "id": "bee-spring.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Don’t waste the trip." },
+      { "id": "bee-spring.freeGap.any-second", "mood": "pleased", "text": "A gap of {minutes} min, just right for “{task}”. Buzz in, buzz out." },
+      { "id": "bee-spring.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long sunny stretch for “{task}”. Stop for nectar halfway through." }
+    ],
+    "idle": [
+      { "id": "bee-spring.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a buzz. Lost in the blossoms? Come back and pick one task." },
+      { "id": "bee-spring.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Spring sun making you drowsy? Stretch your wings and try one small thing." },
+      { "id": "bee-spring.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. Flowers don’t wait that long. Do it or Drop it." },
+      { "id": "bee-spring.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze on “{task}”. Change the route, or let the wind take it." }
+    ],
+    "endOfDay": [
+      { "id": "bee-spring.endOfDay.any", "mood": "sleepy", "text": "{time}. The orchard is closing. Fly home and rest." },
+      { "id": "bee-spring.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Leave the rest of the blossoms for tomorrow. Off you go." },
+      { "id": "bee-spring.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "An empty basket today. Spring has plenty more days. Rest and try one tomorrow." },
+      { "id": "bee-spring.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. A full basket. I’m saving you the first jar of the season." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-spring.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. That’s a whole meadow, flower by flower." },
+      { "id": "bee-spring.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones. I counted every petal. Fine work." },
+      { "id": "bee-spring.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Regular as the blossom calendar." },
+      { "id": "bee-spring.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. You keep showing up like spring does. Stubbornly." },
+      { "id": "bee-spring.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. Best yet. The whole hive is waggling about it." },
+      { "id": "bee-spring.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "A record week of {count}. I take some credit for the nagging." },
+      { "id": "bee-spring.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day. Record! Now sit in the sun. That’s an order." },
+      { "id": "bee-spring.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} today, your best day. Don’t get greedy, the blossoms will keep." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-spring.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Fine. I’ll weave it into your wreath." },
+      { "id": "bee-spring.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked! A fresh blossom for your collection. Don’t brag." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-spring.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Tidy as a new hive. Back to work." },
+      { "id": "bee-spring.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "That ritual’s finished. See? No wasted flight at all." },
+      { "id": "bee-spring.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it. Then at least pick the next flower before you take off." },
+      { "id": "bee-spring.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today? Fine. Glance at Now so you don’t fly in circles." }
+    ],
+    "goalClosed": [
+      { "id": "bee-spring.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! In full bloom. I’ll pretend I’m not impressed." },
+      { "id": "bee-spring.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. That’s honey worth keeping. Rest a moment." },
+      { "id": "bee-spring.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One less field to fly across. More nectar for the rest." },
+      { "id": "bee-spring.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go? Smart. One less field to fly across." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-spring.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is blooming right on schedule. I’ll keep my stinger sheathed. For now." },
+      { "id": "bee-spring.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Told you regular visits work." },
+      { "id": "bee-spring.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is a late bloomer. Give it one short visit a day." },
+      { "id": "bee-spring.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling. Pick the tiniest next step and do it this week." },
+      { "id": "bee-spring.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t sprouted. Who could you ask for help?" },
+      { "id": "bee-spring.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck in the mud. Write down what’s blocking it. Then fix that." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-spring.inboxCleared.any", "mood": "proud", "text": "Inbox empty! Swept clean like a spring porch." },
+      { "id": "bee-spring.inboxCleared.any-second", "mood": "proud", "text": "From {count} down to nothing. Now that’s spring cleaning." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-spring.projectSwapped.any", "mood": "pleased", "text": "“{project}” is in season now. What’s the first flower?" },
+      { "id": "bee-spring.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the sunny spot. Plan one stop and fly." }
+    ],
+    "taskDropped": [
+      { "id": "bee-spring.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. A dead branch gone after {days} days. The tree thanks you." },
+      { "id": "bee-spring.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. No more wasted trips for that one." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-spring.welcomeBack.any", "mood": "pleased", "text": "{days} days away and the whole orchard bloomed. Check Now and pick one." },
+      { "id": "bee-spring.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days? Have some honey, then look at Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-spring.weekRecap.any", "mood": "smug", "text": "New week, new blossoms. Which trip last week was worth it?" },
+      { "id": "bee-spring.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Good pollen count. Pick this week’s first flower." },
+      { "id": "bee-spring.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Spring is long. One task today and we’re moving again." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-spring.streaksSafe.any", "mood": "pleased", "text": "Finish today’s flower first. Your daily streaks rest in the comb over your days off." },
+      { "id": "bee-spring.streaksSafe.any-second", "mood": "smug", "text": "Daily streaks don’t wilt on days off. They wait. Now wrap up today, please." },
+      { "id": "bee-spring.streaksSafe.any-third", "mood": "sleepy", "text": "Your time off pauses the daily streaks, so nothing breaks. Close today’s last task, then sleep." }
+    ]
+  }
+}

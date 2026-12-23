@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-easter",
+  "name": "Rascal · Easter",
+  "theme": "seasonal",
+  "tone": "A masked raccoon in floppy bunny ears who sneers at your egg hunt of a task list, then rolls you the one painted egg worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Rummaging for eggs, I found “{task}” instead. Due {when}. Worse prize. Start it anyway." },
+      { "id": "raccoon-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Behind the flowerpot: “{task}”, due {when}. Crack it open with one small step." },
+      { "id": "raccoon-easter.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Did you make it to “{appointment}” on {day}, or did it hide from you? Missed wants an answer." },
+      { "id": "raccoon-easter.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "An old egg: “{appointment}” from {day}. Missed has the two buttons. Pick one." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Ears up. Off you hop." },
+      { "id": "raccoon-easter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Basket down. Go." },
+      { "id": "raccoon-easter.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Drop the egg basket, I’ll mind it. Honest. “{event}” in {minutes}, {travel} min on the road." },
+      { "id": "raccoon-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Ooh, “{task}” in the grass. Pick it up." },
+      { "id": "raccoon-easter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Found one! “{task}”. Into the basket. Then do it." },
+      { "id": "raccoon-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "I’ve turned over every egg looking for “{waiting}”. Not there. Knock on the lid. Gently." },
+      { "id": "raccoon-easter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is still sitting in the nest somewhere. Ask after it today." },
+      { "id": "raccoon-easter.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} is sitting on “{waiting}”. Give them a gentle nudge." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Fill the basket with three. Not thirty." },
+      { "id": "raccoon-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Hide one clue for tomorrow. Then ears down." },
+      { "id": "raccoon-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Big egg hunt. Every bush, every corner." },
+      { "id": "raccoon-easter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Empty the year’s basket on the table. Count the golden ones." },
+      { "id": "raccoon-easter.ritualDue.any", "mood": "smug", "text": "Ritual time. Grab your basket. I’ll show you where things hide." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. That basket’s cracking. Take one egg out." },
+      { "id": "raccoon-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals? Too many eggs, one basket. Carry {limit}." },
+      { "id": "raccoon-easter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Greedy little bunny. Keep {limit}." },
+      { "id": "raccoon-easter.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "The week’s packed tighter than a chocolate box. Free up one slot." },
+      { "id": "raccoon-easter.overLimit.any", "mood": "worried", "text": "You’re juggling eggs. Something’s about to drop. Set one down on purpose." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. More eggs than anyone can find. Sort the top few." },
+      { "id": "raccoon-easter.inboxGrowing.any-second", "mood": "smug", "text": "Your inbox is a meadow full of hidden eggs. Pick up the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-easter.projectStarving.any", "mood": "worried", "text": "“{project}” is still hidden under a hedge. Find it. One task." },
+      { "id": "raccoon-easter.projectStarving.any-second", "mood": "annoyed", "text": "Nobody went looking for “{project}”. Hunt down twenty minutes for it." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-easter.taskCompleted.any", "mood": "smug", "text": "Done. Shiny foil wrapper. Mine." },
+      { "id": "raccoon-easter.taskCompleted.any-second", "mood": "pleased", "text": "Found and finished. Good eye. Next one in Now." },
+      { "id": "raccoon-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Basket’s getting heavy. I’m proud. A tiny bit." },
+      { "id": "raccoon-easter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now’s bare. You found every egg I hid. Rude. Have a hot cross bun, then Today." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-easter.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes under the bush. “{task}” fits right there." },
+      { "id": "raccoon-easter.freeGap.any-second", "mood": "pleased", "text": "A little hollow in the day. Tuck “{task}” in." },
+      { "id": "raccoon-easter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long gap! Plenty of time for “{task}”. Take it slow." }
+    ],
+    "idle": [
+      { "id": "raccoon-easter.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours hiding? You’re not the egg. Come out and pick one task." },
+      { "id": "raccoon-easter.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Too much chocolate? Me too. One easy task." },
+      { "id": "raccoon-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You keep re-hiding “{task}”. I know where it is. You know too. Do it or Drop it." },
+      { "id": "raccoon-easter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze. “{task}” is getting stale. Eat it or toss it." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-easter.endOfDay.any", "mood": "sleepy", "text": "{time}. Ears down, basket away." },
+      { "id": "raccoon-easter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Hunt’s over. Go have a bun." },
+      { "id": "raccoon-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No eggs found today. It happens. Hide an easy one for tomorrow." },
+      { "id": "raccoon-easter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{time}, and {done} tasks in the basket. Enough hunting. Off the lawn." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} finished tasks! Biggest egg hunt in history." },
+      { "id": "raccoon-easter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. I lined them up like painted eggs. Pretty." },
+      { "id": "raccoon-easter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. You hop back every single day." },
+      { "id": "raccoon-easter.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days straight. Don’t drop the basket now." },
+      { "id": "raccoon-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! Golden egg of a week." },
+      { "id": "raccoon-easter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Record week: {count}. I’d hide your trophy, but you’d find it." },
+      { "id": "raccoon-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Record hunt. Sit in the grass." },
+      { "id": "raccoon-easter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record: {count} in a day. Your basket’s never been this heavy. Put it down until tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Painted and shiny. You found the golden one." },
+      { "id": "raccoon-easter.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I hid it so well, but you found it anyway. Keep it." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. Every egg counted, none cracked." },
+      { "id": "raccoon-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All sorted. You’d win the hunt. Don’t get cocky." },
+      { "id": "raccoon-easter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Fine. Check nothing’s hiding past its date before you go." },
+      { "id": "raccoon-easter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? At least put one egg in tomorrow’s basket." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! The golden egg. You found it." },
+      { "id": "raccoon-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Have a chocolate. One. I’m counting." },
+      { "id": "raccoon-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” tossed out of the basket. Some finds are just painted rocks. Sharp eye." },
+      { "id": "raccoon-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Bye, “{goal}”. I won’t even fish it out for my stash. That’s how sure I am you chose well." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” keeps turning up in the basket, right where it should. Keep collecting." },
+      { "id": "raccoon-easter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Wait, is that a foil egg? Ignore me. Carry on." },
+      { "id": "raccoon-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Hunt for one small step today." },
+      { "id": "raccoon-easter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling through the grass. Twenty minutes on it today." },
+      { "id": "raccoon-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Let’s look under every leaf. What’s blocking it?" },
+      { "id": "raccoon-easter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Shake the bush. Write one next action." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-easter.inboxCleared.any", "mood": "proud", "text": "Inbox empty. I raided it for leftover chocolate eggs. Nothing. You’re thorough." },
+      { "id": "raccoon-easter.inboxCleared.any-second", "mood": "pleased", "text": "All {count} gone. I double-checked behind the shed. Nothing." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-easter.projectSwapped.any", "mood": "pleased", "text": "You picked “{project}” from the basket. Crack it open with one small task." },
+      { "id": "raccoon-easter.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets picked. Put one task in its basket." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-easter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. A cracked egg. Good to let it go." },
+      { "id": "raccoon-easter.taskDropped.any-second", "mood": "smug", "text": "{days} days hiding “{task}” from yourself. Now it’s gone. Clever." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-easter.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Lots of hiding spots to check. Start with Now." },
+      { "id": "raccoon-easter.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Some eggs went past their date. Late ones first." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-easter.weekRecap.any", "mood": "smug", "text": "Last week left eggs all over the lawn. Collect the good ones into this week." },
+      { "id": "raccoon-easter.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A basket worth showing off." },
+      { "id": "raccoon-easter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Empty basket last week. That’s allowed. Hide one easy egg for today." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-easter.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks stay hidden somewhere safe over your days off. Only I know where. Finish today first." },
+      { "id": "raccoon-easter.streaksSafe.any-second", "mood": "smug", "text": "I’ll sit on your daily streaks like a hen through your days off. Nothing hatches, nothing breaks. Today’s task first." }
+    ]
+  }
+}

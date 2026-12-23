@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-stpatrick",
+  "name": "Fugu · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in a green shamrock hat who puffs up at every extra demand, then hunts for your four-leaf clover of free time.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. No pot of gold for lateness. Do one bit now." },
+      { "id": "pufferfish-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} slipped past “{task}”. I’ve gone a little green. Start small." },
+      { "id": "pufferfish-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} landed in Missed. Done or Drop. Luck won’t sort it." },
+      { "id": "pufferfish-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Missed: “{appointment}” from {day}. Pick Done or Drop. Takes a second." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Leave now so you don’t need luck to make it." },
+      { "id": "pufferfish-stpatrick.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Finish up. The parade won’t wait and neither will they." },
+      { "id": "pufferfish-stpatrick.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{travel} min to travel, {minutes} until “{event}”. Out the door now." },
+      { "id": "pufferfish-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Luck is just starting on time." },
+      { "id": "pufferfish-stpatrick.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. I’ve tipped my shamrock hat at it." },
+      { "id": "pufferfish-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A short, friendly note. Spikes in." },
+      { "id": "pufferfish-stpatrick.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Give {person} a nudge about “{waiting}”. Light as a clover leaf." },
+      { "id": "pufferfish-stpatrick.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t arrived. One polite reminder, then leave it." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Fewer leaves than a clover, please. I need green space to puff in." },
+      { "id": "pufferfish-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Fold up the green and go rest." },
+      { "id": "pufferfish-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Find where the week got tangled. Untangle one knot." },
+      { "id": "pufferfish-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. What was your luckiest habit this year? Keep it." },
+      { "id": "pufferfish-stpatrick.ritualDue.any", "mood": "smug", "text": "Ritual’s up. A short one, and no luck required." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. More than a clover’s leaves. Park one." },
+      { "id": "pufferfish-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Even a lucky week can’t hold that. Let one go." },
+      { "id": "pufferfish-stpatrick.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? That’s not luck, that’s overload. {limit}, please." },
+      { "id": "pufferfish-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no green space left. Move one thing out." },
+      { "id": "pufferfish-stpatrick.overLimit.any", "mood": "worried", "text": "Too much. I’m swelling like a green balloon. Set something down." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-stpatrick.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. That’s not a lucky number. Sort one." },
+      { "id": "pufferfish-stpatrick.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is at {count}. Pluck the first, like a clover. Done." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-stpatrick.projectStarving.any", "mood": "worried", "text": "“{project}” is looking pale. Give it a little green today." },
+      { "id": "pufferfish-stpatrick.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” got left out of the parade. One step for it." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-stpatrick.taskCompleted.any", "mood": "smug", "text": "Done. Not luck. Skill. Don’t let it go to your head." },
+      { "id": "pufferfish-stpatrick.taskCompleted.any-second", "mood": "pleased", "text": "Finished. A little rainbow over here. Well, a small one." },
+      { "id": "pufferfish-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a pot of gold, if you ask me. I’m round with pride." },
+      { "id": "pufferfish-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Rest in the clover. You’ve earned it." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-stpatrick.freeGap.any", "mood": "smug", "text": "{minutes} min free. Lucky you. “{task}” fits." },
+      { "id": "pufferfish-stpatrick.freeGap.any-second", "mood": "pleased", "text": "A clear little meadow. Put “{task}” in it. Just that." },
+      { "id": "pufferfish-stpatrick.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long gap. Start “{task}”, then go for a walk somewhere green." },
+      { "id": "pufferfish-stpatrick.freeGap.short", "mood": "smug", "when": ["short"], "text": "{minutes} min. “{task}” only. No more leaves on this clover." }
+    ],
+    "idle": [
+      { "id": "pufferfish-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Searching for clovers? Pick a small task instead." },
+      { "id": "pufferfish-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours and nothing’s moved. Feeling stuck? Start with the easiest." },
+      { "id": "pufferfish-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. My shamrock hat is tilting from the puffing. Shrink it." },
+      { "id": "pufferfish-stpatrick.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps slipping. What’s the first leaf of it? Do that." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-stpatrick.endOfDay.any", "mood": "sleepy", "text": "{time}. Time to stop. Go enjoy the music." },
+      { "id": "pufferfish-stpatrick.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. I’m parading in front of your screen. Close it." },
+      { "id": "pufferfish-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No four-leaf clover today, and no Dones. It happens. Sleep. Tomorrow, the smallest task." },
+      { "id": "pufferfish-stpatrick.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A lucky day? No, a good one. Off you go." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done in total. I’m green, round and very proud. Not lucky. You." },
+      { "id": "pufferfish-stpatrick.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} total. Not luck. I’d know. I’m wearing the hat." },
+      { "id": "pufferfish-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "Your streak’s at {days} workdays. Steady, not lucky. Keep the pace gentle." },
+      { "id": "pufferfish-stpatrick.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day run. Nice. Don’t let it start pushing you." },
+      { "id": "pufferfish-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! Record. My shamrock’s spinning." },
+      { "id": "pufferfish-stpatrick.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week yet, {count}. Spend a little of that on rest." },
+      { "id": "pufferfish-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, your best. I’m puffed green with pride." },
+      { "id": "pufferfish-stpatrick.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. That’ll do. Stop before I burst." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-stpatrick.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Better than a pot of gold. I’m inflating." },
+      { "id": "pufferfish-stpatrick.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Four leaves out of four. I’m hiding a smile." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "There, the ritual’s finished. No luck involved. My spines are lying flat." },
+      { "id": "pufferfish-stpatrick.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "That’s the ritual finished. Neat as a clover patch." },
+      { "id": "pufferfish-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today. Fine. Jot down one thing for tomorrow." },
+      { "id": "pufferfish-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped. Okay. Check nothing urgent is hiding in the grass." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! The end of the rainbow. I’m all puffed up." },
+      { "id": "pufferfish-stpatrick.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. Lucky? No. You worked. I noticed." },
+      { "id": "pufferfish-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One less thing chasing rainbows. Good." },
+      { "id": "pufferfish-stpatrick.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Wise. More room in the meadow." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-stpatrick.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. No luck needed. Keep going as you are." },
+      { "id": "pufferfish-stpatrick.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving well. I’m flat with calm. Look." },
+      { "id": "pufferfish-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Don’t wait for luck. Pick a tiny step." },
+      { "id": "pufferfish-stpatrick.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dragging its feet. Make the next step easy to start." },
+      { "id": "pufferfish-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s in the way? Move that, not the whole goal." },
+      { "id": "pufferfish-stpatrick.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” won’t budge. A fresh plan beats a lucky charm." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-stpatrick.inboxCleared.any", "mood": "proud", "text": "{count} items, and every one is gone. Somebody fetch a fiddle. I’m doing a jig." },
+      { "id": "pufferfish-stpatrick.inboxCleared.any-second", "mood": "pleased", "text": "No more Inbox. A clean green field. Lovely." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-stpatrick.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active now. Start with one leaf." },
+      { "id": "pufferfish-stpatrick.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets a turn. Good choice. One small step." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-stpatrick.taskDropped.any", "mood": "pleased", "text": "Dropped “{task}” after {days} days. That’s a lucky escape." },
+      { "id": "pufferfish-stpatrick.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. Watch me shrink. Ah. Better." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-stpatrick.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Back for the green? Now has a good place to start." },
+      { "id": "pufferfish-stpatrick.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Go easy. One thing from Now." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-stpatrick.weekRecap.any", "mood": "smug", "text": "Last week. Where did you need a bit more luck? Plan more slack there." },
+      { "id": "pufferfish-stpatrick.weekRecap.any-second", "mood": "pleased", "text": "Last week brought {done} Dones. Fine work. Leave a green gap or two in this one." },
+      { "id": "pufferfish-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week had nothing Done. That’s fine. One small task to start." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-stpatrick.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks pause on your days off. Finish today, then go enjoy the green." },
+      { "id": "pufferfish-stpatrick.streaksSafe.any-second", "mood": "smug", "text": "Daily streaks don’t need luck on your days off. They’re paused. Today’s tasks first." }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "owl-graduation",
+  "name": "Fuku · Graduation",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a mortarboard with a gold tassel who fines you for overdue tasks in minutes, then saves you the front-row seat at the ceremony.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Late submission. Ten minutes on it, and I won’t mark you down." },
+      { "id": "owl-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past its deadline of {when}. Like any essay: write the first paragraph." },
+      { "id": "owl-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You missed “{appointment}” on {day}. Record it in Missed: Done or Drop. No marks lost." },
+      { "id": "owl-graduation.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Absent from “{appointment}” on {day}. Note it in Missed. Attendance is forgiven, this once." }
+    ],
+    "headsUp": [
+      { "id": "owl-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Gown straight? “{event}” begins in {minutes} min." },
+      { "id": "owl-graduation.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min before “{event}”. Lectures don’t wait, and neither do I. Go." },
+      { "id": "owl-graduation.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Travel is {travel} min and “{event}” starts in {minutes}. Leave now, tassel flying." },
+      { "id": "owl-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your own study note. Excellent citation. Act on it." },
+      { "id": "owl-graduation.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "This is the slot you booked for “{task}”. Revision time. Begin." },
+      { "id": "owl-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still no “{waiting}”? Write a short email, the kind you’d send a tutor." },
+      { "id": "owl-graduation.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Ask {person} about “{waiting}”. Polite, brief, with a subject line." },
+      { "id": "owl-graduation.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t come back. A gentle reminder, then on with the coursework." }
+    ],
+    "ritualDue": [
+      { "id": "owl-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose today’s set reading. One item first." },
+      { "id": "owl-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close the textbook, note tomorrow’s first step, go home." },
+      { "id": "owl-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Mark your own work. Which project hasn’t handed anything in?" },
+      { "id": "owl-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole academic year. What did you learn that sticks?" },
+      { "id": "owl-graduation.ritualDue.any", "mood": "smug", "text": "Your ritual is due. Front-row seat, reserved. No talking in the aisles." }
+    ],
+    "overLimit": [
+      { "id": "owl-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Even double majors drop a module. Return one." },
+      { "id": "owl-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Defer one to next term." },
+      { "id": "owl-graduation.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Nobody revises a whole syllabus in a day. Keep {limit}." },
+      { "id": "owl-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week has no study breaks. Move one thing. Rest is part of learning." },
+      { "id": "owl-graduation.overLimit.any", "mood": "annoyed", "text": "Too many books for one satchel. Hand one in at the desk before your next loan." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox. Uncatalogued, unread, unacceptable. File one before your next lecture." },
+      { "id": "owl-graduation.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the inbox, like a reading list nobody opened. Skim the oldest and decide." }
+    ],
+    "projectStarving": [
+      { "id": "owl-graduation.projectStarving.any", "mood": "worried", "text": "“{project}” has been skipping class. Mark it present: one small action." },
+      { "id": "owl-graduation.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is at the back of the lecture hall, asleep. Wake it with one action." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-graduation.taskCompleted.any", "mood": "pleased", "text": "Done. Full marks. Well, nearly full." },
+      { "id": "owl-graduation.taskCompleted.any-second", "mood": "smug", "text": "Finished. I’d give it an A. Don’t tell the others." },
+      { "id": "owl-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Top of the class." },
+      { "id": "owl-graduation.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Throw your hat in the air. Mine stays on." }
+    ],
+    "freeGap": [
+      { "id": "owl-graduation.freeGap.any", "mood": "smug", "text": "A {minutes}-minute study block. “{task}” fits inside it. Pens ready." },
+      { "id": "owl-graduation.freeGap.any-second", "mood": "pleased", "text": "{minutes} min between classes. “{task}” in the quiet carrel? Saved it." }
+    ],
+    "idle": [
+      { "id": "owl-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours asleep in the carrel, I suspect. Wake up. One small task, then celebrate." },
+      { "id": "owl-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No activity for {hours} hours. Stuck? Outline it first." },
+      { "id": "owl-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. Extensions run out. Decide." },
+      { "id": "owl-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” deferred again? Resubmit smaller, or Drop the module." }
+    ],
+    "endOfDay": [
+      { "id": "owl-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. The library is closing. Even finalists go home." },
+      { "id": "owl-graduation.endOfDay.any-second", "mood": "sleepy", "text": "Ceremony’s over for today: it’s {time}. One line for tomorrow, then the party." },
+      { "id": "owl-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Revision days look like that. Choose tomorrow’s first item and sleep." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Footnote count, lifetime: {count} finished tasks. Longer than any thesis I’ve shelved." },
+      { "id": "owl-graduation.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} lifetime Dones. Your transcript is getting long." },
+      { "id": "owl-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Perfect attendance. I approve." },
+      { "id": "owl-graduation.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day work streak. Honours on your card." },
+      { "id": "owl-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. Dean’s list material." },
+      { "id": "owl-graduation.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week. Your best term yet." },
+      { "id": "owl-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. My tassel swung." },
+      { "id": "owl-graduation.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Most ever in one day: {count}. Pens down. Exams are over, you know." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Framed beside the diploma. Hung straight." },
+      { "id": "owl-graduation.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. With distinction. I wrote the citation myself." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Notes in order. A model student." },
+      { "id": "owl-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. That’s the habit that gets people through finals." },
+      { "id": "owl-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Leave a study note so you know where to pick up." },
+      { "id": "owl-graduation.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? Then one line for tomorrow before you leave the hall." }
+    ],
+    "goalClosed": [
+      { "id": "owl-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Graduated, with honours." },
+      { "id": "owl-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” complete. Toss the cap. Then pick your next course." },
+      { "id": "owl-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Changing courses is part of learning. Good call." },
+      { "id": "owl-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Withdrew from “{goal}”. Sensible. Better grades in the rest." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-graduation.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Top marks for consistency." },
+      { "id": "owl-graduation.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. Keep up the steady study habit." },
+      { "id": "owl-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. One chapter this week. That’s enough." },
+      { "id": "owl-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is behind. Book a study session with it this week." },
+      { "id": "owl-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Office hours exist for a reason. Ask someone." },
+      { "id": "owl-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t progress. Break the next step into a smaller assignment." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-graduation.inboxCleared.any", "mood": "proud", "text": "{count} items marked and filed. Empty inbox. Distinction." },
+      { "id": "owl-graduation.inboxCleared.any-second", "mood": "pleased", "text": "Inbox clear. A tidy desk before graduation. Lovely." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-graduation.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new course. Read the first chapter." },
+      { "id": "owl-graduation.projectSwapped.any-second", "mood": "smug", "text": "You enrolled “{project}”. First assignment: its next action." }
+    ],
+    "taskDropped": [
+      { "id": "owl-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}” returned after {days} days, no late fee. Dropping a module is allowed. Good call." },
+      { "id": "owl-graduation.taskDropped.any-second", "mood": "smug", "text": "“{task}” withdrawn. No fine. A lighter timetable." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-graduation.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Congratulations, graduate. Your seat’s ready. Now first." },
+      { "id": "owl-graduation.welcomeBack.any-second", "mood": "smug", "text": "{days} days off campus. Celebrations over? Good. Now is waiting." }
+    ],
+    "weekRecap": [
+      { "id": "owl-graduation.weekRecap.any", "mood": "smug", "text": "Last week is graded. What lesson do you carry forward?" },
+      { "id": "owl-graduation.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Strong marks. Keep studying." },
+      { "id": "owl-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A week with zero Dones. Every student has one. Pick a small task and enrol again today." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-graduation.streaksSafe.any", "mood": "pleased", "text": "Graduates’ privilege: no late fees on daily streaks during days off. They wait at the desk. Return today’s work first." },
+      { "id": "owl-graduation.streaksSafe.any-second", "mood": "smug", "text": "Official notice: time off pauses daily streaks without penalty. Today’s assignment is still due." }
+    ]
+  }
+}

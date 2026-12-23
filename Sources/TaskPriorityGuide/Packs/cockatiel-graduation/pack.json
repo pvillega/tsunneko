@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-graduation",
+  "name": "Pico · Graduation",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a mortarboard with a gold tassel who grades your timing like a strict examiner, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Late submission. “{task}” was due {when}. Hand in the easy section first." },
+      { "id": "cockatiel-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "The deadline for “{task}” passed at {when}. No extensions from me, but one small step helps." },
+      { "id": "cockatiel-graduation.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Roll call from {day}: “{appointment}”. I sang your name; you didn’t answer. Done or Drop in Missed." },
+      { "id": "cockatiel-graduation.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is unmarked in Missed. Done if you were there, Drop if not." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Gown straight, tassel on the right side. Go." },
+      { "id": "cockatiel-graduation.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Being late isn’t on the syllabus." },
+      { "id": "cockatiel-graduation.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "Allow {travel} min to get there. “{event}” is in {minutes}. Pencils down." },
+      { "id": "cockatiel-graduation.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Your name was called: “{task}”. Walk up and shake its hand." },
+      { "id": "cockatiel-graduation.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Next on the programme: “{task}”. I’ve been practising your entrance." },
+      { "id": "cockatiel-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t marked your paper yet. Send one courteous reminder." },
+      { "id": "cockatiel-graduation.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Still no grade on “{waiting}”? A short, polite email. You know how." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-graduation.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Today’s syllabus: one key task. Write it at the top." },
+      { "id": "cockatiel-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The ceremony band has packed up. Pin tomorrow’s first cue to the noticeboard." },
+      { "id": "cockatiel-graduation.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Mark last week’s work. Which tasks pass, which fail?" },
+      { "id": "cockatiel-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Your year, graded. Spoiler: you passed. Now see where." },
+      { "id": "cockatiel-graduation.ritualDue.any", "mood": "smug", "text": "Your ritual has been called to the stage. Please collect it." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects auditioning for {limit} spots. I’m the examiner: one doesn’t make the cut." },
+      { "id": "cockatiel-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, but only {limit} fit. Even top students pick a major." },
+      { "id": "cockatiel-graduation.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today, {limit} allowed. This isn’t finals week. Trim it." },
+      { "id": "cockatiel-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your timetable has zero free periods this week. As examiner, I insist: reschedule one block." },
+      { "id": "cockatiel-graduation.overLimit.any", "mood": "annoyed", "text": "Too many courses at once, darling. Withdraw from one. Gracefully." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} papers in the Inbox, unmarked. Grade the first few." },
+      { "id": "cockatiel-graduation.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is a reading list now. Clarify one item, then another." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-graduation.projectStarving.any", "mood": "worried", "text": "“{project}” is missing lectures. Give it one small task today." },
+      { "id": "cockatiel-graduation.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has been absent all term. Show up for it, ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-graduation.taskCompleted.any", "mood": "pleased", "text": "Done. Top marks. I’d throw my cap, but I’d lose it." },
+      { "id": "cockatiel-graduation.taskCompleted.any-second", "mood": "smug", "text": "Finished. A pass. A good one, even. Next question." },
+      { "id": "cockatiel-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! Honours level. I’m very proud. Quietly." },
+      { "id": "cockatiel-graduation.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Empty Now. That’s the bell. Toss your cap; I promise to catch it." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-graduation.freeGap.any", "mood": "smug", "text": "{minutes} free min. A short revision slot for “{task}”. Go." },
+      { "id": "cockatiel-graduation.freeGap.any-second", "mood": "pleased", "text": "You have {minutes} min. Enough for “{task}” and a photo with the family." }
+    ],
+    "idle": [
+      { "id": "cockatiel-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours since your last move. Celebrating? Lovely. Later, one small task." },
+      { "id": "cockatiel-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Exam brain after {hours} hours of silence? Answer question one: the simplest thing on the list." },
+      { "id": "cockatiel-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, Snoozed three times. You’ve graduated. You can graduate from this too. Start or Drop." },
+      { "id": "cockatiel-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps asking for an extension. Grant none. One tiny step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. Class over. Hang up the gown, close the laptop." },
+      { "id": "cockatiel-graduation.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. No more homework for you, darling. Off." },
+      { "id": "cockatiel-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Blank page today. This one won’t be graded. Underline tomorrow’s first task and go home." },
+      { "id": "cockatiel-graduation.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "Report card says {done} done today. Straight As. Dismissed with honours." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones on your transcript. I whistled at every one. Sore beak, proud bird." },
+      { "id": "cockatiel-graduation.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished overall. I’m writing it on your diploma." },
+      { "id": "cockatiel-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the beat, never late to my class. I’m almost impressed." },
+      { "id": "cockatiel-graduation.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. Did you study for this? Clearly." },
+      { "id": "cockatiel-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! Cum laude. I looked that up." },
+      { "id": "cockatiel-graduation.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week, your best. Are you trying to be valedictorian?" },
+      { "id": "cockatiel-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Top of the class: {count} in a single day, your highest mark yet." },
+      { "id": "cockatiel-graduation.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day: {count}. Now go throw your cap in the air." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I whistled your name across the whole hall. Walk up and take it." },
+      { "id": "cockatiel-graduation.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” earned. With distinction. Don’t let it go to your head." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat work, handed in on time." },
+      { "id": "cockatiel-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! A model answer. I’ll read it to the class." },
+      { "id": "cockatiel-graduation.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped for the photo queue? Understandable. Write tomorrow’s first task on a sticky note." },
+      { "id": "cockatiel-graduation.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Absent from the ritual. I’ll mark it excused. Show up tomorrow with one task ready." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”! You crossed the stage on the beat. I sang the processional myself." },
+      { "id": "cockatiel-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. That’s a diploma for the wall. Well done." },
+      { "id": "cockatiel-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is out of the programme. Wise edit, darling. The show runs tighter now." },
+      { "id": "cockatiel-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You withdrew from “{goal}”. Good decision. More time for what matters." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-graduation.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” keeps perfect time, like a choir that practised. Don’t start showing off." },
+      { "id": "cockatiel-graduation.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on schedule. No cramming needed." },
+      { "id": "cockatiel-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is a bit behind. Schedule one short study session." },
+      { "id": "cockatiel-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling. Break the next step into a tiny lesson." },
+      { "id": "cockatiel-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck on a hard chapter. Ask for help, or find the next small action." },
+      { "id": "cockatiel-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No progress on “{goal}”. Office hours: you and one small task." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-graduation.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} papers marked. Dean’s list." },
+      { "id": "cockatiel-graduation.inboxCleared.any-second", "mood": "pleased", "text": "All clear in the Inbox. Quiet as an exam hall. I’ll whistle anyway." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-graduation.projectSwapped.any", "mood": "pleased", "text": "Next act after the ceremony: “{project}”. What’s the first line you’ll sing for it?" },
+      { "id": "cockatiel-graduation.projectSwapped.any-second", "mood": "smug", "text": "Enrolled: “{project}”. First assignment due today. One task." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Graduated past it. Good." },
+      { "id": "cockatiel-graduation.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}”. Off the syllabus now. Lighter." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-graduation.welcomeBack.any", "mood": "pleased", "text": "Alumni return! {days} days away. Now has your next assignment waiting." },
+      { "id": "cockatiel-graduation.welcomeBack.any-second", "mood": "worried", "text": "Orientation after {days} days off: read Today, then choose one easy first lesson." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-graduation.weekRecap.any", "mood": "smug", "text": "One more term done. What did you learn from last week?" },
+      { "id": "cockatiel-graduation.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Good grades. Which one are you proudest of?" },
+      { "id": "cockatiel-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week, nothing handed in. Begin with one small assignment." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-graduation.streaksSafe.any", "mood": "pleased", "text": "Hand in today’s work first. Your daily streaks stay on file, unmarked, through your days off." },
+      { "id": "cockatiel-graduation.streaksSafe.any-second", "mood": "smug", "text": "No credits lost: days off pause every daily streak like a term break. Submit today’s work before leaving." }
+    ]
+  }
+}

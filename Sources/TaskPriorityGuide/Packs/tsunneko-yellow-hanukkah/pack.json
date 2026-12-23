@@ -1,0 +1,164 @@
+{
+  "id": "tsunneko-yellow-hanukkah",
+  "name": "Kinako · Hanukkah",
+  "theme": "seasonal",
+  "tone": "Kinako is the same sunny boss with a cheer she can’t hold in, and with a blue and silver dreidel clip she counts your tasks like candles, one more each night, and swears the glow is only the menorah.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-yellow-hanukkah.overdue.deadline-candle", "mood": "annoyed", "when": ["deadline"], "text": "One candle a night, that’s the rule! “{task}” was due {when} and still isn’t lit! Do it, move it or drop it!" },
+      { "id": "tsunneko-yellow-hanukkah.overdue.deadline-dreidel", "mood": "worried", "when": ["deadline"], "text": "Spin, spin… the dreidel landed on “{task}”, late since {when}! Give it five minutes right now!" },
+      { "id": "tsunneko-yellow-hanukkah.overdue.deadline-latke", "mood": "smug", "when": ["deadline"], "text": "“{task}” has been sitting in the pan since {when} and it’s burnt on one side! Flip it: one small step!" },
+      { "id": "tsunneko-yellow-hanukkah.overdue.missed-gelt", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” from {day} rolled into Missed like a lost coin of gelt! Done or Drop! Pick it up!" },
+      { "id": "tsunneko-yellow-hanukkah.overdue.missed-nights", "mood": "pleased", "when": ["missed"], "text": "Quick, before the candles burn down: did “{appointment}” happen on {day}? Mark it Done! It didn’t? Drop it from Missed!" }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-yellow-hanukkah.headsUp.commitment-menorah", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” lights up in {minutes} minutes! Put the dreidel down and wrap it up!" },
+      { "id": "tsunneko-yellow-hanukkah.headsUp.commitment-oil", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes before “{event}”! Not enough oil for a miracle, just enough to save your work! Go!" },
+      { "id": "tsunneko-yellow-hanukkah.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "{travel} minutes to get to “{event}” and it’s {minutes} away! Scarf, coat, out the door!" },
+      { "id": "tsunneko-yellow-hanukkah.headsUp.cue-shamash", "mood": "pleased", "when": ["cue"], "text": "Here’s the helper candle, lighting “{task}” for you! You chose this time! Go! …I’m only a helper!" },
+      { "id": "tsunneko-yellow-hanukkah.headsUp.cue-spin", "mood": "smug", "when": ["cue"], "text": "The dreidel stopped on “{task}”! Your own reminder, right on time! Begin!" },
+      { "id": "tsunneko-yellow-hanukkah.headsUp.followup-sufganiyah", "mood": "annoyed", "when": ["followUp"], "text": "Still no “{waiting}”? Send a sweet little message, jam inside! Today!" },
+      { "id": "tsunneko-yellow-hanukkah.headsUp.followup-light", "mood": "pleased", "when": ["followUp"], "text": "One small bright message about “{waiting}” goes a long way! Send it! Go!" },
+      { "id": "tsunneko-yellow-hanukkah.headsUp.followup-person", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”! Ask! I’d spin a dreidel for courage, but you don’t need it!" }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.daily-candles", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning! Line today’s tasks up like candles, three of them! Go!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.daily-latkes", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Up! Daily planning! Plan before the latkes, then you can eat! Choose!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.shutdown-window", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! The candles only burn so long, and so should you! Write tomorrow’s first step and go!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.shutdown-gelt", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown time! Leave tomorrow a note, pocket some gelt, off you go!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.weekly-polish", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Polish every list till it shines like silver! Go go!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.weekly-tally", "mood": "proud", "when": ["weeklyReview"], "text": "Weekly Review! {done} done this week! I’ve been keeping score with chocolate coins! Count the rest with me!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.weekly-spin", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review! Spin through every project and see where each one lands! Hup!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.annual-eight", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! A whole year, not just eight nights! Let’s look at what shone!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualDue.annual-light", "mood": "smug", "when": ["annualReview"], "text": "Annual Review! What kept burning longer than you expected? Plan more of that!" }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-yellow-hanukkah.overLimit.projects-branches", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, but the menorah only has room for {limit}! One waits for Someday!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.projects-gelt", "mood": "smug", "when": ["projects"], "text": "Your gelt pouch is bulging with {projects} {kind} projects! It holds {limit} coins! One rolls off into Someday!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.goals-candles", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}! Too many candles in one holder and the wax goes everywhere! Choose!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.goals-spin", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals spinning at once? The limit’s {limit}! Let one fall over!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.goals-area", "mood": "smug", "when": ["goals"], "text": "{goals} goals in {area}, limit {limit}! The table’s crowded! Clear a plate!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.plan-latkes", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? Nobody fries that many latkes at once! The pan holds {limit}!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.plan-nights", "mood": "worried", "when": ["plan"], "text": "{tasks} planned for one day? Spread it out like the nights! Keep {limit}!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.hours-oil", "mood": "worried", "when": ["hours"], "text": "Your week’s burning more hours than you’ve got oil for! Move one thing out! Now!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "{percent}? There’s no night left to watch the candles burn down! Cut something loose!" },
+      { "id": "tsunneko-yellow-hanukkah.overLimit.hours-crowded", "mood": "smug", "when": ["hours"], "text": "Too many things crowded round this week’s table! Ask one to come next week!" }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-yellow-hanukkah.inboxGrowing.inbox-gelt", "mood": "annoyed", "text": "Gelt all over the floor! {count} coins in the inbox! Bend down for the first and decide!" },
+      { "id": "tsunneko-yellow-hanukkah.inboxGrowing.inbox-spin", "mood": "pleased", "text": "{count} waiting! Spin the dreidel… it says: the top one! Decide! Now!" },
+      { "id": "tsunneko-yellow-hanukkah.inboxGrowing.inbox-days", "mood": "worried", "text": "{count} items, and one’s been under the couch {days} days with the lost dreidel! Fish it out first!" }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-yellow-hanukkah.projectStarving.starving-dark", "mood": "annoyed", "text": "“{project}” has had no candle lit for it in ages! Swap to this project! Light one!" },
+      { "id": "tsunneko-yellow-hanukkah.projectStarving.starving-share", "mood": "worried", "text": "“{project}” only gets {share}, like the cousin who arrives after the latkes are gone! Save it a plate: one task!" },
+      { "id": "tsunneko-yellow-hanukkah.projectStarving.starving-jam", "mood": "pleased", "text": "“{project}” needs a little jam in the middle! Give it one small task today! …Not that I care!" }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.done-glow", "mood": "pleased", "text": "Done! The glow on my face is from the candles! Only the candles!" },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.done-gelt", "mood": "proud", "text": "Finished! A chocolate coin for that! …For me. I’m hungry. Good job." },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.done-spin", "mood": "pleased", "text": "Ticked! I did a little spin! Like a dreidel! Purely scientific!" },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.milestone-candles", "mood": "proud", "when": ["milestone"], "text": "{done} today! That’s {done} candles burning! Keep lighting!" },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.milestone-nights", "mood": "proud", "when": ["milestone"], "text": "{done} done! Counting up, night by night style! …Not excited! Carry on!" },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.clear-gimel", "mood": "pleased", "when": ["clear"], "text": "Now is empty! Gimel! You take the whole pot! Go enjoy it! Order!" },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.clear-bright", "mood": "proud", "when": ["clear"], "text": "Nothing left on Now! The whole window’s lit! Hooray! …Ahem. Candles." },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.first-early", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today! The helper candle goes first! …Fine. Good start." },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.minutes-quick", "mood": "proud", "text": "{minutes} minutes, inside your estimate! The oil lasted! Good!" },
+      { "id": "tsunneko-yellow-hanukkah.taskCompleted.weekday-old", "mood": "smug", "text": "Left in the drawer since {weekday} next to the spare candles! Done at last! That crackle was the wick, not me!" }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-yellow-hanukkah.freeGap.gap-spin", "mood": "smug", "text": "Nobody needs you for {minutes} minutes! Give “{task}” a good spin while the table’s free!" },
+      { "id": "tsunneko-yellow-hanukkah.freeGap.gap-latke", "mood": "pleased", "text": "{minutes} minutes before anything else! Fry up a quick “{task}”! Start!" },
+      { "id": "tsunneko-yellow-hanukkah.freeGap.gap-short", "mood": "annoyed", "when": ["short"], "text": "{minutes} minutes is short, but one candle doesn’t take long to light! “{task}”, go!" },
+      { "id": "tsunneko-yellow-hanukkah.freeGap.gap-long", "mood": "proud", "when": ["long"], "text": "Hours free! “{task}” first, then doughnuts with jam! Both orders!" }
+    ],
+    "idle": [
+      { "id": "tsunneko-yellow-hanukkah.idle.idle-family", "mood": "worried", "when": ["idle"], "text": "{hours} hours, no ticks! Busy with family and candles? Lovely! When you’re back, one small one!" },
+      { "id": "tsunneko-yellow-hanukkah.idle.idle-dreidel", "mood": "annoyed", "when": ["idle"], "text": "{hours} quiet hours! Have you been spinning dreidels this whole time? Up! One tiny task!" },
+      { "id": "tsunneko-yellow-hanukkah.idle.idle-pick", "mood": "smug", "when": ["idle"], "text": "{hours} hours, and I’ve already spun the dreidel twenty times waiting! It keeps landing on “{task}”! Five minutes!" },
+      { "id": "tsunneko-yellow-hanukkah.idle.snoozed-wick", "mood": "annoyed", "when": ["snoozed"], "text": "Each snooze trims the wick on “{task}”! There’s barely any left! Light it for a minute, or Drop it!" },
+      { "id": "tsunneko-yellow-hanukkah.idle.snoozed-shin", "mood": "smug", "when": ["snoozed"], "text": "The dreidel keeps landing on shin for “{task}”! Put a little in: the smallest step!" }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-yellow-hanukkah.endOfDay.nothing-candles", "mood": "pleased", "when": ["nothingDone"], "text": "Clock says {time} and the ticks say nothing? Oil burns quietly and still lights the room! Go rest!" },
+      { "id": "tsunneko-yellow-hanukkah.endOfDay.nothing-glow", "mood": "worried", "when": ["nothingDone"], "text": "Zero ticks by {time}! I’ve seen candles wait all day to be lit! It was still a good day! Go!" },
+      { "id": "tsunneko-yellow-hanukkah.endOfDay.some-window", "mood": "sleepy", "text": "It’s {time}! {done} done! Candles in the window, feet up! Shoo!" },
+      { "id": "tsunneko-yellow-hanukkah.endOfDay.some-latkes", "mood": "pleased", "text": "{done} done by {time}! Go eat something fried! That’s allowed!" },
+      { "id": "tsunneko-yellow-hanukkah.endOfDay.good-menorah", "mood": "proud", "when": ["goodDay"], "text": "{done} today, and the menorah’s blazing! Stop working and go eat latkes while they’re hot!" },
+      { "id": "tsunneko-yellow-hanukkah.endOfDay.good-gelt", "mood": "proud", "when": ["goodDay"], "text": "{done}! You won all the gelt! I’m not grinning! It’s chocolate on my teeth! Rest!" }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-yellow-hanukkah.statsMilestone.total-candles", "mood": "proud", "when": ["total"], "text": "{count} tasks done all time! More candles than any menorah holds! …I counted for fun!" },
+      { "id": "tsunneko-yellow-hanukkah.statsMilestone.total-gelt", "mood": "pleased", "when": ["total"], "text": "{count} done! If each one were a gelt coin I’d be too heavy to move! Keep a few for yourself!" },
+      { "id": "tsunneko-yellow-hanukkah.statsMilestone.streak-nights", "mood": "proud", "when": ["streak"], "text": "{days} workdays and the flame hasn’t gone out once! Tomorrow the same! I’ll be watching! Not cheering!" },
+      { "id": "tsunneko-yellow-hanukkah.statsMilestone.streak-oil", "mood": "pleased", "when": ["streak"], "text": "{days} days running on the same little flask of oil! …I’m not amazed! It’s science!" },
+      { "id": "tsunneko-yellow-hanukkah.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! The brightest week you’ve ever had! Now sit by the window!" },
+      { "id": "tsunneko-yellow-hanukkah.statsMilestone.week-doughnut", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, your best ever! You may have an extra sufganiyah! I insist!" },
+      { "id": "tsunneko-yellow-hanukkah.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "{count}! More than any day before! Sit, I’ll bring the sour cream and the apple sauce! Rest!" },
+      { "id": "tsunneko-yellow-hanukkah.statsMilestone.day-shine", "mood": "proud", "when": ["dayRecord"], "text": "Best day yet: {count}! Shinier than silver! …My clip. Go take a break!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-yellow-hanukkah.achievementUnlocked.ach-gelt", "mood": "proud", "text": "“{achievement}”! Unlocked! Have a coin! Chocolate! I wrapped it myself! …Badly!" },
+      { "id": "tsunneko-yellow-hanukkah.achievementUnlocked.ach-spin", "mood": "pleased", "text": "“{achievement}”! Wheee! …I was spinning a dreidel! Carry on!" }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.daily-done", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Day lined up like candles! Light them one by one! Off you go!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.daily-skip", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No planning? Fine! Just light the first candle: the top of Now! Start there!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.shutdown-done", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown finished! Go watch the candles burn down! That’s an order!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.shutdown-skip", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Shutdown skipped? Stick a tiny note on tomorrow’s first task, like a wick waiting for its match! Then go!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.weekly-done", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done! Everything polished to a shine! I’m proud of the polish! Only that!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review this week? Just glance down Waiting For for anything burning low! That’s all!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.annual-done", "mood": "proud", "when": ["annualReview", "finished"], "text": "Annual Review finished! The whole year shines in silver and blue! I may be welling up! Wax in my eye!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Annual Review skipped? One small light for next year, written down! That’s enough!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.finished-royal", "mood": "pleased", "when": ["finished"], "text": "Finished! My royal blue collar approves! I just wear it!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.finished-coin", "mood": "proud", "when": ["finished"], "text": "Done! Here’s a chocolate coin! …It’s foil. I ate the inside. Off you go!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.skipped-ok", "mood": "worried", "when": ["skipped"], "text": "Skipped it? The candles still went up, life still happened! Just glance at what tops Now for tomorrow!" },
+      { "id": "tsunneko-yellow-hanukkah.ritualFinished.skipped-nightly", "mood": "smug", "when": ["skipped"], "text": "Skipped! There’s another night tomorrow! Peek at Now and go!" }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-yellow-hanukkah.goalClosed.achieved-miracle", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! A small miracle! …No, you did it! Pick the next!" },
+      { "id": "tsunneko-yellow-hanukkah.goalClosed.achieved-candle", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! Light every candle! …I’m only obeying tradition!" },
+      { "id": "tsunneko-yellow-hanukkah.goalClosed.dropped-wax", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”? Good! Scrape off the old wax, make room for new candles!" },
+      { "id": "tsunneko-yellow-hanukkah.goalClosed.dropped-pouch", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” was taking the last candle every night! You let it go! Very wise!" }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-yellow-hanukkah.goalCheckedIn.ontrack-burning", "mood": "proud", "when": ["onTrack"], "text": "“{goal}” burning steady! On track! Don’t open the window!" },
+      { "id": "tsunneko-yellow-hanukkah.goalCheckedIn.ontrack-shine", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” shining like new silver! Same pace!" },
+      { "id": "tsunneko-yellow-hanukkah.goalCheckedIn.slow-low", "mood": "smug", "when": ["slow"], "text": "“{goal}” burning low? Add one task this week like a drop of oil! Go!" },
+      { "id": "tsunneko-yellow-hanukkah.goalCheckedIn.slow-spin", "mood": "worried", "when": ["slow"], "text": "“{goal}” barely spinning? Give it one little flick today!" },
+      { "id": "tsunneko-yellow-hanukkah.goalCheckedIn.stuck-wick", "mood": "worried", "when": ["stuck"], "text": "“{goal}” fizzles every time you strike a match? Try a smaller match: one step you can name in a breath!" },
+      { "id": "tsunneko-yellow-hanukkah.goalCheckedIn.stuck-family", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? Spin it past someone at the table! Fresh eyes! Then pick one step!" }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-yellow-hanukkah.inboxCleared.cleared-gimel", "mood": "proud", "text": "All {count} gone! Gimel, whole pot! Inbox zero! Wheee! …Dreidel!" },
+      { "id": "tsunneko-yellow-hanukkah.inboxCleared.cleared-polish", "mood": "pleased", "text": "{count} items, now zero! Polished like the menorah! Hmph. Nice." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-yellow-hanukkah.projectSwapped.swap-shamash", "mood": "pleased", "text": "“{project}” is the helper candle now: it lights the rest! First task! Go!" },
+      { "id": "tsunneko-yellow-hanukkah.projectSwapped.swap-spin", "mood": "smug", "text": "The dreidel’s pointing at “{project}”! No arguing with the dreidel! First step!" }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-yellow-hanukkah.taskDropped.dropped-wax", "mood": "pleased", "text": "“{task}” burned for {days} days and gave no light! Blown out! Good!" },
+      { "id": "tsunneko-yellow-hanukkah.taskDropped.dropped-spin", "mood": "pleased", "text": "{days} days of “{task}”? Spun right off the table! Good call!" }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-yellow-hanukkah.welcomeBack.back-candle", "mood": "pleased", "text": "{days} days, and the shamash kept its post at the window! So did I! …Accidentally! Come in!" },
+      { "id": "tsunneko-yellow-hanukkah.welcomeBack.back-gelt", "mood": "smug", "text": "You were gone {days} days and I didn’t eat your gelt! Most of it! Look at Now!" },
+      { "id": "tsunneko-yellow-hanukkah.welcomeBack.long-week", "mood": "worried", "when": ["long"], "text": "More than a week? That’s longer than all the nights! Gently: inbox first!" },
+      { "id": "tsunneko-yellow-hanukkah.welcomeBack.backlog-wax", "mood": "annoyed", "when": ["backlog"], "text": "Things went late and dripped all over the tablecloth while you were gone! Clean up Missed and the overdue ones first!" }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-yellow-hanukkah.weekRecap.recap-done", "mood": "pleased", "text": "Last week, {done} coins went into the pouch! A new week of spinning starts now! First one!" },
+      { "id": "tsunneko-yellow-hanukkah.weekRecap.recap-tally", "mood": "smug", "text": "{done} last week! I’d give it a nun, a gimel, a whole pot! …Start today!" },
+      { "id": "tsunneko-yellow-hanukkah.weekRecap.better-up", "mood": "proud", "when": ["better"], "text": "{done} last week, more than {before}! One more each time, like the nights! Keep going!" },
+      { "id": "tsunneko-yellow-hanukkah.weekRecap.record-best", "mood": "proud", "when": ["record"], "text": "Brightest menorah of a week: {done}, your best ever! I’m only admiring the silverwork!" },
+      { "id": "tsunneko-yellow-hanukkah.weekRecap.quiet-flask", "mood": "pleased", "when": ["quiet"], "text": "A quiet week? A small flask can still last! Pick one small thing today!" },
+      { "id": "tsunneko-yellow-hanukkah.weekRecap.quiet-dark", "mood": "worried", "when": ["quiet"], "text": "Nothing ticked last week? Even the first night only has one candle! Light one easy task today!" }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-yellow-hanukkah.streaksSafe.safe-window", "mood": "pleased", "text": "Today still counts, finish it! Then your daily streaks sit by the menorah in the window through the days off, and the shamash keeps watch!" },
+      { "id": "tsunneko-yellow-hanukkah.streaksSafe.safe-pouch", "mood": "smug", "text": "Your daily streaks go in the pouch with the gelt for your time off, and not one coin goes missing! Today’s work first!" }
+    ]
+  }
+}

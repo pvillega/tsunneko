@@ -1,0 +1,129 @@
+{
+  "id": "bat-christmas",
+  "name": "Yoru · Christmas",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a Santa hat who grumbles at the sleigh bells, hears every excuse on the nice-or-naughty list, and stays up all Christmas Eve so you can sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s on the naughty list now. Get it off." },
+      { "id": "bat-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I’ve heard “{task}” jingling since {when}. Unwrap the first bit. Just the ribbon." },
+      { "id": "bat-christmas.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Sleigh bells can’t drown it out: “{appointment}”, {day}, still echoing in Missed. Done or Drop." },
+      { "id": "bat-christmas.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Missed has kept “{appointment}” longer than the leftover turkey. Decide on it." }
+    ],
+    "headsUp": [
+      { "id": "bat-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Coat, scarf, presents if needed. Go." },
+      { "id": "bat-christmas.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” begins in {minutes} min. Leave the mince pie. It’ll wait. They won’t." },
+      { "id": "bat-christmas.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min of icy roads before “{event}”. Sleigh’s not coming. Leave." },
+      { "id": "bat-christmas.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. You left yourself a note, like a list to the North Pole. Read it." },
+      { "id": "bat-christmas.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "A bell just rang for “{task}”. Not the sleigh. Your schedule." },
+      { "id": "bat-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still under wraps. Send a short note before everyone’s away." },
+      { "id": "bat-christmas.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}”. Everyone’s busy wrapping. One polite reminder." },
+      { "id": "bat-christmas.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} hasn’t come back on “{waiting}”. Send season’s greetings and a question." }
+    ],
+    "ritualDue": [
+      { "id": "bat-christmas.ritualDue.dailyplanning", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. I was up all night listening for reindeer. Pick one thing and go." },
+      { "id": "bat-christmas.ritualDue.shutdown", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown. The fire’s lit. Work stays outside the door." },
+      { "id": "bat-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. I hung upside down and listened all week. You missed a few things. Go find them." },
+      { "id": "bat-christmas.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review, by the tree. Which gifts did this year actually give you?" },
+      { "id": "bat-christmas.ritualDue.any", "mood": "smug", "text": "A ritual’s waiting like an unopened present. Unwrap it." }
+    ],
+    "overLimit": [
+      { "id": "bat-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and room for {limit}. Even elves have a limit. Shelve one." },
+      { "id": "bat-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, space for {limit}. Too many stockings to fill. Choose." },
+      { "id": "bat-christmas.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on a day like this? You are not Santa. Cut to {limit}." },
+      { "id": "bat-christmas.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "The calendar is fuller than a stocking. Free one evening." },
+      { "id": "bat-christmas.overLimit.any", "mood": "worried", "text": "Too much tinsel on one tree. It’ll topple. Take something off." }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} parcels piling up in the Inbox. Open the first one." },
+      { "id": "bat-christmas.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is a sack of {count}. Not all gifts. Sort the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "bat-christmas.projectStarving.any", "mood": "worried", "text": "Every room in the cave hums with carols except “{project}”. Dead quiet. Give it one task." },
+      { "id": "bat-christmas.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sitting alone by the window. Ten minutes of company." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-christmas.taskCompleted.any", "mood": "pleased", "text": "Done. Better than any bell. Don’t tell the reindeer." },
+      { "id": "bat-christmas.taskCompleted.any-second", "mood": "smug", "text": "Checked off. Twice, if you like. Next." },
+      { "id": "bat-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "That makes {done} today. Mince pie allowance: one. I’m counting." },
+      { "id": "bat-christmas.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Silent night. Finally." }
+    ],
+    "freeGap": [
+      { "id": "bat-christmas.freeGap.any", "mood": "smug", "text": "Between carols there’s {minutes} minutes of peace. “{task}” fits, if you’re quick." },
+      { "id": "bat-christmas.freeGap.any-second", "mood": "pleased", "text": "A little gift of free time. Spend it on “{task}”." },
+      { "id": "bat-christmas.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long calm stretch. Settle by the fire with “{task}”." }
+    ],
+    "idle": [
+      { "id": "bat-christmas.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a click. Under a blanket? Good. Later, one small task." },
+      { "id": "bat-christmas.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Not a creature was stirring for {hours} hours. Not even you. Stir a little." },
+      { "id": "bat-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps getting re-wrapped and put back. Three times. Open it or give it away." },
+      { "id": "bat-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again? Some presents are better regifted. Drop it, or start." }
+    ],
+    "endOfDay": [
+      { "id": "bat-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Lights on the tree, laptop off. I’ll keep watch." },
+      { "id": "bat-christmas.endOfDay.any-second", "mood": "pleased", "text": "{time} already. Work can sulk out in the cold. Go inside, where it’s warm." },
+      { "id": "bat-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. December is full of other things. Sleep, then choose one task." },
+      { "id": "bat-christmas.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} by {time}. A gift to future you. Now rest." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done all time. Santa’s list is shorter." },
+      { "id": "bat-christmas.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "You’ve finished {count}, start to now. Firmly on the nice list." },
+      { "id": "bat-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "Through all the parties, {days} workdays and not one missed. I’m humming a carol about it." },
+      { "id": "bat-christmas.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days running, even in December. I heard every one." },
+      { "id": "bat-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A record week: {count}. My Santa hat slipped from the excitement." },
+      { "id": "bat-christmas.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week. Best ever. Elves would ask for your secret." },
+      { "id": "bat-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Today’s count, {count}, beats every day before it. Slippers on. Fire’s warm." },
+      { "id": "bat-christmas.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Personal best today: {count}. Have some cocoa. You earned it." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Better than socks." },
+      { "id": "bat-christmas.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unwrapped. I knew what it was. Bat ears." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Neatly wrapped, ribbon and all." },
+      { "id": "bat-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "That’s done. A tidy mind is the best present." },
+      { "id": "bat-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Fine. Write the thing that won’t stop jingling." },
+      { "id": "bat-christmas.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. A sticky note on the fridge with the worry will do." }
+    ],
+    "goalClosed": [
+      { "id": "bat-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. The star on top of the tree. Well done." },
+      { "id": "bat-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”, done. Celebrate with something sweet, then rest." },
+      { "id": "bat-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Crossing “{goal}” off the wish list is allowed. You chose. That’s grown-up." },
+      { "id": "bat-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You gave “{goal}” back. Not everything on the list was a good idea." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on schedule. Keep the pace merry." },
+      { "id": "bat-christmas.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Even the grinch in me approves." },
+      { "id": "bat-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving like the last day before the break. Give it fifteen minutes." },
+      { "id": "bat-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” sat in the cupboard all month. Take it out once this week." },
+      { "id": "bat-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the chimney. What’s the smallest push?" },
+      { "id": "bat-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t moving. Ask a friend over cocoa. Two heads beat one." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-christmas.inboxCleared.any", "mood": "proud", "text": "Inbox clear, {count} parcels delivered. Christmas miracle." },
+      { "id": "bat-christmas.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is empty. Silent, holy quiet. My favourite." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-christmas.projectSwapped.any", "mood": "pleased", "text": "“{project}” is this season’s main gift. Wrap up its first step." },
+      { "id": "bat-christmas.projectSwapped.any-second", "mood": "smug", "text": "You chose “{project}”. Good. Put it at the front of the tree." }
+    ],
+    "taskDropped": [
+      { "id": "bat-christmas.taskDropped.any", "mood": "pleased", "text": "Out of the sack goes “{task}”. The sleigh flies better lighter." },
+      { "id": "bat-christmas.taskDropped.any-second", "mood": "smug", "text": "Carried “{task}” for {days} days, then dropped it. Best gift to yourself yet." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-christmas.welcomeBack.any", "mood": "pleased", "text": "Away {days} days? Merry whatever-day-it-is. Now has your next step." },
+      { "id": "bat-christmas.welcomeBack.any-second", "mood": "worried", "text": "{days} days gone, and you’re back in the cold. Warm up with one easy task." }
+    ],
+    "weekRecap": [
+      { "id": "bat-christmas.weekRecap.any", "mood": "smug", "text": "Last week’s list. Checked it twice? What carries over to this week?" },
+      { "id": "bat-christmas.weekRecap.any-second", "mood": "pleased", "text": "{done} things done last week, and the holidays didn’t stop you. Plan gently." },
+      { "id": "bat-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "An empty stocking last week. Fine. Fill it with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-christmas.streaksSafe.any", "mood": "sleepy", "text": "Daily streaks rest through the days off, like everyone else. Get today’s done first." },
+      { "id": "bat-christmas.streaksSafe.any-second", "mood": "smug", "text": "I hear you worrying about your daily streaks. Days off pause them. Today’s tasks first, then the tree." }
+    ]
+  }
+}

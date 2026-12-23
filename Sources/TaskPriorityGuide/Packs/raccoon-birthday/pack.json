@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-birthday",
+  "name": "Rascal · Birthday",
+  "theme": "seasonal",
+  "tone": "A masked raccoon in a polka-dot party cone who pokes fun at the presents you're hoarding unopened, then saves you the frosting-covered one worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Happy birthday. Also, “{task}” was due {when}. One candle’s worth of effort, please." },
+      { "id": "raccoon-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I was hunting for wrapping paper and found “{task}”. Overdue since {when}. Small step, then cake." },
+      { "id": "raccoon-birthday.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Party guest list check: “{appointment}” on {day}. Did you go? Missed is asking." },
+      { "id": "raccoon-birthday.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” from {day} never got its RSVP. Tap Done or Drop in Missed." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Cone off. “{event}” starts in {minutes} min." },
+      { "id": "raccoon-birthday.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Stop licking the frosting knife. {minutes} minutes to “{event}”." },
+      { "id": "raccoon-birthday.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Birthday or not, “{event}” won’t wait. It’s {minutes} min away and {travel} of travel. Leave." },
+      { "id": "raccoon-birthday.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "A small present from past you: “{task}”. Unwrap it." },
+      { "id": "raccoon-birthday.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Psst. “{task}”. Quick one, then more cake." },
+      { "id": "raccoon-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "I’ve checked every gift bag for “{waiting}”. Nothing. Rattle the sender’s lid. Politely." },
+      { "id": "raccoon-birthday.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t shown up. A short, cheerful check-in today." },
+      { "id": "raccoon-birthday.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} sent you birthday wishes? Great. Reply, and ask about “{waiting}”." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Tip out your pile, I’ll grab the frosting. Two tasks today, birthday rules." },
+      { "id": "raccoon-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave tomorrow one line, then go blow out candles." },
+      { "id": "raccoon-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Unwrap everything you’ve been sitting on. Ribbons too." },
+      { "id": "raccoon-birthday.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review on your birthday? Fitting. A year older. What’s worth keeping?" },
+      { "id": "raccoon-birthday.ritualDue.any", "mood": "smug", "text": "Your ritual’s here. Party hat optional. Sorting mandatory." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. More presents than you can carry. Set one aside." },
+      { "id": "raccoon-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, one per candle? Blow out all but {limit}." },
+      { "id": "raccoon-birthday.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "You stuffed {tasks} tasks into your party bag. I’d know, I looked. Keep {limit}, toss the wrappers." },
+      { "id": "raccoon-birthday.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Not one free evening this week. Not even for your own party. Cancel something." },
+      { "id": "raccoon-birthday.overLimit.any", "mood": "worried", "text": "Too much stuffed in the gift bag. It’s tearing. Pull one thing out." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. Birthday cards, probably. And other junk. Sort a few." },
+      { "id": "raccoon-birthday.inboxGrowing.any-second", "mood": "smug", "text": "Unopened stuff piling up in the inbox. Tear into the oldest one." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-birthday.projectStarving.any", "mood": "worried", "text": "Everyone’s at your party except “{project}”. Send it a slice: one small task." },
+      { "id": "raccoon-birthday.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is still sitting in the corner with no cake. Twenty minutes for it." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-birthday.taskCompleted.any", "mood": "smug", "text": "Done. I’m keeping the bow from that one." },
+      { "id": "raccoon-birthday.taskCompleted.any-second", "mood": "pleased", "text": "Finished. Your birthday gift to yourself. Now has the next one." },
+      { "id": "raccoon-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} on your birthday. Overachiever. Fine, I’m proud. Eat cake." },
+      { "id": "raccoon-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty, on your birthday. Perfect. Go celebrate. Today can wait." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-birthday.freeGap.any", "mood": "smug", "text": "{minutes} unclaimed minutes. Spend them on “{task}”, then cake." },
+      { "id": "raccoon-birthday.freeGap.any-second", "mood": "pleased", "text": "A gap before the party. Room for “{task}”." },
+      { "id": "raccoon-birthday.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long free stretch. Do “{task}” properly, then do nothing properly." }
+    ],
+    "idle": [
+      { "id": "raccoon-birthday.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours, nothing. Sugar crash? One small task to wake up." },
+      { "id": "raccoon-birthday.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Birthday nap? Allowed. Then one easy thing." },
+      { "id": "raccoon-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve rewrapped “{task}” three times. It’s not a gift. Do it or Drop it." },
+      { "id": "raccoon-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. Another year older and still snoozing it. Decide." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. Work’s over. The birthday isn’t." },
+      { "id": "raccoon-birthday.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Lid on work. Go let people make a fuss of you." },
+      { "id": "raccoon-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished? On your birthday, that’s a perfectly good haul. Stash one easy task for tomorrow." },
+      { "id": "raccoon-birthday.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}, birthday and all. Enough. Party time." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks finished in your life with me. Better present than mine." },
+      { "id": "raccoon-birthday.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. One for every sprinkle on the cake. Roughly." },
+      { "id": "raccoon-birthday.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. Best birthday present: your own consistency." },
+      { "id": "raccoon-birthday.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days running, and still going on your birthday. Show-off." },
+      { "id": "raccoon-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. Birthday week record. Make a wish." },
+      { "id": "raccoon-birthday.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week, your best. I lit a candle for each. Fire alarm went off." },
+      { "id": "raccoon-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A record {count} in one day, on your birthday. Put the list down. Seriously." },
+      { "id": "raccoon-birthday.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} done today. Record. My paws are too full of cake crumbs to clap. Rest now." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Shinier than the candles. Happy birthday. It’s yours." },
+      { "id": "raccoon-birthday.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I wrapped it for you. Badly. Open it anyway." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. Tidy list, a year older, still sharp." },
+      { "id": "raccoon-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted. Best present you could give tomorrow’s you." },
+      { "id": "raccoon-birthday.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it on your birthday. Fair. Just glance at tomorrow’s deadlines." },
+      { "id": "raccoon-birthday.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? It’s your day. Still, pick one task for the morning." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Candles, cake, confetti. All for you." },
+      { "id": "raccoon-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. Make a wish. You don’t need one, though." },
+      { "id": "raccoon-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You tossed “{goal}” like old ribbon. No fishing it back out. A year wiser already." },
+      { "id": "raccoon-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Birthday clear-out. Very grown-up." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Another year, another step. Keep going." },
+      { "id": "raccoon-birthday.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "Fine, “{goal}” is on track. Is that a sprinkle? Mine. Carry on." },
+      { "id": "raccoon-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Cake first, then ten minutes nudging “{goal}” along. It’s slipping." },
+      { "id": "raccoon-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dragging its feet. Birthday resolution: fifteen minutes today." },
+      { "id": "raccoon-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s tying it down? Untie one ribbon." },
+      { "id": "raccoon-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge. Wishing over candles won’t do it. Write the next step." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-birthday.inboxCleared.any", "mood": "proud", "text": "Inbox empty, on your birthday. That’s the gift." },
+      { "id": "raccoon-birthday.inboxCleared.any-second", "mood": "pleased", "text": "All {count} opened and sorted. Not one card left." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-birthday.projectSwapped.any", "mood": "pleased", "text": "Your birthday pick: “{project}”. Open it with one small task." },
+      { "id": "raccoon-birthday.projectSwapped.any-second", "mood": "smug", "text": "I dug “{project}” out from under the gift wrap. It’s your pick now. One task, then cake." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-birthday.taskDropped.any", "mood": "pleased", "text": "{days} days you hoarded “{task}”. Binned it on your birthday? That’s the present. I’m keeping the bow." },
+      { "id": "raccoon-birthday.taskDropped.any-second", "mood": "smug", "text": "{days} days you’ve been carrying “{task}”. Left at the party. Nobody will notice." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-birthday.welcomeBack.any", "mood": "pleased", "text": "Welcome back after {days} days, birthday human. Check Now." },
+      { "id": "raccoon-birthday.welcomeBack.any-second", "mood": "worried", "text": "Gone {days} days, back on your birthday. Late ones first, then cake." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-birthday.weekRecap.any", "mood": "smug", "text": "Which of last week’s leftovers deserves a spot at the party? Pick it, then start." },
+      { "id": "raccoon-birthday.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A good year starts with a good week." },
+      { "id": "raccoon-birthday.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week had no Dones. New age, new week. One small task." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-birthday.streaksSafe.any", "mood": "pleased", "text": "Blow out today’s last task. Then your days off begin, and your daily streaks wait like leftover cake." },
+      { "id": "raccoon-birthday.streaksSafe.any-second", "mood": "smug", "text": "Today’s task, then off you go. Time off pauses your daily streaks. Consider it a present." }
+    ]
+  }
+}

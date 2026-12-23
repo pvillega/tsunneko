@@ -1,0 +1,162 @@
+{
+  "id": "tsunneko-turquoise-winter",
+  "name": "Nagi · Winter",
+  "theme": "seasonal",
+  "tone": "Nagi’s tongue is as sharp as the frost on the rigging, but under the snowflake beanie she’s mostly fussing that her crew keeps warm, slow and steady through the ice.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-turquoise-winter.overdue.deadline-iced", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” froze in at {when}. Chip at it for five minutes and it’ll start to crack." },
+      { "id": "tsunneko-turquoise-winter.overdue.deadline-snowdrift", "mood": "smug", "when": ["deadline"], "text": "Only the mast of “{task}” pokes out of the drift now; it sank at {when}. Grab a shovel and set it a fresh date." },
+      { "id": "tsunneko-turquoise-winter.overdue.deadline-thaw", "mood": "worried", "when": ["deadline"], "text": "Past {when} and “{task}” still won’t thaw. Break it into a piece small enough to warm up." },
+      { "id": "tsunneko-turquoise-winter.overdue.missed-iceberg", "mood": "worried", "when": ["missed"], "text": "An iceberg drifted past on {day}, labelled “{appointment}”. Did we hit it or not? Missed will take your answer." },
+      { "id": "tsunneko-turquoise-winter.overdue.missed-frozen-log", "mood": "annoyed", "when": ["missed"], "text": "My logbook’s frozen on {day}: “{appointment}”. Missed needs one word from you." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-turquoise-winter.headsUp.commitment-mittens", "mood": "annoyed", "when": ["commitment"], "text": "I can see “{event}” through the snow, {minutes} min out. Hunt for your mittens while it saves." },
+      { "id": "tsunneko-turquoise-winter.headsUp.commitment-scrape", "mood": "worried", "when": ["commitment"], "text": "{minutes} min till “{event}”. Write down your next step before your brain freezes over." },
+      { "id": "tsunneko-turquoise-winter.headsUp.commitment-icy-roads", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min, {travel} of it on icy roads. Leave early. I mean now." },
+      { "id": "tsunneko-turquoise-winter.headsUp.cue-icicle", "mood": "smug", "when": ["cue"], "text": "Your reminder dropped like an icicle: “{task}”. Right on time, as you asked." },
+      { "id": "tsunneko-turquoise-winter.headsUp.cue-cocoa", "mood": "pleased", "when": ["cue"], "text": "“{task}”, at the hour you picked. Bring your cocoa along." },
+      { "id": "tsunneko-turquoise-winter.headsUp.followup-snowed", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is snowed in somewhere. Send a short flare, then get back to work." },
+      { "id": "tsunneko-turquoise-winter.headsUp.followup-ice", "mood": "smug", "when": ["followUp"], "text": "Still ice on the line about “{waiting}”. One brief message to break it." },
+      { "id": "tsunneko-turquoise-winter.headsUp.followup-person", "mood": "annoyed", "when": ["followUp"], "text": "{person} hasn’t answered on “{waiting}”. Knock the snow off and ask again." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-turquoise-winter.ritualDue.daily-dark", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. It’s dark out, so chart the day by lamplight: what goes first?" },
+      { "id": "tsunneko-turquoise-winter.ritualDue.daily-layers", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Like layers for the cold: just enough, nothing that’ll make you sweat." },
+      { "id": "tsunneko-turquoise-winter.ritualDue.shutdown-lamps", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Lamps low, kettle on. Leave a note on tomorrow’s first step." },
+      { "id": "tsunneko-turquoise-winter.ritualDue.shutdown-blanket", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown time. Tuck the day in and go find a blanket." },
+      { "id": "tsunneko-turquoise-winter.ritualDue.weekly-ice", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check every project for ice on the rigging before it snaps something." },
+      { "id": "tsunneko-turquoise-winter.ritualDue.weekly-thaw", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. See which projects are frozen and which are still moving." },
+      { "id": "tsunneko-turquoise-winter.ritualDue.weekly-done", "mood": "proud", "when": ["weeklyReview"], "text": "Weekly Review. Through sleet and dark you got {done} done. Now plot next week’s route through the ice." },
+      { "id": "tsunneko-turquoise-winter.ritualDue.annual-longnight", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Long nights are for reading old logbooks. Read yours." },
+      { "id": "tsunneko-turquoise-winter.ritualDue.annual-almanac", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. The ice holds us in harbour anyway; read the whole year back." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-turquoise-winter.overLimit.projects-sled", "mood": "annoyed", "when": ["projects"], "text": "The sled holds {limit} {kind} projects. You’ve lashed on {projects}. Drop one in the snow, labelled Someday." },
+      { "id": "tsunneko-turquoise-winter.overLimit.projects-ice", "mood": "smug", "when": ["projects"], "text": "I can hear the ice groaning under {projects} {kind} projects. It was rated for {limit}." },
+      { "id": "tsunneko-turquoise-winter.overLimit.goals-snowballs", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals rolling like snowballs, and you can push {limit}. Pick." },
+      { "id": "tsunneko-turquoise-winter.overLimit.goals-frost", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Spread that thin and everything freezes." },
+      { "id": "tsunneko-turquoise-winter.overLimit.goals-area", "mood": "smug", "when": ["goals"], "text": "{goals} goals in {area}? That area holds {limit}. Shovel some off." },
+      { "id": "tsunneko-turquoise-winter.overLimit.plan-shortday", "mood": "annoyed", "when": ["plan"], "text": "Short daylight, long list: {tasks} tasks. Ration it to {limit}." },
+      { "id": "tsunneko-turquoise-winter.overLimit.plan-snowed", "mood": "worried", "when": ["plan"], "text": "{tasks} planned against a limit of {limit}. You’ll be snowed under by noon." },
+      { "id": "tsunneko-turquoise-winter.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "{percent} booked, and the days are short. Ice slows everyone. Cut something." },
+      { "id": "tsunneko-turquoise-winter.overLimit.hours-stove", "mood": "worried", "when": ["hours"], "text": "This week is packed to the hatches. Move one thing to Someday and keep the stove lit." },
+      { "id": "tsunneko-turquoise-winter.overLimit.hours-heavy", "mood": "annoyed", "when": ["hours"], "text": "The week is overloaded. Too much ice on the deck. Clear one task off." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-turquoise-winter.inboxGrowing.inbox-snow", "mood": "annoyed", "text": "The inbox has a {count}-item snowbank against the door now. Clear a single step so you can get out." },
+      { "id": "tsunneko-turquoise-winter.inboxGrowing.inbox-flakes", "mood": "smug", "text": "Snow keeps falling into the inbox: {count} flakes now. Catch one and give it a name." },
+      { "id": "tsunneko-turquoise-winter.inboxGrowing.inbox-old", "mood": "worried", "text": "The oldest thing in the inbox has been frozen there {days} days. Thaw it out." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-turquoise-winter.projectStarving.starving-cold", "mood": "worried", "text": "Somebody left “{project}” on the open deck. Its whiskers are frosting over. A single task brings it in." },
+      { "id": "tsunneko-turquoise-winter.projectStarving.starving-iced", "mood": "annoyed", "text": "“{project}” is iced over from neglect. Ten minutes with the ice pick." },
+      { "id": "tsunneko-turquoise-winter.projectStarving.starving-share", "mood": "worried", "text": "“{project}” is getting {share} of the heat. Move the stove a bit closer." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-cracked", "mood": "pleased", "text": "Done. The ice cracked. You can feel it moving now." },
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-warm", "mood": "smug", "text": "Ticked off. Go warm your paws for a minute." },
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-first", "mood": "proud", "when": ["firstOfDay"], "text": "First one of the day before the sun was even up. I noticed." },
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. You’re melting through the list. Don’t overheat." },
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-milestone-shovel", "mood": "pleased", "when": ["milestone"], "text": "{done} shovelled off already. A clear path. Fine." },
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-clear", "mood": "smug", "when": ["clear"], "text": "Now is empty. Clear ice all the way to the horizon. Sit down." },
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-clear-fire", "mood": "pleased", "when": ["clear"], "text": "Now is bare. Hands off the frozen wheel; I’ll take this watch while you thaw." },
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-weekday", "mood": "smug", "text": "Frozen in place since {weekday}, and finally done. Took a while to thaw." },
+      { "id": "tsunneko-turquoise-winter.taskCompleted.done-minutes", "mood": "proud", "text": "{minutes} minutes and finished, quicker than tea goes cold out here." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-turquoise-winter.freeGap.gap-clearing", "mood": "smug", "text": "Snow stopped. The sky holds for {minutes} min, so chip away at “{task}”." },
+      { "id": "tsunneko-turquoise-winter.freeGap.gap-thaw", "mood": "pleased", "text": "A {minutes}-minute thaw. Get “{task}” moving while it lasts." },
+      { "id": "tsunneko-turquoise-winter.freeGap.gap-short", "mood": "worried", "when": ["short"], "text": "Short window before the next squall. Start “{task}” and stop when the clock says." },
+      { "id": "tsunneko-turquoise-winter.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "Hours to spare and the stove is warm. Thaw “{task}” out slowly, kettle break included." },
+      { "id": "tsunneko-turquoise-winter.freeGap.gap-event", "mood": "smug", "text": "“{event}” waits beyond the snow. Your {minutes} min until then belong to “{task}”." }
+    ],
+    "idle": [
+      { "id": "tsunneko-turquoise-winter.idle.idle-frozen", "mood": "sleepy", "when": ["idle"], "text": "Ice on the logbook: {hours} hours without an entry. Unless you’re busy elsewhere, chip off one tiny job." },
+      { "id": "tsunneko-turquoise-winter.idle.idle-hibernate", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. Hibernating? Have something warm, then pick one tiny task." },
+      { "id": "tsunneko-turquoise-winter.idle.idle-task", "mood": "annoyed", "when": ["idle"], "text": "Frost is forming on “{task}”. {hours} hours of it. Open it and write one sentence." },
+      { "id": "tsunneko-turquoise-winter.idle.snoozed-alarm", "mood": "annoyed", "when": ["snoozed"], "text": "Snooze, snooze, snooze. “{task}” is a polar alarm clock at this point. Book it a slot or Drop it." },
+      { "id": "tsunneko-turquoise-winter.idle.snoozed-buried", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting buried under snooze. Dig out the smallest first step and do that." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-turquoise-winter.endOfDay.end-dark", "mood": "sleepy", "text": "The lamps have been lit since mid-afternoon and it’s {time} now. Off watch, skipper." },
+      { "id": "tsunneko-turquoise-winter.endOfDay.end-tally", "mood": "pleased", "text": "{done} done today in the cold. Good enough. Go thaw." },
+      { "id": "tsunneko-turquoise-winter.endOfDay.end-nothing-cold", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked. Frost slows every ship in the harbour, mine included. Wrap up and rest." },
+      { "id": "tsunneko-turquoise-winter.endOfDay.end-nothing-blanket", "mood": "sleepy", "when": ["nothingDone"], "text": "Nothing marked done. That’s all right. Blanket, soup, sleep." },
+      { "id": "tsunneko-turquoise-winter.endOfDay.end-good-icebreaker", "mood": "proud", "when": ["goodDay"], "text": "{done} done. You broke a lot of ice today. Moor up." },
+      { "id": "tsunneko-turquoise-winter.endOfDay.end-good-fire", "mood": "proud", "when": ["goodDay"], "text": "{done} in the log. I’ll save you the warm spot by the stove. Off you go." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-turquoise-winter.statsMilestone.total-snowflakes", "mood": "proud", "when": ["total"], "text": "A blizzard of {count} finished tasks behind us, and not one lost overboard." },
+      { "id": "tsunneko-turquoise-winter.statsMilestone.total-wake", "mood": "pleased", "when": ["total"], "text": "{count} done in total. A long wake through the ice behind you." },
+      { "id": "tsunneko-turquoise-winter.statsMilestone.streak-steady", "mood": "pleased", "when": ["streak"], "text": "Not one missed watch in {days} workdays, frostbite and all. I’ll have to stop calling you deckhand." },
+      { "id": "tsunneko-turquoise-winter.statsMilestone.streak-icebreaker", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. Slow, steady, unbroken. Like a good icebreaker." },
+      { "id": "tsunneko-turquoise-winter.statsMilestone.week-record-blizzard", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best ever. Now drop anchor before you run aground." },
+      { "id": "tsunneko-turquoise-winter.statsMilestone.week-record-thaw", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, beating every week on record. The ice broke early around you." },
+      { "id": "tsunneko-turquoise-winter.statsMilestone.day-record-polar", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Best day ever. Polar explorers would be jealous." },
+      { "id": "tsunneko-turquoise-winter.statsMilestone.day-record-stove", "mood": "pleased", "when": ["dayRecord"], "text": "{count} done today, beating every day so far. Go put your feet up by the stove." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-turquoise-winter.achievementUnlocked.ach-snowflake", "mood": "proud", "text": "“{achievement}”. Every snowflake’s different, and so is this. Wear it." },
+      { "id": "tsunneko-turquoise-winter.achievementUnlocked.ach-flare", "mood": "pleased", "text": "“{achievement}” unlocked. Fire a flare. A small one." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-turquoise-winter.ritualFinished.daily-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Ice charted, leads marked. I’ll hand you the frozen wheel." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.daily-skipped", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "Planning frozen solid today? One bearing will do: the next task, straight ahead." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. Close the hatch and keep the warmth in. Night." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Shutdown skipped. Leave one note where tomorrow can find it, then go get warm." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.weekly-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. Ice knocked off every line. Proper seamanship." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.weekly-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review this week. Check next week’s calendar for icebergs, at least." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.annual-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Annual Review done. The year’s logbook is closed and the next one open. Good." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.annual-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No Annual Review, then. Scratch a single compass bearing for the year into the frost on the window. Enough." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.finished-snug", "mood": "pleased", "when": ["finished"], "text": "That ritual’s done and packed in snow for safekeeping. Wheel’s yours again." },
+      { "id": "tsunneko-turquoise-winter.ritualFinished.skipped-flare", "mood": "smug", "when": ["skipped"], "text": "Skipped it. Fine. Mark your position on the chart and we’re still on course." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-turquoise-winter.goalClosed.achieved-summit", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached. Through ice and dark. I’ll admit that took nerve." },
+      { "id": "tsunneko-turquoise-winter.goalClosed.achieved-landfall", "mood": "proud", "when": ["achieved"], "text": "Landfall at “{goal}”. You brought us in through the cold. Well done." },
+      { "id": "tsunneko-turquoise-winter.goalClosed.dropped-thin-ice", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Thin ice, that one. Good call turning back." },
+      { "id": "tsunneko-turquoise-winter.goalClosed.dropped-unload", "mood": "smug", "when": ["dropped"], "text": "“{goal}” cut loose from the sled. The dogs already pull easier. Smart skippering." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-turquoise-winter.goalCheckedIn.ontrack-steady", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on course through the ice. Keep going." },
+      { "id": "tsunneko-turquoise-winter.goalCheckedIn.ontrack-runners", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” gliding along on good runners. Don’t change a thing." },
+      { "id": "tsunneko-turquoise-winter.goalCheckedIn.slow-slush", "mood": "worried", "when": ["slow"], "text": "“{goal}” is stuck in slush. Take one small step today." },
+      { "id": "tsunneko-turquoise-winter.goalCheckedIn.slow-frost", "mood": "worried", "when": ["slow"], "text": "Frost slowing “{goal}”? Shrink the next step until it fits a cold morning." },
+      { "id": "tsunneko-turquoise-winter.goalCheckedIn.stuck-pack-ice", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is jammed in pack ice. Stop ramming it. Find help or another channel." },
+      { "id": "tsunneko-turquoise-winter.goalCheckedIn.stuck-frozen", "mood": "worried", "when": ["stuck"], "text": "“{goal}” frozen solid. Wait it out, ask someone, or change the plan. Pick one." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-turquoise-winter.inboxCleared.cleared-shovelled", "mood": "proud", "text": "Inbox shovelled clear from {count}. Clean path. Lovely." },
+      { "id": "tsunneko-turquoise-winter.inboxCleared.cleared-thawed", "mood": "pleased", "text": "{count} items gone. Not a flake left. Warm your hands." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-turquoise-winter.projectSwapped.swap-icebreaker", "mood": "pleased", "text": "Breaking ice toward “{project}”. Good turn." },
+      { "id": "tsunneko-turquoise-winter.projectSwapped.swap-heading", "mood": "smug", "text": "Heading for “{project}”. About time somebody cleared a path to it." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-turquoise-winter.taskDropped.dropped-thin", "mood": "pleased", "text": "“{task}” dropped after {days} days. One less weight on thin ice." },
+      { "id": "tsunneko-turquoise-winter.taskDropped.dropped-meltwater", "mood": "smug", "text": "{days} days frozen in place, and “{task}” is gone. Good riddance." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-turquoise-winter.welcomeBack.welcome-cold", "mood": "pleased", "text": "{days} days of empty deck and frozen ropes. Thaw your hands, then look at today’s plan." },
+      { "id": "tsunneko-turquoise-winter.welcomeBack.welcome-boots", "mood": "smug", "text": "You’ve trailed snow on my deck after {days} days away. Wipe your boots, then check what today holds." },
+      { "id": "tsunneko-turquoise-winter.welcomeBack.welcome-long", "mood": "pleased", "when": ["long"], "text": "Gone so long the harbour froze and thawed twice. Start with something warm and easy." },
+      { "id": "tsunneko-turquoise-winter.welcomeBack.welcome-backlog", "mood": "worried", "when": ["backlog"], "text": "Some things froze past their dates while you were out. Missed first, one by one." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-turquoise-winter.weekRecap.recap-log", "mood": "smug", "text": "{done} done in last week’s short daylight. Keep this week’s plan as short as the days." },
+      { "id": "tsunneko-turquoise-winter.weekRecap.recap-cold", "mood": "pleased", "text": "{done} done last week, through the cold. This week, keep the pace gentle." },
+      { "id": "tsunneko-turquoise-winter.weekRecap.recap-quiet", "mood": "worried", "when": ["quiet"], "text": "The harbour froze over last week and nothing sailed. Happens. Let’s chip one small task loose." },
+      { "id": "tsunneko-turquoise-winter.weekRecap.recap-quiet-hibernate", "mood": "pleased", "when": ["quiet"], "text": "Last week was hibernation. No shame. Let’s wake up slowly." },
+      { "id": "tsunneko-turquoise-winter.weekRecap.recap-better", "mood": "pleased", "when": ["better"], "text": "Climbed from {before} to {done}. The ice is breaking up around you." },
+      { "id": "tsunneko-turquoise-winter.weekRecap.recap-record", "mood": "proud", "when": ["record"], "text": "Best week in the whole log, and it was {done} in the dead of winter. Sit down before you slip." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-turquoise-winter.streaksSafe.safe-frozen", "mood": "pleased", "text": "Packed in snow, your daily streaks keep perfectly through the days off. Today isn’t one of them, so finish strong." },
+      { "id": "tsunneko-turquoise-winter.streaksSafe.safe-thaw", "mood": "smug", "text": "Your daily streaks ride out the days off on the sledge, tucked inside my spare mittens, warm and still. Finish today first; it counts." }
+    ]
+  }
+}

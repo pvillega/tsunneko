@@ -1,0 +1,125 @@
+{
+  "id": "turtle-easter",
+  "name": "Kame · Easter",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in floppy bunny ears who insists the tortoise won that famous race for a reason and plods beside you, egg basket in tow, for the long haul.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Hiding it like an egg won’t help. Dig it out and do one part." },
+      { "id": "turtle-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "We’re past the date for “{task}”. Remember who won the race? Start slow, but start." },
+      { "id": "turtle-easter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day}: missed. The tortoise never skipped the race. In Missed, choose Done or Drop." },
+      { "id": "turtle-easter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Found in the grass: “{appointment}”, from {day}. Pop it in Missed and pick Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "turtle-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Only {minutes} min till “{event}”. Hop to it. Yes, I’m wearing the ears, I’m allowed to say that." },
+      { "id": "turtle-easter.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” begins in {minutes} minutes. The hare would dawdle. You won’t. Head out." },
+      { "id": "turtle-easter.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” is next. The basket’s empty until you put something in it." },
+      { "id": "turtle-easter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Your chosen moment for “{task}”. The tortoise never skipped a start. Neither do you." },
+      { "id": "turtle-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is hiding better than any egg. Go look: send a reminder." },
+      { "id": "turtle-easter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No word on “{waiting}”. A short, cheerful nudge gets it hatching." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Fill today’s basket with a few good eggs, not every pebble you find." },
+      { "id": "turtle-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Set the basket down, write where you left off, go nibble some chocolate." },
+      { "id": "turtle-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Hunt through last week. Some eggs are still out there." },
+      { "id": "turtle-easter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. The whole year’s race, run at your pace. Come and see the finish line." },
+      { "id": "turtle-easter.ritualDue.any", "mood": "pleased", "text": "Your ritual’s up. Slow and steady wins it. Proven fact. Open it." }
+    ],
+    "overLimit": [
+      { "id": "turtle-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "Hare behaviour: {projects} {kind} projects when {limit} is the limit. Park one in the hutch." },
+      { "id": "turtle-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in one basket with room for {limit}. Something will crack. Take one out." },
+      { "id": "turtle-easter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? Hares plan like that. Tortoises plan {limit}. Be a tortoise." },
+      { "id": "turtle-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is a basket with no room left. Lift one egg out before something breaks." },
+      { "id": "turtle-easter.overLimit.any", "mood": "annoyed", "text": "Classic hare move: grabbing everything at once. Put one thing back." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} things hidden in the Inbox. Go on an Inbox hunt. Three will do." },
+      { "id": "turtle-easter.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the Inbox. Unlike chocolate eggs, these don’t improve with age." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-easter.projectStarving.any", "mood": "worried", "text": "“{project}” is plodding behind everything else. One slow, steady step on it today. Tortoises catch up." },
+      { "id": "turtle-easter.projectStarving.any-second", "mood": "annoyed", "text": "Nobody’s looked for “{project}” in ages. Fifteen minutes. Go find it." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-easter.taskCompleted.any", "mood": "pleased", "text": "Done. Another egg in the basket. Gently does it, and on to the next." },
+      { "id": "turtle-easter.taskCompleted.any-second", "mood": "smug", "text": "Finished. The hare’s still napping, and look at you." },
+      { "id": "turtle-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, no hopping about. Your basket’s getting heavy. Good." },
+      { "id": "turtle-easter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s empty. Hunt’s over. Find something chocolate and a sunny patch." }
+    ],
+    "freeGap": [
+      { "id": "turtle-easter.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. “{task}” is hiding in them. Go get it." },
+      { "id": "turtle-easter.freeGap.any-second", "mood": "pleased", "text": "{minutes} quiet minutes. Enough to crack open “{task}”." }
+    ],
+    "idle": [
+      { "id": "turtle-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, napping like the hare? Wake up, the race is long. Check Now." },
+      { "id": "turtle-easter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Haven’t seen you for {hours} hours. All good? Pick the easiest egg in Now." },
+      { "id": "turtle-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You keep tucking “{task}” behind the shed. Third time now. Cut it down to a five-minute job." },
+      { "id": "turtle-easter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third Snooze on “{task}”. The hare had the same trick. Break off a tiny first piece." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-easter.endOfDay.any", "mood": "sleepy", "text": "{time}. Put your ears down. The rest of the hunt is tomorrow’s." },
+      { "id": "turtle-easter.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Anything unfinished will still be hidden in the same spot. Rest." },
+      { "id": "turtle-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "An empty basket today. That’s allowed. Pick one easy egg for tomorrow morning." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in all. That’s a mountain of eggs, gathered one by one." },
+      { "id": "turtle-easter.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks finished. Tortoise math. It always adds up." },
+      { "id": "turtle-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Steady steps. The hare is nowhere in sight." },
+      { "id": "turtle-easter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak, earned at walking pace. That’s how races are won." },
+      { "id": "turtle-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week, a record basket. Rest your paws next week." },
+      { "id": "turtle-easter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet with {count}. Hares sprint. You just kept walking." },
+      { "id": "turtle-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a new best. Go sit in the sun. That’s the reward." },
+      { "id": "turtle-easter.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "Record day: {count}. Wonderful. Please don’t turn into the hare. Gentle day tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. The golden egg. Found slowly, the proper way." },
+      { "id": "turtle-easter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. My ears are standing up for you. They rarely do." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. The basket’s sorted. Pick your first egg from Now." },
+      { "id": "turtle-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, steady from start to end. Tortoise approved." },
+      { "id": "turtle-easter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "The ritual got skipped. Fine. Glance at Now so no egg goes rotten." },
+      { "id": "turtle-easter.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "Hopped right past the ritual. Very hare of you. Do the whole thing next time." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. You crossed the line at your own pace. Proud of you." },
+      { "id": "turtle-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "Golden egg found: “{goal}”. Have a nibble, then hide yourself an easier one." },
+      { "id": "turtle-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Not every egg is worth carrying home." },
+      { "id": "turtle-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You put “{goal}” down. Good. A lighter basket walks farther." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-easter.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. The tortoise strategy is working. Again." },
+      { "id": "turtle-easter.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Hop, hop? No. Plod, plod. “{goal}” is right where it should be. Carry on." },
+      { "id": "turtle-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. So was the tortoise. Choose one step you’ll repeat weekly." },
+      { "id": "turtle-easter.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow with “{goal}”? We know how this story ends. Plan one small task." },
+      { "id": "turtle-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Look somewhere new, like in an egg hunt. What’s another next step?" },
+      { "id": "turtle-easter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Stop poking the same spot. Split it into a tiny task." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-easter.inboxCleared.any", "mood": "proud", "text": "Inbox clear, all {count} found and sorted. Best hunt of the season." },
+      { "id": "turtle-easter.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. Every egg found. I’m almost proud. Almost." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-easter.projectSwapped.any", "mood": "pleased", "text": "Into the basket goes “{project}”. Begin with the task that’s easiest to pick up." },
+      { "id": "turtle-easter.projectSwapped.any-second", "mood": "smug", "text": "You’ve chosen “{project}”. Walk, don’t hop. First small task." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-easter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. A cracked egg. Out it goes." },
+      { "id": "turtle-easter.taskDropped.any-second", "mood": "smug", "text": "{days} days lugging “{task}” around. Gone now. Your basket thanks you." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-easter.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Everything’s where you hid it. Find one task in Now." },
+      { "id": "turtle-easter.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days. The race is still on and I’m still here. Oldest task first." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-easter.weekRecap.any", "mood": "smug", "text": "Last week’s hunt is over. Look in the basket, then pick this week’s main egg." },
+      { "id": "turtle-easter.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Steady as a tortoise. That’s a compliment." },
+      { "id": "turtle-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No Dones last week. Even the tortoise had to take a first step. Take yours today, a small one." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-easter.streaksSafe.any", "mood": "pleased", "text": "Days off ahead. Your daily streaks pause like eggs left safe in the nest. Wrap today up first." },
+      { "id": "turtle-easter.streaksSafe.any-second", "mood": "smug", "text": "The tortoise rests too. Your time off pauses the daily streaks. Finish today’s run first." }
+    ]
+  }
+}

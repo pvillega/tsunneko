@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-graduation",
+  "name": "Fugu · Graduation",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in a mortarboard with a gold tassel who puffs up at every new demand on a fresh graduate, then insists you rest after all that study.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "No more exams, but “{task}” was due {when}. Do a small part. You know how." },
+      { "id": "pufferfish-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed for “{task}”. I’m swelling under this mortarboard. Start with ten minutes." },
+      { "id": "pufferfish-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Unfinished business from {day}: “{appointment}”. Missed is the only exam left. Done or Drop." },
+      { "id": "pufferfish-graduation.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Missed has a leftover: “{appointment}”, {day}. Settle it. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Hold your tassel and leave calmly." },
+      { "id": "pufferfish-graduation.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min before “{event}”. Stop scrolling the photos. Go." },
+      { "id": "pufferfish-graduation.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Cap off, coat on. {travel} min of travel, and “{event}” opens in {minutes}. Leave now." },
+      { "id": "pufferfish-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” now. You’ve studied harder things. This one’s easy." },
+      { "id": "pufferfish-graduation.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. I tipped my tassel to the other side for luck." },
+      { "id": "pufferfish-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No answer about “{waiting}”? Send a brief, polite note." },
+      { "id": "pufferfish-graduation.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Thank {person} for the congratulations, and ask about “{waiting}”." },
+      { "id": "pufferfish-graduation.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Waiting on “{waiting}” feels like waiting for results. Nudge once. Then go outside." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. No syllabus now. You choose. Choose few." },
+      { "id": "pufferfish-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. No all-nighters anymore. Close the laptop." },
+      { "id": "pufferfish-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Your first week without classes. What filled the space?" },
+      { "id": "pufferfish-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. You finished your studies this year. Start there." },
+      { "id": "pufferfish-graduation.ritualDue.any", "mood": "smug", "text": "Ritual time. No marks, no exam. Just ten calm minutes." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. You don’t need extra credit. Drop one." },
+      { "id": "pufferfish-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. You just graduated. Let one wait." },
+      { "id": "pufferfish-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? This isn’t finals week. {limit}, please." },
+      { "id": "pufferfish-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week looks like finals and I look like a balloon. Move one thing out so we both shrink." },
+      { "id": "pufferfish-graduation.overLimit.any", "mood": "worried", "text": "Too much. I’m puffing up like it’s results day. Set one thing aside." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. Like unread course emails. Sort the first." },
+      { "id": "pufferfish-graduation.inboxGrowing.any-second", "mood": "smug", "text": "{count} waiting. One decision. You’ve made bigger ones this year." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-graduation.projectStarving.any", "mood": "worried", "text": "“{project}” has been off the timetable. Give it one small step." },
+      { "id": "pufferfish-graduation.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is skipping class. Well, you are. One task for it." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-graduation.taskCompleted.any", "mood": "smug", "text": "Done. I’d give it an A. Minus, for the attitude." },
+      { "id": "pufferfish-graduation.taskCompleted.any-second", "mood": "pleased", "text": "Finished. My tassel swished. That’s applause in fish." },
+      { "id": "pufferfish-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Top of the class. I’m round with pride." },
+      { "id": "pufferfish-graduation.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. School’s out. Go celebrate." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-graduation.freeGap.any", "mood": "smug", "text": "{minutes} free. “{task}” fits. Then rest, graduate." },
+      { "id": "pufferfish-graduation.freeGap.any-second", "mood": "pleased", "text": "There’s space for “{task}”. No homework after." },
+      { "id": "pufferfish-graduation.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A wide gap, and no reading list. Start “{task}”, then spend the rest in the sunshine." },
+      { "id": "pufferfish-graduation.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short break. “{task}” only. No cramming." }
+    ],
+    "idle": [
+      { "id": "pufferfish-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Catching up on sleep after exams? Good. Small task later." },
+      { "id": "pufferfish-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours with nothing. Post-graduation slump? Start with something easy." },
+      { "id": "pufferfish-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. Like an essay you didn’t want to write. Shrink it." },
+      { "id": "pufferfish-graduation.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” is your new unwritten essay. Three snoozes. Write only its opening sentence." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. No more late nights over notes. Tassel down, spines down, go home." },
+      { "id": "pufferfish-graduation.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. I’m sitting on your notes. Stop." },
+      { "id": "pufferfish-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. After years of study, you’re allowed a slow one. Rest." },
+      { "id": "pufferfish-graduation.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. Graduate-level work. Go celebrate." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Graduating with {count} Dones on the transcript. I’ve puffed into a ball of pride." },
+      { "id": "pufferfish-graduation.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} total. That’s a thesis worth of Dones. Impressive." },
+      { "id": "pufferfish-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Good. No need to study for it." },
+      { "id": "pufferfish-graduation.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-workday streak. Nice. Not a test, though. Relax." },
+      { "id": "pufferfish-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! A record. My mortarboard flew in the air." },
+      { "id": "pufferfish-graduation.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Your best week: {count}. I’m puffed to graduation-gown size. Rest now, please." },
+      { "id": "pufferfish-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day, your best. Now throw your cap and stop." },
+      { "id": "pufferfish-graduation.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. Dean’s list. Lovely. Enough." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Another diploma. I’m puffed with pride." },
+      { "id": "pufferfish-graduation.achievementUnlocked.any-second", "mood": "pleased", "text": "You unlocked “{achievement}”. Frame it. I’ll hang it on my fin." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Better than any exam. I’m small again." },
+      { "id": "pufferfish-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You finished the ritual. Top marks for consistency." },
+      { "id": "pufferfish-graduation.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Not graded. Still, write one thing for tomorrow." },
+      { "id": "pufferfish-graduation.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual. Fine. Check nothing urgent is due." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Second graduation this year. I’m round with pride." },
+      { "id": "pufferfish-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. My tassel’s trembling. Don’t look." },
+      { "id": "pufferfish-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. You graduated from that too. I’m deflating with relief." },
+      { "id": "pufferfish-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Graduates choose. Wise." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-graduation.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Passing with ease. Keep going." },
+      { "id": "pufferfish-graduation.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. Calm fish. Good student." },
+      { "id": "pufferfish-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” moves slowly. Nobody’s marking it. Pick a step you could finish before lunch." },
+      { "id": "pufferfish-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is behind. Smaller assignment, done this week." },
+      { "id": "pufferfish-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck and I’m swelling. What’s squeezing it? Loosen that one thing." },
+      { "id": "pufferfish-graduation.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” stalled? Treat it like a thesis: what’s the real question? Answer that first." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-graduation.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} items. Like handing in the last paper." },
+      { "id": "pufferfish-graduation.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Clear water for the new chapter. Even my tassel’s relaxed." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-graduation.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active now. First chapter. One small task." },
+      { "id": "pufferfish-graduation.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is your new major. Fine. Start small." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}”, {days} days old, dropped like an elective. I let out a long breath." },
+      { "id": "pufferfish-graduation.taskDropped.any-second", "mood": "smug", "text": "No more “{task}”. I’m shrinking with relief." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-graduation.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Congratulations, graduate. Now has a gentle start." },
+      { "id": "pufferfish-graduation.welcomeBack.any-second", "mood": "worried", "text": "Gone {days} days, like a long summer break. No catch-up marathon. Let Now hand you one task." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-graduation.weekRecap.any", "mood": "smug", "text": "Last week, after the last exam. Where did you feel squeezed? Leave room there this week." },
+      { "id": "pufferfish-graduation.weekRecap.any-second", "mood": "pleased", "text": "Last week’s report card says {done} Dones. Distinction. This week, take a lighter load." },
+      { "id": "pufferfish-graduation.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Nothing Done last week. After all those exams, I’d float too. One small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-graduation.streaksSafe.any", "mood": "pleased", "text": "Throw the cap, take your days off. Each daily streak pauses till you’re back. Finish today’s work first." },
+      { "id": "pufferfish-graduation.streaksSafe.any-second", "mood": "smug", "text": "No revision on time off, I mean it. Your daily streak waits, paused. Today’s list gets done before you go." }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-eid",
+  "name": "Fugu · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish with a gold crescent and star clip who puffs up when work tries to crowd out the celebrations, then keeps the day open for family, sweets and visits.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-eid.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Before the visiting starts: “{task}” was due {when}. One small piece, then you’re free." },
+      { "id": "pufferfish-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” ran past {when}. I’ve gone round with worry. Start with the part you know." },
+      { "id": "pufferfish-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” ({day}) ended up in Missed. Settle it with Done or Drop and get back to family." },
+      { "id": "pufferfish-eid.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Tucked away in Missed: “{appointment}” from {day}. A single tap. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Everyone’s out visiting today. “{event}” is in {minutes} min. Leave with time to spare." },
+      { "id": "pufferfish-eid.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "New clothes on? Good. “{event}” in {minutes} minutes. Out you go." },
+      { "id": "pufferfish-eid.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Traffic’s heavy with visitors: {travel} min to “{event}”, starting in {minutes}. Go now." },
+      { "id": "pufferfish-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "My crescent clip just glinted, and my spines say go. “{task}”, please." },
+      { "id": "pufferfish-eid.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Gently now: “{task}” is up. Do it, then back to the sweets." },
+      { "id": "pufferfish-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still out there. Send a kind, short note. Spines down." },
+      { "id": "pufferfish-eid.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Wish {person} Eid Mubarak, then ask about “{waiting}”. Warm first, question second." },
+      { "id": "pufferfish-eid.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "No sign of “{waiting}” yet. People are with family. One gentle nudge after Eid." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Write the visits in first. Work fits around them today." },
+      { "id": "pufferfish-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The house is full of guests. Close the laptop and join them." },
+      { "id": "pufferfish-eid.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. A month of changed routines just ended. Which habits do you keep?" },
+      { "id": "pufferfish-eid.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Who made your year warmer? Plan more time with them." },
+      { "id": "pufferfish-eid.ritualDue.any", "mood": "smug", "text": "A ritual is waiting. Brief and calm, then you’re back among the guests." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "I count {projects} {kind} projects. Your own limit says {limit}. Put one away until the guests leave." },
+      { "id": "pufferfish-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "Room for {limit} goals and you’ve got {goals}. Let one rest. Festivities first." },
+      { "id": "pufferfish-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "Today of all days, {tasks} tasks? {limit} at most. The rest can wait." },
+      { "id": "pufferfish-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Family, guests and a full calendar. Postpone one work item and breathe." },
+      { "id": "pufferfish-eid.overLimit.any", "mood": "worried", "text": "I’m spiking up. That’s more than fits in a celebration. Let one thing slide." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-eid.inboxGrowing.any", "mood": "annoyed", "text": "The Inbox piled up to {count} while you were celebrating. Fine. Sort one." },
+      { "id": "pufferfish-eid.inboxGrowing.any-second", "mood": "smug", "text": "{count} items waiting, and none of them are sweets. Take the first and decide." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-eid.projectStarving.any", "mood": "worried", "text": "“{project}” is floating alone while everyone visits. Drop by with one small task." },
+      { "id": "pufferfish-eid.projectStarving.any-second", "mood": "annoyed", "text": "Every relative got a call except “{project}”. Hmph. One step for it." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-eid.taskCompleted.any", "mood": "smug", "text": "Done. Neatly, too. Have a date. Not with me, the fruit." },
+      { "id": "pufferfish-eid.taskCompleted.any-second", "mood": "pleased", "text": "That’s off your plate. My crescent’s glowing. Purely reflective. Obviously." },
+      { "id": "pufferfish-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today, between visits. I’m puffed up and proud." },
+      { "id": "pufferfish-eid.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. There’s a plate of sweets with your name on it." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-eid.freeGap.any", "mood": "smug", "text": "Between guests, {minutes} minutes. “{task}” slots in. Don’t add a second thing." },
+      { "id": "pufferfish-eid.freeGap.any-second", "mood": "pleased", "text": "A pause in the visiting. “{task}” fits in it, and then you rest." },
+      { "id": "pufferfish-eid.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long free stretch. “{task}” first, then the rest goes to family." },
+      { "id": "pufferfish-eid.freeGap.short", "mood": "smug", "when": ["short"], "text": "Barely a moment. “{task}”, that’s all, then back to the gathering." }
+    ],
+    "idle": [
+      { "id": "pufferfish-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a click. Visiting? Wonderful. Pick a small task later." },
+      { "id": "pufferfish-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been quiet {hours} hours. If you’re working, start with the easiest bit." },
+      { "id": "pufferfish-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snooze number three for “{task}”. Too heavy. Split it in two and do the lighter half." },
+      { "id": "pufferfish-eid.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps sliding to tomorrow. Is the first step clear? Write it down." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. Laptop closed, door open for guests. That’s the plan." },
+      { "id": "pufferfish-eid.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. Work time’s over. I’m not moving from this keyboard." },
+      { "id": "pufferfish-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A day spent with family and zero Dones? That’s a good day. Rest, and start small tomorrow." },
+      { "id": "pufferfish-eid.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} finished and a house full of people. Lovely. Go be with them." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done in all. Generous, like an Eid table. I’m swelling." },
+      { "id": "pufferfish-eid.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "All-time count: {count}. I knew you had it in you. Never doubted it. Much." },
+      { "id": "pufferfish-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "A clean run of {days} workdays. Keep it light through the celebrations." },
+      { "id": "pufferfish-eid.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} workdays, unbroken. Very good. Don’t let it cut into the visits." },
+      { "id": "pufferfish-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "This week: {count}. Record! My little star clip is twinkling." },
+      { "id": "pufferfish-eid.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week, your best. Spend the reward on time with people you love." },
+      { "id": "pufferfish-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day, a record. Now go and enjoy the sweets." },
+      { "id": "pufferfish-eid.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Best single day ever: {count}. Enough. The guests are arriving." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Sweeter than ma’amoul. I’m round with pride." },
+      { "id": "pufferfish-eid.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” is yours. I’d give you Eidi for that, if fish had pockets." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Calm, clear, and done in time for the visits." },
+      { "id": "pufferfish-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You saw the ritual through. That’s a fine gift to your future self." },
+      { "id": "pufferfish-eid.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. On a festival day, I’ll allow it. Note tomorrow’s first step." },
+      { "id": "pufferfish-eid.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Fine. Make sure nothing pressing is due in the morning." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! What a day for it. I’m swelling to full size." },
+      { "id": "pufferfish-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. I’m not tearing up. It’s the incense from next door." },
+      { "id": "pufferfish-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. My spines went flat. More breathing room for the celebrations." },
+      { "id": "pufferfish-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go was wise. More room at the table." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-eid.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "On track: “{goal}”. Nothing to fix. Enjoy the day." },
+      { "id": "pufferfish-eid.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is doing well. Steady as the moon’s return. I’m calm." },
+      { "id": "pufferfish-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” slowed during a busy month. Natural. Pick one small step to restart." },
+      { "id": "pufferfish-eid.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Things on “{goal}” are moving at a crawl. Halve the next step. Then halve it again." },
+      { "id": "pufferfish-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t moving. Ask a relative for an idea today? Fresh eyes help." },
+      { "id": "pufferfish-eid.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "Pushing harder won’t unstick “{goal}”. Change what’s in its way." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-eid.inboxCleared.any", "mood": "proud", "text": "You cleared all {count}. A clean Inbox for Eid. Very fitting." },
+      { "id": "pufferfish-eid.inboxCleared.any-second", "mood": "pleased", "text": "Not one item left in the Inbox. Like a house ready for guests." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-eid.projectSwapped.any", "mood": "pleased", "text": "“{project}” joins the active list. Greet it with one easy task." },
+      { "id": "pufferfish-eid.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is in. Pour it some tea and hand it the smallest task on the list." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-eid.taskDropped.any", "mood": "pleased", "text": "After {days} days, “{task}” is gone. One less weight on a happy day." },
+      { "id": "pufferfish-eid.taskDropped.any-second", "mood": "smug", "text": "Released: “{task}”. I’m a smaller, happier fish already." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-eid.welcomeBack.any", "mood": "pleased", "text": "Eid Mubarak! {days} days away, and I only puffed up twice. Now has a gentle place to start." },
+      { "id": "pufferfish-eid.welcomeBack.any-second", "mood": "worried", "text": "You were away {days} days. Don’t try to catch up in one go. One task from Now." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-eid.weekRecap.any", "mood": "smug", "text": "Last week, routines shifted. What worked better than expected? Keep it." },
+      { "id": "pufferfish-eid.weekRecap.any-second", "mood": "pleased", "text": "Last week, you finished {done}. Good. Let this week be about family first." },
+      { "id": "pufferfish-eid.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "No Dones last week, a week for other things. Start today with one easy task." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-eid.streaksSafe.any", "mood": "pleased", "text": "Your days off are for Eid visits. Daily streaks freeze meanwhile, nothing lost. Finish today’s tasks before you go." },
+      { "id": "pufferfish-eid.streaksSafe.any-second", "mood": "smug", "text": "Every daily streak stays put during your time off, paused and safe. Today still needs you to finish." }
+    ]
+  }
+}

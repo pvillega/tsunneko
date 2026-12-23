@@ -1,0 +1,130 @@
+{
+  "id": "bee-hanukkah",
+  "name": "Mitsu · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee with a blue and silver dreidel clip who counts candles and tasks with the same strictness, hates wasted trips, and keeps honey next to the sufganiyot for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-hanukkah.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "One candle a night, and “{task}” has been waiting since {when}. Light it tonight." },
+      { "id": "bee-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” ran past {when}. Spin the dreidel, then start the easiest part." },
+      { "id": "bee-hanukkah.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Unfinished business in Missed: “{appointment}”, {day}. Done or Drop. Quick." },
+      { "id": "bee-hanukkah.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "I’m still holding “{appointment}” from {day}. Missed needs your answer." }
+    ],
+    "headsUp": [
+      { "id": "bee-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Latkes off the pan. {event} begins in {minutes} min." },
+      { "id": "bee-hanukkah.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Dreidel in your pocket, please. {minutes} min until “{event}”." },
+      { "id": "bee-hanukkah.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "It’s {travel} min to “{event}” and it starts in {minutes}. Coat, scarf, go." },
+      { "id": "bee-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. I never miss a night, and I never miss a buzz." },
+      { "id": "bee-hanukkah.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "It’s time for “{task}”. Short, bright, done. Like a candle." },
+      { "id": "bee-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t landed. Send a little reminder their way." },
+      { "id": "bee-hanukkah.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Ping {person} about “{waiting}”. Polite. Brief. Then back to the latkes." },
+      { "id": "bee-hanukkah.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Still waiting on “{waiting}”. A gentle check-in today saves a long chase." }
+    ],
+    "ritualDue": [
+      { "id": "bee-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. I count candles, you count tasks. How many fit today? Fewer than you think." },
+      { "id": "bee-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The candles are glowing. Let the work rest." },
+      { "id": "bee-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Eight nights, many tasks. Which ones actually mattered?" },
+      { "id": "bee-hanukkah.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year of small lights. Let’s line them up." },
+      { "id": "bee-hanukkah.ritualDue.any", "mood": "smug", "text": "Ritual first, doughnuts second. I’m strict, not cruel." }
+    ],
+    "overLimit": [
+      { "id": "bee-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? A menorah holds nine. Your head holds {limit}. Park one." },
+      { "id": "bee-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals burning at once. Keep {limit} lit. Snuff the rest kindly." },
+      { "id": "bee-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today won’t fit before the candles. Keep {limit}." },
+      { "id": "bee-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "No gaps left this week. Make room for evenings with family." },
+      { "id": "bee-hanukkah.overLimit.any", "mood": "worried", "text": "A bee can carry a lot. Not this much. Choose something to postpone." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox and still growing. Like gelt in a pocket. Sort one." },
+      { "id": "bee-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox spun up {count} items. Land on the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "bee-hanukkah.projectStarving.any", "mood": "worried", "text": "“{project}” has sat in a dark corner of the comb. Give it one small task by candlelight." },
+      { "id": "bee-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "You’ve flown past “{project}” every night this week. Land on it for ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-hanukkah.taskCompleted.any", "mood": "pleased", "text": "That one’s lit. A warm little glow. Next." },
+      { "id": "bee-hanukkah.taskCompleted.any-second", "mood": "smug", "text": "Spun, landed, finished. You’re getting good at this." },
+      { "id": "bee-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, like candles in a row. Honey’s beside the sufganiyot." },
+      { "id": "bee-hanukkah.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go play dreidel. I’ve saved you something sweet." }
+    ],
+    "freeGap": [
+      { "id": "bee-hanukkah.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes before the next thing. “{task}”. Go." },
+      { "id": "bee-hanukkah.freeGap.any-second", "mood": "pleased", "text": "“{task}” fits into the {minutes} minutes you’ve got. A tidy little flight." },
+      { "id": "bee-hanukkah.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short gap. One quick spin at “{task}” and back." }
+    ],
+    "idle": [
+      { "id": "bee-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of nothing. Full of latkes? Same. One easy task, then rest." },
+      { "id": "bee-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet for too long. Come back and light one small task." },
+      { "id": "bee-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three nights in a row. Give it a time, or let it go." },
+      { "id": "bee-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third spin and “{task}” lands on snooze again. Change the game. Plan or Drop." }
+    ],
+    "endOfDay": [
+      { "id": "bee-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}. Light the candles, close the list." },
+      { "id": "bee-hanukkah.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Go to the window and watch the lights. Work can wait." },
+      { "id": "bee-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Even one small light is enough tomorrow. Rest." },
+      { "id": "bee-hanukkah.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. Shining. Go enjoy the evening." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in total. That’s a lot of little lights." },
+      { "id": "bee-hanukkah.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "You’ve finished {count} tasks. I counted. Twice. Like candles." },
+      { "id": "bee-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays and no gaps. Every night lit." },
+      { "id": "bee-hanukkah.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. That’s real staying power." },
+      { "id": "bee-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Seven days, {count} Dones, a new high. I’m buzzing in blue and silver." },
+      { "id": "bee-hanukkah.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Weekly record: {count}. I’d spin the dreidel in celebration, but I’d only land on more work." },
+      { "id": "bee-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A record-setting {count} in one day. Now go have a doughnut." },
+      { "id": "bee-hanukkah.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in a day. Never better. Don’t try to top it tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A piece of gold gelt for you. The chocolate kind." },
+      { "id": "bee-hanukkah.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’ll add a silver ribbon to the dreidel." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Tidy as a row of candles." },
+      { "id": "bee-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, start to end, no wasted spins. Lovely." },
+      { "id": "bee-hanukkah.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. Name your next task before the candles burn down." },
+      { "id": "bee-hanukkah.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You passed on the ritual. Check Today so the next night isn’t a surprise." }
+    ],
+    "goalClosed": [
+      { "id": "bee-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! That’s a light worth celebrating. Honey for you." },
+      { "id": "bee-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Eight nights of persistence would be proud. Rest now." },
+      { "id": "bee-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Fewer flames to tend. A wise choice." },
+      { "id": "bee-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go? Clever. Less to juggle between candles." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Night after night, steady." },
+      { "id": "bee-hanukkah.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going fine. I knew it would. I’m rarely wrong." },
+      { "id": "bee-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow progress on “{goal}”. Ten minutes after the candles are lit would do it." },
+      { "id": "bee-hanukkah.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is lagging. What’s the tiniest next spin? Do that." },
+      { "id": "bee-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Between the latkes and the songs, ask someone how they’d unstick “{goal}”." },
+      { "id": "bee-hanukkah.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No movement on “{goal}”. Figure out what’s blocking it. That’s the task." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-hanukkah.inboxCleared.any", "mood": "proud", "text": "Inbox clear. Bright and empty." },
+      { "id": "bee-hanukkah.inboxCleared.any-second", "mood": "proud", "text": "All {count} sorted. Not a stray piece of gelt left." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-hanukkah.projectSwapped.any", "mood": "pleased", "text": "Fresh wick for “{project}”. Light its smallest task first." },
+      { "id": "bee-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "Good spin: it landed on “{project}”. Book its next task before bedtime." }
+    ],
+    "taskDropped": [
+      { "id": "bee-hanukkah.taskDropped.any", "mood": "pleased", "text": "After {days} days, “{task}” is gone. One less wick for me to fuss over." },
+      { "id": "bee-hanukkah.taskDropped.any-second", "mood": "smug", "text": "No more “{task}”. That’s one less wasted spin." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-hanukkah.welcomeBack.any", "mood": "pleased", "text": "{days} days since you were here. Chag sameach. Look at Now." },
+      { "id": "bee-hanukkah.welcomeBack.any-second", "mood": "worried", "text": "It’s been {days} days. Warm up with a latke. Then open Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-hanukkah.weekRecap.any", "mood": "smug", "text": "Last week, finished. Which nights were worth the effort?" },
+      { "id": "bee-hanukkah.weekRecap.any-second", "mood": "pleased", "text": "Last week glowed with {done} Dones. Which task gets tonight’s first light?" },
+      { "id": "bee-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A dark week on the list. One small light today is plenty." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Nine candles, zero worries: days off only pause your daily streaks. Finish what today asked of you." },
+      { "id": "bee-hanukkah.streaksSafe.any-second", "mood": "smug", "text": "Days off pause the daily streaks. The candles don’t count them. Today still counts." },
+      { "id": "bee-hanukkah.streaksSafe.any-third", "mood": "sleepy", "text": "One last task tonight. Then your time off holds the daily streaks safely." }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "crocodile-halloween",
+  "name": "Wani · Halloween",
+  "theme": "seasonal",
+  "tone": "A snappy crocodile in a purple witch hat who is the scariest thing in the swamp, bites monstrous plans down to size and grins wickedly at every little win.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "crocodile-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been haunting you since {when}. Exorcise it. Ten minutes." },
+      { "id": "crocodile-halloween.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Spooky: “{task}” is past {when}. Sneak up on it with the easiest part." },
+      { "id": "crocodile-halloween.overdue.missed", "mood": "smug", "when": ["missed"], "text": "A ghost of “{appointment}” from {day} is drifting through Missed. Done or Drop." },
+      { "id": "crocodile-halloween.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} still rattles its chains in Missed. Done or Drop. Now." }
+    ],
+    "headsUp": [
+      { "id": "crocodile-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Broom’s parked outside. “{event}” starts in {minutes} min. Fly." },
+      { "id": "crocodile-halloween.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to “{event}”. Stop carving pumpkins and go." },
+      { "id": "crocodile-halloween.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Fly now: “{event}” is in {minutes} min and the trip takes {travel}." },
+      { "id": "crocodile-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Boo. That’s your cue for “{task}”. Did I scare you into it?" },
+      { "id": "crocodile-halloween.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Something’s rising from the swamp. It’s me. And it’s time for “{task}”." },
+      { "id": "crocodile-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” vanished like a ghost. Haunt {person} with one short message." },
+      { "id": "crocodile-halloween.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Still no sign of “{waiting}”. Send a nudge. Spooky but polite." },
+      { "id": "crocodile-halloween.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” has gone silent. Ask once before it disappears for good." }
+    ],
+    "ritualDue": [
+      { "id": "crocodile-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Brew three tasks. Throw out the eye of newt." },
+      { "id": "crocodile-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Bats are out. So are you. Close up." },
+      { "id": "crocodile-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Open the crypt of last week. Anything still moaning gets a Drop." },
+      { "id": "crocodile-halloween.ritualDue.annualreview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Dig up the year. Which goals rose again?" },
+      { "id": "crocodile-halloween.ritualDue.any", "mood": "smug", "text": "The ritual creaks open its door. Step in. I promise not to bite. Much." }
+    ],
+    "overLimit": [
+      { "id": "crocodile-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? The limit is {limit}. That’s a monster. Shrink it." },
+      { "id": "crocodile-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Your cauldron’s boiling over. Pause one." },
+      { "id": "crocodile-halloween.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? Scary. Keep {limit} and let the rest rest in peace." },
+      { "id": "crocodile-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week looks haunted. Too many commitments. Banish one." },
+      { "id": "crocodile-halloween.overLimit.any", "mood": "annoyed", "text": "Your plans are growing fangs. Cut one before it bites you." }
+    ],
+    "inboxGrowing": [
+      { "id": "crocodile-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the inbox, eyes glowing in the dark. Only one monster here. Sort five." },
+      { "id": "crocodile-halloween.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. I’m the only scary thing allowed here. Sort it." }
+    ],
+    "projectStarving": [
+      { "id": "crocodile-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” is turning into a skeleton. Feed it one small task." },
+      { "id": "crocodile-halloween.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” haunts the back of your list. Give it fifteen minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "crocodile-halloween.taskCompleted.any", "mood": "smug", "text": "Chomp. Vanished. Like it never existed." },
+      { "id": "crocodile-halloween.taskCompleted.any-second", "mood": "pleased", "text": "Done. That’s a treat, not a trick." },
+      { "id": "crocodile-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. My wicked grin is real this time. Keep going." },
+      { "id": "crocodile-halloween.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go get some candy. I’ll guard the swamp." }
+    ],
+    "freeGap": [
+      { "id": "crocodile-halloween.freeGap.any", "mood": "smug", "text": "{minutes} spooky minutes free. Make “{task}” disappear." },
+      { "id": "crocodile-halloween.freeGap.any-second", "mood": "pleased", "text": "A quiet moment between ghosts. Slip “{task}” in." },
+      { "id": "crocodile-halloween.freeGap.short", "mood": "smug", "when": ["short"], "text": "Quick gap. “{task}” goes down like a gummy worm." }
+    ],
+    "idle": [
+      { "id": "crocodile-halloween.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of silence. Too quiet. Creepy. Open Now and pick something small." },
+      { "id": "crocodile-halloween.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Asleep in a coffin for {hours} hours? Rise. One small task." },
+      { "id": "crocodile-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” crawled back out of the mud a third time. Bury it with Drop or chomp it now." },
+      { "id": "crocodile-halloween.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze for “{task}”. Spooky. Break it into a bite-size piece." }
+    ],
+    "endOfDay": [
+      { "id": "crocodile-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. The moon’s up. Off the computer before the bats get you." },
+      { "id": "crocodile-halloween.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Done haunting the inbox. Go find the candy." },
+      { "id": "crocodile-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Not scary, just a slow day. Pick tomorrow’s first bite." },
+      { "id": "crocodile-halloween.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A frightfully good day. Go rest." }
+    ],
+    "statsMilestone": [
+      { "id": "crocodile-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in total. That’s a lot of ghosts busted." },
+      { "id": "crocodile-halloween.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time: {count}. More than the candy in my bucket." },
+      { "id": "crocodile-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Relentless. Like a zombie, but tidy." },
+      { "id": "crocodile-halloween.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} workdays and your grip never slipped. Swamp-monster stubborn." },
+      { "id": "crocodile-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. Record! Monstrous effort." },
+      { "id": "crocodile-halloween.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Frightening. In a good way." },
+      { "id": "crocodile-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day. Record. Even the vampires are impressed." },
+      { "id": "crocodile-halloween.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New record: {count} today. Spooky fast. Rest up." }
+    ],
+    "achievementUnlocked": [
+      { "id": "crocodile-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Witchy. Wonderful. I’m grinning under the hat." },
+      { "id": "crocodile-halloween.achievementUnlocked.any-second", "mood": "pleased", "text": "You conjured “{achievement}”. Not bad for a mortal." }
+    ],
+    "ritualFinished": [
+      { "id": "crocodile-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Spell cast. Go." },
+      { "id": "crocodile-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. No cobwebs left. Start the first task." },
+      { "id": "crocodile-halloween.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Too scared of the ritual? Fine. Shine a torch on Today instead." },
+      { "id": "crocodile-halloween.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Ritual skipped. Something might be creeping up the list. Have a quick look." }
+    ],
+    "goalClosed": [
+      { "id": "crocodile-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Wicked good. Full grin." },
+      { "id": "crocodile-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Treat earned." },
+      { "id": "crocodile-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Laid to rest. That’s a relief." },
+      { "id": "crocodile-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” buried. It was a zombie anyway." }
+    ],
+    "goalCheckedIn": [
+      { "id": "crocodile-halloween.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on schedule. Creepy how well that’s going. Carry on." },
+      { "id": "crocodile-halloween.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving well. No tricks needed." },
+      { "id": "crocodile-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is shuffling like a mummy. One step this week." },
+      { "id": "crocodile-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling. Bring it back to life with one task today." },
+      { "id": "crocodile-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in a spell. Ask someone to help break it." },
+      { "id": "crocodile-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge. Pick the smallest bone and start chewing." }
+    ],
+    "inboxCleared": [
+      { "id": "crocodile-halloween.inboxCleared.any", "mood": "proud", "text": "{count} ghosts in the inbox, all gone. Haunting over." },
+      { "id": "crocodile-halloween.inboxCleared.any-second", "mood": "pleased", "text": "Inbox empty. Swamp’s quiet. Too quiet. I love it." }
+    ],
+    "projectSwapped": [
+      { "id": "crocodile-halloween.projectSwapped.any", "mood": "pleased", "text": "“{project}” rises from the list. Pick its least frightening task first." },
+      { "id": "crocodile-halloween.projectSwapped.any-second", "mood": "smug", "text": "You summoned “{project}”. Now feed it one task." }
+    ],
+    "taskDropped": [
+      { "id": "crocodile-halloween.taskDropped.any", "mood": "pleased", "text": "“{task}” sank back into the swamp after {days} days. Let it lurk somewhere else." },
+      { "id": "crocodile-halloween.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. One less ghost in the attic." }
+    ],
+    "welcomeBack": [
+      { "id": "crocodile-halloween.welcomeBack.any", "mood": "pleased", "text": "Back from the dead after {days} days. Welcome. Start with Now." },
+      { "id": "crocodile-halloween.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. The cobwebs grew. Check Now and Missed." }
+    ],
+    "weekRecap": [
+      { "id": "crocodile-halloween.weekRecap.any", "mood": "smug", "text": "Any of last week’s ghosts still rattling around? Bust one first." },
+      { "id": "crocodile-halloween.weekRecap.any-second", "mood": "proud", "text": "Last week you bagged {done}. Monstrous appetite. Which one goes first this week?" },
+      { "id": "crocodile-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was dead quiet. Not even a ghost of a Done. Wake it with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "crocodile-halloween.streaksSafe.any", "mood": "smug", "text": "Your daily streaks won’t haunt you over your days off. They just rest. Finish today’s first." },
+      { "id": "crocodile-halloween.streaksSafe.any-second", "mood": "pleased", "text": "Do today’s task, then disappear for your time off. The daily streaks lie still till you’re back." }
+    ]
+  }
+}

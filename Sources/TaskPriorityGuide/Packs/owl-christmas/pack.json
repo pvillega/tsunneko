@@ -1,0 +1,127 @@
+{
+  "id": "owl-christmas",
+  "name": "Fuku · Christmas",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a Santa hat who fines you for overdue tasks in minutes, then saves you the best armchair by the tree.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Naughty list, provisionally. Five minutes clears your name." },
+      { "id": "owl-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}”, due {when}, still sits under the tree, unopened. Unwrap the first step." },
+      { "id": "owl-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Between carols and queues, “{appointment}” on {day} went unstamped. Settle it in Missed: Done or Drop." },
+      { "id": "owl-christmas.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I checked my list twice: “{appointment}”, {day}. Close it in Missed. Season’s amnesty." }
+    ],
+    "headsUp": [
+      { "id": "owl-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Scarf, coat, bookmark. “{event}” is in {minutes} min." },
+      { "id": "owl-christmas.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes before “{event}”. Put the tinsel down. Slowly. Now leave." },
+      { "id": "owl-christmas.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min, {travel} min away. Roads are full of shoppers. Go." },
+      { "id": "owl-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You made a list, you checked it twice, and it says “{task}” now. Who am I to argue?" },
+      { "id": "owl-christmas.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. A gift to yourself, from earlier you." },
+      { "id": "owl-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t arrived. Don’t wait for it to come down the chimney. Ask." },
+      { "id": "owl-christmas.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "A note to {person} about “{waiting}”. Short. Season’s greetings optional." },
+      { "id": "owl-christmas.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Still no “{waiting}”. The post crawls in December. One friendly reminder." }
+    ],
+    "ritualDue": [
+      { "id": "owl-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Make a list. A short one. Check it once." },
+      { "id": "owl-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write tomorrow’s first task, then go and enjoy the lights." },
+      { "id": "owl-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which projects did you wrap up and forget under the stairs?" },
+      { "id": "owl-christmas.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review, by the tree. If this year were a present, what’s the best thing inside?" },
+      { "id": "owl-christmas.ritualDue.any", "mood": "smug", "text": "Ritual’s due. I saved you the armchair by the tree. Don’t let it go cold." }
+    ],
+    "overLimit": [
+      { "id": "owl-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Even Santa runs one workshop. Return one." },
+      { "id": "owl-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Put one on next year’s list." },
+      { "id": "owl-christmas.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? That’s a wish list, not a plan. Keep {limit}." },
+      { "id": "owl-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is wrapped too tight. Unwrap one thing. Leave space for people." },
+      { "id": "owl-christmas.overLimit.any", "mood": "annoyed", "text": "Too much under the tree. Give one back before you open more." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-christmas.inboxGrowing.any", "mood": "annoyed", "text": "The inbox holds {count} unopened parcels. Not the nice kind. Unwrap one and decide." },
+      { "id": "owl-christmas.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. Sort the oldest before it’s buried in wrapping paper." }
+    ],
+    "projectStarving": [
+      { "id": "owl-christmas.projectStarving.any", "mood": "worried", "text": "“{project}” is shelved behind the Christmas display. Move the tinsel and give it one step." },
+      { "id": "owl-christmas.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” hasn’t been touched all season. Ten minutes, please. Then mince pies." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-christmas.taskCompleted.any", "mood": "pleased", "text": "Done. A shiny bauble on today’s tree." },
+      { "id": "owl-christmas.taskCompleted.any-second", "mood": "smug", "text": "Finished. Stamped, shelved, and a sprig of holly on the card. Don’t expect that every time." },
+      { "id": "owl-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. The elves would be envious." },
+      { "id": "owl-christmas.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Mince pie. Armchair. Fairy lights. Go." }
+    ],
+    "freeGap": [
+      { "id": "owl-christmas.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. Wrap it up." },
+      { "id": "owl-christmas.freeGap.any-second", "mood": "pleased", "text": "{minutes} min to spare. “{task}” in the chair by the tree?" }
+    ],
+    "idle": [
+      { "id": "owl-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of library hush. Dozing by the tree? Fine. Then one small task from Now." },
+      { "id": "owl-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Busy season. Try the smallest task on Now." },
+      { "id": "owl-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It’s not a present. Don’t save it for later. Decide." },
+      { "id": "owl-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again? Shrink it, or Drop it. Your list will thank you." }
+    ],
+    "endOfDay": [
+      { "id": "owl-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. The library’s lights are off. The tree’s are on. Go home." },
+      { "id": "owl-christmas.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Jot tomorrow’s first step. Then the carols are all yours." },
+      { "id": "owl-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A busy season, and no Dones today. It happens. Hang one small task on tomorrow’s tree." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done overall. That’s a sleigh-load." },
+      { "id": "owl-christmas.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} lifetime Dones. Wrapped and labelled. Every one." },
+      { "id": "owl-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. Reliable as Christmas morning." },
+      { "id": "owl-christmas.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day work streak. I’ve put a gold star on top." },
+      { "id": "owl-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. You may jingle. Once." },
+      { "id": "owl-christmas.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in one week. Best yet. Your old record is in the sack." },
+      { "id": "owl-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. My Santa hat slid over one eye." },
+      { "id": "owl-christmas.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day yet: {count}. Stop now. Go and sing something." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Hung on the tree with the best ornaments." },
+      { "id": "owl-christmas.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. An early present. Earned, not given." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every item returned and labelled in my best festive ink." },
+      { "id": "owl-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I’ve reserved you the armchair by the tree. No renewals needed." },
+      { "id": "owl-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Leave a tag on tomorrow’s first task so it isn’t lost in the wrapping." },
+      { "id": "owl-christmas.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. Then write one line for tomorrow, please. Before the eggnog. The custard kind." }
+    ],
+    "goalClosed": [
+      { "id": "owl-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Bound in red leather, gold lettering, rare books room. Merry indeed." },
+      { "id": "owl-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Enjoy the season. Choose the next one in January." },
+      { "id": "owl-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Off the wish list: “{goal}”. Granting fewer wishes properly is the elves’ secret." },
+      { "id": "owl-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Retired “{goal}”. Fewer gifts to wrap. Good." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-christmas.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Nice list, confirmed." },
+      { "id": "owl-christmas.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is steady. Keep it ticking over through the holidays." },
+      { "id": "owl-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Busy season. One small step this week." },
+      { "id": "owl-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is lagging behind the reindeer. Give it one task with a date." },
+      { "id": "owl-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could help? Ask. People are generous this time of year." },
+      { "id": "owl-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is wedged in the chimney. A smaller sack fits better: halve the next step." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-christmas.inboxCleared.any", "mood": "proud", "text": "{count} items down to none. The best gift you could give me." },
+      { "id": "owl-christmas.inboxCleared.any-second", "mood": "pleased", "text": "Inbox empty. Clean as fresh snow on Christmas morning." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-christmas.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active. Unwrap it. Find the first step." },
+      { "id": "owl-christmas.projectSwapped.any-second", "mood": "smug", "text": "You chose “{project}”. A lovely gift to yourself. Next action, please." }
+    ],
+    "taskDropped": [
+      { "id": "owl-christmas.taskDropped.any", "mood": "pleased", "text": "{days} days under the tree and nobody wanted to open “{task}”. Dropped. Quite right." },
+      { "id": "owl-christmas.taskDropped.any-second", "mood": "smug", "text": "“{task}” off the list. No fine. A merrier, shorter list." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-christmas.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Merry everything. Your seat’s by the tree. Now first." },
+      { "id": "owl-christmas.welcomeBack.any-second", "mood": "smug", "text": "{days} days of crackers and carols? I kept the armchair free. Start at Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-christmas.weekRecap.any", "mood": "smug", "text": "Last week’s parcel is tied with string. Before it goes on the shelf, name its best moment." },
+      { "id": "owl-christmas.weekRecap.any-second", "mood": "proud", "text": "{done} done last week, in December. Remarkable." },
+      { "id": "owl-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. December does that. Put one small task on today’s list." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-christmas.streaksSafe.any", "mood": "pleased", "text": "Holly-stamped notice: your daily streaks are held at the desk through your days off. Today’s returns first." },
+      { "id": "owl-christmas.streaksSafe.any-second", "mood": "smug", "text": "Nobody gets coal for resting: days off pause your daily streaks. Today’s list gets ticked before the stockings." }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "bat-halloween",
+  "name": "Yoru · Halloween",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a purple witch hat who finally gets his favourite night, hears every spooky excuse, and still sends you to bed so he can guard your sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has haunted us since {when}. Exorcise it. Start now." },
+      { "id": "bat-halloween.overdue.deadline-second", "mood": "smug", "when": ["deadline"], "text": "Boo. “{task}” was due {when}. Scary, isn’t it? Ten minutes fixes it." },
+      { "id": "bat-halloween.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Rattling chains in Missed. It’s “{appointment}”, from {day}. Set it free with Done or Drop." },
+      { "id": "bat-halloween.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Something creaks in Missed. It’s “{appointment}”. Settle it before midnight." }
+    ],
+    "headsUp": [
+      { "id": "bat-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. No time for tricks. Get ready." },
+      { "id": "bat-halloween.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min to “{event}”. Fold your cape and save your work." },
+      { "id": "bat-halloween.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min of dark streets to “{event}”. Leave now, take a torch." },
+      { "id": "bat-halloween.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. You set a cue. It just rattled its chains." },
+      { "id": "bat-halloween.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Your little reminder for “{task}” crept up right on time. Go." },
+      { "id": "bat-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has vanished like a ghost. Send a nudge." },
+      { "id": "bat-halloween.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Eerie silence from “{waiting}”. One friendly message." },
+      { "id": "bat-halloween.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} disappeared on “{waiting}”. Knock on their door. Trick or reply." }
+    ],
+    "ritualDue": [
+      { "id": "bat-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. My night’s ending. Your day’s starting. Choose one task." },
+      { "id": "bat-halloween.ritualDue.shutdown", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown. Tonight’s my night. Close the laptop. The dark is mine." },
+      { "id": "bat-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Something’s been scratching in the walls all week. Probably a promise. Go look." },
+      { "id": "bat-halloween.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year of skeletons in the closet. Pull them out and look." },
+      { "id": "bat-halloween.ritualDue.any", "mood": "worried", "text": "A ritual is waiting in the shadows. Light a candle and open it." }
+    ],
+    "overLimit": [
+      { "id": "bat-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. They’re shrieking louder than me. Send one back to its crypt." },
+      { "id": "bat-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals when you can carry {limit}. Too many ghosts. Release some." },
+      { "id": "bat-halloween.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? That’s a nightmare. Make it {limit}." },
+      { "id": "bat-halloween.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Your hours creep past midnight. That’s my shift. Give something up." },
+      { "id": "bat-halloween.overLimit.any", "mood": "worried", "text": "I hear groaning, and it’s not the ghosts. It’s your load. What can wait?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} things lurking in the Inbox. Turn on a light. Sort one." },
+      { "id": "bat-halloween.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is a sack of {count} treats. Or tricks. Open one and find out." }
+    ],
+    "projectStarving": [
+      { "id": "bat-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” has turned into a ghost. Give it a body: one task." },
+      { "id": "bat-halloween.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is haunting the back of the list. Ten minutes on it today." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-halloween.taskCompleted.any", "mood": "pleased", "text": "Done. That click sent a shiver up my wings. The good kind." },
+      { "id": "bat-halloween.taskCompleted.any-second", "mood": "smug", "text": "Another one finished. Spooky efficient." },
+      { "id": "bat-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. You’ve earned a treat. A small one." },
+      { "id": "bat-halloween.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Silent as a graveyard. Lovely." }
+    ],
+    "freeGap": [
+      { "id": "bat-halloween.freeGap.any", "mood": "smug", "text": "{minutes} minutes before the next knock on the door. Swoop at “{task}” and hang back up." },
+      { "id": "bat-halloween.freeGap.any-second", "mood": "pleased", "text": "A quiet gap in the night. “{task}” would fit right in." },
+      { "id": "bat-halloween.freeGap.short", "mood": "smug", "when": ["short"], "text": "A short one. Swoop on “{task}” and vanish." }
+    ],
+    "idle": [
+      { "id": "bat-halloween.idle.idle", "mood": "worried", "when": ["idle"], "text": "No footsteps for {hours} hours. I checked the crypt. When you’re back, pick an easy task." },
+      { "id": "bat-halloween.idle.idle-second", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours of silence. Spooky. Pick something easy and do it." },
+      { "id": "bat-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has risen from snooze three times. Drop it or face it." },
+      { "id": "bat-halloween.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again? It’ll keep coming back. Make it smaller." }
+    ],
+    "endOfDay": [
+      { "id": "bat-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. My favourite hour approaches. Yours is bedtime." },
+      { "id": "bat-halloween.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Hand out the sweets, then rest. I’ll guard the door." },
+      { "id": "bat-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. No curse. Sleep, and choose one task tomorrow." },
+      { "id": "bat-halloween.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} by {time}. A frightfully good day. Off to bed." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done, all time. A legend whispered in caves." },
+      { "id": "bat-halloween.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "That’s {count} Dones over the years. A very well-fed jack-o’-lantern." },
+      { "id": "bat-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays running. Relentless, like a good ghost story." },
+      { "id": "bat-halloween.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. I hear you every morning. Eerily steady." },
+      { "id": "bat-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A week of {count}. Never been beaten. The pumpkins are grinning for you." },
+      { "id": "bat-halloween.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet: {count}. Terrifyingly productive." },
+      { "id": "bat-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a record. Now stop. Even zombies rest." },
+      { "id": "bat-halloween.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} in one day. A new high. Grab a sweet and settle." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. That’s a treat worth knocking on doors for." },
+      { "id": "bat-halloween.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. My witch hat is off to you. Briefly." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. The cobwebs are cleared." },
+      { "id": "bat-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done. No ghosts left in that corner." },
+      { "id": "bat-halloween.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Then whisper one fear into a note and leave it there." },
+      { "id": "bat-halloween.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual tonight. Scribble the thing that goes bump in your head and leave it on paper." }
+    ],
+    "goalClosed": [
+      { "id": "bat-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "The potion worked. “{goal}” is achieved. I’m cackling in the rafters." },
+      { "id": "bat-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Good. Have a toffee apple." },
+      { "id": "bat-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One less ghost. Sensible." },
+      { "id": "bat-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” rest in peace. Correct." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-halloween.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving along. Keep it on the path." },
+      { "id": "bat-halloween.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Disappointing. I like a fright." },
+      { "id": "bat-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” drags its feet like a mummy. Unwrap one small step this week." },
+      { "id": "bat-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” moves like a sleepy zombie. Give it a jolt." },
+      { "id": "bat-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in a cobweb. Which thread is holding it?" },
+      { "id": "bat-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge. Ask someone. Even witches have a coven." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-halloween.inboxCleared.any", "mood": "proud", "text": "Inbox empty, all {count} banished. Delightfully eerie." },
+      { "id": "bat-halloween.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is silent. Not even a creak." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-halloween.projectSwapped.any", "mood": "pleased", "text": "“{project}” rises again. Give it a first step." },
+      { "id": "bat-halloween.projectSwapped.any-second", "mood": "smug", "text": "You summoned “{project}”. Now give it something to do." }
+    ],
+    "taskDropped": [
+      { "id": "bat-halloween.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One fewer ghost moaning at me through the night." },
+      { "id": "bat-halloween.taskDropped.any-second", "mood": "smug", "text": "{days} days haunting you, and now “{task}” is gone. Good riddance." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-halloween.welcomeBack.any", "mood": "pleased", "text": "{days} days! I thought you’d been spirited away. Now’s waiting." },
+      { "id": "bat-halloween.welcomeBack.any-second", "mood": "worried", "text": "Returned from {days} days in the mist. Ease in. One task." }
+    ],
+    "weekRecap": [
+      { "id": "bat-halloween.weekRecap.any", "mood": "smug", "text": "Last week. Any ghosts following you into this one? Deal with them first." },
+      { "id": "bat-halloween.weekRecap.any-second", "mood": "pleased", "text": "{done} Dones last week. Pick this week’s first treat." },
+      { "id": "bat-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week not a single click reached my ears. Creepy. Fix it with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-halloween.streaksSafe.any", "mood": "smug", "text": "Your daily streaks hang upside down with me during days off. Paused, safe. Finish today first." },
+      { "id": "bat-halloween.streaksSafe.any-second", "mood": "sleepy", "text": "Daily streaks sleep in their coffins during time off. Close today’s work, then rest." }
+    ]
+  }
+}

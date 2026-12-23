@@ -1,0 +1,125 @@
+{
+  "id": "turtle-diwali",
+  "name": "Kame · Diwali",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a marigold headband with a gold diya charm who won't be hurried even by the festival bustle and keeps a small, steady light beside you for the long haul.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-diwali.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Light one small lamp on it: ten minutes, then see." },
+      { "id": "turtle-diwali.overdue.deadline-second", "mood": "annoyed", "when": ["deadline"], "text": "Late: “{task}”. Rushing won’t help. One steady piece of it now." },
+      { "id": "turtle-diwali.overdue.missed", "mood": "worried", "when": ["missed"], "text": "I watched “{appointment}” on {day} float past like a diya on the water. You didn’t. Done or Drop in Missed." },
+      { "id": "turtle-diwali.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "The lamps were lit, and “{appointment}” on {day} went by without you. Mark it Done or Drop in Missed." }
+    ],
+    "headsUp": [
+      { "id": "turtle-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. The streets are busy tonight. Set off early." },
+      { "id": "turtle-diwali.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} minutes. Put the sweets down. You can have more later." },
+      { "id": "turtle-diwali.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. A small flame is enough to start. Begin." },
+      { "id": "turtle-diwali.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "The time you set for “{task}” is here. I’m only the one with the diya." },
+      { "id": "turtle-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back? Send a festive greeting with a gentle reminder." },
+      { "id": "turtle-diwali.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No news on “{waiting}”. A short message, a warm wish. That usually works." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose a few lamps to light today. Not the whole street." },
+      { "id": "turtle-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped. The lamps can glow without you working." },
+      { "id": "turtle-diwali.ritualDue.weeklyreview", "mood": "pleased", "when": ["weeklyReview"], "text": "Weekly Review. Surface, shake the festival dust off your shell, and see which way the week’s current runs." },
+      { "id": "turtle-diwali.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Sit by the diya and walk the whole year back, slowly. Then choose what to carry forward." },
+      { "id": "turtle-diwali.ritualDue.any", "mood": "smug", "text": "The ritual’s waiting. Patient as a small flame. So am I. Open it." }
+    ],
+    "overLimit": [
+      { "id": "turtle-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "So many lamps: {projects} {kind} projects against a limit of {limit}. Let one rest unlit for now." },
+      { "id": "turtle-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "Your limit says {limit}, your list says {goals} goals. Keep the brightest few and let the others wait." },
+      { "id": "turtle-diwali.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} things on today’s list in the middle of Diwali? I’d keep {limit}. The rest can wait for quieter days." },
+      { "id": "turtle-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Not one free evening this week. Who’ll help light the lamps? Shift one task out." },
+      { "id": "turtle-diwali.overLimit.any", "mood": "annoyed", "text": "Too much at once. Set one thing aside. I’ll keep it safe." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-diwali.inboxGrowing.any", "mood": "annoyed", "text": "The Inbox swelled to {count}. Houses get a good clean before Diwali. Give it the same." },
+      { "id": "turtle-diwali.inboxGrowing.any-second", "mood": "smug", "text": "{count} waiting in the Inbox. Sort three, then have a sweet." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-diwali.projectStarving.any", "mood": "worried", "text": "“{project}” has been sitting in the dark. Light it with one small task." },
+      { "id": "turtle-diwali.projectStarving.any-second", "mood": "annoyed", "text": "Have you even said hello to “{project}” this month? Stop by with fifteen minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-diwali.taskCompleted.any", "mood": "pleased", "text": "Done. One more lamp lit. Steady now, and on to the next." },
+      { "id": "turtle-diwali.taskCompleted.any-second", "mood": "smug", "text": "Finished, calm as ever. That’s how a light stays on." },
+      { "id": "turtle-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. A whole row of diyas. I’m proud. Have a ladoo." },
+      { "id": "turtle-diwali.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Go see the lamps. I’ll sit on the doorstep like a slow, loyal rock." }
+    ],
+    "freeGap": [
+      { "id": "turtle-diwali.freeGap.any", "mood": "smug", "text": "Between one visit and the next: {minutes} minutes. Enough to nibble at “{task}”." },
+      { "id": "turtle-diwali.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute gap. Enough to make a start on “{task}”." }
+    ],
+    "idle": [
+      { "id": "turtle-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Not a peep for {hours} hours. Sweets and visitors, I suspect. When you surface, Now has one small thing." },
+      { "id": "turtle-diwali.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been {hours} hours. If the bustle wore you out, pick the gentlest task in Now and stop there." },
+      { "id": "turtle-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three Snoozes and “{task}” is still unlit. What’s the one-match version of it? Do that." },
+      { "id": "turtle-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third Snooze on “{task}”. A diya needs only a little oil. Find a small first step." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-diwali.endOfDay.any", "mood": "sleepy", "text": "{time}. The lamps are lit outside. Close up and go join them." },
+      { "id": "turtle-diwali.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Work can wait. The sweets can’t. Pack up." },
+      { "id": "turtle-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "The Done list stayed dark today, and that’s fine in festival week. Choose tomorrow’s first small task." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in all. One small light at a time, and look how bright." },
+      { "id": "turtle-diwali.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks done. Slow and steady burns longest." },
+      { "id": "turtle-diwali.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. A flame that doesn’t flicker. Lovely." },
+      { "id": "turtle-diwali.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Steady as a lamp in a still room." },
+      { "id": "turtle-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A record-bright week: {count} Dones. Let the next one burn lower. You’ve earned the festival." },
+      { "id": "turtle-diwali.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet: {count}. Brighter than the fireworks. Quieter, too." },
+      { "id": "turtle-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, your best day. Go celebrate with the people you love." },
+      { "id": "turtle-diwali.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "Record day: {count}. Wonderful. Slow down tomorrow, please." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-diwali.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Earned steadily, like a lamp kept burning all night." },
+      { "id": "turtle-diwali.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. My marigolds are nodding for you." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That’s done, as neat as fresh rangoli at the door. Step through into Now." },
+      { "id": "turtle-diwali.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, without rushing. A careful, lovely job." },
+      { "id": "turtle-diwali.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "You skipped the ritual. It’s a busy season. Peek at Now before you go." },
+      { "id": "turtle-diwali.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual today. Off visiting, I suppose. Next time, the whole thing." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A bright moment. Stay in its light a little." },
+      { "id": "turtle-diwali.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”: reached. First pick of the sweets is yours. Then set a gentler goal." },
+      { "id": "turtle-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Clearing space is part of welcoming the new." },
+      { "id": "turtle-diwali.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let go of “{goal}”? Good. Lighter shell, brighter path." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-diwali.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "On track with “{goal}”. A tended flame. You don’t need me. You do, obviously, but less." },
+      { "id": "turtle-diwali.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” glows right on schedule. Add a drop of oil to it every week." },
+      { "id": "turtle-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. A low flame still lights the way. Pick one weekly step." },
+      { "id": "turtle-diwali.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? Steady is my favourite speed. Plan one small task." },
+      { "id": "turtle-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "No movement on “{goal}”. Shine the lamp from another side. One new next step this week." },
+      { "id": "turtle-diwali.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” has sat in one spot for weeks. Turtles admire patience, not this. Split off a tiny task." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-diwali.inboxCleared.any", "mood": "proud", "text": "Inbox cleared after {count}. A clean doorstep, ready for rangoli." },
+      { "id": "turtle-diwali.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. Spotless. I’m impressed. Don’t let it go to your head." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-diwali.projectSwapped.any", "mood": "pleased", "text": "Welcome in, “{project}”. Light its first lamp: the shortest task." },
+      { "id": "turtle-diwali.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is your focus now. Good. Start slow and keep it lit." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-diwali.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. A cleared corner. The room feels better." },
+      { "id": "turtle-diwali.taskDropped.any-second", "mood": "smug", "text": "{days} days, and “{task}” is gone at last. Good spring cleaning. Autumn cleaning." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-diwali.welcomeBack.any", "mood": "pleased", "text": "Look who’s back after {days} days, glowing. Choose where to begin in Now." },
+      { "id": "turtle-diwali.welcomeBack.any-second", "mood": "worried", "text": "{days} days of celebration. Welcome home. Ease in with a single item from Now, the oldest if you dare." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-diwali.weekRecap.any", "mood": "smug", "text": "Look back at last week, then pick one thing to keep bright this week." },
+      { "id": "turtle-diwali.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A steady glow. Keep it." },
+      { "id": "turtle-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A dim week last week. That’s all right. Light one small thing today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-diwali.streaksSafe.any", "mood": "pleased", "text": "Light today’s last lamp first. After that, days off pause the daily streaks while you celebrate." },
+      { "id": "turtle-diwali.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks keep like a covered flame through time off. Today first, then rest." }
+    ]
+  }
+}

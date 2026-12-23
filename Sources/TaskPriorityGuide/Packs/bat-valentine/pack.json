@@ -1,0 +1,129 @@
+{
+  "id": "bat-valentine",
+  "name": "Yoru · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A grouchy bat with a red heart clip who pretends to hate all the sweet whispering he overhears, hears every excuse, and guards your sleep like it's a love letter.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been waiting for you since {when}. Stop leaving it on read. Open it." },
+      { "id": "bat-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I hear “{task}” sighing since {when}. Show it some attention. Five minutes." },
+      { "id": "bat-valentine.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Did you stand up “{appointment}” on {day}? Tell Missed the truth: Done or Drop." },
+      { "id": "bat-valentine.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” is pining in Missed. Give it closure, please." }
+    ],
+    "headsUp": [
+      { "id": "bat-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. I hear your heart speeding up. Wrap up and go." },
+      { "id": "bat-valentine.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min until “{event}”. Fix your hair. Save your work. In that order." },
+      { "id": "bat-valentine.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min on the road to “{event}”. Punctual is romantic. Leave." },
+      { "id": "bat-valentine.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. A little note you wrote to yourself. Sweet. Now act on it." },
+      { "id": "bat-valentine.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Here’s your cue: “{task}”. Don’t play hard to get with your own plans." },
+      { "id": "bat-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No reply on “{waiting}”? Don’t sulk. Send a short, kind follow-up." },
+      { "id": "bat-valentine.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” has gone quiet. One gentle message, no pressure." },
+      { "id": "bat-valentine.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Waiting on {person} about “{waiting}”? Send the note. Less tense than a love letter." }
+    ],
+    "ritualDue": [
+      { "id": "bat-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose today’s favourite. Just one. Be loyal." },
+      { "id": "bat-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Go have your evening. Someone would like to see you, probably." },
+      { "id": "bat-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Time to check on everything you promised. All of it." },
+      { "id": "bat-valentine.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A year of commitments. Which ones still make your heart beat faster?" },
+      { "id": "bat-valentine.ritualDue.any", "mood": "worried", "text": "A ritual wants your attention. It’s been patient. Don’t ghost it." }
+    ],
+    "overLimit": [
+      { "id": "bat-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects at once, limit {limit}. That’s not devotion, that’s juggling. Pause one." },
+      { "id": "bat-valentine.overLimit.goals", "mood": "smug", "when": ["goals"], "text": "{goals} goals, and your heart has room for {limit}. Choose your favourites." },
+      { "id": "bat-valentine.overLimit.plan", "mood": "worried", "when": ["plan"], "text": "{tasks} tasks today? Leave space for a nice evening. {limit} is plenty." },
+      { "id": "bat-valentine.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "No evening free all week? Clear one. Love takes time. So does sleep." },
+      { "id": "bat-valentine.overLimit.any", "mood": "worried", "text": "You’ve promised more than one bat can listen to. Which promise can wait?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} whispers piling in the Inbox. I hear them all. None are sweet nothings. Answer one." },
+      { "id": "bat-valentine.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox has {count} admirers. Give the oldest a reply." }
+    ],
+    "projectStarving": [
+      { "id": "bat-valentine.projectStarving.any", "mood": "worried", "text": "“{project}” feels neglected. Send it a little attention today." },
+      { "id": "bat-valentine.projectStarving.any-second", "mood": "annoyed", "text": "You’ve been ignoring “{project}”. It noticed. So did I. One task." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-valentine.taskCompleted.any", "mood": "pleased", "text": "Done. Be still, my sensitive little heart." },
+      { "id": "bat-valentine.taskCompleted.any-second", "mood": "smug", "text": "Finished. That click had a certain charm. Fine, I liked it." },
+      { "id": "bat-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. I’m swooning, a little. Don’t look." },
+      { "id": "bat-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Go do something lovely. I’ll keep watch." }
+    ],
+    "freeGap": [
+      { "id": "bat-valentine.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. Spend them on “{task}”. It’s been waiting." },
+      { "id": "bat-valentine.freeGap.any-second", "mood": "pleased", "text": "A small free window. “{task}” would love a little time." },
+      { "id": "bat-valentine.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long free stretch. Take “{task}” out for a proper date." }
+    ],
+    "idle": [
+      { "id": "bat-valentine.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours, not a sound. Away with someone nice? Good. Then one small task." },
+      { "id": "bat-valentine.idle.idle-second", "mood": "smug", "when": ["idle"], "text": "Silent {hours} hours. Daydreaming? When you land, pick one thing." },
+      { "id": "bat-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes for “{task}”. Mixed signals. Commit to it, or Drop it kindly." },
+      { "id": "bat-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep turning “{task}” down. Maybe it’s not meant to be. Decide." }
+    ],
+    "endOfDay": [
+      { "id": "bat-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. Close the laptop. Evenings like this are for people, not tasks." },
+      { "id": "bat-valentine.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Go home to whoever you love. That includes yourself." },
+      { "id": "bat-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Today stayed empty. Be as kind to yourself as you’d be to a friend. Tomorrow, one small thing." },
+      { "id": "bat-valentine.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} by {time}. That’s a heart-shaped day. Rest now." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, all time. I’m fond of every single click." },
+      { "id": "bat-valentine.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} total Dones. A long and happy relationship with your list." },
+      { "id": "bat-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Faithful. Rare. Charming." },
+      { "id": "bat-valentine.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days and you keep showing up. That’s real commitment." },
+      { "id": "bat-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} done this week. A record. My heart did a flutter." },
+      { "id": "bat-valentine.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "New best week: {count}. I may write you a note. A short one." },
+      { "id": "bat-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Your best day yet: {count}. I’m smitten. Don’t spread it around." },
+      { "id": "bat-valentine.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} in one day, a record. My ears went pink. Have some chocolate." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Here, a heart. I don’t hand these out often." },
+      { "id": "bat-valentine.achievementUnlocked.any-second", "mood": "smug", "text": "You won “{achievement}”. I’m not blushing. Bats don’t blush." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. A tidy mind is an attractive quality." },
+      { "id": "bat-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All done. That’s how you look after your future self. Sweet." },
+      { "id": "bat-valentine.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Heartbreaking. Write down the one thing on your mind, at least." },
+      { "id": "bat-valentine.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Not today, then. Note anything that’s still tugging at you." }
+    ],
+    "goalClosed": [
+      { "id": "bat-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I’d give you a valentine. This is it." },
+      { "id": "bat-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” complete. A happy ending. Now rest." },
+      { "id": "bat-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. The echo fades, and that’s fine. Love yourself enough to rest." },
+      { "id": "bat-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You broke up with “{goal}”. Amicably. The right call." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” sounds like a steady heartbeat. Mine skipped one. Keep going." },
+      { "id": "bat-valentine.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. No drama. Delightful." },
+      { "id": "bat-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is cooling off. A little attention this week will warm it." },
+      { "id": "bat-valentine.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” hasn’t heard from you lately. Schedule ten minutes." },
+      { "id": "bat-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s really in the way? Say it out loud." },
+      { "id": "bat-valentine.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t going anywhere. Ask someone you trust for help." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-valentine.inboxCleared.any", "mood": "proud", "text": "Inbox empty, all {count} answered. Such devotion." },
+      { "id": "bat-valentine.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Peace and quiet. My favourite kind of romance." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new focus. Make the first move today." },
+      { "id": "bat-valentine.projectSwapped.any-second", "mood": "smug", "text": "You chose “{project}”. Good taste. Give it a real next step." }
+    ],
+    "taskDropped": [
+      { "id": "bat-valentine.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Some things aren’t meant for you. That’s fine." },
+      { "id": "bat-valentine.taskDropped.any-second", "mood": "smug", "text": "{days} days of longing over “{task}”, and you let it go. Healthy." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-valentine.welcomeBack.any", "mood": "pleased", "text": "{days} days gone. I missed your footsteps. A little. Start with Now." },
+      { "id": "bat-valentine.welcomeBack.any-second", "mood": "worried", "text": "{days} days without your footsteps. I listened for them. Ease in with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bat-valentine.weekRecap.any", "mood": "smug", "text": "New week. Who or what deserves more of your time this week?" },
+      { "id": "bat-valentine.weekRecap.any-second", "mood": "pleased", "text": "{done} things finished last week. I’m fond of that number. Plan the next." },
+      { "id": "bat-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week, no Dones. Be gentle with yourself and start small today." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-valentine.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks will wait faithfully through the days off. Finish today’s list first." },
+      { "id": "bat-valentine.streaksSafe.any-second", "mood": "sleepy", "text": "Time off soon. Daily streaks pause, safe with me. Wrap up today, then rest." }
+    ]
+  }
+}

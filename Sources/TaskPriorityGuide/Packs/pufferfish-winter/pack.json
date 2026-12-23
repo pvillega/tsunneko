@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-winter",
+  "name": "Fugu · Winter",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in a snowflake pompom beanie who bristles at every extra chore piled on your cold days, then keeps a warm corner free for you.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” froze at {when}. Thaw it with five minutes. That’s all I ask." },
+      { "id": "pufferfish-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} slipped by for “{task}”. I’m swelling against the cold. Start the first little bit." },
+      { "id": "pufferfish-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed, under a bit of snow. Done or Drop." },
+      { "id": "pufferfish-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Missed list: “{appointment}” from {day}. Brush it off. Done or Drop, your pick." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Coat, gloves, go. No skidding in late." },
+      { "id": "pufferfish-winter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to “{event}”. Finish the sentence and stop. The cold won’t wait." },
+      { "id": "pufferfish-winter.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” is {minutes} min away with {travel} min of travel. Leave now, roads are slow." },
+      { "id": "pufferfish-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” now. I tugged my beanie down for focus. Your turn." },
+      { "id": "pufferfish-winter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Your moment for “{task}”. Warm mug, one task. That’s it." },
+      { "id": "pufferfish-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still on ice. One warm line to thaw it. I’ll keep my spines in my beanie." },
+      { "id": "pufferfish-winter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} hasn’t sent “{waiting}”. A short, warm message. Spikes tucked in." },
+      { "id": "pufferfish-winter.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Still no “{waiting}”. Nudge once, kindly, then let it sit." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-winter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Short days, short list. Leave a warm gap for me to puff in." },
+      { "id": "pufferfish-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Bank the fire. Put the day under a blanket." },
+      { "id": "pufferfish-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Shovel the path. Find what’s buried under the snow." },
+      { "id": "pufferfish-winter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Long night, good time to look back. What kept you warm?" },
+      { "id": "pufferfish-winter.ritualDue.any", "mood": "smug", "text": "Ritual time. Bring cocoa. I’ll stay small if you start now." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. The limit’s {limit}. Too many coats on one hook. Hang one up." },
+      { "id": "pufferfish-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals against a limit of {limit}. Let one hibernate." },
+      { "id": "pufferfish-winter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks on a short winter day? {limit}, please. Darkness comes early." },
+      { "id": "pufferfish-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is snowed in. Clear one commitment off the path." },
+      { "id": "pufferfish-winter.overLimit.any", "mood": "worried", "text": "That’s too much to carry through the snow. Put something down." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-winter.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox, drifting like snow. Clear one patch." },
+      { "id": "pufferfish-winter.inboxGrowing.any-second", "mood": "smug", "text": "{count} items in the Inbox. I’m swelling under my beanie. Shovel the top one." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-winter.projectStarving.any", "mood": "worried", "text": "“{project}” is getting frostbite. Give it a small warm task today." },
+      { "id": "pufferfish-winter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has been left out in the cold. One little move, please." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-winter.taskCompleted.any", "mood": "smug", "text": "Done. My pompom wobbled. That means I’m pleased. Don’t tell anyone." },
+      { "id": "pufferfish-winter.taskCompleted.any-second", "mood": "pleased", "text": "That one’s off. I let out a frosty little breath. Relief." },
+      { "id": "pufferfish-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’m round as a snowball and twice as proud." },
+      { "id": "pufferfish-winter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Hot drink. Blanket. No arguments." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-winter.freeGap.any", "mood": "smug", "text": "{minutes} min free. “{task}” fits snugly. Nothing more." },
+      { "id": "pufferfish-winter.freeGap.any-second", "mood": "pleased", "text": "Gap found. “{task}” goes in, then you warm your hands." },
+      { "id": "pufferfish-winter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long gap. Start “{task}”, then go see some daylight while it lasts." },
+      { "id": "pufferfish-winter.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short window. “{task}” only. Close the door behind it." }
+    ],
+    "idle": [
+      { "id": "pufferfish-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, quiet as an iced pond. Even I’m deflated. Try one small thing." },
+      { "id": "pufferfish-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours with nothing moving. Cold start? Pick the warmest, easiest task." },
+      { "id": "pufferfish-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It’s an icicle. Break off a small piece." },
+      { "id": "pufferfish-winter.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "Poor “{task}”, snoozed into a snowdrift. Is it unclear? Write its very first step." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-winter.endOfDay.any", "mood": "sleepy", "text": "{time}. Dark already. Close up and get warm." },
+      { "id": "pufferfish-winter.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. I’ve wedged myself in front of the screen, beanie and all. Off." },
+      { "id": "pufferfish-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Winter’s hard on everyone. Rest. One small step tomorrow." },
+      { "id": "pufferfish-winter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. You’ve earned the cosiest chair." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done in all. That’s a whole snowfall. I’m swelling." },
+      { "id": "pufferfish-winter.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} all-time. Hmph. You kept going through the cold. Fine. Impressive." },
+      { "id": "pufferfish-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Warm and steady. Keep it gentle." },
+      { "id": "pufferfish-winter.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-day streak. Good. If it starts to feel heavy, it’s too heavy." },
+      { "id": "pufferfish-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. Record! My pompom’s bouncing." },
+      { "id": "pufferfish-winter.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week yet: {count}. Now rest by the fire. Records keep." },
+      { "id": "pufferfish-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Your best ever. Now hibernate a little." },
+      { "id": "pufferfish-winter.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "A record day, {count} done. That’s plenty. Put the kettle on." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I puffed so hard my beanie’s touching the ceiling." },
+      { "id": "pufferfish-winter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” is yours. Like a snowflake, rare. I’m only slightly emotional." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual’s done. Path’s shovelled. I’m small and warm again." },
+      { "id": "pufferfish-winter.ritualFinished.finished-second", "mood": "sleepy", "when": ["finished"], "text": "That’s the ritual finished. Now under the blanket, both of us." },
+      { "id": "pufferfish-winter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. I’m bristling, but fine. Scribble tomorrow’s first step on a sticky note." },
+      { "id": "pufferfish-winter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped today. Check what’s urgent, then let the rest wait in the snow." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I’m a very proud snowball." },
+      { "id": "pufferfish-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. My eyes are watering. It’s the wind." },
+      { "id": "pufferfish-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. I let out a frosty sigh. More breathing room this winter." },
+      { "id": "pufferfish-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is off the sled. Wise. Feel how light it pulls now." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-winter.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Steady footing on ice. Don’t rush it." },
+      { "id": "pufferfish-winter.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. I’m calm. Look at this flat little fish." },
+      { "id": "pufferfish-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Cold weather slows us all, “{goal}” included. What would a five-minute step look like?" },
+      { "id": "pufferfish-winter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is plodding through snow. Pick a step you can finish in an hour." },
+      { "id": "pufferfish-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is iced over. What’s the one thing blocking it? Thaw that." },
+      { "id": "pufferfish-winter.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "Stuck on “{goal}”? Don’t push. Change one thing about the plan." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-winter.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} cleared. Fresh, quiet snow. Lovely." },
+      { "id": "pufferfish-winter.inboxCleared.any-second", "mood": "pleased", "text": "Clear Inbox. Not a single drift. I’m almost cheerful." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-winter.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the warm spot now. Begin with one easy task." },
+      { "id": "pufferfish-winter.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is in. Fine. Light one small fire under it." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-winter.taskDropped.any", "mood": "pleased", "text": "Dropped “{task}” after {days} days of frost. Let it melt away." },
+      { "id": "pufferfish-winter.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. I feel a whole size smaller." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-winter.welcomeBack.any", "mood": "pleased", "text": "{days} days away! I kept your spot warm. Look at Now." },
+      { "id": "pufferfish-winter.welcomeBack.any-second", "mood": "worried", "text": "You’re back after {days} days. Shake off the snow slowly. Start in Now." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-winter.weekRecap.any", "mood": "smug", "text": "Last week’s behind you. Where did it get cold and crowded? Ease that this week." },
+      { "id": "pufferfish-winter.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Good. Keep this week cosy and short." },
+      { "id": "pufferfish-winter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Nothing Done last week. Hibernation happens. One small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-winter.streaksSafe.any", "mood": "pleased", "text": "Days off pause your daily streaks. Finish today’s tasks, then let the air out by the fire." },
+      { "id": "pufferfish-winter.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks stay safe through your time off, tucked under my pompom. Today first, though." }
+    ]
+  }
+}

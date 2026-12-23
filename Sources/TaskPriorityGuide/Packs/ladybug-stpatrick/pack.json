@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-stpatrick",
+  "name": "Dot · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a green shamrock hat who counts every clover for a missing leaf and secretly tallies your wins in a little pot of gold.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "I examined “{task}”, due {when}, leaf by leaf. Still undone. Five minutes, please." },
+      { "id": "ladybug-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has sat since {when}. Find the first leaf of it and pull." },
+      { "id": "ladybug-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}”, {day}. It’s in Missed. Done or Drop. No luck needed." },
+      { "id": "ladybug-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” from {day} is hiding in the clover of Missed. Done or Drop?" }
+    ],
+    "headsUp": [
+      { "id": "ladybug-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Straighten the shamrock hat. “{event}” in {minutes} min." },
+      { "id": "ladybug-stpatrick.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Only {minutes} minutes before “{event}”. Stop looking for rainbows." },
+      { "id": "ladybug-stpatrick.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. Lucky timing. Mostly planning." },
+      { "id": "ladybug-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Cue for “{task}”. I don’t believe in luck. I believe in starting." },
+      { "id": "ladybug-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still missing. Like a four-leaf clover. Go ask." },
+      { "id": "ladybug-stpatrick.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No news on “{waiting}”. A friendly check-in costs nothing." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-stpatrick.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. I’m counting the leaves on each task. Three good ones are plenty." },
+      { "id": "ladybug-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Fold up the green. Note one thing for the morning." },
+      { "id": "ladybug-stpatrick.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Let’s count the clovers. I’ll find the missing leaf." },
+      { "id": "ladybug-stpatrick.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. My pot of tallies is heavy. Come and see." },
+      { "id": "ladybug-stpatrick.ritualDue.any", "mood": "annoyed", "text": "A ritual is due. It won’t do itself, shamrock or no shamrock." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and a limit of {limit}. That’s not a clover, it’s a hedge." },
+      { "id": "ladybug-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals? A shamrock has three leaves. Your limit is {limit}. Choose." },
+      { "id": "ladybug-stpatrick.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks planned. I count {limit} pots of gold. Move the rest." },
+      { "id": "ladybug-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s packed tighter than a parade route. Cut one thing." },
+      { "id": "ladybug-stpatrick.overLimit.any", "mood": "annoyed", "text": "That’s more than fits. Not even a leprechaun could carry it. Pick one to wait." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-stpatrick.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. I’ve checked each one for a fourth leaf. Pick the top one." },
+      { "id": "ladybug-stpatrick.inboxGrowing.any-second", "mood": "smug", "text": "{count} items. Somewhere in there is a lucky one. Clarify the top first." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-stpatrick.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t seen green in a while. One task waters it." },
+      { "id": "ladybug-stpatrick.projectStarving.any-second", "mood": "annoyed", "text": "Is “{project}” at the end of the rainbow? Go get it. One step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-stpatrick.taskCompleted.any", "mood": "pleased", "text": "Done. A gold coin in my pot. You can’t have it. It’s for counting." },
+      { "id": "ladybug-stpatrick.taskCompleted.any-second", "mood": "smug", "text": "Ticked off. No luck involved. I watched." },
+      { "id": "ladybug-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! I’ve run out of shamrocks to dot. Lovely problem." },
+      { "id": "ladybug-stpatrick.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go see the parade. Or a park. Somewhere green." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-stpatrick.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. Lucky you. Well, planned you." },
+      { "id": "ladybug-stpatrick.freeGap.any-second", "mood": "pleased", "text": "{minutes} spare minutes. A small pot of gold. Spend it on “{task}”." }
+    ],
+    "idle": [
+      { "id": "ladybug-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Off chasing rainbows? One small task first." },
+      { "id": "ladybug-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Not a single tick in {hours} hours. Pick the easiest leaf." },
+      { "id": "ladybug-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Hoping luck will finish “{task}”? Three snoozes says no. Split it in two." },
+      { "id": "ladybug-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. I’ve marked it with a little shamrock. Shrink it." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-stpatrick.endOfDay.any", "mood": "sleepy", "text": "{time}. The parade’s packing up. So should you." },
+      { "id": "ladybug-stpatrick.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Hang up the green hat. Tomorrow’s tasks can wait." },
+      { "id": "ladybug-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Zero ticks. I won’t blame bad luck, and neither should you. Pick tomorrow’s first task now." },
+      { "id": "ladybug-stpatrick.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. That’s not luck. I checked every one." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, total. My pot of gold needs a bigger pot." },
+      { "id": "ladybug-stpatrick.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones all-time. I counted every coin. Twice, obviously." },
+      { "id": "ladybug-stpatrick.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. A rainbow with no gaps." },
+      { "id": "ladybug-stpatrick.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "No four-leaf clover needed for a {days}-day streak. Just you." },
+      { "id": "ladybug-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Record! I’m doing a tiny jig. Don’t watch." },
+      { "id": "ladybug-stpatrick.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever, {count}. Green ribbon for you." },
+      { "id": "ladybug-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record. I’d throw my hat, but it’s on straight." },
+      { "id": "ladybug-stpatrick.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. I’d call it lucky. It wasn’t." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-stpatrick.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Found at the end of the rainbow. Well, you found it." },
+      { "id": "ladybug-stpatrick.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” earned. A four-leaf clover for your collection." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every leaf counted. All present." },
+      { "id": "ladybug-stpatrick.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I hunted for a missing detail. All four leaves there." },
+      { "id": "ladybug-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Jot down one thing so it doesn’t wander off." },
+      { "id": "ladybug-stpatrick.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. Don’t trust luck. Check Today once." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. That’s your pot of gold. Earned, not found." },
+      { "id": "ladybug-stpatrick.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. I painted a tiny shamrock on its corner. It looks perfect." },
+      { "id": "ladybug-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Weeding the clover patch. Wise." },
+      { "id": "ladybug-stpatrick.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Fewer leaves, better luck." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Smooth as a green hill." },
+      { "id": "ladybug-stpatrick.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on course. Skill, not luck. I’d know." },
+      { "id": "ladybug-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Don’t wait for a rainbow on “{goal}”. Plan one modest step before the week ends." },
+      { "id": "ladybug-stpatrick.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "A snail could pass “{goal}”. Pick a step and pin it to a day." },
+      { "id": "ladybug-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Is a stone blocking “{goal}”? Name it out loud and roll it aside." },
+      { "id": "ladybug-stpatrick.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No progress on “{goal}”. Pick a different first step." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-stpatrick.inboxCleared.any", "mood": "proud", "text": "{count} at the peak, and now none. That inbox is worth more than gold." },
+      { "id": "ladybug-stpatrick.inboxCleared.any-second", "mood": "pleased", "text": "Not one item left. I checked under every shamrock." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-stpatrick.projectSwapped.any", "mood": "pleased", "text": "“{project}” is up now. Plant one task and watch it grow." },
+      { "id": "ladybug-stpatrick.projectSwapped.any-second", "mood": "smug", "text": "“{project}”, then. Lucky pick? No, a good one. First step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-stpatrick.taskDropped.any", "mood": "pleased", "text": "“{task}”, dropped. I’ve marked the spot it left in green. It looks better empty." },
+      { "id": "ladybug-stpatrick.taskDropped.any-second", "mood": "smug", "text": "“{task}” waited {days} days for luck. You chose better. Dropped." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-stpatrick.welcomeBack.any", "mood": "pleased", "text": "Top of the morning, after {days} days. Your hat’s still green. Pick one task." },
+      { "id": "ladybug-stpatrick.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Don’t count on luck. Count on one small task." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-stpatrick.weekRecap.any", "mood": "smug", "text": "Last week, done. Which bit was luck and which was you? Mostly you." },
+      { "id": "ladybug-stpatrick.weekRecap.any-second", "mood": "proud", "text": "{done} last week. Each one a gold coin in my pot." },
+      { "id": "ladybug-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Even clovers rest. One small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-stpatrick.streaksSafe.any", "mood": "pleased", "text": "Clover’s lucky, but your daily streaks don’t need luck. Days off just pause them. Finish today’s first." },
+      { "id": "ladybug-stpatrick.streaksSafe.any-second", "mood": "smug", "text": "No luck required: time off just pauses the daily streaks. Today’s list needs finishing, though." }
+    ]
+  }
+}

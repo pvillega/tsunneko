@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-hanukkah",
+  "name": "Dot · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug with a blue and silver dreidel clip who checks every candle stands straight and secretly tallies your wins in chocolate gelt.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-hanukkah.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Spin it the right way up. Ten minutes." },
+      { "id": "ladybug-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I’ve been watching “{task}” since {when}. It’s late. Find the smallest step and take it." },
+      { "id": "ladybug-hanukkah.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed. A tap on Done or Drop settles it." },
+      { "id": "ladybug-hanukkah.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "{day}’s “{appointment}” is still unmarked. I notice these things. Missed." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Latkes later. Get ready now." },
+      { "id": "ladybug-hanukkah.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Stop spinning. “{event}” begins in {minutes} minutes." },
+      { "id": "ladybug-hanukkah.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. A small light, then the next one." },
+      { "id": "ladybug-hanukkah.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Cue for “{task}”. It landed right where I said." },
+      { "id": "ladybug-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t turned up. Send a nudge." },
+      { "id": "ladybug-hanukkah.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No news on “{waiting}”. A short message is kinder than wondering." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-hanukkah.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. One candle at a time. Pick today’s few." },
+      { "id": "ladybug-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave the candles to their glow. Note tomorrow’s start." },
+      { "id": "ladybug-hanukkah.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Let’s count what’s lit. I’ll count what isn’t." },
+      { "id": "ladybug-hanukkah.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year of tallies. In gelt. Mostly eaten. Not by me." },
+      { "id": "ladybug-hanukkah.ritualDue.any", "mood": "annoyed", "text": "A ritual is due. I spun the dreidel. It landed on you. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and a limit of {limit}. Put one back in the box." },
+      { "id": "ladybug-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Too many candles crowd the window. Choose." },
+      { "id": "ladybug-hanukkah.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{limit} is today’s limit and you planned {tasks}. Move the extras to another evening." },
+      { "id": "ladybug-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no room left. Clear one evening." },
+      { "id": "ladybug-hanukkah.overLimit.any", "mood": "annoyed", "text": "Too much. Even the dreidel needs space to spin. Pick what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox, piled like latkes. Sort one while it’s hot." },
+      { "id": "ladybug-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "{count} items. I can see the oldest from here. Clarify it." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-hanukkah.projectStarving.any", "mood": "worried", "text": "I counted the candles. None of them is burning for “{project}”. One task lights it." },
+      { "id": "ladybug-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is waiting in the cold window. Give it a step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-hanukkah.taskCompleted.any", "mood": "pleased", "text": "Done. One more gelt coin in my tally. Not for eating." },
+      { "id": "ladybug-hanukkah.taskCompleted.any-second", "mood": "smug", "text": "Ticked. Straight as a candle. I checked." },
+      { "id": "ladybug-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a row of lights. I’m glowing. Silver-ish." },
+      { "id": "ladybug-hanukkah.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go have a latke. Or a doughnut. I won’t judge." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-hanukkah.freeGap.any", "mood": "smug", "text": "Spin the dreidel? No. Spin up “{task}” in the {minutes} minutes you’ve got." },
+      { "id": "ladybug-hanukkah.freeGap.any-second", "mood": "pleased", "text": "{minutes} spare minutes between the candles and dinner. “{task}” fits." }
+    ],
+    "idle": [
+      { "id": "ladybug-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours since your last tick. Too many doughnuts, I suspect. Something tiny, please." },
+      { "id": "ladybug-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Hours of stillness, {hours} of them. Even a dreidel wobbles before it spins. Do one small thing." },
+      { "id": "ladybug-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps landing on snooze. That spin isn’t working. Split it." },
+      { "id": "ladybug-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Every spin lands “{task}” back on snooze. Rig the game: make it five minutes long." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}. Candles glowing, laptop closed." },
+      { "id": "ladybug-hanukkah.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Work’s done for today. Go spin a dreidel with someone." },
+      { "id": "ladybug-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. One small light tomorrow is plenty." },
+      { "id": "ladybug-hanukkah.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "By {time}, {done} done. I lined up a coin for each. Shiny. Now rest." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Count the gelt: {count} Dones, all-time. I’d share, but it’s for counting." },
+      { "id": "ladybug-hanukkah.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones ever. My chocolate coin tally is impressive. And untouched." },
+      { "id": "ladybug-hanukkah.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} straight workdays. Your flame never went out." },
+      { "id": "ladybug-hanukkah.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Not a dark window in {days} workdays. I checked every evening." },
+      { "id": "ladybug-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Record! Spin the dreidel. You win." },
+      { "id": "ladybug-hanukkah.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. Silver lining all round." },
+      { "id": "ladybug-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day beats every day before it. I’m giving my clip an extra spin." },
+      { "id": "ladybug-hanukkah.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day, {count}. I saw it coming. Like a well-spun top." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Wrapped in silver and blue. Yours." },
+      { "id": "ladybug-hanukkah.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” earned. One more coin for the pile." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every light in its place." },
+      { "id": "ladybug-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Each detail checked. Straight as a row of candles." },
+      { "id": "ladybug-hanukkah.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Before the candles, write down the one thing you mustn’t lose." },
+      { "id": "ladybug-hanukkah.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "The ritual waited and you didn’t come. Glance at Today, then the latkes are yours." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. That’s worth a full plate of latkes." },
+      { "id": "ladybug-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Big blue dot. Silver rim." },
+      { "id": "ladybug-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Releasing “{goal}”. Wise. The window has room for the lights that matter." },
+      { "id": "ladybug-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "No more “{goal}”. One less candle to tend. The others burn better." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Steady flame on “{goal}”. Keep tending it the same way." },
+      { "id": "ladybug-hanukkah.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” right on course. Spun true." },
+      { "id": "ladybug-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” only flickers. I measured the flame. Give it one small step this week." },
+      { "id": "ladybug-hanukkah.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Slow going on “{goal}”. Choose an evening this week and put one step there." },
+      { "id": "ladybug-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Which one thing is blocking the light?" },
+      { "id": "ladybug-hanukkah.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Ask someone at the table for one idea." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-hanukkah.inboxCleared.any", "mood": "proud", "text": "Inbox empty. I polished it till my reflection showed every spot." },
+      { "id": "ladybug-hanukkah.inboxCleared.any-second", "mood": "pleased", "text": "Nothing left in the inbox. All sorted, all bright." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-hanukkah.projectSwapped.any", "mood": "pleased", "text": "“{project}” moves into the light. First task?" },
+      { "id": "ladybug-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "Good spin. “{project}” lands on active. What’s its first step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-hanukkah.taskDropped.any", "mood": "pleased", "text": "Bye, “{task}”. The list is lighter, and so is the evening." },
+      { "id": "ladybug-hanukkah.taskDropped.any-second", "mood": "smug", "text": "{days} days that “{task}” sat. Out it goes. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-hanukkah.welcomeBack.any", "mood": "pleased", "text": "You’ve been away {days} days. I polished your desk. Start with whatever’s first in Now." },
+      { "id": "ladybug-hanukkah.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Easy does it. One small task." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-hanukkah.weekRecap.any", "mood": "smug", "text": "Last week, reviewed. Which evening shone brightest?" },
+      { "id": "ladybug-hanukkah.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A coin for each. I kept them." },
+      { "id": "ladybug-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week stayed dark. That’s all right. Kindle it with one small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Silver promise: your daily streaks freeze in place over your days off. Finish today’s list before you go." },
+      { "id": "ladybug-hanukkah.streaksSafe.any-second", "mood": "smug", "text": "Today’s tasks first. Then time off holds your daily streaks still, safe in my gelt pouch." }
+    ]
+  }
+}

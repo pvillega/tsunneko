@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-birthday",
+  "name": "Pico · Birthday",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a polka-dot party cone who rehearses your birthday song while mocking your timing, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "It’s your birthday, yes, but “{task}” didn’t get the memo. Due {when}. Nibble one bite of it." },
+      { "id": "cockatiel-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been sulking since {when}. Give it two minutes before the cake." },
+      { "id": "cockatiel-birthday.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Party guest who never got a reply: “{appointment}”, {day}. Tell Missed if you went." },
+      { "id": "cockatiel-birthday.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Quick one before candles: “{appointment}” on {day}. Done or Drop in Missed?" }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. I know, birthday. Still. Get going." },
+      { "id": "cockatiel-birthday.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Arrive on time, then they can sing to you." },
+      { "id": "cockatiel-birthday.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min on the road, and “{event}” begins in {minutes}. Party cone off, coat on." },
+      { "id": "cockatiel-birthday.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Big day, small cue: “{task}”. Then back to the celebrating." },
+      { "id": "cockatiel-birthday.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "I rehearsed your song all morning. You can manage “{task}” in the meantime." },
+      { "id": "cockatiel-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No word on “{waiting}”, even on your birthday? Rude. One polite nudge." },
+      { "id": "cockatiel-birthday.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” forgot to write. Remind them. Mention cake if it helps." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-birthday.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning, birthday edition. One useful task, the rest of the day for you." },
+      { "id": "cockatiel-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave a note for tomorrow’s slightly older you. Then party." },
+      { "id": "cockatiel-birthday.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Which tasks get an invitation to next week? Be picky." },
+      { "id": "cockatiel-birthday.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review, on your birthday? Perfect timing. Toast the year’s best bits." },
+      { "id": "cockatiel-birthday.ritualDue.any", "mood": "smug", "text": "I’ve been holding this ritual like a present for ages. Open it." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. That’s a lot of guests for {limit} chairs. Send one home." },
+      { "id": "cockatiel-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. You don’t need every wish this year. Pick." },
+      { "id": "cockatiel-birthday.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} on your birthday set list? The band plays {limit}. Cut the rest before your cake." },
+      { "id": "cockatiel-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "No free time this week, not even for cake? Move something. Today." },
+      { "id": "cockatiel-birthday.overLimit.any", "mood": "annoyed", "text": "Too many candles on one cake. Blow one out before the frosting melts." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the Inbox, and only some are birthday wishes. Clarify a few." },
+      { "id": "cockatiel-birthday.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox is filling up with cards. And chores. Sort the chores." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-birthday.projectStarving.any", "mood": "worried", "text": "“{project}” wasn’t invited to the party. One small task for it, then cake." },
+      { "id": "cockatiel-birthday.projectStarving.any-second", "mood": "annoyed", "text": "You’ve forgotten “{project}” again. On your birthday? Bad host. Five minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-birthday.taskCompleted.any", "mood": "pleased", "text": "Done! I’m adding a candle for that one. There are many now. Don’t count." },
+      { "id": "cockatiel-birthday.taskCompleted.any-second", "mood": "smug", "text": "Finished. Is that your birthday gift to me? Accepted." },
+      { "id": "cockatiel-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done already? On your birthday? You’re showing off. I love it." },
+      { "id": "cockatiel-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Nothing left in Now, birthday star. Balloons up, laptop down. Shoo." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-birthday.freeGap.any", "mood": "smug", "text": "Your guests arrive in {minutes} min. I’ll cue “{task}” now so you can mingle with a clear head." },
+      { "id": "cockatiel-birthday.freeGap.any-second", "mood": "pleased", "text": "A gift: {minutes} free min. Spend a few on “{task}” and keep the rest." }
+    ],
+    "idle": [
+      { "id": "cockatiel-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of birthday lounging. Deserved. Later, one tiny task." },
+      { "id": "cockatiel-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. Birthday blues? One small win might help." },
+      { "id": "cockatiel-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another year older and “{task}” is still on Snooze. Gift yourself a decision: begin, or Drop." },
+      { "id": "cockatiel-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps dodging. Give it a party-sized slice: five minutes." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. Work’s over. The rest of today is yours, birthday bird." },
+      { "id": "cockatiel-birthday.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. I said happy birthday already. Now stop working." },
+      { "id": "cockatiel-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones on your birthday? That’s allowed. Pick tomorrow’s first task and enjoy tonight." },
+      { "id": "cockatiel-birthday.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done on your own birthday. Unreasonable. Now go open presents." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done, all time. More than your age, I assume. Well done." },
+      { "id": "cockatiel-birthday.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished overall. Best birthday present: proof you get things done." },
+      { "id": "cockatiel-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. A tidy little gift to yourself." },
+      { "id": "cockatiel-birthday.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak, right up to your birthday. Annoyingly consistent." },
+      { "id": "cockatiel-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Birthday week and a record: {count}! I’m singing two songs today." },
+      { "id": "cockatiel-birthday.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week, your best. Older and faster. Interesting." },
+      { "id": "cockatiel-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day, a record! Make a wish. It came true already." },
+      { "id": "cockatiel-birthday.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day ever: {count}. Now go eat cake. That’s an order." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Happy birthday to you. I wrapped it myself." },
+      { "id": "cockatiel-birthday.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. A present you bought yourself. Clever." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat as a wrapped present. Now enjoy your day." },
+      { "id": "cockatiel-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! You even kept time on your birthday. Bravo." },
+      { "id": "cockatiel-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it for cake? I’ll allow it once a year. One note for tomorrow, please." },
+      { "id": "cockatiel-birthday.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today, and it’s your day. Fine. Choose one task to restart with tomorrow." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! The best birthday present there is. I’m whistling the big finale." },
+      { "id": "cockatiel-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Blow out a candle for it." },
+      { "id": "cockatiel-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A new year of you needs fewer old wishes. Smart." },
+      { "id": "cockatiel-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let go of “{goal}”. Consider it a gift to future you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Something extra to celebrate today." },
+      { "id": "cockatiel-birthday.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on schedule. Don’t rush it to impress your guests." },
+      { "id": "cockatiel-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is lagging a few bars behind the birthday band. Book it one short rehearsal this week." },
+      { "id": "cockatiel-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” shuffles in like a guest who forgot the tune. Rehearse one cupcake-sized step." },
+      { "id": "cockatiel-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t moved. What’s the smallest next action? Make a wish, then write it." },
+      { "id": "cockatiel-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck. Birthday resolution: one task on it this week." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-birthday.inboxCleared.any", "mood": "proud", "text": "Inbox empty! All {count} handled. Best party trick yet." },
+      { "id": "cockatiel-birthday.inboxCleared.any-second", "mood": "pleased", "text": "Nothing in the Inbox. Just cards. I’ll sing over the quiet." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-birthday.projectSwapped.any", "mood": "pleased", "text": "Birthday solo goes to “{project}”! Darling, hand it the mic and choose its opening note." },
+      { "id": "cockatiel-birthday.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is your new year’s project. Start it before the candles go out." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-birthday.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less thing to carry into a new year of you." },
+      { "id": "cockatiel-birthday.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}”. Not coming to your party. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-birthday.welcomeBack.any", "mood": "pleased", "text": "{days} days off my stage, and you stroll back in on your birthday? Fine. Opening number’s waiting in Now." },
+      { "id": "cockatiel-birthday.welcomeBack.any-second", "mood": "worried", "text": "{days} days off the perch? Slow start. A look at Today, then one small task." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-birthday.weekRecap.any", "mood": "smug", "text": "Your birthday week is here. What do you want from it?" },
+      { "id": "cockatiel-birthday.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A nice warm-up for your birthday. Which one counts?" },
+      { "id": "cockatiel-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. New year of you. Start with one easy task." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-birthday.streaksSafe.any", "mood": "pleased", "text": "Party or not, sing today to its last bar. Then your days off rest the daily streaks, like a held note." },
+      { "id": "cockatiel-birthday.streaksSafe.any-second", "mood": "sleepy", "text": "Close today properly. Your daily streaks won’t age a day during your time off." }
+    ]
+  }
+}

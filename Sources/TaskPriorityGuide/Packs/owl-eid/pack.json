@@ -1,0 +1,127 @@
+{
+  "id": "owl-eid",
+  "name": "Fuku · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian with a gold crescent and star clip who fines you for overdue tasks in minutes, then saves you a seat at the long table with the sweets.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-eid.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Before the visiting begins, give it ten honest minutes." },
+      { "id": "owl-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Still open since {when}: “{task}”. Start with the easiest page, then go and celebrate." },
+      { "id": "owl-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "In all the visiting, “{appointment}” on {day} was missed. It waits in Missed: Done or Drop." },
+      { "id": "owl-eid.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "An open entry in my register: “{appointment}”, {day}. Missed holds the pen. No fine today." }
+    ],
+    "headsUp": [
+      { "id": "owl-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Bookmark in, crescent clip straight. “{event}” starts in {minutes} min. Don’t make your hosts wait." },
+      { "id": "owl-eid.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Only {minutes} min to “{event}”. Put the date box down. It will still be there." },
+      { "id": "owl-eid.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” begins in {minutes} min and the drive is {travel}. Traffic is heavy with visitors. Leave now." },
+      { "id": "owl-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Here is your own reminder, “{task}”. Reliable source. Act on it." },
+      { "id": "owl-eid.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "It’s time for “{task}”. Do it now and the rest of the day is for family." },
+      { "id": "owl-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still out. A short message gets it back faster than wondering." },
+      { "id": "owl-eid.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Send {person} your Eid greetings, and a line about “{waiting}”. Both are good manners." },
+      { "id": "owl-eid.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Nothing yet on “{waiting}”. Everyone is visiting this week. Ask once, kindly." }
+    ],
+    "ritualDue": [
+      { "id": "owl-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. What has to happen before the guests arrive? Put that first." },
+      { "id": "owl-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Stamp today’s card, write tomorrow’s first step, then the long table is all yours." },
+      { "id": "owl-eid.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which project has gone unvisited? Pay it a call." },
+      { "id": "owl-eid.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A year of chapters. Which one are you most grateful for?" },
+      { "id": "owl-eid.ritualDue.any", "mood": "smug", "text": "Your ritual is waiting. I’ve cleared a spot at the long table. Next to the sweets, conveniently." }
+    ],
+    "overLimit": [
+      { "id": "owl-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{kind} projects open: {projects}. The limit is {limit}. One waits on the shelf until the visits are over." },
+      { "id": "owl-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Rest one until after the celebrations." },
+      { "id": "owl-eid.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on a day this full of guests? Keep {limit}. Be realistic." },
+      { "id": "owl-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week is full of visits already. Cancel or move one work thing." },
+      { "id": "owl-eid.overLimit.any", "mood": "annoyed", "text": "You’ve borrowed beyond the limit. One returns to the shelf before more go out." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-eid.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox, piled like coats at the door. Hang one up." },
+      { "id": "owl-eid.inboxGrowing.any-second", "mood": "smug", "text": "The inbox reads {count}. Sort one before the next round of tea." }
+    ],
+    "projectStarving": [
+      { "id": "owl-eid.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t had a visitor in a long while. Ten minutes would do." },
+      { "id": "owl-eid.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is waiting by the door, unvisited. One action, please." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-eid.taskCompleted.any", "mood": "pleased", "text": "That’s done. A small sweet for the effort. Only one." },
+      { "id": "owl-eid.taskCompleted.any-second", "mood": "smug", "text": "Finished. My crescent clip is gleaming. It’s the light. Pick the next." },
+      { "id": "owl-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today, on a festival day. Generous with your effort, I see." },
+      { "id": "owl-eid.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. The reading room is closed for visiting hours. Go and see your people." }
+    ],
+    "freeGap": [
+      { "id": "owl-eid.freeGap.any", "mood": "smug", "text": "Between guests: {minutes} minutes. “{task}” fits. Quickly, then." },
+      { "id": "owl-eid.freeGap.any-second", "mood": "pleased", "text": "You have {minutes} min. “{task}” at the quiet end of the table? I kept it clear." }
+    ],
+    "idle": [
+      { "id": "owl-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Visiting all day? Lovely. One small task when you’re ready." },
+      { "id": "owl-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No activity in {hours} hours. If you’re stuck, pick something tiny to begin." },
+      { "id": "owl-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three times now, “{task}” was pushed back. Give it a day this week, or Drop it in peace." },
+      { "id": "owl-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Yet another delay for “{task}”. Halve it, or Drop it with a clear conscience." }
+    ],
+    "endOfDay": [
+      { "id": "owl-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. The library is closing. The celebrations, I gather, are not." },
+      { "id": "owl-eid.endOfDay.any-second", "mood": "sleepy", "text": "{time}. Note one step for the morning. The family table is calling louder than I am." },
+      { "id": "owl-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. A day spent with loved ones counts for plenty. Choose tomorrow’s opener and rest." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, lifetime. I’ve written the figure in gold ink." },
+      { "id": "owl-eid.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} in the finished ledger. A generous number. Well kept." },
+      { "id": "owl-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days, one after another. Patient, steady work. I notice." },
+      { "id": "owl-eid.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "Your streak stands at {days} work days. A little crescent on your card." },
+      { "id": "owl-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week on record: {count}. You may celebrate. Sweets included." },
+      { "id": "owl-eid.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} this week, beating the old best. I updated the register." },
+      { "id": "owl-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. A record. My star clip nearly came loose." },
+      { "id": "owl-eid.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Most in a day: {count}. Enough now. Your family is waiting." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Framed in gold and hung where guests will see it." },
+      { "id": "owl-eid.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Well deserved. I said so out loud. Once." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Everything in order, like a table set for guests." },
+      { "id": "owl-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Calm, clear, complete. A good way to start a celebration." },
+      { "id": "owl-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Leave a single note for later, so nothing slips away." },
+      { "id": "owl-eid.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today? Then a sticky note with tomorrow’s first move, at least." }
+    ],
+    "goalClosed": [
+      { "id": "owl-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Eid Mubarak, and congratulations. Both in ink." },
+      { "id": "owl-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” complete. Share the good news at dinner. Pick the next one later." },
+      { "id": "owl-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” set aside. A fresh start is a fine thing. Sensible." },
+      { "id": "owl-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You’ve dropped “{goal}”. Good. More room for what matters to you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-eid.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Orderly. I like orderly." },
+      { "id": "owl-eid.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. Keep the same patient pace." },
+      { "id": "owl-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. So do good visits. Book one short step before the week ends." },
+      { "id": "owl-eid.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” has been idling. Give it a task with a real date." },
+      { "id": "owl-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Is there an aunt or cousin who’d know? Ask over tea." },
+      { "id": "owl-eid.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” refuses to budge. Make the next step so small it can’t refuse." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-eid.inboxCleared.any", "mood": "proud", "text": "From {count} to nothing. An empty inbox for the festival. Perfect." },
+      { "id": "owl-eid.inboxCleared.any-second", "mood": "pleased", "text": "The inbox is clear. Like a swept courtyard before guests. Well done." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-eid.projectSwapped.any", "mood": "pleased", "text": "“{project}” is checked out to you now. Open it at the bookmark and read one page." },
+      { "id": "owl-eid.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. A new start suits it. Next action, please." }
+    ],
+    "taskDropped": [
+      { "id": "owl-eid.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. A clean slate. Good choice." },
+      { "id": "owl-eid.taskDropped.any-second", "mood": "smug", "text": "Released: “{task}”. No fine charged. Celebrate with one fewer thing on your mind." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-eid.welcomeBack.any", "mood": "pleased", "text": "Eid Mubarak, and welcome back after {days} days. Your chair kept its cushion. Look at Now." },
+      { "id": "owl-eid.welcomeBack.any-second", "mood": "smug", "text": "{days} days of visits and sweets, I imagine. The desk missed you. Grudgingly. Check Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-eid.weekRecap.any", "mood": "smug", "text": "Last week is behind you. Name one thing you’re thankful for in it, then plan this one." },
+      { "id": "owl-eid.weekRecap.any-second", "mood": "proud", "text": "Last week: {done} done. I wrote it neatly in gold. Carry that pace forward." },
+      { "id": "owl-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week stayed blank. Celebrations fill calendars. Today, one modest task." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-eid.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks stay put through your days off, safe as the good china. Finish today’s work first." },
+      { "id": "owl-eid.streaksSafe.any-second", "mood": "smug", "text": "Register note: days off pause the daily streaks. They’re waiting, not broken. Today still needs closing." }
+    ]
+  }
+}

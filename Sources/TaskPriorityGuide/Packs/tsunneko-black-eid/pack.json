@@ -1,0 +1,166 @@
+{
+  "id": "tsunneko-black-eid",
+  "name": "Kuro · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "Kuro still catches every flimsy excuse and still ends up on your side, and for Eid al-Fitr, with a gold crescent clip and a deep teal collar, the detective is in a generous mood: good clothes, open doors, and a softer verdict than usual.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-black-eid.overdue.deadline-newclothes", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. New clothes, same overdue file. Five minutes on it, and I’ll look the other way." },
+      { "id": "tsunneko-black-eid.overdue.deadline-crescent", "mood": "worried", "when": ["deadline"], "text": "The crescent’s been and gone since {when}, and “{task}” is still waiting. Pick up the smallest part." },
+      { "id": "tsunneko-black-eid.overdue.deadline-alibi", "mood": "smug", "when": ["deadline"], "text": "You’ve got a polished story about “{task}”. Lovely. It was still due {when}. Begin with one small step." },
+      { "id": "tsunneko-black-eid.overdue.missed-visits", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} never made it into the diary. It’s waiting in Missed. Done or Drop, and you’re free to celebrate." },
+      { "id": "tsunneko-black-eid.overdue.missed-open", "mood": "smug", "when": ["missed"], "text": "Case file: “{appointment}”, {day}. Sitting in Missed. Done if it happened, Drop if not. No inquiry." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-black-eid.headsUp.commitment-shoes", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min. Best shoes on, current file closed. Off you go." },
+      { "id": "tsunneko-black-eid.headsUp.commitment-note", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Leave a note where you stopped, so nothing gets lost in the excitement." },
+      { "id": "tsunneko-black-eid.headsUp.commitment-travel", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min, {travel} min away, and every road is full of families visiting. Leave now." },
+      { "id": "tsunneko-black-eid.headsUp.cue-moon", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your own reminder, appearing like the new moon: right when expected." },
+      { "id": "tsunneko-black-eid.headsUp.cue-door", "mood": "pleased", "when": ["cue"], "text": "The reminder for “{task}” is at the door. You invited it. Let it in." },
+      { "id": "tsunneko-black-eid.headsUp.followUp-greeting", "mood": "worried", "when": ["followUp"], "text": "Still nothing from “{waiting}”? Send your best wishes and a gentle “any news?” in the same breath." },
+      { "id": "tsunneko-black-eid.headsUp.followUp-gentle", "mood": "smug", "when": ["followUp"], "text": "No sign of “{waiting}” yet. One kind nudge. Today is a good day for kind nudges." },
+      { "id": "tsunneko-black-eid.headsUp.followUp-person", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”. Send good wishes first, the question second." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-black-eid.ritualDue.dailyPlanning-crescent", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. One thin crescent of a plan is enough. Pick the lead that matters." },
+      { "id": "tsunneko-black-eid.ritualDue.dailyPlanning-guests", "mood": "pleased", "when": ["dailyPlanning"], "text": "Morning. Before the guests arrive, choose the one case worth your time today." },
+      { "id": "tsunneko-black-eid.ritualDue.shutdown-evening", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The evening belongs to family. Note the next step and close up." },
+      { "id": "tsunneko-black-eid.ritualDue.shutdown-door", "mood": "sleepy", "when": ["shutdown"], "text": "Close the office door and open the one at home. One clue for tomorrow first." },
+      { "id": "tsunneko-black-eid.ritualDue.weeklyReview-tidy", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Tidy the case files like the house before guests. Waiting For first." },
+      { "id": "tsunneko-black-eid.ritualDue.weeklyReview-drawers", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Open every drawer. Something’s been hiding since before the festival." },
+      { "id": "tsunneko-black-eid.ritualDue.weeklyReview-done", "mood": "pleased", "when": ["weeklyReview"], "text": "You closed {done} this week and still made every visit. Weekly Review now, briefly, and the rest of the day is yours." },
+      { "id": "tsunneko-black-eid.ritualDue.annualReview-reflect", "mood": "worried", "when": ["annualReview"], "text": "Reflection season suits the Annual Review. Which goals did you actually close? Start there." },
+      { "id": "tsunneko-black-eid.ritualDue.annualReview-ledger", "mood": "smug", "when": ["annualReview"], "text": "A year of evidence wants reading. Annual Review, gently; you’ll find more good in it than you expect." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-black-eid.overLimit.projects-tray", "mood": "annoyed", "when": ["projects"], "text": "{projects} active {kind} projects, limit {limit}. That’s more trays than one host can carry. Move one to Someday." },
+      { "id": "tsunneko-black-eid.overLimit.projects-houses", "mood": "worried", "when": ["projects"], "text": "{projects} {kind} projects, room for {limit}. Like visiting every house in one afternoon. Shelve one." },
+      { "id": "tsunneko-black-eid.overLimit.goals-dishes", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals, limit {limit}. Too many dishes for one table. Set one aside." },
+      { "id": "tsunneko-black-eid.overLimit.goals-invites", "mood": "worried", "when": ["goals"], "text": "{goals} goals against a limit of {limit}. Too many hosts expecting you. Send apologies to one." },
+      { "id": "tsunneko-black-eid.overLimit.goals-area", "mood": "smug", "when": ["goals"], "text": "{goals} goals in {area}, {limit} allowed. One’s only here for the sweets. Let it go." },
+      { "id": "tsunneko-black-eid.overLimit.plan-visits", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks planned today, limit {limit}. You can’t fit every visit in one day. Move a few." },
+      { "id": "tsunneko-black-eid.overLimit.plan-plate", "mood": "worried", "when": ["plan"], "text": "{tasks} on the plate today, {limit} is plenty. Save the rest for tomorrow." },
+      { "id": "tsunneko-black-eid.overLimit.hours-crowded", "mood": "worried", "when": ["hours"], "text": "The week’s hours are packed like a house full of guests. Keep one slot open." },
+      { "id": "tsunneko-black-eid.overLimit.hours-nospace", "mood": "annoyed", "when": ["hours"], "text": "No room left anywhere this week. One more visitor and it all tips. Move something." },
+      { "id": "tsunneko-black-eid.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "{percent} of the week’s hours planned. Leave room for the people. Cut one." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-black-eid.inboxGrowing.count-cards", "mood": "annoyed", "text": "Exhibit list: {count} items in the inbox, unopened like cards on the mantelpiece. Read the top one and decide." },
+      { "id": "tsunneko-black-eid.inboxGrowing.count-guests", "mood": "smug", "text": "Inbox at {count}. Guests are lovely; unsorted ones aren’t. Greet the first one properly." },
+      { "id": "tsunneko-black-eid.inboxGrowing.days-waiting", "mood": "worried", "text": "The oldest inbox item has waited {days} days at the door. Let it in. Decide." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-black-eid.projectStarving.project-guest", "mood": "worried", "text": "“{project}” was left off the visiting list. Pop round for five minutes. Bring nothing; just look." },
+      { "id": "tsunneko-black-eid.projectStarving.project-corner", "mood": "annoyed", "text": "“{project}” is waiting by the door in its good clothes, unvisited. I noticed. One small step today." },
+      { "id": "tsunneko-black-eid.projectStarving.project-days", "mood": "worried", "text": "I’ve kept a list of who you visited this week. After {days} days, “{project}” is still not on it." },
+      { "id": "tsunneko-black-eid.projectStarving.project-share", "mood": "smug", "text": "One sweet from the whole tray, {share}, is all “{project}” got. Swap to this project and be properly generous." },
+      { "id": "tsunneko-black-eid.projectStarving.project-other", "mood": "annoyed", "text": "“{other}” has the best seat at the table; “{project}” gets {share}. Make room." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-black-eid.taskCompleted.done-generous", "mood": "pleased", "text": "Case closed. I’m in a generous mood today, so I’ll say it plainly: well done." },
+      { "id": "tsunneko-black-eid.taskCompleted.done-dressed", "mood": "smug", "text": "Solved, and in your best clothes, too. Stylish casework. I approve." },
+      { "id": "tsunneko-black-eid.taskCompleted.done-sweet", "mood": "pleased", "text": "Off the board. I’d share my sweets with you, but detectives don’t share evidence." },
+      { "id": "tsunneko-black-eid.taskCompleted.first-morning", "mood": "proud", "when": ["firstOfDay"], "text": "The streets are full of people coming home from the Eid prayer, and you’ve already closed a case. Noted, in your favour." },
+      { "id": "tsunneko-black-eid.taskCompleted.milestone-plates", "mood": "proud", "when": ["milestone"], "text": "{done} done today. I’d stack them like plates of sweets, but you’d eat the evidence." },
+      { "id": "tsunneko-black-eid.taskCompleted.milestone-visits", "mood": "proud", "when": ["milestone"], "text": "{done} closed so far, and you still made every visit. How? Don’t tell me. I’ll work it out." },
+      { "id": "tsunneko-black-eid.taskCompleted.clear-table", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go sit with your people. The case files can keep their own company." },
+      { "id": "tsunneko-black-eid.taskCompleted.clear-sweets", "mood": "smug", "when": ["clear"], "text": "Nothing left on Now. If you’re looking for something to do, I hear there are sweets to hand out." },
+      { "id": "tsunneko-black-eid.taskCompleted.weekday-old", "mood": "smug", "text": "Waiting since {weekday}, and finally settled today. A happy ending, and I like those." },
+      { "id": "tsunneko-black-eid.taskCompleted.minutes-quick", "mood": "pleased", "text": "{minutes} min, inside your own estimate. Swift, tidy, and still time for tea." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-black-eid.freeGap.gap-guests", "mood": "smug", "text": "{minutes} min between guests. I’ve a lead for that window: “{task}”." },
+      { "id": "tsunneko-black-eid.freeGap.gap-calm", "mood": "pleased", "text": "The house is quiet for {minutes} min. “{task}” fits nicely in the calm." },
+      { "id": "tsunneko-black-eid.freeGap.gap-short", "mood": "worried", "when": ["short"], "text": "The next guest is less than an hour away. One small, tidy step on “{task}” before the bell." },
+      { "id": "tsunneko-black-eid.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "Hours free after the celebrations. Settle into “{task}”. I’ll keep an eye on the door." },
+      { "id": "tsunneko-black-eid.freeGap.gap-event", "mood": "smug", "text": "“{event}” in {minutes} min. Just enough time to open “{task}” and leave a note in it." }
+    ],
+    "idle": [
+      { "id": "tsunneko-black-eid.idle.idle-visits", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, no ticks. Hosting and visiting count as work in my book. When you’re back, one small task." },
+      { "id": "tsunneko-black-eid.idle.idle-retrace", "mood": "worried", "when": ["idle"], "text": "{hours} hours of quiet on the board. If you’ve lost the thread, pick it up at the last step you were sure of." },
+      { "id": "tsunneko-black-eid.idle.idle-task", "mood": "smug", "when": ["idle"], "text": "{hours} hours and nothing closed. “{task}” has been waiting patiently in its best clothes. Five minutes." },
+      { "id": "tsunneko-black-eid.idle.snoozed-polite", "mood": "annoyed", "when": ["snoozed"], "text": "You keep politely turning “{task}” away at the door. What’s the real reason? Say it." },
+      { "id": "tsunneko-black-eid.idle.snoozed-choose", "mood": "smug", "when": ["snoozed"], "text": "“{task}” snoozed, again. On a day like this, decide: Done, Drop or Someday, and go enjoy yourself." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-black-eid.endOfDay.eod-moon", "mood": "sleepy", "text": "{time}. Look for the crescent outside. The shift’s over." },
+      { "id": "tsunneko-black-eid.endOfDay.eod-done", "mood": "pleased", "text": "{done} closed today, between greetings. Good. Go be with your people." },
+      { "id": "tsunneko-black-eid.endOfDay.eod-door", "mood": "sleepy", "text": "Work’s over. I’ll mind the files and the door. You go and celebrate." },
+      { "id": "tsunneko-black-eid.endOfDay.nothing-gentle", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Pressing clothes, making plates, greeting half the street: that’s work too. Rest well." },
+      { "id": "tsunneko-black-eid.endOfDay.nothing-people", "mood": "sleepy", "when": ["nothingDone"], "text": "{time}, and an empty board. Today was a day for people, not lists. That’s the right call." },
+      { "id": "tsunneko-black-eid.endOfDay.good-feast", "mood": "proud", "when": ["goodDay"], "text": "I’ve counted {done} today, all closed in your good clothes. Go and pass the sweets round; you earned the first one." },
+      { "id": "tsunneko-black-eid.endOfDay.good-verdict", "mood": "proud", "when": ["goodDay"], "text": "By {time}, {done} done. My verdict: you’ve earned every sweet on the table." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-black-eid.statsMilestone.total-sweets", "mood": "proud", "when": ["total"], "text": "{count} done all time. More than all the sweets I’ve counted today, and I counted carefully." },
+      { "id": "tsunneko-black-eid.statsMilestone.total-deeds", "mood": "proud", "when": ["total"], "text": "All told, {count} cases closed. That’s a lot of good done quietly. I noticed." },
+      { "id": "tsunneko-black-eid.statsMilestone.streak-moons", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. I’ve seen the moon miss a night behind cloud. You haven’t. Noted." },
+      { "id": "tsunneko-black-eid.statsMilestone.streak-visits", "mood": "pleased", "when": ["streak"], "text": "{days} days running. Like a guest who always comes on time. I’m noting it, fondly." },
+      { "id": "tsunneko-black-eid.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever, {count} closed, and in a festival week too. I’m almost speechless. Almost." },
+      { "id": "tsunneko-black-eid.statsMilestone.week-generous", "mood": "proud", "when": ["weekRecord"], "text": "{count} closed this week, more than any before. Generous with your effort, as usual." },
+      { "id": "tsunneko-black-eid.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. The best day on file, and on a holiday. I’m not sure whether to scold you or applaud." },
+      { "id": "tsunneko-black-eid.statsMilestone.day-best", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Highest on file. I’m smiling. Don’t mention it to anyone." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-black-eid.achievementUnlocked.badge-crescent", "mood": "proud", "text": "“{achievement}”. My crescent clip is jealous. It’ll get over it." },
+      { "id": "tsunneko-black-eid.achievementUnlocked.badge-gold", "mood": "proud", "text": "“{achievement}” unlocked. Gold, like my little star. Proof you’re good at this." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-black-eid.ritualFinished.daily-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan’s done. Follow the first lead, then go enjoy the day without guilt." },
+      { "id": "tsunneko-black-eid.ritualFinished.daily-skipped", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "No plan with all the guests coming? Fair. Pick one lead and see it through." },
+      { "id": "tsunneko-black-eid.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Day wrapped and filed. There are people waiting for you, and none of them are case files." },
+      { "id": "tsunneko-black-eid.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Shutdown skipped. One line for tomorrow, scribbled by the door, then join the family." },
+      { "id": "tsunneko-black-eid.ritualFinished.weekly-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. Every drawer tidied, as if guests might look inside. Lovely." },
+      { "id": "tsunneko-black-eid.ritualFinished.weekly-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No Weekly Review this time. Scan Waiting For while the tea brews, and that’s plenty." },
+      { "id": "tsunneko-black-eid.ritualFinished.annual-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "The year, reviewed. Your generosity shows in the files, if you know where to look. I do." },
+      { "id": "tsunneko-black-eid.ritualFinished.annual-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Annual Review skipped. Note the kindest thing someone did for you this year. That’ll hold." },
+      { "id": "tsunneko-black-eid.ritualFinished.finished-noted", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Noted in your file on the good side, which is getting crowded." },
+      { "id": "tsunneko-black-eid.ritualFinished.skipped-gentle", "mood": "worried", "when": ["skipped"], "text": "You skipped it. On a day like this, I’m feeling lenient. A single note for later, and that’s all." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-black-eid.goalClosed.achieved-gift", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A gift to yourself, and a fine one. I’m proud. Quietly." },
+      { "id": "tsunneko-black-eid.goalClosed.achieved-proof", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done. I always suspected you could. Now it’s on record for good." },
+      { "id": "tsunneko-black-eid.goalClosed.dropped-table", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. More room at the table for the goals that matter. Good call." },
+      { "id": "tsunneko-black-eid.goalClosed.dropped-kind", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. That was generous to yourself. Wise, too." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-black-eid.goalCheckedIn.onTrack-moon", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Rising nicely, like the crescent." },
+      { "id": "tsunneko-black-eid.goalCheckedIn.onTrack-clothes", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” looks smart and well pressed. I inspected the seams; nothing loose." },
+      { "id": "tsunneko-black-eid.goalCheckedIn.slow-sweets", "mood": "worried", "when": ["slow"], "text": "Between the tea and the cousins, can “{goal}” have ten minutes? That’s my only request this week." },
+      { "id": "tsunneko-black-eid.goalCheckedIn.slow-gentle", "mood": "worried", "when": ["slow"], "text": "“{goal}” has been greeting everyone at the door and getting nowhere. One quiet push this week." },
+      { "id": "tsunneko-black-eid.goalCheckedIn.stuck-block", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck behind something. Tell me what. We’ll move it together." },
+      { "id": "tsunneko-black-eid.goalCheckedIn.stuck-ask", "mood": "worried", "when": ["stuck"], "text": "Among everyone you’ll see this week, someone has cracked a problem like “{goal}”. Over tea, ask them." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-black-eid.inboxCleared.cleared-tidy", "mood": "proud", "text": "The inbox peaked at {count}. Now it’s spotless, like the front room before guests." },
+      { "id": "tsunneko-black-eid.inboxCleared.cleared-done", "mood": "proud", "text": "{count} items in, every one answered. The house is full again and the inbox is empty. That’s the right way round." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-black-eid.projectSwapped.swap-first", "mood": "pleased", "text": "“{project}” moves to the head of the table. A good host’s choice. What’s the first step?" },
+      { "id": "tsunneko-black-eid.projectSwapped.swap-lead", "mood": "smug", "text": "So “{project}” goes first. I’d have suggested it, if you’d asked. Follow the first clue." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-black-eid.taskDropped.dropped-room", "mood": "smug", "text": "{days} days of “{task}” in the way, and now it’s gone. More room for what matters." },
+      { "id": "tsunneko-black-eid.taskDropped.dropped-light", "mood": "pleased", "text": "After {days} days, you let “{task}” go. Lighter steps for all those visits." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-black-eid.welcomeBack.back-days", "mood": "pleased", "text": "{days} days away. Eid Mubarak, detective. I kept the light on; Now has your next step." },
+      { "id": "tsunneko-black-eid.welcomeBack.back-sweets", "mood": "pleased", "text": "Back after {days} days. Dates and sheer khurma were on the table while you were away; I kept you a bowl. Mostly intact." },
+      { "id": "tsunneko-black-eid.welcomeBack.back-long", "mood": "worried", "when": ["long"], "text": "A good long while away. People to see, I expect. Look at today’s calendar first, nothing else." },
+      { "id": "tsunneko-black-eid.welcomeBack.back-backlog", "mood": "worried", "when": ["backlog"], "text": "A few overdue things waited at the door. Let in the one that matters first; the others can wait." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-black-eid.weekRecap.recap-done", "mood": "smug", "text": "{done} closed last week. Generous effort. I counted every one." },
+      { "id": "tsunneko-black-eid.weekRecap.recap-file", "mood": "pleased", "text": "Last week’s file reads {done}. A good page, written in a good hand." },
+      { "id": "tsunneko-black-eid.weekRecap.recap-better", "mood": "pleased", "when": ["better"], "text": "{before}, then {done}. Rising like the moon. I’m watching." },
+      { "id": "tsunneko-black-eid.weekRecap.recap-record", "mood": "proud", "when": ["record"], "text": "The new moon was sighted, the month of fasting ended, and your week closed on a record: {done}. Good news, twice over." },
+      { "id": "tsunneko-black-eid.weekRecap.quiet-family", "mood": "pleased", "when": ["quiet"], "text": "No ticks last week. Busy with people, I’d guess. One small task today, between visits." },
+      { "id": "tsunneko-black-eid.weekRecap.quiet-visits", "mood": "worried", "when": ["quiet"], "text": "Last week’s page is blank. I’m not snooping. Choose one easy lead this morning." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-black-eid.streaksSafe.safe-moon", "mood": "smug", "text": "I’ve folded your daily streaks in with the new clothes for the days off. Not a crease when you’re back. Today still counts." },
+      { "id": "tsunneko-black-eid.streaksSafe.safe-hold", "mood": "pleased", "text": "Your daily streaks rest through the time off. Today’s work doesn’t. Close one more, then go." }
+    ]
+  }
+}

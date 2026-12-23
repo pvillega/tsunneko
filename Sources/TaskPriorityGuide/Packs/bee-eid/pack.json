@@ -1,0 +1,130 @@
+{
+  "id": "bee-eid",
+  "name": "Mitsu · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee with a gold crescent and star clip who plans every family visit on the shortest route and sets aside the finest honey beside the sweets for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-eid.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Before the visiting starts: “{task}” has been overdue since {when}. Finish it, then go and celebrate." },
+      { "id": "bee-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I see “{task}” from {when} still sitting there. One small piece, and the rest of the day is yours." },
+      { "id": "bee-eid.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Quick tidy-up. “{appointment}” on {day} is in Missed. Done or Drop, and back to the sweets." },
+      { "id": "bee-eid.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Missed is holding “{appointment}” from {day}. Give it an answer before the guests ring." }
+    ],
+    "headsUp": [
+      { "id": "bee-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Wings folded, crescent clip straight, out the door." },
+      { "id": "bee-eid.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Leave the plate of ma’amoul alone. “{event}” in {minutes} minutes." },
+      { "id": "bee-eid.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” starts in {minutes}, and it’s {travel} min to get there. Plan the visits around it. Leave now." },
+      { "id": "bee-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Exactly on time. I’ve been rehearsing that buzz." },
+      { "id": "bee-eid.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” now, like you asked. A short trip there and back before the next visit." },
+      { "id": "bee-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived. A short, kind nudge. Nothing more." },
+      { "id": "bee-eid.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "You’ll be sending {person} Eid greetings anyway. Add one line about “{waiting}”." },
+      { "id": "bee-eid.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Nothing yet on “{waiting}”. Ask gently today, before the holiday swallows the week." }
+    ],
+    "ritualDue": [
+      { "id": "bee-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Map the visits first, then tuck one or two tasks into the gaps. Shortest route wins." },
+      { "id": "bee-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The table is set. Go and sit at it." },
+      { "id": "bee-eid.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Honest, not polite. What did last week really cost you?" },
+      { "id": "bee-eid.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Look over the whole year with me. Gently." },
+      { "id": "bee-eid.ritualDue.any", "mood": "smug", "text": "Your ritual is ready. Ten tidy minutes, then the celebrations." }
+    ],
+    "overLimit": [
+      { "id": "bee-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Even I can’t visit every house in one afternoon. Keep {limit}." },
+      { "id": "bee-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals pulling you in every direction. Settle on {limit}." },
+      { "id": "bee-eid.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks on a day like this? Shrink it to {limit} and enjoy the rest." },
+      { "id": "bee-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week has no gaps for family. Make one. That’s an instruction." },
+      { "id": "bee-eid.overLimit.any", "mood": "worried", "text": "More plans than hours to keep them. Choose one to set aside." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-eid.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the Inbox, like shoes piling up at the door. Tidy one." },
+      { "id": "bee-eid.inboxGrowing.any-second", "mood": "smug", "text": "{count} guests have let themselves into your Inbox. Greet the earliest." }
+    ],
+    "projectStarving": [
+      { "id": "bee-eid.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t had a single caller. Pay it a short visit today." },
+      { "id": "bee-eid.projectStarving.any-second", "mood": "annoyed", "text": "Everyone else gets a visit except “{project}”. Ten minutes. Be fair." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-eid.taskCompleted.any", "mood": "pleased", "text": "Finished. Neatly done. You may have one date. The fruit." },
+      { "id": "bee-eid.taskCompleted.any-second", "mood": "smug", "text": "Gone from the list. My route planning helped. Don’t argue." },
+      { "id": "bee-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "That’s {done} today, between the visits! The finest honey is on the side plate." },
+      { "id": "bee-eid.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Nothing left in Now. Go be with your family. I’ll keep the honey warm." }
+    ],
+    "freeGap": [
+      { "id": "bee-eid.freeGap.any", "mood": "smug", "text": "You have {minutes} min between visits. “{task}” slots right in." },
+      { "id": "bee-eid.freeGap.any-second", "mood": "pleased", "text": "Spare {minutes} minutes? “{task}” is small enough. In, out, back to the table." },
+      { "id": "bee-eid.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Plenty of room for “{task}”. Stop halfway for tea and something sweet." }
+    ],
+    "idle": [
+      { "id": "bee-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Hours of quiet, {hours} of them. Lovely. When you’re ready, pick one easy task." },
+      { "id": "bee-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Haven’t heard a buzz from you in a while. Come back to one small thing." },
+      { "id": "bee-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozing “{task}” a third time isn’t a plan. Book it a slot or let it go." },
+      { "id": "bee-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting put off till after the visits. Make it smaller, or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "bee-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. The working part of the day is over. Lamps on, feet up." },
+      { "id": "bee-eid.endOfDay.any-second", "mood": "pleased", "text": "It’s {time} already. Put the list away and go join everyone." },
+      { "id": "bee-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today, and that’s fine on a day like this. Sleep well." },
+      { "id": "bee-eid.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "A lovely {done} done, and still time for family. Take the best honey." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Grand total: {count} Dones. A table that full deserves guests." },
+      { "id": "bee-eid.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished since we met. I’m quietly proud. Don’t spread it around." },
+      { "id": "bee-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "You turned up {days} workdays running. Very dependable. I like that in a bee." },
+      { "id": "bee-eid.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days, unbroken. I’ve hung a little star for it." },
+      { "id": "bee-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Your best week ever: {count}. Eid Mubarak, and well done." },
+      { "id": "bee-eid.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in seven days. A record. All those reminders were worth it." },
+      { "id": "bee-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Never before have you done {count} in a day. Now stop, and enjoy the evening." },
+      { "id": "bee-eid.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count}, a daily record. Show-off. Go have dessert." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Consider it your Eidi. Don’t spend it all at once." },
+      { "id": "bee-eid.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’m pinning it next to my crescent." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Not one wingbeat wasted. Now go, the family is waiting." },
+      { "id": "bee-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All done, and no detours. Exactly how I’d have done it." },
+      { "id": "bee-eid.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped the ritual. Then tell me your next task before you leave." },
+      { "id": "bee-eid.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Ritual missed. A ten-second look at Today will do. Please." }
+    ],
+    "goalClosed": [
+      { "id": "bee-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You did it! “{goal}” is achieved. The finest honey is yours. All of it." },
+      { "id": "bee-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is complete. A good day to finish something. Rest now." },
+      { "id": "bee-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Releasing “{goal}” leaves more room for what matters. Well chosen." },
+      { "id": "bee-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}”, dropped. One less errand. I approve, strongly." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-eid.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is keeping pace. Keep doing exactly that." },
+      { "id": "bee-eid.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "On track with “{goal}”? Naturally. I’ve been watching." },
+      { "id": "bee-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” needs a little more care. Ten minutes on a quiet morning." },
+      { "id": "bee-eid.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Too slow on “{goal}”. Split off a step you could do before lunch." },
+      { "id": "bee-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t budge. Someone at the gathering might know how. Ask." },
+      { "id": "bee-eid.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Something is holding up “{goal}”. Write it down. That’s your next task." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-eid.inboxCleared.any", "mood": "proud", "text": "Inbox clear. Like a house ready for guests." },
+      { "id": "bee-eid.inboxCleared.any-second", "mood": "proud", "text": "Every one of those {count} items, handled. Spotless." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-eid.projectSwapped.any", "mood": "pleased", "text": "Welcome in, “{project}”. Which small task do we start with?" },
+      { "id": "bee-eid.projectSwapped.any-second", "mood": "smug", "text": "You’ve brought “{project}” forward. Good. Give it the first quiet hour." }
+    ],
+    "taskDropped": [
+      { "id": "bee-eid.taskDropped.any", "mood": "pleased", "text": "Letting “{task}” go after {days} days? A generous gift to yourself." },
+      { "id": "bee-eid.taskDropped.any-second", "mood": "smug", "text": "“{task}” is off the route. Fewer trips. I’m delighted." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-eid.welcomeBack.any", "mood": "pleased", "text": "Eid Mubarak! {days} days since I saw you. Have a look at Now when you’re settled." },
+      { "id": "bee-eid.welcomeBack.any-second", "mood": "worried", "text": "You’ve been gone {days} days. Sit, have tea and a sweet, then let’s open Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-eid.weekRecap.any", "mood": "smug", "text": "Look back at last week with me. Which visits to the list were worth it?" },
+      { "id": "bee-eid.weekRecap.any-second", "mood": "pleased", "text": "You finished {done} last week. Good. Let’s plan today’s first trip." },
+      { "id": "bee-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was empty on the list. Busy with life, I expect. Start with one task today." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-eid.streaksSafe.any", "mood": "pleased", "text": "Go and enjoy your days off. Your daily streaks will wait, untouched. Finish today’s list first." },
+      { "id": "bee-eid.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks hold their place during time off. Today’s tasks don’t. Finish them." },
+      { "id": "bee-eid.streaksSafe.any-third", "mood": "sleepy", "text": "Today’s list ends with one more task. After that, rest: the daily streaks keep perfectly still on days off." }
+    ]
+  }
+}

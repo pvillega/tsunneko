@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-halloween",
+  "name": "Dot · Halloween",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a purple witch hat who spots every misspelled spell and secretly keeps a tally of your wins in her cauldron.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Now it haunts you. Five minutes breaks the curse." },
+      { "id": "ladybug-halloween.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has lurked since {when}. Shine a torch on the first step." },
+      { "id": "ladybug-halloween.overdue.missed", "mood": "worried", "when": ["missed"], "text": "My antennae are tingling. “{appointment}” on {day} haunts Missed. Done or Drop it." },
+      { "id": "ladybug-halloween.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Something’s creaking in Missed: “{appointment}”, {day}. Answer it." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Broom ready? Go." },
+      { "id": "ladybug-halloween.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. No vanishing act. Get ready." },
+      { "id": "ladybug-halloween.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. The spell calls for exactly this." },
+      { "id": "ladybug-halloween.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Cue for “{task}”. I foresaw it. Also, I scheduled it." },
+      { "id": "ladybug-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has gone spookily silent. Send a nudge." },
+      { "id": "ladybug-halloween.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No sign of “{waiting}”. Summon it with a polite message." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-halloween.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Mix today’s potion. Three ingredients, no more." },
+      { "id": "ladybug-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Blow out the candles on work. Leave a note." },
+      { "id": "ladybug-halloween.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Let’s check the cobwebs. I’ll point with my wand." },
+      { "id": "ladybug-halloween.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year bubbling in my cauldron. Come stir." },
+      { "id": "ladybug-halloween.ritualDue.any", "mood": "annoyed", "text": "Boo. That was the ritual reminder. It’s due. Open it before it haunts you." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects on one broom? It carries {limit}. Somebody walks." },
+      { "id": "ladybug-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in one cauldron, room for {limit}. It’ll boil over. Choose." },
+      { "id": "ladybug-halloween.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? I’ve only {limit} candles. The rest wait in the dark." },
+      { "id": "ladybug-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is a haunted house. No room to move. Cut one thing." },
+      { "id": "ladybug-halloween.overLimit.any", "mood": "annoyed", "text": "Too much brewing. Even a witch has a limit. Choose what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} items creeping in the inbox. Banish one." },
+      { "id": "ladybug-halloween.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the inbox. It’s breeding like bats. Clarify one." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” is getting cobwebs. Dust it off with one task." },
+      { "id": "ladybug-halloween.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is wandering the halls unseen. Give it a step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-halloween.taskCompleted.any", "mood": "pleased", "text": "Done. Poof. One more bubble in my cauldron tally." },
+      { "id": "ladybug-halloween.taskCompleted.any-second", "mood": "smug", "text": "Ticked. No mistakes. I checked with my crystal ball." },
+      { "id": "ladybug-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. A proper spell. I’m cackling quietly." },
+      { "id": "ladybug-halloween.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go get some treats. Earned ones." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-halloween.freeGap.any", "mood": "smug", "text": "{minutes} minutes conjured. “{task}” fits. Don’t waste the magic." },
+      { "id": "ladybug-halloween.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute gap appeared. Spooky. Use it for “{task}”." }
+    ],
+    "idle": [
+      { "id": "ladybug-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours folded under my wings in a dark corner? Crawl out for one small task." },
+      { "id": "ladybug-halloween.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours and not a single tick. Something’s lurking. Name it, then do its smallest piece." },
+      { "id": "ladybug-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozed so often, “{task}” is turning into a zombie. Split it." },
+      { "id": "ladybug-halloween.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” rises again from the snooze. Shrink it or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. The witching hour for work is over. Rest." },
+      { "id": "ladybug-halloween.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Shut the spellbook before it shuts you. Off you fly." },
+      { "id": "ladybug-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "An empty page in the spellbook today. Leave it. Tomorrow, brew one small task." },
+      { "id": "ladybug-halloween.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Wicked work. The good kind." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all-time. My cauldron’s overflowing. Delightfully." },
+      { "id": "ladybug-halloween.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones ever. That’s a lot of spells cast correctly." },
+      { "id": "ladybug-halloween.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. Unbroken, like a good charm." },
+      { "id": "ladybug-halloween.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "I tried to hex your {days}-day streak. Kidding. It’s unbreakable anyway." },
+      { "id": "ladybug-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Record! Eerily good." },
+      { "id": "ladybug-halloween.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week yet: {count}. Spooktacular. Sorry. Couldn’t resist." },
+      { "id": "ladybug-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Cauldron alert: {count} in one day. A new record. My hat’s doing loops." },
+      { "id": "ladybug-halloween.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day, {count}. I read it in the tea leaves." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! A treat, no trick." },
+      { "id": "ladybug-halloween.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’ve added it to my spellbook. In red." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Spell cast cleanly. No frogs." },
+      { "id": "ladybug-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I checked for typos in the incantation. None." },
+      { "id": "ladybug-halloween.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Scribble one thing down before it vanishes." },
+      { "id": "ladybug-halloween.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Poof, no ritual. Spooky. Open Today once, so no loose task creeps up behind you at night." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. That’s real magic. The work kind." },
+      { "id": "ladybug-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. My cauldron burped with pride." },
+      { "id": "ladybug-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Lifting a curse. Good." },
+      { "id": "ladybug-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. One fewer ghost in the attic." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-halloween.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "The potion for “{goal}” is bubbling at exactly the right heat. Keep stirring." },
+      { "id": "ladybug-halloween.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” right on course. My crystal ball says: keep going." },
+      { "id": "ladybug-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is creeping along like fog. Add one modest step to this week." },
+      { "id": "ladybug-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” barely moved. Brew one step and give it a date." },
+      { "id": "ladybug-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck in a cobweb? Name the strand that holds it." },
+      { "id": "ladybug-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” frozen like a gargoyle. Ask someone for one idea." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-halloween.inboxCleared.any", "mood": "proud", "text": "Inbox empty. Peak was {count}. All banished." },
+      { "id": "ladybug-halloween.inboxCleared.any-second", "mood": "pleased", "text": "Not a ghost left in the inbox. I checked the attic." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-halloween.projectSwapped.any", "mood": "pleased", "text": "“{project}” rises! Give it a first task." },
+      { "id": "ladybug-halloween.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is active? I counted the cobwebs on it. Many. Sweep one with a first step." }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-halloween.taskDropped.any", "mood": "pleased", "text": "“{task}”, dropped. I’ve stamped it with a tiny black spot. Gone." },
+      { "id": "ladybug-halloween.taskDropped.any-second", "mood": "smug", "text": "{days} days “{task}” haunted the list. Laid to rest." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-halloween.welcomeBack.any", "mood": "pleased", "text": "Back from the beyond after {days} days. Pick one task." },
+      { "id": "ladybug-halloween.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Cobwebs everywhere. Sweep one thing at a time." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-halloween.weekRecap.any", "mood": "smug", "text": "Last week, read in the tea leaves. What’s worth repeating?" },
+      { "id": "ladybug-halloween.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Each one a bubble in my cauldron." },
+      { "id": "ladybug-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week, my cauldron tally stayed empty. Stir in one small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-halloween.streaksSafe.any", "mood": "pleased", "text": "Your days off put the daily streaks under a sleeping spell. Paused, not broken. Finish today first." },
+      { "id": "ladybug-halloween.streaksSafe.any-second", "mood": "smug", "text": "Close today’s last task. My cauldron keeps your daily streaks simmering, paused, through your time off." }
+    ]
+  }
+}

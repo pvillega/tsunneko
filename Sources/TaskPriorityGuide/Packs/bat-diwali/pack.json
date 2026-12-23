@@ -1,0 +1,129 @@
+{
+  "id": "bat-diwali",
+  "name": "Yoru · Diwali",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a marigold headband with a gold diya charm who flinches at the firecrackers, hears every excuse, and keeps the lamps and your sleep safe through the night.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-diwali.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Light one small lamp on it: the first step." },
+      { "id": "bat-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Since {when}, “{task}” has sat in the dark. Bring it into the light. Ten minutes." },
+      { "id": "bat-diwali.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Cleaning before Diwali? Start with “{appointment}” from {day} in Missed. Done or Drop." },
+      { "id": "bat-diwali.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” still waits in Missed. Clear it, so the house feels ready." }
+    ],
+    "headsUp": [
+      { "id": "bat-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Fix the marigolds. Off you go." },
+      { "id": "bat-diwali.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "Save your work, then go. “{event}” starts in {minutes} min, and the sweets can come along." },
+      { "id": "bat-diwali.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "Busy streets, {travel} min to “{event}”. Leave now, before the crackers start." },
+      { "id": "bat-diwali.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. Your cue, glowing like a diya. Go." },
+      { "id": "bat-diwali.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "I heard the reminder for “{task}” over the crackers. Impressive, me. Now you." },
+      { "id": "bat-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is silent. Everyone’s visiting. Send a kind reminder." },
+      { "id": "bat-diwali.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No word on “{waiting}”. A short festive greeting and a question will do." },
+      { "id": "bat-diwali.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Wish {person} a happy Diwali. Then ask about “{waiting}”. Both count." }
+    ],
+    "ritualDue": [
+      { "id": "bat-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Lots of lamps to light today. Choose which one first." },
+      { "id": "bat-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Lamps are lit, rangoli’s done. Step away from work." },
+      { "id": "bat-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Between the crackers I heard a dozen half-promises. Check which ones are yours." },
+      { "id": "bat-diwali.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year in the light of a hundred diyas. What shone brightest?" },
+      { "id": "bat-diwali.ritualDue.any", "mood": "worried", "text": "A ritual is waiting. The festival can spare you a few minutes for it." }
+    ],
+    "overLimit": [
+      { "id": "bat-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, and you can carry {limit}. My ears ring from all of them. Pause one." },
+      { "id": "bat-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "Can one bat count {goals} goals with a limit of {limit}? Yes. Too many. Choose the brightest." },
+      { "id": "bat-diwali.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks with guests coming? Pick {limit}. Then help with the sweets." },
+      { "id": "bat-diwali.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "This week has no room for family. Fix that. Move something." },
+      { "id": "bat-diwali.overLimit.any", "mood": "worried", "text": "Your plate’s fuller than a festival thali. What can be put aside?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-diwali.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the Inbox, like gifts piled by the door. Open one." },
+      { "id": "bat-diwali.inboxGrowing.any-second", "mood": "smug", "text": "{count} items waiting. Clean the Inbox like the house. Corner by corner." }
+    ],
+    "projectStarving": [
+      { "id": "bat-diwali.projectStarving.any", "mood": "worried", "text": "Every diya on the street is lit, yet from “{project}” I hear nothing. One small task for it." },
+      { "id": "bat-diwali.projectStarving.any-second", "mood": "annoyed", "text": "Every room’s lit except “{project}”. One small task for it." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-diwali.taskCompleted.any", "mood": "pleased", "text": "Done. One more lamp lit. Lovely glow." },
+      { "id": "bat-diwali.taskCompleted.any-second", "mood": "smug", "text": "Finished. Sweeter than a laddoo. Almost." },
+      { "id": "bat-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s a whole row of diyas. Have a sweet." },
+      { "id": "bat-diwali.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go watch the lamps. I’ll hang by the window with one ear open." }
+    ],
+    "freeGap": [
+      { "id": "bat-diwali.freeGap.any", "mood": "smug", "text": "Doorbell’s silent. My ears say {minutes} minutes before the next visitors. Slip “{task}” in." },
+      { "id": "bat-diwali.freeGap.any-second", "mood": "pleased", "text": "A peaceful pocket of time. Spend it on “{task}”?" },
+      { "id": "bat-diwali.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short window. “{task}”, then back to the rangoli." }
+    ],
+    "idle": [
+      { "id": "bat-diwali.idle.idle", "mood": "worried", "when": ["idle"], "text": "Out with the rangoli for {hours} hours? Good. When you’re back, pick something gentle." },
+      { "id": "bat-diwali.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Nothing for {hours} hours. The festival is tiring. Choose something easy." },
+      { "id": "bat-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” was snoozed three times. Let it go with the old dust, or give it ten minutes." },
+      { "id": "bat-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep tucking “{task}” behind the cushions. Is it still worth doing?" }
+    ],
+    "endOfDay": [
+      { "id": "bat-diwali.endOfDay.any", "mood": "sleepy", "text": "{time}. The lamps glow, and you should stop. I’ll guard them." },
+      { "id": "bat-diwali.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Go and enjoy the evening lights with your people." },
+      { "id": "bat-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Festival days fill up. No Dones today is all right. Rest; choose one task tomorrow." },
+      { "id": "bat-diwali.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. A bright day. Now rest." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in total. As many lamps as a whole street." },
+      { "id": "bat-diwali.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Every Done so far adds up to {count}. That’s a lot of light." },
+      { "id": "bat-diwali.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "A flame that hasn’t gone out in {days} workdays. Keep it small and steady." },
+      { "id": "bat-diwali.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days unbroken. I hear the rhythm. Keep it gentle." },
+      { "id": "bat-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Your best. Brighter than the fireworks." },
+      { "id": "bat-diwali.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Record week: {count}. Fine, I’ll share my sweets." },
+      { "id": "bat-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. Now go light a sparkler and rest." },
+      { "id": "bat-diwali.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Your best day so far, {count}. Share the sweets around. Then stop." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-diwali.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. That deserves its own diya." },
+      { "id": "bat-diwali.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. Glowing, aren’t you? Fine. So am I." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Clean, bright, ready for guests." },
+      { "id": "bat-diwali.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "That’s done. Like a house swept and lit for the evening." },
+      { "id": "bat-diwali.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. Fine. Put whatever’s nagging you on a slip of paper by the lamp." },
+      { "id": "bat-diwali.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Busy day, ritual skipped. Note the worry on paper and enjoy the lights." }
+    ],
+    "goalClosed": [
+      { "id": "bat-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Light a lamp for it. You earned the glow." },
+      { "id": "bat-diwali.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. Share the news with someone and have a sweet." },
+      { "id": "bat-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Clearing space is part of a fresh start. Good." },
+      { "id": "bat-diwali.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let go of “{goal}”. Like old clutter before the festival. Right." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” glows steadily. Keep feeding the flame." },
+      { "id": "bat-diwali.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "Nothing wrong with “{goal}”. I’m almost disappointed." },
+      { "id": "bat-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is flickering. Shield it from the wind: one calm half hour this week." },
+      { "id": "bat-diwali.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” hasn’t had any oil lately. Ten minutes, please." },
+      { "id": "bat-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s blocking the light? Move that first." },
+      { "id": "bat-diwali.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Ask someone at the festival. Someone knows." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-diwali.inboxCleared.any", "mood": "proud", "text": "Inbox clear, all {count} sorted. Spotless, like a festival home." },
+      { "id": "bat-diwali.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is empty. Only the lamps and a happy hush." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-diwali.projectSwapped.any", "mood": "pleased", "text": "You lit the lamp for “{project}”. Decide what you’ll do for it first." },
+      { "id": "bat-diwali.projectSwapped.any-second", "mood": "smug", "text": "You brought “{project}” into the light. Give it a real next action." }
+    ],
+    "taskDropped": [
+      { "id": "bat-diwali.taskDropped.any", "mood": "pleased", "text": "Cleaning out “{task}” before the festival. Exactly right." },
+      { "id": "bat-diwali.taskDropped.any-second", "mood": "smug", "text": "{days} days of dust on “{task}”. Swept out at last." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-diwali.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I hope the lights were lovely. Now’s waiting." },
+      { "id": "bat-diwali.welcomeBack.any-second", "mood": "worried", "text": "{days} days without you and I’ve been grumbling at the lamps. Ease in with something light." }
+    ],
+    "weekRecap": [
+      { "id": "bat-diwali.weekRecap.any", "mood": "smug", "text": "Festival week behind you? Which task followed you home? Handle that first." },
+      { "id": "bat-diwali.weekRecap.any-second", "mood": "pleased", "text": "{done} finished last week, between sweets and visits. Plan this one lightly." },
+      { "id": "bat-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was all lamps and no Dones. Good. Today, one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-diwali.streaksSafe.any", "mood": "pleased", "text": "Finish today’s list, then enjoy the lights. During your days off, the daily streaks wait." },
+      { "id": "bat-diwali.streaksSafe.any-second", "mood": "sleepy", "text": "Wrap up today. Time off won’t break your daily streaks. I’ll watch them glow." }
+    ]
+  }
+}

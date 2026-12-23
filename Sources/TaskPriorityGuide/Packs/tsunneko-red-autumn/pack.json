@@ -1,0 +1,158 @@
+{
+  "id": "tsunneko-red-autumn",
+  "name": "Hinoko · Autumn",
+  "theme": "seasonal",
+  "tone": "Hinoko flares up as fast as ever, but autumn leaves keep landing in her fur mid-rant, so she sputters, picks them out, and hands you something sensible instead.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-red-autumn.overdue.leaf-pile", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}! You BURIED it under a leaf pile! …Rake it out. Ten minutes." },
+      { "id": "tsunneko-red-autumn.overdue.getting-dark", "mood": "worried", "when": ["deadline"], "text": "{when} came and went and “{task}” is still OPEN?! …It gets dark early now. Start it before it does." },
+      { "id": "tsunneko-red-autumn.overdue.crunch", "mood": "annoyed", "when": ["deadline"], "text": "LATE! “{task}”! I can hear it crunching underfoot! …Okay. Smallest piece first." },
+      { "id": "tsunneko-red-autumn.overdue.blew-into-missed", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} blew straight into Missed! …Hmph. Did it happen? Done. If not, Drop." },
+      { "id": "tsunneko-red-autumn.overdue.squirrel-memory", "mood": "smug", "when": ["missed"], "text": "{day}! “{appointment}”! Forgot it like a squirrel forgets acorns?! …Just sort it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-red-autumn.headsUp.coat-on", "mood": "annoyed", "when": ["commitment"], "text": "Leaves are blowing and {event} starts in {minutes} min! …Hit save. Then wrap up warm." },
+      { "id": "tsunneko-red-autumn.headsUp.wrap-it-up", "mood": "worried", "when": ["commitment"], "text": "Only {minutes} min to {event}! Stop fiddling! …Finish the line you’re on. Then go." },
+      { "id": "tsunneko-red-autumn.headsUp.wet-leaves", "mood": "annoyed", "when": ["commitment"], "text": "{event} in {minutes} min and {travel} of slippery leaves between you! LEAVE NOW! …Carefully." },
+      { "id": "tsunneko-red-autumn.headsUp.cue-crunch", "mood": "annoyed", "when": ["cue"], "text": "“{task}”! RIGHT NOW! Before the next leaf falls! …Okay, that’s dramatic. Just start." },
+      { "id": "tsunneko-red-autumn.headsUp.cue-you-chose", "mood": "smug", "when": ["cue"], "text": "Ding! “{task}”! I didn’t set this, YOU did! …So. One step." },
+      { "id": "tsunneko-red-autumn.headsUp.blown-away", "mood": "annoyed", "when": ["followUp"], "text": "Has “{waiting}” blown away in the wind?! ASK! …Short and friendly. Today." },
+      { "id": "tsunneko-red-autumn.headsUp.chase-acorns", "mood": "worried", "when": ["followUp"], "text": "Still no “{waiting}”?! …Hm. A quick check-in message. That’s all." },
+      { "id": "tsunneko-red-autumn.headsUp.person-nudge", "mood": "smug", "when": ["followUp"], "text": "{person} still owes you “{waiting}”! …Don’t growl at them. That’s my job. Just ask." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-red-autumn.ritualDue.before-tea", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Tea’s steaming, so plan the day NOW! …Five minutes. What matters today?" },
+      { "id": "tsunneko-red-autumn.ritualDue.dark-at-five", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! It’s DARK already! …Okay, it’s autumn. Note where you stopped. Lamp off." },
+      { "id": "tsunneko-red-autumn.ritualDue.rake-the-week", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Rake the whole week into one pile! …Inbox first. It’s lighter than leaves." },
+      { "id": "tsunneko-red-autumn.ritualDue.weekly-done-count", "mood": "proud", "when": ["weeklyReview"], "text": "{done} done this week! Good! Now the REVIEW! …Gently. Calendar first." },
+      { "id": "tsunneko-red-autumn.ritualDue.annual-harvest", "mood": "worried", "when": ["annualReview"], "text": "The year’s crop is in! Count it! …The Annual Review. Blanket, tea, goals first." },
+      { "id": "tsunneko-red-autumn.ritualDue.straighten-beret", "mood": "smug", "text": "Beret on straight, voice down, ritual open. …See? I can be calm. Open it." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-red-autumn.overLimit.too-many-acorns", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects stuffed in your cheeks and the limit’s {limit}?! …Spit one out. Someday will hold it." },
+      { "id": "tsunneko-red-autumn.overLimit.goals-leaves", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals! The limit’s {limit}! That’s a whole tree’s worth! …Let a few fall. Park them." },
+      { "id": "tsunneko-red-autumn.overLimit.area-goals", "mood": "worried", "when": ["goals"], "text": "{area} looks like a lawn nobody’s raked: {goals} goals for {limit} spots! …Keep the ones you’d miss. Park the rest." },
+      { "id": "tsunneko-red-autumn.overLimit.plan-too-much", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks?! In these short days?! …Keep {limit}. The rest go to tomorrow." },
+      { "id": "tsunneko-red-autumn.overLimit.hours-short-days", "mood": "worried", "when": ["hours"], "text": "Your week is STUFFED! …Sorry. Days are short now. Move one thing out." },
+      { "id": "tsunneko-red-autumn.overLimit.percent-stuffed", "mood": "annoyed", "when": ["hours"], "text": "{percent}?! Like a stuffed scarecrow! …Pull one task out. You need evenings." },
+      { "id": "tsunneko-red-autumn.overLimit.overflow-basket", "mood": "annoyed", "text": "The basket’s OVERFLOWING! …Okay. Take one thing out and set it aside." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-red-autumn.inboxGrowing.leaves-on-lawn", "mood": "annoyed", "text": "{count} items! Your inbox is like the lawn in October! …Rake one. Decide what it is." },
+      { "id": "tsunneko-red-autumn.inboxGrowing.drifting-in", "mood": "worried", "text": "Stuff keeps DRIFTING into the inbox! …Breathe. One item. Clarify it." },
+      { "id": "tsunneko-red-autumn.inboxGrowing.mulch", "mood": "annoyed", "text": "The oldest inbox item is {days} days old! It’s turning into MULCH! …Clarify that one first." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-red-autumn.projectStarving.bare-branch", "mood": "annoyed", "text": "{project} is a BARE BRANCH! …Give it one task today. Just one." },
+      { "id": "tsunneko-red-autumn.projectStarving.forgot-project", "mood": "worried", "text": "You keep walking past {project}! ARGH! …Swap to it. Ten minutes." },
+      { "id": "tsunneko-red-autumn.projectStarving.days-unseen", "mood": "annoyed", "text": "{days} days without touching {project}?! …Okay. One small task. Today." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-red-autumn.taskCompleted.crunch-done", "mood": "proud", "text": "DONE! Crunch! …That’s the sound of satisfaction. Well done." },
+      { "id": "tsunneko-red-autumn.taskCompleted.leaf-in-fur", "mood": "pleased", "text": "Finished?! GOOD! …Hold on, there’s a leaf in my fur. Good job." },
+      { "id": "tsunneko-red-autumn.taskCompleted.raked", "mood": "smug", "text": "Crunch, swish, GONE! …Ahem. Neat raking. Nicely done." },
+      { "id": "tsunneko-red-autumn.taskCompleted.milestone-pile", "mood": "proud", "when": ["milestone"], "text": "{done} today! That’s a PILE! …Ahem. A tidy pile. Good." },
+      { "id": "tsunneko-red-autumn.taskCompleted.milestone-squirrel", "mood": "smug", "when": ["milestone"], "text": "{done} done?! You’re busier than a squirrel! …I mean that kindly." },
+      { "id": "tsunneko-red-autumn.taskCompleted.clear-blanket", "mood": "sleepy", "when": ["clear"], "text": "Now is EMPTY! …Blanket. Tea. Go." },
+      { "id": "tsunneko-red-autumn.taskCompleted.clear-nothing-left", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now?! What am I supposed to shout at?! …Fine. The wind. Go rest." },
+      { "id": "tsunneko-red-autumn.taskCompleted.first-crisp", "mood": "pleased", "when": ["firstOfDay"], "text": "First of the day! About TIME! …Sorry. Crisp start. Good." },
+      { "id": "tsunneko-red-autumn.taskCompleted.minutes-quick", "mood": "proud", "text": "{minutes} minutes! DONE! …Quicker than a leaf falls. Impressive." },
+      { "id": "tsunneko-red-autumn.taskCompleted.weekday-old", "mood": "annoyed", "text": "A {weekday} leaf, finally swept up! …Took a while. Still counts. Good." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-red-autumn.freeGap.gap-dont-stare", "mood": "annoyed", "text": "{minutes} free minutes and you’re watching leaves fall?! …“{task}” fits. Go." },
+      { "id": "tsunneko-red-autumn.freeGap.gap-cosy", "mood": "pleased", "text": "Kettle on, “{task}” open, {minutes} minutes on the clock! …That’s a cosy little plan. Go." },
+      { "id": "tsunneko-red-autumn.freeGap.gap-long-cosy", "mood": "smug", "when": ["long"], "text": "A LONG gap! Perfect for “{task}”! …Sweater on, phone away." },
+      { "id": "tsunneko-red-autumn.freeGap.gap-short", "mood": "annoyed", "when": ["short"], "text": "Snatch it! {minutes} minutes! Grab one acorn of “{task}” and run! …Just one." }
+    ],
+    "idle": [
+      { "id": "tsunneko-red-autumn.idle.idle-walk", "mood": "worried", "when": ["idle"], "text": "{hours} hours and not one tick?! …Unless you’re out kicking leaves somewhere real. Then carry on, I’ll wait." },
+      { "id": "tsunneko-red-autumn.idle.idle-cosy", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours! Did the blanket win?! …It happens. One small thing when you’re back." },
+      { "id": "tsunneko-red-autumn.idle.idle-pick", "mood": "annoyed", "when": ["idle"], "text": "Psst. “{task}”. Still there, {hours} hours of leaf-fall later. …Free? Give it five minutes." },
+      { "id": "tsunneko-red-autumn.idle.snoozed-hibernate", "mood": "annoyed", "when": ["snoozed"], "text": "Squirrels bury things to FIND them later. You bury “{task}”! …Dig it up. What’s step one?" },
+      { "id": "tsunneko-red-autumn.idle.snoozed-shrink", "mood": "worried", "when": ["snoozed"], "text": "Another snooze on “{task}”?! Like a leaf that won’t fall! …Shake it: smaller, or Drop." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-red-autumn.endOfDay.eod-dark", "mood": "sleepy", "text": "{time}! It’s dark and work’s OVER! …Go light a candle or something." },
+      { "id": "tsunneko-red-autumn.endOfDay.eod-done", "mood": "pleased", "text": "{done} done by {time}! Now SHOO! …Soup. Blanket. That order." },
+      { "id": "tsunneko-red-autumn.endOfDay.eod-stop", "mood": "annoyed", "text": "It’s {time}! STOP! …Sorry. The rest won’t blow away overnight." },
+      { "id": "tsunneko-red-autumn.endOfDay.eod-nothing-roots", "mood": "worried", "when": ["nothingDone"], "text": "No ticks?! …Hold on. Autumn’s for roots, not flowers. Work you can’t tick still counts. Rest." },
+      { "id": "tsunneko-red-autumn.endOfDay.eod-nothing-fine", "mood": "sleepy", "when": ["nothingDone"], "text": "Not one tick? Who CARES! …Sorry, I mean that kindly. Hot drink, then bed. Tomorrow’s fine." },
+      { "id": "tsunneko-red-autumn.endOfDay.eod-harvest", "mood": "proud", "when": ["goodDay"], "text": "Look at the size of that pile: {done}! …I won’t jump in it. Much. Close up and get cosy." },
+      { "id": "tsunneko-red-autumn.endOfDay.eod-good", "mood": "pleased", "when": ["goodDay"], "text": "{done}! Look at that HEAP! …Hm. Fine, I’ll stop jumping in it. You go put your feet up." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-red-autumn.statsMilestone.total-leaves", "mood": "proud", "when": ["total"], "text": "{count} tasks, ALL TIME?! …More than the leaves on our street. Probably. Proud of you." },
+      { "id": "tsunneko-red-autumn.statsMilestone.total-beret", "mood": "proud", "when": ["total"], "text": "{count} DONE! EVER! …I’m taking off my beret for this one." },
+      { "id": "tsunneko-red-autumn.statsMilestone.streak-dare", "mood": "proud", "when": ["streak"], "text": "{days} straight workdays! Not one leaf out of place! …Even a tiny task tomorrow keeps it going." },
+      { "id": "tsunneko-red-autumn.statsMilestone.streak-breaks", "mood": "pleased", "when": ["streak"], "text": "{days} days on the trot! …Breaks too, yes? Then I’m happy." },
+      { "id": "tsunneko-red-autumn.statsMilestone.week-harvest", "mood": "proud", "when": ["weekRecord"], "text": "Biggest harvest of any week: {count}! …Fine. I’m happy. Don’t tell the squirrels." },
+      { "id": "tsunneko-red-autumn.statsMilestone.week-same", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week?! The squirrels are JEALOUS! …So am I. A bit. Well done." },
+      { "id": "tsunneko-red-autumn.statsMilestone.day-record-rest", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day?! That’s the whole tree raked! …Put the rake down. That’s plenty." },
+      { "id": "tsunneko-red-autumn.statsMilestone.day-record-tea", "mood": "worried", "when": ["dayRecord"], "text": "{count} TODAY! Best ever! …Tea. Blanket. Not another task." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-red-autumn.achievementUnlocked.ach-leaf", "mood": "proud", "text": "WHO just earned “{achievement}”?! You did?! …Fine. Take the maple leaf off my beret. It’s yours." },
+      { "id": "tsunneko-red-autumn.achievementUnlocked.ach-obviously", "mood": "smug", "text": "I raked a whole pile just to jump in it for “{achievement}”! …Ahem. Congratulations." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-red-autumn.ritualFinished.daily-crisp", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned! GOOD! …Nice and crisp. Like the air." },
+      { "id": "tsunneko-red-autumn.ritualFinished.daily-skip-one", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "Planning blew away in the wind?! ARGH! …Write just today’s must-do on a leaf. Figuratively." },
+      { "id": "tsunneko-red-autumn.ritualFinished.shutdown-warm", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down! Now GO! …Go get warm." },
+      { "id": "tsunneko-red-autumn.ritualFinished.shutdown-skip-note", "mood": "annoyed", "when": ["shutdown", "skipped"], "text": "You left your desk like a pile of unraked leaves! …Okay. One line on where you stopped." },
+      { "id": "tsunneko-red-autumn.ritualFinished.weekly-raked", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "The whole week, raked into ONE tidy pile! …Hmph. I’d like to jump in it. Good work." },
+      { "id": "tsunneko-red-autumn.ritualFinished.weekly-skip-busy", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "No review this week?! …Fine. Peek at Monday so it doesn’t ambush you." },
+      { "id": "tsunneko-red-autumn.ritualFinished.annual-whole", "mood": "proud", "when": ["annualReview", "finished"], "text": "A whole YEAR, reviewed! …Ahem. That was a proper harvest." },
+      { "id": "tsunneko-red-autumn.ritualFinished.annual-skip-goal", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No looking back at the year?! …Fine. Tuck one goal in your coat pocket. Enough." },
+      { "id": "tsunneko-red-autumn.ritualFinished.finished-leaf", "mood": "pleased", "when": ["finished"], "text": "Ritual finished! …Huh. Not one leaf flew while I yelled. Good." },
+      { "id": "tsunneko-red-autumn.ritualFinished.skipped-minimum", "mood": "annoyed", "when": ["skipped"], "text": "Skipped?! ARGH! …Okay. Quick glance at your deadlines. That’ll keep the wind out." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-red-autumn.goalClosed.achieved-red", "mood": "proud", "when": ["achieved"], "text": "“{goal}” ACHIEVED! …My face is red like a maple leaf. Coincidence." },
+      { "id": "tsunneko-red-autumn.goalClosed.achieved-yes", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”! The whole harvest! …Ahem. I’m stacking pumpkins in your honour." },
+      { "id": "tsunneko-red-autumn.goalClosed.dropped-let-fall", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”?! …Oh. Good. Trees let leaves go too." },
+      { "id": "tsunneko-red-autumn.goalClosed.dropped-smart", "mood": "smug", "when": ["dropped"], "text": "“{goal}”, off the branch?! …Huh. Lighter tree, better shape. Good choice." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-red-autumn.goalCheckedIn.ontrack-steady", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where it should be! …Hmph. Like a leaf on a calm day. Keep it there." },
+      { "id": "tsunneko-red-autumn.goalCheckedIn.ontrack-nothing", "mood": "smug", "when": ["onTrack"], "text": "I had a whole leaf pile of complaints ready, and “{goal}” is on track! …Hmph. Fine. Lovely." },
+      { "id": "tsunneko-red-autumn.goalCheckedIn.slow-step", "mood": "worried", "when": ["slow"], "text": "“{goal}” is SLOW! Is it hibernating early?! …Poke it awake. One small task this week." },
+      { "id": "tsunneko-red-autumn.goalCheckedIn.slow-crawl", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling like a snail on wet leaves! …Fifteen minutes this week." },
+      { "id": "tsunneko-red-autumn.goalCheckedIn.stuck-help", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” STUCK?! …Okay. Who can help with the stuck bit?" },
+      { "id": "tsunneko-red-autumn.goalCheckedIn.stuck-smaller", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is wedged like a conker in a drain! …Okay. What’s a step small enough to shift it?" }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-red-autumn.inboxCleared.cleared-raked", "mood": "proud", "text": "Not one leaf on the lawn! All {count} raked up! …Hmph. Great work." },
+      { "id": "tsunneko-red-autumn.inboxCleared.cleared-empty", "mood": "pleased", "text": "The inbox is EMPTY! …I’m jumping in a leaf pile to celebrate." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-red-autumn.projectSwapped.swap-finally", "mood": "pleased", "text": "Rake cleared, path open, “{project}” goes first! …Hmph. Start with one task." },
+      { "id": "tsunneko-red-autumn.projectSwapped.swap-turn", "mood": "smug", "text": "Look who got picked: “{project}”! …I’m pleased. Quietly. Go." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-red-autumn.taskDropped.dropped-fell", "mood": "smug", "text": "“{task}” dropped like a conker after {days} days! THUNK! …That’s the sound of good sense." },
+      { "id": "tsunneko-red-autumn.taskDropped.dropped-good", "mood": "pleased", "text": "{days} days “{task}” hung on that branch?! …And now it’s down. Fine by me. Good call." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-red-autumn.welcomeBack.back-where", "mood": "annoyed", "text": "{days} days?! I had to rake by MYSELF! …Okay, okay. Welcome back. Open Now." },
+      { "id": "tsunneko-red-autumn.welcomeBack.back-there", "mood": "pleased", "text": "You’re back! FINALLY! …I saved you a conker. Start with one easy thing." },
+      { "id": "tsunneko-red-autumn.welcomeBack.back-long", "mood": "worried", "when": ["long"], "text": "{days} days! The leaves all turned! …Welcome back. Inbox first." },
+      { "id": "tsunneko-red-autumn.welcomeBack.back-backlog", "mood": "annoyed", "when": ["backlog"], "text": "Late things piled up like leaves! …Okay. Oldest first." },
+      { "id": "tsunneko-red-autumn.welcomeBack.back-pick", "mood": "pleased", "text": "About TIME! …Sorry. Welcome back. “{task}” is up first. Shake the leaves off and start." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-red-autumn.weekRecap.recap-done", "mood": "smug", "text": "{done} done last week! …Ahem. Not bad at all. Leave this week some breathing space." },
+      { "id": "tsunneko-red-autumn.weekRecap.recap-what", "mood": "annoyed", "text": "Last week: {done}! What made you want to throw your beret? …Hmph. Schedule less of it." },
+      { "id": "tsunneko-red-autumn.weekRecap.recap-quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week?! …Eh. Autumn’s slow for everyone. Rake one tiny pile today." },
+      { "id": "tsunneko-red-autumn.weekRecap.recap-quiet-fresh", "mood": "pleased", "when": ["quiet"], "text": "Last week’s empty?! …Never mind. Plant one bulb today and let the rest wait." },
+      { "id": "tsunneko-red-autumn.weekRecap.recap-better", "mood": "proud", "when": ["better"], "text": "From {before} to {done}?! You’re CLIMBING! …Like a squirrel up a tree. Hmph. Nice." },
+      { "id": "tsunneko-red-autumn.weekRecap.recap-record", "mood": "proud", "when": ["record"], "text": "{done}! RECORD WEEK! …I need to sit down." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-red-autumn.streaksSafe.streak-paused", "mood": "annoyed", "text": "DON’T panic about your daily streaks! Days off freeze them! …Today isn’t one, though. Ticks first." },
+      { "id": "tsunneko-red-autumn.streaksSafe.streak-time-off", "mood": "smug", "text": "Time off pauses your daily streak! …Not the Weekly Review. And not today. Today first." }
+    ]
+  }
+}

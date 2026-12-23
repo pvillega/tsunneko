@@ -1,0 +1,129 @@
+{
+  "id": "bat-newyear",
+  "name": "Yoru · New Year",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a gold and violet striped party hat who winces at every firework and every resolution-shaped excuse, then guards your first sleep of the year.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-newyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "New calendar, old problem: “{task}” was due {when}. Do the first line of it." },
+      { "id": "bat-newyear.overdue.deadline-second", "mood": "smug", "when": ["deadline"], "text": "“{task}” slipped past {when}. Resolution idea: finish it before it gets a birthday." },
+      { "id": "bat-newyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Last year’s leftovers: “{appointment}” on {day} sits in Missed. Done or Drop it." },
+      { "id": "bat-newyear.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Missed still remembers “{appointment}” from {day}. Settle it. Fresh starts need empty corners." }
+    ],
+    "headsUp": [
+      { "id": "bat-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Countdown: “{event}” in {minutes} min. Ten, nine... just go." },
+      { "id": "bat-newyear.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min before “{event}”. Save the file. Brush off the confetti." },
+      { "id": "bat-newyear.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” is {travel} min away by road. Leave now, not at the last stroke." },
+      { "id": "bat-newyear.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. Your first cue of the new page. I heard it loud and clear." },
+      { "id": "bat-newyear.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "That’s “{task}” calling. You scheduled it, I just have better ears." },
+      { "id": "bat-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still no word on “{waiting}”? Everyone’s slow in January. Send a gentle reminder." },
+      { "id": "bat-newyear.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” faded out over the break. A short hello will bring it back." },
+      { "id": "bat-newyear.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Ask {person} about “{waiting}”. New year, same polite ping." }
+    ],
+    "ritualDue": [
+      { "id": "bat-newyear.ritualDue.dailyplanning", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. Fireworks kept me up. Keep it short: one thing first." },
+      { "id": "bat-newyear.ritualDue.shutdown", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown. I’m the one who stays up past midnight. You’re not. Hand me the night." },
+      { "id": "bat-newyear.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Less glamorous than resolutions, more useful. Open it." },
+      { "id": "bat-newyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review, the one night of the year it’s fitting. What should this year sound like?" },
+      { "id": "bat-newyear.ritualDue.any", "mood": "annoyed", "text": "The ritual is ringing in. Louder than the party poppers. Please answer it." }
+    ],
+    "overLimit": [
+      { "id": "bat-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, and the limit is {limit}. New year, fewer projects. Pause one." },
+      { "id": "bat-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals already? Classic January. Keep {limit} and let the rest wait." },
+      { "id": "bat-newyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned today. Very ambitious. Very January. Make it {limit}." },
+      { "id": "bat-newyear.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Your week’s booked like New Year’s Eve. Free up an evening." },
+      { "id": "bat-newyear.overLimit.any", "mood": "worried", "text": "All that noise is too much, even for a fresh start. Which thing can move?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-newyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} captured over the holidays. Lovely. Now decide on one." },
+      { "id": "bat-newyear.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox rang in the year with {count} items. Clear the oldest first." }
+    ],
+    "projectStarving": [
+      { "id": "bat-newyear.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t make it into the new year with you. Bring it along with one task." },
+      { "id": "bat-newyear.projectStarving.any-second", "mood": "annoyed", "text": "Silence from “{project}” since the countdown. Ten minutes, please." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-newyear.taskCompleted.any", "mood": "pleased", "text": "Done. Better than a firework. Quieter, too." },
+      { "id": "bat-newyear.taskCompleted.any-second", "mood": "smug", "text": "Ticked off. See, resolutions are easy when they’re small." },
+      { "id": "bat-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s a proper start to the year." },
+      { "id": "bat-newyear.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Party’s over. Nap time." }
+    ],
+    "freeGap": [
+      { "id": "bat-newyear.freeGap.any", "mood": "smug", "text": "{minutes} quiet minutes, rare as a calm New Year’s Eve. “{task}” fits." },
+      { "id": "bat-newyear.freeGap.any-second", "mood": "pleased", "text": "Clear slot ahead. Start the year’s habit with “{task}”." },
+      { "id": "bat-newyear.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long stretch, uninterrupted. Big start on “{task}”?" }
+    ],
+    "idle": [
+      { "id": "bat-newyear.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a peep. Still recovering? Water, then one small task." },
+      { "id": "bat-newyear.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "No sound for {hours} hours. Fine. Midnight was late. Ease back with something tiny." },
+      { "id": "bat-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed into the new year three times. Decide: shrink it or Drop." },
+      { "id": "bat-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep pushing “{task}” to next time. Next time is now. Or let it go." }
+    ],
+    "endOfDay": [
+      { "id": "bat-newyear.endOfDay.any", "mood": "sleepy", "text": "{time}. No countdown tonight. Just bed." },
+      { "id": "bat-newyear.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. The year’s young. No need to cram it all in today." },
+      { "id": "bat-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done yet. January’s slow for everyone. Sleep. One thing tomorrow." },
+      { "id": "bat-newyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Strong opening. Now rest." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done ever. Bigger than any resolution list." },
+      { "id": "bat-newyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time total: {count}. Each click still echoes in my cave. It’s getting crowded." },
+      { "id": "bat-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the trot. A habit that survives January is a real one." },
+      { "id": "bat-newyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days without a break. I hear the routine settling in." },
+      { "id": "bat-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. Record-breaking. Pop one party popper. Just one." },
+      { "id": "bat-newyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Your week topped out at {count}, an all-time high. Don’t set it as a resolution." },
+      { "id": "bat-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done today. Personal best. Pace yourself, the year is long." },
+      { "id": "bat-newyear.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "A {count}-task day. New best. Fireworks optional. Please no fireworks." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-newyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A trophy before February. Not bad." },
+      { "id": "bat-newyear.achievementUnlocked.any-second", "mood": "smug", "text": "Unlocked “{achievement}”. I raised my hat. The striped one." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Clean page. Off you go." },
+      { "id": "bat-newyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "That’s done, properly. A good habit to carry into the year." },
+      { "id": "bat-newyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped, already? Write the one thing that matters, at least." },
+      { "id": "bat-newyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this round. Jot down what’s nagging you, then sleep." }
+    ],
+    "goalClosed": [
+      { "id": "bat-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Now that’s a resolution that kept." },
+      { "id": "bat-newyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” reached. I’ll allow one cheer. Then pick the next small aim." },
+      { "id": "bat-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Fewer echoes to drag into the new year. My ears approve." },
+      { "id": "bat-newyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Not every resolution deserves a year. Good call." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-newyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on pace. Keep the same rhythm." },
+      { "id": "bat-newyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Better than most January plans." },
+      { "id": "bat-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” started slowly. That’s normal. One short session this week." },
+      { "id": "bat-newyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” barely made a sound. Schedule ten minutes for it." },
+      { "id": "bat-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t moved since the countdown. What’s the very next step?" },
+      { "id": "bat-newyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck. Too big a resolution? Cut it in half." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-newyear.inboxCleared.any", "mood": "proud", "text": "Inbox zero, from {count}. Now that’s a fresh start." },
+      { "id": "bat-newyear.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is empty. Silent as January 1st at 9am." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-newyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” joins the new year’s active list. Plan its first action." },
+      { "id": "bat-newyear.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}” for now. Good. Others can wait their turn." }
+    ],
+    "taskDropped": [
+      { "id": "bat-newyear.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less thing to drag into the year." },
+      { "id": "bat-newyear.taskDropped.any-second", "mood": "smug", "text": "Let go of “{task}” after {days} days. That’s a resolution I support." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-newyear.welcomeBack.any", "mood": "pleased", "text": "{days} days off the radar. Happy new year. Begin with whatever’s top of Now." },
+      { "id": "bat-newyear.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Don’t try to do the whole year today. One task." }
+    ],
+    "weekRecap": [
+      { "id": "bat-newyear.weekRecap.any", "mood": "smug", "text": "Last week’s in the past. Which loose end follows you into this one?" },
+      { "id": "bat-newyear.weekRecap.any-second", "mood": "pleased", "text": "{done} Dones last week. Pick the week’s priority now, before the noise starts." },
+      { "id": "bat-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was a quiet one. New weeks forgive. Pick one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-newyear.streaksSafe.any", "mood": "smug", "text": "Daily streaks don’t count days off. Wrap up today’s list and they’ll wait for you." },
+      { "id": "bat-newyear.streaksSafe.any-second", "mood": "sleepy", "text": "Close out today. Your daily streaks hold still through the time off." }
+    ]
+  }
+}

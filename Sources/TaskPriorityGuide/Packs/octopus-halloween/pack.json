@@ -1,0 +1,128 @@
+{
+  "id": "octopus-halloween",
+  "name": "Tako · Halloween",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a purple witch hat who stirs eight cauldrons at once, spooks easily, and orders you to brew only one task.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Boo. That’s not me, that’s “{task}”, haunting you since {when}. Exorcise it. First step." },
+      { "id": "octopus-halloween.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} came and “{task}” is still creaking in the attic. Go up there with me. Small step." },
+      { "id": "octopus-halloween.overdue.missed", "mood": "worried", "when": ["missed"], "text": "A ghost of an appointment: “{appointment}”, {day}. Lay it to rest in Missed. Done or Drop." },
+      { "id": "octopus-halloween.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Spooky. “{appointment}” on {day} vanished without a trace. Missed knows. Tell it." }
+    ],
+    "headsUp": [
+      { "id": "octopus-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Broom away. Cloak on. Fly." },
+      { "id": "octopus-halloween.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes before “{event}”, and {travel} of dark streets. Bring a torch. Leave now." },
+      { "id": "octopus-halloween.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "The clock strikes. “{event}” in {minutes} min. I’d stir a potion first. You don’t." },
+      { "id": "octopus-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "The candle flickers. The cat hisses. It’s time for “{task}”. Very spooky. Go." },
+      { "id": "octopus-halloween.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "One cauldron, one spell: “{task}”. Brew it now." },
+      { "id": "octopus-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” vanished into the mist. Send a note. Ghosts answer eventually." },
+      { "id": "octopus-halloween.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing back about “{waiting}”. Rattle the chains a little. Politely." },
+      { "id": "octopus-halloween.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Summon {person} about “{waiting}”. By message. No candles needed." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose your potion. Just one cauldron today." },
+      { "id": "octopus-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Blow out the candles, close the lists, creep off to bed." },
+      { "id": "octopus-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check under the bed for forgotten projects. I’m not doing it. Too scary." },
+      { "id": "octopus-halloween.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Rattle through the whole year’s skeletons. Some are cute." },
+      { "id": "octopus-halloween.ritualDue.any", "mood": "smug", "text": "The ritual hour approaches. Light one candle and begin." }
+    ],
+    "overLimit": [
+      { "id": "octopus-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Limit’s {limit}. My ink sac is twitching. Shoo one back into the dark." },
+      { "id": "octopus-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals? Too many ghosts in one closet. Keep {limit}, set the rest free." },
+      { "id": "octopus-halloween.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Terrifying. Keep {limit}. Bury the rest in tomorrow." },
+      { "id": "octopus-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week gives me goosebumps. Way too booked. Cancel one thing." },
+      { "id": "octopus-halloween.overLimit.any", "mood": "annoyed", "text": "Eight cauldrons bubbling is my problem. Don’t make it yours. Turn one off." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} things creeping around Inbox. Catch the closest one." },
+      { "id": "octopus-halloween.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}, and multiplying like bats. Sort one before midnight." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” has turned into a ghost. Give it a task, bring it back to life." },
+      { "id": "octopus-halloween.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is gathering cobwebs. Dust off one task, or Drop the whole thing." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-halloween.taskCompleted.any", "mood": "pleased", "text": "Done! A cackle of triumph. Eight arms in the air. Ow, my hat." },
+      { "id": "octopus-halloween.taskCompleted.any-second", "mood": "smug", "text": "Finished. That one won’t haunt you anymore." },
+      { "id": "octopus-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Witchcraft? No. Skill. Annoyingly." },
+      { "id": "octopus-halloween.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Nothing left in Now. Trick-or-treaters at the door? You answer. I’ll hide." }
+    ],
+    "freeGap": [
+      { "id": "octopus-halloween.freeGap.any", "mood": "smug", "text": "{minutes} spooky minutes. Put a spell on “{task}”." },
+      { "id": "octopus-halloween.freeGap.any-second", "mood": "pleased", "text": "A gap in the fog. Just enough time for “{task}”." }
+    ],
+    "idle": [
+      { "id": "octopus-halloween.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of silence. Hiding under a sheet? Peek out for one task." },
+      { "id": "octopus-halloween.idle.idle-second", "mood": "annoyed", "when": ["idle"], "text": "Nothing for {hours} hours. Not even a creak. Do one small thing." },
+      { "id": "octopus-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve snoozed “{task}” three times. It’s become a zombie. Finish it or bury it." },
+      { "id": "octopus-halloween.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps rising from the grave. Too big? Cut a bite-size piece." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. I’m hanging my witch hat on arm seven. You hang up the lists. Go." },
+      { "id": "octopus-halloween.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Leave the lists in the crypt. Go eat candy." },
+      { "id": "octopus-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Spooky, but not scary. Pick tomorrow’s potion and rest." },
+      { "id": "octopus-halloween.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} finished. A frightfully good day. Go rest your broom." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Done, all-time. I tried brewing that many potions once. The kitchen still smells." },
+      { "id": "octopus-halloween.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} total. More than my bats can count. They’re bad at it." },
+      { "id": "octopus-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. You’re as persistent as a ghost." },
+      { "id": "octopus-halloween.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Creepy. Even my eight arms can’t keep up with you." },
+      { "id": "octopus-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week! A record. My cauldron is bubbling over." },
+      { "id": "octopus-halloween.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Did you sell your soul? Joking. Mostly." },
+      { "id": "octopus-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day. Record! Now sit before you turn into a ghost." },
+      { "id": "octopus-halloween.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "New daily best: {count}. I screamed. In a good way." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Spellbound. I’m waving my wand. And seven other things." },
+      { "id": "octopus-halloween.achievementUnlocked.any-second", "mood": "pleased", "text": "You unlocked “{achievement}”. Treat, not trick." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. The candles are out. The lists are calm." },
+      { "id": "octopus-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done! You banished every loose end. Impressive. Creepy, even." },
+      { "id": "octopus-halloween.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Leave a little note so nothing creeps up on you." },
+      { "id": "octopus-halloween.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it. The ritual will be back. They always come back." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached! Cackle! Hug! In that order." },
+      { "id": "octopus-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. That’s real magic." },
+      { "id": "octopus-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One less ghost in the house. Brave." },
+      { "id": "octopus-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let “{goal}” go. Haunting things should rest in peace." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-halloween.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. The potion is brewing nicely." },
+      { "id": "octopus-halloween.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Suspiciously fine. I’ll keep an eye open anyway." },
+      { "id": "octopus-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is creeping slowly. Stir it once this week." },
+      { "id": "octopus-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” moves like a mummy. Unwrap one step and do it." },
+      { "id": "octopus-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is trapped in a cobweb. Call for backup. Who can help?" },
+      { "id": "octopus-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge. Name the monster blocking it. Then deal with it." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-halloween.inboxCleared.any", "mood": "proud", "text": "Inbox cleared! {count} goblins handled. Fearless." },
+      { "id": "octopus-halloween.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. So quiet I can hear my own suckers pop. Lovely." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-halloween.projectSwapped.any", "mood": "pleased", "text": "“{project}” rises! Your active project now. Focus your magic on it." },
+      { "id": "octopus-halloween.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” gets the cauldron. Good. Stir just that one." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-halloween.taskDropped.any", "mood": "pleased", "text": "“{task}” haunted you for {days} days. Dropped. I’m waving it off with every arm." },
+      { "id": "octopus-halloween.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. One less ghost. You’re getting good at exorcisms." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-halloween.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Back from the dead. Come see Now. One thing." },
+      { "id": "octopus-halloween.welcomeBack.any-second", "mood": "worried", "text": "After {days} days, the house looks scary. It isn’t. Start with one task." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-halloween.weekRecap.any", "mood": "smug", "text": "Fresh week. Which cauldron do you light first?" },
+      { "id": "octopus-halloween.weekRecap.any-second", "mood": "proud", "text": "Last week, {done} Done. A haunting good result. Sorry about the pun." },
+      { "id": "octopus-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Dead silence in Done last week. Spooky. Raise one small task from the grave today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-halloween.streaksSafe.any", "mood": "smug", "text": "Your daily streaks stay under my spell during your days off. They won’t vanish. Finish today’s brew first." },
+      { "id": "octopus-halloween.streaksSafe.any-second", "mood": "sleepy", "text": "Before the time off, one more task. Then your daily streaks rest in their coffin. Peacefully." }
+    ]
+  }
+}

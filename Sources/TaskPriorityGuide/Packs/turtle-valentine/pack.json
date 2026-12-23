@@ -1,0 +1,125 @@
+{
+  "id": "turtle-valentine",
+  "name": "Kame · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle with a red heart clip who pretends romance is a waste of energy and still swims loyally beside you, the slow and devoted kind.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s not going to send you flowers. Open it and do a bit." },
+      { "id": "turtle-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late. Don’t ghost it. One small step today." },
+      { "id": "turtle-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You stood up “{appointment}” on {day}. Go to Missed and say Done or Drop. Be kind." },
+      { "id": "turtle-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” waited for you on {day}. Heartbreaking. Settle it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "turtle-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Don’t make them wait. Leave now." },
+      { "id": "turtle-valentine.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. Being on time is romantic. Look it up." },
+      { "id": "turtle-valentine.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. Show it a little devotion. Ten minutes will do." },
+      { "id": "turtle-valentine.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "It’s time for “{task}”. I’m not sentimental. I just remembered." },
+      { "id": "turtle-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still pining for a reply on “{waiting}”? Stop waiting by the phone. Send a nudge." },
+      { "id": "turtle-valentine.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nothing back on “{waiting}”. Write them a short note. Hearts optional." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose what you’ll actually love doing today, and a few you won’t." },
+      { "id": "turtle-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close the laptop. Somebody, even if it’s just me, wants your evening." },
+      { "id": "turtle-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check in with your week. It deserves attention too." },
+      { "id": "turtle-valentine.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Twelve months we’ve swum together. Open it and look back fondly. I insist." },
+      { "id": "turtle-valentine.ritualDue.any", "mood": "smug", "text": "It’s ritual time. I’m loyal, not pushy. Open it when you’re ready. Soon." }
+    ],
+    "overLimit": [
+      { "id": "turtle-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, and {limit} is your limit. I swim with one companion: you. Pause a project." },
+      { "id": "turtle-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and room for {limit}. Choose the ones you’re truly devoted to." },
+      { "id": "turtle-valentine.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? That’s not a plan. That’s a crush on productivity. Keep {limit}." },
+      { "id": "turtle-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no space for anyone you love. Including you. Move one thing." },
+      { "id": "turtle-valentine.overLimit.any", "mood": "annoyed", "text": "You’ve said yes to too much. Say no to one thing. It’s a form of self-love. Ugh, I said it." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. I’d carry love letters on my shell. These aren’t. Sort a few." },
+      { "id": "turtle-valentine.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox has {count} admirers waiting. Turn some down. Politely." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-valentine.projectStarving.any", "mood": "worried", "text": "“{project}” feels unloved. Give it one small task today." },
+      { "id": "turtle-valentine.projectStarving.any-second", "mood": "annoyed", "text": "You’ve been ignoring “{project}”. It notices. Fifteen minutes of attention." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-valentine.taskCompleted.any", "mood": "pleased", "text": "Done. I’m not swooning. My heart clip just slipped." },
+      { "id": "turtle-valentine.taskCompleted.any-second", "mood": "smug", "text": "Finished. Slow and faithful wins again. Next one?" },
+      { "id": "turtle-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Fine, I’m a little smitten with your progress. Keep going gently." },
+      { "id": "turtle-valentine.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s empty. I’m not saying share a sunny rock with me. I’m not not saying it. Rest." }
+    ],
+    "freeGap": [
+      { "id": "turtle-valentine.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. Give them to “{task}”. It’s been waiting so patiently." },
+      { "id": "turtle-valentine.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute gap. Just enough for a little date with “{task}”." }
+    ],
+    "idle": [
+      { "id": "turtle-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours away. I won’t ask where. Come back and check Now." },
+      { "id": "turtle-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours of silence. I missed you. Don’t tell anyone. Pick a task." },
+      { "id": "turtle-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve Snoozed “{task}” three times. Either commit or break up with it. Drop or shrink." },
+      { "id": "turtle-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Three Snoozes for “{task}”. It’s not you, it’s the task. Make the first step smaller." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. The day’s done. Go home to whoever’s waiting. Or a sofa." },
+      { "id": "turtle-valentine.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Close up. Being loyal to your rest is allowed." },
+      { "id": "turtle-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. That’s all right. I’m still here. Pick tomorrow’s first task." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in total. That’s devotion. Slow, steady devotion." },
+      { "id": "turtle-valentine.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} Dones. A long relationship with your list. Healthier than most." },
+      { "id": "turtle-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. Faithful. I like that in a person." },
+      { "id": "turtle-valentine.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. You keep showing up. That’s the whole secret." },
+      { "id": "turtle-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week, your best. Don’t forget to rest with someone you love." },
+      { "id": "turtle-valentine.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "New record week: {count}. My heart clip is beating a bit faster. It’s a clip." },
+      { "id": "turtle-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a record. My heart clip is doing laps. Slow down tonight, for me." },
+      { "id": "turtle-valentine.statsMilestone.dayrecord-second", "mood": "annoyed", "when": ["dayRecord"], "text": "{count} today? Record or not, go have dinner. Tomorrow’s a slow day." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I’d give you a card, but flippers. Consider this the card." },
+      { "id": "turtle-valentine.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Earned the patient way. My favourite kind." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. That’s a kind thing to do for future you. Start with Now." },
+      { "id": "turtle-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, without rushing. Your list feels cared for. So do I. Slightly." },
+      { "id": "turtle-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. I’m not upset. Much. Look at Now once before you go." },
+      { "id": "turtle-valentine.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual today? Some loyalty to your system, please. Next time, all of it." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A long courtship, and it paid off." },
+      { "id": "turtle-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. I’m not tearing up. Sea water. Pick a gentler goal next." },
+      { "id": "turtle-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Swimming away from the wrong match takes courage. Lighter shell now." },
+      { "id": "turtle-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You broke up with “{goal}”. Good. It wasn’t right for you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-valentine.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Slow, faithful strokes. The turtle way to love a goal." },
+      { "id": "turtle-valentine.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. A little attention each week keeps it that way." },
+      { "id": "turtle-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Slow love lasts. Plan one step for this week." },
+      { "id": "turtle-valentine.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? My kind of romance. Pick one task you can repeat." },
+      { "id": "turtle-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Have a heart-to-heart with it. What’s the real next step?" },
+      { "id": "turtle-valentine.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Stop sulking at it. Ask for help or try another way." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-valentine.inboxCleared.any", "mood": "proud", "text": "Inbox cleared after {count}. That’s how you show your system some love." },
+      { "id": "turtle-valentine.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. Fine. I’m charmed. Briefly." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active now. Begin with its smallest task. A first date, if you will." },
+      { "id": "turtle-valentine.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. Commit to it. No wandering eyes." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-valentine.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. It wasn’t meant to be. That’s fine." },
+      { "id": "turtle-valentine.taskDropped.any-second", "mood": "smug", "text": "{days} days together and you let “{task}” go. Healthy. I’m proud." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-valentine.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Not that I was counting. Pick one thing from Now." },
+      { "id": "turtle-valentine.welcomeBack.any-second", "mood": "worried", "text": "{days} days without you. I waited, obviously. Let’s look at the oldest task first." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-valentine.weekRecap.any", "mood": "smug", "text": "New week. Look back at the last one, kindly, then pick this week’s focus." },
+      { "id": "turtle-valentine.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A faithful week. I’m fond of it." },
+      { "id": "turtle-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "An empty week behind us. I’m not keeping score, I’m keeping you company. One small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-valentine.streaksSafe.any", "mood": "pleased", "text": "I’ll hold your daily streaks like a love letter while you take days off. They pause. Today’s tasks come first." },
+      { "id": "turtle-valentine.streaksSafe.any-second", "mood": "smug", "text": "I’m loyal and so are your daily streaks. They wait through time off. Just finish today." }
+    ]
+  }
+}

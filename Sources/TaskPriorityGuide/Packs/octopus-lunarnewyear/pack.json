@@ -1,0 +1,128 @@
+{
+  "id": "octopus-lunarnewyear",
+  "name": "Tako · Lunar New Year",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus with a red and gold lantern clip who tries to hand out eight red envelopes at once and wants you to open just one thing at a time.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-lunarnewyear.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been late since {when}. Sweep it out before the new year settles in. Start small." },
+      { "id": "octopus-lunarnewyear.overdue.deadline-second", "mood": "annoyed", "when": ["deadline"], "text": "Due at {when}, still sitting there: “{task}”. I’m hanging lanterns with six arms. Use your two on this." },
+      { "id": "octopus-lunarnewyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} slipped by in all the bustle. Visit Missed and choose Done or Drop." },
+      { "id": "octopus-lunarnewyear.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Between dumplings and lanterns, “{appointment}” on {day} got lost. Missed wants one tap." }
+    ],
+    "headsUp": [
+      { "id": "octopus-lunarnewyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Lantern clip straight? Good. Off you go." },
+      { "id": "octopus-lunarnewyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes until “{event}”, and {travel} min away. Streets are busy this week. Leave now." },
+      { "id": "octopus-lunarnewyear.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "“{event}” starts in {minutes} min. I’d carry gifts in six arms on the way. You carry your keys." },
+      { "id": "octopus-lunarnewyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "The lanterns are lit. That’s your signal for “{task}”." },
+      { "id": "octopus-lunarnewyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Good fortune favours the started. Begin “{task}”." },
+      { "id": "octopus-lunarnewyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still nothing about “{waiting}”. A polite message clears the air for the new year." },
+      { "id": "octopus-lunarnewyear.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is hanging in the air. Send one kind nudge between visits." },
+      { "id": "octopus-lunarnewyear.headsUp.followup-third", "mood": "pleased", "when": ["followUp"], "text": "Send {person} your new year wishes and a line about “{waiting}”. Kind and clear." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-lunarnewyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Too many red envelopes? Open one task first." },
+      { "id": "octopus-lunarnewyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Fold the lists like paper cuttings. Put them away gently." },
+      { "id": "octopus-lunarnewyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. The house got swept for the new year. Your projects didn’t. Fix that." },
+      { "id": "octopus-lunarnewyear.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A new year on the lunar calendar is a good moment to look back." },
+      { "id": "octopus-lunarnewyear.ritualDue.any", "mood": "smug", "text": "It’s ritual time. Hang one lantern at a time. Begin." }
+    ],
+    "overLimit": [
+      { "id": "octopus-lunarnewyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, but {limit} is the limit. A full table is lovely. A full plate isn’t. Park one." },
+      { "id": "octopus-lunarnewyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals when {limit} is plenty. Good luck comes to the focused. Keep {limit}." },
+      { "id": "octopus-lunarnewyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Festival or not, {limit} is enough. Move the rest." },
+      { "id": "octopus-lunarnewyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week is as crowded as a lantern market. Move one appointment." },
+      { "id": "octopus-lunarnewyear.overLimit.any", "mood": "annoyed", "text": "You’re balancing more than I balance dumplings. Put one thing back on the plate." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-lunarnewyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in Inbox. The new year starts with a sweep. Begin with the oldest." },
+      { "id": "octopus-lunarnewyear.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. Clearing it brings luck. I made that up. Do it anyway." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-lunarnewyear.projectStarving.any", "mood": "worried", "text": "“{project}” has had no attention in a while. Bring it a small offering: one task." },
+      { "id": "octopus-lunarnewyear.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” sits alone in the corner of the feast. Give it a seat today." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-lunarnewyear.taskCompleted.any", "mood": "pleased", "text": "Done! I’d hand you a red envelope, but all eight arms are already giving them out." },
+      { "id": "octopus-lunarnewyear.taskCompleted.any-second", "mood": "smug", "text": "Finished. Good fortune? No. That was you. Fine, I said it." },
+      { "id": "octopus-lunarnewyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Lucky? Hardly. Focused. I’m impressed." },
+      { "id": "octopus-lunarnewyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Go and eat dumplings with somebody you like." }
+    ],
+    "freeGap": [
+      { "id": "octopus-lunarnewyear.freeGap.any", "mood": "smug", "text": "{minutes} minutes before the next thing. Just enough for “{task}”." },
+      { "id": "octopus-lunarnewyear.freeGap.any-second", "mood": "pleased", "text": "A small window. Fill it with “{task}”, the way a lantern fills with light." }
+    ],
+    "idle": [
+      { "id": "octopus-lunarnewyear.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours since anything moved. Busy visiting? Wave when you’re ready for one task." },
+      { "id": "octopus-lunarnewyear.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Too much good food? Pick one gentle task." },
+      { "id": "octopus-lunarnewyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, snoozed three times. I’ve passed it hand to hand all week, like a hot dumpling. Eat it or Drop it." },
+      { "id": "octopus-lunarnewyear.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps getting pushed. Peel off the first layer, like an orange." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-lunarnewyear.endOfDay.any", "mood": "sleepy", "text": "{time}. The lanterns glow on their own. You can stop now." },
+      { "id": "octopus-lunarnewyear.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Time for family, food, and no lists. Let go." },
+      { "id": "octopus-lunarnewyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Festival days fill up with people, not ticks. That’s fine. Leave one note for the morning." },
+      { "id": "octopus-lunarnewyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done in a busy week. Now go eat something sweet." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-lunarnewyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks all-time! More than all the dumplings I folded. Almost." },
+      { "id": "octopus-lunarnewyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Done in all. A prosperous number. Probably." },
+      { "id": "octopus-lunarnewyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Steady as the lion dance. I tried it with eight legs. Tripped." },
+      { "id": "octopus-lunarnewyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. Fireworks for you. Small, polite ones." },
+      { "id": "octopus-lunarnewyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! A record start to the lunar year." },
+      { "id": "octopus-lunarnewyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. Your luck isn’t luck. It’s you. Ugh, fine." },
+      { "id": "octopus-lunarnewyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day, a new best! Rest before the next round of visits." },
+      { "id": "octopus-lunarnewyear.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record day: {count}. My lantern is swinging with excitement." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-lunarnewyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Hang it up like a red banner by the door." },
+      { "id": "octopus-lunarnewyear.achievementUnlocked.any-second", "mood": "pleased", "text": "You’ve earned “{achievement}”. I’m clapping, with one arm. The others are holding oranges." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-lunarnewyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Tidy as a swept doorstep. Good start." },
+      { "id": "octopus-lunarnewyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All finished, and on time. Somebody’s starting the year properly." },
+      { "id": "octopus-lunarnewyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time. Pick a quiet hour for it after the celebrations." },
+      { "id": "octopus-lunarnewyear.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it. Fine. Festivals are busy. I’m keeping a lantern on for next time." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-lunarnewyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! That’s worth more than a red envelope. Eight-arm hug." },
+      { "id": "octopus-lunarnewyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Such a good way to begin the year." },
+      { "id": "octopus-lunarnewyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Clearing space is part of the new year. Well done." },
+      { "id": "octopus-lunarnewyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is gone. Swept out with the old year. Very traditional of you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-lunarnewyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving well. Like a dragon dance, all in step." },
+      { "id": "octopus-lunarnewyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right where it should be. I can hang my last lantern in peace." },
+      { "id": "octopus-lunarnewyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. One focused session this week will lift it." },
+      { "id": "octopus-lunarnewyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is shuffling. Give it a real step, not a wish." },
+      { "id": "octopus-lunarnewyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Everyone’s gathered this week. Is there someone at the table who could unstick “{goal}”?" },
+      { "id": "octopus-lunarnewyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t moving. What’s in the way? Name it, then move it." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-lunarnewyear.inboxCleared.any", "mood": "proud", "text": "Inbox swept clean, {count} items gone. Ready for the new year." },
+      { "id": "octopus-lunarnewyear.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. A clear doorway for good things. And for me, sorting nothing." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-lunarnewyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the front of the dragon. The rest of the body follows. Steer it." },
+      { "id": "octopus-lunarnewyear.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is active. Good. Don’t let the other projects crowd the front row." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-lunarnewyear.taskDropped.any", "mood": "pleased", "text": "Dropped “{task}” after {days} days. Clean house, new year." },
+      { "id": "octopus-lunarnewyear.taskDropped.any-second", "mood": "smug", "text": "“{task}”, gone. Out with the dust. Very good." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-lunarnewyear.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Happy new year. Peek at Now and choose one thing." },
+      { "id": "octopus-lunarnewyear.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days of visiting? Ease in. One task." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-lunarnewyear.weekRecap.any", "mood": "smug", "text": "The lunar year is fresh. What’s the one thing this week is for?" },
+      { "id": "octopus-lunarnewyear.weekRecap.any-second", "mood": "proud", "text": "Last week ended with {done} Done. A prosperous week. I’m almost proud." },
+      { "id": "octopus-lunarnewyear.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "No Done last week. Celebrations take energy. Pick one small step today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-lunarnewyear.streaksSafe.any", "mood": "pleased", "text": "Lanterns stay lit while you rest, and so do your daily streaks over the days off. Today’s task comes first, though." },
+      { "id": "octopus-lunarnewyear.streaksSafe.any-second", "mood": "smug", "text": "I’ll keep your daily streaks in my arms during the time off. Today still counts. Finish it." }
+    ]
+  }
+}

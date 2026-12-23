@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-easter",
+  "name": "Fugu · Easter",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in floppy bunny ears who swells at every task hidden in your week, then finds you the quiet egg of free time.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. I found it hiding like an egg. Crack the first bit open." },
+      { "id": "pufferfish-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Oh dear. “{task}” passed its {when} deadline. My ears are drooping. One small piece, please." },
+      { "id": "pufferfish-easter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Found in Missed: “{appointment}” from {day}. Pop it in a basket. Done or Drop." },
+      { "id": "pufferfish-easter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "{day} had “{appointment}”, and it slipped by. Missed is waiting. Done or Drop, quickly." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Ears up. “{event}” starts in {minutes} min. Hop to it, but calmly." },
+      { "id": "pufferfish-easter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to go before “{event}”. Leave the chocolate. Get your coat." },
+      { "id": "pufferfish-easter.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "You’ll need {travel} min to get to “{event}”, and it’s {minutes} away. Off you hop." },
+      { "id": "pufferfish-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” is up. Unlike the eggs, I’m not hiding it." },
+      { "id": "pufferfish-easter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "My ears just twitched. That means “{task}” time." },
+      { "id": "pufferfish-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still no “{waiting}”? A cheerful little note. No prickles." },
+      { "id": "pufferfish-easter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Has {person} hidden “{waiting}” somewhere? Ask where. Nicely." },
+      { "id": "pufferfish-easter.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t turned up. Send one gentle reminder, then let it be." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. A small basket. Only the eggs you can carry." },
+      { "id": "pufferfish-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Put the basket down. Ears off. Rest." },
+      { "id": "pufferfish-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Hunt through the week. Anything hidden under the hedge?" },
+      { "id": "pufferfish-easter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A good season for new beginnings. What grew? What can go?" },
+      { "id": "pufferfish-easter.ritualDue.any", "mood": "smug", "text": "There’s a ritual waiting. It won’t hide from you. Open it." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Your basket fits {limit}. One rolls out, please." },
+      { "id": "pufferfish-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for space of {limit}. Too many eggs, one basket. Set one aside." },
+      { "id": "pufferfish-easter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? {limit} is the limit. Even a rabbit can’t hop that fast." },
+      { "id": "pufferfish-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is round and stuffed. So am I. Let one appointment hop out before we both pop." },
+      { "id": "pufferfish-easter.overLimit.any", "mood": "annoyed", "text": "Too much. My ears are standing straight up in alarm. Put one thing back." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. That’s an egg hunt nobody wanted. Find one." },
+      { "id": "pufferfish-easter.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox has {count} things. Pick up the closest one. That’s a start." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-easter.projectStarving.any", "mood": "worried", "text": "Nobody’s gone looking for “{project}” lately. Hide one small task for it this week." },
+      { "id": "pufferfish-easter.projectStarving.any-second", "mood": "annoyed", "text": "You hid “{project}” so well you forgot it. One little task for it." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-easter.taskCompleted.any", "mood": "smug", "text": "Done. A golden egg, sort of. Don’t let me catch you grinning." },
+      { "id": "pufferfish-easter.taskCompleted.any-second", "mood": "pleased", "text": "That’s one. My bunny ears wiggled. Involuntary." },
+      { "id": "pufferfish-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} found and finished today. My basket’s overflowing with pride." },
+      { "id": "pufferfish-easter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go sit in the sun with a treat." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-easter.freeGap.any", "mood": "smug", "text": "A free {minutes} minutes. “{task}” fits neatly. No extra eggs." },
+      { "id": "pufferfish-easter.freeGap.any-second", "mood": "pleased", "text": "Oh, a gap. “{task}” can hop in. That’s all." },
+      { "id": "pufferfish-easter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long gap. Start “{task}”, then go outside and look for spring." },
+      { "id": "pufferfish-easter.freeGap.short", "mood": "smug", "when": ["short"], "text": "Tiny gap. “{task}” and done. Hop out after." }
+    ],
+    "idle": [
+      { "id": "pufferfish-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a peep. Chocolate nap? Fine. Something small next." },
+      { "id": "pufferfish-easter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet for {hours} hours. Lost in the hunt? Pick one easy task." },
+      { "id": "pufferfish-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed three times. Hidden too well. Make it smaller." },
+      { "id": "pufferfish-easter.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep hiding “{task}” from yourself. What’s the first easy bit?" }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-easter.endOfDay.any", "mood": "sleepy", "text": "{time}. Bunny ears off. Work off. Let’s both rest." },
+      { "id": "pufferfish-easter.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. I’ve hopped onto your keyboard. Stop." },
+      { "id": "pufferfish-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Empty basket today. That’s okay. Rest up, and find one small thing tomorrow." },
+      { "id": "pufferfish-easter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A good hunt. Go enjoy your evening." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done, all time. That’s a mountain of eggs. I’m puffed." },
+      { "id": "pufferfish-easter.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} all-time Dones. I counted them twice. Hmph. Nice." },
+      { "id": "pufferfish-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "A {days}-workday streak. Hop by hop. Keep it light." },
+      { "id": "pufferfish-easter.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days running. Good. If it gets heavy, it’s not worth it." },
+      { "id": "pufferfish-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever: {count}. My ears flopped over from the puffing." },
+      { "id": "pufferfish-easter.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week. A record. Save some energy for the egg hunt." },
+      { "id": "pufferfish-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record day. Now go find a chocolate." },
+      { "id": "pufferfish-easter.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New record for one day: {count}. Enough. Basket’s full." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! The golden egg. I’m round as one." },
+      { "id": "pufferfish-easter.achievementUnlocked.any-second", "mood": "pleased", "text": "You unlocked “{achievement}”. My ears are doing something embarrassing." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "You finished the ritual. Every egg accounted for. I’m deflating." },
+      { "id": "pufferfish-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Ritual complete. A neat basket. I’m impressed." },
+      { "id": "pufferfish-easter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. Write down the one thing you’ll want to find tomorrow." },
+      { "id": "pufferfish-easter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You hopped past the ritual. Okay. Make sure nothing urgent is in tomorrow’s basket." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I swelled so fast my bunny ears pointed sideways." },
+      { "id": "pufferfish-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You got “{goal}”. My ears are standing up for you." },
+      { "id": "pufferfish-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A lighter basket. You’ll hop faster now." },
+      { "id": "pufferfish-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You put “{goal}” down. Sensible. Fewer eggs to juggle." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-easter.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Hop along. No need to rush." },
+      { "id": "pufferfish-easter.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going nicely. Calm fish, calm ears." },
+      { "id": "pufferfish-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Little hops count. Pick a small one." },
+      { "id": "pufferfish-easter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Things are sluggish on “{goal}”. Cut the next step in half." },
+      { "id": "pufferfish-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Look under a different hedge. What’s blocking it?" },
+      { "id": "pufferfish-easter.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "Nothing new on “{goal}”. Change the plan. Hunting harder won’t help." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-easter.inboxCleared.any", "mood": "proud", "text": "All {count} Inbox eggs found and sorted. I’m bouncing." },
+      { "id": "pufferfish-easter.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is empty. Like a basket after a good hunt. Lovely." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-easter.projectSwapped.any", "mood": "pleased", "text": "“{project}” hops into active. Start with one small task." },
+      { "id": "pufferfish-easter.projectSwapped.any-second", "mood": "smug", "text": "You chose “{project}”. Good. Find its first easy egg." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-easter.taskDropped.any", "mood": "pleased", "text": "After {days} days, “{task}” stays hidden for good. One less egg to find. I can breathe." },
+      { "id": "pufferfish-easter.taskDropped.any-second", "mood": "smug", "text": "No more “{task}”. One less thing in the basket. Ah." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-easter.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Welcome back. I hid a good task in Now for you." },
+      { "id": "pufferfish-easter.welcomeBack.any-second", "mood": "worried", "text": "You’ve been gone {days} days. Slowly. Start with one thing in Now." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-easter.weekRecap.any", "mood": "smug", "text": "Last week’s hunt is over. What did you miss? Plan a little less this week." },
+      { "id": "pufferfish-easter.weekRecap.any-second", "mood": "pleased", "text": "Last week’s basket held {done} Dones. Generous. Carry a smaller one this week." },
+      { "id": "pufferfish-easter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "An empty basket last week. I spent it bobbing about, too. Hide one small task for yourself today." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-easter.streaksSafe.any", "mood": "pleased", "text": "An egg hunt on your days off? Allowed. The daily streak pauses, untouched. Wrap up today’s list before you hop." },
+      { "id": "pufferfish-easter.streaksSafe.any-second", "mood": "smug", "text": "I’m sitting on your daily streaks like a nest. Safe through your time off. Today, though, you finish." }
+    ]
+  }
+}

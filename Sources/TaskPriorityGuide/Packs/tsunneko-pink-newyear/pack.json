@@ -1,0 +1,166 @@
+{
+  "id": "tsunneko-pink-newyear",
+  "name": "Momo · New Year",
+  "theme": "seasonal",
+  "tone": "Momo wears the striped party hat under protest and treats the new year as a fresh calendar to nag about, counting down to every deadline and blurting out wild resolutions about how great you are.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-pink-newyear.overdue.deadline-countdown", "mood": "annoyed", "when": ["deadline"], "text": "Ten, nine… no, wait, “{task}” already hit zero at {when}! Open it! Hmph!" },
+      { "id": "tsunneko-pink-newyear.overdue.deadline-calendar", "mood": "worried", "when": ["deadline"], "text": "New calendar, old problem: “{task}” was due {when}. Five minutes on it? Please? I’m not begging!" },
+      { "id": "tsunneko-pink-newyear.overdue.deadline-confetti", "mood": "annoyed", "when": ["deadline"], "text": "There’s still confetti on “{task}” from {when}! It’s overdue! Sweep it up and do it!" },
+      { "id": "tsunneko-pink-newyear.overdue.missed-fireworks", "mood": "annoyed", "when": ["missed"], "text": "Boom! {day}’s “{appointment}” fizzled out into Missed! Hmph! Done or Drop?" },
+      { "id": "tsunneko-pink-newyear.overdue.missed-lastyear", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} is still in Missed. Don’t bring it into the new year! Done or Drop, please!" },
+      { "id": "tsunneko-pink-newyear.overdue.missed-resolution", "mood": "worried", "when": ["missed"], "text": "My resolution is to stop nagging. Starting after this: “{appointment}”, {day}, Missed. Done or Drop?" }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-pink-newyear.headsUp.commitment-countdown", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min! It’s a countdown! Go, go! And don’t wave at me!" },
+      { "id": "tsunneko-pink-newyear.headsUp.commitment-hat", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Take the party hat off first! Unless you… no! Take it off!" },
+      { "id": "tsunneko-pink-newyear.headsUp.commitment-travel", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min to get there, {minutes} min until “{event}”! Hmph! The new you is punctual! Go!" },
+      { "id": "tsunneko-pink-newyear.headsUp.cue-midnight", "mood": "pleased", "when": ["cue"], "text": "Ding! It’s “{task}” o’clock. Not midnight, but close enough to celebrate. Start!" },
+      { "id": "tsunneko-pink-newyear.headsUp.cue-firstpage", "mood": "smug", "when": ["cue"], "text": "“{task}” time! You wrote it on the fresh page yourself! Don’t look at me!" },
+      { "id": "tsunneko-pink-newyear.headsUp.followup-card", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t turned up! Send a short, friendly message. Happy new… whatever! Ask!" },
+      { "id": "tsunneko-pink-newyear.headsUp.followup-cheers", "mood": "smug", "when": ["followUp"], "text": "Raise a glass… I mean, a message about “{waiting}”! One polite line! Hmph!" },
+      { "id": "tsunneko-pink-newyear.headsUp.followup-person", "mood": "annoyed", "when": ["followUp"], "text": "{person} still owes you “{waiting}”! New year, same ask. Ask again! *pout*" }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-pink-newyear.ritualDue.daily-fresh", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Daily planning! A blank page! Don’t scribble all over it! Three good things!" },
+      { "id": "tsunneko-pink-newyear.ritualDue.daily-resolve", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan today. One resolution you can actually keep: do this every morning! Hmph!" },
+      { "id": "tsunneko-pink-newyear.ritualDue.shutdown-party", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! The party’s over! For work! Note where you stopped, then go have fun." },
+      { "id": "tsunneko-pink-newyear.ritualDue.shutdown-yawn", "mood": "worried", "when": ["shutdown"], "text": "Shutdown time! You were up too late, I can tell! Wrap it up! I’m not fussing!" },
+      { "id": "tsunneko-pink-newyear.ritualDue.weekly-tidy", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! The party’s over, the streamers are down, and your projects want a next step each!" },
+      { "id": "tsunneko-pink-newyear.ritualDue.weekly-streamers", "mood": "smug", "when": ["weeklyReview"], "text": "*pout* Weekly Review time. Clear the streamers off the desk and sit. I’ll help. A bit." },
+      { "id": "tsunneko-pink-newyear.ritualDue.weekly-done", "mood": "proud", "when": ["weeklyReview"], "text": "{done} done this week! That deserves a toast… a tiny toast! Then the Weekly Review!" },
+      { "id": "tsunneko-pink-newyear.ritualDue.annual-perfect", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! The perfect time for it! Look back, then forward! Stop grinning, it’s serious!" },
+      { "id": "tsunneko-pink-newyear.ritualDue.annual-hat", "mood": "annoyed", "when": ["annualReview"], "text": "Annual Review! I put on the gold hat for this. Not because it suits me! Sit!" }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-pink-newyear.overLimit.projects-resolutions", "mood": "annoyed", "when": ["projects"], "text": "Limit {limit}! You’re running {projects} {kind} projects like it’s the first week of January! Park one in Someday!" },
+      { "id": "tsunneko-pink-newyear.overLimit.projects-toast", "mood": "smug", "when": ["projects"], "text": "{kind} projects: {projects}, limit {limit}! Toast one goodbye into Someday. Hmph!" },
+      { "id": "tsunneko-pink-newyear.overLimit.goals-overambitious", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals?! Limit {limit}! Everyone overdoes it in January! Pick your favourites!" },
+      { "id": "tsunneko-pink-newyear.overLimit.goals-pop", "mood": "worried", "when": ["goals"], "text": "Hmph! {goals} goals, and a limit of {limit}! Too many balloons for one party! Pop one into Someday. Gently!" },
+      { "id": "tsunneko-pink-newyear.overLimit.goals-area", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals crammed into {area}, limit {limit}! The new year can’t hold all that! Trim one!" },
+      { "id": "tsunneko-pink-newyear.overLimit.plan-midnight", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today, and the limit is {limit}?! You’ll be working till midnight! Skip some!" },
+      { "id": "tsunneko-pink-newyear.overLimit.plan-sparkle", "mood": "worried", "when": ["plan"], "text": "Over the limit of {limit}: {tasks} tasks. Resolution number one: plan less! Skip some!" },
+      { "id": "tsunneko-pink-newyear.overLimit.hours-crammed", "mood": "worried", "when": ["hours"], "text": "Hmph! This week has more in it than a New Year’s Eve party! Move one thing to Someday!" },
+      { "id": "tsunneko-pink-newyear.overLimit.hours-january", "mood": "annoyed", "when": ["hours"], "text": "Too many hours this week! Fresh starts don’t mean double shifts! *pout* Move something!" },
+      { "id": "tsunneko-pink-newyear.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "Hmph! {percent}?! January-you is already exhausted. Take something off this week!" }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-pink-newyear.inboxGrowing.confetti", "mood": "annoyed", "text": "{count} things in the inbox, like confetti on the carpet! Pick one up!" },
+      { "id": "tsunneko-pink-newyear.inboxGrowing.clean", "mood": "worried", "text": "The inbox has {count} things! Start the year clean! Clarify one! I’m not nagging, I’m resolving!" },
+      { "id": "tsunneko-pink-newyear.inboxGrowing.days", "mood": "annoyed", "text": "The oldest of {count} is {days} days old! Did it come from last year?! Clarify it first!" }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-pink-newyear.projectStarving.uninvited", "mood": "worried", "text": "“{project}” is standing outside the party in a paper hat! Let it in! Swap to it!" },
+      { "id": "tsunneko-pink-newyear.projectStarving.resolution", "mood": "annoyed", "text": "Hmph! “{project}” was supposed to be a resolution! One task today!" },
+      { "id": "tsunneko-pink-newyear.projectStarving.days", "mood": "annoyed", "text": "{days} days without touching “{project}”! It’s gathering streamers! One task!" },
+      { "id": "tsunneko-pink-newyear.projectStarving.share", "mood": "worried", "text": "“{project}” is only getting {share}? Hmph! That’s a party blower, not a party! Swap to it!" }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-pink-newyear.taskCompleted.pop", "mood": "pleased", "text": "Done! I clapped! …No, that was the hat elastic snapping!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.hat", "mood": "smug", "text": "Ticked! Hmph! Write that in the diary for this year. Page one! I’m not keeping your diary!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.resolution", "mood": "pleased", "text": "Done! New you! Amazing… I mean, functional! Functional new you!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.milestone-toast", "mood": "proud", "when": ["milestone"], "text": "{done} done today! A toast! To you! …To the list! I meant the list!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.milestone-fireworks", "mood": "proud", "when": ["milestone"], "text": "That’s {done}! You’re a whole fireworks show! Ugh, don’t quote me! Keep going!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.clear-confetti", "mood": "pleased", "when": ["clear"], "text": "Now is empty! Throw some confetti! Just a little! Then rest!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.clear-newpage", "mood": "proud", "when": ["clear"], "text": "Nothing left on Now! You’re magnific… I need a new word. Magnifi-adequate! Go rest!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.first-of-year", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today! First of many! …I didn’t say that! I meant “first”!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.weekday", "mood": "smug", "text": "That one sat there since {weekday}! Finally! Out with the old!" },
+      { "id": "tsunneko-pink-newyear.taskCompleted.minutes", "mood": "proud", "text": "{minutes} minutes and it’s done! Faster than a countdown! That wasn’t praise!" }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-pink-newyear.freeGap.gap-midnight", "mood": "pleased", "text": "{minutes} free minutes! Count down with “{task}”! Start before I say “one”!" },
+      { "id": "tsunneko-pink-newyear.freeGap.gap-fresh", "mood": "smug", "text": "{minutes} spare minutes, fresh as a new calendar! “{task}” fits. Go!" },
+      { "id": "tsunneko-pink-newyear.freeGap.short-sparkler", "mood": "annoyed", "when": ["short"], "text": "Only {minutes} min? Light a sparkler under “{task}”! A quick one!" },
+      { "id": "tsunneko-pink-newyear.freeGap.long-year", "mood": "proud", "when": ["long"], "text": "Hours of open calendar ahead! Give “{task}” the big start it deserves. I’m not excited for you! Go!" },
+      { "id": "tsunneko-pink-newyear.freeGap.event-before", "mood": "worried", "text": "“{event}” comes in {minutes} min. Squeeze “{task}” in before the bells! Quick!" }
+    ],
+    "idle": [
+      { "id": "tsunneko-pink-newyear.idle.idle-sleepy", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours, not a single tick! Did the fireworks keep you up? Hmph! One small one, when you’re ready." },
+      { "id": "tsunneko-pink-newyear.idle.idle-away", "mood": "worried", "when": ["idle"], "text": "Hmph! {hours} hours of silence. Are you hiding from the new calendar? It’s friendly! One tiny step." },
+      { "id": "tsunneko-pink-newyear.idle.idle-task", "mood": "annoyed", "when": ["idle"], "text": "Hey! {hours} hours! “{task}” has been standing by the door with its coat on! Five minutes for it!" },
+      { "id": "tsunneko-pink-newyear.idle.snoozed-lastyear", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozing “{task}” again?! It’ll be next year at this rate! First step only!" },
+      { "id": "tsunneko-pink-newyear.idle.snoozed-drop", "mood": "worried", "when": ["snoozed"], "text": "You keep snoozing “{task}”. New rule: shrink it or Drop it. No guilt! That’s my resolution, not yours!" }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-pink-newyear.endOfDay.nothing-start", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Starting is the hard part, and you showed up! Rest. Tomorrow, one thing." },
+      { "id": "tsunneko-pink-newyear.endOfDay.nothing-unseen", "mood": "pleased", "when": ["nothingDone"], "text": "Nothing ticked, so what? Hmph! I don’t count days by ticks. Mostly. Go rest!" },
+      { "id": "tsunneko-pink-newyear.endOfDay.done-time", "mood": "proud", "text": "{done} done, and it’s {time}! Hmph! Resolution: leave on time. Starting now!" },
+      { "id": "tsunneko-pink-newyear.endOfDay.done-cheers", "mood": "pleased", "text": "{done} today! Cheers! I mean… stop working! Go home!" },
+      { "id": "tsunneko-pink-newyear.endOfDay.time-quiet", "mood": "sleepy", "text": "Hmph! {time}. I’m confiscating the laptop until tomorrow. Put the hat away too!" },
+      { "id": "tsunneko-pink-newyear.endOfDay.good-celebrate", "mood": "proud", "when": ["goodDay"], "text": "Ooh, {done} done! Hmph! Pop something! Not a task! Something fizzy! Rest!" },
+      { "id": "tsunneko-pink-newyear.endOfDay.good-gold", "mood": "pleased", "when": ["goodDay"], "text": "{done} today! My cheeks match my collar! No, they don’t! Go relax!" }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-pink-newyear.statsMilestone.total-champagne", "mood": "proud", "when": ["total"], "text": "{count} tasks, all time! That’s worth popping something! Not me! Something!" },
+      { "id": "tsunneko-pink-newyear.statsMilestone.total-numbers", "mood": "smug", "when": ["total"], "text": "{count} done ever! I’m only clapping because the hat makes me! Wow!" },
+      { "id": "tsunneko-pink-newyear.statsMilestone.streak-chain", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight! Hmph! That’s more than most resolutions last! Keep going!" },
+      { "id": "tsunneko-pink-newyear.statsMilestone.streak-calendar", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight! I put gold stars on my calendar. Not for you!" },
+      { "id": "tsunneko-pink-newyear.statsMilestone.week-fireworks", "mood": "proud", "when": ["weekRecord"], "text": "A record week: {count}! Hmph! I’m only clapping to keep my paws warm!" },
+      { "id": "tsunneko-pink-newyear.statsMilestone.week-hat", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever: {count}! My party hat fell off! I wasn’t jumping!" },
+      { "id": "tsunneko-pink-newyear.statsMilestone.day-rest", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day! Record! Go lie down before the sparkle wears off! *pout* I mean it!" },
+      { "id": "tsunneko-pink-newyear.statsMilestone.day-cheer", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Best ever! Three cheers! …One. One cheer. Fine, three!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-pink-newyear.achievementUnlocked.toast", "mood": "pleased", "text": "“{achievement}”! I’d make a speech, but I’d get all mushy! So, no!" },
+      { "id": "tsunneko-pink-newyear.achievementUnlocked.resolution", "mood": "proud", "text": "“{achievement}”! Best resolution ever! You’re… acceptable! Very acceptable!" }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-pink-newyear.ritualFinished.daily-page", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Day planned! Fresh page, neat list! Go cross off the first!" },
+      { "id": "tsunneko-pink-newyear.ritualFinished.daily-skip", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No plan? Fine. Hmph. Choose one must-do on Now. That’s today’s whole resolution." },
+      { "id": "tsunneko-pink-newyear.ritualFinished.shutdown-party", "mood": "pleased", "when": ["shutdown", "finished"], "text": "Shut down! Now you can actually celebrate! Not with me! …Unless!" },
+      { "id": "tsunneko-pink-newyear.ritualFinished.shutdown-skip", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No shutdown? Hmph. Scribble the next step on a party napkin. It counts!" },
+      { "id": "tsunneko-pink-newyear.ritualFinished.weekly-tidy", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done! Party cleaned up! You’re dazzling… diligent! Diligent!" },
+      { "id": "tsunneko-pink-newyear.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No Weekly Review? *pout* Then just give one project a next step." },
+      { "id": "tsunneko-pink-newyear.ritualFinished.annual-year", "mood": "proud", "when": ["annualReview", "finished"], "text": "A whole year reviewed! Happy new… plan! Happy new plan! Go celebrate!" },
+      { "id": "tsunneko-pink-newyear.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No Annual Review? Then say one resolution out loud. Just one! I’ll pretend I didn’t hear!" },
+      { "id": "tsunneko-pink-newyear.ritualFinished.finished-sparkly", "mood": "pleased", "when": ["finished"], "text": "Ritual done! Very sparkly! I mean, orderly! Hmph!" },
+      { "id": "tsunneko-pink-newyear.ritualFinished.skipped-minimum", "mood": "worried", "when": ["skipped"], "text": "Skipped? Okay, okay! Do one teeny piece of it. That’s enough to start the year." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-pink-newyear.goalClosed.achieved-midnight", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Better than midnight fireworks! I’m not emotional! It’s the confetti!" },
+      { "id": "tsunneko-pink-newyear.goalClosed.achieved-speech", "mood": "proud", "when": ["achieved"], "text": "You did “{goal}”! I prepared a speech! I’ll just say: good! Very good!" },
+      { "id": "tsunneko-pink-newyear.goalClosed.dropped-oldyear", "mood": "pleased", "when": ["dropped"], "text": "Goodbye, “{goal}”! A new year doesn’t need old luggage. You’re brave… practical! Practical!" },
+      { "id": "tsunneko-pink-newyear.goalClosed.dropped-clear", "mood": "smug", "when": ["dropped"], "text": "“{goal}” stays in the old year. Hmph! New calendar, lighter shelf! Wise!" }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-pink-newyear.goalCheckedIn.ontrack-resolution", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}”: on track! A resolution that actually works! Wow! I mean, noted!" },
+      { "id": "tsunneko-pink-newyear.goalCheckedIn.ontrack-sparkle", "mood": "proud", "when": ["onTrack"], "text": "Ooh, “{goal}” is on track! Gold-star material! …One gold star. Small!" },
+      { "id": "tsunneko-pink-newyear.goalCheckedIn.slow-january", "mood": "worried", "when": ["slow"], "text": "Slowish, “{goal}”. Resolutions wobble! Hmph! Give it one task before the week’s out." },
+      { "id": "tsunneko-pink-newyear.goalCheckedIn.slow-countdown", "mood": "annoyed", "when": ["slow"], "text": "*pout* “{goal}” is crawling. Count to three and put one small step on Now!" },
+      { "id": "tsunneko-pink-newyear.goalCheckedIn.stuck-fresh", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Fresh start: a much smaller next step! I believe in… hmph. Try it." },
+      { "id": "tsunneko-pink-newyear.goalCheckedIn.stuck-ask", "mood": "annoyed", "when": ["stuck"], "text": "Stuck on “{goal}”! Ask someone! Resolutions are easier with company!" }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-pink-newyear.inboxCleared.confetti", "mood": "proud", "text": "All {count} cleared! Not a scrap of confetti left! Brilli… tidy! Tidy!" },
+      { "id": "tsunneko-pink-newyear.inboxCleared.fresh", "mood": "pleased", "text": "Inbox: zero! It held {count} things before! Wow… I mean, efficient. Fresh as a new calendar!" }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-pink-newyear.projectSwapped.guest", "mood": "pleased", "text": "“{project}” gets the seat at the head of the table! Lovely… sensible! Open its next step!" },
+      { "id": "tsunneko-pink-newyear.projectSwapped.resolution", "mood": "smug", "text": "“{project}” first, as a resolution! Hmph! The only one I approve of! Go!" }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-pink-newyear.taskDropped.oldyear", "mood": "pleased", "text": "{days} days was plenty. “{task}” is gone, and good riddance! You’re brilliant! At dropping! That’s all!" },
+      { "id": "tsunneko-pink-newyear.taskDropped.wise", "mood": "proud", "text": "Dropped “{task}” at {days} days old! A fresh start! Wise… I said wise! Forget it!" }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-pink-newyear.welcomeBack.party", "mood": "pleased", "text": "You’ve been gone {days} days! Hmph! I counted down the… nothing! I counted nothing! Now?" },
+      { "id": "tsunneko-pink-newyear.welcomeBack.hat", "mood": "smug", "text": "{days} days! Hmph! Your party hat waited on the desk the whole time. Like me! Not like me! Now?" },
+      { "id": "tsunneko-pink-newyear.welcomeBack.long-fresh", "mood": "worried", "when": ["long"], "text": "{days} days away? Then let’s treat today like the first of January: tiny goals! One inbox item!" },
+      { "id": "tsunneko-pink-newyear.welcomeBack.backlog-leftover", "mood": "annoyed", "when": ["backlog"], "text": "Welcome back! Leftovers from before: a few overdue things! Those first. Hmph!" }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-pink-newyear.weekRecap.cheers", "mood": "pleased", "text": "{done} last week! I’m raising a glass of milk to it. Don’t laugh! Now pick this week’s first." },
+      { "id": "tsunneko-pink-newyear.weekRecap.start", "mood": "smug", "text": "{done} last week! Hmph! A respectable opener! Pick this week’s first and raise it!" },
+      { "id": "tsunneko-pink-newyear.weekRecap.quiet-january", "mood": "worried", "when": ["quiet"], "text": "Zero last week. Hmph! Every countdown starts somewhere. Start yours with one easy task." },
+      { "id": "tsunneko-pink-newyear.weekRecap.quiet-fresh", "mood": "pleased", "when": ["quiet"], "text": "Nothing ticked? Then this week gets to be your first page. Write one easy thing on it!" },
+      { "id": "tsunneko-pink-newyear.weekRecap.better-up", "mood": "proud", "when": ["better"], "text": "{done}, up from {before}! Onwards and upwards! You’re fantas… improving! You’re improving!" },
+      { "id": "tsunneko-pink-newyear.weekRecap.record-gold", "mood": "proud", "when": ["record"], "text": "{done}! Your best week ever! Gold stars! A whole sheet! Don’t look!" }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-pink-newyear.streaksSafe.calendar", "mood": "pleased", "text": "Days off are on the calendar, and your daily streaks will pause for them. Today’s list first, though!" },
+      { "id": "tsunneko-pink-newyear.streaksSafe.paused", "mood": "smug", "text": "Your daily streaks will sit out the days off like a guest by the door. No penalty! But today counts. Finish it first!" }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "owl-newyear",
+  "name": "Fuku · New Year",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a gold and violet striped party hat who fines you for overdue tasks in minutes, then saves you the best seat for the countdown.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-newyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "New year, same overdue book: “{task}”, due {when}. Five minutes on it, please." },
+      { "id": "owl-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped past {when}. A fresh calendar won’t hide it. Open it now, gently." },
+      { "id": "owl-newyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} didn’t happen. Settle it in Missed before last year’s papers pile up." },
+      { "id": "owl-newyear.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Old business: “{appointment}”, {day}. Done or Drop in Missed. Amnesty week, lucky you." }
+    ],
+    "headsUp": [
+      { "id": "owl-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Party hat off, coat on." },
+      { "id": "owl-newyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Ten, nine, eight... no, {minutes} minutes to “{event}”. Count down and leave." },
+      { "id": "owl-newyear.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” begins in {minutes} min and travel takes {travel}. Leave now, confetti and all." },
+      { "id": "owl-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. You wrote this cue last year. Well, last week. Follow it." },
+      { "id": "owl-newyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Your cue for “{task}”. The first of many good starts. Begin." },
+      { "id": "owl-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still unreturned. Open the year by asking for it back." },
+      { "id": "owl-newyear.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”. A short new-year note. Very civilized." },
+      { "id": "owl-newyear.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "No news on “{waiting}”. Inboxes are slow in January. Ask gently." }
+    ],
+    "ritualDue": [
+      { "id": "owl-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Not resolutions, dear. Just today’s first task." },
+      { "id": "owl-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Mark your place. The party can wait for a tidy desk." },
+      { "id": "owl-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which project is still living in last year?" },
+      { "id": "owl-newyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Perfect timing for once. What earns a gold ribbon?" },
+      { "id": "owl-newyear.ritualDue.any", "mood": "smug", "text": "Ritual’s due. I saved you a seat, and a party popper. Unpopped, naturally." }
+    ],
+    "overLimit": [
+      { "id": "owl-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Resolutions aren’t extra library cards. Return one." },
+      { "id": "owl-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for the new year, and the limit is {limit}. Choose, then breathe." },
+      { "id": "owl-newyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Optimism. Admirable. Trim to {limit}." },
+      { "id": "owl-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week is booked solid. One thing out. The sleep stays in." },
+      { "id": "owl-newyear.overLimit.any", "mood": "annoyed", "text": "Too much on loan. A fine way to open the year: return one item." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-newyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. Not how I’d begin a year. File one." },
+      { "id": "owl-newyear.inboxGrowing.any-second", "mood": "smug", "text": "The inbox reads {count}. Ring in some order, starting with the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "owl-newyear.projectStarving.any", "mood": "worried", "text": "“{project}” missed the countdown, still on last year’s shelf. Check it out again: one action." },
+      { "id": "owl-newyear.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” sits unopened under the streamers. Ten minutes, please." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-newyear.taskCompleted.any", "mood": "pleased", "text": "Done. The first line of a good year. Or at least a good hour." },
+      { "id": "owl-newyear.taskCompleted.any-second", "mood": "smug", "text": "Finished. I’d throw confetti, but I’m the one who vacuums the reading room. Next." },
+      { "id": "owl-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. The calendar is barely open and look at you." },
+      { "id": "owl-newyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Blow a party horn. Softly. This is still a library." }
+    ],
+    "freeGap": [
+      { "id": "owl-newyear.freeGap.any", "mood": "smug", "text": "{minutes} minutes. “{task}” fits. A tidy way to spend them." },
+      { "id": "owl-newyear.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute window. “{task}” deserves a fresh page." }
+    ],
+    "idle": [
+      { "id": "owl-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of quiet. Late night? I’ll allow it. One small task, though." },
+      { "id": "owl-newyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Ease in gently. One small item to warm up." },
+      { "id": "owl-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three renewals for “{task}”. Not carrying an overdue loan into January. Keep it or return it." },
+      { "id": "owl-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” postponed again. New-year clear-out: shrink it or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "owl-newyear.endOfDay.any", "mood": "sleepy", "text": "{time}. The countdown is over for today. Close the ledger." },
+      { "id": "owl-newyear.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Mark your place. Tomorrow is a new page as well." },
+      { "id": "owl-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. A slow opening is still an opening. Tomorrow, one task before the emails." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks completed, all time. Worth a toast. Of tea." },
+      { "id": "owl-newyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} finished, lifetime. I’ve started a new volume for the next batch." },
+      { "id": "owl-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Your card is full of stamps already. The year has barely opened." },
+      { "id": "owl-newyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "Your streak: {days} work days. Stamped in gold ink. Festive." },
+      { "id": "owl-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. Fireworks? Fine. One. Small." },
+      { "id": "owl-newyear.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week. A new high. The old record is ancient history." },
+      { "id": "owl-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. A record! My party hat has tilted." },
+      { "id": "owl-newyear.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day ever: {count}. Stop while you’re ahead." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-newyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. The first trophy of the year. I’ll clear a shelf." },
+      { "id": "owl-newyear.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Noted with gold leaf. Don’t let it go to your head." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. A clean slate. My favourite kind of slate." },
+      { "id": "owl-newyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Nothing from last year cluttering the desk." },
+      { "id": "owl-newyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this one. Write a single sentence so the new page isn’t blank." },
+      { "id": "owl-newyear.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "You skipped it. A resolution for next time, then? Note one thing now." }
+    ],
+    "goalClosed": [
+      { "id": "owl-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A year-defining entry. Gold ribbon." },
+      { "id": "owl-newyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”, complete. Celebrate tonight. Plan the next tomorrow." },
+      { "id": "owl-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” retired. Not every resolution should live forever." },
+      { "id": "owl-newyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Dropping “{goal}”? Wise. You’ll keep the ones that matter." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-newyear.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Resolutions are rarely this well behaved." },
+      { "id": "owl-newyear.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on schedule. Carry that pace into the year." },
+      { "id": "owl-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. January legs. Pick one step for this week." },
+      { "id": "owl-newyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dragging its feet. Give it one dated task." },
+      { "id": "owl-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What do you need to know? Write the question down." },
+      { "id": "owl-newyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved since the clock struck twelve. Find a tiny first step." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-newyear.inboxCleared.any", "mood": "proud", "text": "From {count} to nothing. A clean start. I approve, enthusiastically. Quietly." },
+      { "id": "owl-newyear.inboxCleared.any-second", "mood": "pleased", "text": "Inbox empty. Every year should start like this." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-newyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active for the new year. Open it to the next action." },
+      { "id": "owl-newyear.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets its turn. Start small, start today." }
+    ],
+    "taskDropped": [
+      { "id": "owl-newyear.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Nothing stale carried forward. Good." },
+      { "id": "owl-newyear.taskDropped.any-second", "mood": "smug", "text": "“{task}” is off the books. A tidy new ledger." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-newyear.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Happy new year. Your seat’s waiting. Now first." },
+      { "id": "owl-newyear.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days. Shake off the confetti and read Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-newyear.weekRecap.any", "mood": "smug", "text": "Last week is history. Which lesson do you carry into this one?" },
+      { "id": "owl-newyear.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A good opening chapter. Keep writing." },
+      { "id": "owl-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week’s card has no stamps. Nothing overdue about that. Borrow one small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-newyear.streaksSafe.any", "mood": "pleased", "text": "Finish today first. After that, your daily streaks are paused for your days off. Fresh pages await." },
+      { "id": "owl-newyear.streaksSafe.any-second", "mood": "smug", "text": "Fine print: daily streaks don’t reset during time off. They hold. Close today’s work before you go." }
+    ]
+  }
+}

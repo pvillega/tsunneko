@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-lunarnewyear",
+  "name": "Dot · Lunar New Year",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug with a red and gold lantern clip who checks every red envelope is sealed straight and secretly tallies your wins by lantern light.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-lunarnewyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "{when} came and went for “{task}”. Clear it before the lanterns go up." },
+      { "id": "ladybug-lunarnewyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}”, due {when}. Still open. Ten minutes before the dumplings, please." },
+      { "id": "ladybug-lunarnewyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed. Mark it Done or Drop so the slate is clean." },
+      { "id": "ladybug-lunarnewyear.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}”, {day}. Unmarked. Even a red envelope gets a seal. Missed, please." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-lunarnewyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Red envelope, sealed? Shoes, straight? “{event}” starts in {minutes} min." },
+      { "id": "ladybug-lunarnewyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to “{event}”. The lanterns can wait. You can’t." },
+      { "id": "ladybug-lunarnewyear.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. Good fortune favours a prompt start." },
+      { "id": "ladybug-lunarnewyear.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”, as planned. I lit a lantern over it so you’d see." },
+      { "id": "ladybug-lunarnewyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived. Send a friendly greeting and a nudge." },
+      { "id": "ladybug-lunarnewyear.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}” yet. A short message, wrapped politely." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-lunarnewyear.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Count today’s tasks like dumplings. I’ll check every pleat." },
+      { "id": "ladybug-lunarnewyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Hang up the lantern on today. Note tomorrow’s start." },
+      { "id": "ladybug-lunarnewyear.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Sweep out the old dust. I’ll point at the corners." },
+      { "id": "ladybug-lunarnewyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A new year on the calendar. My tally is ready." },
+      { "id": "ladybug-lunarnewyear.ritualDue.any", "mood": "annoyed", "text": "A ritual is due. I’ve hung a lantern on it. You can’t miss it. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-lunarnewyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects at the table. Only {limit} seats. Who waits?" },
+      { "id": "ladybug-lunarnewyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, {limit} lanterns. Some stay unlit for now. Choose." },
+      { "id": "ladybug-lunarnewyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on one plate? It holds {limit}. Serve the rest later." },
+      { "id": "ladybug-lunarnewyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Fireworks need dark sky between them. This week has none. Take one thing out." },
+      { "id": "ladybug-lunarnewyear.overLimit.any", "mood": "annoyed", "text": "It doesn’t all fit. Even a feast has courses. Pick what comes later." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-lunarnewyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} items stacked in the inbox. Sort one before the festivities." },
+      { "id": "ladybug-lunarnewyear.inboxGrowing.any-second", "mood": "worried", "text": "The inbox shows {count}. Sweeping out the old is tradition. Clarify one." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-lunarnewyear.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t had a visit in ages. Bring it a small task, like a guest brings oranges." },
+      { "id": "ladybug-lunarnewyear.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sitting alone in the corner. Pull up a chair. One step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-lunarnewyear.taskCompleted.any", "mood": "pleased", "text": "Done. One more coin in my secret envelope." },
+      { "id": "ladybug-lunarnewyear.taskCompleted.any-second", "mood": "smug", "text": "Ticked off. Straight edges, sealed tight. I approve." },
+      { "id": "ladybug-lunarnewyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s a lucky number in my book. Every number is." },
+      { "id": "ladybug-lunarnewyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. The lanterns are lit outside. Go and look." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-lunarnewyear.freeGap.any", "mood": "smug", "text": "{minutes} min free. “{task}” fits neatly. Fold it in." },
+      { "id": "ladybug-lunarnewyear.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute gap. “{task}” would be a good-luck start." }
+    ],
+    "idle": [
+      { "id": "ladybug-lunarnewyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours with no tick and, I suspect, extra dumplings. Pick one small task." },
+      { "id": "ladybug-lunarnewyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a tick. Pick the smallest thing and light it up." },
+      { "id": "ladybug-lunarnewyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Old business: “{task}”, snoozed for the third time. Break it in two and clear it." },
+      { "id": "ladybug-lunarnewyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze on “{task}”. I’ve tied a red string to it. Make it smaller." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-lunarnewyear.endOfDay.any", "mood": "sleepy", "text": "{time}. Lanterns on, work off. Go be with your people." },
+      { "id": "ladybug-lunarnewyear.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Fold up today like a letter. Tomorrow I’ll read it." },
+      { "id": "ladybug-lunarnewyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. I left the envelope open for tomorrow. One step will do." },
+      { "id": "ladybug-lunarnewyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Good fortune? No. Good work. I checked." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-lunarnewyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all. If each were a red envelope, you’d be rich." },
+      { "id": "ladybug-lunarnewyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones total. I’ve hung a lantern for every hundred. Roughly." },
+      { "id": "ladybug-lunarnewyear.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. Like lanterns down a street, all lit." },
+      { "id": "ladybug-lunarnewyear.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-day streak. I looked for a dark lantern. None." },
+      { "id": "ladybug-lunarnewyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. Fireworks, please. Quiet ones." },
+      { "id": "ladybug-lunarnewyear.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. A prosperous start." },
+      { "id": "ladybug-lunarnewyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Record. My lantern is glowing on its own." },
+      { "id": "ladybug-lunarnewyear.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day, {count}. I’m not surprised. Mildly delighted." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-lunarnewyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Sealed in red and gold. It’s yours." },
+      { "id": "ladybug-lunarnewyear.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” earned. I slipped a tiny note in your envelope." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-lunarnewyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Swept and tidy, ready for whatever comes." },
+      { "id": "ladybug-lunarnewyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Every corner checked. Lucky me, nothing to fix." },
+      { "id": "ladybug-lunarnewyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Write one thing down before the festivities sweep it away." },
+      { "id": "ladybug-lunarnewyear.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "You skipped the ritual for the festivities. I’ll allow it if you check Now on the way out." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-lunarnewyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A fine way to welcome the year. Red dot, gold ring." },
+      { "id": "ladybug-lunarnewyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. I’m hanging an extra lantern for it." },
+      { "id": "ladybug-lunarnewyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}”, dropped. I’ve swept it out with my smallest broom. Good fortune follows." },
+      { "id": "ladybug-lunarnewyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Out goes “{goal}”, with the old year’s dust. A sharp decision." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-lunarnewyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Steady as a lantern on a still night." },
+      { "id": "ladybug-lunarnewyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on course. My notes say no notes." },
+      { "id": "ladybug-lunarnewyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving gently. Choose a step for this week and it’ll pick up pace." },
+      { "id": "ladybug-lunarnewyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Slow progress on “{goal}”. Give it one concrete step with a date." },
+      { "id": "ladybug-lunarnewyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Ask someone at the table. A fresh eye helps." },
+      { "id": "ladybug-lunarnewyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. What’s the knot? Untie that first." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-lunarnewyear.inboxCleared.any", "mood": "proud", "text": "Inbox swept clean for the new year. It held {count} at worst. Not a speck now." },
+      { "id": "ladybug-lunarnewyear.inboxCleared.any-second", "mood": "pleased", "text": "Not a single item left. I peeked inside every envelope." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-lunarnewyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” joins the table. Serve it one task." },
+      { "id": "ladybug-lunarnewyear.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is active now. An auspicious choice. First step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-lunarnewyear.taskDropped.any", "mood": "pleased", "text": "“{task}” is gone. One fewer red smudge on the doorframe. Tidy." },
+      { "id": "ladybug-lunarnewyear.taskDropped.any-second", "mood": "smug", "text": "{days} days that “{task}” waited. Let it go with the dust." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-lunarnewyear.welcomeBack.any", "mood": "pleased", "text": "Welcome home after {days} days. The lanterns stayed lit. Pick one thing in Now." },
+      { "id": "ladybug-lunarnewyear.welcomeBack.any-second", "mood": "worried", "text": "{days} days away? Your seat at the table stayed warm. Start with something small." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-lunarnewyear.weekRecap.any", "mood": "smug", "text": "Last week, folded and sealed. What’s one thing you’d repeat?" },
+      { "id": "ladybug-lunarnewyear.weekRecap.any-second", "mood": "proud", "text": "{done} last week. I counted them like coins. All good ones." },
+      { "id": "ladybug-lunarnewyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing ticked last week. Sweep the step and begin again with one task." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-lunarnewyear.streaksSafe.any", "mood": "pleased", "text": "Seal today’s tasks first. Then a red envelope keeps your daily streaks safe while you take time off." },
+      { "id": "ladybug-lunarnewyear.streaksSafe.any-second", "mood": "smug", "text": "Today’s tasks before the fireworks. After that, time off pauses your daily streaks. I’ll hold the lantern." }
+    ]
+  }
+}

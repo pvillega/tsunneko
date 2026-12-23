@@ -1,0 +1,129 @@
+{
+  "id": "crocodile-christmas",
+  "name": "Wani · Christmas",
+  "theme": "seasonal",
+  "tone": "A snappy crocodile in a Santa hat who keeps a strict naughty-and-nice list of tasks, snaps oversized plans down to size and grins at every little win like it's a present.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "crocodile-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has lurked past {when}. Coal-level lurking. Chomp ten minutes off it." },
+      { "id": "crocodile-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} has gone and “{task}” is still unwrapped. Open one corner now." },
+      { "id": "crocodile-christmas.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Something with teeth marks in Missed: “{appointment}” from {day}. Mine. Done or Drop it." },
+      { "id": "crocodile-christmas.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Santa’s list and mine agree: “{appointment}” on {day} is rotting in Missed. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "crocodile-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Sleigh leaves in {minutes} min for “{event}”. Be on it." },
+      { "id": "crocodile-christmas.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Put the mince pie down." },
+      { "id": "crocodile-christmas.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Roads are busy this time of year. {travel} min to “{event}”, which starts in {minutes}. Leave." },
+      { "id": "crocodile-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Ho ho, no. Not a present. It’s “{task}”. Get to it." },
+      { "id": "crocodile-christmas.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Your calendar says “{task}”. Santa’s watching. So am I." },
+      { "id": "crocodile-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived down the chimney. Write to {person}." },
+      { "id": "crocodile-christmas.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” is stuck in the December post. Snap off one short follow-up." },
+      { "id": "crocodile-christmas.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}” yet. Ask before everyone disappears for the holidays." }
+    ],
+    "ritualDue": [
+      { "id": "crocodile-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Make a list. Check it twice. Keep three." },
+      { "id": "crocodile-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Lights on the tree, lights off on the laptop." },
+      { "id": "crocodile-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Sort the naughty tasks from the nice ones. Drop the naughty." },
+      { "id": "crocodile-christmas.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. End of the year, by the fire. What did you catch?" },
+      { "id": "crocodile-christmas.ritualDue.any", "mood": "pleased", "text": "A ritual’s waiting by the fireplace. Ten cosy minutes. Come on." }
+    ],
+    "overLimit": [
+      { "id": "crocodile-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Only {limit} fit in the sleigh. Leave one at the North Pole." },
+      { "id": "crocodile-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. That’s a wish list, not a plan. Pause one." },
+      { "id": "crocodile-christmas.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? It’s Christmas. Keep {limit}. The rest can wait for January." },
+      { "id": "crocodile-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s busier than a December shopping centre. Drop one commitment." },
+      { "id": "crocodile-christmas.overLimit.any", "mood": "annoyed", "text": "Too many presents to wrap at once. Set one aside." }
+    ],
+    "inboxGrowing": [
+      { "id": "crocodile-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox, stacked under the tree. I sniffed them. No snacks. Sort five." },
+      { "id": "crocodile-christmas.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Sort the quick ones before the turkey." }
+    ],
+    "projectStarving": [
+      { "id": "crocodile-christmas.projectStarving.any", "mood": "worried", "text": "Everyone got a present except “{project}”. Wrap it one small task." },
+      { "id": "crocodile-christmas.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” sits forgotten like a gift behind the sofa. Fifteen minutes today." }
+    ],
+    "taskCompleted": [
+      { "id": "crocodile-christmas.taskCompleted.any", "mood": "smug", "text": "Unwrapped. Done. No ribbons wasted." },
+      { "id": "crocodile-christmas.taskCompleted.any-second", "mood": "pleased", "text": "That one’s on the nice list now." },
+      { "id": "crocodile-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. More than the elves. I’m grinning under the bobble." },
+      { "id": "crocodile-christmas.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Empty Now, full stocking. Off to the tree with you. The crackers are mine." }
+    ],
+    "freeGap": [
+      { "id": "crocodile-christmas.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. Wrap up “{task}” in them." },
+      { "id": "crocodile-christmas.freeGap.any-second", "mood": "pleased", "text": "A gap before the next carol. Time for “{task}”." },
+      { "id": "crocodile-christmas.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Hours free before the next carol singers? “{task}” first, then the festive film." }
+    ],
+    "idle": [
+      { "id": "crocodile-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours belly-up by the fire. Crocodile approved. Then one small bite from Now." },
+      { "id": "crocodile-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Twas {hours} hours of silence, not even a mouse. Open Now and stir." },
+      { "id": "crocodile-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Coal in the stocking for “{task}”: three snoozes. Unwrap two minutes of it or Drop it." },
+      { "id": "crocodile-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting re-wrapped. Unwrap the smallest bit and do it." }
+    ],
+    "endOfDay": [
+      { "id": "crocodile-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Logs on the fire, laptop shut." },
+      { "id": "crocodile-christmas.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Go. There’s probably pudding." },
+      { "id": "crocodile-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. It’s the season for that. Leave one gift for tomorrow’s you." },
+      { "id": "crocodile-christmas.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Very nice list. Now rest." }
+    ],
+    "statsMilestone": [
+      { "id": "crocodile-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done all-time. Santa’s checking your list for tips." },
+      { "id": "crocodile-christmas.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "The tree has forty baubles. You have {count} Dones. Show-off." },
+      { "id": "crocodile-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Reliable as a reindeer." },
+      { "id": "crocodile-christmas.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. You’re on the nice list. Permanently." },
+      { "id": "crocodile-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. Record! The elves are nervous." },
+      { "id": "crocodile-christmas.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. I’ll hang it on the tree." },
+      { "id": "crocodile-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day. Record. Have a mince pie." },
+      { "id": "crocodile-christmas.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Most Dones in one day: {count}. Who are you, Santa?" }
+    ],
+    "achievementUnlocked": [
+      { "id": "crocodile-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Best present yet. My grin is all teeth and tinsel." },
+      { "id": "crocodile-christmas.achievementUnlocked.any-second", "mood": "pleased", "text": "You unwrapped “{achievement}”. Nicely done. Now back to work." }
+    ],
+    "ritualFinished": [
+      { "id": "crocodile-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Tinsel out of my teeth, list in order. Go get the first one." },
+      { "id": "crocodile-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I’d hang it on the tree, but I’d eat the tree. First task now." },
+      { "id": "crocodile-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped the ritual? Naughty. Peek at Today anyway." },
+      { "id": "crocodile-christmas.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual. Then give tomorrow a quick look before the festivities swallow it." }
+    ],
+    "goalClosed": [
+      { "id": "crocodile-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Biggest catch under the tree. I’m grinning with all my teeth." },
+      { "id": "crocodile-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Pop a cracker. You’ve earned it." },
+      { "id": "crocodile-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Regifted to nobody. Good choice." },
+      { "id": "crocodile-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” off the wish list. Your sleigh is lighter now." }
+    ],
+    "goalCheckedIn": [
+      { "id": "crocodile-christmas.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on schedule. Unlike Santa’s deliveries." },
+      { "id": "crocodile-christmas.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going nicely. Warm and steady by the fire." },
+      { "id": "crocodile-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is lagging behind the reindeer. Put one small step in this week’s calendar." },
+      { "id": "crocodile-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Barely a nudge on “{goal}”. Squeeze in one step before the turkey." },
+      { "id": "crocodile-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the chimney. Ask for a hand." },
+      { "id": "crocodile-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t moving. What’s the smallest ribbon you can pull?" }
+    ],
+    "inboxCleared": [
+      { "id": "crocodile-christmas.inboxCleared.any", "mood": "proud", "text": "From {count} parcels to none. Every one opened." },
+      { "id": "crocodile-christmas.inboxCleared.any-second", "mood": "pleased", "text": "Inbox drained. Not a parcel left to chew. Silent swamp." }
+    ],
+    "projectSwapped": [
+      { "id": "crocodile-christmas.projectSwapped.any", "mood": "pleased", "text": "“{project}” comes out from under the tree. Unwrap one task." },
+      { "id": "crocodile-christmas.projectSwapped.any-second", "mood": "smug", "text": "Present picked: “{project}”. Tear the paper off with a quick first task." }
+    ],
+    "taskDropped": [
+      { "id": "crocodile-christmas.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Returned to sender. Good." },
+      { "id": "crocodile-christmas.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. The ugly jumper of tasks. Nobody needed it." }
+    ],
+    "welcomeBack": [
+      { "id": "crocodile-christmas.welcomeBack.any", "mood": "pleased", "text": "{days} days of cosiness. Welcome back. Peek at Now before anything else." },
+      { "id": "crocodile-christmas.welcomeBack.any-second", "mood": "worried", "text": "{days} days off. Ease back gently. Missed, then one task." }
+    ],
+    "weekRecap": [
+      { "id": "crocodile-christmas.weekRecap.any", "mood": "smug", "text": "A new week. What’s on the list worth keeping?" },
+      { "id": "crocodile-christmas.weekRecap.any-second", "mood": "proud", "text": "Santa counted {done} Dones on your list last week. Nice. Which one leads this week?" },
+      { "id": "crocodile-christmas.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week was all sofa. It’s allowed this time of year. Ease in with one." }
+    ],
+    "streaksSafe": [
+      { "id": "crocodile-christmas.streaksSafe.any", "mood": "pleased", "text": "Today’s task first. Then your days off put the daily streaks on the shelf with the ornaments. Safe." },
+      { "id": "crocodile-christmas.streaksSafe.any-second", "mood": "smug", "text": "I’ll wrap your daily streaks up safe for your time off. Not before today’s task is done, though." }
+    ]
+  }
+}

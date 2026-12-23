@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-winter",
+  "name": "Rascal · Winter",
+  "theme": "seasonal",
+  "tone": "A masked raccoon in a snowflake pompom beanie who grumbles at your snowed-in pile of plans, then digs out the one warm thing worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s frozen solid under a drift. Chip off the first piece." },
+      { "id": "raccoon-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Snowplow found “{task}”, due {when}. Thaw it out with five minutes." },
+      { "id": "raccoon-winter.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Your tracks from {day} lead to “{appointment}”, then stop. Did you go? Done or Drop in Missed." },
+      { "id": "raccoon-winter.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} got snowed over. Brush it off in Missed and settle it." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. Boots. Coat. Beanie. Go." },
+      { "id": "raccoon-winter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min. Out of the blanket. Now." },
+      { "id": "raccoon-winter.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Roads are slow. {travel} min to get there, “{event}” in {minutes}. Leave while it’s light." },
+      { "id": "raccoon-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” just knocked on the den door. Let it in." },
+      { "id": "raccoon-winter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. Warm your paws on it." },
+      { "id": "raccoon-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is snowed in somewhere. Send a little shovel. A polite one." },
+      { "id": "raccoon-winter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}” yet. Check in before it freezes over." },
+      { "id": "raccoon-winter.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} owes you “{waiting}”. Ask nicely. Offer cocoa if needed." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-winter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Before the cocoa, pick today’s three." },
+      { "id": "raccoon-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Bank the fire, leave tomorrow a note, then blankets." },
+      { "id": "raccoon-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Shovel the whole driveway. Not just a path to the door." },
+      { "id": "raccoon-winter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Long night, warm den, a whole year to sort. Perfect." },
+      { "id": "raccoon-winter.ritualDue.any", "mood": "smug", "text": "Ritual’s ready. Bring a mug. I’ll pretend I didn’t drink half." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. The limit is {limit}. That’s more than the den can heat. Park one." },
+      { "id": "raccoon-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in deep snow? Wade through {limit}. Leave the rest for spring." },
+      { "id": "raccoon-winter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on a short winter day? Ambitious. Pick {limit}." },
+      { "id": "raccoon-winter.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "The week’s piled higher than the snowbank. Dig one thing out." },
+      { "id": "raccoon-winter.overLimit.any", "mood": "worried", "text": "Too much on the sled. It won’t make it up the hill. Unload one." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-winter.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. It’s drifting against the door. Shovel the top layer." },
+      { "id": "raccoon-winter.inboxGrowing.any-second", "mood": "smug", "text": "Your inbox is snowing again. Catch one flake and decide what it is." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-winter.projectStarving.any", "mood": "worried", "text": "I dug “{project}” out of a snowdrift. Still breathing. Give it one small task." },
+      { "id": "raccoon-winter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has icicles on it. Melt one with ten minutes today." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-winter.taskCompleted.any", "mood": "smug", "text": "Done. Into my beanie it goes. It’s roomy." },
+      { "id": "raccoon-winter.taskCompleted.any-second", "mood": "pleased", "text": "Finished. Warm feeling, right? Next one’s waiting in Now." },
+      { "id": "raccoon-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a snowman’s worth. Head, body, base, and buttons." },
+      { "id": "raccoon-winter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s empty. Quiet as fresh snow. Sip something warm, then check Today." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-winter.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. Not enough for a nap. Enough for “{task}”." },
+      { "id": "raccoon-winter.freeGap.any-second", "mood": "pleased", "text": "Little window of calm. Slip “{task}” in before the next flurry." },
+      { "id": "raccoon-winter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long gap. Build a fort. Then do “{task}” inside it." }
+    ],
+    "idle": [
+      { "id": "raccoon-winter.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a peep. Frozen? Wiggle your paws. One small task." },
+      { "id": "raccoon-winter.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours under the blanket, huh. Same. Now pick one easy thing." },
+      { "id": "raccoon-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozing “{task}” again? Ice doesn’t thaw by staring at it. Do it or Drop it." },
+      { "id": "raccoon-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep burying “{task}” in snow. It’s still there in spring. Decide now." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-winter.endOfDay.any", "mood": "sleepy", "text": "{time}. Dark already. Pompom off, slippers on." },
+      { "id": "raccoon-winter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close the den door. Keep the cold out and the work too." },
+      { "id": "raccoon-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished. Winter days are short. Leave tomorrow one easy start." },
+      { "id": "raccoon-winter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Toasty. Now stop and thaw out." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, ever. That’s a snowdrift of checkmarks." },
+      { "id": "raccoon-winter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time! I’d build an igloo out of them. Maybe I will." },
+      { "id": "raccoon-winter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row, through all this snow. I’d have stayed in the den." },
+      { "id": "raccoon-winter.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Look at those tracks: {days} workdays, one after another. Keep walking." },
+      { "id": "raccoon-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week! Record. I’m carving it in the ice." },
+      { "id": "raccoon-winter.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. Warmest thing all winter." },
+      { "id": "raccoon-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day. A blizzard of Dones. Rest by the fire." },
+      { "id": "raccoon-winter.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New best day, {count}. Fine. Now go defrost your brain." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Sparkles like frost on a window. It’s yours." },
+      { "id": "raccoon-winter.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I licked it. It wasn’t an icicle. Your trophy now." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. The den’s tidy and warm. Good work." },
+      { "id": "raccoon-winter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All sorted. Cleanest den on the block. Don’t tell the neighbours." },
+      { "id": "raccoon-winter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "No ritual, huh. Before you burrow in, check nothing’s due tomorrow." },
+      { "id": "raccoon-winter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? Fine. Leave one crumb for later so you can find your way back." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached! Summit through the snow. I’m impressed." },
+      { "id": "raccoon-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” finished. Have a hot drink. I already had mine." },
+      { "id": "raccoon-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” left behind. Lighter pack for the long walk. Good choice." },
+      { "id": "raccoon-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Less to shovel. I approve." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-winter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving through the snow nicely. Keep the pace." },
+      { "id": "raccoon-winter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. Didn’t even slip on the ice. Show-off." },
+      { "id": "raccoon-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is trudging. Pick one small step and take it today." },
+      { "id": "raccoon-winter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slower than a car in a blizzard. Ten minutes on it. Now." },
+      { "id": "raccoon-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck in a drift. What’s in the way? Name it." },
+      { "id": "raccoon-winter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge. Get the shovel. Write down the very next move." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-winter.inboxCleared.any", "mood": "proud", "text": "Inbox empty! Fresh snow. Not a single footprint." },
+      { "id": "raccoon-winter.inboxCleared.any-second", "mood": "pleased", "text": "You cleared all {count}. I checked under the snow. Nothing hiding." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-winter.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the spot nearest the stove. What’s the first thing you’ll pull out of it?" },
+      { "id": "raccoon-winter.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the warm spot. Start it before you get sleepy." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-winter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Shook the snow off your shoulders. Nice." },
+      { "id": "raccoon-winter.taskDropped.any-second", "mood": "smug", "text": "{days} days carrying “{task}” through the snow? Finally set down. Lighter now?" }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-winter.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days! Stamp the snow off. Check Now." },
+      { "id": "raccoon-winter.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Some things froze over. Thaw the late ones first." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-winter.weekRecap.any", "mood": "smug", "text": "Fresh snow on a fresh week. Which of last week’s tracks lead somewhere worth going?" },
+      { "id": "raccoon-winter.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Warm stash for a cold season." },
+      { "id": "raccoon-winter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week’s bin: empty. Even I found nothing. Wake up and drop one small task in." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-winter.streaksSafe.any", "mood": "sleepy", "text": "Snow’s coming, and so are your days off. Your daily streaks wait under it, untouched. Finish today’s work first." },
+      { "id": "raccoon-winter.streaksSafe.any-second", "mood": "smug", "text": "Finish today’s task. Over your time off, your daily streaks stay frozen right where they are. Nothing melts." }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "bat-easter",
+  "name": "Yoru · Easter",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in bunny ears who insists his own ears were bigger first, hears every excuse like a hidden egg, and keeps watch over your sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has sat since {when}. Hidden better than any Easter egg. Dig it out." },
+      { "id": "bat-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "My ears found “{task}”, overdue since {when}. Crack it open with one small step." },
+      { "id": "bat-easter.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Egg hunt result: “{appointment}”, {day}, still unclaimed in Missed. Pick Done or Drop." },
+      { "id": "bat-easter.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Two sets of ears on my head and both hear “{appointment}” in Missed. Settle it." }
+    ],
+    "headsUp": [
+      { "id": "bat-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Hop to it." },
+      { "id": "bat-easter.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min to “{event}”. Put the chocolate down. Save your work." },
+      { "id": "bat-easter.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min to get to “{event}”. Spring traffic. Leave now." },
+      { "id": "bat-easter.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. You hid that cue for yourself. I found it first, obviously." },
+      { "id": "bat-easter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Echo check: “{task}” is due a start right now. These ears never miss." },
+      { "id": "bat-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t hatched. Send a gentle reminder." },
+      { "id": "bat-easter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No news about “{waiting}”. One friendly message." },
+      { "id": "bat-easter.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} is sitting on “{waiting}” like a hen. Ask how it’s going." }
+    ],
+    "ritualDue": [
+      { "id": "bat-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Line up today’s eggs. Pick the one you’ll crack first." },
+      { "id": "bat-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. These bunny ears are heavy. Let’s both clock off." },
+      { "id": "bat-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. An egg hunt for loose ends. Check under every bush." },
+      { "id": "bat-easter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Twelve months of eggs, some golden, some rotten. Sort them." },
+      { "id": "bat-easter.ritualDue.any", "mood": "smug", "text": "My ears found the ritual before you did. They always do. Open it." }
+    ],
+    "overLimit": [
+      { "id": "bat-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "Your limit says {limit}. You’re juggling {projects} {kind} projects like painted eggs. Put one down before it drops." },
+      { "id": "bat-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Your basket’s overflowing. Choose." },
+      { "id": "bat-easter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Even the Easter bunny has a route. Cut to {limit}." },
+      { "id": "bat-easter.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "No room left in the week, not even for a chocolate break. Shift one commitment." },
+      { "id": "bat-easter.overLimit.any", "mood": "worried", "text": "Too many eggs, too few hands. What can you set down for now?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} hidden in the Inbox. Hunt down the first one." },
+      { "id": "bat-easter.inboxGrowing.any-second", "mood": "smug", "text": "I hear {count} things rustling in the Inbox like kids looking for eggs. Pick one up and decide." }
+    ],
+    "projectStarving": [
+      { "id": "bat-easter.projectStarving.any", "mood": "worried", "text": "“{project}” is still in its shell. Give it a small tap today." },
+      { "id": "bat-easter.projectStarving.any-second", "mood": "annoyed", "text": "Lost track of “{project}”? It’s hiding, not gone. One task." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-easter.taskCompleted.any", "mood": "pleased", "text": "Done. A tidy little crack. Lovely sound." },
+      { "id": "bat-easter.taskCompleted.any-second", "mood": "smug", "text": "Found one, finished one. Good. Keep hunting." },
+      { "id": "bat-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Have a chocolate egg. One." },
+      { "id": "bat-easter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Basket’s done. Nap in the grass." }
+    ],
+    "freeGap": [
+      { "id": "bat-easter.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. A hidden treat. Use it on “{task}”." },
+      { "id": "bat-easter.freeGap.any-second", "mood": "pleased", "text": "A quiet gap. “{task}” would fit like an egg in a cup." },
+      { "id": "bat-easter.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long free spell. Settle in with “{task}”." }
+    ],
+    "idle": [
+      { "id": "bat-easter.idle.idle", "mood": "worried", "when": ["idle"], "text": "Out in the garden for {hours} hours? Good. Come in, wash the chocolate off, start something small." },
+      { "id": "bat-easter.idle.idle-second", "mood": "annoyed", "when": ["idle"], "text": "Quiet for {hours} hours. Even I’m awake. Pick something tiny." },
+      { "id": "bat-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Third time you’ve hidden “{task}” from yourself. I always find it. Shrink it or let it go." },
+      { "id": "bat-easter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep covering “{task}” with leaves. Ask yourself: still needed?" }
+    ],
+    "endOfDay": [
+      { "id": "bat-easter.endOfDay.any", "mood": "sleepy", "text": "{time}. Ears off. Both pairs. Go rest." },
+      { "id": "bat-easter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Spring evening, longer light. Leave the work for tomorrow." },
+      { "id": "bat-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "The basket stayed empty. No shame in that. Choose tomorrow’s first egg and sleep." },
+      { "id": "bat-easter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} found and finished by {time}. Good basket. Bed." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "All-time Dones: {count}. Picture that many painted eggs. I can’t. Too many." },
+      { "id": "bat-easter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} lifetime Dones. A whole meadow of them." },
+      { "id": "bat-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Steady hops. I’m listening." },
+      { "id": "bat-easter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day run. Like clockwork. Clockwork with bunny ears." },
+      { "id": "bat-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. Best yet. Overflowing basket." },
+      { "id": "bat-easter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Your top week: {count}. I’ll allow a little chocolate." },
+      { "id": "bat-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Nobody has hunted like you hunted today. {count}, a record. Sit down." },
+      { "id": "bat-easter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Biggest day so far: {count}. Rest your paws." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. You found the golden egg. I heard it." },
+      { "id": "bat-easter.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” is yours. These ears are only partly for show." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Finished. Every egg accounted for." },
+      { "id": "bat-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All done. A tidy basket, ready to carry." },
+      { "id": "bat-easter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Then note down the one egg you know is still out there." },
+      { "id": "bat-easter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You skipped it. Write the worry down so it won’t hide and hatch later." }
+    ],
+    "goalClosed": [
+      { "id": "bat-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You did it: “{goal}”. I’m doing a small hop. Do not tell the bunnies." },
+      { "id": "bat-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” reached. Treat yourself, then rest." },
+      { "id": "bat-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Putting “{goal}” back in the box was brave. More room for what you care about." },
+      { "id": "bat-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. One less echo bouncing round my cave. Excellent decision." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is growing nicely. Keep it warm." },
+      { "id": "bat-easter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right where it should be. I’ll grumble elsewhere." },
+      { "id": "bat-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is still warming in the nest. Sit with it for twenty minutes this week." },
+      { "id": "bat-easter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” barely wobbled lately. Book a slot and peck at it." },
+      { "id": "bat-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t moving. I’ll listen while you say the hard part out loud. Then crack the smallest bit." },
+      { "id": "bat-easter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck. Find someone to help you look under the bushes." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-easter.inboxCleared.any", "mood": "proud", "text": "Inbox empty, {count} found and sorted. Perfect hunt." },
+      { "id": "bat-easter.inboxCleared.any-second", "mood": "pleased", "text": "No more rustling in the grass. The Inbox is clear." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-easter.projectSwapped.any", "mood": "pleased", "text": "“{project}” is the main hunt now. Set its first step." },
+      { "id": "bat-easter.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” gets the basket. Good. Give it a next action." }
+    ],
+    "taskDropped": [
+      { "id": "bat-easter.taskDropped.any", "mood": "pleased", "text": "“{task}” is gone. My ears thank you. Both pairs, the real ones and the bunny ones." },
+      { "id": "bat-easter.taskDropped.any-second", "mood": "smug", "text": "{days} days hidden, then dropped: “{task}”. Nobody will miss it." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-easter.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I hid nothing while you were gone. Now’s ready for you." },
+      { "id": "bat-easter.welcomeBack.any-second", "mood": "worried", "text": "You’re back, {days} days later. Hop in slowly. One task." }
+    ],
+    "weekRecap": [
+      { "id": "bat-easter.weekRecap.any", "mood": "smug", "text": "Look back at last week. Any eggs you forgot to collect?" },
+      { "id": "bat-easter.weekRecap.any-second", "mood": "pleased", "text": "You gathered {done} last week. Count the eggs, then decide where to look next." },
+      { "id": "bat-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "An empty basket last week. That’s allowed. One small task now." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-easter.streaksSafe.any", "mood": "pleased", "text": "Days off coming. Daily streaks pause, safely tucked away. Finish today’s hunt first." },
+      { "id": "bat-easter.streaksSafe.any-second", "mood": "sleepy", "text": "Wrap today’s list. I’ll hang here guarding your daily streaks while days off pause them. Then sleep." }
+    ]
+  }
+}

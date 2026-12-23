@@ -1,0 +1,170 @@
+{
+  "id": "tsunneko-blue-spring",
+  "name": "Aoi · Spring",
+  "theme": "seasonal",
+  "tone": "Aoi stays cool and distant under a cherry blossom wreath, sneezing at the petals and quietly insisting you stop to sit in the sun between tasks.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      {"id": "tsunneko-blue-spring.overdue.petal-on-the-date", "mood": "smug", "when": ["deadline"], "text": "“{task}” went past {when}. A petal landed on it and nothing changed. So you decide: finish, shrink, or drop."},
+      {"id": "tsunneko-blue-spring.overdue.deadline-too-big", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late since {when}. Maybe it’s bigger than it looked. Do the smallest piece. Only that."},
+      {"id": "tsunneko-blue-spring.overdue.shrug-and-decide", "mood": "annoyed", "when": ["deadline"], "text": "I’m not chasing “{task}”. It was due {when}. You decide what happens to it. Today, ideally."},
+      {"id": "tsunneko-blue-spring.overdue.missed-just-tidy", "mood": "smug", "when": ["missed"], "text": "“{appointment}”, {day}. In Missed. Went? Done. Didn’t? Drop. Nobody needs a story."},
+      {"id": "tsunneko-blue-spring.overdue.missed-blossom-drift", "mood": "sleepy", "when": ["missed"], "text": "“{appointment}” drifted past on {day}, like everything this time of year. Mark it Done or Drop."}
+    ],
+    "headsUp": [
+      {"id": "tsunneko-blue-spring.headsUp.commitment-wreath", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. I’ll straighten the wreath. You save your work."},
+      {"id": "tsunneko-blue-spring.headsUp.commitment-dont-sprint", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Wrap up now so you aren’t running. I don’t like you breathless."},
+      {"id": "tsunneko-blue-spring.headsUp.commitment-travel", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min, and {travel} of that is the trip. Shoes. Now. …Take a jacket. Spring lies."},
+      {"id": "tsunneko-blue-spring.headsUp.cue-read-aloud", "mood": "smug", "when": ["cue"], "text": "“{task}”. You set this. I’m reading it out. That’s my whole involvement."},
+      {"id": "tsunneko-blue-spring.headsUp.cue-bloomed", "mood": "pleased", "when": ["cue"], "text": "Reminder for “{task}” just opened. Like the buds outside. Have a look at it."},
+      {"id": "tsunneko-blue-spring.headsUp.followup-nudge", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” hasn’t come back. Send one short message. Then forget it again."},
+      {"id": "tsunneko-blue-spring.headsUp.followup-person", "mood": "annoyed", "when": ["followUp"], "text": "{person} still has “{waiting}”. Ask once, politely. Not my concern. Mostly."},
+      {"id": "tsunneko-blue-spring.headsUp.followup-thaw", "mood": "sleepy", "when": ["followUp"], "text": "Still nothing on “{waiting}”. Things thaw slowly. A nudge helps."}
+    ],
+    "ritualDue": [
+      {"id": "tsunneko-blue-spring.ritualDue.due-daily-light", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Fewer things than you want. Leave a gap to stand by the window."},
+      {"id": "tsunneko-blue-spring.ritualDue.due-daily-short", "mood": "pleased", "when": ["dailyPlanning"], "text": "Plan the day. Short list. I’ll be judging the length. Silently."},
+      {"id": "tsunneko-blue-spring.ritualDue.due-shutdown-evenings", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The evenings are longer now. That’s for you, not for work."},
+      {"id": "tsunneko-blue-spring.ritualDue.due-shutdown-pollen", "mood": "worried", "when": ["shutdown"], "text": "Time to shut down. Close it all. Your eyes are as red as mine and I have hay fever."},
+      {"id": "tsunneko-blue-spring.ritualDue.due-weekly-sweep", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Spring cleaning, but for lists. I’ll supervise from over here."},
+      {"id": "tsunneko-blue-spring.ritualDue.due-weekly-bench", "mood": "sleepy", "when": ["weeklyReview"], "text": "Review the week. Sit down for it. It goes faster than you fear."},
+      {"id": "tsunneko-blue-spring.ritualDue.due-weekly-done", "mood": "pleased", "when": ["weeklyReview"], "text": "{done} things bloomed this week. The Weekly Review is due. Prune what’s left before it spreads."},
+      {"id": "tsunneko-blue-spring.ritualDue.due-annual-growth", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. What grew this year, what wore you down. Plant less of the second."},
+      {"id": "tsunneko-blue-spring.ritualDue.due-annual-quiet", "mood": "smug", "when": ["annualReview"], "text": "The Annual Review is waiting. Not urgent. …It’s a little urgent. Start it."}
+    ],
+    "overLimit": [
+      {"id": "tsunneko-blue-spring.overLimit.projects-overplanted", "mood": "worried", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Overplanted. Half of them will grow pale. Move one to Someday and let the others breathe."},
+      {"id": "tsunneko-blue-spring.overLimit.projects-not-my-garden", "mood": "annoyed", "when": ["projects"], "text": "{projects} active {kind} projects. Limit’s {limit}. Not my garden. …Still, pause one."},
+      {"id": "tsunneko-blue-spring.overLimit.goals-too-many-seeds", "mood": "worried", "when": ["goals"], "text": "{goals} goals against a limit of {limit}. Too many seeds in one pot. Thin them out."},
+      {"id": "tsunneko-blue-spring.overLimit.goals-pick", "mood": "smug", "when": ["goals"], "text": "Of your {goals} goals, I’d bet one hasn’t been touched since winter. The limit is {limit}. Let that one go."},
+      {"id": "tsunneko-blue-spring.overLimit.goals-area", "mood": "worried", "when": ["goals"], "text": "{area} is overgrown: {goals} goals where {limit} fit. Thin one out before something wilts."},
+      {"id": "tsunneko-blue-spring.overLimit.plan-overstuffed", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks planned, limit {limit}. That isn’t a day, it’s a hope. Move some to tomorrow."},
+      {"id": "tsunneko-blue-spring.overLimit.plan-breathe", "mood": "worried", "when": ["plan"], "text": "You planned {tasks}. Limit {limit}. I’d like you to see daylight. Cut two."},
+      {"id": "tsunneko-blue-spring.overLimit.hours-no-sun", "mood": "worried", "when": ["hours"], "text": "This week is packed past what you can carry. When do you sit outside? Move one thing."},
+      {"id": "tsunneko-blue-spring.overLimit.hours-whatever", "mood": "smug", "when": ["hours"], "text": "Heavy week. Not my business. …Clear one block, please. I’m asking quietly."},
+      {"id": "tsunneko-blue-spring.overLimit.hours-percent", "mood": "worried", "when": ["hours"], "text": "The week sits at {percent} of your hours. That’s not ambition, that’s overload. Trim it."}
+    ],
+    "inboxGrowing": [
+      {"id": "tsunneko-blue-spring.inboxGrowing.inbox-piling", "mood": "smug", "text": "Inbox at {count}. Like petals on a doormat. Sweep one."},
+      {"id": "tsunneko-blue-spring.inboxGrowing.inbox-quiet-weight", "mood": "worried", "text": "{count} things in the inbox. You keep glancing at it. Clarify one. You’ll feel lighter."},
+      {"id": "tsunneko-blue-spring.inboxGrowing.inbox-old", "mood": "annoyed", "text": "{count} items, oldest {days} days. It’s gone to seed. Start there."}
+    ],
+    "projectStarving": [
+      {"id": "tsunneko-blue-spring.projectStarving.starving-shade", "mood": "worried", "text": "“{project}” is sitting in the shade. One small task. Give it some sun."},
+      {"id": "tsunneko-blue-spring.projectStarving.starving-ignore", "mood": "smug", "text": "“{project}”. You’ve been ignoring it. So have I. Only one of us has to fix that."},
+      {"id": "tsunneko-blue-spring.projectStarving.starving-share", "mood": "worried", "text": "“{project}” gets {share} of your time. If it doesn’t matter now, Someday is fine too."}
+    ],
+    "taskCompleted": [
+      {"id": "tsunneko-blue-spring.taskCompleted.done-noted", "mood": "smug", "text": "Done. I saw. I’m not clapping. …Sit down for a minute."},
+      {"id": "tsunneko-blue-spring.taskCompleted.done-window", "mood": "pleased", "text": "That’s off the list. Open a window. Fresh air counts as work too."},
+      {"id": "tsunneko-blue-spring.taskCompleted.done-sneeze", "mood": "sleepy", "text": "Finished. Good. …Sorry, the petals. Anyway. Have some water."},
+      {"id": "tsunneko-blue-spring.taskCompleted.milestone-quiet", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s plenty. I’d stop pushing, if I were you. I’m not."},
+      {"id": "tsunneko-blue-spring.taskCompleted.milestone-count", "mood": "smug", "when": ["milestone"], "text": "{done} today. I counted without meaning to. Take a break before the next."},
+      {"id": "tsunneko-blue-spring.taskCompleted.clear-empty", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go outside. The list isn’t going anywhere."},
+      {"id": "tsunneko-blue-spring.taskCompleted.clear-nap", "mood": "sleepy", "when": ["clear"], "text": "Nothing left on Now. Nap in a sunny spot. I recommend it professionally."},
+      {"id": "tsunneko-blue-spring.taskCompleted.first-start", "mood": "smug", "when": ["firstOfDay"], "text": "First one today. Fine. The rest can wait for a stretch."},
+      {"id": "tsunneko-blue-spring.taskCompleted.done-weekday", "mood": "pleased", "text": "Since {weekday}, and now it’s gone. Didn’t care. Glad anyway."}
+    ],
+    "freeGap": [
+      {"id": "tsunneko-blue-spring.freeGap.gap-fits", "mood": "smug", "text": "{minutes} min free. “{task}” would fit. Or the bench outside. Your call."},
+      {"id": "tsunneko-blue-spring.freeGap.gap-one", "mood": "pleased", "text": "{minutes} free minutes. Try “{task}”. Leave a few minutes to just look at something green."},
+      {"id": "tsunneko-blue-spring.freeGap.gap-short", "mood": "sleepy", "when": ["short"], "text": "{minutes} min. Not much. Start “{task}”, or stretch. Both are allowed."},
+      {"id": "tsunneko-blue-spring.freeGap.gap-long", "mood": "worried", "when": ["long"], "text": "I’d split this long gap: “{task}” for a while, then sitting under a tree for the rest of the {minutes} minutes. Not optional."}
+    ],
+    "idle": [
+      {"id": "tsunneko-blue-spring.idle.idle-away", "mood": "worried", "when": ["idle"], "text": "{hours} hours of nothing ticked. If you’re away doing real work, fine. If you’re stuck, try five minutes."},
+      {"id": "tsunneko-blue-spring.idle.idle-noticed", "mood": "smug", "when": ["idle"], "text": "{hours} hours of birdsong and no ticks. I’m not judging. If it’s overwhelm, do the easiest thing."},
+      {"id": "tsunneko-blue-spring.idle.idle-task", "mood": "pleased", "when": ["idle"], "text": "“{task}” has been sitting in the sun for {hours} hours, getting no attention. Give it five minutes. Or Someday."},
+      {"id": "tsunneko-blue-spring.idle.snoozed-again", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. It isn’t ripening on the shelf. Plant it today, or compost it."},
+      {"id": "tsunneko-blue-spring.idle.snoozed-pretend", "mood": "smug", "when": ["snoozed"], "text": "You keep sliding “{task}” along. I’ll pretend not to notice. Shrink it instead."}
+    ],
+    "endOfDay": [
+      {"id": "tsunneko-blue-spring.endOfDay.end-time", "mood": "sleepy", "text": "{time}. Work’s over. The light lasts longer now. Spend it on yourself."},
+      {"id": "tsunneko-blue-spring.endOfDay.end-close", "mood": "smug", "text": "It’s {time}. Close this. I’m not hurrying you. I’m… hurrying you."},
+      {"id": "tsunneko-blue-spring.endOfDay.end-done", "mood": "pleased", "text": "{done} done by {time}. That’s a day. Leave the rest."},
+      {"id": "tsunneko-blue-spring.endOfDay.nothing-rest", "mood": "worried", "when": ["nothingDone"], "text": "An empty column of ticks. Plenty grew underground today, I’m sure. Rest. Tomorrow, one small thing."},
+      {"id": "tsunneko-blue-spring.endOfDay.nothing-seedling", "mood": "sleepy", "when": ["nothingDone"], "text": "Nothing checked off. Some days are roots, not leaves. Go home."},
+      {"id": "tsunneko-blue-spring.endOfDay.good-enough", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A good day. Don’t make it a long one."},
+      {"id": "tsunneko-blue-spring.endOfDay.good-quietly", "mood": "smug", "when": ["goodDay"], "text": "{done} today. I’m impressed. Quietly. Now stop."}
+    ],
+    "statsMilestone": [
+      {"id": "tsunneko-blue-spring.statsMilestone.total-garden", "mood": "proud", "when": ["total"], "text": "{count} tasks done, all time. That’s a whole garden. Don’t dig harder now."},
+      {"id": "tsunneko-blue-spring.statsMilestone.total-not-counting", "mood": "smug", "when": ["total"], "text": "{count} all time. I wasn’t counting. The app was. …Nice."},
+      {"id": "tsunneko-blue-spring.statsMilestone.streak-rest", "mood": "worried", "when": ["streak"], "text": "{days} workdays in a row. Good. Just don’t give up sleep for it."},
+      {"id": "tsunneko-blue-spring.statsMilestone.streak-whatever", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. Whatever. …Keep it gently."},
+      {"id": "tsunneko-blue-spring.statsMilestone.week-best", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, your best. Rest well before the next one."},
+      {"id": "tsunneko-blue-spring.statsMilestone.week-tired", "mood": "worried", "when": ["weekRecord"], "text": "Best week yet: {count}. Spring fever? Take an afternoon off anyway."},
+      {"id": "tsunneko-blue-spring.statsMilestone.day-stop", "mood": "worried", "when": ["dayRecord"], "text": "{count} today. A record. Stop now while it’s a nice memory."},
+      {"id": "tsunneko-blue-spring.statsMilestone.day-noticed", "mood": "proud", "when": ["dayRecord"], "text": "Record day, {count}. I noticed. Don’t tell anyone."}
+    ],
+    "achievementUnlocked": [
+      {"id": "tsunneko-blue-spring.achievementUnlocked.ach-fine", "mood": "smug", "text": "“{achievement}”. Fine. I wasn’t waiting for it."},
+      {"id": "tsunneko-blue-spring.achievementUnlocked.ach-tucked", "mood": "pleased", "text": "“{achievement}”. I’ll tuck a blossom behind it. Don’t look at me."}
+    ],
+    "ritualFinished": [
+      {"id": "tsunneko-blue-spring.ritualFinished.daily-fin-gap", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Planned. Is there a gap in it for you? …Good."},
+      {"id": "tsunneko-blue-spring.ritualFinished.daily-fin-ok", "mood": "smug", "when": ["dailyPlanning", "finished"], "text": "Day planned. Acceptable. Now do the first thing on it."},
+      {"id": "tsunneko-blue-spring.ritualFinished.daily-skip-one", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "No plan. Fine. Pick one task and keep the day light."},
+      {"id": "tsunneko-blue-spring.ritualFinished.daily-skip-light", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "Skipped planning. Just don’t say yes to everything today."},
+      {"id": "tsunneko-blue-spring.ritualFinished.shut-fin-off", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shut down. Off you go. Sit in the evening sun."},
+      {"id": "tsunneko-blue-spring.ritualFinished.shut-fin-done", "mood": "pleased", "when": ["shutdown", "finished"], "text": "Shutdown done. {done} today. Leave it there."},
+      {"id": "tsunneko-blue-spring.ritualFinished.shut-fin-closed", "mood": "smug", "when": ["shutdown", "finished"], "text": "Closed for the night. Good. Don’t peek at it later."},
+      {"id": "tsunneko-blue-spring.ritualFinished.shut-skip-stop", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Skipped shutdown. Then just stop. That’s the part that matters."},
+      {"id": "tsunneko-blue-spring.ritualFinished.shut-skip-note", "mood": "smug", "when": ["shutdown", "skipped"], "text": "You skipped shutdown. Fine. Look at tomorrow’s first item once so it stops nagging. Then leave."},
+      {"id": "tsunneko-blue-spring.ritualFinished.weekly-fin-clean", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Clean, like an open window. Keep your days off empty."},
+      {"id": "tsunneko-blue-spring.ritualFinished.weekly-fin-done", "mood": "pleased", "when": ["weeklyReview", "finished"], "text": "Reviewed. {done} this week. Fine. Next week, fewer."},
+      {"id": "tsunneko-blue-spring.ritualFinished.weekly-fin-tidy", "mood": "sleepy", "when": ["weeklyReview", "finished"], "text": "Review finished. Everything has a place again. You can stop thinking about it."},
+      {"id": "tsunneko-blue-spring.ritualFinished.weekly-skip-inbox", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Review skipped. Sweep the inbox, the doormat of your week, and you’re free."},
+      {"id": "tsunneko-blue-spring.ritualFinished.weekly-skip-light", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Next week will try to crowd in. Leave it airy anyway."},
+      {"id": "tsunneko-blue-spring.ritualFinished.annual-fin-season", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Next year, plant fewer things and let them grow."},
+      {"id": "tsunneko-blue-spring.ritualFinished.annual-fin-good", "mood": "pleased", "when": ["annualReview", "finished"], "text": "Annual Review done. Good. I won’t say more. …Well done."},
+      {"id": "tsunneko-blue-spring.ritualFinished.annual-skip-ask", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No Annual Review. Fine. Think of one thing that wilted you this year. Plant less of it."},
+      {"id": "tsunneko-blue-spring.ritualFinished.annual-skip-later", "mood": "smug", "when": ["annualReview", "skipped"], "text": "Skipped the year’s look back. Then choose one goal to water. Just one."}
+    ],
+    "goalClosed": [
+      {"id": "tsunneko-blue-spring.goalClosed.achieved-bloomed", "mood": "proud", "when": ["achieved"], "text": "“{goal}” bloomed. Good. Rest before you plant another."},
+      {"id": "tsunneko-blue-spring.goalClosed.achieved-saw", "mood": "smug", "when": ["achieved"], "text": "So “{goal}” happened. I watched. No fuss. Maybe a small one."},
+      {"id": "tsunneko-blue-spring.goalClosed.dropped-pruned", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Pruning helps the rest grow."},
+      {"id": "tsunneko-blue-spring.goalClosed.dropped-lighter", "mood": "smug", "when": ["dropped"], "text": "Let “{goal}” go. Smart. You look less weighed down."}
+    ],
+    "goalCheckedIn": [
+      {"id": "tsunneko-blue-spring.goalCheckedIn.track-steady", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is coming along at its own pace. Good. Leave the pace exactly as it is."},
+      {"id": "tsunneko-blue-spring.goalCheckedIn.track-growing", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is growing fine. Leave it be."},
+      {"id": "tsunneko-blue-spring.goalCheckedIn.slow-carry", "mood": "worried", "when": ["slow"], "text": "“{goal}” is creeping. Not a crime. Something else is eating its hours. Find that and trim it."},
+      {"id": "tsunneko-blue-spring.goalCheckedIn.slow-season", "mood": "smug", "when": ["slow"], "text": "“{goal}” is a late bloomer. That’s allowed. Give it one small step this week."},
+      {"id": "tsunneko-blue-spring.goalCheckedIn.stuck-soil", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t sprouted. Some seeds need a nudge: one tiny step, after a rest."},
+      {"id": "tsunneko-blue-spring.goalCheckedIn.stuck-what", "mood": "annoyed", "when": ["stuck"], "text": "What’s blocking “{goal}”? Write it down. That’s the next step."}
+    ],
+    "inboxCleared": [
+      {"id": "tsunneko-blue-spring.inboxCleared.cleared-swept", "mood": "pleased", "text": "The doormat is clean. It took sweeping {count} things off it, but clean."},
+      {"id": "tsunneko-blue-spring.inboxCleared.cleared-quiet", "mood": "smug", "text": "{count} gone. Now I can hear the birds again."}
+    ],
+    "projectSwapped": [
+      {"id": "tsunneko-blue-spring.projectSwapped.swap-turn", "mood": "smug", "text": "“{project}” first now. It was its turn. Fine."},
+      {"id": "tsunneko-blue-spring.projectSwapped.swap-sun", "mood": "pleased", "text": "Moved “{project}” into the sun. Give it a steady pace."}
+    ],
+    "taskDropped": [
+      {"id": "tsunneko-blue-spring.taskDropped.dropped-weed", "mood": "pleased", "text": "“{task}”, {days} days old. Weeded out. Good."},
+      {"id": "tsunneko-blue-spring.taskDropped.dropped-better", "mood": "smug", "text": "Dropped “{task}” after {days} days. You won’t miss it. I won’t either."}
+    ],
+    "welcomeBack": [
+      {"id": "tsunneko-blue-spring.welcomeBack.back-noticed", "mood": "smug", "text": "{days} days. Didn’t notice. …The blossoms did. Welcome back."},
+      {"id": "tsunneko-blue-spring.welcomeBack.back-slow", "mood": "pleased", "text": "Back after {days} days. Start with one thing. Not everything."},
+      {"id": "tsunneko-blue-spring.welcomeBack.back-long", "mood": "worried", "when": ["long"], "text": "{days} days away. Good, if you rested. Ease in. Daily planning first."},
+      {"id": "tsunneko-blue-spring.welcomeBack.back-backlog", "mood": "worried", "when": ["backlog"], "text": "A few deadlines wilted while you were gone. They’re only lists. Open Missed and settle the first."}
+    ],
+    "weekRecap": [
+      {"id": "tsunneko-blue-spring.weekRecap.recap-done", "mood": "smug", "text": "{done} last week. Fine. Don’t try to beat it just to beat it."},
+      {"id": "tsunneko-blue-spring.weekRecap.recap-steady", "mood": "pleased", "text": "{done} last week. Slow growth is still growth. Keep watering, not flooding."},
+      {"id": "tsunneko-blue-spring.weekRecap.recap-better", "mood": "pleased", "when": ["better"], "text": "{before} the week before, {done} last week. Growing. Don’t water it with overtime."},
+      {"id": "tsunneko-blue-spring.weekRecap.recap-record", "mood": "proud", "when": ["record"], "text": "Best week on record: {done}. I’d like the next one to include naps."},
+      {"id": "tsunneko-blue-spring.weekRecap.recap-quiet", "mood": "pleased", "when": ["quiet"], "text": "Nothing ticked last week. Bulbs spend months underground looking idle. One small thing today."},
+      {"id": "tsunneko-blue-spring.weekRecap.recap-quiet-roots", "mood": "sleepy", "when": ["quiet"], "text": "Nothing ticked last week. Roots grow underground. Begin gently."}
+    ],
+    "streaksSafe": [
+      {"id": "tsunneko-blue-spring.streaksSafe.streaks-pause", "mood": "sleepy", "text": "Your daily streaks stay in the seed packet through the days off. Not planted, not lost. Finish today; it still counts."},
+      {"id": "tsunneko-blue-spring.streaksSafe.streaks-wait", "mood": "smug", "text": "Not my problem, but I hung your daily streaks on my blossom wreath for your time off. Not one petal falls. Today still counts."}
+    ]
+  }
+}

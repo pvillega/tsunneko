@@ -1,0 +1,125 @@
+{
+  "id": "turtle-winter",
+  "name": "Kame · Winter",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a snowflake pompom beanie who thinks winter is proof that slow wins and keeps you warm company until the thaw.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-winter.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. Frozen in place won’t thaw it. Warm up with five minutes on it." },
+      { "id": "turtle-winter.overdue.deadline-second", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” is late. Cold hands are no excuse. Do the first easy bit, then the next." },
+      { "id": "turtle-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} got snowed under. Find it in Missed. Done or Drop." },
+      { "id": "turtle-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "{day}’s “{appointment}” is still sitting in Missed, frosting over. Done or Drop it." }
+    ],
+    "headsUp": [
+      { "id": "turtle-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Scarf, keys, door. Icy roads don’t like sprinters." },
+      { "id": "turtle-winter.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes before “{event}”. Layer up now. I’ll wait inside my shell." },
+      { "id": "turtle-winter.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. Wrap your hands round something warm and begin." },
+      { "id": "turtle-winter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Your planned time for “{task}”. I’d say get going, but slow and steady is fine by me." },
+      { "id": "turtle-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? It’s gone cold. Send a short, friendly reminder." },
+      { "id": "turtle-winter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is frozen somewhere. A quick message might thaw it." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-winter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Turtles barely move in winter. Plan accordingly: three things, max." },
+      { "id": "turtle-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write down where you were and go somewhere with a heater." },
+      { "id": "turtle-winter.ritualDue.weeklyreview", "mood": "pleased", "when": ["weeklyReview"], "text": "Weekly Review. Brush the snow off the week and see what’s underneath." },
+      { "id": "turtle-winter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year sits behind us. Let’s look at it by the fire." },
+      { "id": "turtle-winter.ritualDue.any", "mood": "sleepy", "text": "The ritual’s here. I’m cosy and in no rush, but I’m not letting you skip it." }
+    ],
+    "overLimit": [
+      { "id": "turtle-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, and {limit} is your limit. Put one away for spring." },
+      { "id": "turtle-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals when you said {limit}. Too many snowballs. Let one melt." },
+      { "id": "turtle-winter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? It’s winter. Days are short. {limit} will do, thank you." },
+      { "id": "turtle-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is snowed in. Dig out one thing and move it later." },
+      { "id": "turtle-winter.overLimit.any", "mood": "annoyed", "text": "You’re carrying more than a snowplough. Set one thing down in the drift." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-winter.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the Inbox, drifting like snow. Shovel a few now." },
+      { "id": "turtle-winter.inboxGrowing.any-second", "mood": "worried", "text": "The Inbox has {count} waiting. Sort them before they pack into ice." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-winter.projectStarving.any", "mood": "worried", "text": "“{project}” was left out on the ice. Paddle over with one small task before it freezes in." },
+      { "id": "turtle-winter.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}” hasn’t been touched in ages. Ten minutes. Thaw it out." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-winter.taskCompleted.any", "mood": "pleased", "text": "Done. Warm work. Take a sip of something hot before the next one." },
+      { "id": "turtle-winter.taskCompleted.any-second", "mood": "smug", "text": "Finished, and without slipping on the ice. Careful wins again." },
+      { "id": "turtle-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, in this weather? Fine. You may have the warm spot." },
+      { "id": "turtle-winter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s empty. Blanket, beanie, nap. Doctor’s orders. Well, turtle’s orders." }
+    ],
+    "freeGap": [
+      { "id": "turtle-winter.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. Plenty for “{task}”. Don’t spend them staring at the snow." },
+      { "id": "turtle-winter.freeGap.any-second", "mood": "pleased", "text": "{minutes} min of calm. Tuck into “{task}” while the kettle boils." }
+    ],
+    "idle": [
+      { "id": "turtle-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of brumation. A turtle approves. Now stretch and check Now." },
+      { "id": "turtle-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a peep. Cold got you? Pick the warmest, easiest task." },
+      { "id": "turtle-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has hit Snooze three times. Winter’s long enough without that. Shrink it." },
+      { "id": "turtle-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Three Snoozes for “{task}”? Even I wake up eventually. Find a tiny first step." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-winter.endOfDay.any", "mood": "sleepy", "text": "{time} and pitch dark. Close up and come in from the cold." },
+      { "id": "turtle-winter.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. The rest can hibernate until tomorrow. I’m already halfway asleep." },
+      { "id": "turtle-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Winter days are heavy. Choose one small start for tomorrow." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, total. Like snow. Flake by flake, then a whole field." },
+      { "id": "turtle-winter.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} Dones. Slow and steady, and here we are. I won’t say I told you so. Loudly." },
+      { "id": "turtle-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row, through the cold. Sturdy. Keep the same pace." },
+      { "id": "turtle-winter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak in winter. That takes a stubborn heart. I’d know." },
+      { "id": "turtle-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record, in the dark months. Rest well this weekend of yours." },
+      { "id": "turtle-winter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Who needs sunshine? Take the next one gently." },
+      { "id": "turtle-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! A record. Now off to the fire with you." },
+      { "id": "turtle-winter.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "{count} today, your best ever. Don’t freeze up tomorrow. Take it easy." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Earned through the cold, step by careful step." },
+      { "id": "turtle-winter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Here. My pompom bobbed for you. That’s rare." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. I’d clap, but my flippers are cold. Start the first thing in Now." },
+      { "id": "turtle-winter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, and nobody slipped. That’s how winter’s done." },
+      { "id": "turtle-winter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. All right. Check Now once before you curl up." },
+      { "id": "turtle-winter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "You skipped the ritual. Too cold? Next time, do it with a hot drink." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done. A long cold swim, and you never stopped. I’m proud." },
+      { "id": "turtle-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Warm your hands on that one for a while." },
+      { "id": "turtle-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A turtle travels light into the cold months. Smart move." },
+      { "id": "turtle-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let go of “{goal}”? Good. Winter’s for carrying only what keeps you warm." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-winter.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Steady through the snow. Keep doing that." },
+      { "id": "turtle-winter.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along. A little each week keeps it from freezing." },
+      { "id": "turtle-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Winter’s slow too. Pick one step and repeat it weekly." },
+      { "id": "turtle-winter.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? My natural speed. Schedule one small task and trust it." },
+      { "id": "turtle-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is frozen solid. Chip at it from a different side this week." },
+      { "id": "turtle-winter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved since the first frost. Rewrite the next step. Smaller." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-winter.inboxCleared.any", "mood": "proud", "text": "All {count} gone. The Inbox is as still as a frozen pond, and I’m the only turtle on it. Lovely." },
+      { "id": "turtle-winter.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. In winter. You’re showing off. I’ll allow it." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-winter.projectSwapped.any", "mood": "pleased", "text": "“{project}” is the active one now. Warm up with its easiest task." },
+      { "id": "turtle-winter.projectSwapped.any-second", "mood": "smug", "text": "“{project}”, is it? Fine. Bundle up and take the first small step." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-winter.taskDropped.any", "mood": "pleased", "text": "“{task}” let go. One less thing to shovel. Good." },
+      { "id": "turtle-winter.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” sitting in the snow. Gone now. Should’ve happened sooner." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-winter.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Shake off the snow. Start with one thing from Now." },
+      { "id": "turtle-winter.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Things piled up like drifts. Clear the oldest first. Slowly." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-winter.weekRecap.any", "mood": "smug", "text": "Another week under the ice. Look back, then pick this week’s one big thing." },
+      { "id": "turtle-winter.weekRecap.any-second", "mood": "proud", "text": "{done} Dones last week, in the cold and dark. Not bad. Not bad at all." },
+      { "id": "turtle-winter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. Winter is. Pick something tiny and thaw out today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-winter.streaksSafe.any", "mood": "sleepy", "text": "Do today’s tasks, then rest. Days off pause your daily streaks, safe as seeds under snow." },
+      { "id": "turtle-winter.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks won’t freeze over during time off. They wait. Finish today first." }
+    ]
+  }
+}

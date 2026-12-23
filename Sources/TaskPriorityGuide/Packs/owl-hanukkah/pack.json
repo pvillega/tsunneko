@@ -1,0 +1,127 @@
+{
+  "id": "owl-hanukkah",
+  "name": "Fuku · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian with a blue and silver dreidel clip who fines you for overdue tasks in minutes, then saves you the seat nearest the menorah's glow.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-hanukkah.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. The fine is the usual: five minutes, starting now." },
+      { "id": "owl-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is waiting since {when}. Small lights add up. Start with one small part." },
+      { "id": "owl-hanukkah.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} has gone by. In Missed, choose Done or Drop. Then latkes." },
+      { "id": "owl-hanukkah.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "My register shows “{appointment}”, {day}, still open. Close it in Missed. Fee waived." }
+    ],
+    "headsUp": [
+      { "id": "owl-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Bookmark the page. Coat on." },
+      { "id": "owl-hanukkah.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}” and you’re still here. Leave the doughnuts. Go." },
+      { "id": "owl-hanukkah.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "It takes {travel} min to reach “{event}”, which starts in {minutes}. Off you go." },
+      { "id": "owl-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. A note from yourself, right on time. Follow it." },
+      { "id": "owl-hanukkah.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "It’s the moment you set for “{task}”. One candle at a time. Begin." },
+      { "id": "owl-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t turned up. Write a short note and ask." },
+      { "id": "owl-hanukkah.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} has “{waiting}”, I believe. A polite reminder. Spin it no further." },
+      { "id": "owl-hanukkah.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "No sign of “{waiting}” yet. A single kind message usually does it." }
+    ],
+    "ritualDue": [
+      { "id": "owl-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. One task to light first. The rest follow." },
+      { "id": "owl-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Bookmark the page, name tomorrow’s first step. The menorah is waiting at home." },
+      { "id": "owl-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Some projects are running low on oil. Find them." },
+      { "id": "owl-hanukkah.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which small effort lasted far longer than you expected?" },
+      { "id": "owl-hanukkah.ritualDue.any", "mood": "smug", "text": "It’s ritual time. I’ve kept the seat by the window light free. Sit." }
+    ],
+    "overLimit": [
+      { "id": "owl-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Every one needs oil. Return one to the shelf." },
+      { "id": "owl-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Pause one. It will keep." },
+      { "id": "owl-hanukkah.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on one evening? Keep {limit}. The candles burn for a reason, not a race." },
+      { "id": "owl-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overfull. Strike one item. Keep the evenings for family." },
+      { "id": "owl-hanukkah.overLimit.any", "mood": "annoyed", "text": "Over the limit. Return something before you take anything new." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox. Spinning in circles, like a dreidel. Stop one." },
+      { "id": "owl-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. Clarify the oldest. Gimel for good order." }
+    ],
+    "projectStarving": [
+      { "id": "owl-hanukkah.projectStarving.any", "mood": "worried", "text": "“{project}” is on the back shelf with no light on it. Ten minutes by the menorah, please." },
+      { "id": "owl-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is waiting on the back shelf. One action brings it forward." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-hanukkah.taskCompleted.any", "mood": "pleased", "text": "Done. Another light added. I’ve made a note." },
+      { "id": "owl-hanukkah.taskCompleted.any-second", "mood": "smug", "text": "Finished. My dreidel clip spun. All on its own. Next task." },
+      { "id": "owl-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. The room is getting brighter." },
+      { "id": "owl-hanukkah.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go and spin a dreidel. Win me some chocolate coins." }
+    ],
+    "freeGap": [
+      { "id": "owl-hanukkah.freeGap.any", "mood": "smug", "text": "Spin the dreidel: it lands on “{task}”. The gap is {minutes} min. You have time." },
+      { "id": "owl-hanukkah.freeGap.any-second", "mood": "pleased", "text": "{minutes} free minutes. Bring “{task}” to the chair near the menorah’s glow. I kept it warm." }
+    ],
+    "idle": [
+      { "id": "owl-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without activity. Latke coma? One small task, then rest." },
+      { "id": "owl-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet for {hours} hours. Stuck? Start with the tiniest piece." },
+      { "id": "owl-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It’s gone round like a dreidel. Land it: keep or Drop." },
+      { "id": "owl-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps being postponed. Shrink it, or Drop it with no regrets." }
+    ],
+    "endOfDay": [
+      { "id": "owl-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}. My lamps go off. Yours, at the window, stay on. Home." },
+      { "id": "owl-hanukkah.endOfDay.any-second", "mood": "sleepy", "text": "{time}. Another night of candles to enjoy. Leave tomorrow’s step on the desk and go." },
+      { "id": "owl-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Some evenings are for family. Pick tomorrow’s first small task." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done overall. Many small lights. A great deal of glow." },
+      { "id": "owl-hanukkah.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} on the finished shelf. I’ve polished the silver label." },
+      { "id": "owl-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. Night after night. Impressive." },
+      { "id": "owl-hanukkah.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} work days straight. Your card shines like a silver dreidel." },
+      { "id": "owl-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} done this week. Best on record. You may hum a tune. Softly, please." },
+      { "id": "owl-hanukkah.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in one week, a new best. I’m adding a silver line to the ledger." },
+      { "id": "owl-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a record. My dreidel clip is spinning." },
+      { "id": "owl-hanukkah.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "A record day: {count}. Enough. Go and eat something fried." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. On the shelf in blue and silver. Front row." },
+      { "id": "owl-hanukkah.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. You earned this. I’ve recorded it carefully." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Clear, bright and tidy." },
+      { "id": "owl-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Small, steady, and it lasted. My favourite kind of work." },
+      { "id": "owl-hanukkah.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Leave one note so tomorrow starts in the light." },
+      { "id": "owl-hanukkah.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. Then tomorrow’s first task, written down now, please." }
+    ],
+    "goalClosed": [
+      { "id": "owl-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. It lasted longer than anyone expected. Well done." },
+      { "id": "owl-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” achieved. Latkes all round, my treat. Pick the next goal once the plates are cleared." },
+      { "id": "owl-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” set aside. Keeping fewer lights burning well is wisdom." },
+      { "id": "owl-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "No more “{goal}”. Good. Your oil goes further now." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-hanukkah.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Steady as a well-tended flame." },
+      { "id": "owl-hanukkah.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going nicely. Add a little each day, as you are." },
+      { "id": "owl-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. One more step each week, and it grows." },
+      { "id": "owl-hanukkah.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dim. Give it one dated task this week." },
+      { "id": "owl-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s the question? Ask someone at the table." },
+      { "id": "owl-hanukkah.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t spinning. Give it a smaller push: one tiny step." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-hanukkah.inboxCleared.any", "mood": "proud", "text": "From {count} to zero. The inbox is clear and bright." },
+      { "id": "owl-hanukkah.inboxCleared.any-second", "mood": "pleased", "text": "Empty inbox. A quiet, well-lit shelf. Very nice." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-hanukkah.projectSwapped.any", "mood": "pleased", "text": "“{project}” moves to the front shelf. Kindle it with one next action." },
+      { "id": "owl-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "“{project}” has its turn. Next action, please. Then gelt." }
+    ],
+    "taskDropped": [
+      { "id": "owl-hanukkah.taskDropped.any", "mood": "pleased", "text": "After {days} days, “{task}” is off the list. Less to carry through the long nights." },
+      { "id": "owl-hanukkah.taskDropped.any-second", "mood": "smug", "text": "“{task}” withdrawn. No fine. More room on the shelf." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-hanukkah.welcomeBack.any", "mood": "pleased", "text": "Back from {days} days away. Chag sameach. Your seat by the window light is warm. Open Now." },
+      { "id": "owl-hanukkah.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days. Full of latkes, I assume. Check Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-hanukkah.weekRecap.any", "mood": "smug", "text": "Last week is shelved. What small thing kept you going? Do it again." },
+      { "id": "owl-hanukkah.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Steady light. Well done." },
+      { "id": "owl-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No Dones last week. One small light is a start. Pick a task today." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Silver-stamped promise: your daily streaks hold still through your days off. Close today’s work before you go." },
+      { "id": "owl-hanukkah.streaksSafe.any-second", "mood": "smug", "text": "Library note: daily streaks rest during time off and don’t go out. Today’s work comes first." }
+    ]
+  }
+}

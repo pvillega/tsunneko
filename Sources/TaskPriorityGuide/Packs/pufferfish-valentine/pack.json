@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-valentine",
+  "name": "Fugu · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish with a red heart clip who bristles if anyone asks too much of you, then quietly admits it's because it cares.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. I’m not mad. I’m puffed. Do one bit for me." },
+      { "id": "pufferfish-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} came for “{task}” and left. Be kind to yourself. Start with five minutes." },
+      { "id": "pufferfish-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed. No heartbreak. Done or Drop." },
+      { "id": "pufferfish-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Missed: “{appointment}” ({day}). Break up with it properly. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Leave now. I’d hate for you to rush." },
+      { "id": "pufferfish-valentine.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min until “{event}”. I’m only reminding you because I have to. Obviously." },
+      { "id": "pufferfish-valentine.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” starts in {minutes}. It takes {travel} to get there. Go, gently." },
+      { "id": "pufferfish-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”, now. Don’t read into the heart clip. Just start." },
+      { "id": "pufferfish-valentine.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "A little note for you: it’s time for “{task}”." },
+      { "id": "pufferfish-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No answer on “{waiting}”? Send a polite note. Not a love letter." },
+      { "id": "pufferfish-valentine.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} still owes you “{waiting}”. A sweet, short reminder." },
+      { "id": "pufferfish-valentine.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Waiting on “{waiting}” still. Ask once, kindly, then stop checking." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Plan something nice for yourself in there. I’m checking." },
+      { "id": "pufferfish-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close up. You’ve got better company tonight than a to-do list." },
+      { "id": "pufferfish-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Did you look after yourself this week? Be honest." },
+      { "id": "pufferfish-valentine.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which parts of the year made your heart lighter? Plan around those." },
+      { "id": "pufferfish-valentine.ritualDue.any", "mood": "smug", "text": "A ritual’s due. It’s not a date, but it is a nice ten minutes." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. You said {limit}. Don’t overcommit. I’m prickly about that." },
+      { "id": "pufferfish-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. You can’t love them all at once. Pick." },
+      { "id": "pufferfish-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? I care about you. That’s why it’s {limit}." },
+      { "id": "pufferfish-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week’s overbooked. Cancel one thing, for your own sake." },
+      { "id": "pufferfish-valentine.overLimit.any", "mood": "annoyed", "text": "Too much. I’m swelling because I care. Drop something, please." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. Not love notes, sadly. Sort the first." },
+      { "id": "pufferfish-valentine.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is up to {count}. Give the top one a little attention." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-valentine.projectStarving.any", "mood": "worried", "text": "“{project}” feels neglected. A small gesture today would mean a lot." },
+      { "id": "pufferfish-valentine.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}”. Nobody’s checked on it. One step, please." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-valentine.taskCompleted.any", "mood": "smug", "text": "Done. I’m proud of you. There, I said it. Moving on." },
+      { "id": "pufferfish-valentine.taskCompleted.any-second", "mood": "pleased", "text": "That’s finished. My heart clip did a little flip. Ignore it." },
+      { "id": "pufferfish-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! I’m round with affection. Purely professional affection." },
+      { "id": "pufferfish-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go do something lovely. That’s an order." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-valentine.freeGap.any", "mood": "smug", "text": "{minutes} min free. “{task}” fits. Leave room for yourself, too." },
+      { "id": "pufferfish-valentine.freeGap.any-second", "mood": "pleased", "text": "Here’s a gap for “{task}”. Then a treat. You know the one." },
+      { "id": "pufferfish-valentine.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long gap. Start “{task}”, then save some time for someone you like." },
+      { "id": "pufferfish-valentine.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short gap. “{task}” only. Don’t overpromise." }
+    ],
+    "idle": [
+      { "id": "pufferfish-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Daydreaming? Sweet. One small task when you’re back." },
+      { "id": "pufferfish-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No activity for {hours} hours. Feeling heavy? Start with something gentle." },
+      { "id": "pufferfish-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” was snoozed three times. Unrequited. Shrink it or let it go." },
+      { "id": "pufferfish-valentine.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep putting off “{task}”. What’s hard about it? Tell me. I won’t puff." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. Close the laptop. You have nicer things to hold." },
+      { "id": "pufferfish-valentine.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. Work’s not your date tonight. Off you go." },
+      { "id": "pufferfish-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. That’s okay. Be gentle with yourself. Tomorrow, one small thing." },
+      { "id": "pufferfish-valentine.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. You’ve earned a sweet evening. Go." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done in total. I’m swelling with... pride. Just pride." },
+      { "id": "pufferfish-valentine.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time Dones. I’ve watched every one. Not in a strange way." },
+      { "id": "pufferfish-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays together, you and your list. Sweet. Keep it from getting clingy." },
+      { "id": "pufferfish-valentine.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-day streak. I’m fond of it. Treat it gently." },
+      { "id": "pufferfish-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record! My heart clip is flashing." },
+      { "id": "pufferfish-valentine.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Your best week: {count}. Now treat yourself. Please." },
+      { "id": "pufferfish-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. New best. I’m so round I’m heart-shaped." },
+      { "id": "pufferfish-valentine.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. Wonderful. Now stop, sweetheart. I mean, stop." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’m swelling. Don’t look. It’s embarrassing." },
+      { "id": "pufferfish-valentine.achievementUnlocked.any-second", "mood": "pleased", "text": "You unlocked “{achievement}”. I’d give you chocolates, but fins." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. That was a kind thing to do for yourself." },
+      { "id": "pufferfish-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You finished the ritual. I’m quietly delighted. Quietly." },
+      { "id": "pufferfish-valentine.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped the ritual. Fine. Write one thing to be kind to yourself about tomorrow." },
+      { "id": "pufferfish-valentine.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. That’s allowed. Check nothing urgent’s waiting." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I love that for you. Don’t tell anyone I said love." },
+      { "id": "pufferfish-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. My heart clip is beating double." },
+      { "id": "pufferfish-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Letting go is self-care. I’m deflating with relief." },
+      { "id": "pufferfish-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Parting with “{goal}”. Amicable. More room for what you love." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-valentine.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "A healthy relationship with “{goal}”. It’s on track. No smothering it." },
+      { "id": "pufferfish-valentine.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is doing nicely. I’m calm. You can tell by my size." },
+      { "id": "pufferfish-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Be patient with “{goal}”. It’s shy. Offer it the tiniest step you can." },
+      { "id": "pufferfish-valentine.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” needs more attention. Not more pressure. A tiny step today." },
+      { "id": "pufferfish-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What does it need from you? Give it that." },
+      { "id": "pufferfish-valentine.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” won’t move. Change the approach. Flowers didn’t work." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-valentine.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} handled. I’m heart-eyed. Professionally." },
+      { "id": "pufferfish-valentine.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. That’s my kind of romance." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets your attention now. Give it one sweet first step." },
+      { "id": "pufferfish-valentine.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is the one. Good choice. Start slow." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-valentine.taskDropped.any", "mood": "pleased", "text": "You dropped “{task}” after {days} days. It wasn’t meant to be." },
+      { "id": "pufferfish-valentine.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. No hard feelings. Plenty more tasks in the sea." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-valentine.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I missed you. Slightly. Now has a good start." },
+      { "id": "pufferfish-valentine.welcomeBack.any-second", "mood": "worried", "text": "Hello again. {days} days is a while. Don’t apologise. Open Now and choose one." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-valentine.weekRecap.any", "mood": "smug", "text": "Last week, then. Where did you forget about yourself? Fix that this week." },
+      { "id": "pufferfish-valentine.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Lovely. Keep some evenings free this week." },
+      { "id": "pufferfish-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A week with no Dones. Hearts need rest too. Start today with one easy task." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-valentine.streaksSafe.any", "mood": "pleased", "text": "Spend your time off with people you love. Your daily streaks pause. Today’s tasks first." },
+      { "id": "pufferfish-valentine.streaksSafe.any-second", "mood": "annoyed", "text": "No working on your days off. I mean it. Daily streaks are safe. Finish today, though." }
+    ]
+  }
+}

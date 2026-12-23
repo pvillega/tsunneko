@@ -1,0 +1,148 @@
+{
+  "id": "tsunneko-white-halloween",
+  "name": "Shiro · Halloween",
+  "theme": "seasonal",
+  "tone": "A fussy white cat who crosses half your list out for breathing room, and in a witch hat is tired of everyone calling the white fur a ghost costume.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-white-halloween.overdue.haunting", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been haunting the list since {when}. Ghosts leave when you finish their business. Write the first step." },
+      { "id": "tsunneko-white-halloween.overdue.cobweb", "mood": "worried", "when": ["deadline"], "text": "There’s a cobweb on “{task}”, which went overdue. I’ll dust it off if you give it five minutes." },
+      { "id": "tsunneko-white-halloween.overdue.not-a-ghost", "mood": "smug", "when": ["deadline"], "text": "“{task}” is late. And no, I’m not dressed as a ghost. This is just my fur. Do the small part now." },
+      { "id": "tsunneko-white-halloween.overdue.missed-creak", "mood": "worried", "when": ["missed"], "text": "Something creaks in Missed: “{appointment}”, from {day}. Done or Drop, and the noise stops." },
+      { "id": "tsunneko-white-halloween.overdue.missed-lantern", "mood": "annoyed", "when": ["missed"], "text": "I held a pumpkin lantern up to Missed and found “{appointment}”. Done if you went, Drop if you didn’t." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-white-halloween.headsUp.commitment-broom", "mood": "worried", "when": ["commitment"], "text": "Broom in the cupboard, please: “{event}” is {minutes} min away. Mark your page with a feather." },
+      { "id": "tsunneko-white-halloween.headsUp.commitment-cauldron", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Take the cauldron off the heat. Don’t start a new potion." },
+      { "id": "tsunneko-white-halloween.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "{travel} min to reach “{event}”, {minutes} until it starts. Even witches leave on time." },
+      { "id": "tsunneko-white-halloween.headsUp.cue-midnight", "mood": "pleased", "when": ["cue"], "text": "The hour you set for “{task}” has struck. Not midnight, thankfully. Begin." },
+      { "id": "tsunneko-white-halloween.headsUp.cue-spell", "mood": "smug", "when": ["cue"], "text": "“{task}”. That’s the spell. Say it once and start." },
+      { "id": "tsunneko-white-halloween.headsUp.followup-ghosted", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has gone quiet, like a ghost. A short message to summon it." },
+      { "id": "tsunneko-white-halloween.headsUp.followup-person", "mood": "pleased", "when": ["followUp"], "text": "Knock on {person}’s door about “{waiting}”. Politely. No tricks." },
+      { "id": "tsunneko-white-halloween.headsUp.followup-plain", "mood": "worried", "when": ["followUp"], "text": "Still nothing about “{waiting}”. Send one short, unspooky nudge." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-white-halloween.ritualDue.any-candle", "mood": "smug", "text": "A ritual is due. One candle, one list, one cat watching. Short version." },
+      { "id": "tsunneko-white-halloween.ritualDue.any-sweep", "mood": "pleased", "text": "Ritual time. Bring the broom. For sweeping, not flying." },
+      { "id": "tsunneko-white-halloween.ritualDue.plan-potion", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. A good potion has few ingredients. So does a good day." },
+      { "id": "tsunneko-white-halloween.ritualDue.shutdown-dark", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. It’s getting dark and things go bump. Leave tomorrow one line and come away." },
+      { "id": "tsunneko-white-halloween.ritualDue.weekly-cobwebs", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. The list has cobwebs. I’ve brought the duster; you point." },
+      { "id": "tsunneko-white-halloween.ritualDue.annual-spirits", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Which bits of the year are still haunting you? Name one and lay it to rest." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-white-halloween.overLimit.any-cauldron", "mood": "annoyed", "text": "That cauldron’s boiling over. Ladle something out." },
+      { "id": "tsunneko-white-halloween.overLimit.any-witch", "mood": "worried", "text": "Too much, even for a witch. Cross something out before it bubbles over." },
+      { "id": "tsunneko-white-halloween.overLimit.projects-brew", "mood": "annoyed", "when": ["projects"], "text": "The cauldron is rated for {limit} {kind} projects. You’ve tipped in {projects}. Ladle one out into Someday." },
+      { "id": "tsunneko-white-halloween.overLimit.goals-area", "mood": "worried", "when": ["goals"], "text": "{goals} goals in “{area}”. The spell book allows {limit}. Let one go." },
+      { "id": "tsunneko-white-halloween.overLimit.plan-candy", "mood": "annoyed", "when": ["plan"], "text": "Nobody eats {tasks} sweets in one night and feels well after. Keep {limit} in the bag." },
+      { "id": "tsunneko-white-halloween.overLimit.hours-percent", "mood": "worried", "when": ["hours"], "text": "{percent}. I checked twice and screamed once. Clear one evening, for both our sakes." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-white-halloween.inboxGrowing.cobwebs", "mood": "annoyed", "text": "Spiders have moved into the inbox; {count} webs so far. Brush away the top one and see what’s under it." },
+      { "id": "tsunneko-white-halloween.inboxGrowing.candy", "mood": "smug", "text": "{count} items in the inbox bag. Pick the top one. No tricks." },
+      { "id": "tsunneko-white-halloween.inboxGrowing.oldest", "mood": "worried", "text": "There’s a note at the bottom of the inbox from {days} days ago, and it’s grown fangs. Deal with it before it bites." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-white-halloween.projectStarving.ghost", "mood": "worried", "text": "“{project}” is fading like a ghost. Give it one small task to stay solid." },
+      { "id": "tsunneko-white-halloween.projectStarving.attic", "mood": "annoyed", "text": "Someone locked “{project}” in the attic with the old costumes. Let it down for one line today." },
+      { "id": "tsunneko-white-halloween.projectStarving.days", "mood": "worried", "text": "{days} days, and “{project}” has started moaning in the walls. Five minutes should quiet it." },
+      { "id": "tsunneko-white-halloween.projectStarving.share", "mood": "annoyed", "text": "“{project}” gets a sad {share} of your hours, like the last toffee in the bowl. Swap to this project once." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-white-halloween.taskCompleted.vanished", "mood": "pleased", "text": "Done. It vanished. Proper magic." },
+      { "id": "tsunneko-white-halloween.taskCompleted.swept", "mood": "pleased", "text": "Finished. One less cobweb. I like the corner better already." },
+      { "id": "tsunneko-white-halloween.taskCompleted.grudge", "mood": "smug", "text": "Ticked. I’d cackle, but that’s undignified." },
+      { "id": "tsunneko-white-halloween.taskCompleted.milestone-pumpkins", "mood": "proud", "when": ["milestone"], "text": "{done} done today. A neat row of pumpkins on the step. Good." },
+      { "id": "tsunneko-white-halloween.taskCompleted.milestone-spell", "mood": "proud", "when": ["milestone"], "text": "{done} ticks today. If that’s a spell, keep casting. Slowly." },
+      { "id": "tsunneko-white-halloween.taskCompleted.clear-moon", "mood": "smug", "when": ["clear"], "text": "Now is empty. A clear night, a full moon, nothing to do. Perfect." },
+      { "id": "tsunneko-white-halloween.taskCompleted.clear-treat", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now. That’s the treat. Eat it slowly." },
+      { "id": "tsunneko-white-halloween.taskCompleted.weekday-lurker", "mood": "proud", "text": "That one had lurked since {weekday}. Exorcised. Good work." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-white-halloween.freeGap.gap-fits", "mood": "smug", "text": "{minutes} min until the next thing. “{task}” fits. Everything else stays in the cupboard." },
+      { "id": "tsunneko-white-halloween.freeGap.gap-pick", "mood": "pleased", "text": "I’ve stirred the pot: {minutes} min, and “{task}” floated up. Start that." },
+      { "id": "tsunneko-white-halloween.freeGap.short-flit", "mood": "worried", "when": ["short"], "text": "A short gap. Flit through the start of “{task}”, then stop. Like a bat." },
+      { "id": "tsunneko-white-halloween.freeGap.long-quiet", "mood": "pleased", "when": ["long"], "text": "Hours of dark, quiet time. Light one candle for “{task}” and leave the rest of the house unlit." }
+    ],
+    "idle": [
+      { "id": "tsunneko-white-halloween.idle.idle-costume", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of nothing on the page. If you’re off stitching a costume somewhere, fine. Otherwise, one small item." },
+      { "id": "tsunneko-white-halloween.idle.idle-spooky", "mood": "worried", "when": ["idle"], "text": "Spooky silence for {hours} hours. When you’re back, try the easiest thing on Now." },
+      { "id": "tsunneko-white-halloween.idle.snoozed-zombie", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has risen from Snooze again, arms out, groaning. Zombies stop at one step, or at Drop." },
+      { "id": "tsunneko-white-halloween.idle.snoozed-lay-rest", "mood": "worried", "when": ["snoozed"], "text": "Snoozed “{task}” again. Either shrink it to one step or lay it to rest with Drop." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-white-halloween.endOfDay.close-candle", "mood": "sleepy", "text": "{time}. Blow out the candle. Working hours are done." },
+      { "id": "tsunneko-white-halloween.endOfDay.close-door", "mood": "sleepy", "text": "It’s {time}. Close the door on the list. Nothing in it will come for you tonight." },
+      { "id": "tsunneko-white-halloween.endOfDay.nothing-moon", "mood": "pleased", "when": ["nothingDone"], "text": "No ticks today. The moon does nothing visible all day and still matters. Rest." },
+      { "id": "tsunneko-white-halloween.endOfDay.nothing-kind", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked. Some work is invisible, like me in the snow. Close the page." },
+      { "id": "tsunneko-white-halloween.endOfDay.good-haul", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. A proper haul. Stop knocking on doors." },
+      { "id": "tsunneko-white-halloween.endOfDay.good-enough", "mood": "proud", "when": ["goodDay"], "text": "{done} things done. That’s plenty of magic for one day. Hat off." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-white-halloween.statsMilestone.total-spells", "mood": "proud", "when": ["total"], "text": "{count} done, all time. My spell book has fewer pages than your finished list." },
+      { "id": "tsunneko-white-halloween.statsMilestone.total-pumpkins", "mood": "pleased", "when": ["total"], "text": "{count} done in total. More than all the pumpkins on the street." },
+      { "id": "tsunneko-white-halloween.statsMilestone.streak-moons", "mood": "pleased", "when": ["streak"], "text": "{days} workdays and not one skipped. The moon changes more than you do. Good." },
+      { "id": "tsunneko-white-halloween.statsMilestone.streak-quiet", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. No tricks, just work. I respect that." },
+      { "id": "tsunneko-white-halloween.statsMilestone.week-best", "mood": "proud", "when": ["weekRecord"], "text": "A best-ever week of {count}. That’s genuinely frightening. I’m hiding behind the cauldron to admire it." },
+      { "id": "tsunneko-white-halloween.statsMilestone.week-brew", "mood": "pleased", "when": ["weekRecord"], "text": "A record week: {count}. Whatever’s in the cauldron, keep it." },
+      { "id": "tsunneko-white-halloween.statsMilestone.day-best", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A new best day. Put the broom away; you’ve earned a sit." },
+      { "id": "tsunneko-white-halloween.statsMilestone.day-wow", "mood": "pleased", "when": ["dayRecord"], "text": "My hat went crooked when I saw {count} for one day. Record. I’m fixing the hat; you rest." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-white-halloween.achievementUnlocked.charm", "mood": "proud", "text": "“{achievement}”. I’m hanging it above the door as a charm." },
+      { "id": "tsunneko-white-halloween.achievementUnlocked.fine", "mood": "pleased", "text": "“{achievement}” unlocked. Fine. My whiskers are twitching. Not from pride. Well." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-white-halloween.ritualFinished.finished-swept", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Cobwebs gone, corners clean. Lovely." },
+      { "id": "tsunneko-white-halloween.ritualFinished.finished-neat", "mood": "proud", "when": ["finished"], "text": "All done, and the page is spotless. I looked under it for spiders. None." },
+      { "id": "tsunneko-white-halloween.ritualFinished.skipped-minimum", "mood": "worried", "when": ["skipped"], "text": "Ritual skipped, ghosts unbothered. Take the top item on Now and leave the haunted bits alone." },
+      { "id": "tsunneko-white-halloween.ritualFinished.skipped-line", "mood": "pleased", "when": ["skipped"], "text": "Skipped. That’s fine. Scribble the very next step on a scrap and leave the rest of the spell for another night." },
+      { "id": "tsunneko-white-halloween.ritualFinished.weekly-skipped", "mood": "worried", "when": ["weeklyReview", "skipped"], "text": "Weekly Review skipped? Then just open Waiting For and dust off one item." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-white-halloween.goalClosed.achieved-spell", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I’ve written it in the spell book in my very best curly handwriting." },
+      { "id": "tsunneko-white-halloween.goalClosed.achieved-quiet", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is finished. Let the cauldron cool a night before you brew anything else." },
+      { "id": "tsunneko-white-halloween.goalClosed.dropped-rest", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Laid to rest peacefully. Good decision." },
+      { "id": "tsunneko-white-halloween.goalClosed.dropped-room", "mood": "smug", "when": ["dropped"], "text": "No more “{goal}”. The attic’s emptier. I approve." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-white-halloween.goalCheckedIn.ontrack-brewing", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on course. I’ve put my red pen in the cauldron for safekeeping." },
+      { "id": "tsunneko-white-halloween.goalCheckedIn.ontrack-nothing", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. No ghosts here. Carry on." },
+      { "id": "tsunneko-white-halloween.goalCheckedIn.slow-simmer", "mood": "worried", "when": ["slow"], "text": "“{goal}” is a slow potion. Give the pot one stir this week and don’t stare at it." },
+      { "id": "tsunneko-white-halloween.goalCheckedIn.slow-gentle", "mood": "pleased", "when": ["slow"], "text": "“{goal}” moves slowly. That’s allowed. One task to keep it warm." },
+      { "id": "tsunneko-white-halloween.goalCheckedIn.stuck-curse", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck. It’s not a curse; it’s something specific. Name it in one line." },
+      { "id": "tsunneko-white-halloween.goalCheckedIn.stuck-small", "mood": "worried", "when": ["stuck"], "text": "Stuck on “{goal}”? A small spell, a small step. Do the tiniest next thing." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-white-halloween.inboxCleared.exorcised", "mood": "proud", "text": "{count} things in the inbox, all banished. It’s quiet in there now. Nice quiet." },
+      { "id": "tsunneko-white-halloween.inboxCleared.calm", "mood": "pleased", "text": "Inbox empty. Not a single ghost. Don’t invite any in." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-white-halloween.projectSwapped.front", "mood": "pleased", "text": "“{project}” is leading the procession now. I’ve handed it the lantern and straightened its hat." },
+      { "id": "tsunneko-white-halloween.projectSwapped.neat", "mood": "smug", "text": "You’ve moved “{project}” up. The rest of the projects can lurk politely behind it." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-white-halloween.taskDropped.rest", "mood": "proud", "text": "“{task}” rattled round the list for {days} days. You’ve let the ghost go. Lovely, peaceful quiet." },
+      { "id": "tsunneko-white-halloween.taskDropped.lighter", "mood": "pleased", "text": "“{task}” gone after {days} days. One less thing rattling in the attic." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-white-halloween.welcomeBack.days-door", "mood": "pleased", "text": "{days} days away. I kept the candle lit. One task to start." },
+      { "id": "tsunneko-white-halloween.welcomeBack.days-cobwebs", "mood": "smug", "text": "Ah. {days} days, and the notebook grew cobwebs. I dusted. Choose one task and we’ll call it a haunting." },
+      { "id": "tsunneko-white-halloween.welcomeBack.long-ghost", "mood": "worried", "when": ["long"], "text": "You’ve been gone so long I thought you’d become a ghost. Welcome back. Just one thing." },
+      { "id": "tsunneko-white-halloween.welcomeBack.backlog-shadows", "mood": "worried", "when": ["backlog"], "text": "While you were away, some deadlines crept past in the dark. Open Missed and lay each to rest: Done or Drop." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-white-halloween.weekRecap.done-haul", "mood": "pleased", "text": "Last week’s bag held {done} finished tasks. I checked each for tricks. All genuine." },
+      { "id": "tsunneko-white-halloween.weekRecap.done-keep", "mood": "smug", "text": "Last week: {done} ticks. Which trick worked? Keep that one." },
+      { "id": "tsunneko-white-halloween.weekRecap.quiet-dormant", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Bats sleep all day too. One small thing today." },
+      { "id": "tsunneko-white-halloween.weekRecap.quiet-page", "mood": "pleased", "when": ["quiet"], "text": "No ticks last week. A blank page isn’t scary. Start with one line." },
+      { "id": "tsunneko-white-halloween.weekRecap.better-up", "mood": "pleased", "when": ["better"], "text": "Something’s working. {before}, then {done}. Don’t look under the bed for it; just keep going." },
+      { "id": "tsunneko-white-halloween.weekRecap.record-moon", "mood": "proud", "when": ["record"], "text": "Last week, {done}. Nothing you’ve done before comes close. I’ve drawn a small orange star by it." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-white-halloween.streaksSafe.resting", "mood": "pleased", "text": "Your daily streaks lie in a neat little coffin for the days off, lid shut, nothing rattling. Today’s tick is still due." },
+      { "id": "tsunneko-white-halloween.streaksSafe.spell", "mood": "smug", "text": "I’ve parked your daily streaks in the cauldron with the fire out for the days off. Nothing bubbles over. Today still needs one task first." }
+    ]
+  }
+}

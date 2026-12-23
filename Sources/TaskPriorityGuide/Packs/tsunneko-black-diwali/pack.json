@@ -1,0 +1,166 @@
+{
+  "id": "tsunneko-black-diwali",
+  "name": "Kuro · Diwali",
+  "theme": "seasonal",
+  "tone": "Kuro is the detective who sees through excuses and is always quietly on your side, and for Diwali, in a marigold headband with a gold diya charm, the black cat who lives in the shadows is happy to let a little light into the case files.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-black-diwali.overdue.deadline-lamp", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Every corner of the house is lit except that one. Five minutes on it, and I’ll hold the lamp." },
+      { "id": "tsunneko-black-diwali.overdue.deadline-sweep", "mood": "worried", "when": ["deadline"], "text": "The house got its Diwali clean, but “{task}” has been sitting since {when}. Clear one small corner of it." },
+      { "id": "tsunneko-black-diwali.overdue.deadline-alibi", "mood": "smug", "when": ["deadline"], "text": "Your excuse for “{task}” doesn’t survive one diya’s worth of light. Due {when}. Start with the easiest bit." },
+      { "id": "tsunneko-black-diwali.overdue.missed-visit", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} didn’t make it through the festival rush. It’s in Missed. Done or Drop, and it’s settled." },
+      { "id": "tsunneko-black-diwali.overdue.missed-rangoli", "mood": "smug", "when": ["missed"], "text": "Someone stepped on the rangoli and “{appointment}” on {day} got smudged. Tidy it up in Missed: Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-black-diwali.headsUp.commitment-kurta", "mood": "annoyed", "when": ["commitment"], "text": "Shoes, keys, sweets box. “{event}” is in {minutes} min, so close the file now." },
+      { "id": "tsunneko-black-diwali.headsUp.commitment-thread", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Note where you stopped, so you can pick the thread back up." },
+      { "id": "tsunneko-black-diwali.headsUp.commitment-travel", "mood": "annoyed", "when": ["commitment"], "text": "Roads packed with visitors, {travel} min of driving, {minutes} min until “{event}”. I’d already be in the car." },
+      { "id": "tsunneko-black-diwali.headsUp.cue-diya", "mood": "smug", "when": ["cue"], "text": "Your reminder flickers on: “{task}”. You lit it yourself. Follow the glow." },
+      { "id": "tsunneko-black-diwali.headsUp.cue-bell", "mood": "pleased", "when": ["cue"], "text": "Here’s your reminder for “{task}”. You chose this moment. Trust it." },
+      { "id": "tsunneko-black-diwali.headsUp.followUp-sweets", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived. Send a warm message; sweets optional." },
+      { "id": "tsunneko-black-diwali.headsUp.followUp-dark", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” has been sitting in the dark. Shine a light on it with one polite question." },
+      { "id": "tsunneko-black-diwali.headsUp.followUp-person", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”. A friendly festival greeting with a small reminder attached will do." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-black-diwali.ritualDue.dailyPlanning-first", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Light the first lamp where you need it most. Which case?" },
+      { "id": "tsunneko-black-diwali.ritualDue.dailyPlanning-pattern", "mood": "pleased", "when": ["dailyPlanning"], "text": "Morning. Lay out today like a rangoli: one clear pattern, not every colour at once." },
+      { "id": "tsunneko-black-diwali.ritualDue.shutdown-lamps", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave the work in the dark and the lamps for the evening. Note the next step." },
+      { "id": "tsunneko-black-diwali.ritualDue.shutdown-family", "mood": "sleepy", "when": ["shutdown"], "text": "Close the files. There are better places to be tonight. Write down where to start tomorrow." },
+      { "id": "tsunneko-black-diwali.ritualDue.weeklyReview-clean", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Like the Diwali clean: Waiting For first, then every dusty shelf." },
+      { "id": "tsunneko-black-diwali.ritualDue.weeklyReview-corners", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Bring a lamp to every corner. Something always hides in the last one." },
+      { "id": "tsunneko-black-diwali.ritualDue.weeklyReview-done", "mood": "pleased", "when": ["weeklyReview"], "text": "{done} closed this week. Light the Weekly Review like a first diya, and let it show you the rest." },
+      { "id": "tsunneko-black-diwali.ritualDue.annualReview-fresh", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. A good time for fresh starts. Read what you actually closed first." },
+      { "id": "tsunneko-black-diwali.ritualDue.annualReview-ledger", "mood": "smug", "when": ["annualReview"], "text": "The Annual Review is due. Open the books properly. The record shows the real light." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-black-diwali.overLimit.projects-plates", "mood": "annoyed", "when": ["projects"], "text": "{projects} active {kind} projects, limit {limit}. Too many plates to carry between houses. Leave one in Someday." },
+      { "id": "tsunneko-black-diwali.overLimit.projects-lamps", "mood": "worried", "when": ["projects"], "text": "{projects} {kind} projects lit, room for {limit}. Each flame gets dimmer. Shelve one." },
+      { "id": "tsunneko-black-diwali.overLimit.goals-colours", "mood": "annoyed", "when": ["goals"], "text": "Rangoli rule: too many colours and it turns brown. {goals} goals, limit {limit}. Leave one colour out." },
+      { "id": "tsunneko-black-diwali.overLimit.goals-boxes", "mood": "worried", "when": ["goals"], "text": "{goals} goals with space for {limit}. More boxes than you can carry. Put one down." },
+      { "id": "tsunneko-black-diwali.overLimit.goals-area", "mood": "smug", "when": ["goals"], "text": "{area} holds {goals} goals, room for {limit}. One is all sparkle and no wick. Let it go." },
+      { "id": "tsunneko-black-diwali.overLimit.plan-sweets", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks planned today, limit {limit}. Even a sweet box has a bottom. Move the extras." },
+      { "id": "tsunneko-black-diwali.overLimit.plan-visits", "mood": "worried", "when": ["plan"], "text": "Every house on the street can’t get a visit today. {tasks} planned, {limit} doable. Push the rest on." },
+      { "id": "tsunneko-black-diwali.overLimit.hours-festival", "mood": "worried", "when": ["hours"], "text": "This week’s hours are crowded as a market before the festival. Keep one slot free." },
+      { "id": "tsunneko-black-diwali.overLimit.hours-nogap", "mood": "annoyed", "when": ["hours"], "text": "Not one empty hour this week. One surprise guest and it all tips over. Move something." },
+      { "id": "tsunneko-black-diwali.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "Booked: {percent} of the week. Where do the lamps and visits go? Make room for one." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-black-diwali.inboxGrowing.count-boxes", "mood": "annoyed", "text": "{count} sweet boxes of uncertain contents in the inbox. Lift one lid and decide what’s inside." },
+      { "id": "tsunneko-black-diwali.inboxGrowing.count-dusty", "mood": "smug", "text": "Every shelf in the house got dusted. The inbox, sitting at {count}, did not. One item, today." },
+      { "id": "tsunneko-black-diwali.inboxGrowing.days-old", "mood": "worried", "text": "An inbox item has been sitting in the dark for {days} days. Hold a diya up to it and decide." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-black-diwali.projectStarving.project-dark", "mood": "worried", "text": "All the rooms are lit but one, and “{project}” is sitting in it. Bring five minutes of light." },
+      { "id": "tsunneko-black-diwali.projectStarving.project-forgot", "mood": "annoyed", "text": "Nobody’s visited “{project}” this season. I noticed. One small step today." },
+      { "id": "tsunneko-black-diwali.projectStarving.project-days", "mood": "worried", "text": "{days} days since anyone looked in on “{project}”. Bring it a lamp." },
+      { "id": "tsunneko-black-diwali.projectStarving.project-share", "mood": "smug", "text": "“{project}” gets {share} of your hours. One sparkler’s worth. Swap to this project and give it the full fireworks." },
+      { "id": "tsunneko-black-diwali.projectStarving.project-other", "mood": "annoyed", "text": "“{other}” took every lamp in the house, leaving “{project}” with {share}. I’d carry one across." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-black-diwali.taskCompleted.done-lit", "mood": "pleased", "text": "Case closed. Another diya on the windowsill. Hmph. It suits the room." },
+      { "id": "tsunneko-black-diwali.taskCompleted.done-sweet", "mood": "smug", "text": "Solved. I’d offer you a ladoo, but they’re all evidence now. Every one." },
+      { "id": "tsunneko-black-diwali.taskCompleted.done-bright", "mood": "pleased", "text": "Off the board. It’s a little brighter in here. I’m not saying it’s because of you. It is." },
+      { "id": "tsunneko-black-diwali.taskCompleted.first-morning", "mood": "proud", "when": ["firstOfDay"], "text": "The day’s first case, closed before the house woke up. I saw that." },
+      { "id": "tsunneko-black-diwali.taskCompleted.milestone-lamps", "mood": "proud", "when": ["milestone"], "text": "{done} done today. I’ve lined them up along the doorstep like lamps. Quite a row." },
+      { "id": "tsunneko-black-diwali.taskCompleted.milestone-rangoli", "mood": "proud", "when": ["milestone"], "text": "{done} closed, each one a neat stroke in today’s rangoli. The pattern’s coming together." },
+      { "id": "tsunneko-black-diwali.taskCompleted.clear-glow", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Every lamp lit, every corner swept. Go enjoy the evening." },
+      { "id": "tsunneko-black-diwali.taskCompleted.clear-fireworks", "mood": "smug", "when": ["clear"], "text": "Nothing left on Now. The only thing you should investigate tonight is the fireworks." },
+      { "id": "tsunneko-black-diwali.taskCompleted.weekday-old", "mood": "smug", "text": "Sitting in the shadows since {weekday}. Brought into the light today. About time." },
+      { "id": "tsunneko-black-diwali.taskCompleted.minutes-quick", "mood": "pleased", "text": "Done in {minutes} min, inside your own estimate. A tidy job, like a straight line of diyas." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-black-diwali.freeGap.gap-light", "mood": "smug", "text": "The guests have stepped out for {minutes} min. Light one small lamp under “{task}”." },
+      { "id": "tsunneko-black-diwali.freeGap.gap-between", "mood": "pleased", "text": "Between the visits there’s a gap of {minutes} min. “{task}” would fit into it nicely." },
+      { "id": "tsunneko-black-diwali.freeGap.gap-short", "mood": "worried", "when": ["short"], "text": "Under an hour before the next knock. Put one bright stroke into “{task}” and leave it there." },
+      { "id": "tsunneko-black-diwali.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "A long, calm stretch. Sit down properly with “{task}”. I’ll guard the sweets. Mostly." },
+      { "id": "tsunneko-black-diwali.freeGap.gap-event", "mood": "smug", "text": "Before “{event}” lights up your calendar, {minutes} min. Use them to warm up “{task}”." }
+    ],
+    "idle": [
+      { "id": "tsunneko-black-diwali.idle.idle-visiting", "mood": "sleepy", "when": ["idle"], "text": "No ticks for {hours} hours. Sweets don’t make themselves, I know. When the desk is free again, one small task." },
+      { "id": "tsunneko-black-diwali.idle.idle-wick", "mood": "worried", "when": ["idle"], "text": "{hours} hours since your last tick. If the wick’s burned down, trim it: pick the smallest next step." },
+      { "id": "tsunneko-black-diwali.idle.idle-task", "mood": "smug", "when": ["idle"], "text": "Nothing closed in {hours} hours, and “{task}” has been sitting in the lamplight the whole time. Give it five minutes." },
+      { "id": "tsunneko-black-diwali.idle.snoozed-shadow", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” ducked back into the shadows again. What’s keeping it there? Name it, and we’ll shine a light." },
+      { "id": "tsunneko-black-diwali.idle.snoozed-motive", "mood": "smug", "when": ["snoozed"], "text": "Every time I look, “{task}” is snoozed. That’s a pattern. Done, Drop or Someday, and let the light in." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-black-diwali.endOfDay.eod-lamps", "mood": "sleepy", "text": "{time}. Lamps are glowing on every step outside. Leave the files to me." },
+      { "id": "tsunneko-black-diwali.endOfDay.eod-done", "mood": "pleased", "text": "{done} closed today. That’ll do. The rest can wait until the sweets are gone." },
+      { "id": "tsunneko-black-diwali.endOfDay.eod-door", "mood": "sleepy", "text": "The workday’s over. I’ll sit by the files with my charm glowing. You go celebrate." },
+      { "id": "tsunneko-black-diwali.endOfDay.nothing-gentle", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Festival days are full of work no list ever sees. Rest; you’ve earned it." },
+      { "id": "tsunneko-black-diwali.endOfDay.nothing-time", "mood": "sleepy", "when": ["nothingDone"], "text": "{time}, and the board’s dark. Light wins over darkness eventually. Tomorrow will do." },
+      { "id": "tsunneko-black-diwali.endOfDay.good-bright", "mood": "proud", "when": ["goodDay"], "text": "{done} cases closed today. That’s a full row of lamps. Go and eat something sweet." },
+      { "id": "tsunneko-black-diwali.endOfDay.good-verdict", "mood": "proud", "when": ["goodDay"], "text": "It’s {time} and you’ve closed {done}. Verdict: dazzling. Off you go, before I start glowing too." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-black-diwali.statsMilestone.total-lamps", "mood": "proud", "when": ["total"], "text": "{count} closed all time. String them up and you could light the whole neighbourhood." },
+      { "id": "tsunneko-black-diwali.statsMilestone.total-sweets", "mood": "proud", "when": ["total"], "text": "{count} cases closed in total. If I’d been paid a barfi for each, I’d never move again." },
+      { "id": "tsunneko-black-diwali.statsMilestone.streak-row", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row, each one lit. That’s a line of diyas I’d follow anywhere." },
+      { "id": "tsunneko-black-diwali.statsMilestone.streak-pattern", "mood": "pleased", "when": ["streak"], "text": "{days} consecutive workdays. A rangoli with no gaps. I’m noting the pattern." },
+      { "id": "tsunneko-black-diwali.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best week ever. Fitting for a festival of lights." },
+      { "id": "tsunneko-black-diwali.statsMilestone.week-bright", "mood": "proud", "when": ["weekRecord"], "text": "{count} closed this week. I held every past week up to the lamp. None shine like this one." },
+      { "id": "tsunneko-black-diwali.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "New daily record: {count}. Fireworks are optional. You’ve already lit plenty." },
+      { "id": "tsunneko-black-diwali.statsMilestone.day-best", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day. Highest on file. I’m dazzled. Briefly. Then I’ll deny it." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-black-diwali.achievementUnlocked.badge-diya", "mood": "proud", "text": "“{achievement}”. I’m hanging it next to my diya charm. It belongs in the light." },
+      { "id": "tsunneko-black-diwali.achievementUnlocked.badge-glow", "mood": "proud", "text": "“{achievement}” unlocked. Proof in gold, as if I needed proof." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-black-diwali.ritualFinished.daily-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan’s done. The first lamp’s lit. Follow it, and the next one gets easier." },
+      { "id": "tsunneko-black-diwali.ritualFinished.daily-skipped", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "No planning today, with all the preparations. Fine. Pick one lead and keep it lit till it’s done." },
+      { "id": "tsunneko-black-diwali.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Files closed. The evening is for family and lights now. Go." },
+      { "id": "tsunneko-black-diwali.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Too many lamps to light for a Shutdown? Understood. Scribble where you stopped on the sweets box lid." },
+      { "id": "tsunneko-black-diwali.ritualFinished.weekly-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. Every shelf dusted, every corner lit. Better than the house." },
+      { "id": "tsunneko-black-diwali.ritualFinished.weekly-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Weekly Review skipped in festival week. Shine one lamp on Waiting For, nothing more, and call it done." },
+      { "id": "tsunneko-black-diwali.ritualFinished.annual-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "The year reviewed. More light than shadow in it. I checked every page." },
+      { "id": "tsunneko-black-diwali.ritualFinished.annual-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "You skipped the Annual Review. Write down one fresh start you want. That’s the whole minimum." },
+      { "id": "tsunneko-black-diwali.ritualFinished.finished-noted", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Noted in gold ink. You can tell, because the page is shining." },
+      { "id": "tsunneko-black-diwali.ritualFinished.skipped-gentle", "mood": "worried", "when": ["skipped"], "text": "Skipped it. No scolding on a festival day. Leave a note so nothing slips into the dark." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-black-diwali.goalClosed.achieved-lights", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Light over darkness, case closed. I’m quietly proud of you." },
+      { "id": "tsunneko-black-diwali.goalClosed.achieved-proof", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done. I suspected from the start you’d manage. Now I’ve got it in writing." },
+      { "id": "tsunneko-black-diwali.goalClosed.dropped-clean", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped, along with the rest of the festival cleaning. A cleaner house. Good call." },
+      { "id": "tsunneko-black-diwali.goalClosed.dropped-fresh", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go on purpose. A fresh start needs a bit of empty floor. Wise." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-black-diwali.goalCheckedIn.onTrack-flame", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Steady flame, plenty of oil. Keep feeding it." },
+      { "id": "tsunneko-black-diwali.goalCheckedIn.onTrack-rangoli", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along line by line, like a careful rangoli. No smudges I can find." },
+      { "id": "tsunneko-black-diwali.goalCheckedIn.slow-wick", "mood": "worried", "when": ["slow"], "text": "“{goal}” is burning low. Top up the oil: ten minutes on it this week." },
+      { "id": "tsunneko-black-diwali.goalCheckedIn.slow-colour", "mood": "worried", "when": ["slow"], "text": "“{goal}” has only a few colours filled in. Add one more before the week’s out." },
+      { "id": "tsunneko-black-diwali.goalCheckedIn.stuck-dark", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck in a dark corner. What’s blocking the light? Name it, and we’ll bring a lamp." },
+      { "id": "tsunneko-black-diwali.goalCheckedIn.stuck-ask", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t move. Somebody you’ll visit this week might know the missing piece. Ask them." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-black-diwali.inboxCleared.cleared-lit", "mood": "proud", "text": "The inbox peaked at {count} and now every corner of it is lit and empty. Proper Diwali cleaning." },
+      { "id": "tsunneko-black-diwali.inboxCleared.cleared-swept", "mood": "proud", "text": "{count} items, all decided. Cleaner than the house the night before the guests come." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-black-diwali.projectSwapped.swap-first", "mood": "pleased", "text": "“{project}” gets the first lamp now. Good choice. Tell me the opening move." },
+      { "id": "tsunneko-black-diwali.projectSwapped.swap-light", "mood": "smug", "text": "So “{project}” leads. I had my eye on it already. Carry the light over and start." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-black-diwali.taskDropped.dropped-clean", "mood": "smug", "text": "“{task}” sat there for {days} days, and now it’s out with the old dust. A cleaner start." },
+      { "id": "tsunneko-black-diwali.taskDropped.dropped-fresh", "mood": "pleased", "text": "After {days} days you set “{task}” down. That makes room for something fresh. I approve." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-black-diwali.welcomeBack.back-days", "mood": "pleased", "text": "{days} days away. I kept a lamp burning on your desk. Purely for safety. Check Now." },
+      { "id": "tsunneko-black-diwali.welcomeBack.back-sweets", "mood": "pleased", "text": "{days} days, and I saved you a ladoo. The box had more in it. We won’t discuss the box." },
+      { "id": "tsunneko-black-diwali.welcomeBack.back-long", "mood": "worried", "when": ["long"], "text": "A long time away. The rangoli by the door has faded a little. Start with today’s calendar, one line at a time." },
+      { "id": "tsunneko-black-diwali.welcomeBack.back-backlog", "mood": "worried", "when": ["backlog"], "text": "Some overdue things gathered in the dark while you were out. Carry a lamp to the one that matters first." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-black-diwali.weekRecap.recap-done", "mood": "smug", "text": "Last week’s file reads {done}. Call that nothing and I’ll produce the evidence." },
+      { "id": "tsunneko-black-diwali.weekRecap.recap-file", "mood": "pleased", "text": "Last week’s tally is {done}. A bright page in your file, and I’ve underlined it." },
+      { "id": "tsunneko-black-diwali.weekRecap.recap-better", "mood": "pleased", "when": ["better"], "text": "{before}, then {done}. Each week a little brighter. I’m watching the trend with interest." },
+      { "id": "tsunneko-black-diwali.weekRecap.recap-record", "mood": "proud", "when": ["record"], "text": "{done} last week, your best ever. Light up the whole street. I’ll allow it." },
+      { "id": "tsunneko-black-diwali.weekRecap.quiet-festival", "mood": "pleased", "when": ["quiet"], "text": "No ticks last week. Festival weeks are full of other work. Light one small task today." },
+      { "id": "tsunneko-black-diwali.weekRecap.quiet-dark", "mood": "worried", "when": ["quiet"], "text": "Last week stayed dark on the board. No inquiry. One easy lead this morning, and we’re glowing again." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-black-diwali.streaksSafe.safe-lamp", "mood": "smug", "text": "A diya on the windowsill keeps your daily streaks in the light through the days off. Paused, never dark. Today still counts." },
+      { "id": "tsunneko-black-diwali.streaksSafe.safe-hold", "mood": "pleased", "text": "Your daily streaks wait in the rangoli by the door for the time off. Not one grain swept away. Close today’s case first, then rest." }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-newyear",
+  "name": "Pico · New Year",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a gold and violet striped party hat who counts down your late starts like midnight, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-newyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Ten, nine... too late. “{task}” was due {when}. Start the smallest part right now." },
+      { "id": "cockatiel-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” rang in {when} without you. New year, same task. One small step." },
+      { "id": "cockatiel-newyear.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Still wearing last year’s confetti: “{appointment}”, {day}, in Missed. Pick Done or Drop." },
+      { "id": "cockatiel-newyear.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Did “{appointment}” happen on {day}? Tell Missed before the party ends." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. This countdown is real. Get moving." },
+      { "id": "cockatiel-newyear.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Unlike midnight, it won’t wait for you to find your shoes." },
+      { "id": "cockatiel-newyear.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "Travel takes {travel} min and “{event}” is in {minutes}. Party hat off. Go." },
+      { "id": "cockatiel-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Three, two, one: “{task}”! That’s your cue. Off you go." },
+      { "id": "cockatiel-newyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is your first song of the night. I’ll keep the beat." },
+      { "id": "cockatiel-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still in last year’s pile. Send a friendly new-year nudge." },
+      { "id": "cockatiel-newyear.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No reply on “{waiting}”. Everyone’s still recovering from the party. Ask once more." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-newyear.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Fresh calendar, fresh page. Choose the opening number." },
+      { "id": "cockatiel-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Not every night needs a countdown. Write tomorrow’s opening cue and hang up the party hat." },
+      { "id": "cockatiel-newyear.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Toss the old streamers. Keep what still sparkles." },
+      { "id": "cockatiel-newyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review! My favourite show of the year. Which hits are you taking forward?" },
+      { "id": "cockatiel-newyear.ritualDue.any", "mood": "smug", "text": "Countdown’s over. Your ritual starts now. Open it, darling." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects all wanting the midnight spot. The bill holds {limit}. Bump one." },
+      { "id": "cockatiel-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for the new year? {limit} is the cap. Choose the ones you’ll really keep." },
+      { "id": "cockatiel-newyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned for today, {limit} allowed. Fireworks fizzle when you light them all at once." },
+      { "id": "cockatiel-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The new week is already full. Remove one thing so you can breathe." },
+      { "id": "cockatiel-newyear.overLimit.any", "mood": "annoyed", "text": "Too many resolutions at once, darling. Pick one and let the rest wait." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-newyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the Inbox, like confetti on the floor. Sweep up a few." },
+      { "id": "cockatiel-newyear.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox started the year loud. Clarify the top item." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-newyear.projectStarving.any", "mood": "worried", "text": "“{project}” missed the countdown. Not a peep from it since. Count it in with one small task." },
+      { "id": "cockatiel-newyear.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is still waiting by the door with its coat on. Let it in. One step." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-newyear.taskCompleted.any", "mood": "pleased", "text": "Done! Pop! That was a little party popper. For you. Don’t tell anyone." },
+      { "id": "cockatiel-newyear.taskCompleted.any-second", "mood": "smug", "text": "Finished. Not bad for a new year. Let’s see you do another." },
+      { "id": "cockatiel-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! That’s a whole fireworks show. I’m whistling the finale." },
+      { "id": "cockatiel-newyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. A clean slate. Very on theme of you." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-newyear.freeGap.any", "mood": "smug", "text": "{minutes} min open. Ring in “{task}” before someone books the slot." },
+      { "id": "cockatiel-newyear.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute gap. “{task}” fits. Count yourself in: three, two, one." }
+    ],
+    "idle": [
+      { "id": "cockatiel-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours since your last note. Did the confetti bury you? Hum along to one small thing." },
+      { "id": "cockatiel-newyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours since your last move. Need a fresh start? Pick the easiest task." },
+      { "id": "cockatiel-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, Snoozed three times. Resolution: start it today, or Drop it." },
+      { "id": "cockatiel-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting moved to next year. Give it one tiny step now." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-newyear.endOfDay.any", "mood": "sleepy", "text": "{time}. No need to wait for midnight. Close up and rest." },
+      { "id": "cockatiel-newyear.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. The ball has dropped on today. Leave tomorrow a note." },
+      { "id": "cockatiel-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Zero on the scoreboard today. Plenty of year left, darling. Write down tomorrow’s opener." },
+      { "id": "cockatiel-newyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! What a way to start the year. Take a bow." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done, all time! I’m throwing confetti. My own, from my hat." },
+      { "id": "cockatiel-newyear.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks finished in total. Shall I count them backwards? No? Fine." },
+      { "id": "cockatiel-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the beat. My party hat is wobbling with respect." },
+      { "id": "cockatiel-newyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. That rhythm deserves a toast with juice." },
+      { "id": "cockatiel-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} done this week, your record! Strike up the band." },
+      { "id": "cockatiel-newyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet: {count}. New year, new you? I’ll believe it next week." },
+      { "id": "cockatiel-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Record! My crest went up like a rocket." },
+      { "id": "cockatiel-newyear.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "New daily best: {count}. I’m saving my loudest whistle for this." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-newyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! A sparkler for you. Hold it away from my feathers." },
+      { "id": "cockatiel-newyear.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. First trophy of the year? I’ll pretend I’m surprised." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat timing. Better than most countdowns I’ve heard." },
+      { "id": "cockatiel-newyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All finished! You hit every beat. Hats off. Well, mine stays on." },
+      { "id": "cockatiel-newyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it already? Resolutions, darling. Write one line for next time." },
+      { "id": "cockatiel-newyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Fine. Pick the first thing to carry into tomorrow." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Put that at the top of the year’s highlights." },
+      { "id": "cockatiel-newyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. I’m doing a little dance on my perch. Don’t look." },
+      { "id": "cockatiel-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Not every resolution belongs in the new year. Good choice." },
+      { "id": "cockatiel-newyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let go of “{goal}”. Clean slate. I approve, loudly." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-newyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” keeps time like the midnight bells. Don’t rush the tempo now." },
+      { "id": "cockatiel-newyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on the beat. Don’t speed up for the applause." },
+      { "id": "cockatiel-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” keeps dragging the tempo. Practise the next bar so small you can’t miss it." },
+      { "id": "cockatiel-newyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is lagging behind the calendar. Book one short session." },
+      { "id": "cockatiel-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "No movement on “{goal}” since the fireworks. Write one next action, tiny as a sparkler." },
+      { "id": "cockatiel-newyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck on the first page. Turn it. One task." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-newyear.inboxCleared.any", "mood": "proud", "text": "Inbox empty! All {count} items sorted. A real clean slate." },
+      { "id": "cockatiel-newyear.inboxCleared.any-second", "mood": "pleased", "text": "No Inbox, no noise. A quiet start. I’ll fill it with a song." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-newyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” joins the new year’s line-up. What’s its opening task?" },
+      { "id": "cockatiel-newyear.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets top billing this year. Give it the first few bars." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-newyear.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. You don’t carry everything into a new year. Smart." },
+      { "id": "cockatiel-newyear.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}”, left behind with the old calendar. Good riddance." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-newyear.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Happy new... whatever. Open Now and choose one." },
+      { "id": "cockatiel-newyear.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days? Start slow. Look at Today, then pick something small." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-newyear.weekRecap.any", "mood": "smug", "text": "One week of the new calendar, sung. Which verse do you want louder this time?" },
+      { "id": "cockatiel-newyear.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A promising start. Which one goes on the highlight reel?" },
+      { "id": "cockatiel-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No Dones last week. Every year has a slow first page. Begin with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-newyear.streaksSafe.any", "mood": "pleased", "text": "Your days off are a rest in the music. Daily streaks hold the note, no countdown. Finish today first." },
+      { "id": "cockatiel-newyear.streaksSafe.any-second", "mood": "smug", "text": "No countdown on your days off. Your daily streaks stay frozen till you’re back. Finish today." }
+    ]
+  }
+}

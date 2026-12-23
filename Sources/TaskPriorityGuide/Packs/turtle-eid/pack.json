@@ -1,0 +1,125 @@
+{
+  "id": "turtle-eid",
+  "name": "Kame · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle with a gold crescent and star clip who won't be rushed through the celebrations and paddles patiently beside you from one visit to the next.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-eid.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "Before the visiting starts: “{task}” was due {when}. Give it one calm half hour." },
+      { "id": "turtle-eid.overdue.deadline-second", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been waiting since {when}. Sweet as the day is, that won’t finish it. Start small." },
+      { "id": "turtle-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Amid the greetings, “{appointment}” on {day} went by. Close it kindly in Missed with Done or Drop." },
+      { "id": "turtle-eid.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "A small loose end from {day}: “{appointment}”. Missed holds it until you say Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "turtle-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Every road to every relative is busy today. Go now." },
+      { "id": "turtle-eid.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "Your new clothes look fine. “{event}” is in {minutes} minutes. Out the door." },
+      { "id": "turtle-eid.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "You saved this moment for “{task}”. A quiet start before the house fills up." },
+      { "id": "turtle-eid.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "And now, “{task}”. Do a little, then back to the sweets. I’ll allow it." },
+      { "id": "turtle-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Ask about “{waiting}” while you’re sending your Eid wishes. Two messages in one. Efficient." },
+      { "id": "turtle-eid.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nothing yet on “{waiting}”? A warm hello and a polite question. Works every time." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Leave plenty of room for visits. Three tasks, no more." },
+      { "id": "turtle-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write down where you stopped. Tonight belongs to family." },
+      { "id": "turtle-eid.ritualDue.weeklyreview", "mood": "pleased", "when": ["weeklyReview"], "text": "Weekly Review. Tidy the week the way you’d tidy the house for guests." },
+      { "id": "turtle-eid.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A crescent moon starts something new. Look over the whole year first." },
+      { "id": "turtle-eid.ritualDue.any", "mood": "smug", "text": "Your ritual can sit at the table with everyone else. Give it a few quiet minutes." }
+    ],
+    "overLimit": [
+      { "id": "turtle-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "Your {kind} limit is {limit} projects. You’ve got {projects}. Not every guest stays for dinner. Pause one." },
+      { "id": "turtle-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "Room for {limit} goals, carrying {goals}. Choose the ones you’ll bring into the next season." },
+      { "id": "turtle-eid.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on a day of visits? Unlikely. {limit} is plenty." },
+      { "id": "turtle-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week leaves no gap to sit with your family. Push one thing back." },
+      { "id": "turtle-eid.overLimit.any", "mood": "annoyed", "text": "You’re carrying more than a tray of sweets on visiting day. Set one thing down." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-eid.inboxGrowing.any", "mood": "annoyed", "text": "The Inbox has gathered {count}. Sort a handful before the guests arrive." },
+      { "id": "turtle-eid.inboxGrowing.any-second", "mood": "smug", "text": "{count} things waiting like unopened gifts. Unwrap three. Decide on each." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-eid.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t been visited. On a day like this, everyone gets a visit. One small task." },
+      { "id": "turtle-eid.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}”. Not even a quick hello lately. Give it a quarter of an hour." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-eid.taskCompleted.any", "mood": "pleased", "text": "That one’s done. As satisfying as a tidy house before guests. On to the next." },
+      { "id": "turtle-eid.taskCompleted.any-second", "mood": "smug", "text": "Finished without a single hurried stroke. I take full credit. Some credit." },
+      { "id": "turtle-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today, with all this going on? Have another sweet. That’s my professional advice." },
+      { "id": "turtle-eid.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Your Now is empty. Go sit with your family. I’ll keep an eye on things." }
+    ],
+    "freeGap": [
+      { "id": "turtle-eid.freeGap.any", "mood": "smug", "text": "A {minutes}-minute lull before the next visit. “{task}” fits neatly." },
+      { "id": "turtle-eid.freeGap.any-second", "mood": "pleased", "text": "You’ve got {minutes} min to yourself. Start “{task}”, then join the others." }
+    ],
+    "idle": [
+      { "id": "turtle-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours away from here. Out visiting, I’d guess. Good. Check Now when you’re home." },
+      { "id": "turtle-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Not a sound for {hours} hours. If you’re tired from the celebrations, pick the softest task." },
+      { "id": "turtle-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve put off “{task}” three times now. Make it smaller so it fits between visits." },
+      { "id": "turtle-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again, Snoozed for the third time. Give it a five-minute first step. I’ll wait." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. Leave the rest. There are still sweets on the table." },
+      { "id": "turtle-eid.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, and nobody gets more done by staying at a desk tonight. Go." },
+      { "id": "turtle-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "The list stayed still today. Visits come first on a day like this. Pick tomorrow’s first step." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones over all this time. Patience adds up, much like everything good." },
+      { "id": "turtle-eid.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} finished tasks. Slow, they said. Look who’s laughing now." },
+      { "id": "turtle-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days without a gap. Consistent as the moon. Keep going." },
+      { "id": "turtle-eid.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak, kept up with calm, steady work. I’m proud of you." },
+      { "id": "turtle-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Your strongest week: {count}. Spend some of this one with people you love." },
+      { "id": "turtle-eid.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} Dones in a single week, a new high. And still time for visits. Show-off." },
+      { "id": "turtle-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Today’s {count} beats every other day. Go and celebrate properly." },
+      { "id": "turtle-eid.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "{count} in one day, a record. Lovely, but tomorrow belongs to family. Ease off." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A gift you gave yourself, one patient stroke at a time." },
+      { "id": "turtle-eid.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. My little crescent is shining for you." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All in order, like a home ready for guests. Open Now and start at the top." },
+      { "id": "turtle-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Complete, and calm the whole way through. That’s a fine way to work." },
+      { "id": "turtle-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "No ritual today, with so much happening. Just peek at Now before the next visit." },
+      { "id": "turtle-eid.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "You let the ritual go for the celebrations. Fine. Next time, all of it." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A long patient road, and you walked all of it." },
+      { "id": "turtle-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "Done with “{goal}”! That calls for something sweet. After that, a modest new goal." },
+      { "id": "turtle-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” set aside. Making room for what matters now is a wise thing." },
+      { "id": "turtle-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Farewell, “{goal}”. You don’t have to carry every dish to every house." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-eid.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right where it should be. My methods, clearly." },
+      { "id": "turtle-eid.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Good news on “{goal}”. Steady progress. Give it the same care next week." },
+      { "id": "turtle-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving gently. That’s all right. Choose one step a week and keep it." },
+      { "id": "turtle-eid.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "“{goal}” taking its time? A turtle approves. Plan one small task for it." },
+      { "id": "turtle-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t shifted. Talk it over with someone at the gathering, then pick a new step." },
+      { "id": "turtle-eid.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Same place, same “{goal}”. Pushing harder won’t help. Split the next step in half." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-eid.inboxCleared.any", "mood": "proud", "text": "Every one of the {count} sorted. A spotless Inbox for a bright new day." },
+      { "id": "turtle-eid.inboxCleared.any-second", "mood": "smug", "text": "Inbox at zero. As tidy as the good room on Eid morning." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-eid.projectSwapped.any", "mood": "pleased", "text": "You’ve welcomed “{project}” in like a guest. Offer it its lightest task first." },
+      { "id": "turtle-eid.projectSwapped.any-second", "mood": "smug", "text": "Taking on “{project}” now? Good. One step, then another." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-eid.taskDropped.any", "mood": "pleased", "text": "“{task}” let go. One less thing on your mind for the celebrations." },
+      { "id": "turtle-eid.taskDropped.any-second", "mood": "smug", "text": "{days} days hanging around, and “{task}” is gone. A good clear-out." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-eid.welcomeBack.any", "mood": "pleased", "text": "Eid Mubarak. {days} days away, and I’ve barely swum a length. Ease back in with one task from Now." },
+      { "id": "turtle-eid.welcomeBack.any-second", "mood": "smug", "text": "{days} days of visits and sweets. I stayed right here. Let’s open Now together." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-eid.weekRecap.any", "mood": "smug", "text": "A new week begins. A glance at the last one, then pick one priority." },
+      { "id": "turtle-eid.weekRecap.any-second", "mood": "proud", "text": "Last week brought {done} Dones. Gentle and steady. That’s the pace." },
+      { "id": "turtle-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A still week behind you. No matter. Begin with one easy task today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-eid.streaksSafe.any", "mood": "pleased", "text": "Days off ahead for the celebrations. They pause your daily streaks. Close today’s work first." },
+      { "id": "turtle-eid.streaksSafe.any-second", "mood": "smug", "text": "Take your time off with family. Daily streaks just pause. Finish today, then go." }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-christmas",
+  "name": "Dot · Christmas",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a Santa hat who checks every list twice for typos and secretly keeps your wins on the nice list.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "My magnifying glass found “{task}”, due {when}, still open. Ten minutes and I’ll rub out the smudge on your record." },
+      { "id": "ladybug-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} came and went for “{task}”. Unwrap the first step." },
+      { "id": "ladybug-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Before the wrapping starts: “{appointment}” from {day} sits in Missed. Done or Drop." },
+      { "id": "ladybug-christmas.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Checking my list: “{appointment}”, {day}. No mark. Missed, please." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Coat, scarf, go." },
+      { "id": "ladybug-christmas.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. The tinsel can wait." },
+      { "id": "ladybug-christmas.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. Unwrap it." },
+      { "id": "ladybug-christmas.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Cue for “{task}”. I checked the list twice. It’s on there." },
+      { "id": "ladybug-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived. Chase it before the post slows down." },
+      { "id": "ladybug-christmas.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}” yet. A short, friendly note today." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-christmas.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Write a short list in your neatest hand. I’ll spot any typos." },
+      { "id": "ladybug-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Work goes under the tree until morning. Leave a gift tag with tomorrow’s first step." },
+      { "id": "ladybug-christmas.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Naughty or nice, task by task. I’ll keep score." },
+      { "id": "ladybug-christmas.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year on my nice list. Shall we read it?" },
+      { "id": "ladybug-christmas.ritualDue.any", "mood": "annoyed", "text": "Ritual time. Unlike your presents, you’re allowed to open this one early. Go on." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? The sleigh carries {limit}. Unload one." },
+      { "id": "ladybug-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and {limit} stockings. Somebody’s not fitting. Choose." },
+      { "id": "ladybug-christmas.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Even elves stop at {limit}. Move the rest." },
+      { "id": "ladybug-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week has more bookings than I have spots, and I have seven. Unbook one thing." },
+      { "id": "ladybug-christmas.overLimit.any", "mood": "annoyed", "text": "Too much. The list is longer than the chimney. Pick what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox, like unopened cards. Open one." },
+      { "id": "ladybug-christmas.inboxGrowing.any-second", "mood": "smug", "text": "{count} items in the inbox. Shall I hire elves? Clarify one." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-christmas.projectStarving.any", "mood": "worried", "text": "“{project}” is sitting under the tree unopened. One task." },
+      { "id": "ladybug-christmas.projectStarving.any-second", "mood": "annoyed", "text": "I checked every card on the mantel. None for “{project}”. Give it one small step today." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-christmas.taskCompleted.any", "mood": "pleased", "text": "Done. Another bauble on my tally tree." },
+      { "id": "ladybug-christmas.taskCompleted.any-second", "mood": "smug", "text": "Ticked. Nice list. Obviously." },
+      { "id": "ladybug-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. The elves are jealous. I’m proud. Shh." },
+      { "id": "ladybug-christmas.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go have something warm and festive." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-christmas.freeGap.any", "mood": "smug", "text": "The elves would envy {minutes} free minutes. You have them. Spend them on “{task}”." },
+      { "id": "ladybug-christmas.freeGap.any-second", "mood": "pleased", "text": "Found {minutes} minutes under the tree. They’re for “{task}”." }
+    ],
+    "idle": [
+      { "id": "ladybug-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Toasting your toes for {hours} hours? Fine. Get up for one small task, then toast them again." },
+      { "id": "ladybug-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "The tree has watched you do nothing for {hours} hours. So have I. Pick a tiny task." },
+      { "id": "ladybug-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Presents get better with waiting. “{task}” doesn’t. Split it." },
+      { "id": "ladybug-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "I’ve written “{task}” on my list three times now, once per snooze. Make it smaller." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Every bauble straight, every tool down. I inspected both." },
+      { "id": "ladybug-christmas.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Wrap up. Literally. Tomorrow’s another list." },
+      { "id": "ladybug-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Still on the nice list. Tomorrow, one task." },
+      { "id": "ladybug-christmas.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Nice list, gold star. I checked twice." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all-time. My nice list needs another scroll." },
+      { "id": "ladybug-christmas.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones in total. Every one a bauble. The tree’s sagging." },
+      { "id": "ladybug-christmas.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays running. That’s a longer chain than my paper garland." },
+      { "id": "ladybug-christmas.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Not one bulb out across {days} workdays. I tested each." },
+      { "id": "ladybug-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. Ho ho... ahem. Well done." },
+      { "id": "ladybug-christmas.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. A gift to yourself." },
+      { "id": "ladybug-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Record. My hat bobble is wobbling." },
+      { "id": "ladybug-christmas.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day, {count}. I saw you were busy. I see everything." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Wrapped, tagged, yours." },
+      { "id": "ladybug-christmas.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. I’ve hung it on the highest branch, perfectly level. I used a ruler." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Wrapped with neat corners. I approve." },
+      { "id": "ladybug-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I checked it twice. Nice." },
+      { "id": "ladybug-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Write one thing on a gift tag before it’s lost in the wrapping." },
+      { "id": "ladybug-christmas.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped, noted on my list in pencil. Erase it by checking Now once." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I’m drawing the biggest red dot on my tally. Merry, isn’t it?" },
+      { "id": "ladybug-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. I’m tying a bow on it." },
+      { "id": "ladybug-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Not every gift is a keeper. Good call." },
+      { "id": "ladybug-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. More room under the tree." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Sleigh running on time." },
+      { "id": "ladybug-christmas.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” right on course. No coal for you." },
+      { "id": "ladybug-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” moving slowly. Add one small step to this week’s list." },
+      { "id": "ladybug-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling like a reindeer in fog. One dated step, on the list." },
+      { "id": "ladybug-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something’s wedged in the chimney of “{goal}”. Name it. Then find the smallest way around." },
+      { "id": "ladybug-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Untangle it like fairy lights. Where’s the first knot?" }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-christmas.inboxCleared.any", "mood": "proud", "text": "Inbox empty! From {count} to none. Best gift yet." },
+      { "id": "ladybug-christmas.inboxCleared.any-second", "mood": "pleased", "text": "Every card in the inbox opened and dealt with. Santa’s mailroom could learn from you." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-christmas.projectSwapped.any", "mood": "pleased", "text": "“{project}” is unwrapped. Start with one task." },
+      { "id": "ladybug-christmas.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” made the list. Good pick. First step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-christmas.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Regifted to nobody. Lovely." },
+      { "id": "ladybug-christmas.taskDropped.any-second", "mood": "smug", "text": "“{task}” waited {days} days under the tree. Returned. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-christmas.welcomeBack.any", "mood": "pleased", "text": "I kept the fairy lights on for {days} days. You’re back. Pick one task." },
+      { "id": "ladybug-christmas.welcomeBack.any-second", "mood": "worried", "text": "{days} days gone, and the list grew like tinsel. Untangle one thing first." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-christmas.weekRecap.any", "mood": "smug", "text": "Last week, checked twice. What would you put on the list again?" },
+      { "id": "ladybug-christmas.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Baubles everywhere. Nice list, again." },
+      { "id": "ladybug-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "My tally for last week is blank. A blank page is still a neat page. Put one dot on this one today." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-christmas.streaksSafe.any", "mood": "pleased", "text": "Santa takes time off too. When you do, the daily streaks pause and wait. Today’s list gets finished first." },
+      { "id": "ladybug-christmas.streaksSafe.any-second", "mood": "smug", "text": "Wrap today up neatly. Then, through your days off, your daily streaks sit unopened under the tree." }
+    ]
+  }
+}

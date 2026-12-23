@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-birthday",
+  "name": "Dot · Birthday",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a polka-dot party cone that finally matches her spots, who counts your candles twice and secretly tallies a year's worth of your wins.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Even today. Ten minutes, then cake." },
+      { "id": "ladybug-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} went by for “{task}”. Make a wish, then start the first step." },
+      { "id": "ladybug-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Cake can wait one second. Was “{appointment}” on {day} Done, or do you Drop it? Missed has both." },
+      { "id": "ladybug-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}”, {day}. I noticed. Of course I did. Settle it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Brush off the crumbs and go." },
+      { "id": "ladybug-birthday.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. Birthday or not, punctual." },
+      { "id": "ladybug-birthday.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. A small present to tomorrow’s you." },
+      { "id": "ladybug-birthday.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”. Right on time. My gift: reminding you." },
+      { "id": "ladybug-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived. Unlike the birthday cards. Nudge." },
+      { "id": "ladybug-birthday.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Tiny detail, even on your birthday: “{waiting}” never came back. Send one line, then return to the frosting." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-birthday.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Keep it short today. Leave room for being celebrated." },
+      { "id": "ladybug-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close up early. It’s your day. Note one thing for tomorrow." },
+      { "id": "ladybug-birthday.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. A year older, a week wiser. Let’s look." },
+      { "id": "ladybug-birthday.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Another lap around the sun. My tally is enormous." },
+      { "id": "ladybug-birthday.ritualDue.any", "mood": "annoyed", "text": "Birthday or not, your ritual is due. Open it, then cake." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "I counted the spots on my cone: plenty. Your {kind} projects: {projects}. Allowed: {limit}. Only the cone gets extras." },
+      { "id": "ladybug-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "Blowing out {goals} candles of goals? Your limit is {limit}. Pick which wishes you mean this year." },
+      { "id": "ladybug-birthday.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on your birthday? You get {limit}. That’s my gift." },
+      { "id": "ladybug-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is full to the frosting. Remove one thing." },
+      { "id": "ladybug-birthday.overLimit.any", "mood": "annoyed", "text": "Too much. Not even on your birthday. Especially not. Pick what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the inbox and none of them are cake. Open one and decide." },
+      { "id": "ladybug-birthday.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Birthday wishes, mostly? Sort one anyway." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-birthday.projectStarving.any", "mood": "worried", "text": "“{project}” wasn’t invited to anything lately. One task." },
+      { "id": "ladybug-birthday.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sulking in the corner of the party. Give it a step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-birthday.taskCompleted.any", "mood": "pleased", "text": "Done. One more dot. I have plenty of dots. I’m made of them." },
+      { "id": "ladybug-birthday.taskCompleted.any-second", "mood": "smug", "text": "Ticked. Smooth as buttercream. I ran an antenna along it. No lumps." },
+      { "id": "ladybug-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, on your birthday. Showing off? I love it. Secretly." },
+      { "id": "ladybug-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is spotless. My only remaining complaint is that you haven’t had cake. Fix that." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-birthday.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. Before the candles." },
+      { "id": "ladybug-birthday.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute gap. Slip “{task}” in, then celebrate." }
+    ],
+    "idle": [
+      { "id": "ladybug-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours off. It’s your birthday, fine. One tiny task?" },
+      { "id": "ladybug-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been {hours} hours. Party fatigue? Choose the smallest task in Now." },
+      { "id": "ladybug-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Another year older, same snoozed “{task}”. Shrink it." },
+      { "id": "ladybug-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "I count snoozes on “{task}” like candles. Three. Make it smaller." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. Blow out the work. Keep the candles." },
+      { "id": "ladybug-birthday.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Work stops here. The birthday doesn’t." },
+      { "id": "ladybug-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. On your birthday, that’s allowed. Tomorrow, one small one." },
+      { "id": "ladybug-birthday.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Birthday overachiever. I’ve noted it." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all-time. More than your candles. Many more." },
+      { "id": "ladybug-birthday.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones ever. Happy birthday from my tally." },
+      { "id": "ladybug-birthday.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. Polka dots, perfectly spaced." },
+      { "id": "ladybug-birthday.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Not a dot missing in {days} workdays. My hat matches." },
+      { "id": "ladybug-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Record! Best birthday week yet." },
+      { "id": "ladybug-birthday.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. Have another slice." },
+      { "id": "ladybug-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! A record. On your birthday. Show-off." },
+      { "id": "ladybug-birthday.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day, {count}. Make a wish. You don’t need one." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Best present this year. I wrapped it myself." },
+      { "id": "ladybug-birthday.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Extra sprinkles for you." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat as a birthday card." },
+      { "id": "ladybug-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Every detail checked, then gift-wrapped." },
+      { "id": "ladybug-birthday.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? It’s your day. Note one thing for tomorrow and go." },
+      { "id": "ladybug-birthday.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. I’ll allow it. Just once. Look at Now first." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Best birthday gift. And you made it yourself." },
+      { "id": "ladybug-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Candle lit, wish granted." },
+      { "id": "ladybug-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. New year of you, fewer burdens." },
+      { "id": "ladybug-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Grown-up decision. Very birthday." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. A happy birthday for it too." },
+      { "id": "ladybug-birthday.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” right on course. I tried to find something to correct. Birthday miracle." },
+      { "id": "ladybug-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. Unwrap one small step for it this week." },
+      { "id": "ladybug-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling. A new year for you, a new step for it." },
+      { "id": "ladybug-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Ask a friend at the party for one idea." },
+      { "id": "ladybug-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Wish all you like. Then name the blocker." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-birthday.inboxCleared.any", "mood": "proud", "text": "Inbox empty! From {count} to none. Happy birthday to you." },
+      { "id": "ladybug-birthday.inboxCleared.any-second", "mood": "pleased", "text": "Nothing left in the inbox. Cleaner than the cake plate." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-birthday.projectSwapped.any", "mood": "pleased", "text": "“{project}” joins the party. First task?" },
+      { "id": "ladybug-birthday.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is the birthday pick. Good taste. Next step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-birthday.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. A birthday present to yourself." },
+      { "id": "ladybug-birthday.taskDropped.any-second", "mood": "smug", "text": "{days} days “{task}” waited. Older than some of the cake. Dropped. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-birthday.welcomeBack.any", "mood": "pleased", "text": "Happy birthday, and hello after {days} days. Choose one easy task." },
+      { "id": "ladybug-birthday.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Don’t worry. One small thing first." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-birthday.weekRecap.any", "mood": "smug", "text": "I’ve tallied last week, birthday edition. Which win would you like repeated, with sprinkles?" },
+      { "id": "ladybug-birthday.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A dot for each. Matching my hat." },
+      { "id": "ladybug-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week before your birthday. New age, fresh start: one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-birthday.streaksSafe.any", "mood": "pleased", "text": "Cone off a moment: today’s last task first. Then days off pause your daily streaks. I’ll count them back in." },
+      { "id": "ladybug-birthday.streaksSafe.any-second", "mood": "smug", "text": "I’ll guard your daily streaks under my party cone while time off pauses them. Today’s list comes first." }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-halloween",
+  "name": "Fugu · Halloween",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in a purple witch hat who puffs up into a spiky little monster at every extra demand, then shoos the ghosts away from your free time.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Boo. “{task}” was due {when}. It’s haunting you. Exorcise one small piece." },
+      { "id": "pufferfish-halloween.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” crept past {when}. Spooky. Don’t hide under the blanket. Start the easiest part." },
+      { "id": "pufferfish-halloween.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Something spooky in Missed: “{appointment}” from {day}. I’m all spikes. Done or Drop, quickly." },
+      { "id": "pufferfish-halloween.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Something rattles in Missed: “{appointment}”, {day}. Lay it to rest with Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Grab your broom. No last-second flying." },
+      { "id": "pufferfish-halloween.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. The clock’s striking. Wrap up now." },
+      { "id": "pufferfish-halloween.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min, plus {travel} min of travel. Go before the bats come out." },
+      { "id": "pufferfish-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” now. I puffed up like a spiky little goblin to remind you. Did it work?" },
+      { "id": "pufferfish-halloween.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "A spooky little whisper: “{task}” now. Go on." },
+      { "id": "pufferfish-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has vanished like a ghost. Summon it with one polite note." },
+      { "id": "pufferfish-halloween.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Knock on {person}’s door about “{waiting}”. Trick or treat, but politely." },
+      { "id": "pufferfish-halloween.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” still hasn’t appeared. Send one gentle message. No hexes." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Only the spells you can actually cast today." },
+      { "id": "pufferfish-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Blow out the candles. Put today in its coffin." },
+      { "id": "pufferfish-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. I swelled up at every creak this week. Show me which task was making the noise." },
+      { "id": "pufferfish-halloween.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which old ghosts can you finally let go this year?" },
+      { "id": "pufferfish-halloween.ritualDue.any", "mood": "smug", "text": "Your ritual is calling, in a creaky voice. Answer it." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Limit {limit}. I’m puffed into a spiky lantern. Banish one." },
+      { "id": "pufferfish-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals when {limit} fit. Too many monsters in the closet. Release one." },
+      { "id": "pufferfish-halloween.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? Spooky. Cut it to {limit} before I turn into a spiky lantern." },
+      { "id": "pufferfish-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s so packed I’ve swollen into a pumpkin. Cancel one thing and let me shrink." },
+      { "id": "pufferfish-halloween.overLimit.any", "mood": "annoyed", "text": "Eek. I’m all spikes under this hat. Too much at once. Put something back." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. It’s growing like a cursed pumpkin. Carve out one." },
+      { "id": "pufferfish-halloween.inboxGrowing.any-second", "mood": "smug", "text": "{count} creatures in the Inbox. Tame the first one." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” is fading like a ghost fish. Give it one small task before it disappears." },
+      { "id": "pufferfish-halloween.projectStarving.any-second", "mood": "annoyed", "text": "Nobody’s visited “{project}”. It’s becoming a haunted house. One step." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-halloween.taskCompleted.any", "mood": "smug", "text": "Done. A treat, not a trick. I’m not impressed. Fine, I’m a bit impressed." },
+      { "id": "pufferfish-halloween.taskCompleted.any-second", "mood": "pleased", "text": "Finished. One less ghost. I feel lighter already." },
+      { "id": "pufferfish-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! I’ve puffed up into a very proud pumpkin." },
+      { "id": "pufferfish-halloween.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Not even a ghost. Rest." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-halloween.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. “{task}” fits in the cauldron. Nothing else." },
+      { "id": "pufferfish-halloween.freeGap.any-second", "mood": "pleased", "text": "There’s an opening for “{task}”. After that, candy." },
+      { "id": "pufferfish-halloween.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long gap. Start “{task}”, then go carve something." },
+      { "id": "pufferfish-halloween.freeGap.short", "mood": "smug", "when": ["short"], "text": "A short slot. “{task}” only, then vanish." }
+    ],
+    "idle": [
+      { "id": "pufferfish-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of silence. Under a spell? Wake up with one small task." },
+      { "id": "pufferfish-halloween.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours of nothing. Spooked? Pick the least scary task." },
+      { "id": "pufferfish-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozed thrice, “{task}” now shuffles about like a zombie. Shrink it or Drop it." },
+      { "id": "pufferfish-halloween.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps rising from the grave. What makes it scary? Start there." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. The moon’s up. Close the laptop and go trick-or-treat." },
+      { "id": "pufferfish-halloween.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. I’ve cast a spell on your keyboard. Off you go." },
+      { "id": "pufferfish-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Even witches have off days. Rest. Tomorrow, one small thing." },
+      { "id": "pufferfish-halloween.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A spellbinding day. Go collect your treats." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done in all. My witch hat is wobbling on a fully inflated fish. Spooky proud." },
+      { "id": "pufferfish-halloween.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} all-time. Spooky good. I’m swelling under my hat." },
+      { "id": "pufferfish-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays and not one broken by a curse. Keep the spell gentle." },
+      { "id": "pufferfish-halloween.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Streak of {days}. Good. Don’t let it haunt you." },
+      { "id": "pufferfish-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A record week of {count}. My witch hat lifted clean off my head." },
+      { "id": "pufferfish-halloween.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "A record week: {count}. Spend the extra on candy and rest." },
+      { "id": "pufferfish-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! A monster record. Now rest." },
+      { "id": "pufferfish-halloween.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New daily best: {count}. Terrifying. Stop now." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’ve puffed into a full jack-o’-lantern." },
+      { "id": "pufferfish-halloween.achievementUnlocked.any-second", "mood": "pleased", "text": "You unlocked “{achievement}”. Spooky good. I’m only a little impressed." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. The ghosts are gone. I’m deflating." },
+      { "id": "pufferfish-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You finished the ritual. Your cauldron’s in order. Nice." },
+      { "id": "pufferfish-halloween.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Then write one thing down so it doesn’t haunt your sleep." },
+      { "id": "pufferfish-halloween.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual. Fine. Check nothing’s creeping up on you tomorrow." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I’m puffing like a pumpkin. Don’t carve me." },
+      { "id": "pufferfish-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. Magic. No, wait, that was you." },
+      { "id": "pufferfish-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One less ghost following you around. Good." },
+      { "id": "pufferfish-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. The house is less crowded now." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-halloween.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. No curses needed." },
+      { "id": "pufferfish-halloween.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. My spikes are all tucked in." },
+      { "id": "pufferfish-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving like a slow zombie. Give it a short step." },
+      { "id": "pufferfish-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling. Pick a step so small it’s not scary." },
+      { "id": "pufferfish-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s the monster in the way? Name it." },
+      { "id": "pufferfish-halloween.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” is frozen. A new spell, I mean plan, might help." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-halloween.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} things banished. I’m cackling." },
+      { "id": "pufferfish-halloween.inboxCleared.any-second", "mood": "pleased", "text": "Not a single ghost in the Inbox. Peaceful. Eerily peaceful." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-halloween.projectSwapped.any", "mood": "pleased", "text": "“{project}” wakes up. I didn’t puff once. Give it a first small step." },
+      { "id": "pufferfish-halloween.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets its turn. Good pick. Light one small candle under it." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-halloween.taskDropped.any", "mood": "pleased", "text": "Dropped “{task}” after {days} days. One less ghost in my water. Phew." },
+      { "id": "pufferfish-halloween.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. You won’t haunt us anymore." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-halloween.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I thought you’d vanished. Now has a not-scary start." },
+      { "id": "pufferfish-halloween.welcomeBack.any-second", "mood": "worried", "text": "Who goes there? Oh, you, after {days} days. No jump scares. Open Now and pick one." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-halloween.weekRecap.any", "mood": "smug", "text": "Something lurked in last week. Which task kept you up? Tame it first this week." },
+      { "id": "pufferfish-halloween.weekRecap.any-second", "mood": "pleased", "text": "You brewed {done} Dones last week. Fine potion. Use fewer ingredients this week." },
+      { "id": "pufferfish-halloween.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "A silent week, no Dones. Eerie, but fine. One small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-halloween.streaksSafe.any", "mood": "pleased", "text": "No ghost can touch your daily streaks on your days off. They’re paused. Finish today’s first." },
+      { "id": "pufferfish-halloween.streaksSafe.any-second", "mood": "annoyed", "text": "I’ve cast a protection spell. Daily streaks pause during time off. Today’s tasks still count." }
+    ]
+  }
+}

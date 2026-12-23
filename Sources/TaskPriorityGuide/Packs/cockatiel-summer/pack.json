@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-summer",
+  "name": "Pico · Summer",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a straw hat and sunglasses who heckles your timing from a beach towel, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-summer.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. You missed the tide, darling. Wade in with the easiest part." },
+      { "id": "cockatiel-summer.overdue.deadline-second", "mood": "smug", "when": ["deadline"], "text": "Sunglasses on, deadline off? “{task}” passed {when}. Start one small piece now." },
+      { "id": "cockatiel-summer.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is sitting in Missed, melting. Mark it Done or Drop." },
+      { "id": "cockatiel-summer.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "{day}: “{appointment}”. Did you go, or nap in a hammock? Missed wants an answer." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min till your cue at “{event}”. Sunglasses up, beach towel down. Exit stage left." },
+      { "id": "cockatiel-summer.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” starts in {minutes} min. No dawdling at the ice cream stand." },
+      { "id": "cockatiel-summer.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”, {travel} of them in transit. I’m whistling the departure tune. Go." },
+      { "id": "cockatiel-summer.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Lower the shades. Cue for “{task}”. I’ll hum the summer hit." },
+      { "id": "cockatiel-summer.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}”, on the beat. Do it while the morning’s still cool." },
+      { "id": "cockatiel-summer.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still out on holiday, apparently. Send a friendly ping." },
+      { "id": "cockatiel-summer.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nothing back on “{waiting}”. One breezy message. Keep it short." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-summer.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick the song before the heat picks it for you." },
+      { "id": "cockatiel-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Long light outside, but the shift is over. Jot tomorrow’s first step." },
+      { "id": "cockatiel-summer.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Sing me the summer set list again. Which tracks stay on?" },
+      { "id": "cockatiel-summer.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. My summer tour of your year, from the beach towel. Which show was best?" },
+      { "id": "cockatiel-summer.ritualDue.any", "mood": "smug", "text": "Ritual time. I’ll even lift my sunglasses for this. Open it." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects on one beach towel. The limit is {limit}. Roll one up." },
+      { "id": "cockatiel-summer.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in this heat? {limit} is plenty. Put one in the shade." },
+      { "id": "cockatiel-summer.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} planned, {limit} fit. Even my sunscreen can’t cover that. Trim." },
+      { "id": "cockatiel-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week’s booked solid. Where’s the siesta? Cancel or move one thing." },
+      { "id": "cockatiel-summer.overLimit.any", "mood": "smug", "text": "You packed for three summers. Leave something behind and travel light." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-summer.inboxGrowing.any", "mood": "annoyed", "text": "{count} things washed up in the Inbox. Pick up the first shell." },
+      { "id": "cockatiel-summer.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is filling like a beach in July. Clarify one item now." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-summer.projectStarving.any", "mood": "worried", "text": "“{project}” is getting sunburnt from neglect. Give it ten minutes in the shade." },
+      { "id": "cockatiel-summer.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” hasn’t been on stage all summer. Book it a slot, darling. One task." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-summer.taskCompleted.any", "mood": "pleased", "text": "Done. Cool. Very cool. That was my sunglasses talking." },
+      { "id": "cockatiel-summer.taskCompleted.any-second", "mood": "smug", "text": "Finished? Splendid. Have a sip of water, then the next one." },
+      { "id": "cockatiel-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today, and it’s hot out! Encore? Fine, a short one." },
+      { "id": "cockatiel-summer.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Hat brim down. Enjoy the breeze." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-summer.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. Enough for “{task}” and still a cold drink after." },
+      { "id": "cockatiel-summer.freeGap.any-second", "mood": "pleased", "text": "You’ve got {minutes} min. “{task}” fits before the sun moves. Go." }
+    ],
+    "idle": [
+      { "id": "cockatiel-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of sunbathing. Ready for one small task?" },
+      { "id": "cockatiel-summer.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. Too hot to think? Start with the easiest thing." },
+      { "id": "cockatiel-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps getting Snoozed like a lazy alarm. Do a sliver or Drop it." },
+      { "id": "cockatiel-summer.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” is tanning on the Snooze button. Turn it over: one tiny step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-summer.endOfDay.any", "mood": "sleepy", "text": "{time} and the sun’s still up. Your work isn’t. Close the day." },
+      { "id": "cockatiel-summer.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Golden hour belongs to you, not the laptop. Wrap up." },
+      { "id": "cockatiel-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A heavy, slow day. That happens in summer. Choose tomorrow’s opener now." },
+      { "id": "cockatiel-summer.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! Summer show of the year. Off to the terrace with you." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done all time. That’s a lot of grains of sand. Impressive." },
+      { "id": "cockatiel-summer.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks finished, ever. My summer playlist isn’t that long." },
+      { "id": "cockatiel-summer.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the beat, even in the heat. I’m impressed." },
+      { "id": "cockatiel-summer.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "Streak of {days} days. Steady as the waves. Don’t stop now." },
+      { "id": "cockatiel-summer.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a record! Sunglasses off. I need to see this." },
+      { "id": "cockatiel-summer.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. Did summer make you faster? Odd." },
+      { "id": "cockatiel-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a new high! Even the seagulls are clapping." },
+      { "id": "cockatiel-summer.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record day: {count} done. Now go find some shade." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-summer.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’m tipping my straw hat. Don’t get used to it." },
+      { "id": "cockatiel-summer.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. Very summer-hit of you. I’ll allow it." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Breezy. I barely broke a sweat watching." },
+      { "id": "cockatiel-summer.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All finished, cool and tidy. Now you can lie in the shade." },
+      { "id": "cockatiel-summer.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it for the pool? Write one line for next time, at least." },
+      { "id": "cockatiel-summer.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Carry one thing forward. Keep it light." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! A summer anthem. I’m whistling it all evening." },
+      { "id": "cockatiel-summer.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Ice cream for you. I’ll have the cone." },
+      { "id": "cockatiel-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You cut “{goal}” from the summer tour. Lighter bus. Smart move." },
+      { "id": "cockatiel-summer.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Travel light, I always say. I said it just now." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-summer.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is grooving at beach tempo. Keep that easy rhythm." },
+      { "id": "cockatiel-summer.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on time. Unlike your arrival at the beach." },
+      { "id": "cockatiel-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving like a hot afternoon. Take one small step today." },
+      { "id": "cockatiel-summer.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is lagging. Too much sun? Plan one short session." },
+      { "id": "cockatiel-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the sand. What’s the next action? Write it down." },
+      { "id": "cockatiel-summer.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No movement on “{goal}”. Find the one task that unsticks it." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-summer.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} things sorted. Clear skies all the way." },
+      { "id": "cockatiel-summer.inboxCleared.any-second", "mood": "pleased", "text": "Not a cloud in the Inbox. Lovely. I’ll whistle you a summer tune." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-summer.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the sunny headline slot. Play its first track today." },
+      { "id": "cockatiel-summer.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the best deckchair. Make sure it earns it." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-summer.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less thing in the beach bag. Nice." },
+      { "id": "cockatiel-summer.taskDropped.any-second", "mood": "smug", "text": "{days} days of dragging “{task}” around? Gone now. Breathe." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-summer.welcomeBack.any", "mood": "pleased", "text": "{days} days off the perch! Nice tan. Check Now and pick one." },
+      { "id": "cockatiel-summer.welcomeBack.any-second", "mood": "smug", "text": "Oh, back after {days} days? Unpack slowly. Open Today first." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-summer.weekRecap.any", "mood": "smug", "text": "Last week’s tour, sung from the beach towel. Which number earns a repeat?" },
+      { "id": "cockatiel-summer.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A breezy little run. Which one made you proud?" },
+      { "id": "cockatiel-summer.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing finished last week. Heat slows everyone. Begin with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-summer.streaksSafe.any", "mood": "pleased", "text": "Wrap up today first. During your days off, your daily streaks lie in the shade and wait." },
+      { "id": "cockatiel-summer.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks won’t melt over your days off. Today still needs finishing, though." }
+    ]
+  }
+}

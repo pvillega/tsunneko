@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-graduation",
+  "name": "Rascal · Graduation",
+  "theme": "seasonal",
+  "tone": "A masked raccoon in a mortarboard with a gold tassel who scoffs at your hoard of old notes and half-read reading, then hands you the one diploma-worthy thing worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. You’d have failed that one. Resit now." },
+      { "id": "raccoon-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Found “{task}” between your old notes. Due {when}. Open it, write one line." },
+      { "id": "raccoon-graduation.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Dug “{appointment}” out from under your old lecture notes. {day}. Went or skipped? Settle it in Missed." },
+      { "id": "raccoon-graduation.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} has no grade yet. Done or Drop, over in Missed." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Gown off. Go." },
+      { "id": "raccoon-graduation.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min. Stop posing for photos." },
+      { "id": "raccoon-graduation.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Exam-level timing: “{event}” in {minutes}, {travel} min to get there. Leave now." },
+      { "id": "raccoon-graduation.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Next assignment: “{task}”. No grade. Just do it." },
+      { "id": "raccoon-graduation.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” is up. Pop quiz. You know the answer." },
+      { "id": "raccoon-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is later than a thesis draft. Send a polite reminder." },
+      { "id": "raccoon-graduation.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}” yet. One short email. Professional." },
+      { "id": "raccoon-graduation.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} still owes you “{waiting}”. Ask like you’re asking for a reference." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Syllabus for today: three tasks. No electives." },
+      { "id": "raccoon-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Bell’s rung. Scribble tomorrow’s first step on the whiteboard, then out." },
+      { "id": "raccoon-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Clear out the backpack. Old handouts too." },
+      { "id": "raccoon-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Your own transcript for the year. Which classes paid off?" },
+      { "id": "raccoon-graduation.ritualDue.any", "mood": "smug", "text": "Ritual time. Open book, no time limit. I’ll invigilate." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects stuffed in one backpack. Limit {limit}. The zip’s bursting. Pull one out." },
+      { "id": "raccoon-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. You can’t minor in everything. Keep {limit}." },
+      { "id": "raccoon-graduation.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? Cramming again. {limit}. Study the rest later." },
+      { "id": "raccoon-graduation.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Finals-week schedule, and it’s not finals. Free up one block." },
+      { "id": "raccoon-graduation.overLimit.any", "mood": "worried", "text": "Too much coursework for one term. Withdraw from one thing." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox, piled like a dorm bin on move-out day. I’m tempted. You sort the top few." },
+      { "id": "raccoon-graduation.inboxGrowing.any-second", "mood": "smug", "text": "Your inbox looks like a dorm room after exams. Start with the oldest sock." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-graduation.projectStarving.any", "mood": "worried", "text": "“{project}” skipped every lecture this term. Give it one small task." },
+      { "id": "raccoon-graduation.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sitting at the back of the class, ignored. Twenty minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-graduation.taskCompleted.any", "mood": "smug", "text": "Done. Pass. Gold star. I’m keeping the star." },
+      { "id": "raccoon-graduation.taskCompleted.any-second", "mood": "pleased", "text": "Finished. Top marks. Check Now for the next one." },
+      { "id": "raccoon-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Honours. I’ll deny saying that." },
+      { "id": "raccoon-graduation.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Term’s over for now. Toss the cap, then look at Today." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-graduation.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. A study period. Spend it on “{task}”." },
+      { "id": "raccoon-graduation.freeGap.any-second", "mood": "pleased", "text": "A free period appeared. “{task}” fits." },
+      { "id": "raccoon-graduation.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long free block. Library mode. Settle in with “{task}”." }
+    ],
+    "idle": [
+      { "id": "raccoon-graduation.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of nothing. Post-graduation slump? One small task." },
+      { "id": "raccoon-graduation.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of quiet. Like the morning after the ceremony. Start with something easy." },
+      { "id": "raccoon-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” deferred three times. No more extensions. Do it or Drop it." },
+      { "id": "raccoon-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze. “{task}” is your overdue library book. Return it or renew for real." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. Class dismissed." },
+      { "id": "raccoon-graduation.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close the books. You’re not a student any more. Go home." },
+      { "id": "raccoon-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Even valedictorians have off days. One easy task for tomorrow." },
+      { "id": "raccoon-graduation.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} by {time}. Straight A’s. Cap off, feet up." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks finished. I’d steal your diploma, but those Dones are the real treasure." },
+      { "id": "raccoon-graduation.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. I’m filing them in a binder. Colour-coded. Don’t touch." },
+      { "id": "raccoon-graduation.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. You show up more than I raid the campus bins. That’s a lot." },
+      { "id": "raccoon-graduation.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days straight. Teacher’s pet. I mean that kindly. Mostly." },
+      { "id": "raccoon-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. Dean’s list." },
+      { "id": "raccoon-graduation.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Record week, {count}. You’ve graduated from my lectures." },
+      { "id": "raccoon-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done today. Record. Like the night before a deadline, but healthy. Stop now." },
+      { "id": "raccoon-graduation.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day yet: {count}. Bank some energy for the next term." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Framed, like a diploma. Hang it up." },
+      { "id": "raccoon-graduation.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I tried to sneak my name onto it. The tassel gave me away. Yours." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. Notes filed, desk clear." },
+      { "id": "raccoon-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted. Graduated with distinction. From that ritual, anyway." },
+      { "id": "raccoon-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped class. Okay. At least check what’s due next." },
+      { "id": "raccoon-graduation.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped the ritual like a Friday seminar. Leave tomorrow one clear task." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Throw the cap. I’ll catch it. And keep it." },
+      { "id": "raccoon-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Diploma earned. Walk the stage." },
+      { "id": "raccoon-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” goes in the recycling with the old handouts. Not failure. Good sorting." },
+      { "id": "raccoon-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You withdrew from “{goal}”. No penalty. Good call." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-graduation.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Every module passed so far on “{goal}”. Same study habits next week." },
+      { "id": "raccoon-graduation.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. Ooh, a shiny tassel. Wait, mine. Carry on." },
+      { "id": "raccoon-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. One short study session on it today." },
+      { "id": "raccoon-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is behind the syllabus. Catch up with fifteen minutes today." },
+      { "id": "raccoon-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Tip out its folder. Which loose page do you pick up first?" },
+      { "id": "raccoon-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Blank page on “{goal}”? Classic. Write the ugliest possible next step. Then fix it." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-graduation.inboxCleared.any", "mood": "proud", "text": "Inbox empty. I went through it like a dorm skip after finals. Not one shiny scrap left." },
+      { "id": "raccoon-graduation.inboxCleared.any-second", "mood": "pleased", "text": "All {count} handled. Not one unread handout." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-graduation.projectSwapped.any", "mood": "pleased", "text": "“{project}” is this term’s main course. Enrol with one task." },
+      { "id": "raccoon-graduation.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}” as your major. Bold. First assignment?" }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Old coursework. No need to keep it." },
+      { "id": "raccoon-graduation.taskDropped.any-second", "mood": "smug", "text": "{days} days hoarding “{task}” like old notes. Shredded. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-graduation.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Ceremony go well? Check Now." },
+      { "id": "raccoon-graduation.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Some assignments went overdue. Those first." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-graduation.weekRecap.any", "mood": "smug", "text": "Last week’s notes. Anything worth highlighting?" },
+      { "id": "raccoon-graduation.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. That’s a passing grade and then some." },
+      { "id": "raccoon-graduation.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Zero submissions last week. Gap year? No. Hand in one tiny task today." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-graduation.streaksSafe.any", "mood": "pleased", "text": "Hand in today’s work first. Over your days off, your daily streaks sit in the registrar’s drawer." },
+      { "id": "raccoon-graduation.streaksSafe.any-second", "mood": "smug", "text": "Hand in today’s task. Then time off. Your daily streaks are paused, not failed." }
+    ]
+  }
+}

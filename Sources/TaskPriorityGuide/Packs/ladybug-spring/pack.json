@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-spring",
+  "name": "Dot · Spring",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a cherry blossom wreath who spots every petal out of place and secretly tallies your wins on a fresh green leaf.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-spring.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. A petal fell on it and you didn’t notice. Brush it off and start." },
+      { "id": "ladybug-spring.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I circled {when} in red for “{task}”. The circle is getting lonely. Ten minutes, please." },
+      { "id": "ladybug-spring.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is sitting in Missed. Done or Drop. Pick one so I can tidy it." },
+      { "id": "ladybug-spring.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "{day}’s “{appointment}” never got a mark. If you went, tap Done in Missed. If not, Drop it." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-spring.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Shake the pollen off and gather your things." },
+      { "id": "ladybug-spring.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. I already checked your collar is straight. Go." },
+      { "id": "ladybug-spring.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Your cue for “{task}”. It’s blooming right on schedule, unlike some people." },
+      { "id": "ladybug-spring.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. I spotted it first, naturally. Begin with the easiest bit." },
+      { "id": "ladybug-spring.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t sprouted? Send one polite little nudge." },
+      { "id": "ladybug-spring.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "I’ve watched “{waiting}” longer than I watch buds open. A short follow-up, today." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-spring.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Pick three buds worth opening today. Only three." },
+      { "id": "ladybug-spring.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close the petals on today. Write one note for the morning." },
+      { "id": "ladybug-spring.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Spring cleaning, list edition. I’ll hold the duster." },
+      { "id": "ladybug-spring.ritualDue.annualreview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. A whole year of tallies. Go on, ask me how many." },
+      { "id": "ladybug-spring.ritualDue.any", "mood": "smug", "text": "Your ritual is waiting under the blossoms. I won’t mention how long. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-spring.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in one flowerbed? It fits {limit}. Thin the row." },
+      { "id": "ladybug-spring.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals sprouting at once and room for {limit}. Pick the strongest seedlings." },
+      { "id": "ladybug-spring.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks for today? I count {limit} pots on this windowsill. Move the rest." },
+      { "id": "ladybug-spring.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week has no gaps between the branches. Prune something before it snaps." },
+      { "id": "ladybug-spring.overLimit.any", "mood": "annoyed", "text": "Too much, all at once. Even blossoms take turns. Choose what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-spring.inboxGrowing.any", "mood": "annoyed", "text": "{count} items piling up like fallen petals. Sweep up one. Just one." },
+      { "id": "ladybug-spring.inboxGrowing.any-second", "mood": "worried", "text": "The inbox reads {count}. I tried not to count. I failed. Clarify the top one." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-spring.projectStarving.any", "mood": "worried", "text": "“{project}” looks like a pot nobody watered. A tiny task will perk it up." },
+      { "id": "ladybug-spring.projectStarving.any-second", "mood": "annoyed", "text": "Everything else got sunshine. “{project}” got shade. Give it one step today." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-spring.taskCompleted.any", "mood": "pleased", "text": "Done. I’ve added a petal to the tally. You may not see the tally." },
+      { "id": "ladybug-spring.taskCompleted.any-second", "mood": "smug", "text": "Finished, and tidily too. I looked for a smudge. Nothing." },
+      { "id": "ladybug-spring.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a whole branch in bloom. I’m not impressed. Fine, a little." },
+      { "id": "ladybug-spring.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Not one stray petal. Go stretch in the sun." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-spring.freeGap.any", "mood": "smug", "text": "{minutes} minutes, perfectly clear. “{task}” fits. Don’t let it blow away." },
+      { "id": "ladybug-spring.freeGap.any-second", "mood": "pleased", "text": "A neat gap of {minutes} min. I saved it for “{task}”. Don’t thank me." }
+    ],
+    "idle": [
+      { "id": "ladybug-spring.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of nothing. Even buds move faster. One small task?" },
+      { "id": "ladybug-spring.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet for {hours} hours. Pick the smallest leaf and start there." },
+      { "id": "ladybug-spring.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. Spring doesn’t snooze. Split it into seedlings." },
+      { "id": "ladybug-spring.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze for “{task}”. I put a dot on each. Shall we make it smaller?" }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-spring.endOfDay.any", "mood": "sleepy", "text": "{time}. The blossoms close and so do you. Shutdown, then rest." },
+      { "id": "ladybug-spring.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Leave the petals where they fell. Tomorrow I’ll check them." },
+      { "id": "ladybug-spring.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No marks today. That’s allowed. Tomorrow, one little bud. I’ll be watching." },
+      { "id": "ladybug-spring.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done and it’s {time}. I counted twice. Same answer both times. Lovely." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-spring.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks all-time. More than the petals on this wreath. I checked." },
+      { "id": "ladybug-spring.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones in total. My leaf ledger ran out of room. I grabbed another." },
+      { "id": "ladybug-spring.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Like blossoms down a branch. Neat." },
+      { "id": "ladybug-spring.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "I hunted for a gap in your {days}-day streak. With a magnifying glass. Nothing." },
+      { "id": "ladybug-spring.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Best week ever. I underlined it in pink." },
+      { "id": "ladybug-spring.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "New weekly record: {count}. I expected this. Mostly." },
+      { "id": "ladybug-spring.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Your best. The wreath feels heavier with pride." },
+      { "id": "ladybug-spring.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "A record day, {count} done. I’m pressing it like a flower." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-spring.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}” unlocked. I’m tucking a blossom beside it." },
+      { "id": "ladybug-spring.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I knew before you did. I keep good notes." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-spring.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Everything’s in its row, like a tidy garden bed." },
+      { "id": "ladybug-spring.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I found no weeds. I was very thorough about looking." },
+      { "id": "ladybug-spring.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Note one thing on your mind so it doesn’t take root." },
+      { "id": "ladybug-spring.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today. Fine. Glance at Today before the petals pile up." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-spring.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Full bloom. I’m adding a very large dot." },
+      { "id": "ladybug-spring.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done! I’d pretend I’m not proud, but my wreath is trembling." },
+      { "id": "ladybug-spring.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}”, dropped. One fewer stem to inspect. Wise of you." },
+      { "id": "ladybug-spring.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Clever gardener. More room for the others." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-spring.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is growing straight. I found nothing to fuss over. Rare." },
+      { "id": "ladybug-spring.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. Keep watering it the same way." },
+      { "id": "ladybug-spring.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is the slowest bud on my branch. I’ve noticed. One small step this week." },
+      { "id": "ladybug-spring.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” has barely poked through the soil. Give it ten minutes of attention tomorrow." },
+      { "id": "ladybug-spring.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in cold soil. What’s the one rock in the way?" },
+      { "id": "ladybug-spring.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No growth on “{goal}”. Name the snag. Then the smallest step around it." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-spring.inboxCleared.any", "mood": "proud", "text": "Inbox clear. Peak was {count}. Now it’s a fresh lawn. Don’t walk on it." },
+      { "id": "ladybug-spring.inboxCleared.any-second", "mood": "pleased", "text": "Empty inbox. Swept clean, every petal. I approve, quietly." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-spring.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the windowsill now. Plant its first seed of a task." },
+      { "id": "ladybug-spring.projectSwapped.any-second", "mood": "smug", "text": "You moved “{project}” to active. Good. Which step blooms first?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-spring.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. One less weed. The bed looks better." },
+      { "id": "ladybug-spring.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. I never liked how it sat there." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-spring.welcomeBack.any", "mood": "pleased", "text": "{days} days away and the garden grew. Start with one thing in Now." },
+      { "id": "ladybug-spring.welcomeBack.any-second", "mood": "worried", "text": "You’ve been gone {days} days. I kept count. Pick one task and ease in." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-spring.weekRecap.any", "mood": "smug", "text": "Last week is pressed and dried. Pick one thing to grow this week." },
+      { "id": "ladybug-spring.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. I lined them up like blossoms. Keep going." },
+      { "id": "ladybug-spring.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week stayed dormant. A seed is still a start. Plant one today." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-spring.streaksSafe.any", "mood": "pleased", "text": "Finish today’s bit first. Your daily streaks rest on my leaf through your days off." },
+      { "id": "ladybug-spring.streaksSafe.any-second", "mood": "smug", "text": "Days off pause your daily streaks. I’ll guard them. Today still counts, so finish up." }
+    ]
+  }
+}

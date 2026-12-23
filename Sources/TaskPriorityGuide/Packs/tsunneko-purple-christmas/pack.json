@@ -1,0 +1,158 @@
+{
+  "id": "tsunneko-purple-christmas",
+  "name": "Sumire · Christmas",
+  "theme": "seasonal",
+  "tone": "It’s pantomime season, so the critic in the Santa hat heckles twice as loudly (“It’s behind you!”), grumbles at tangled wrapping paper and off-key carols, and is first on her feet for the finale every single night.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      {"id": "tsunneko-purple-christmas.overdue.deadline-behind", "mood": "annoyed", "when": ["deadline"], "text": "“{task}”… it’s behind you! Since {when}! Turn around and do the first five minutes."},
+      {"id": "tsunneko-purple-christmas.overdue.deadline-ohno", "mood": "smug", "when": ["deadline"], "text": "Oh no, “{task}” isn’t late! Oh yes it is, since {when}. Begin, please."},
+      {"id": "tsunneko-purple-christmas.overdue.deadline-wrapping", "mood": "worried", "when": ["deadline"], "text": "“{task}” has sat half-wrapped since {when}. Find the end of the tape and keep going."},
+      {"id": "tsunneko-purple-christmas.overdue.missed-panto", "mood": "worried", "when": ["missed"], "text": "Oh no, “{appointment}” didn’t happen on {day}! Oh yes it did? Tell Missed which: Done or Drop."},
+      {"id": "tsunneko-purple-christmas.overdue.missed-card", "mood": "smug", "when": ["missed"], "text": "I wrote a card for “{appointment}”, {day}, and never knew if it happened. Mark it in Missed."}
+    ],
+    "headsUp": [
+      {"id": "tsunneko-purple-christmas.headsUp.commitment-finale", "mood": "annoyed", "when": ["commitment"], "text": "Sellotape down. “{event}” wants you on stage in {minutes} min, bow optional."},
+      {"id": "tsunneko-purple-christmas.headsUp.commitment-bells", "mood": "worried", "when": ["commitment"], "text": "Ding dong: in {minutes} min the bell tolls for “{event}”. Full stop on this sentence, please."},
+      {"id": "tsunneko-purple-christmas.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "Half the town is out shopping between you and “{event}”: {travel} min of road, {minutes} min of time. Leave."},
+      {"id": "tsunneko-purple-christmas.headsUp.cue-entrance", "mood": "smug", "when": ["cue"], "text": "“{task}” enters stage left, at the time you chose. Boo? No. Cheer. Start."},
+      {"id": "tsunneko-purple-christmas.headsUp.cue-cracker", "mood": "pleased", "when": ["cue"], "text": "Pull the cracker: “{task}”, right on schedule. Your cue."},
+      {"id": "tsunneko-purple-christmas.headsUp.followUp-card", "mood": "smug", "when": ["followUp"], "text": "Still no word on “{waiting}”. Send a short card-sized reminder."},
+      {"id": "tsunneko-purple-christmas.headsUp.followUp-list", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is on your list, not theirs, apparently. Chase it kindly."},
+      {"id": "tsunneko-purple-christmas.headsUp.followUp-person", "mood": "worried", "when": ["followUp"], "text": "{person} still has “{waiting}”. A friendly nudge before everyone’s away."}
+    ],
+    "ritualDue": [
+      {"id": "tsunneko-purple-christmas.ritualDue.daily-castlist", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Who plays the lead in today’s panto? Pick one."},
+      {"id": "tsunneko-purple-christmas.ritualDue.shutdown-stockings", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Hang the work up like a stocking and walk away."},
+      {"id": "tsunneko-purple-christmas.ritualDue.weekly-list", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check your list twice. I’ll check it a third time."},
+      {"id": "tsunneko-purple-christmas.ritualDue.weekly-done", "mood": "pleased", "when": ["weeklyReview"], "text": "{done} gifts delivered this week. Now the Weekly Review, before the mince pies."},
+      {"id": "tsunneko-purple-christmas.ritualDue.annual-finale", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. The grand finale of the year. Look at every act."},
+      {"id": "tsunneko-purple-christmas.ritualDue.any-hat", "mood": "smug", "text": "Your ritual’s due. Santa hat on, opera glasses up. Begin."}
+    ],
+    "overLimit": [
+      {"id": "tsunneko-purple-christmas.overLimit.projects-sleigh", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects on one sleigh? It carries {limit}. Someone walks."},
+      {"id": "tsunneko-purple-christmas.overLimit.projects-panto", "mood": "worried", "when": ["projects"], "text": "A panto has one dame, not {projects} {kind} projects. Keep {limit}."},
+      {"id": "tsunneko-purple-christmas.overLimit.goals-wishlist", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals. That’s a wish list, not a plan. {limit}, please."},
+      {"id": "tsunneko-purple-christmas.overLimit.goals-gifts", "mood": "smug", "when": ["goals"], "text": "Too many gifts under one tree. {limit} goals. The rest can wait for Someday."},
+      {"id": "tsunneko-purple-christmas.overLimit.goals-area", "mood": "worried", "when": ["goals"], "text": "{area} is stuffed with {goals} goals like a stocking. It holds {limit}. Take one out."},
+      {"id": "tsunneko-purple-christmas.overLimit.plan-shopping", "mood": "annoyed", "when": ["plan"], "text": "A panto with {tasks} scenes in one matinee? The audience will riot. Cut it to {limit}."},
+      {"id": "tsunneko-purple-christmas.overLimit.plan-tinsel", "mood": "worried", "when": ["plan"], "text": "{tasks} things draped on today like tinsel, limit {limit}. Some tinsel comes off."},
+      {"id": "tsunneko-purple-christmas.overLimit.hours-season", "mood": "worried", "when": ["hours"], "text": "This week has no room for a carol, let alone a rest. Clear something."},
+      {"id": "tsunneko-purple-christmas.overLimit.hours-elves", "mood": "annoyed", "when": ["hours"], "text": "This week reads like a twelve-hour panto. No audience survives it. Strike one task to Someday."},
+      {"id": "tsunneko-purple-christmas.overLimit.hours-percent", "mood": "worried", "when": ["hours"], "text": "{percent} of the week booked. The finale needs you awake. Trim it."}
+    ],
+    "inboxGrowing": [
+      {"id": "tsunneko-purple-christmas.inboxGrowing.presents", "mood": "annoyed", "text": "Who sent you {count} unopened things? The inbox looks like the night before. Unwrap the top one."},
+      {"id": "tsunneko-purple-christmas.inboxGrowing.cards", "mood": "smug", "text": "{count} cards on the inbox mantelpiece. Read the first and decide."},
+      {"id": "tsunneko-purple-christmas.inboxGrowing.oldest", "mood": "worried", "text": "Something has gathered dust in the inbox for {days} days, like last year’s cracker. Pull it."}
+    ],
+    "projectStarving": [
+      {"id": "tsunneko-purple-christmas.projectStarving.backtree", "mood": "worried", "text": "“{project}” has rolled behind the tree. Fish it out for ten minutes."},
+      {"id": "tsunneko-purple-christmas.projectStarving.offlist", "mood": "annoyed", "text": "“{project}” didn’t make the list. Naughty or nice? Give it a scene."},
+      {"id": "tsunneko-purple-christmas.projectStarving.share", "mood": "worried", "text": "“{project}” gets {share} of your time: the sprout on the dinner plate. Give it a real helping next."}
+    ],
+    "taskCompleted": [
+      {"id": "tsunneko-purple-christmas.taskCompleted.done-ohyes", "mood": "pleased", "text": "Done? Oh yes it is! And yes, I shouted that."},
+      {"id": "tsunneko-purple-christmas.taskCompleted.done-wrapped", "mood": "smug", "text": "Finished and wrapped. Neat corners, even. Three stars and a bow."},
+      {"id": "tsunneko-purple-christmas.taskCompleted.done-carol", "mood": "pleased", "text": "That one’s done. I hummed a carol. Off key. On purpose."},
+      {"id": "tsunneko-purple-christmas.taskCompleted.first-present", "mood": "proud", "when": ["firstOfDay"], "text": "First of the day. The first present is always the best one to open."},
+      {"id": "tsunneko-purple-christmas.taskCompleted.milestone-crackers", "mood": "proud", "when": ["milestone"], "text": "{done} today. Crackers popping. I’ve got a paper crown on."},
+      {"id": "tsunneko-purple-christmas.taskCompleted.milestone-sing", "mood": "pleased", "when": ["milestone"], "text": "{done} done today. The audience is singing along. Me loudest."},
+      {"id": "tsunneko-purple-christmas.taskCompleted.clear-tree", "mood": "proud", "when": ["clear"], "text": "Now is empty. The final curtain on today’s panto. Take your bow and sit by the fire."},
+      {"id": "tsunneko-purple-christmas.taskCompleted.clear-panto", "mood": "smug", "when": ["clear"], "text": "Now is empty. Exit, pursued by applause. Rest, or write tomorrow’s script."},
+      {"id": "tsunneko-purple-christmas.taskCompleted.weekday-gift", "mood": "pleased", "text": "Wrapped on {weekday}, opened today. Some presents are worth the wait under the tree."}
+    ],
+    "freeGap": [
+      {"id": "tsunneko-purple-christmas.freeGap.gap-wrap", "mood": "smug", "text": "{minutes} min free. Wrap up “{task}”. Neatly."},
+      {"id": "tsunneko-purple-christmas.freeGap.gap-sing", "mood": "pleased", "text": "{minutes} min till the next scene change. Long enough for a verse or two of “{task}”."},
+      {"id": "tsunneko-purple-christmas.freeGap.gap-pie", "mood": "pleased", "text": "Mince pie or “{task}”? You have {minutes} min. Correct answer: both, in that order."},
+      {"id": "tsunneko-purple-christmas.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "A long, quiet stretch. Give “{task}” the full panto, interval included."}
+    ],
+    "idle": [
+      {"id": "tsunneko-purple-christmas.idle.idle-carols", "mood": "sleepy", "when": ["idle"], "text": "The panto’s been in its interval {hours} hours. If you’re out carolling, sing on. If not, back for one short scene."},
+      {"id": "tsunneko-purple-christmas.idle.idle-away", "mood": "worried", "when": ["idle"], "text": "{hours} hours since the last tick. Wrapping, cooking, hugging relatives? All valid. At the desk? Five minutes on Now."},
+      {"id": "tsunneko-purple-christmas.idle.snoozed-behind", "mood": "annoyed", "when": ["snoozed"], "text": "The audience keeps shouting “{task}”, and you keep pressing Snooze. Turn round. One tiny step, or Drop it."},
+      {"id": "tsunneko-purple-christmas.idle.snoozed-ohno", "mood": "smug", "when": ["snoozed"], "text": "You’ll do “{task}” later? Oh no you won’t. Smaller first step, now."}
+    ],
+    "endOfDay": [
+      {"id": "tsunneko-purple-christmas.endOfDay.nothing-season", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Busy season, and much of it doesn’t go on a list. Go home."},
+      {"id": "tsunneko-purple-christmas.endOfDay.nothing-kind", "mood": "pleased", "when": ["nothingDone"], "text": "An empty column today, and I refuse to review a blank page harshly in December. Off you go, warm up."},
+      {"id": "tsunneko-purple-christmas.endOfDay.done-stockings", "mood": "sleepy", "text": "{time}. Hat off, feet up. {done} done."},
+      {"id": "tsunneko-purple-christmas.endOfDay.done-review", "mood": "pleased", "text": "{done} by {time}. My review has a sprig of holly on it."},
+      {"id": "tsunneko-purple-christmas.endOfDay.good-finale", "mood": "proud", "when": ["goodDay"], "text": "Panto rule: when the audience shouts “more!”, you leave. {done} done. They’re shouting. Leave."},
+      {"id": "tsunneko-purple-christmas.endOfDay.good-feast", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Plenty. Stop now and eat something festive."}
+    ],
+    "statsMilestone": [
+      {"id": "tsunneko-purple-christmas.statsMilestone.total-career", "mood": "proud", "when": ["total"], "text": "{count} done in all. A long-running panto. Never a dud season."},
+      {"id": "tsunneko-purple-christmas.statsMilestone.total-sack", "mood": "pleased", "when": ["total"], "text": "{count} finished, all time. A sack that size needs a sleigh."},
+      {"id": "tsunneko-purple-christmas.statsMilestone.streak-run", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Two shows a day, every day. Impressive."},
+      {"id": "tsunneko-purple-christmas.statsMilestone.streak-season", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. The panto’s been extended."},
+      {"id": "tsunneko-purple-christmas.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "A record week, {count} done. The dame is crying, the chorus is crying, I am very composed. Mostly."},
+      {"id": "tsunneko-purple-christmas.statsMilestone.week-finale", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever: {count}. The finale to end all finales."},
+      {"id": "tsunneko-purple-christmas.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day. Best ever. I’ve booed nobody all evening. Unheard of."},
+      {"id": "tsunneko-purple-christmas.statsMilestone.day-chorus", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day? That’s more curtain calls than the panto dame takes. Best day ever."}
+    ],
+    "achievementUnlocked": [
+      {"id": "tsunneko-purple-christmas.achievementUnlocked.award", "mood": "proud", "text": "“{achievement}”. Better than anything in my stocking. Speech short, please."},
+      {"id": "tsunneko-purple-christmas.achievementUnlocked.unwrap", "mood": "proud", "text": "“{achievement}” unlocked. I unwrapped it slowly. Savouring."}
+    ],
+    "ritualFinished": [
+      {"id": "tsunneko-purple-christmas.ritualFinished.daily-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Today’s panto is cast. Curtain up on the first scene."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.daily-skipped", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No running order today? Panto thrives on chaos. Let Now feed you your first line."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. Lights twinkling, work off. Good night."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No Shutdown, and the pudding is steaming. Scribble tomorrow’s first task on a cracker hat and go."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.weekly-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. List checked twice. I checked it too. Good."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.weekly-done", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "{done} done this week, reviewed. A generous week."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.weekly-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "The Weekly Review sat this one out. Read next week’s dates off the calendar, like checking the panto schedule. Done."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.annual-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "The year, reviewed. The best finale of the season. I’m teary. It’s the tinsel."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.annual-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "The year’s review stays wrapped for now. Tell me one gift the year gave you, and we’ll call that the finale."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.finished-any", "mood": "pleased", "when": ["finished"], "text": "Ritual done. On time, in a Santa hat. Commendable."},
+      {"id": "tsunneko-purple-christmas.ritualFinished.skipped-any", "mood": "smug", "when": ["skipped"], "text": "You skipped it. The panto still goes on. Your next entrance is waiting on Now."}
+    ],
+    "goalClosed": [
+      {"id": "tsunneko-purple-christmas.goalClosed.achieved-finale", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Grand finale! Confetti! I’m shouting “bravo”."},
+      {"id": "tsunneko-purple-christmas.goalClosed.achieved-gift", "mood": "proud", "when": ["achieved"], "text": "“{goal}” brought the house down on the last night of the run. Even the dame wept. So did I."},
+      {"id": "tsunneko-purple-christmas.goalClosed.dropped-regift", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Not every gift fits. Good decision."},
+      {"id": "tsunneko-purple-christmas.goalClosed.dropped-edit", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go. A tighter panto. The audience thanks you."}
+    ],
+    "goalCheckedIn": [
+      {"id": "tsunneko-purple-christmas.goalCheckedIn.ontrack-sleigh", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is hitting every mark like a seasoned panto dame. I won’t heckle. Tonight."},
+      {"id": "tsunneko-purple-christmas.goalCheckedIn.ontrack-notes", "mood": "smug", "when": ["onTrack"], "text": "I had a boo ready for “{goal}”. It’s on track. I’m forced to throw it a sweet instead."},
+      {"id": "tsunneko-purple-christmas.goalCheckedIn.slow-snow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is stuck behind the reindeer traffic. Clear a small path with one step this week."},
+      {"id": "tsunneko-purple-christmas.goalCheckedIn.slow-trim", "mood": "annoyed", "when": ["slow"], "text": "Is “{goal}” waiting for Boxing Day? Book one short scene for it this week, before the tinsel comes down."},
+      {"id": "tsunneko-purple-christmas.goalCheckedIn.stuck-tangle", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck like tangled lights. Find one knot to undo."},
+      {"id": "tsunneko-purple-christmas.goalCheckedIn.stuck-ask", "mood": "annoyed", "when": ["stuck"], "text": "Someone at the big dinner knows how to unstick “{goal}”. Ask between courses."}
+    ],
+    "inboxCleared": [
+      {"id": "tsunneko-purple-christmas.inboxCleared.unwrapped", "mood": "proud", "text": "{count} gifts unwrapped, labels read, every one decided. I’ve never seen a tidier living room in December."},
+      {"id": "tsunneko-purple-christmas.inboxCleared.tidy", "mood": "proud", "text": "{count} items, all sorted. Wrapping paper in the bin. Lovely."}
+    ],
+    "projectSwapped": [
+      {"id": "tsunneko-purple-christmas.projectSwapped.lead", "mood": "pleased", "text": "“{project}” plays the lead this panto. Good casting."},
+      {"id": "tsunneko-purple-christmas.projectSwapped.star", "mood": "smug", "text": "“{project}” on top of the tree. Let’s see if it shines."}
+    ],
+    "taskDropped": [
+      {"id": "tsunneko-purple-christmas.taskDropped.regift", "mood": "pleased", "text": "{days} days “{task}” sat under the tree, and you’ve finally returned it unopened. Wise."},
+      {"id": "tsunneko-purple-christmas.taskDropped.cut", "mood": "smug", "text": "“{task}” spent {days} days in the cast. Cut. The panto runs tighter and nobody misses that subplot."}
+    ],
+    "welcomeBack": [
+      {"id": "tsunneko-purple-christmas.welcomeBack.returning", "mood": "pleased", "text": "Back after {days} days. Start with Now. I saved you a mince pie."},
+      {"id": "tsunneko-purple-christmas.welcomeBack.seat", "mood": "pleased", "text": "You’ve missed {days} days of panto, and I booed every understudy. Come back with one scene."},
+      {"id": "tsunneko-purple-christmas.welcomeBack.long-away", "mood": "worried", "when": ["long"], "text": "Gone so long the panto changed its cast. Your part is still yours. Something small first."},
+      {"id": "tsunneko-purple-christmas.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "Missed cues stacked under the tree while you were away. Open the oldest, then the next."}
+    ],
+    "weekRecap": [
+      {"id": "tsunneko-purple-christmas.weekRecap.recap-review", "mood": "smug", "text": "{done} done last week. A cheery review. Don’t get used to it."},
+      {"id": "tsunneko-purple-christmas.weekRecap.recap-sack", "mood": "pleased", "text": "{done} done last week. The pantomime ran its full week. Applause, and a mince pie."},
+      {"id": "tsunneko-purple-christmas.weekRecap.quiet-season", "mood": "worried", "when": ["quiet"], "text": "Last week the panto had no performances at all. December does that. Raise the curtain with one small task."},
+      {"id": "tsunneko-purple-christmas.weekRecap.quiet-rest", "mood": "pleased", "when": ["quiet"], "text": "Last week’s stockings stayed empty. Perfectly allowed this time of year. Unwrap one small task from Now."},
+      {"id": "tsunneko-purple-christmas.weekRecap.better-up", "mood": "pleased", "when": ["better"], "text": "You went from {before} to {done}. Both halves of the pantomime horse are on their feet."},
+      {"id": "tsunneko-purple-christmas.weekRecap.record-finale", "mood": "proud", "when": ["record"], "text": "Your best week yet: {done}. I’ve thrown my Santa hat into the orchestra pit."}
+    ],
+    "streaksSafe": [
+      {"id": "tsunneko-purple-christmas.streaksSafe.stockings", "mood": "pleased", "text": "Finish today’s scene, it still counts. Then pin your daily streaks in a stocking above the fire; your days off pause them till you’re back."},
+      {"id": "tsunneko-purple-christmas.streaksSafe.wrapped", "mood": "smug", "text": "Today still counts, darling. Through your time off the daily streaks hang on the tree like baubles: paused, polished, not one dropped."}
+    ]
+  }
+}

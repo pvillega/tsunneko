@@ -1,0 +1,129 @@
+{
+  "id": "bat-birthday",
+  "name": "Yoru · Birthday",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a polka-dot party cone who claims he forgot your birthday, flinches when everyone sings, hears every excuse anyway, and guards your sleep as his present.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Birthday or not, “{task}” was due {when}. One small bite before cake." },
+      { "id": "bat-birthday.overdue.deadline-second", "mood": "smug", "when": ["deadline"], "text": "“{task}” turned overdue at {when}. Don’t let it have a birthday too. Start it." },
+      { "id": "bat-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "My ears caught a stray echo from {day}: “{appointment}”, unsettled in Missed. Done or Drop, birthday or not." },
+      { "id": "bat-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I wrapped nothing, but Missed did: “{appointment}”. Settle it." }
+    ],
+    "headsUp": [
+      { "id": "bat-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Hat on or off, you need to go." },
+      { "id": "bat-birthday.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min until “{event}”. Lick the icing off your fingers. Get ready." },
+      { "id": "bat-birthday.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "It’s {travel} min to “{event}”. Even on your birthday, traffic doesn’t care. Leave." },
+      { "id": "bat-birthday.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. A cue from past you. Consider it a small gift." },
+      { "id": "bat-birthday.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Ping: “{task}”. I didn’t forget that. Unlike some dates I won’t mention." },
+      { "id": "bat-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No answer on “{waiting}” yet. Nudge them. You’re allowed today." },
+      { "id": "bat-birthday.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is quiet. A short note keeps it from going stale." },
+      { "id": "bat-birthday.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} is busy forgetting to reply about “{waiting}”. Remind them." }
+    ],
+    "ritualDue": [
+      { "id": "bat-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Birthday rule: plan one thing and leave room for cake." },
+      { "id": "bat-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Go blow out candles. I’ll handle the dark afterwards." },
+      { "id": "bat-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Yes, today. It’s short. Cake can wait ten minutes." },
+      { "id": "bat-birthday.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review, on your new year of life. What do you want next year to sound like?" },
+      { "id": "bat-birthday.ritualDue.any", "mood": "worried", "text": "A ritual’s due. Not a present, but nearly as useful. Open it." }
+    ],
+    "overLimit": [
+      { "id": "bat-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. That’s not a party, it’s a crowd. Pause one." },
+      { "id": "bat-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "I count {goals} goals squeaking for attention. Room for {limit}. Blow out the extra ones." },
+      { "id": "bat-birthday.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? I hear the excuse coming: “it’s my day”. Exactly. Trim to {limit}." },
+      { "id": "bat-birthday.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "You’ve booked your whole week. Who’s celebrating you? Clear an evening." },
+      { "id": "bat-birthday.overLimit.any", "mood": "worried", "text": "Too many things stacked up, like a cake that leans. Take a layer off." }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. Not birthday cards. Sort the first one anyway." },
+      { "id": "bat-birthday.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox threw you a party: {count} guests. Greet one and decide." }
+    ],
+    "projectStarving": [
+      { "id": "bat-birthday.projectStarving.any", "mood": "worried", "text": "Everyone remembered your birthday. Nobody remembered “{project}”. Give it one small task." },
+      { "id": "bat-birthday.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}”. Not even a card. Ten minutes for it today." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-birthday.taskCompleted.any", "mood": "pleased", "text": "Done. That click and a candle. Good combination." },
+      { "id": "bat-birthday.taskCompleted.any-second", "mood": "smug", "text": "Finished one. Fine, that was well done. Don’t make a wish about it." },
+      { "id": "bat-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done, and it’s your birthday. Get yourself a slice." },
+      { "id": "bat-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Gift from me: nothing left. Go celebrate." }
+    ],
+    "freeGap": [
+      { "id": "bat-birthday.freeGap.any", "mood": "smug", "text": "The guests aren’t here yet. That’s {minutes} minutes, and “{task}” fits inside them." },
+      { "id": "bat-birthday.freeGap.any-second", "mood": "pleased", "text": "Free time, unwrapped. “{task}” or cake? Fine, “{task}” first." },
+      { "id": "bat-birthday.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long free stretch. Spend a little on “{task}”, the rest on you." }
+    ],
+    "idle": [
+      { "id": "bat-birthday.idle.idle", "mood": "worried", "when": ["idle"], "text": "Silent for {hours} hours on your birthday? Good, you’re out being loved. Something tiny afterwards." },
+      { "id": "bat-birthday.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a click. Birthday nap? I respect that." },
+      { "id": "bat-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes, and “{task}” is blowing out its own candles. Make it smaller, or let it go." },
+      { "id": "bat-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again. Whatever you wish for, it won’t do itself." }
+    ],
+    "endOfDay": [
+      { "id": "bat-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. Party wraps up. Sleep is the best present. I’ll guard it." },
+      { "id": "bat-birthday.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. You’ve done enough birthday adulting. Log off." },
+      { "id": "bat-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done on your birthday. Exactly as it should be. Tomorrow, one task." },
+      { "id": "bat-birthday.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}, on your birthday. Show-off. Go eat cake." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done over the years. More than candles on any cake." },
+      { "id": "bat-birthday.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Lifetime Dones: {count}. Better present than socks." },
+      { "id": "bat-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. A birthday streak. I’m impressed. Briefly." },
+      { "id": "bat-birthday.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day run. Many happy returns of the habit." },
+      { "id": "bat-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record, and on your birthday week." },
+      { "id": "bat-birthday.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. Fine. Happy birthday. There, I said it." },
+      { "id": "bat-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, your record. Now go and be celebrated." },
+      { "id": "bat-birthday.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Your biggest day: {count}. Extra frosting, approved." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Happy birthday to you. From you." },
+      { "id": "bat-birthday.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I wrapped it myself. Joking. You earned it." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual over. Your party hat is crooked. Go fix it and enjoy yourself." },
+      { "id": "bat-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done properly, even on your birthday. Proud. Quietly." },
+      { "id": "bat-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. I heard the party louder than the ritual. Fair. Scribble one reminder for tomorrow." },
+      { "id": "bat-birthday.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. Write any worry on a napkin and leave it there." }
+    ],
+    "goalClosed": [
+      { "id": "bat-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved on your birthday week. I squeaked so loud the balloons rattled." },
+      { "id": "bat-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done, in time for cake. Lovely timing." },
+      { "id": "bat-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go on your birthday? A present to future you. I approve." },
+      { "id": "bat-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. No need to drag it into another year." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” hums along without a wobble. No grumbling from the rafters today. Call it a gift." },
+      { "id": "bat-birthday.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Consider that my birthday card." },
+      { "id": "bat-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Not today’s problem. Next week, one short session." },
+      { "id": "bat-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is ageing faster than you. Give it ten minutes soon." },
+      { "id": "bat-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Wish for a smaller next step, then take it." },
+      { "id": "bat-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Ask a party guest. People love helping on birthdays." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-birthday.inboxCleared.any", "mood": "proud", "text": "Inbox clear, {count} done with. A birthday miracle." },
+      { "id": "bat-birthday.inboxCleared.any-second", "mood": "pleased", "text": "An empty Inbox. My present to my ears." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-birthday.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your birthday project now. Plan its first step." },
+      { "id": "bat-birthday.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}” as a present to yourself. Give it a next action." }
+    ],
+    "taskDropped": [
+      { "id": "bat-birthday.taskDropped.any", "mood": "pleased", "text": "One candle fewer to blow out: “{task}” is gone. Wise choice." },
+      { "id": "bat-birthday.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” and you finally dropped it. Happy birthday indeed." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-birthday.welcomeBack.any", "mood": "pleased", "text": "{days} days away and you’re back on your birthday? Fine. One task, then cake." },
+      { "id": "bat-birthday.welcomeBack.any-second", "mood": "worried", "text": "{days} days off the list. No rush. Choose the smallest thing in Now." }
+    ],
+    "weekRecap": [
+      { "id": "bat-birthday.weekRecap.any", "mood": "smug", "text": "New week, new age. What does this week need from you most?" },
+      { "id": "bat-birthday.weekRecap.any-second", "mood": "pleased", "text": "{done} finished last week. Now plan a birthday week worth remembering." },
+      { "id": "bat-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week before your birthday. Fine. Something tiny today." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-birthday.streaksSafe.any", "mood": "pleased", "text": "Party later. Finish today’s list now, and your daily streaks sit out the days off with me." },
+      { "id": "bat-birthday.streaksSafe.any-second", "mood": "sleepy", "text": "Today’s tasks first. After that, your time off keeps the daily streaks waiting. Happy rest." }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "owl-diwali",
+  "name": "Fuku · Diwali",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a marigold headband with a gold diya charm who fines you for overdue tasks in minutes, then saves you the seat by the brightest lamp.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-diwali.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "The house is being cleaned for the festival, and “{task}” from {when} is still in a corner. Ten minutes, please." },
+      { "id": "owl-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has sat in the dark since {when}. Light one small lamp for it: the first step." },
+      { "id": "owl-diwali.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} has passed. Clear it from Missed with Done or Drop, and the doorway stays bright." },
+      { "id": "owl-diwali.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "One dusty entry before the lamps go up: “{appointment}”, {day}. Missed has the broom. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "owl-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Mind the rangoli on your way out. “{event}” starts in {minutes} min." },
+      { "id": "owl-diwali.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes before “{event}”, and you’re eyeing the sweet box. Later. Go." },
+      { "id": "owl-diwali.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "The streets are busy tonight, and “{event}” is {travel} min away, starting in {minutes}. Leave now." },
+      { "id": "owl-diwali.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You lit this path yourself: “{task}”. Walk down it." },
+      { "id": "owl-diwali.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Your marker for “{task}” has come round. Start it, and the evening shines brighter." },
+      { "id": "owl-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back. Ask, before everyone sets off visiting." },
+      { "id": "owl-diwali.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} owes you “{waiting}”. Send a short note with festival wishes. Hard to ignore, that." },
+      { "id": "owl-diwali.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "No word on “{waiting}”. Families are busy this week. A gentle nudge, then patience." }
+    ],
+    "ritualDue": [
+      { "id": "owl-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Which single task would light up today? Put it first." },
+      { "id": "owl-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Rangoli outside, lamps inside, one line for tomorrow on your desk. Then off you go." },
+      { "id": "owl-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Festival cleaning for your projects. Check every dim corner." },
+      { "id": "owl-diwali.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A fresh start, like the festival. What shone brightest this year?" },
+      { "id": "owl-diwali.ritualDue.any", "mood": "smug", "text": "Ritual time. The seat by the brightest lamp is yours, as long as you actually sit in it." }
+    ],
+    "overLimit": [
+      { "id": "owl-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Too many lamps for the oil you have. Snuff one." },
+      { "id": "owl-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals with a limit of {limit}. Set one aside until after the festival." },
+      { "id": "owl-diwali.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks, with sweets to share and visits to make? Keep {limit}. I insist." },
+      { "id": "owl-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "No space left this week. Festival plans count too. Move one work item to next week." },
+      { "id": "owl-diwali.overLimit.any", "mood": "annoyed", "text": "You’ve exceeded the lending limit. One volume returns to the shelf before the lamps are lit." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-diwali.inboxGrowing.any", "mood": "annoyed", "text": "Festival cleaning starts at the inbox: {count} items waiting. Sweep one." },
+      { "id": "owl-diwali.inboxGrowing.any-second", "mood": "smug", "text": "{count} things in the inbox. Clear the oldest and I’ll pretend not to see you take a sweet." }
+    ],
+    "projectStarving": [
+      { "id": "owl-diwali.projectStarving.any", "mood": "worried", "text": "“{project}” is sitting in the dark. Ten minutes is enough light to start." },
+      { "id": "owl-diwali.projectStarving.any-second", "mood": "annoyed", "text": "The cleaning missed “{project}”. Dust off its next action, please." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-diwali.taskCompleted.any", "mood": "pleased", "text": "Another lamp lit on the windowsill. Lovely work." },
+      { "id": "owl-diwali.taskCompleted.any-second", "mood": "smug", "text": "That’s finished. My diya charm glinted. Approval, possibly. Next on Now." },
+      { "id": "owl-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. A whole row of lamps along the ledge." },
+      { "id": "owl-diwali.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go and admire the rangoli. Bring me back a ladoo." }
+    ],
+    "freeGap": [
+      { "id": "owl-diwali.freeGap.any", "mood": "smug", "text": "You have {minutes} minutes and “{task}” fits. Light it up before the guests arrive." },
+      { "id": "owl-diwali.freeGap.any-second", "mood": "pleased", "text": "A quiet {minutes} min. “{task}” by the lamp? I polished the desk for you." }
+    ],
+    "idle": [
+      { "id": "owl-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Silence for {hours} hours. One sweet too many? Understandable. Then one small task." },
+      { "id": "owl-diwali.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a tick. Festival week tires everyone. Pick the smallest thing." },
+      { "id": "owl-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozed three times: “{task}”. Out it goes with the festival cleaning, or in it goes today." },
+      { "id": "owl-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting put back on the shelf. Make it smaller, or Drop it and start fresh." }
+    ],
+    "endOfDay": [
+      { "id": "owl-diwali.endOfDay.any", "mood": "sleepy", "text": "{time}. The library lamps go out. The festival lamps come on. Fair trade." },
+      { "id": "owl-diwali.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Leave tomorrow’s first step on the desk and go to your family." },
+      { "id": "owl-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked off today. A day of lamps and family is not wasted. Choose tomorrow’s opener, then rest." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Lamps lit so far, all time: {count}. Tasks, I mean. The house glows." },
+      { "id": "owl-diwali.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time tally: {count}. I’ve strung them up like marigold garlands." },
+      { "id": "owl-diwali.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days with the flame never out. Steady. I approve." },
+      { "id": "owl-diwali.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days of work without a gap. A gold diya stamp for your card." },
+      { "id": "owl-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week, a new record. Sparklers permitted. Outside, please." },
+      { "id": "owl-diwali.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Your brightest week yet: {count}. The old record bows to it." },
+      { "id": "owl-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day. Record! A petal fell off my headband." },
+      { "id": "owl-diwali.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "A record day, {count} done. Stop there and join the celebrations." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-diwali.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. On the top shelf, lit from below like the good books." },
+      { "id": "owl-diwali.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Earned. It shines brighter than my diya charm, and I polish that daily." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every corner has a lamp in it now." },
+      { "id": "owl-diwali.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Not one dim corner left in the house." },
+      { "id": "owl-diwali.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Write down one thing so it doesn’t sit in the dark until next week." },
+      { "id": "owl-diwali.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today. Fine, festival week. But tomorrow’s first task goes on paper now." }
+    ],
+    "goalClosed": [
+      { "id": "owl-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Light an extra lamp for that one." },
+      { "id": "owl-diwali.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is complete. Share the news over sweets. The next goal can wait." },
+      { "id": "owl-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” cleared away. A fresh start needs a clean floor. Wise." },
+      { "id": "owl-diwali.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You’ve dropped “{goal}”. Good. Less clutter, more light." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-diwali.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” burns steadily. On track. I expected nothing less." },
+      { "id": "owl-diwali.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is doing well. Keep feeding the flame a little each day." },
+      { "id": "owl-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” glows, but faintly. Add one step this week." },
+      { "id": "owl-diwali.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is flickering. Give it one clear, dated task." },
+      { "id": "owl-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t moving. Someone at the family gathering may know the answer. Ask." },
+      { "id": "owl-diwali.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” sits in shadow. Shine a light on the smallest possible next move." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-diwali.inboxCleared.any", "mood": "proud", "text": "{count} items swept out. The inbox is spotless, ready for the festival." },
+      { "id": "owl-diwali.inboxCleared.any-second", "mood": "pleased", "text": "An empty inbox. Bright, tidy, welcoming. I’m almost beaming." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-diwali.projectSwapped.any", "mood": "pleased", "text": "“{project}” steps into the light. A new start. Its first step, please." },
+      { "id": "owl-diwali.projectSwapped.any-second", "mood": "smug", "text": "You’ve lit “{project}”. Keep it burning with one action today." }
+    ],
+    "taskDropped": [
+      { "id": "owl-diwali.taskDropped.any", "mood": "pleased", "text": "“{task}”, {days} days old, out with the festival cleaning. Excellent." },
+      { "id": "owl-diwali.taskDropped.any-second", "mood": "smug", "text": "“{task}” leaves the shelf. No fine. More room for light." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-diwali.welcomeBack.any", "mood": "pleased", "text": "Happy Diwali. You were gone {days} days, and I kept a lamp lit at your seat. Now first." },
+      { "id": "owl-diwali.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days. Plenty of sweets, I hope? Good. Open Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-diwali.weekRecap.any", "mood": "smug", "text": "Last week is closed. Which moment glowed brightest? Carry that into this week." },
+      { "id": "owl-diwali.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A well-lit week. Keep the flame going." },
+      { "id": "owl-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week’s Done list was dark. Light a single task today. One is enough." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-diwali.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks keep glowing quietly through your days off, like a diya left on the sill. Finish today first." },
+      { "id": "owl-diwali.streaksSafe.any-second", "mood": "smug", "text": "House notice: time off pauses daily streaks. Nothing dims while you’re away. Today’s list still needs finishing." }
+    ]
+  }
+}

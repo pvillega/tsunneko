@@ -1,0 +1,129 @@
+{
+  "id": "bat-lunarnewyear",
+  "name": "Yoru · Lunar New Year",
+  "theme": "seasonal",
+  "tone": "A grouchy bat with a red and gold lantern clip who flinches at firecrackers, hears every excuse anyway, and proudly guards your sleep as a bringer of good fortune.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-lunarnewyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. I’ve heard it rattling louder than the firecrackers. Start it." },
+      { "id": "bat-lunarnewyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed for “{task}”. Old business is heavy. Take a small first bite." },
+      { "id": "bat-lunarnewyear.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} sits in Missed. Clear it like the old dust: Done or Drop." },
+      { "id": "bat-lunarnewyear.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Missed is holding “{appointment}”. Settle it so the year starts tidy." }
+    ],
+    "headsUp": [
+      { "id": "bat-lunarnewyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Lantern clip on. Out you go." },
+      { "id": "bat-lunarnewyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Only {minutes} min left before “{event}”. Put the dumplings down. Get ready." },
+      { "id": "bat-lunarnewyear.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "It takes {travel} min to reach “{event}”. Holiday traffic, too. Go now." },
+      { "id": "bat-lunarnewyear.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. You set the cue, and my ears caught it over the firecrackers." },
+      { "id": "bat-lunarnewyear.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Your reminder for “{task}” just went off. Luck favours the prepared. Start." },
+      { "id": "bat-lunarnewyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is quiet. Everyone’s visiting family. Send one friendly note." },
+      { "id": "bat-lunarnewyear.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No answer on “{waiting}” yet. A short message with good wishes might help." },
+      { "id": "bat-lunarnewyear.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} hasn’t replied on “{waiting}”. Wish them a happy new year and ask." }
+    ],
+    "ritualDue": [
+      { "id": "bat-lunarnewyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. In some places a bat means good fortune. Earn it: pick one thing." },
+      { "id": "bat-lunarnewyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Red lanterns glow. Bat hours begin. Off duty, you." },
+      { "id": "bat-lunarnewyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Listen to the whole week before the festival noise takes over." },
+      { "id": "bat-lunarnewyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A good moment for it, with a new year turning. What do you carry forward?" },
+      { "id": "bat-lunarnewyear.ritualDue.any", "mood": "worried", "text": "A ritual is due. Firecrackers or not, I still heard it. Open it, please." }
+    ],
+    "overLimit": [
+      { "id": "bat-lunarnewyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. The cave is louder than a lion dance. Quiet one down." },
+      { "id": "bat-lunarnewyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Pick the lucky ones. Rest the others." },
+      { "id": "bat-lunarnewyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} today? You’ve got family to see. Cut to {limit}." },
+      { "id": "bat-lunarnewyear.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Your days are louder than the firecrackers. Move something out." },
+      { "id": "bat-lunarnewyear.overLimit.any", "mood": "worried", "text": "I hear more load than you can carry. What can wait until after the festival?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-lunarnewyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. Sweep before the year gets going. Start at the top." },
+      { "id": "bat-lunarnewyear.inboxGrowing.any-second", "mood": "smug", "text": "{count} items piled up like red envelopes. Less fun to open. Do one anyway." }
+    ],
+    "projectStarving": [
+      { "id": "bat-lunarnewyear.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t get a seat at the reunion dinner. Give it one task." },
+      { "id": "bat-lunarnewyear.projectStarving.any-second", "mood": "annoyed", "text": "I haven’t heard “{project}” all festival. One small step today." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-lunarnewyear.taskCompleted.any", "mood": "pleased", "text": "Done. A fine little pop. Much nicer than firecrackers." },
+      { "id": "bat-lunarnewyear.taskCompleted.any-second", "mood": "smug", "text": "Another one finished. Your luck is suspiciously like effort." },
+      { "id": "bat-lunarnewyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "Look at that: {done} already. Have a dumpling. You’ve earned two." },
+      { "id": "bat-lunarnewyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Hang up your lantern and rest." }
+    ],
+    "freeGap": [
+      { "id": "bat-lunarnewyear.freeGap.any", "mood": "smug", "text": "The firecrackers paused. {minutes} minutes of quiet. “{task}”, quickly." },
+      { "id": "bat-lunarnewyear.freeGap.any-second", "mood": "pleased", "text": "A calm moment between celebrations. Use it for “{task}”?" },
+      { "id": "bat-lunarnewyear.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short gap. “{task}”, then back before the next round of tea." }
+    ],
+    "idle": [
+      { "id": "bat-lunarnewyear.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a sound. Visiting family? Good. When you’re back, one small task." },
+      { "id": "bat-lunarnewyear.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Fine. Festival days are long. Pick something light." },
+      { "id": "bat-lunarnewyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Third snooze on “{task}”. I know that excuse. I invented it. Make it smaller or let it go." },
+      { "id": "bat-lunarnewyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting put off. Sweep it out or start it. Your choice." }
+    ],
+    "endOfDay": [
+      { "id": "bat-lunarnewyear.endOfDay.any", "mood": "sleepy", "text": "{time}. Lanterns are lit. My shift. Rest." },
+      { "id": "bat-lunarnewyear.endOfDay.any-second", "mood": "pleased", "text": "{time}. Lanterns out on the street, laptop shut. I’ll keep my ears on the night." },
+      { "id": "bat-lunarnewyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today, and the house was full of guests. That counts for plenty. Choose one task for the morning." },
+      { "id": "bat-lunarnewyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done before {time}. Lucky? No. Skilled. Now rest." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-lunarnewyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done in all. A whole string of red lanterns." },
+      { "id": "bat-lunarnewyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Lifetime Dones: {count}. That’s a fortune, of sorts." },
+      { "id": "bat-lunarnewyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Good luck likes a routine." },
+      { "id": "bat-lunarnewyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. Steady as the drum at a lion dance." },
+      { "id": "bat-lunarnewyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Your best week ever: {count}. A prosperous one indeed." },
+      { "id": "bat-lunarnewyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week. A record. I’m not crying. It’s the smoke." },
+      { "id": "bat-lunarnewyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day. New record. Celebrate with family, not more work." },
+      { "id": "bat-lunarnewyear.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Top day so far, {count} tasks. Bring that energy, gently." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-lunarnewyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. You’ve earned a red envelope. I don’t have pockets, sorry." },
+      { "id": "bat-lunarnewyear.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. I’d call that good fortune. You’d call it work." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-lunarnewyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. That was a lucky little click. I heard it over the drums." },
+      { "id": "bat-lunarnewyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All done. A clean start like that is worth more than gold." },
+      { "id": "bat-lunarnewyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Fine. Note one thing so it doesn’t follow you around." },
+      { "id": "bat-lunarnewyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You passed on it this time. Write down whatever’s still on your mind." }
+    ],
+    "goalClosed": [
+      { "id": "bat-lunarnewyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A fine start to the year. Proud of you." },
+      { "id": "bat-lunarnewyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Good fortune, hard won. Rest a bit." },
+      { "id": "bat-lunarnewyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Clearing space lets better things in. Wise." },
+      { "id": "bat-lunarnewyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Swept out “{goal}”. Good. It was cluttering my cave." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-lunarnewyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is steady. Keep feeding it a little at a time." },
+      { "id": "bat-lunarnewyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "No complaints about “{goal}”. Annoying. I wanted to grumble. Carry on." },
+      { "id": "bat-lunarnewyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Holidays do that. One short push this week." },
+      { "id": "bat-lunarnewyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” sounds sleepy. Wake it with a ten-minute task." },
+      { "id": "bat-lunarnewyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could you ask while you’re visiting? Someone knows." },
+      { "id": "bat-lunarnewyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” makes no sound at all. Hang it upside down: what’s the tiniest step from there?" }
+    ],
+    "inboxCleared": [
+      { "id": "bat-lunarnewyear.inboxCleared.any", "mood": "proud", "text": "Inbox clear, all {count} handled. Swept spotless for the new year." },
+      { "id": "bat-lunarnewyear.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is empty. Nothing rustling. Just lantern light." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-lunarnewyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the place of honour now. Set its next step." },
+      { "id": "bat-lunarnewyear.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is in. Good luck to it. Give it a real first action." }
+    ],
+    "taskDropped": [
+      { "id": "bat-lunarnewyear.taskDropped.any", "mood": "pleased", "text": "“{task}” is out the door with the old year. My ears feel lighter." },
+      { "id": "bat-lunarnewyear.taskDropped.any-second", "mood": "smug", "text": "{days} days of dust on “{task}”. Swept away. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-lunarnewyear.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Happy new year. Start with the top of Now." },
+      { "id": "bat-lunarnewyear.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Ease back in. One thing, then tea." }
+    ],
+    "weekRecap": [
+      { "id": "bat-lunarnewyear.weekRecap.any", "mood": "smug", "text": "New week, new year. What did last week leave on the doorstep?" },
+      { "id": "bat-lunarnewyear.weekRecap.any-second", "mood": "pleased", "text": "Last week you closed {done}. Before the visiting starts, choose this week’s one big thing." },
+      { "id": "bat-lunarnewyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week brought no Dones. Festival weeks are like that. One small task now." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-lunarnewyear.streaksSafe.any", "mood": "pleased", "text": "Your days off pause the daily streaks, so go see your people after. Finish today’s list first." },
+      { "id": "bat-lunarnewyear.streaksSafe.any-second", "mood": "sleepy", "text": "Time off is near. Daily streaks freeze while you’re away, I promise. Today’s tasks still need you." }
+    ]
+  }
+}

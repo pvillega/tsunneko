@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-birthday",
+  "name": "Fugu · Birthday",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in a polka-dot party cone who puffs up at anyone giving you chores on your birthday, then guards your cake time fiercely.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "It’s your birthday and “{task}” was due {when}. Do one small bit. Then cake." },
+      { "id": "pufferfish-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” went past {when}. I’m inflating like a party balloon. Ten minutes on it." },
+      { "id": "pufferfish-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed. Done or Drop. Not today’s problem after that." },
+      { "id": "pufferfish-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "One loose end in Missed: “{appointment}” from {day}. Done or Drop. Two seconds." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Yes, even on your birthday. Leave calmly." },
+      { "id": "pufferfish-birthday.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Who books “{event}” on your birthday? Anyway, {minutes} min. Go." },
+      { "id": "pufferfish-birthday.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "The trip to “{event}” takes {travel} min, and it’s {minutes} min away. Head out now." },
+      { "id": "pufferfish-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Birthday or not, “{task}” is next. Make it quick and the cake’s yours." },
+      { "id": "pufferfish-birthday.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Little reminder: “{task}”. Then candles. I’m keeping count." },
+      { "id": "pufferfish-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still isn’t back. Send a quick note, then forget it for today." },
+      { "id": "pufferfish-birthday.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "If {person} sends a birthday message, ask about “{waiting}” in your reply." },
+      { "id": "pufferfish-birthday.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}” so far. One gentle nudge tomorrow is fine." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Birthday rules: three things, max. I made the rule." },
+      { "id": "pufferfish-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Shut it early. It’s your birthday." },
+      { "id": "pufferfish-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Keep it short. There’s cake waiting, and I’m not sharing forever." },
+      { "id": "pufferfish-birthday.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review on your birthday. Blow out a candle, then ask: what gave you room to breathe this year?" },
+      { "id": "pufferfish-birthday.ritualDue.any", "mood": "smug", "text": "A ritual is due. Short version today, please. You’re celebrating." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. The limit’s {limit}. Give yourself one fewer for your birthday." },
+      { "id": "pufferfish-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. A birthday present to yourself: let one go." },
+      { "id": "pufferfish-birthday.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks on your birthday? I’ve swollen to the size of the cake. Cut it to {limit}." },
+      { "id": "pufferfish-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week’s overbooked, birthday included. Cancel one thing as a gift." },
+      { "id": "pufferfish-birthday.overLimit.any", "mood": "annoyed", "text": "Too much. I’m rounder than the cake. Take something off." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. Not presents. Sort the first, then leave the rest." },
+      { "id": "pufferfish-birthday.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox has {count} items. One decision. That’s all I’ll ask today." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-birthday.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t get invited to anything. One tiny task this week." },
+      { "id": "pufferfish-birthday.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}”, left off the guest list. Give it a small step soon." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-birthday.taskCompleted.any", "mood": "smug", "text": "Done. On your birthday, too. Show-off. Go eat something sweet." },
+      { "id": "pufferfish-birthday.taskCompleted.any-second", "mood": "pleased", "text": "That’s one. Make a wish. Mine’s that you stop now." },
+      { "id": "pufferfish-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, on your birthday? I’m bursting with pride. Please stop." },
+      { "id": "pufferfish-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Perfect. Birthday time starts now." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-birthday.freeGap.any", "mood": "smug", "text": "{minutes} spare. “{task}” fits. Then party, or nap. Your call." },
+      { "id": "pufferfish-birthday.freeGap.any-second", "mood": "pleased", "text": "Space for “{task}”. After that, a slice of cake. Big one." },
+      { "id": "pufferfish-birthday.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long free spell. Do “{task}” if you like, but most of it is for celebrating." },
+      { "id": "pufferfish-birthday.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short gap. “{task}” only. Your birthday is not a sprint." }
+    ],
+    "idle": [
+      { "id": "pufferfish-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Celebrating? Good. I’m not reminding you of anything." },
+      { "id": "pufferfish-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing moving for {hours} hours. If you do want to work, pick something tiny." },
+      { "id": "pufferfish-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” got snoozed three times. Fine, but after today, cut it in half." },
+      { "id": "pufferfish-birthday.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps getting put off. Too big? Shrink it, another day." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. Blow out the work candles. Your evening starts now." },
+      { "id": "pufferfish-birthday.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}, on your birthday. Close the laptop. I’m not asking twice." },
+      { "id": "pufferfish-birthday.endOfDay.nothingdone", "mood": "pleased", "when": ["nothingDone"], "text": "No Dones today. On your birthday, that’s perfect. Rest and enjoy it." },
+      { "id": "pufferfish-birthday.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done, and it’s your birthday. Impressive. Now stop and celebrate." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done, all time. A great birthday number. I’m round with pride." },
+      { "id": "pufferfish-birthday.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} total. One more year, plenty more Dones. Happy birthday." },
+      { "id": "pufferfish-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the trot. A gift you gave yourself. Keep it light." },
+      { "id": "pufferfish-birthday.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Streak at {days}. Nice. Taking today slow won’t hurt it." },
+      { "id": "pufferfish-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Birthday week record: {count}. My party cone popped clean off." },
+      { "id": "pufferfish-birthday.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} this week. Your best. Spend the rest of it on you." },
+      { "id": "pufferfish-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day, and on your birthday. You’re ridiculous. Stop now." },
+      { "id": "pufferfish-birthday.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New best day: {count}. Lovely. Cake, then nothing else." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! An extra present. I’m puffed up like a balloon." },
+      { "id": "pufferfish-birthday.achievementUnlocked.any-second", "mood": "pleased", "text": "Happy birthday to you, and “{achievement}” too. I’m hiding my grin in the cone." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. That’s your gift to tomorrow. Now go celebrate." },
+      { "id": "pufferfish-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You did the ritual, even today. I’m impressed. A little." },
+      { "id": "pufferfish-birthday.ritualFinished.skipped", "mood": "pleased", "when": ["skipped"], "text": "You skipped the ritual on your birthday. My spines stay down. One note for tomorrow, then party." },
+      { "id": "pufferfish-birthday.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual? Fine, birthday privilege. Check for anything due first thing tomorrow." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Best birthday present. I’m practically a balloon." },
+      { "id": "pufferfish-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Happy birthday indeed. I’m not crying. It’s frosting." },
+      { "id": "pufferfish-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You dropped “{goal}”. A lighter year ahead. Good gift to yourself." },
+      { "id": "pufferfish-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is off the list. One less thing to blow out. Wise." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-birthday.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Lovely. Leave it alone today." },
+      { "id": "pufferfish-birthday.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. Nothing to fix. Enjoy your day." },
+      { "id": "pufferfish-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Not a birthday worry. Pick one small step tomorrow." },
+      { "id": "pufferfish-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is lagging. After today, shrink the next step." },
+      { "id": "pufferfish-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Make a wish? No. Find the blocker, later this week." },
+      { "id": "pufferfish-birthday.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” won’t budge, and I won’t nag on your birthday. Tomorrow, rethink one piece of it." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-birthday.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} cleared. Best present you could give yourself." },
+      { "id": "pufferfish-birthday.inboxCleared.any-second", "mood": "pleased", "text": "Not one thing in the Inbox. A clean slate for your new year of life." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-birthday.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active now. A birthday fresh start. One small step." },
+      { "id": "pufferfish-birthday.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” gets the party hat. Good choice. Start small." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-birthday.taskDropped.any", "mood": "pleased", "text": "{days} days of “{task}” hanging over you, gone. Best present yet. Watch me deflate." },
+      { "id": "pufferfish-birthday.taskDropped.any-second", "mood": "smug", "text": "No more “{task}”. Happy birthday to you." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-birthday.welcomeBack.any", "mood": "pleased", "text": "{days} days away, and back on your birthday? Happy birthday. Now has a gentle start." },
+      { "id": "pufferfish-birthday.welcomeBack.any-second", "mood": "worried", "text": "You’ve been away {days} days. Ease in, especially today. One thing from Now." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-birthday.weekRecap.any", "mood": "smug", "text": "Last week, then. What would make this year easier? Start with one change." },
+      { "id": "pufferfish-birthday.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Good. Celebrate this week. Seriously." },
+      { "id": "pufferfish-birthday.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Nothing Done last week. That’s okay. Birthday week. Start small today." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-birthday.streaksSafe.any", "mood": "pleased", "text": "Birthday or not, today’s tasks come first. Then your days off begin, and the daily streaks just wait." },
+      { "id": "pufferfish-birthday.streaksSafe.any-second", "mood": "smug", "text": "Time off for your birthday? Daily streaks are paused and safe. Today’s tasks first, though." }
+    ]
+  }
+}

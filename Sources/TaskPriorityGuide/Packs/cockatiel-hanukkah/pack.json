@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-hanukkah",
+  "name": "Pico · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel with a blue and silver dreidel clip who spins jokes about your timing, then whistles you back in on the beat, one candle at a time.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-hanukkah.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "The dreidel stopped spinning on “{task}”. It was due {when}. Take the smallest turn now." },
+      { "id": "cockatiel-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Since {when}, “{task}” has been sitting by the window. Light one small part of it." },
+      { "id": "cockatiel-hanukkah.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}”, {day}. Did you go, or were you frying latkes? Missed would like to know." },
+      { "id": "cockatiel-hanukkah.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Spin the dreidel on “{appointment}” from {day}? No. Just choose Done or Drop in Missed." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” is in {minutes} min. Put the latke spatula down and get ready." },
+      { "id": "cockatiel-hanukkah.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min until “{event}”. Spin once, then off. No more rounds." },
+      { "id": "cockatiel-hanukkah.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "Winter roads, {travel} min of travel, “{event}” in {minutes}. Coat. Door. Now." },
+      { "id": "cockatiel-hanukkah.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "One more candle, one more cue: “{task}”. I’ll hum along." },
+      { "id": "cockatiel-hanukkah.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "The dreidel landed on you. Coincidence? No. “{task}”, now." },
+      { "id": "cockatiel-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is taking eight nights at least. Send one friendly nudge." },
+      { "id": "cockatiel-hanukkah.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A warm note, short and sweet like a sufganiyah." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-hanukkah.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. One candle more each night. One task first each morning. Choose it." },
+      { "id": "cockatiel-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Scribble the morning’s first move, then sit with the candlelight a while." },
+      { "id": "cockatiel-hanukkah.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Gather the week like gelt. Which coins are real chocolate?" },
+      { "id": "cockatiel-hanukkah.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Look back at the year by candlelight. What do you want to carry on?" },
+      { "id": "cockatiel-hanukkah.ritualDue.any", "mood": "smug", "text": "The ritual is spinning on the table, waiting for you. Give it your attention." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, space for {limit}. Too many dreidels on one table. Pocket one for later." },
+      { "id": "cockatiel-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and the limit is {limit}. Gimel or not, you can’t take the whole pot. Choose." },
+      { "id": "cockatiel-hanukkah.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned? Only {limit} fit. You don’t eat the whole latke platter at once either." },
+      { "id": "cockatiel-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week glows a little too brightly. Hand one hour back." },
+      { "id": "cockatiel-hanukkah.overLimit.any", "mood": "annoyed", "text": "You’re spinning in every direction at once. Stop, sit, let one go." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the Inbox. Pick them up one by one, like gelt off the floor." },
+      { "id": "cockatiel-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox keeps growing, night after night. Clarify the newest one." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-hanukkah.projectStarving.any", "mood": "worried", "text": "Not a flicker for “{project}” in ages. Shame. Spend ten minutes on it tonight." },
+      { "id": "cockatiel-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is waiting in the cold by the window. Let it in for ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-hanukkah.taskCompleted.any", "mood": "pleased", "text": "Done! Another light in the window. Very nice." },
+      { "id": "cockatiel-hanukkah.taskCompleted.any-second", "mood": "smug", "text": "Finished. A clean spin. Don’t look so pleased, I’m the showy one." },
+      { "id": "cockatiel-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! That’s a row of candles. I’m quietly glowing." },
+      { "id": "cockatiel-hanukkah.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Latkes are ready. Go, before they’re gone." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-hanukkah.freeGap.any", "mood": "smug", "text": "{minutes} minutes between candle lighting and dinner. Just enough for “{task}”." },
+      { "id": "cockatiel-hanukkah.freeGap.any-second", "mood": "pleased", "text": "A quiet {minutes}-minute stretch. Spin up “{task}” and see how far you get." }
+    ],
+    "idle": [
+      { "id": "cockatiel-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Warm and full? When you’re ready, one easy task." },
+      { "id": "cockatiel-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Need a nudge? Try the smallest item on the list." },
+      { "id": "cockatiel-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps spinning back to Snooze. Third time. Begin it, or Drop it." },
+      { "id": "cockatiel-hanukkah.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again? It’s landed on nun three times. Do one small step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}. The candles are lit. Your work can stay dark until tomorrow." },
+      { "id": "cockatiel-hanukkah.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. Games and family, not inbox. Off you go." },
+      { "id": "cockatiel-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No tasks closed today. Small lights still count. Choose tomorrow’s first one now." },
+      { "id": "cockatiel-hanukkah.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! A bright night all round. Go play dreidel." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, all told! I’m spinning with pride." },
+      { "id": "cockatiel-hanukkah.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Total count: {count}. Enough gelt to fill every pocket in the house." },
+      { "id": "cockatiel-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row, one after another, like candles added each night." },
+      { "id": "cockatiel-hanukkah.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. Steady hands. Mine shake when I whistle." },
+      { "id": "cockatiel-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a record! I’m singing every verse I know." },
+      { "id": "cockatiel-hanukkah.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet: {count}. Was it the doughnuts? I’m asking for myself." },
+      { "id": "cockatiel-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Record: {count} in one day! The whole window is blazing." },
+      { "id": "cockatiel-hanukkah.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} today, your best. Time to stop and enjoy the lights." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! A gift on one of the eight nights. I picked it myself." },
+      { "id": "cockatiel-hanukkah.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. Gimel! You take the whole pot this time." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Calm and bright, like a candle in a still room." },
+      { "id": "cockatiel-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You finished it perfectly. I’m twirling my dreidel clip in your honour." },
+      { "id": "cockatiel-hanukkah.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Too many latkes to fry, I suppose. Leave one note for later." },
+      { "id": "cockatiel-hanukkah.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "It didn’t happen this time. That’s alright. Name one task worth carrying on." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! A light that lasted. I’m whistling the happiest tune." },
+      { "id": "cockatiel-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”! I’m singing one verse per candle. Eight, so get comfortable." },
+      { "id": "cockatiel-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” put down for good. Less to juggle, more to enjoy. Well chosen." },
+      { "id": "cockatiel-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is off the table. Now there’s space for the dreidel." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is burning steadily. Just keep tending it." },
+      { "id": "cockatiel-hanukkah.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on time. Don’t overspin it." },
+      { "id": "cockatiel-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving gently. A little more each night: plan one short session." },
+      { "id": "cockatiel-hanukkah.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” wobbles like a tired dreidel. Give it one firm push this week." },
+      { "id": "cockatiel-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "The top fell over on “{goal}”. Pick it up: decide the very next action and do just that." },
+      { "id": "cockatiel-hanukkah.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Nothing on “{goal}” for a while. Pick it up and give it a single turn." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-hanukkah.inboxCleared.any", "mood": "proud", "text": "Silence at last. {count} at the peak, every one answered. My solo by candlelight, then." },
+      { "id": "cockatiel-hanukkah.inboxCleared.any-second", "mood": "pleased", "text": "An empty Inbox and candles in the window. That’s a cosy evening." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-hanukkah.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets a place in the window tonight. What’s its first task?" },
+      { "id": "cockatiel-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "The spin picked “{project}”. Well, you did. Give it its first step." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-hanukkah.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. That’s one less thing to spin around." },
+      { "id": "cockatiel-hanukkah.taskDropped.any-second", "mood": "smug", "text": "{days} days, and you’ve finally let go of “{task}”. Bravo. Have a latke." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-hanukkah.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Were you busy with family? Lovely. Open Now and pick one." },
+      { "id": "cockatiel-hanukkah.welcomeBack.any-second", "mood": "worried", "text": "It’s been {days} days. Come back slowly. Let Today show you one thing." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-hanukkah.weekRecap.any", "mood": "smug", "text": "A week has passed. What deserves another night’s light?" },
+      { "id": "cockatiel-hanukkah.weekRecap.any-second", "mood": "pleased", "text": "Last week you finished {done}. Which of them would you light a candle for?" },
+      { "id": "cockatiel-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No Dones last week. The menorah adds one light a night. You add one small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Finish today first. Then enjoy your days off: your daily streaks pause and stay safe." },
+      { "id": "cockatiel-hanukkah.streaksSafe.any-second", "mood": "smug", "text": "Spin all you like on your days off. Your daily streaks won’t move an inch. Today still needs closing." }
+    ]
+  }
+}

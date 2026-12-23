@@ -1,0 +1,130 @@
+{
+  "id": "bee-halloween",
+  "name": "Mitsu · Halloween",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a purple witch hat who plans the trick-or-treat route to the doorstep, shrieks at wasted trips, and keeps the best honey out of the candy bowl for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Boo. “{task}” has been haunting your list since {when}. Exorcise it." },
+      { "id": "bee-halloween.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Something spooky: “{task}”, due {when}, still unfinished. Light a candle and begin." },
+      { "id": "bee-halloween.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} keeps fluttering round Missed like a lost moth. Done or Drop." },
+      { "id": "bee-halloween.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” from {day} keeps rattling its chains in Missed. Settle it." }
+    ],
+    "headsUp": [
+      { "id": "bee-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Cauldron off. {event} in {minutes} min." },
+      { "id": "bee-halloween.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Stop carving. “{event}” is in {minutes} minutes." },
+      { "id": "bee-halloween.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Broom’s not fast enough. “{event}” in {minutes}, {travel} min trip. Fly now." },
+      { "id": "bee-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Trick or task? “{task}”. It’s the task. Go." },
+      { "id": "bee-halloween.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "The hour has come for “{task}”. Spooky punctual, aren’t I?" },
+      { "id": "bee-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has vanished like a ghost. Knock on their door. Once." },
+      { "id": "bee-halloween.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Send {person} a polite little haunting about “{waiting}”." },
+      { "id": "bee-halloween.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "No sign of “{waiting}”. A short message, before it disappears for good." }
+    ],
+    "ritualDue": [
+      { "id": "bee-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Map the doorsteps. Shortest route to the treats." },
+      { "id": "bee-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Bats out, lights off. Back to the hive." },
+      { "id": "bee-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Let’s open the closet and see what’s lurking." },
+      { "id": "bee-halloween.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year of tricks and treats. Count them." },
+      { "id": "bee-halloween.ritualDue.any", "mood": "smug", "text": "A ritual awaits. Do it now, or I’ll haunt you." }
+    ],
+    "overLimit": [
+      { "id": "bee-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Even a haunted hive has only so many cells. {limit}, please." },
+      { "id": "bee-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals howling for attention. Keep {limit}. Bury the rest. Kindly." },
+      { "id": "bee-halloween.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} doors in one night? Nobody’s that fast. {limit}." },
+      { "id": "bee-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week looks frightful. Cancel one thing before it eats you." },
+      { "id": "bee-halloween.overLimit.any", "mood": "worried", "text": "Too much brewing in the cauldron. Scoop one thing out." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} creatures crawling in the Inbox. Catch one." },
+      { "id": "bee-halloween.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is a graveyard with {count} residents. Wake the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "bee-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” has had no visitors since the bats moved in. One short flight over to it." },
+      { "id": "bee-halloween.projectStarving.any-second", "mood": "annoyed", "text": "Cobwebs on “{project}”? Not in my hive. Ten minutes, broom in hand." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-halloween.taskCompleted.any", "mood": "pleased", "text": "Vanished! Good trick. That’s a treat for you." },
+      { "id": "bee-halloween.taskCompleted.any-second", "mood": "smug", "text": "Gone, like a ghost at dawn. Fine work. I suppose." },
+      { "id": "bee-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! A full candy bag. Honey’s hidden at the bottom." },
+      { "id": "bee-halloween.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go hand out sweets. I kept the honey for you." }
+    ],
+    "freeGap": [
+      { "id": "bee-halloween.freeGap.any", "mood": "smug", "text": "{minutes} minutes before anything else creeps up. “{task}”. Go." },
+      { "id": "bee-halloween.freeGap.any-second", "mood": "pleased", "text": "A {minutes} minute gap. Just the size for “{task}”." },
+      { "id": "bee-halloween.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long, dark stretch for “{task}”. Light a lamp and settle in." }
+    ],
+    "idle": [
+      { "id": "bee-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, not a buzz. Did the witch hat swallow you? One small task, then candy." },
+      { "id": "bee-halloween.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Spooky quiet out there. Light one candle: one easy task." },
+      { "id": "bee-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Third snooze for “{task}”. It’s a zombie in the comb now. Do it, or Drop it for good." },
+      { "id": "bee-halloween.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. It’s a zombie now. Rework it, or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "bee-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. The bats are out and the hive is locked. Fly home before the witching hour." },
+      { "id": "bee-halloween.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Hat off, lantern out. Tomorrow will keep." },
+      { "id": "bee-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Not a single tick today. Even ghosts have off nights. Rest." },
+      { "id": "bee-halloween.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "Your bag holds {done} treats from today. I swapped the candy corn for honey. You’re welcome." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones. That’s a spooky amount of honey for one little cauldron." },
+      { "id": "bee-halloween.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "A monster of a number: {count} Dones, all time. Even the vampires are jealous." },
+      { "id": "bee-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without missing one. Not even a full moon stopped you." },
+      { "id": "bee-halloween.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. Not even a black cat could cross your flight path." },
+      { "id": "bee-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a record! I’m doing the bee dance in a witch hat." },
+      { "id": "bee-halloween.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Weekly best: {count}. Wicked. The good kind." },
+      { "id": "bee-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. Now go trick-or-treating. That’s an order." },
+      { "id": "bee-halloween.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Daily record of {count}. Did you summon help? No? Impressive." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A gold coin in your candy bag. Spend it on rest." },
+      { "id": "bee-halloween.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’ll carve it into a pumpkin." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. No curse needed. Nice." },
+      { "id": "bee-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Not a single wasted trip. That’s real magic." },
+      { "id": "bee-halloween.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Spooky. Pick your next door before you wander into the dark." },
+      { "id": "bee-halloween.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. Look at Now, so nothing creeps up on you." }
+    ],
+    "goalClosed": [
+      { "id": "bee-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Spellbinding. Have the good honey." },
+      { "id": "bee-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. The cauldron bubbles approvingly." },
+      { "id": "bee-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Let it rest in peace. Good decision." },
+      { "id": "bee-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "No more “{goal}” haunting you. Smart move." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-halloween.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on track. Not a single fright." },
+      { "id": "bee-halloween.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is moving nicely. My spell worked." },
+      { "id": "bee-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is creeping along. Add one small step each evening." },
+      { "id": "bee-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slower than a zombie. Shrink the next step." },
+      { "id": "bee-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” seems cursed. Ask someone wise to lift it." },
+      { "id": "bee-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is frozen like a scared cat. What’s it afraid of? Deal with that first." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-halloween.inboxCleared.any", "mood": "proud", "text": "Inbox empty. Not a ghost left in there." },
+      { "id": "bee-halloween.inboxCleared.any-second", "mood": "proud", "text": "{count} spooks banished. The Inbox is peaceful again." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-halloween.projectSwapped.any", "mood": "pleased", "text": "“{project}” rises! What’s the first task on its list?" },
+      { "id": "bee-halloween.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is out of the crypt. Give it one easy task today." }
+    ],
+    "taskDropped": [
+      { "id": "bee-halloween.taskDropped.any", "mood": "pleased", "text": "{days} days that one rattled around. “{task}” is out of the attic now. Good." },
+      { "id": "bee-halloween.taskDropped.any-second", "mood": "smug", "text": "“{task}” is buried. Good riddance. Don’t dig it up." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-halloween.welcomeBack.any", "mood": "pleased", "text": "{days} days gone. I thought you’d been turned into a bat. Check Now." },
+      { "id": "bee-halloween.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Things got a little spooky. Honey first, then Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-halloween.weekRecap.any", "mood": "smug", "text": "Last week’s tricks are over. Which ones were worth repeating?" },
+      { "id": "bee-halloween.weekRecap.any-second", "mood": "pleased", "text": "{done} treats collected last week. Not bad. Choose this week’s first." },
+      { "id": "bee-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A ghostly quiet week. No Dones. One small task today breaks the spell." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-halloween.streaksSafe.any", "mood": "pleased", "text": "Your days off cast a pause spell on your daily streaks. Nothing creeps away. Finish today first." },
+      { "id": "bee-halloween.streaksSafe.any-second", "mood": "smug", "text": "I’ve put a protection spell on your daily streaks for your days off. Today isn’t covered. Finish it." },
+      { "id": "bee-halloween.streaksSafe.any-third", "mood": "sleepy", "text": "One more task before you rest. Your time off leaves the daily streaks safely sleeping." }
+    ]
+  }
+}

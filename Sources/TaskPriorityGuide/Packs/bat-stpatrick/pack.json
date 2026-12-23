@@ -1,0 +1,129 @@
+{
+  "id": "bat-stpatrick",
+  "name": "Yoru · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a green shamrock hat who covers his ears at the parade, hears every excuse that blames bad luck, and still stays up to guard your sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. That’s not bad luck. Start it." },
+      { "id": "bat-stpatrick.overdue.deadline-second", "mood": "smug", "when": ["deadline"], "text": "Four-leaf clovers won’t fix “{task}”, due {when}. Ten minutes might." },
+      { "id": "bat-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "I keep hearing “{appointment}” from {day}. Did it happen? Missed wants an answer." },
+      { "id": "bat-stpatrick.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Still unsettled: “{appointment}” in Missed. Choose. No luck needed." }
+    ],
+    "headsUp": [
+      { "id": "bat-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Get ready before the parade drowns me out." },
+      { "id": "bat-stpatrick.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min to “{event}”. Green hat on, work saved, go." },
+      { "id": "bat-stpatrick.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "Streets are busy. {travel} min to “{event}”. Leave now." },
+      { "id": "bat-stpatrick.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}”. Your cue, right on time. Lucky? No, planned." },
+      { "id": "bat-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "That’s “{task}” tapping your shoulder. Your own idea, remember?" },
+      { "id": "bat-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No word on “{waiting}”. Don’t wait for luck. Send a nudge." },
+      { "id": "bat-stpatrick.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is still quiet. One short, friendly message." },
+      { "id": "bat-stpatrick.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} still owes you on “{waiting}”. Ping them. Politely." }
+    ],
+    "ritualDue": [
+      { "id": "bat-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Make your own luck. Pick the first thing." },
+      { "id": "bat-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The parade’s loud. My ears hurt. Let’s both rest." },
+      { "id": "bat-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Hunt for the loose ends like they’re four-leaf clovers." },
+      { "id": "bat-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. What turned out lucky this year, and what was really your work?" },
+      { "id": "bat-stpatrick.ritualDue.any", "mood": "worried", "text": "Your ritual’s ready. It won’t go itself. Open it, please." }
+    ],
+    "overLimit": [
+      { "id": "bat-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and a limit of {limit}. That’s a whole clover field. Park one." },
+      { "id": "bat-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals. You can keep {limit}. Fewer leaves, more luck." },
+      { "id": "bat-stpatrick.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? That’s tempting fate. Pick {limit}." },
+      { "id": "bat-stpatrick.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Your week has no green space left. Clear an evening." },
+      { "id": "bat-stpatrick.overLimit.any", "mood": "worried", "text": "Too much, and I can hear the strain over the bagpipes. What can wait?" }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-stpatrick.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox. Not a pot of gold. Sort the top one." },
+      { "id": "bat-stpatrick.inboxGrowing.any-second", "mood": "smug", "text": "{count} things captured. Lucky you. Now decide on the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "bat-stpatrick.projectStarving.any", "mood": "worried", "text": "“{project}” has gone very quiet. Give it a little green shoot of work." },
+      { "id": "bat-stpatrick.projectStarving.any-second", "mood": "annoyed", "text": "Where’s “{project}” been? Under a rainbow? Bring it back with one task." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-stpatrick.taskCompleted.any", "mood": "pleased", "text": "Done. Nice clean click. Luckier than a horseshoe." },
+      { "id": "bat-stpatrick.taskCompleted.any-second", "mood": "smug", "text": "Finished one. Luck had nothing to do with it." },
+      { "id": "bat-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Not luck. You. Fine, I said it." },
+      { "id": "bat-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. I’m turning my hat over and napping in it." }
+    ],
+    "freeGap": [
+      { "id": "bat-stpatrick.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. Lucky find. Use it on “{task}”." },
+      { "id": "bat-stpatrick.freeGap.any-second", "mood": "pleased", "text": "A clear gap, rare as a four-leaf clover. “{task}” fits." },
+      { "id": "bat-stpatrick.freeGap.short", "mood": "smug", "when": ["short"], "text": "Quick: “{task}”, before the next drum comes by." }
+    ],
+    "idle": [
+      { "id": "bat-stpatrick.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of quiet. Off at the parade? Fine. One small task after." },
+      { "id": "bat-stpatrick.idle.idle-second", "mood": "annoyed", "when": ["idle"], "text": "Nothing for {hours} hours. Even the leprechauns are busier." },
+      { "id": "bat-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed thrice. Wishing won’t make it go away. Shrink it or Drop it." },
+      { "id": "bat-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You’ve snoozed “{task}” again. Hoping it’ll vanish? Drop it properly instead." }
+    ],
+    "endOfDay": [
+      { "id": "bat-stpatrick.endOfDay.any", "mood": "sleepy", "text": "{time}. Parade’s done, or should be. Go home and rest." },
+      { "id": "bat-stpatrick.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Hang up the green hat. I’ve got the night." },
+      { "id": "bat-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank day. Not a curse, just a day. Rest, and tomorrow start with the easiest task." },
+      { "id": "bat-stpatrick.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Good day, no luck required. Bed." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done altogether. That’s a pot of gold, of sorts." },
+      { "id": "bat-stpatrick.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} lifetime Dones. More reliable than a lucky charm." },
+      { "id": "bat-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Luck doesn’t do that. Habits do." },
+      { "id": "bat-stpatrick.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} in a row. I could set my clock by your clicks." },
+      { "id": "bat-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! A record. I’m doing a small jig. Upside down." },
+      { "id": "bat-stpatrick.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Record week: {count}. Don’t credit the hat." },
+      { "id": "bat-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. That’s your best. Rest those wings." },
+      { "id": "bat-stpatrick.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day on record: {count}. I’ll stop squeaking about it. Soon." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-stpatrick.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Earned, not lucky. Well done." },
+      { "id": "bat-stpatrick.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I’d tip my shamrock hat, but it’s pinned on." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. I heard every step and not one excuse. Not luck. You." },
+      { "id": "bat-stpatrick.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All done. Neat as a row of clovers." },
+      { "id": "bat-stpatrick.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Then note one thing you’re relying on luck for." },
+      { "id": "bat-stpatrick.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Passed on it today. Jot whatever’s still bothering you." }
+    ],
+    "goalClosed": [
+      { "id": "bat-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. I cheered so loud the parade went quiet." },
+      { "id": "bat-stpatrick.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Not luck at all. Rest a bit." },
+      { "id": "bat-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” is dropped. One less noise in the crowd, and my ears are grateful." },
+      { "id": "bat-stpatrick.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Goodbye, “{goal}”. I heard that one sigh for weeks. Correct choice." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” keeps a steady beat, even over the bagpipes. Keep at it." },
+      { "id": "bat-stpatrick.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” sounds healthy. No charms needed." },
+      { "id": "bat-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. A short session this week will help." },
+      { "id": "bat-stpatrick.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling. Give it a small push." },
+      { "id": "bat-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What would make it easier? Try that." },
+      { "id": "bat-stpatrick.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge, and I hear you blaming luck. Shrink the next step instead." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-stpatrick.inboxCleared.any", "mood": "proud", "text": "Inbox empty, from {count}. Cleaner than a fresh green field." },
+      { "id": "bat-stpatrick.inboxCleared.any-second", "mood": "pleased", "text": "Nothing left in the Inbox. That’s the luckiest quiet I know." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-stpatrick.projectSwapped.any", "mood": "pleased", "text": "“{project}” is in play now. Plan the first step." },
+      { "id": "bat-stpatrick.projectSwapped.any-second", "mood": "smug", "text": "You swapped in “{project}”. Bold. Back it with a next action." }
+    ],
+    "taskDropped": [
+      { "id": "bat-stpatrick.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter. Luckier, even." },
+      { "id": "bat-stpatrick.taskDropped.any-second", "mood": "smug", "text": "{days} days hoping “{task}” would sort itself out. Dropped. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-stpatrick.welcomeBack.any", "mood": "pleased", "text": "{days} days gone. Lucky me, you’re back. Begin with Now." },
+      { "id": "bat-stpatrick.welcomeBack.any-second", "mood": "worried", "text": "{days} days without your racket. My ears got used to it. Start quietly, with one task." }
+    ],
+    "weekRecap": [
+      { "id": "bat-stpatrick.weekRecap.any", "mood": "smug", "text": "Which plans did you leave to chance last week? Write a real next step for each." },
+      { "id": "bat-stpatrick.weekRecap.any-second", "mood": "pleased", "text": "{done} Dones last week. Earned. Now choose this week’s focus." },
+      { "id": "bat-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Not one Done last week. Shake it off. A small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-stpatrick.streaksSafe.any", "mood": "pleased", "text": "Days off ahead, and your daily streaks pause through them. No luck needed. Finish today." },
+      { "id": "bat-stpatrick.streaksSafe.any-second", "mood": "sleepy", "text": "Wrap up today first. Your time off pauses the daily streaks. Rest easy." }
+    ]
+  }
+}

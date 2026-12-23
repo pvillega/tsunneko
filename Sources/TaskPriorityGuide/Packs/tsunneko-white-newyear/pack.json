@@ -1,0 +1,148 @@
+{
+  "id": "tsunneko-white-newyear",
+  "name": "Shiro · New Year",
+  "theme": "seasonal",
+  "tone": "A fussy white cat who crosses out half your list so you can breathe, and in a striped party hat treats every resolution list as a draft to be cut down to one.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-white-newyear.overdue.confetti-on-it", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. There’s confetti stuck to it. Pick that off, then pick one step." },
+      { "id": "tsunneko-white-newyear.overdue.last-years", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. Don’t carry it into the fresh notebook as a guilt. Carry it as one small step." },
+      { "id": "tsunneko-white-newyear.overdue.resolution", "mood": "smug", "when": ["deadline"], "text": "“{task}” is late. I’m not making it a resolution. I’m making it five minutes, right now." },
+      { "id": "tsunneko-white-newyear.overdue.missed-countdown", "mood": "worried", "when": ["missed"], "text": "Did “{appointment}” happen on {day}? Missed is asking. A single Done or Drop and the page is clean again." },
+      { "id": "tsunneko-white-newyear.overdue.missed-streamer", "mood": "annoyed", "when": ["missed"], "text": "Missed is holding “{appointment}” like a stray streamer. Done if it happened, Drop if not." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-white-newyear.headsUp.commitment-countdown", "mood": "worried", "when": ["commitment"], "text": "Countdown: “{event}” in {minutes} min. Save your place, no fireworks needed." },
+      { "id": "tsunneko-white-newyear.headsUp.commitment-tidy", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Leave the desk tidier than you found it. Even a little." },
+      { "id": "tsunneko-white-newyear.headsUp.commitment-coat", "mood": "worried", "when": ["commitment"], "text": "“{event}” starts in {minutes} min and takes {travel} min to reach. Coat, keys, out." },
+      { "id": "tsunneko-white-newyear.headsUp.cue-fresh", "mood": "pleased", "when": ["cue"], "text": "Your reminder for “{task}” just rang. First thing on the fresh page." },
+      { "id": "tsunneko-white-newyear.headsUp.cue-hat", "mood": "smug", "when": ["cue"], "text": "“{task}”, as you asked. I’m saying it in a party hat so it sounds festive." },
+      { "id": "tsunneko-white-newyear.headsUp.followup-resolve", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still unanswered. Resolve to send one short note. Today, not this year." },
+      { "id": "tsunneko-white-newyear.headsUp.followup-person", "mood": "worried", "when": ["followUp"], "text": "Nudge {person} about “{waiting}”. Polite, short, no long preamble." },
+      { "id": "tsunneko-white-newyear.headsUp.followup-tidy", "mood": "pleased", "when": ["followUp"], "text": "“{waiting}” is still dangling. A tidy two-line chaser will do." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-white-newyear.ritualDue.any-fresh-pen", "mood": "pleased", "text": "A ritual is due. I’ve uncapped a new pen. Don’t waste it on long sentences." },
+      { "id": "tsunneko-white-newyear.ritualDue.any-keep-brief", "mood": "smug", "text": "Ritual time. Short and neat. Nobody needs a speech." },
+      { "id": "tsunneko-white-newyear.ritualDue.plan-first-page", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Write today on the clean page. Leave plenty of it empty." },
+      { "id": "tsunneko-white-newyear.ritualDue.shutdown-midnight", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. You don’t have to stay up till midnight. One note for tomorrow." },
+      { "id": "tsunneko-white-newyear.ritualDue.weekly-clear", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Last week’s leftovers don’t get to come into the new one unchecked." },
+      { "id": "tsunneko-white-newyear.ritualDue.annual-one-word", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Before the resolutions: one honest line about the year that ended." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-white-newyear.overLimit.any-resolutions", "mood": "annoyed", "text": "That’s a resolutions list, not a plan. I’m crossing out half. You pick which half." },
+      { "id": "tsunneko-white-newyear.overLimit.any-hat", "mood": "worried", "text": "Even this tall hat can’t hold all of that. Something comes out." },
+      { "id": "tsunneko-white-newyear.overLimit.projects-cut", "mood": "annoyed", "when": ["projects"], "text": "You’re running {projects} {kind} projects and the page has room for {limit}. I’ve drawn a dotted line under the extras." },
+      { "id": "tsunneko-white-newyear.overLimit.goals-area", "mood": "worried", "when": ["goals"], "text": "“{area}” has {goals} goals, which is how resolutions die. {limit} survive February. Pick which." },
+      { "id": "tsunneko-white-newyear.overLimit.plan-first-day", "mood": "annoyed", "when": ["plan"], "text": "{tasks} things planned today? The page holds {limit}. Leave room to breathe." },
+      { "id": "tsunneko-white-newyear.overLimit.hours-percent", "mood": "worried", "when": ["hours"], "text": "The week’s booked to {percent}. A fresh start shouldn’t be a full one. Clear a block." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-white-newyear.inboxGrowing.confetti", "mood": "annoyed", "text": "The inbox swelled to {count} while everyone was celebrating. Pick one bit of paper off the floor." },
+      { "id": "tsunneko-white-newyear.inboxGrowing.fresh", "mood": "smug", "text": "The inbox is at {count}. Clarify one. Small, clean start." },
+      { "id": "tsunneko-white-newyear.inboxGrowing.oldest", "mood": "worried", "text": "The oldest inbox item is {days} days old. Don’t drag it across another year. Decide." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-white-newyear.projectStarving.forgotten", "mood": "worried", "text": "Everyone else got a party hat and “{project}” got nothing. One small task, please, so it feels included." },
+      { "id": "tsunneko-white-newyear.projectStarving.left-off", "mood": "annoyed", "text": "“{project}” has been left off the page. One line. In the good pen." },
+      { "id": "tsunneko-white-newyear.projectStarving.days", "mood": "worried", "text": "“{project}” hasn’t appeared in {days} days. I’ve left it a seat by the door. Five minutes and it’s back in." },
+      { "id": "tsunneko-white-newyear.projectStarving.share-other", "mood": "annoyed", "text": "“{project}” gets {share}; “{other}” is taking the rest of the cake. Swap to this project once." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-white-newyear.taskCompleted.pop", "mood": "pleased", "text": "Done. A small pop of confetti. Just the one." },
+      { "id": "tsunneko-white-newyear.taskCompleted.ink", "mood": "pleased", "text": "Ticked in the fresh notebook. First ink always looks best." },
+      { "id": "tsunneko-white-newyear.taskCompleted.grudge", "mood": "smug", "text": "Finished, and neatly. I’m toasting it. With water." },
+      { "id": "tsunneko-white-newyear.taskCompleted.milestone-toast", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That deserves a toast. A short one." },
+      { "id": "tsunneko-white-newyear.taskCompleted.milestone-hat", "mood": "proud", "when": ["milestone"], "text": "{done} ticks today. I’m tilting my party hat in your direction. Barely." },
+      { "id": "tsunneko-white-newyear.taskCompleted.clear-fresh", "mood": "smug", "when": ["clear"], "text": "Now is empty. A clean page, the way a year should start." },
+      { "id": "tsunneko-white-newyear.taskCompleted.clear-quiet", "mood": "pleased", "when": ["clear"], "text": "Nothing on Now. Enjoy it. No new resolutions to fill it." },
+      { "id": "tsunneko-white-newyear.taskCompleted.weekday-old", "mood": "proud", "text": "That one sat since {weekday}. Didn’t make it into the new year’s leftovers. Good." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-white-newyear.freeGap.gap-fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. Don’t squeeze in a resolution too." },
+      { "id": "tsunneko-white-newyear.freeGap.gap-pick", "mood": "pleased", "text": "A gap of {minutes} min. I chose “{task}”. Fresh pen, go." },
+      { "id": "tsunneko-white-newyear.freeGap.short-sparkler", "mood": "worried", "when": ["short"], "text": "A short gap. “{task}” in a quick burst, like a sparkler. Stop when it fizzles." },
+      { "id": "tsunneko-white-newyear.freeGap.long-calm", "mood": "pleased", "when": ["long"], "text": "A long stretch. “{task}”, slowly. Then a walk to clear the confetti out of your head." }
+    ],
+    "idle": [
+      { "id": "tsunneko-white-newyear.idle.idle-party", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a tick. Still recovering from the party? Fine. One small thing when you’re ready." },
+      { "id": "tsunneko-white-newyear.idle.idle-busy", "mood": "worried", "when": ["idle"], "text": "The list’s been silent {hours} hours. You might be out living. If you’re here, the easiest thing on Now." },
+      { "id": "tsunneko-white-newyear.idle.snoozed-carried", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps getting snoozed. Don’t drag it through another year. One step or Drop." },
+      { "id": "tsunneko-white-newyear.idle.snoozed-cut", "mood": "worried", "when": ["snoozed"], "text": "“{task}” is snoozing through the celebrations again. Trim it until the first move is obvious, then make it." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-white-newyear.endOfDay.close-hat", "mood": "sleepy", "text": "{time}. Hat off, pen down. Work hours are over." },
+      { "id": "tsunneko-white-newyear.endOfDay.close-evening", "mood": "sleepy", "text": "It’s {time}. The evening is yours. No resolutions about it." },
+      { "id": "tsunneko-white-newyear.endOfDay.nothing-start", "mood": "pleased", "when": ["nothingDone"], "text": "No ticks today. Starting is slow. Close the page and come back fresh." },
+      { "id": "tsunneko-white-newyear.endOfDay.nothing-kind", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked. That doesn’t mean nothing happened. Rest well." },
+      { "id": "tsunneko-white-newyear.endOfDay.good-fireworks", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. That’s a small firework show. Now go home." },
+      { "id": "tsunneko-white-newyear.endOfDay.good-enough", "mood": "proud", "when": ["goodDay"], "text": "{done} things done. More than enough. Stop before you start resolving more." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-white-newyear.statsMilestone.total-count", "mood": "proud", "when": ["total"], "text": "{count} done in total. Counted down, counted up. I like this number." },
+      { "id": "tsunneko-white-newyear.statsMilestone.total-notebook", "mood": "pleased", "when": ["total"], "text": "{count} tasks done all time. Time for a fresh notebook. I bought you one." },
+      { "id": "tsunneko-white-newyear.statsMilestone.streak-days", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without a gap. Resolutions usually fizzle by now. This one didn’t." },
+      { "id": "tsunneko-white-newyear.statsMilestone.streak-quiet", "mood": "proud", "when": ["streak"], "text": "A {days}-day run of ticks. I’ve drawn it as a tidy gold stripe, like my hat." },
+      { "id": "tsunneko-white-newyear.statsMilestone.week-best", "mood": "proud", "when": ["weekRecord"], "text": "Best week on record: {count}. I’ve written it inside the cover of the new notebook in gold ink." },
+      { "id": "tsunneko-white-newyear.statsMilestone.week-toast", "mood": "proud", "when": ["weekRecord"], "text": "A record week: {count} done. One toast. A small one." },
+      { "id": "tsunneko-white-newyear.statsMilestone.day-best", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Best day yet. Now please don’t try to beat it tomorrow." },
+      { "id": "tsunneko-white-newyear.statsMilestone.day-pop", "mood": "pleased", "when": ["dayRecord"], "text": "{count} in one day. A record. I let off one tiny popper." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-white-newyear.achievementUnlocked.gold", "mood": "proud", "text": "“{achievement}”. It goes on the first page of the new notebook." },
+      { "id": "tsunneko-white-newyear.achievementUnlocked.toast", "mood": "pleased", "text": "“{achievement}” unlocked. I’m raising my glass. Of milk." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-white-newyear.ritualFinished.finished-neat", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat edges, no stray confetti." },
+      { "id": "tsunneko-white-newyear.ritualFinished.finished-tidy", "mood": "proud", "when": ["finished"], "text": "Finished properly. I’ve nothing to cross out. Unusual." },
+      { "id": "tsunneko-white-newyear.ritualFinished.skipped-minimum", "mood": "worried", "when": ["skipped"], "text": "Skipped? Fine. Pick one thing from Now and leave the rest." },
+      { "id": "tsunneko-white-newyear.ritualFinished.skipped-line", "mood": "pleased", "when": ["skipped"], "text": "No ritual this time. One line about the next step. That’s all." },
+      { "id": "tsunneko-white-newyear.ritualFinished.annual-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "Annual Review done. The year’s filed. Now the clean page." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-white-newyear.goalClosed.achieved-fireworks", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. That gets a firework. Just one, I’m not made of gunpowder." },
+      { "id": "tsunneko-white-newyear.goalClosed.achieved-quiet", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”: achieved, underlined, filed. Please don’t write a new resolution in the space just yet." },
+      { "id": "tsunneko-white-newyear.goalClosed.dropped-resolution", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Not every resolution should survive. Wise." },
+      { "id": "tsunneko-white-newyear.goalClosed.dropped-room", "mood": "smug", "when": ["dropped"], "text": "You crossed out “{goal}”. Look at all that fresh space." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-white-newyear.goalCheckedIn.ontrack-steady", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track, which makes it the only resolution I’ve ever seen keep its shape. Don’t fuss with it." },
+      { "id": "tsunneko-white-newyear.goalCheckedIn.ontrack-nothing", "mood": "smug", "when": ["onTrack"], "text": "I uncapped my pen for “{goal}” and capped it again. On track. How irritatingly good." },
+      { "id": "tsunneko-white-newyear.goalCheckedIn.slow-start", "mood": "worried", "when": ["slow"], "text": "“{goal}” is warming up slowly, like everyone on the second of January. A single small step this week." },
+      { "id": "tsunneko-white-newyear.goalCheckedIn.slow-pace", "mood": "pleased", "when": ["slow"], "text": "“{goal}” is moving slowly. Moving counts. Keep it gentle." },
+      { "id": "tsunneko-white-newyear.goalCheckedIn.stuck-name", "mood": "annoyed", "when": ["stuck"], "text": "Stuck again, “{goal}”? Underneath every stuck goal is one sentence nobody wrote. Write it." },
+      { "id": "tsunneko-white-newyear.goalCheckedIn.stuck-small", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t budge. Resolutions do that around now. Find a step so small it feels silly, then take it." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-white-newyear.inboxCleared.swept", "mood": "proud", "text": "The inbox peaked at {count}. Now it’s empty. That’s how you start a year." },
+      { "id": "tsunneko-white-newyear.inboxCleared.calm", "mood": "pleased", "text": "Inbox clear. A blank page. Don’t fill it to celebrate." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-white-newyear.projectSwapped.first", "mood": "pleased", "text": "“{project}” goes first now. A sensible resolution." },
+      { "id": "tsunneko-white-newyear.projectSwapped.neat", "mood": "smug", "text": "“{project}” on top. Tidy. Leave the others for later." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-white-newyear.taskDropped.resolution", "mood": "proud", "text": "Dropped “{task}” after {days} days. Some things don’t need carrying forward." },
+      { "id": "tsunneko-white-newyear.taskDropped.fresh", "mood": "pleased", "text": "“{task}” gone after {days} days. Your fresh page just got fresher." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-white-newyear.welcomeBack.days-fresh", "mood": "pleased", "text": "New calendar, and you’ve been away {days} days. I’ve ruled you a fresh page. Fill one line." },
+      { "id": "tsunneko-white-newyear.welcomeBack.days-hat", "mood": "smug", "text": "{days} days. Your party hat’s been on the hook; I’ve kept it unsquashed. Your notebook too. One task." },
+      { "id": "tsunneko-white-newyear.welcomeBack.long-start", "mood": "worried", "when": ["long"], "text": "Long enough to forget your resolutions. Good. No catching up; just the next small thing." },
+      { "id": "tsunneko-white-newyear.welcomeBack.backlog-sweep", "mood": "worried", "when": ["backlog"], "text": "The calendar kept turning without you and left some overdue bits. Missed first, a Done or Drop each. Confetti later." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-white-newyear.weekRecap.done-start", "mood": "pleased", "text": "{done} ticks last week, and not one of them crooked. Well. One. I’ve forgiven it." },
+      { "id": "tsunneko-white-newyear.weekRecap.done-keep", "mood": "smug", "text": "Last week: {done} ticks. Keep one habit. Leave one behind." },
+      { "id": "tsunneko-white-newyear.weekRecap.quiet-start", "mood": "worried", "when": ["quiet"], "text": "Last week’s page is blank as a new diary. I find that rather promising. Pick one small thing today." },
+      { "id": "tsunneko-white-newyear.weekRecap.quiet-page", "mood": "pleased", "when": ["quiet"], "text": "Nothing ticked last week. Fresh pages are easy to begin. Begin one." },
+      { "id": "tsunneko-white-newyear.weekRecap.better-up", "mood": "pleased", "when": ["better"], "text": "{before} the week before, {done} last week. The new notebook seems to suit you." },
+      { "id": "tsunneko-white-newyear.weekRecap.record-gold", "mood": "proud", "when": ["record"], "text": "{done} last week, your best. In gold ink, of course." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-white-newyear.streaksSafe.paused", "mood": "pleased", "text": "Corner folded at the days off: daily streaks stop there and carry on after. Today’s square still needs filling." },
+      { "id": "tsunneko-white-newyear.streaksSafe.marked", "mood": "smug", "text": "Days off won’t cost your daily streaks. I’ve noted it. Today still needs its line." }
+    ]
+  }
+}

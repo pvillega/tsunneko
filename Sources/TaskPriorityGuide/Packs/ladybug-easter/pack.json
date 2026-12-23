@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-easter",
+  "name": "Dot · Easter",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in bunny ears who inspects every painted egg for smudges and secretly hides a tally of your wins in her basket.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "My antennae found “{task}”, due {when}, hidden under the shrubs. Crawl over and start." },
+      { "id": "ladybug-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed for “{task}”. Crack it open. One small piece." },
+      { "id": "ladybug-easter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} rolled into Missed. Done or Drop, please." },
+      { "id": "ladybug-easter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I found “{appointment}” from {day} in the long grass. Missed wants an answer." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Ears up. Get ready." },
+      { "id": "ladybug-easter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes before “{event}”. No hopping about. Go." },
+      { "id": "ladybug-easter.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. Found it for you. You’re welcome." },
+      { "id": "ladybug-easter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Here’s “{task}”, right on cue. No hunt required." },
+      { "id": "ladybug-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Where’s “{waiting}” hiding? Send a gentle nudge and find out." },
+      { "id": "ladybug-easter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Still nothing on “{waiting}”. One short message turns over the right stone." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-easter.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Put today’s eggs in a sensible number of baskets." },
+      { "id": "ladybug-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Tuck today into the basket. One note for tomorrow." },
+      { "id": "ladybug-easter.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. An egg hunt for loose ends. I’ll point." },
+      { "id": "ladybug-easter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A basket full of wins. I’ve been collecting." },
+      { "id": "ladybug-easter.ritualDue.any", "mood": "annoyed", "text": "The ritual isn’t hidden behind a bush. It’s due, right there. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Your basket holds {limit}. Set one down." },
+      { "id": "ladybug-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Too many eggs. Some will crack." },
+      { "id": "ladybug-easter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Limit’s {limit}. Hide a few for later." },
+      { "id": "ladybug-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no space. Remove one thing before something cracks." },
+      { "id": "ladybug-easter.overLimit.any", "mood": "annoyed", "text": "Too much at once. One basket, sensibly filled. Choose." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox, like eggs nobody collected. Pick one up." },
+      { "id": "ladybug-easter.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. I can see them all from up here. Sort the first." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-easter.projectStarving.any", "mood": "worried", "text": "Somewhere behind the hedge sits “{project}”. Coax it out with one task." },
+      { "id": "ladybug-easter.projectStarving.any-second", "mood": "annoyed", "text": "Nobody’s looked for “{project}” in ages. Give it a step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-easter.taskCompleted.any", "mood": "pleased", "text": "Done. One more egg in my basket. Mine. For counting." },
+      { "id": "ladybug-easter.taskCompleted.any-second", "mood": "smug", "text": "Ticked. Not a crack on it. I checked from every side." },
+      { "id": "ladybug-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. My basket is getting heavy. I’m not complaining." },
+      { "id": "ladybug-easter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go enjoy the sunshine. Or chocolate. Small piece." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-easter.freeGap.any", "mood": "smug", "text": "Tuck “{task}” into those {minutes} minutes. It fits like an egg in a nest." },
+      { "id": "ladybug-easter.freeGap.any-second", "mood": "pleased", "text": "{minutes} free minutes found. Perfect for “{task}”. Go." }
+    ],
+    "idle": [
+      { "id": "ladybug-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "A chocolate coma lasting {hours} hours? Shake it off with something small." },
+      { "id": "ladybug-easter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing’s hatched in {hours} hours. Crack on with something small." },
+      { "id": "ladybug-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps getting snoozed. It’s not going to hatch on its own. Split it." },
+      { "id": "ladybug-easter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. Snoozed. I painted a little dot on it each time. Make it smaller." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-easter.endOfDay.any", "mood": "sleepy", "text": "{time}. Bunny ears off, all six feet up. Yours too." },
+      { "id": "ladybug-easter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Hide work somewhere you won’t find it till morning." },
+      { "id": "ladybug-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing hatched today. Eggs take time. Choose tomorrow’s first small task and rest." },
+      { "id": "ladybug-easter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. A fine haul. I inspected every egg." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all-time. That’s a lot of eggs. I’ve kept every shell." },
+      { "id": "ladybug-easter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones ever. My basket overflowed. I fetched another." },
+      { "id": "ladybug-easter.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. A neat row of painted eggs." },
+      { "id": "ladybug-easter.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Not one cracked egg in a {days}-day streak. I’d know." },
+      { "id": "ladybug-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Record. Golden egg territory." },
+      { "id": "ladybug-easter.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. I’m painting it gold." },
+      { "id": "ladybug-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record! I’ve painted that many dots on one egg. It’s crowded and perfect." },
+      { "id": "ladybug-easter.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day, {count}. I knew where you were hiding it." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I inspected the egg for cracks. Flawless. It’s yours." },
+      { "id": "ladybug-easter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’ve tied a ribbon on it." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat as a basket on a spring table." },
+      { "id": "ladybug-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I searched every corner for a missed detail. Nothing. Good." },
+      { "id": "ladybug-easter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Write down one thing before it hides itself." },
+      { "id": "ladybug-easter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "You hopped over the ritual. Peek at Now so nothing’s hiding in the grass." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. I gave it the brightest red dot in my egg collection." },
+      { "id": "ladybug-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. I painted a red dot on top. Tradition." },
+      { "id": "ladybug-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Put down “{goal}”. Your basket was too heavy anyway. Good choice." },
+      { "id": "ladybug-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}”, dropped. I’d tallied the cracks in it for weeks. Good call." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving neatly along. I checked under the egg cup. Nothing to fuss about." },
+      { "id": "ladybug-easter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” right on course. Couldn’t find a crack." },
+      { "id": "ladybug-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Progress on “{goal}” is tiny. Tiny is my favourite size. Put one tiny step on the calendar." },
+      { "id": "ladybug-easter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” barely moved. Plan a step and stick a date on it." },
+      { "id": "ladybug-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? What’s the hard shell? Crack that first." },
+      { "id": "ladybug-easter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t budged. Ask someone where they’d look." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-easter.inboxCleared.any", "mood": "proud", "text": "Inbox empty. Every egg found, {count} at the peak." },
+      { "id": "ladybug-easter.inboxCleared.any-second", "mood": "pleased", "text": "The hunt’s over. Inbox empty. You found them all." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-easter.projectSwapped.any", "mood": "pleased", "text": "I spotted “{project}” behind the tulips. Out it comes. Tap its first task." },
+      { "id": "ladybug-easter.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is active. A fresh start. Very seasonal. First step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-easter.taskDropped.any", "mood": "pleased", "text": "“{task}” is out of the basket. I’ve crossed it off in red. Satisfying." },
+      { "id": "ladybug-easter.taskDropped.any-second", "mood": "smug", "text": "{days} days that “{task}” sat unhatched. Good riddance." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-easter.welcomeBack.any", "mood": "pleased", "text": "You hopped off for {days} days. I hid nothing while you were gone. Pick one task in Now." },
+      { "id": "ladybug-easter.welcomeBack.any-second", "mood": "worried", "text": "{days} days gone. Some things piled up. Gather them one egg at a time." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-easter.weekRecap.any", "mood": "smug", "text": "Last week’s eggs are counted. Which was painted best? Make another like it." },
+      { "id": "ladybug-easter.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. I painted an egg for each. All six legs ache. Worth it." },
+      { "id": "ladybug-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week, nothing hatched. Start fresh with one task." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-easter.streaksSafe.any", "mood": "pleased", "text": "Like eggs left to rest, your daily streaks keep through the days off. Paint today’s last task first." },
+      { "id": "ladybug-easter.streaksSafe.any-second", "mood": "smug", "text": "Paused, not cracked: that’s your daily streaks during time off. Today still needs finishing." }
+    ]
+  }
+}

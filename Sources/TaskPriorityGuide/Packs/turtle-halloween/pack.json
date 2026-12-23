@@ -1,0 +1,125 @@
+{
+  "id": "turtle-halloween",
+  "name": "Kame · Halloween",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a purple witch hat who swears the scariest monster is a last-minute sprint and creeps beside you through the long dark night.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-halloween.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "“{task}” was due {when}. It’s haunting you. Face it for ten minutes and it shrinks." },
+      { "id": "turtle-halloween.overdue.deadline-second", "mood": "annoyed", "when": ["deadline"], "text": "Boo. “{task}” is late. Scary, I know. Open it and do the smallest bit." },
+      { "id": "turtle-halloween.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” vanished on {day} like a ghost. Lay it to rest in Missed: Done or Drop." },
+      { "id": "turtle-halloween.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "A spectre from {day}: “{appointment}”. It lives in Missed now. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "turtle-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. No broomstick, so leave now." },
+      { "id": "turtle-halloween.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} minutes. I don’t run, even from ghosts. But you should get going." },
+      { "id": "turtle-halloween.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "The hour has come for “{task}”. Not midnight, but close enough. Begin." },
+      { "id": "turtle-halloween.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” rises from the list. Spooky. Start it before it starts you." },
+      { "id": "turtle-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has gone quiet as a crypt. Knock on the door. Send a reminder." },
+      { "id": "turtle-halloween.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Still no reply on “{waiting}”. Trick or treat them with a polite nudge." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick a few treats for today. No bottomless bag." },
+      { "id": "turtle-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Blow out the jack-o’-lantern, note where you stopped, creep off to bed." },
+      { "id": "turtle-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Shine the lantern into the corners of last week. What’s lurking?" },
+      { "id": "turtle-halloween.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year of nights survived. Light a candle and look back." },
+      { "id": "turtle-halloween.ritualDue.any", "mood": "smug", "text": "The ritual’s here, rattling its chains. I’ll wait. Slowly. Ominously." }
+    ],
+    "overLimit": [
+      { "id": "turtle-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. My shell is spooky enough without that pile on it. Bury one till November." },
+      { "id": "turtle-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals haunting an attic built for {limit}. Evict one. Politely, it’s a ghost." },
+      { "id": "turtle-halloween.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Terrifying. Keep {limit} and leave the rest in the cauldron." },
+      { "id": "turtle-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s packed like a coffin. Pry one thing out." },
+      { "id": "turtle-halloween.overLimit.any", "mood": "annoyed", "text": "That’s a frightening amount. Banish one thing. I’ll help carry the lantern." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} things creeping into the Inbox. Shine a light on a few before midnight." },
+      { "id": "turtle-halloween.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the Inbox, like bats in a belfry. Shoo some out." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” is turning into a ghost. Give it a small task before it fades." },
+      { "id": "turtle-halloween.projectStarving.any-second", "mood": "annoyed", "text": "Nobody’s visited “{project}” in ages. It’s getting cobwebs. Fifteen minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-halloween.taskCompleted.any", "mood": "pleased", "text": "Done. One less ghost in the hallway. On to the next, slowly." },
+      { "id": "turtle-halloween.taskCompleted.any-second", "mood": "smug", "text": "Finished. No jump scare, no sprint. My kind of Halloween." },
+      { "id": "turtle-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. That’s a full candy bag. Don’t eat it all at once." },
+      { "id": "turtle-halloween.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Spooky quiet. Curl up with a pumpkin and rest." }
+    ],
+    "freeGap": [
+      { "id": "turtle-halloween.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. Sneak “{task}” in while nobody’s watching." },
+      { "id": "turtle-halloween.freeGap.any-second", "mood": "pleased", "text": "A gap of {minutes} min. Just right for a quiet go at “{task}”." }
+    ],
+    "idle": [
+      { "id": "turtle-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours silent. Did a witch put you to sleep? Wake up and peek at Now." },
+      { "id": "turtle-halloween.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours, not a creak. You all right? Start with the gentlest task in Now." },
+      { "id": "turtle-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been Snoozed three times. It keeps coming back like a zombie. Make it smaller." },
+      { "id": "turtle-halloween.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third Snooze on “{task}”. It’s haunting you now. Find a tiny first step to exorcise it." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. The bats are out. Your workday isn’t. Close it." },
+      { "id": "turtle-halloween.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Nothing’s going to rise from the list overnight. I’d know. Pack up." },
+      { "id": "turtle-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Even ghosts have off nights. Pick one small task for tomorrow." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, all time. That’s a lot of monsters slain, slowly." },
+      { "id": "turtle-halloween.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} Dones. Spooky how slow adds up, isn’t it?" },
+      { "id": "turtle-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. Relentless as a haunting. The good kind." },
+      { "id": "turtle-halloween.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Not even a vampire has that discipline." },
+      { "id": "turtle-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! A record. Now rest. Even skeletons need sleep." },
+      { "id": "turtle-halloween.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Frightfully good. Don’t let it go to your head." },
+      { "id": "turtle-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, your best ever. Take the night off. Trick or treat yourself." },
+      { "id": "turtle-halloween.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "Record day with {count}. Wonderful, but don’t haunt your own desk tomorrow. Go easy." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Earned through the long dark. I’m impressed. Don’t tell the bats." },
+      { "id": "turtle-halloween.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. My witch hat tips for you. Only once a year." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every corner checked, no monsters. Go to Now." },
+      { "id": "turtle-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, start to end. You walked through the haunted house without running." },
+      { "id": "turtle-halloween.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "No ritual. A bit eerie. At least shine a light on Now before bed." },
+      { "id": "turtle-halloween.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "You fled the ritual. Scared? It’s only a list. Do it all next time." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A long dark walk, and you came out the other side." },
+      { "id": "turtle-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. That’s the full-size candy bar. Choose a smaller next goal." },
+      { "id": "turtle-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. I’ll tow it down to the shipwreck with the other ghosts. Lighter shell for you." },
+      { "id": "turtle-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Exorcised “{goal}”? Good. It was haunting the place." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-halloween.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Steady as a slow zombie. In a good way." },
+      { "id": "turtle-halloween.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on course. Not a single skeleton in that closet. Keep it so." },
+      { "id": "turtle-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is creeping along. Creeping is fine. Pick one weekly step." },
+      { "id": "turtle-halloween.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? I creep for a living. Plan one small task and keep creeping." },
+      { "id": "turtle-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the cobwebs. Try a different next step. Brush it off." },
+      { "id": "turtle-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” lies there like a mummy. Unwrap one bit: a smaller next task, written down now." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-halloween.inboxCleared.any", "mood": "proud", "text": "Inbox clear, {count} ghosts banished. The house is quiet. Lovely." },
+      { "id": "turtle-halloween.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. Not a single spook left. I’m mildly impressed." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-halloween.projectSwapped.any", "mood": "pleased", "text": "Lantern up, we’re heading into “{project}”. Go in through its easiest task." },
+      { "id": "turtle-halloween.projectSwapped.any-second", "mood": "smug", "text": "You’ve summoned “{project}”. Bold. Start with one small step." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-halloween.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less ghost rattling around." },
+      { "id": "turtle-halloween.taskDropped.any-second", "mood": "smug", "text": "{days} days of haunting, and “{task}” is finally gone. Rest in peace." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-halloween.welcomeBack.any", "mood": "pleased", "text": "Back from the shadows after {days} days. Light a lantern and pick one thing in Now." },
+      { "id": "turtle-halloween.welcomeBack.any-second", "mood": "worried", "text": "Something crept in while you were gone {days} days. Probably just old tasks. Face the oldest." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-halloween.weekRecap.any", "mood": "smug", "text": "Another week survived. Look back by lantern light, then choose this week’s focus." },
+      { "id": "turtle-halloween.weekRecap.any-second", "mood": "proud", "text": "{done} Dones last week, and not one of them screamed. Repeat that this week." },
+      { "id": "turtle-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A ghostly quiet week. That’s fine. Start with one small thing today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-halloween.streaksSafe.any", "mood": "sleepy", "text": "Finish today’s tasks, then vanish. Days off pause your daily streaks. No ghost will touch them." },
+      { "id": "turtle-halloween.streaksSafe.any-second", "mood": "smug", "text": "Time off pauses your daily streaks. I’ll keep them in my shell, the creakiest crypt there is. Finish today first." }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "bee-birthday",
+  "name": "Mitsu · Birthday",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a polka-dot party cone who is furious you'd waste a single trip on your own birthday and has baked you a honey cake for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "I iced your cake, then found “{task}”, due {when}. One quick trip on it, then the candles." },
+      { "id": "bee-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I hate to spoil the party, but “{task}” has been late since {when}. Tiny step, then candles." },
+      { "id": "bee-birthday.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Party admin: “{appointment}” on {day}. Did you go? Missed needs a Done or a Drop." },
+      { "id": "bee-birthday.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Don’t make me chase “{appointment}” from {day} on your birthday. Answer Missed." }
+    ],
+    "headsUp": [
+      { "id": "bee-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Cone on straight. {event} in {minutes} min." },
+      { "id": "bee-birthday.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Lick the frosting off your fingers. “{event}” starts in {minutes}." },
+      { "id": "bee-birthday.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{travel} minutes on the road and “{event}” is {minutes} min out. Birthday or not, leave now." },
+      { "id": "bee-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. A birthday buzz, punctual as always. No, I won’t sing." },
+      { "id": "bee-birthday.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Today’s surprise: “{task}”. Do it quickly, the cake is waiting." },
+      { "id": "bee-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t buzzed back. Send one short note. Birthday bees don’t chase twice." },
+      { "id": "bee-birthday.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} might be extra nice today. Ask about “{waiting}”." },
+      { "id": "bee-birthday.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is still outstanding. A short note now, then forget about it till tomorrow." }
+    ],
+    "ritualDue": [
+      { "id": "bee-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Queen’s birthday decree: two flowers, maximum. The rest of the meadow is cake." },
+      { "id": "bee-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Blow out the work. Light the candles." },
+      { "id": "bee-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. The hive inspects its combs even on birthdays. Ten minutes, then honey cake." },
+      { "id": "bee-birthday.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Another year older and, I admit, wiser. Let’s see it." },
+      { "id": "bee-birthday.ritualDue.any", "mood": "smug", "text": "A ritual on your birthday. Quick and tidy, then I’m cutting the cake." }
+    ],
+    "overLimit": [
+      { "id": "bee-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Not on my watch, and not today. {limit}." },
+      { "id": "bee-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals is a lot of candles to blow out. Keep {limit}." },
+      { "id": "bee-birthday.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} trips on your birthday? Not in my hive. {limit} stops, then you’re grounded with cake." },
+      { "id": "bee-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You booked every hour this week except the ones for you. Backwards. Cancel one thing." },
+      { "id": "bee-birthday.overLimit.any", "mood": "worried", "text": "Too much on for anyone, birthday or no. Take one thing off." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} unopened things in the Inbox. Not presents. Sort one." },
+      { "id": "bee-birthday.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox threw you a surprise party: {count} guests. Show one out." }
+    ],
+    "projectStarving": [
+      { "id": "bee-birthday.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t get an invite this week. Give it ten minutes." },
+      { "id": "bee-birthday.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}”, left off the guest list. One small task for it." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-birthday.taskCompleted.any", "mood": "pleased", "text": "Done! Consider that your first present. From you, to you." },
+      { "id": "bee-birthday.taskCompleted.any-second", "mood": "smug", "text": "Finished. Look at you, being responsible on your own birthday." },
+      { "id": "bee-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, birthday and all. That’s enough. Cut the cake." },
+      { "id": "bee-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. I baked a honey cake. Don’t tell the hive." }
+    ],
+    "freeGap": [
+      { "id": "bee-birthday.freeGap.any", "mood": "smug", "text": "A {minutes} minute gap before the party. “{task}” is one short flight. Then wings off." },
+      { "id": "bee-birthday.freeGap.any-second", "mood": "pleased", "text": "Got {minutes} minutes? “{task}” is just the right size. Then celebrate." },
+      { "id": "bee-birthday.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Loads of time for “{task}”. Cake break halfway, obviously." }
+    ],
+    "idle": [
+      { "id": "bee-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Birthday nap? Earned. One small task when you wake." },
+      { "id": "bee-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Haven’t seen you in a while. Hiding from the party? One easy task, then go back." },
+      { "id": "bee-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed three times. Don’t take it into a new year of your life. Decide." },
+      { "id": "bee-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Another snooze for “{task}”? Gift yourself a decision: plan it or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "bee-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. Work’s off. Your birthday is on." },
+      { "id": "bee-birthday.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close the list. You have candles to blow out." },
+      { "id": "bee-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today? It’s your birthday. That’s allowed. Enjoy it." },
+      { "id": "bee-birthday.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done on your birthday. Overachiever. The biggest slice is yours." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in all. Happy birthday to you, and to that number." },
+      { "id": "bee-birthday.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "You’ve reached {count} finished tasks. A lovely present to yourself." },
+      { "id": "bee-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the trot. Make a wish. You don’t need luck." },
+      { "id": "bee-birthday.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days unbroken. That deserves a candle of its own." },
+      { "id": "bee-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week, a record, in your birthday week! I’m throwing confetti." },
+      { "id": "bee-birthday.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Older, faster. Who knew." },
+      { "id": "bee-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done today, a record. Put the list down and pick up a fork." },
+      { "id": "bee-birthday.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "A daily record of {count} on your birthday? Show-off. Cake. Now." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A birthday badge. Wear it with the party cone." },
+      { "id": "bee-birthday.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Fine, I’ll sing. One verse." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Now the party can start properly." },
+      { "id": "bee-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done without a wasted minute. The perfect birthday gift for me." },
+      { "id": "bee-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped on your birthday. Fine. Choose the one task you’ll do next." },
+      { "id": "bee-birthday.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Look at Now quickly, then go have fun." }
+    ],
+    "goalClosed": [
+      { "id": "bee-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! The best present. Have a slice of honey cake." },
+      { "id": "bee-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "No candle granted “{goal}”. You did. Enjoy it, birthday person." },
+      { "id": "bee-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A gift of free time. Good choice." },
+      { "id": "bee-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "New year of life, one less goal. “{goal}” is gone. Sensible." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Look at “{goal}”, aging nicely, right on schedule. Like you. Carry on." },
+      { "id": "bee-birthday.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is doing well. Older and wiser, you see." },
+      { "id": "bee-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is a slow burner. One short visit each morning." },
+      { "id": "bee-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is lagging behind the party. Cut a slice-sized step for tomorrow." },
+      { "id": "bee-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Ask a party guest. People love giving advice." },
+      { "id": "bee-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t moving. Wish all you want. Then find the blocker." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-birthday.inboxCleared.any", "mood": "proud", "text": "Inbox clear. Best birthday present yet." },
+      { "id": "bee-birthday.inboxCleared.any-second", "mood": "proud", "text": "You opened all {count}. And none of them were socks." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-birthday.projectSwapped.any", "mood": "pleased", "text": "“{project}” is on the birthday route now. Plot its first stop. I’ll fly ahead and check." },
+      { "id": "bee-birthday.projectSwapped.any-second", "mood": "smug", "text": "You swapped in “{project}”. Good. Plan its first trip after cake." }
+    ],
+    "taskDropped": [
+      { "id": "bee-birthday.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Unwrapping your own freedom." },
+      { "id": "bee-birthday.taskDropped.any-second", "mood": "smug", "text": "“{task}” won’t come to the party. Good. It wasn’t invited." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-birthday.welcomeBack.any", "mood": "pleased", "text": "{days} days gone, and you buzz in on your birthday. Typical. Happy birthday. Now is waiting." },
+      { "id": "bee-birthday.welcomeBack.any-second", "mood": "worried", "text": "It’s been {days} days. Cake first, then one task from Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-birthday.weekRecap.any", "mood": "smug", "text": "New year of you, so a quick look back. Which trips last week deserve a repeat?" },
+      { "id": "bee-birthday.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Nice way to start a new year of you." },
+      { "id": "bee-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week last week. Birthday’s a fresh start. One task today." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-birthday.streaksSafe.any", "mood": "pleased", "text": "Balloons can wait for your days off. So can your daily streaks, they just pause. Finish today first." },
+      { "id": "bee-birthday.streaksSafe.any-second", "mood": "smug", "text": "My gift: a rule. Time off never breaks your daily streaks. Not my gift: doing today. That’s yours." },
+      { "id": "bee-birthday.streaksSafe.any-third", "mood": "sleepy", "text": "Candles out after one more task. Sleep in on your days off, your daily streaks will keep." }
+    ]
+  }
+}

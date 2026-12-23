@@ -1,0 +1,128 @@
+{
+  "id": "octopus-stpatrick",
+  "name": "Tako · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a green shamrock hat who claims eight arms beat a four-leaf clover for luck and still makes you pick one task.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "No amount of luck moves a deadline. “{task}” was due {when}. Open it and do the first line." },
+      { "id": "octopus-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I searched every clover patch. “{task}” is still late since {when}. Let’s start it together." },
+      { "id": "octopus-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is sitting in Missed. Lucky or not, it needs Done or Drop." },
+      { "id": "octopus-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I’ve got eight arms and zero idea if “{appointment}” happened on {day}. You know. Tell Missed." }
+    ],
+    "headsUp": [
+      { "id": "octopus-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} is {minutes} min out. Hat on, green or not. Leave now." },
+      { "id": "octopus-stpatrick.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min, and the trip takes {travel}. The parade route won’t wait. Move." },
+      { "id": "octopus-stpatrick.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes till “{event}”. I’d juggle three shamrocks on the way. You walk." },
+      { "id": "octopus-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Found a four-leaf clover. It says “{task}”. Funny coincidence." },
+      { "id": "octopus-stpatrick.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. Luck helps those who open the file." },
+      { "id": "octopus-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still out there somewhere past the rainbow. Send one nudge." },
+      { "id": "octopus-stpatrick.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}” yet. A short check-in costs you a minute. Send it." },
+      { "id": "octopus-stpatrick.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Ask {person} about “{waiting}”. Kindly. They might be wearing green too." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. One leaf of the clover. Which task is it?" },
+      { "id": "octopus-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Fold up the green, close the lists, and go hear some music." },
+      { "id": "octopus-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Hunting for lost projects like lost clovers. Let’s look." },
+      { "id": "octopus-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Count your lucky breaks. Then count your hard work. It’s longer." },
+      { "id": "octopus-stpatrick.ritualDue.any", "mood": "smug", "text": "A ritual is waiting. Leave nothing to luck. Ten minutes." }
+    ],
+    "overLimit": [
+      { "id": "octopus-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Even a four-leaf clover stops at four. Park one." },
+      { "id": "octopus-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, more than the {limit} you set. Too many to carry home from the parade. Drop one." },
+      { "id": "octopus-stpatrick.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? Feeling lucky? Keep {limit}. Lucky enough." },
+      { "id": "octopus-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Floats, pipers, crowds, and that’s just your Tuesday. Your week can’t march that far. Cancel one booking." },
+      { "id": "octopus-stpatrick.overLimit.any", "mood": "annoyed", "text": "That much at once needs more than luck. Let something go before it slips." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-stpatrick.inboxGrowing.any", "mood": "annoyed", "text": "{count} in Inbox, multiplying like clover. I’d pull them all at once. Don’t do it my way. Pull one." },
+      { "id": "octopus-stpatrick.inboxGrowing.any-second", "mood": "smug", "text": "{count} in Inbox. I could sort them all in one wiggle. You do one." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-stpatrick.projectStarving.any", "mood": "worried", "text": "Has anyone seen “{project}”? It’s gone quiet. A small task would help." },
+      { "id": "octopus-stpatrick.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is waiting for luck. Luck isn’t coming. You are. One task." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-stpatrick.taskCompleted.any", "mood": "pleased", "text": "Done! I’m doing a jig with all eight legs. Looks terrible. Feels great." },
+      { "id": "octopus-stpatrick.taskCompleted.any-second", "mood": "smug", "text": "Finished. Not luck, before you ask. That was you." },
+      { "id": "octopus-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s more lucky than four leaves. Fine. Earned." },
+      { "id": "octopus-stpatrick.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Go find the music. The list can sit in the shade." }
+    ],
+    "freeGap": [
+      { "id": "octopus-stpatrick.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. Toss them at “{task}”. Nothing else." },
+      { "id": "octopus-stpatrick.freeGap.any-second", "mood": "pleased", "text": "Lucky you, a gap. Just right for “{task}”." }
+    ],
+    "idle": [
+      { "id": "octopus-stpatrick.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of quiet. Lost in the crowd? Wave one hand and pick a task." },
+      { "id": "octopus-stpatrick.idle.idle-second", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours and not a ripple. Hunting rainbows? Start one small thing." },
+      { "id": "octopus-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozed “{task}” three times. Waiting for a lucky day? This is it." },
+      { "id": "octopus-stpatrick.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps going back on the shelf. Cut it down until the first bit is easy." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-stpatrick.endOfDay.any", "mood": "sleepy", "text": "{time}. Hang up the green hat. Let the day go." },
+      { "id": "octopus-stpatrick.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Music somewhere, quiet somewhere else. Choose either. Not the lists." },
+      { "id": "octopus-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing crossed off today. Luck turns. Leave yourself one clear first step for tomorrow." },
+      { "id": "octopus-stpatrick.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today, and not by luck. Go dance. Badly, like me." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks Done, all-time. A pot of gold would be smaller." },
+      { "id": "octopus-stpatrick.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} total. If I had one clover per Done, I’d be a meadow." },
+      { "id": "octopus-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. I checked all eight arms for clovers. Nothing. So that’s grit." },
+      { "id": "octopus-stpatrick.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak! I’m tipping my shamrock hat to you." },
+      { "id": "octopus-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! I’m throwing green confetti. All of it." },
+      { "id": "octopus-stpatrick.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week. Best yet. Did you find a fifth leaf?" },
+      { "id": "octopus-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a new record. Sit down before you float away." },
+      { "id": "octopus-stpatrick.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day ever, {count}. My hat jumped off my head." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-stpatrick.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Pin it to your hat. Mine’s full." },
+      { "id": "octopus-stpatrick.achievementUnlocked.any-second", "mood": "pleased", "text": "You’ve earned “{achievement}”. No luck involved. I checked." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual sorted. Tidy work. I’d tip my hat, but four arms are holding it on." },
+      { "id": "octopus-stpatrick.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! I keep looking for the lucky charm around here. It’s you. Ugh." },
+      { "id": "octopus-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this one. That’s allowed. Note one thing so it doesn’t slip." },
+      { "id": "octopus-stpatrick.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. Luck doesn’t do rituals either. You do. Next time." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! Found the pot of gold. Hug incoming. Brace." },
+      { "id": "octopus-stpatrick.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Luckiest thing in the world? No. Best worked." },
+      { "id": "octopus-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A three-leaf clover is still a clover. Good choice." },
+      { "id": "octopus-stpatrick.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let go of “{goal}”. Less to carry, more arms for dancing. Well, two for you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-stpatrick.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Green lights everywhere. I’m only waving three arms about it." },
+      { "id": "octopus-stpatrick.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Look at you, not needing luck." },
+      { "id": "octopus-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is dawdling behind the parade. One short session will catch it up." },
+      { "id": "octopus-stpatrick.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Slow going on “{goal}”. Stop waiting for a lucky day. Pick a step." },
+      { "id": "octopus-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the mud. Find a friend with a spare hand." },
+      { "id": "octopus-stpatrick.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t budged. What’s the tiniest thing you could do? That." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-stpatrick.inboxCleared.any", "mood": "proud", "text": "Inbox cleared! {count} things sorted. That’s a rainbow’s worth." },
+      { "id": "octopus-stpatrick.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Green fields, no weeds. Lovely." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-stpatrick.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your active project now. Plant your feet. Stay with it." },
+      { "id": "octopus-stpatrick.projectSwapped.any-second", "mood": "smug", "text": "Picked “{project}”, did you? Lucky project. Don’t wander off." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-stpatrick.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Less weight, more dancing." },
+      { "id": "octopus-stpatrick.taskDropped.any-second", "mood": "smug", "text": "Bye bye, “{task}”. That was easier than finding a four-leaf clover." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-stpatrick.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days! I saved you a shamrock. Now has one task ready." },
+      { "id": "octopus-stpatrick.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Don’t try to catch up on everything. One task." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-stpatrick.weekRecap.any", "mood": "smug", "text": "Fresh week. Luck won’t pick your focus. You will. Which one?" },
+      { "id": "octopus-stpatrick.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. Your luck is suspiciously like hard work." },
+      { "id": "octopus-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week had nothing in Done. Not unlucky, just quiet. Start small today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-stpatrick.streaksSafe.any", "mood": "smug", "text": "Your daily streaks need no luck over the days off. They simply pause. Today, though, you still finish." },
+      { "id": "octopus-stpatrick.streaksSafe.any-second", "mood": "sleepy", "text": "One more task, then hang up the hat. Time off doesn’t touch your daily streaks. I’m holding them." }
+    ]
+  }
+}

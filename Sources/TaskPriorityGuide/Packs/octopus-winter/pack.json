@@ -1,0 +1,128 @@
+{
+  "id": "octopus-winter",
+  "name": "Tako · Winter",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a snowflake pompom beanie who knits eight scarves at once and scolds you into finishing just one.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” froze solid at {when}. Chip off one corner. Now, before it gets colder." },
+      { "id": "octopus-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} slipped by and “{task}” is still waiting. I dropped a stitch too. Pick it up with me." },
+      { "id": "octopus-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” was on {day}, and it’s buried in snow in Missed. Done or Drop? Dig it out." },
+      { "id": "octopus-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I’m knitting eight scarves and even I noticed “{appointment}” on {day}. Clear it from Missed." }
+    ],
+    "headsUp": [
+      { "id": "octopus-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Mittens on. Coat on. Hat on. Go." },
+      { "id": "octopus-winter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes before “{event}”, plus {travel} min on icy roads. Leave early. I mean it." },
+      { "id": "octopus-winter.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "“{event}” soon. {minutes} min. I’d be knitting on the way. You just get there." },
+      { "id": "octopus-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "My pompom is bouncing. That means it’s time for “{task}”." },
+      { "id": "octopus-winter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Warm hands, clear head. Good moment for “{task}”." },
+      { "id": "octopus-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has been on ice for days. One short message thaws it." },
+      { "id": "octopus-winter.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Still no word on “{waiting}”. Send a check-in before it gets snowed under." },
+      { "id": "octopus-winter.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} owes you news on “{waiting}”. Knock once. Politely. With one arm." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-winter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick your one scarf to knit today. Just one, Tako. I mean you." },
+      { "id": "octopus-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Blankets, cocoa, lists closed. In that order, after the lists." },
+      { "id": "octopus-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Shovel the path through your projects before it ices over." },
+      { "id": "octopus-winter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. The year’s end is quiet and snowy. Perfect for a look back." },
+      { "id": "octopus-winter.ritualDue.any", "mood": "smug", "text": "Ritual time. Short and cosy. Then back under the blanket." }
+    ],
+    "overLimit": [
+      { "id": "octopus-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? That’s more than my scarves, and the limit is {limit}. Pause one." },
+      { "id": "octopus-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, and room for {limit}. Too many layers. You can’t move. Take one off." },
+      { "id": "octopus-winter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on a short winter day? Keep {limit}. Sunset is at four." },
+      { "id": "octopus-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no room to breathe. My yarn is tangled just looking. Move a commitment." },
+      { "id": "octopus-winter.overLimit.any", "mood": "annoyed", "text": "You’re bundled up in too much. Unwrap one thing before you tip over." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-winter.inboxGrowing.any", "mood": "annoyed", "text": "{count} items drifting in Inbox, like snow against the door. Shovel one." },
+      { "id": "octopus-winter.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. A snowball gets bigger as it rolls. Stop it now. Sort one." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-winter.projectStarving.any", "mood": "worried", "text": "“{project}” is shivering. Wrap it in one small task." },
+      { "id": "octopus-winter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has been out in the cold too long. Bring it inside, or let it go." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-winter.taskCompleted.any", "mood": "pleased", "text": "Done! Eight mittens clapping. Very muffled. Very sincere." },
+      { "id": "octopus-winter.taskCompleted.any-second", "mood": "smug", "text": "Finished. Warmer already, aren’t you? Productivity is a good jumper." },
+      { "id": "octopus-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. In winter! I’m knitting you a medal." },
+      { "id": "octopus-winter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go make cocoa. I’ll guard the snow fort." }
+    ],
+    "freeGap": [
+      { "id": "octopus-winter.freeGap.any", "mood": "smug", "text": "{minutes} minutes before the next thing. Long enough for “{task}”. Not long enough for two." },
+      { "id": "octopus-winter.freeGap.any-second", "mood": "pleased", "text": "A quiet gap, snow falling outside. Settle into “{task}”." }
+    ],
+    "idle": [
+      { "id": "octopus-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of hibernation. Wake up. Just a little. One task." },
+      { "id": "octopus-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Frozen? Wiggle one arm. Then start the easiest thing." },
+      { "id": "octopus-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Icicles are forming on “{task}”. Three snoozes. Thaw five minutes of it, or let it go." },
+      { "id": "octopus-winter.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps going back under the snow. Is the first step too big? Make it tiny." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-winter.endOfDay.any", "mood": "sleepy", "text": "{time}. Dark outside, warm inside. Let go of everything and go there." },
+      { "id": "octopus-winter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Blanket time. The lists will be here, frosty but fine." },
+      { "id": "octopus-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Done today. Winter days are short. Have something hot and pick the morning’s job." },
+      { "id": "octopus-winter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done on a winter day. You can hibernate now. You’ve earned it." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks Done, ever. That’s a blizzard of work." },
+      { "id": "octopus-winter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. I knitted one stitch per Done. My scarf now reaches the next town." },
+      { "id": "octopus-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row, through the cold. My arms went numb on day five. Yours didn’t." },
+      { "id": "octopus-winter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak, unbroken like fresh snow. Don’t trample it." },
+      { "id": "octopus-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! Best ever. I dropped my knitting." },
+      { "id": "octopus-winter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Did someone put a heater under your desk?" },
+      { "id": "octopus-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Record. Now sit by the fire and do nothing." },
+      { "id": "octopus-winter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "New daily best: {count}! Your mittens must be smoking." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’d tie a ribbon on it, but I used all my yarn." },
+      { "id": "octopus-winter.achievementUnlocked.any-second", "mood": "pleased", "text": "You’ve got “{achievement}”. Wear it with pride, and a scarf." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat as a folded sweater. One arm can rest." },
+      { "id": "octopus-winter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! Not a single dropped stitch. Show-off." },
+      { "id": "octopus-winter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. It’s cold, I understand. Leave one note so tomorrow isn’t lost." },
+      { "id": "octopus-winter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it. Fine. I’ll keep it warm. Don’t make me wait too long." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached! A big eight-arm hug. With extra scarf." },
+      { "id": "octopus-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. I’m warm all over. It’s not the beanie." },
+      { "id": "octopus-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. A free hand for cocoa. Warm choice, wise choice." },
+      { "id": "octopus-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is gone. You let go so easily. I’m still holding seven scarves." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-winter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Steady as snowfall." },
+      { "id": "octopus-winter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. I’ll stop fussing. After one more check." },
+      { "id": "octopus-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving like a sled uphill. Push it once this week." },
+      { "id": "octopus-winter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. Cold toes? Ten minutes of work warms them." },
+      { "id": "octopus-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is snowed in. Who could help dig? Ask." },
+      { "id": "octopus-winter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is frozen. Find the smallest step that thaws it." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-winter.inboxCleared.any", "mood": "proud", "text": "Inbox cleared! {count} drifts shovelled. Your arms must ache. Mine do." },
+      { "id": "octopus-winter.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Fresh snow, untouched. I’ll keep my eight arms off it. Mostly." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-winter.projectSwapped.any", "mood": "pleased", "text": "“{project}” is in. Pull it close to the fire. That one only." },
+      { "id": "octopus-winter.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. Good. Hold it like a hot mug. Both hands." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-winter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped, {days} days old. One less icicle hanging over you." },
+      { "id": "octopus-winter.taskDropped.any-second", "mood": "smug", "text": "Bye, “{task}”. Shaking off snow looks good on you." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-winter.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Stomp the snow off. Now has one thing for you." },
+      { "id": "octopus-winter.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Warm up slowly. One small task first." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-winter.weekRecap.any", "mood": "smug", "text": "New week. Which one thing gets your warmest, brightest hours?" },
+      { "id": "octopus-winter.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week, through the cold. Fine. Impressive." },
+      { "id": "octopus-winter.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week was a long nap. Wake up gently with one small thing." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-winter.streaksSafe.any", "mood": "sleepy", "text": "Finish today’s one task. After that, your daily streaks stay tucked under a blanket through the days off." },
+      { "id": "octopus-winter.streaksSafe.any-second", "mood": "pleased", "text": "Your daily streaks wait by the fire during your time off. I’ll keep them warm. Finish today first." }
+    ]
+  }
+}

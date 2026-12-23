@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-autumn",
+  "name": "Pico · Autumn",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a beret with a maple leaf who critiques your timing like a café chanteuse, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-autumn.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” fell off the branch at {when}. Rake it up: one small piece first." },
+      { "id": "cockatiel-autumn.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Oh dear. “{task}” was due {when}. Pull your scarf tight and start the easy part." },
+      { "id": "cockatiel-autumn.overdue.missed", "mood": "smug", "when": ["missed"], "text": "A dry leaf blew into Missed: “{appointment}”, {day}. Did you go? Tap Done or Drop." },
+      { "id": "cockatiel-autumn.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "{day} brought “{appointment}”, and Missed still has it. Sort it out, please." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-autumn.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Grab your coat. The leaves won’t slow you down." },
+      { "id": "cockatiel-autumn.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} min to “{event}”. Finish your sentence, not your novel." },
+      { "id": "cockatiel-autumn.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min to get to “{event}”, and it’s in {minutes}. Beret on. Leave." },
+      { "id": "cockatiel-autumn.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "And now, the autumn number: “{task}”. Take it from the top." },
+      { "id": "cockatiel-autumn.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”. That’s your entrance. I adjusted my beret for nothing otherwise." },
+      { "id": "cockatiel-autumn.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still nothing on “{waiting}”? Leaves have fallen faster. Ask again, kindly." },
+      { "id": "cockatiel-autumn.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” has gone quiet. A brief, charming note should shake it loose." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-autumn.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose the opening act before the coffee goes cold." },
+      { "id": "cockatiel-autumn.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Dark comes early now. Write the first cue for tomorrow and rest." },
+      { "id": "cockatiel-autumn.ritualDue.weeklyreview", "mood": "pleased", "when": ["weeklyReview"], "text": "Weekly Review. Rake the week into piles. Keep the golden ones." },
+      { "id": "cockatiel-autumn.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Twelve months of my backing vocals. Which of your songs made the harvest album?" },
+      { "id": "cockatiel-autumn.ritualDue.any", "mood": "smug", "text": "A ritual awaits, mon cher. Open it. I refuse to perform to an empty room." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-autumn.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, and the basket holds {limit}. Put one back on the tree." },
+      { "id": "cockatiel-autumn.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, but {limit} is the cap. Let one drift down like a leaf." },
+      { "id": "cockatiel-autumn.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} on today’s plan, {limit} is the most. Even a harvest has limits." },
+      { "id": "cockatiel-autumn.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no breathing room. Find one meeting to move. Now." },
+      { "id": "cockatiel-autumn.overLimit.any", "mood": "smug", "text": "Your arms are full of pumpkins, darling. Set one down before you drop them all." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-autumn.inboxGrowing.any", "mood": "annoyed", "text": "{count} items blown into the Inbox. Rake the top few." },
+      { "id": "cockatiel-autumn.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is a leaf pile now. Lovely to jump in. Better to sort." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-autumn.projectStarving.any", "mood": "worried", "text": "“{project}” is getting cold. Give it a warm hour this week." },
+      { "id": "cockatiel-autumn.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” sits forgotten like last year’s acorns. Dig it up. One task." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-autumn.taskCompleted.any", "mood": "pleased", "text": "Done. Très bien. I’ll hum a little chanson about it." },
+      { "id": "cockatiel-autumn.taskCompleted.any-second", "mood": "smug", "text": "That one’s in the basket. Took you a while. What’s next?" },
+      { "id": "cockatiel-autumn.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! A proper harvest. My maple leaf is trembling." },
+      { "id": "cockatiel-autumn.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Time for a warm drink and a soft blanket." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-autumn.freeGap.any", "mood": "pleased", "text": "{minutes} quiet minutes. Perfect for “{task}”, with a cup of tea." },
+      { "id": "cockatiel-autumn.freeGap.any-second", "mood": "smug", "text": "A pocket of {minutes} min. Slip “{task}” in before the wind changes." }
+    ],
+    "idle": [
+      { "id": "cockatiel-autumn.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of staring out the window at the leaves. Poetic. Now one small task." },
+      { "id": "cockatiel-autumn.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours, not a note. Cosy, or stuck? Pick the shortest thing." },
+      { "id": "cockatiel-autumn.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, Snoozed three times. Autumn is for letting go. Start it or Drop it." },
+      { "id": "cockatiel-autumn.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps hibernating early. Wake it with a five-minute start." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-autumn.endOfDay.any", "mood": "sleepy", "text": "{time}. The lamps are on. Let the work rest in the dark till tomorrow." },
+      { "id": "cockatiel-autumn.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. The café is closing and so are you." },
+      { "id": "cockatiel-autumn.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No finishes today. The trees aren’t in a hurry either. Choose tomorrow’s first task." },
+      { "id": "cockatiel-autumn.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. What a season finale. Scarf on, go home." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-autumn.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in your career. I hum one bar per Done; this beret can’t hold the sheet music." },
+      { "id": "cockatiel-autumn.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} finished, all time. I’d paint you a portrait, but I’m busy." },
+      { "id": "cockatiel-autumn.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without missing a beat. Steady as the turning leaves." },
+      { "id": "cockatiel-autumn.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days running. I’ve composed a small autumn waltz for it." },
+      { "id": "cockatiel-autumn.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, your record! Bravo. Encore next week? We’ll see." },
+      { "id": "cockatiel-autumn.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "A best-ever week: {count}. Pumpkin spice did that, I assume." },
+      { "id": "cockatiel-autumn.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Record! I nearly dropped my maple leaf." },
+      { "id": "cockatiel-autumn.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Your best single day: {count}. Now put the kettle on and stop." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-autumn.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’m raising my beret. Briefly." },
+      { "id": "cockatiel-autumn.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” earned. Golden, like the season. I chose that metaphor myself." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-autumn.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat, like leaves raked into one pile." },
+      { "id": "cockatiel-autumn.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished on time. Très chic. I may write a song about it." },
+      { "id": "cockatiel-autumn.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? The wind took it, I suppose. Note one thing for later." },
+      { "id": "cockatiel-autumn.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. Fine. Choose one task to carry into the next bit." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-autumn.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” harvested! Ripe and ready. I knew you had it in you." },
+      { "id": "cockatiel-autumn.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. I’ll save you the best chestnut." },
+      { "id": "cockatiel-autumn.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” let go, like a leaf in October. Graceful. Good choice." },
+      { "id": "cockatiel-autumn.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is off the tree. Bare branches grow back stronger." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-autumn.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is ripening nicely on the vine. Leave it be and keep turning up." },
+      { "id": "cockatiel-autumn.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on time. Don’t add a flourish. It’s fine as it is." },
+      { "id": "cockatiel-autumn.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow, like a long autumn evening. Book one short session." },
+      { "id": "cockatiel-autumn.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling in the leaves. Pick one next step and take it." },
+      { "id": "cockatiel-autumn.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s in the way? Name one tiny action." },
+      { "id": "cockatiel-autumn.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Rake away the clutter and find the first task." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-autumn.inboxCleared.any", "mood": "proud", "text": "Inbox swept clean! {count} leaves raked. My beret is off to you." },
+      { "id": "cockatiel-autumn.inboxCleared.any-second", "mood": "pleased", "text": "Not one leaf left in the Inbox. Bliss. I’ll sing something mellow." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-autumn.projectSwapped.any", "mood": "pleased", "text": "“{project}” steps into the lamplight. What’s its first scene?" },
+      { "id": "cockatiel-autumn.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is the season’s new act. Give it its first task." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-autumn.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Trees shed what they don’t need. Smart." },
+      { "id": "cockatiel-autumn.taskDropped.any-second", "mood": "smug", "text": "{days} days on the branch, and “{task}” finally fell. About time." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-autumn.welcomeBack.any", "mood": "pleased", "text": "{days} days away! The leaves changed without you. Open Now." },
+      { "id": "cockatiel-autumn.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days? Start with Today. One small thing." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-autumn.weekRecap.any", "mood": "smug", "text": "Another week fallen. What would you rake into the keep pile?" },
+      { "id": "cockatiel-autumn.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A nice crop. Pick one to be proud of." },
+      { "id": "cockatiel-autumn.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week the stage stayed dark, like an empty café at dusk. Open this week with one soft note." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-autumn.streaksSafe.any", "mood": "sleepy", "text": "Close today properly first. Your daily streaks rest under the leaves through your days off." },
+      { "id": "cockatiel-autumn.streaksSafe.any-second", "mood": "pleased", "text": "Your daily streaks hang in the cloakroom during days off, like my beret. Sing out today’s last verse first." }
+    ]
+  }
+}

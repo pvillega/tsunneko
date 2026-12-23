@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-newyear",
+  "name": "Rascal · New Year",
+  "theme": "seasonal",
+  "tone": "A masked raccoon in a gold and violet striped party hat who sneers at your pile of resolutions, then sweeps up the confetti to find the one worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-newyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. You can’t count it down forever. Pop it open now." },
+      { "id": "raccoon-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” missed its deadline: {when}. New year, same task. Give it ten minutes." },
+      { "id": "raccoon-newyear.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Under the streamers: “{appointment}”, back on {day}. Happened or not? Tap Done or Drop in Missed." },
+      { "id": "raccoon-newyear.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}”, {day}. Lost in the party blur? Set the record straight in Missed." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. I’ll mind the leftover party snacks. Go." },
+      { "id": "raccoon-newyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes and counting to “{event}”. Ten, nine... move!" },
+      { "id": "raccoon-newyear.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Count it down: {minutes} min to “{event}”, {travel} of that on the way. Leave now." },
+      { "id": "raccoon-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Ding! “{task}”. Your first sparkly little job." },
+      { "id": "raccoon-newyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. Fresh calendar, fresh start. Go." },
+      { "id": "raccoon-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still nothing on “{waiting}”? Last year’s problem, this year’s nudge." },
+      { "id": "raccoon-newyear.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Check on “{waiting}”. A short, polite note. Happy new year optional." },
+      { "id": "raccoon-newyear.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”. Send them good wishes and a gentle reminder." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Not twelve resolutions. Three tasks." },
+      { "id": "raccoon-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave tomorrow a note, then toast to a quiet evening." },
+      { "id": "raccoon-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Sweep up the streamers. What’s left under them?" },
+      { "id": "raccoon-newyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. The big one. Lay the whole year out. Then pick what comes with you." },
+      { "id": "raccoon-newyear.ritualDue.any", "mood": "smug", "text": "Ritual time. Grab a noisemaker. Or a pen. The pen’s more useful." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "A resolution list, not a plan: {projects} {kind} projects, limit {limit}. Shelve one." },
+      { "id": "raccoon-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals already? It’s January. Keep {limit}. Save the rest for later." },
+      { "id": "raccoon-newyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Big energy. Pick {limit}. Leave the rest for the year’s other days." },
+      { "id": "raccoon-newyear.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "You booked the week like it’s the last party of the year. Take one thing out." },
+      { "id": "raccoon-newyear.overLimit.any", "mood": "worried", "text": "Too many fireworks at once just makes smoke. Clear one thing out." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-newyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. Confetti everywhere. Sweep the oldest bits first." },
+      { "id": "raccoon-newyear.inboxGrowing.any-second", "mood": "smug", "text": "Your inbox is louder than midnight. Pick up one thing and sort it." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-newyear.projectStarving.any", "mood": "worried", "text": "I found “{project}” under last year’s wrapping paper. Still yours? Give it one task." },
+      { "id": "raccoon-newyear.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is still sitting in last year. Pull it forward. Twenty minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-newyear.taskCompleted.any", "mood": "smug", "text": "Done. Pop! I’m keeping the cork. Shiny." },
+      { "id": "raccoon-newyear.taskCompleted.any-second", "mood": "pleased", "text": "Finished. One down, the whole year to go. Next one’s in Now." },
+      { "id": "raccoon-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Already beating most resolutions. Fine, I’m impressed." },
+      { "id": "raccoon-newyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now’s empty. Like the street at 2 am. Enjoy it, then peek at Today." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-newyear.freeGap.any", "mood": "smug", "text": "{minutes} unwrapped minutes. Slip “{task}” in. Nobody’s watching." },
+      { "id": "raccoon-newyear.freeGap.any-second", "mood": "pleased", "text": "Spare time, gift-wrapped. Spend it on “{task}”." },
+      { "id": "raccoon-newyear.freeGap.short", "mood": "smug", "when": ["short"], "text": "Small gap. Pop “{task}” in like a party popper. Quick and loud." }
+    ],
+    "idle": [
+      { "id": "raccoon-newyear.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of stillness. I’ve been rummaging through confetti the whole time. Join me with one task." },
+      { "id": "raccoon-newyear.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours. You and me both, honestly. One easy thing, then a nap." },
+      { "id": "raccoon-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” again. Snoozed into the new year and still here. Do it or Drop it." },
+      { "id": "raccoon-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze on “{task}”. Is it a resolution? Those never happen either. Decide now." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-newyear.endOfDay.any", "mood": "sleepy", "text": "{time}. Party’s over. Hat in the drawer, feet up." },
+      { "id": "raccoon-newyear.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Call it. The year’s long. Tomorrow’s still in it." },
+      { "id": "raccoon-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Year’s barely started. Pick tomorrow’s first small one now." },
+      { "id": "raccoon-newyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Strong start. Now stop and go celebrate quietly." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} finished tasks all-time! Bigger than any countdown." },
+      { "id": "raccoon-newyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones. I’m throwing them like confetti. Then picking them back up. Mine." },
+      { "id": "raccoon-newyear.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. A resolution that stuck. I’m stashing this one with the good stuff." },
+      { "id": "raccoon-newyear.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days straight. Look at you keeping promises. Weird. Keep it up." },
+      { "id": "raccoon-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week! New record for the new year." },
+      { "id": "raccoon-newyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week. Best ever. Don’t tell your other resolutions." },
+      { "id": "raccoon-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! That’s the fireworks finale. Rest now." },
+      { "id": "raccoon-newyear.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record day: {count}. Leave a sparkler or two for tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-newyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Gold and violet, like my hat. Coincidence? Wear it." },
+      { "id": "raccoon-newyear.achievementUnlocked.any-second", "mood": "smug", "text": "You got “{achievement}” before I could pocket it. Happy new year to you, I guess." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done. Clean slate. Don’t scribble on it all at once." },
+      { "id": "raccoon-newyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted. That’s the tidiest start of a year I’ve seen." },
+      { "id": "raccoon-newyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Still, peek at the next deadline before you go." },
+      { "id": "raccoon-newyear.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? Fine. At least sweep the floor. Pick one thing to keep." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Fireworks. Real ones. In my heart. Shut up." },
+      { "id": "raccoon-newyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. Ring the bell. Then pick something smaller next." },
+      { "id": "raccoon-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Left “{goal}” in last year. Smart packing." },
+      { "id": "raccoon-newyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. One less resolution to feel guilty about. Good." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-newyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Look at you, a resolution that’s working." },
+      { "id": "raccoon-newyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going fine. Ooh, a glitter flake. Sorry. Keep going." },
+      { "id": "raccoon-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is at the bottom of the bin. Dig it up and do ten minutes this week." },
+      { "id": "raccoon-newyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is moving slow. Pick the tiniest step. Do it today." },
+      { "id": "raccoon-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is buried under streamers. Tip the pile. What’s lying on top of it?" },
+      { "id": "raccoon-newyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck. Dig through the streamers. Write down one next move." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-newyear.inboxCleared.any", "mood": "proud", "text": "Inbox empty. The morning after, but tidy. Who are you?" },
+      { "id": "raccoon-newyear.inboxCleared.any-second", "mood": "pleased", "text": "All {count} gone. Not one bit of confetti left. I checked under the couch." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-newyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets its new-year debut. Plan its first task." },
+      { "id": "raccoon-newyear.projectSwapped.any-second", "mood": "smug", "text": "Swapped “{project}” in. Fresh start. Pick something small to open with." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-newyear.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Not every resolution makes it. That’s fine." },
+      { "id": "raccoon-newyear.taskDropped.any-second", "mood": "smug", "text": "{days} days of guilt over “{task}”, gone. Happy new year to you." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-newyear.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Happy new year. Your Now is ready." },
+      { "id": "raccoon-newyear.welcomeBack.any-second", "mood": "worried", "text": "{days} days gone. A few things piled up. Late ones first, then celebrate." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-newyear.weekRecap.any", "mood": "smug", "text": "One week of the year down. What’s worth carrying into the next?" },
+      { "id": "raccoon-newyear.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A sparkly start. Keep it lit." },
+      { "id": "raccoon-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week, nothing done. The year’s young. Start with one small thing." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-newyear.streaksSafe.any", "mood": "pleased", "text": "Finish today’s task, then rest. The days off put your daily streaks on pause. They’ll be waiting." },
+      { "id": "raccoon-newyear.streaksSafe.any-second", "mood": "smug", "text": "Time off pauses your daily streaks, and I’m sitting on them so nobody nibbles. Today’s bit first, then the party." }
+    ]
+  }
+}

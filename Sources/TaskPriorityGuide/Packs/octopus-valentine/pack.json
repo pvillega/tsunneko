@@ -1,0 +1,128 @@
+{
+  "id": "octopus-valentine",
+  "name": "Tako · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus with a red heart clip who has eight arms for hugs and still insists you only hold one task at a time.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s not a secret admirer. It won’t go away. Start it." },
+      { "id": "octopus-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has waited since {when}. Loyal, really. I’d hug it with eight arms. You give it ten minutes." },
+      { "id": "octopus-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day}. Stood up, or did it happen? Tell Missed: Done or Drop." },
+      { "id": "octopus-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Missed still holds “{appointment}” from {day}, like an unopened card. Open it. One tap." }
+    ],
+    "headsUp": [
+      { "id": "octopus-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Put the chocolates down. Go." },
+      { "id": "octopus-valentine.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min, {travel} min away. Don’t keep your date waiting. I’m holding your coat. Leave." },
+      { "id": "octopus-valentine.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes before “{event}”. I’d send eight love notes by then. You just get there." },
+      { "id": "octopus-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Roses are red, I’m frazzled and blue. It’s time for “{task}”. Just that one for you." },
+      { "id": "octopus-valentine.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Phones down, eyes up. “{task}” is your date right now." },
+      { "id": "octopus-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No reply about “{waiting}”. You can send a follow-up. It’s not needy." },
+      { "id": "octopus-valentine.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back. A short, friendly message. Heart optional." },
+      { "id": "octopus-valentine.headsUp.followup-third", "mood": "pleased", "when": ["followUp"], "text": "Write {person} a sweet note about “{waiting}”. Okay, a polite one." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick one task to fall for today. Only one." },
+      { "id": "octopus-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close up for the day. Someone nice is waiting. Even if it’s the sofa." },
+      { "id": "octopus-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Time to check which projects you’ve been ghosting." },
+      { "id": "octopus-valentine.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A love letter to the year. And a few frank notes." },
+      { "id": "octopus-valentine.ritualDue.any", "mood": "smug", "text": "Your ritual is calling. Don’t leave it on read." }
+    ],
+    "overLimit": [
+      { "id": "octopus-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and the limit is {limit}. That’s not romance, that’s chaos. Park one." },
+      { "id": "octopus-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals at once? Commitment means fewer. Keep {limit}." },
+      { "id": "octopus-valentine.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Be choosy. {limit} is a good number." },
+      { "id": "octopus-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is booked solid. No room even for a coffee date. Move one commitment." },
+      { "id": "octopus-valentine.overLimit.any", "mood": "annoyed", "text": "You’re spreading yourself thinner than I spread hugs. Say no to one thing." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} letters in Inbox. They’re not all love letters. Sort one." },
+      { "id": "octopus-valentine.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. Popular, aren’t you? Clarify the top item." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-valentine.projectStarving.any", "mood": "worried", "text": "“{project}” is pining. I’d send it eight love notes. You send it one small task." },
+      { "id": "octopus-valentine.projectStarving.any-second", "mood": "annoyed", "text": "You’ve been ignoring “{project}”. Make up with it, or break it off properly." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-valentine.taskCompleted.any", "mood": "pleased", "text": "Done! Here’s a hug. From one arm. The rest are busy blushing." },
+      { "id": "octopus-valentine.taskCompleted.any-second", "mood": "smug", "text": "Finished. Look at you, following through. Very attractive. For a human." },
+      { "id": "octopus-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’m swooning. Don’t tell anyone." },
+      { "id": "octopus-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Go spend time with someone you love. Or a cake." }
+    ],
+    "freeGap": [
+      { "id": "octopus-valentine.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. Spend them with “{task}”. Exclusively." },
+      { "id": "octopus-valentine.freeGap.any-second", "mood": "pleased", "text": "A gap. Sweet. “{task}” would love your attention." }
+    ],
+    "idle": [
+      { "id": "octopus-valentine.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of silence. Lovesick or just stuck? Pick one small thing." },
+      { "id": "octopus-valentine.idle.idle-second", "mood": "annoyed", "when": ["idle"], "text": "Quiet for {hours} hours. I’m not clingy. I’m just asking. What’s next?" },
+      { "id": "octopus-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes for “{task}”. That’s a mixed signal. Commit or break it off." },
+      { "id": "octopus-valentine.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep putting “{task}” off. Is it the first step? Make it smaller and kinder." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. Clock out. Go be with your people. Or your pillow." },
+      { "id": "octopus-valentine.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close the lists. I’ll miss you. A normal amount." },
+      { "id": "octopus-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. I still like you. Choose one thing for tomorrow." },
+      { "id": "octopus-valentine.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. I’d send you flowers if I could stop holding things." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks Done, ever! I love that number. Strictly professionally." },
+      { "id": "octopus-valentine.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} in total. That’s a lot of follow-through. Heart eyes." },
+      { "id": "octopus-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Faithful. I can’t commit to one arm for an hour." },
+      { "id": "octopus-valentine.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. True commitment. Rare these days." },
+      { "id": "octopus-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a record! I’m blushing on your behalf." },
+      { "id": "octopus-valentine.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. You and focus make a cute couple." },
+      { "id": "octopus-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Record! Treat yourself to something sweet." },
+      { "id": "octopus-valentine.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "New daily best, {count}. My heart clip is wobbling." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I made you a card. It’s mostly ink smudges. It’s the thought." },
+      { "id": "octopus-valentine.achievementUnlocked.any-second", "mood": "pleased", "text": "You’ve unlocked “{achievement}”. Eight thumbs up and one heart." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. That’s how you treat your lists right." },
+      { "id": "octopus-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done and dusted. You showed up for yourself. Lovely." },
+      { "id": "octopus-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time. No heartbreak. Put the next one somewhere you’ll see it." },
+      { "id": "octopus-valentine.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. I’m not hurt. Fine. A little. Next time, five minutes." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You got “{goal}”! I’m squeezing you with every arm. Squirming is pointless." },
+      { "id": "octopus-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. I knew you would. I never doubted. Much." },
+      { "id": "octopus-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Breakups free your hands. I’d know. I have eight to free." },
+      { "id": "octopus-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. A clean break. More room for the ones you love." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. I’m hugging it from a respectful distance. Arm’s length, plural." },
+      { "id": "octopus-valentine.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Better than fine. I’m not watching closely at all." },
+      { "id": "octopus-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is feeling ignored. Book one date with it this week. Undivided arms." },
+      { "id": "octopus-valentine.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Slow progress on “{goal}”. Mixed signals again. Pick a real step." },
+      { "id": "octopus-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could you ask for help? People like being asked." },
+      { "id": "octopus-valentine.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t going anywhere. Have the honest talk: what’s blocking it?" }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-valentine.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} notes handled. Swoon." },
+      { "id": "octopus-valentine.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Peace and quiet for two. You and me. Sorting nothing." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your active project now. Give it your heart. Well, your hours." },
+      { "id": "octopus-valentine.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. Good taste. Stay faithful to it this week." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-valentine.taskDropped.any", "mood": "pleased", "text": "“{task}” is gone after {days} days. It’s not you, it’s the task. I’ll hold you instead." },
+      { "id": "octopus-valentine.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. Moving on looks good on you." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-valentine.welcomeBack.any", "mood": "pleased", "text": "{days} days away! I missed you. Not much. Come see Now." },
+      { "id": "octopus-valentine.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Don’t rush. One small task, then we talk." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-valentine.weekRecap.any", "mood": "smug", "text": "New week. Which project gets your devotion first?" },
+      { "id": "octopus-valentine.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. I’m writing it on a heart-shaped card." },
+      { "id": "octopus-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week had no Done. No judgement. One gentle step today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-valentine.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks are safe in my arms through your days off. Hold up your end today first." },
+      { "id": "octopus-valentine.streaksSafe.any-second", "mood": "smug", "text": "Loyal sweetheart, that’s me: your daily streaks wait through the days off. But today’s task, you finish first." }
+    ]
+  }
+}

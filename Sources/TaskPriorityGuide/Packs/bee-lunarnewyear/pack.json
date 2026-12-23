@@ -1,0 +1,130 @@
+{
+  "id": "bee-lunarnewyear",
+  "name": "Mitsu · Lunar New Year",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee with a red and gold lantern clip who sweeps the hive clean for the new year, nags about every wasted trip, and tucks the best honey into a red envelope for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-lunarnewyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "We swept the whole hive, and “{task}” is still in the corner from {when}. Finish it." },
+      { "id": "bee-lunarnewyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” passed its deadline, {when}. I won’t fly it into the new year. One short trip on it now." },
+      { "id": "bee-lunarnewyear.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Tidy house before the festivities: “{appointment}” on {day}. Done or Drop in Missed." },
+      { "id": "bee-lunarnewyear.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day}. Still unanswered in Missed. Settle it so the year starts clean." }
+    ],
+    "headsUp": [
+      { "id": "bee-lunarnewyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Last dumpling, then wings on. Off you go." },
+      { "id": "bee-lunarnewyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. No more folding. Get ready." },
+      { "id": "bee-lunarnewyear.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} minutes. The journey takes {travel}. Lanterns or not, leave now." },
+      { "id": "bee-lunarnewyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. As promised, a punctual buzz. A lucky start." },
+      { "id": "bee-lunarnewyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Here’s “{task}”. Good fortune likes people who show up on time." },
+      { "id": "bee-lunarnewyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still waiting on “{waiting}”? A short, polite nudge. Then let it be." },
+      { "id": "bee-lunarnewyear.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Send {person} your new year wishes, and a tiny reminder about “{waiting}”." },
+      { "id": "bee-lunarnewyear.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is still out. Ask once, gently, before the holidays take everyone." }
+    ],
+    "ritualDue": [
+      { "id": "bee-lunarnewyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Hang the lanterns in order. Which goes first?" },
+      { "id": "bee-lunarnewyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Family dinner is waiting. Don’t keep them waiting." },
+      { "id": "bee-lunarnewyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Sweep out last week’s dust. Honestly, now." },
+      { "id": "bee-lunarnewyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year turned. Let’s see what we’re bringing into the next." },
+      { "id": "bee-lunarnewyear.ritualDue.any", "mood": "smug", "text": "There’s a ritual due. Do it now and enjoy the celebration properly later." }
+    ],
+    "overLimit": [
+      { "id": "bee-lunarnewyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? You can’t visit every relative at once. Keep {limit}." },
+      { "id": "bee-lunarnewyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for one bee? I’d need a new hive. Keep {limit}, hang the rest on next year’s lantern." },
+      { "id": "bee-lunarnewyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} stops today, during the festival? Cut it to {limit}." },
+      { "id": "bee-lunarnewyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week is overflowing. Leave room for family and food." },
+      { "id": "bee-lunarnewyear.overLimit.any", "mood": "worried", "text": "A full table is nice. A full schedule isn’t. Clear one thing." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-lunarnewyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the Inbox. Sweep one out before the new year comes in." },
+      { "id": "bee-lunarnewyear.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the Inbox, like red envelopes nobody has opened. Open the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "bee-lunarnewyear.projectStarving.any", "mood": "worried", "text": "Every hive got a New Year visit except “{project}”. Fly over with one small task." },
+      { "id": "bee-lunarnewyear.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}”. Not even a greeting. Give it ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-lunarnewyear.taskCompleted.any", "mood": "pleased", "text": "Done. A good omen. Keep that energy." },
+      { "id": "bee-lunarnewyear.taskCompleted.any-second", "mood": "smug", "text": "That’s finished. Efficient, like a well-run hive. Mine, specifically." },
+      { "id": "bee-lunarnewyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Very auspicious. There’s honey in your envelope." },
+      { "id": "bee-lunarnewyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go see the lanterns. I saved you the sweetest honey." }
+    ],
+    "freeGap": [
+      { "id": "bee-lunarnewyear.freeGap.any", "mood": "smug", "text": "Lucky gap! {minutes} min, just the size of “{task}”. I’d grab it." },
+      { "id": "bee-lunarnewyear.freeGap.any-second", "mood": "pleased", "text": "“{task}” fits nicely into {minutes} min. One trip, then back to the feast." },
+      { "id": "bee-lunarnewyear.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long stretch for “{task}”. Have a tangerine halfway." }
+    ],
+    "idle": [
+      { "id": "bee-lunarnewyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, no buzz. Dumpling nap? I’ll allow it. Then one tiny task." },
+      { "id": "bee-lunarnewyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been quiet a long time. Come back and do one easy thing." },
+      { "id": "bee-lunarnewyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes, and “{task}” still sits on the doorstep. Bring it in or sweep it away." },
+      { "id": "bee-lunarnewyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again? Sweep it out or schedule it properly." }
+    ],
+    "endOfDay": [
+      { "id": "bee-lunarnewyear.endOfDay.any", "mood": "sleepy", "text": "{time}. The lanterns are lit. Work is finished for today." },
+      { "id": "bee-lunarnewyear.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Go to your family. I’ll mind the list." },
+      { "id": "bee-lunarnewyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. That’s alright during the festival. Rest, and start tomorrow." },
+      { "id": "bee-lunarnewyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. A prosperous day. You’ve earned the good honey." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-lunarnewyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. A very prosperous hive." },
+      { "id": "bee-lunarnewyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones. I’d give you a red envelope, but I only have honey." },
+      { "id": "bee-lunarnewyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "You’ve shown up {days} workdays running. The moon keeps a looser schedule than you." },
+      { "id": "bee-lunarnewyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days without a break. That kind of luck is called discipline." },
+      { "id": "bee-lunarnewyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record! The lion dancers can come by." },
+      { "id": "bee-lunarnewyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Your best week, {count}. I always knew this year would be good." },
+      { "id": "bee-lunarnewyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! A record. Firecrackers scare the hive, so have honey instead." },
+      { "id": "bee-lunarnewyear.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Daily record: {count}. Lucky number. Don’t try to beat it tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-lunarnewyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A gold coin for your envelope. Spend it wisely." },
+      { "id": "bee-lunarnewyear.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”! Fine. I’ll hang a lantern for it." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-lunarnewyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. A tidy start, as tradition demands." },
+      { "id": "bee-lunarnewyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, and not a wasted flight. That’s lucky for both of us." },
+      { "id": "bee-lunarnewyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it? Then choose the next task before the dinner starts." },
+      { "id": "bee-lunarnewyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. Glance at Today so nothing gets forgotten in the excitement." }
+    ],
+    "goalClosed": [
+      { "id": "bee-lunarnewyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! That’s real prosperity. The sweetest honey is yours." },
+      { "id": "bee-lunarnewyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. A wish come true. Enjoy the festival." },
+      { "id": "bee-lunarnewyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” swept out the door with the old dust. Fewer flights this year. Good." },
+      { "id": "bee-lunarnewyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go? Good. Lighter wings for the new year." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-lunarnewyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. A promising year for it." },
+      { "id": "bee-lunarnewyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on course. My scolding was a lucky charm." },
+      { "id": "bee-lunarnewyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Give it one small visit each day this week." },
+      { "id": "bee-lunarnewyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is moving at a snail’s pace. Find a step you can do today." },
+      { "id": "bee-lunarnewyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Someone at the reunion dinner has an idea. Ask between courses." },
+      { "id": "bee-lunarnewyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Nothing new on “{goal}”. Write down the blocker and deal with it first." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-lunarnewyear.inboxCleared.any", "mood": "proud", "text": "Inbox swept clean. A fresh year in every sense." },
+      { "id": "bee-lunarnewyear.inboxCleared.any-second", "mood": "proud", "text": "All {count} gone. Not a speck of dust left. Lovely." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-lunarnewyear.projectSwapped.any", "mood": "pleased", "text": "You opened the door to “{project}”. Offer it one easy task as a welcome." },
+      { "id": "bee-lunarnewyear.projectSwapped.any-second", "mood": "smug", "text": "“{project}” leads the new year’s route. Pick its first stop before the fireworks." }
+    ],
+    "taskDropped": [
+      { "id": "bee-lunarnewyear.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Swept out with the old year." },
+      { "id": "bee-lunarnewyear.taskDropped.any-second", "mood": "smug", "text": "Goodbye “{task}”. It was only gathering dust." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-lunarnewyear.welcomeBack.any", "mood": "pleased", "text": "Gone {days} days and back for the festival? Good. Wishes first, then the top of Now." },
+      { "id": "bee-lunarnewyear.welcomeBack.any-second", "mood": "worried", "text": "The door’s been open {days} days for you. Eat something, then choose one task from Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-lunarnewyear.weekRecap.any", "mood": "smug", "text": "Last week is behind us. Sweep out what didn’t work. Keep what did." },
+      { "id": "bee-lunarnewyear.weekRecap.any-second", "mood": "pleased", "text": "A tally of {done} last week. Promising for the year of the hive. Name today’s opener." },
+      { "id": "bee-lunarnewyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Festivals are for family. One task today will get us moving." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-lunarnewyear.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks stay safe through your days off, like coins in an envelope. Finish today first." },
+      { "id": "bee-lunarnewyear.streaksSafe.any-second", "mood": "smug", "text": "Days off pause your daily streaks. That’s not luck, that’s the rules. Now finish today." },
+      { "id": "bee-lunarnewyear.streaksSafe.any-third", "mood": "sleepy", "text": "Visiting family on your days off? Your daily streaks sit tight meanwhile. Finish today’s list before you leave." }
+    ]
+  }
+}

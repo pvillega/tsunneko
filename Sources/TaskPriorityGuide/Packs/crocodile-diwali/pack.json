@@ -1,0 +1,129 @@
+{
+  "id": "crocodile-diwali",
+  "name": "Wani · Diwali",
+  "theme": "seasonal",
+  "tone": "A snappy crocodile in a marigold headband with a gold diya charm who lights up at every small win, bites oversized plans down to size and saves you the best sweets anyway.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "crocodile-diwali.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has lurked since {when}. Even in diya light I can see it. Bite ten minutes off." },
+      { "id": "crocodile-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} came and went for “{task}”. Do one small part before the lamps are lit." },
+      { "id": "crocodile-diwali.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” from {day} is still in Missed. Clean house before the festival. Done or Drop." },
+      { "id": "crocodile-diwali.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Missed has “{appointment}” on {day}. Clear that corner. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "crocodile-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Marigolds on, shoes on." },
+      { "id": "crocodile-diwali.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to “{event}”. Put the sweets down. Go." },
+      { "id": "crocodile-diwali.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Festival traffic: {travel} min. “{event}”: {minutes} min. Do the maths and go." },
+      { "id": "crocodile-diwali.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "A diya flickers. That means “{task}”. Go." },
+      { "id": "crocodile-diwali.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. Bright and early, like the first lamp." },
+      { "id": "crocodile-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No word on “{waiting}”? Send {person} a short note. And a sweet, maybe." },
+      { "id": "crocodile-diwali.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” is still in the shadows. One message brings it to light." },
+      { "id": "crocodile-diwali.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Still in the dark about “{waiting}”? A polite question before the festival clears it up." }
+    ],
+    "ritualDue": [
+      { "id": "crocodile-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose three tasks. Leave time for the rangoli." },
+      { "id": "crocodile-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Lamps lit, laptop shut. Family’s waiting." },
+      { "id": "crocodile-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Drag the week out of the mud and scrub it, house-before-Diwali clean." },
+      { "id": "crocodile-diwali.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year of light and shade. What shone brightest?" },
+      { "id": "crocodile-diwali.ritualDue.any", "mood": "pleased", "text": "Your ritual’s ready. Light one lamp of attention for it." }
+    ],
+    "overLimit": [
+      { "id": "crocodile-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, jaw space for {limit}. Put one down before you drop the diya." },
+      { "id": "crocodile-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and a limit of {limit}. Pick the brightest. Let one dim." },
+      { "id": "crocodile-diwali.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Keep {limit}. Save room for sweets." },
+      { "id": "crocodile-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s as packed as the market before Diwali. Move one commitment." },
+      { "id": "crocodile-diwali.overLimit.any", "mood": "annoyed", "text": "Too many lights on one string. Unplug one." }
+    ],
+    "inboxGrowing": [
+      { "id": "crocodile-diwali.inboxGrowing.any", "mood": "annoyed", "text": "Inbox at {count}. Rangoli outside, a mud slide in here. Scoop out five." },
+      { "id": "crocodile-diwali.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Sort the easy ones and the rest look less gloomy." }
+    ],
+    "projectStarving": [
+      { "id": "crocodile-diwali.projectStarving.any", "mood": "worried", "text": "Every lamp’s lit except the one by “{project}”. One small task, before I sulk." },
+      { "id": "crocodile-diwali.projectStarving.any-second", "mood": "annoyed", "text": "Marigolds everywhere except on “{project}”. Spend fifteen minutes on it today." }
+    ],
+    "taskCompleted": [
+      { "id": "crocodile-diwali.taskCompleted.any", "mood": "smug", "text": "Snap. Lit. Finished." },
+      { "id": "crocodile-diwali.taskCompleted.any-second", "mood": "pleased", "text": "Done. That’s one more diya glowing." },
+      { "id": "crocodile-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. A whole row of lamps. I’m grinning gold." },
+      { "id": "crocodile-diwali.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go see the fireworks. I’ll guard the sweets. Honestly." }
+    ],
+    "freeGap": [
+      { "id": "crocodile-diwali.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. Enough to finish “{task}”." },
+      { "id": "crocodile-diwali.freeGap.any-second", "mood": "pleased", "text": "Rangoli’s drying. While it does, “{task}” fits." },
+      { "id": "crocodile-diwali.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short gap. “{task}” fits like one sweet in the mouth." }
+    ],
+    "idle": [
+      { "id": "crocodile-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "The house went quiet {hours} hours ago. Sweet coma? Choose one tiny task." },
+      { "id": "crocodile-diwali.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Light a small spark. Open Now." },
+      { "id": "crocodile-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Dust is settling on “{task}” after all those snoozes. Sweep it: do it or Drop it." },
+      { "id": "crocodile-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps flickering out. Make it tiny and keep it lit." }
+    ],
+    "endOfDay": [
+      { "id": "crocodile-diwali.endOfDay.any", "mood": "sleepy", "text": "{time}. Diyas on the riverbank, jaws shut on the laptop. Go." },
+      { "id": "crocodile-diwali.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Enough work. Go enjoy the lights." },
+      { "id": "crocodile-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Not a single Done. The festival had other plans for you, and that’s fine. Set one up for tomorrow." },
+      { "id": "crocodile-diwali.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A bright day. Off you go." }
+    ],
+    "statsMilestone": [
+      { "id": "crocodile-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "All-time count: {count}. Enough lamps to light the whole street." },
+      { "id": "crocodile-diwali.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones. Brighter than the sparklers." },
+      { "id": "crocodile-diwali.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Steady as a lamp in still air." },
+      { "id": "crocodile-diwali.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. You don’t flicker, do you?" },
+      { "id": "crocodile-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. Lit up like a festival street." },
+      { "id": "crocodile-diwali.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week. Best yet. I’ll pretend I’m not dazzled." },
+      { "id": "crocodile-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Record. Have an extra sweet." },
+      { "id": "crocodile-diwali.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Biggest day so far: {count}. Fine. Take the last laddoo." }
+    ],
+    "achievementUnlocked": [
+      { "id": "crocodile-diwali.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Shining like a gold diya. I’m grinning." },
+      { "id": "crocodile-diwali.achievementUnlocked.any-second", "mood": "pleased", "text": "You earned “{achievement}”. A bright one. Keep going." }
+    ],
+    "ritualFinished": [
+      { "id": "crocodile-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every corner swept." },
+      { "id": "crocodile-diwali.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Clean and bright. Go after the first task." },
+      { "id": "crocodile-diwali.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it? Busy with lamps, I suppose. At least glance at Today." },
+      { "id": "crocodile-diwali.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual. One look at what’s due will keep the dark corners clear." }
+    ],
+    "goalClosed": [
+      { "id": "crocodile-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Light every lamp. Biggest grin." },
+      { "id": "crocodile-diwali.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Sweet as jalebi." },
+      { "id": "crocodile-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. A clean house has room for new light." },
+      { "id": "crocodile-diwali.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” let go. Good. Less clutter, more glow." }
+    ],
+    "goalCheckedIn": [
+      { "id": "crocodile-diwali.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on track. Burning nice and steady." },
+      { "id": "crocodile-diwali.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along. Keep tending the flame." },
+      { "id": "crocodile-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” swims like a croc full of sweets. One brisk step this week." },
+      { "id": "crocodile-diwali.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is moving slowly. One task today. Not after the sweets." },
+      { "id": "crocodile-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is wedged tight. Over sweets, ask a cousin to grab the other end." },
+      { "id": "crocodile-diwali.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Find the one wick you can light first." }
+    ],
+    "inboxCleared": [
+      { "id": "crocodile-diwali.inboxCleared.any", "mood": "proud", "text": "{count} in the inbox, now none. Swept clean for the festival." },
+      { "id": "crocodile-diwali.inboxCleared.any-second", "mood": "pleased", "text": "Inbox empty. Like a freshly swept doorstep." }
+    ],
+    "projectSwapped": [
+      { "id": "crocodile-diwali.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the spotlight now. Light its first task." },
+      { "id": "crocodile-diwali.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. A bright choice. Prove it today." }
+    ],
+    "taskDropped": [
+      { "id": "crocodile-diwali.taskDropped.any", "mood": "pleased", "text": "Swept out “{task}” after {days} days. A cleaner house for the festival." },
+      { "id": "crocodile-diwali.taskDropped.any-second", "mood": "smug", "text": "Bye, “{task}”. Swept out the door. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "crocodile-diwali.welcomeBack.any", "mood": "pleased", "text": "Did the sweets last all {days} days? Welcome back. Now has your first pick." },
+      { "id": "crocodile-diwali.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Start with a quick sweep of Missed, then one task." }
+    ],
+    "weekRecap": [
+      { "id": "crocodile-diwali.weekRecap.any", "mood": "smug", "text": "New week, fresh oil. Which of last week’s lamps still deserve it?" },
+      { "id": "crocodile-diwali.weekRecap.any-second", "mood": "proud", "text": "Last week you lit {done} lamps. Well, Dones. Choose this week’s first spark." },
+      { "id": "crocodile-diwali.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Empty jaws last week. The festival ate your days, not you. One small bite to restart." }
+    ],
+    "streaksSafe": [
+      { "id": "crocodile-diwali.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks stay lit through your days off. Get today’s task done before the lamps." },
+      { "id": "crocodile-diwali.streaksSafe.any-second", "mood": "smug", "text": "Rangoli outside, sweets inside, and a pause on your daily streaks for the days off. After today’s task." }
+    ]
+  }
+}

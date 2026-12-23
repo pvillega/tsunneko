@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-christmas",
+  "name": "Rascal · Christmas",
+  "theme": "seasonal",
+  "tone": "A masked raccoon in a Santa hat who rummages through your overstuffed stocking of tasks with a sneer, then hands you the one gift worth unwrapping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}, and you wrapped it up and shoved it under the tree. Unwrap it. Start." },
+      { "id": "raccoon-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I was nosing through the tinsel and found “{task}”. Due {when}. One small bit before the cookies." },
+      { "id": "raccoon-christmas.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Checking my list twice. “{appointment}” on {day}: did it happen? Mark it in Missed." },
+      { "id": "raccoon-christmas.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” from {day} is stuck in the chimney. Done or Drop, over in Missed." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Coat, scarf, Santa hat optional. “{event}” in {minutes} min." },
+      { "id": "raccoon-christmas.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Stop untangling the lights. {minutes} min until “{event}”." },
+      { "id": "raccoon-christmas.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Sleigh’s slow tonight. {travel} min of travel for “{event}” in {minutes}. Go now." },
+      { "id": "raccoon-christmas.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "A little gift from past you: “{task}”. Open it now." },
+      { "id": "raccoon-christmas.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Ho ho. Hm. “{task}”. Your move." },
+      { "id": "raccoon-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is taking longer than the post in December. Send a kind reminder." },
+      { "id": "raccoon-christmas.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Did “{waiting}” get lost in the holiday rush? Ask, warmly." },
+      { "id": "raccoon-christmas.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Add {person} to the reminder list. Ask about “{waiting}”. Nice list stays nice." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Your list is longer than Santa’s. Circle three." },
+      { "id": "raccoon-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The elves clock off at this hour, and so do you. Note for tomorrow, then lid." },
+      { "id": "raccoon-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Shake every present. Which ones actually rattle?" },
+      { "id": "raccoon-christmas.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. The year’s wrapping paper is all over the floor. Let’s see what was inside." },
+      { "id": "raccoon-christmas.ritualDue.any", "mood": "smug", "text": "Ritual o’clock. I brought a roll of ribbon and zero patience. Sort with me." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "Santa has elves. You don’t. {projects} {kind} projects, limit {limit}. Park one." },
+      { "id": "raccoon-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals hung on one tree. The branch is bending. Keep {limit}." },
+      { "id": "raccoon-christmas.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks before the holidays? Bold. {limit}. Wrap the rest for later." },
+      { "id": "raccoon-christmas.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "Every evening this week is booked. Cancel one. Keep a quiet night." },
+      { "id": "raccoon-christmas.overLimit.any", "mood": "worried", "text": "More plans than presents under the tree. Return one to the shop." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. That’s a sack, not a stocking. Empty the top." },
+      { "id": "raccoon-christmas.inboxGrowing.any-second", "mood": "smug", "text": "Your inbox is stacking up like cards on the mantel. Read the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-christmas.projectStarving.any", "mood": "worried", "text": "Nobody’s hung a stocking for “{project}”. Give it one small task." },
+      { "id": "raccoon-christmas.projectStarving.any-second", "mood": "annoyed", "text": "I raided the attic for tinsel and found “{project}” under the box. Bring it down. Twenty minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-christmas.taskCompleted.any", "mood": "smug", "text": "Done. I’m hanging that checkmark on the tree. Highest branch." },
+      { "id": "raccoon-christmas.taskCompleted.any-second", "mood": "pleased", "text": "Unwrapped and finished. Now has another one for you." },
+      { "id": "raccoon-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. You deserve a cookie. I ate it. Sorry. Proud of you, though." },
+      { "id": "raccoon-christmas.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Silent night in Now. Nothing left. Sit by the tree a while, then look at Today." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-christmas.freeGap.any", "mood": "smug", "text": "Found {minutes} minutes in my stocking. Not mine. Yours. For “{task}”." },
+      { "id": "raccoon-christmas.freeGap.any-second", "mood": "pleased", "text": "A quiet gap between the visits. Slip “{task}” in." },
+      { "id": "raccoon-christmas.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long stretch with nothing booked. That’s the best present. Use it for “{task}”." }
+    ],
+    "idle": [
+      { "id": "raccoon-christmas.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours. Food coma? Fair. Wake up with one easy task." },
+      { "id": "raccoon-christmas.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Asleep by the fire for {hours} hours, eh? Stretch. Pick one small thing." },
+      { "id": "raccoon-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been regifted to future you three times. Do it or Drop it." },
+      { "id": "raccoon-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep pushing “{task}” to the back of the tree. I can see it. Decide." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Lid on the laptop. I’m off to raid the cookie tin." },
+      { "id": "raccoon-christmas.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close up. Go eat something with cinnamon in it." },
+      { "id": "raccoon-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Busy season, I know. Pick one tiny gift for tomorrow." },
+      { "id": "raccoon-christmas.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{time} already, with {done} wrapped and done. Ribbons on. Off you go." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} finished tasks, ever. That’s more than Santa delivers on one street." },
+      { "id": "raccoon-christmas.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. I’d wrap each one, but I keep eating the bows." },
+      { "id": "raccoon-christmas.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. You’re on the nice list. Barely. Kidding. Firmly." },
+      { "id": "raccoon-christmas.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} straight. Even the reindeer take breaks. You haven’t. Impressive." },
+      { "id": "raccoon-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week! A record. Somebody’s getting extra presents." },
+      { "id": "raccoon-christmas.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week. Best ever. Don’t let the elves hear. They’ll unionize." },
+      { "id": "raccoon-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done in one day. Santa’s own pace. Now rest like it’s the 26th." },
+      { "id": "raccoon-christmas.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "That’s {count}, a record day. Hang up your hat. Tomorrow can open the next box." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Shinier than any bauble on the tree. It’s yours." },
+      { "id": "raccoon-christmas.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I almost slipped it in my own stocking. Merry Christmas. Keep it." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. Everything wrapped, labelled, ready." },
+      { "id": "raccoon-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted. Neater than a gift with a bow. Show-off." },
+      { "id": "raccoon-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped, in the middle of all this. Understandable. Peek at the next deadline anyway." },
+      { "id": "raccoon-christmas.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it to wrap presents, didn’t you? Leave tomorrow one task, tied with a bow." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Best present under the tree. You gave it to yourself." },
+      { "id": "raccoon-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Ring the bells. Then have a mince pie." },
+      { "id": "raccoon-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” put down. Not every gift is for you. Good choice." },
+      { "id": "raccoon-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Returned “{goal}”. No receipt needed. Lighter sack." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Reindeer pace on “{goal}”. Right on schedule." },
+      { "id": "raccoon-christmas.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "Ooh, tinsel. Wait. “{goal}” is on track. Good. Back to the tinsel." },
+      { "id": "raccoon-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow, like the queue at the post office. Twenty minutes on it today." },
+      { "id": "raccoon-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Busy season or not, “{goal}” needs a nudge. One small step today." },
+      { "id": "raccoon-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Tangled like last year’s lights. Find one loose end." },
+      { "id": "raccoon-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck. Wishing at the chimney won’t help. Write the next step." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-christmas.inboxCleared.any", "mood": "proud", "text": "Inbox empty! Like the tin after I’ve been at the cookies. Spotless." },
+      { "id": "raccoon-christmas.inboxCleared.any-second", "mood": "pleased", "text": "You cleared all {count}. I peeked in every stocking. Nothing left." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-christmas.projectSwapped.any", "mood": "pleased", "text": "Unwrapping “{project}”. What’s the first task inside?" },
+      { "id": "raccoon-christmas.projectSwapped.any-second", "mood": "smug", "text": "“{project}” goes on top of the tree. Give it a first job." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-christmas.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. The gift nobody wanted. Back it goes." },
+      { "id": "raccoon-christmas.taskDropped.any-second", "mood": "smug", "text": "{days} days of guilt about “{task}”. Tossed in the recycling with the wrapping. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-christmas.welcomeBack.any", "mood": "pleased", "text": "Welcome home after {days} days. I kept the fire going. Open Now." },
+      { "id": "raccoon-christmas.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. A few things went past their date. Sort those first." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-christmas.weekRecap.any", "mood": "smug", "text": "Another week unwrapped. Anything in there worth keeping?" },
+      { "id": "raccoon-christmas.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A sack full. Ho ho, fine." },
+      { "id": "raccoon-christmas.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week, nothing done. Holidays happen. One small task to restart." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-christmas.streaksSafe.any", "mood": "pleased", "text": "Stockings stay hung all through your days off, and so do your daily streaks. Untouched. Get today’s task done first." },
+      { "id": "raccoon-christmas.streaksSafe.any-second", "mood": "smug", "text": "Today’s task, then put your feet up. Your daily streaks pause for the time off. Nothing missing in the morning." }
+    ]
+  }
+}

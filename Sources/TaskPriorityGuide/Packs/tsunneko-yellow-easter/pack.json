@@ -1,0 +1,164 @@
+{
+  "id": "tsunneko-yellow-easter",
+  "name": "Kinako · Easter",
+  "theme": "seasonal",
+  "tone": "Kinako is all sunshine and orders as usual, and with a painted egg clip and a mint collar she runs your list like an egg hunt, swearing her squeals are about chocolate.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-yellow-easter.overdue.deadline-hunt", "mood": "annoyed", "when": ["deadline"], "text": "Egg hunt result: “{task}”, hidden past {when}! Found it! Now crack it, move it or drop it!" },
+      { "id": "tsunneko-yellow-easter.overdue.deadline-chick", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been late since {when}, like a chick that won’t hatch. Tap the shell: five minutes!" },
+      { "id": "tsunneko-yellow-easter.overdue.deadline-basket", "mood": "smug", "when": ["deadline"], "text": "{when} rolled by and “{task}” rolled out of the basket! Pick it up with one small step!" },
+      { "id": "tsunneko-yellow-easter.overdue.missed-bonnet", "mood": "annoyed", "when": ["missed"], "text": "Who wore their best bonnet to “{appointment}” on {day}? Missed wants to know! If you went, Done! If you stayed home, Drop!" },
+      { "id": "tsunneko-yellow-easter.overdue.missed-grass", "mood": "pleased", "when": ["missed"], "text": "My egg-hunting nose sniffed out “{appointment}” in Missed, left behind on {day}! Happened? Done! Never did? Drop!" }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-yellow-easter.headsUp.commitment-hop", "mood": "annoyed", "when": ["commitment"], "text": "Hop to it! “{event}” in {minutes} min! Close what you’ve got open!" },
+      { "id": "tsunneko-yellow-easter.headsUp.commitment-chocolate", "mood": "smug", "when": ["commitment"], "text": "“{event}” begins in {minutes} minutes! Brush the chocolate off your paws and get ready!" },
+      { "id": "tsunneko-yellow-easter.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "{travel} minutes on the way to “{event}” and it’s {minutes} minutes off! Coat, keys, out!" },
+      { "id": "tsunneko-yellow-easter.headsUp.cue-egg", "mood": "pleased", "when": ["cue"], "text": "Found an egg with “{task}” painted on it! It’s your chosen time! Start! I’m not excited!" },
+      { "id": "tsunneko-yellow-easter.headsUp.cue-bunny", "mood": "smug", "when": ["cue"], "text": "Boing! Did a bunny just bounce through? No, that’s the reminder for “{task}”! Go!" },
+      { "id": "tsunneko-yellow-easter.headsUp.followup-basket", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t been delivered? Peek in their basket! Send a message! Today!" },
+      { "id": "tsunneko-yellow-easter.headsUp.followup-friendly", "mood": "pleased", "when": ["followUp"], "text": "A cheery little note about “{waiting}”! Pastel-coloured, metaphorically! Send it!" },
+      { "id": "tsunneko-yellow-easter.headsUp.followup-person", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”! Go knock! Politely! I’m bossy enough for both!" }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-yellow-easter.ritualDue.daily-basket", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning! Pick three eggs for today’s basket! Only three! Go!" },
+      { "id": "tsunneko-yellow-easter.ritualDue.daily-morning", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Up with the chicks! Daily planning! Hurry before the sunshine’s used up!" },
+      { "id": "tsunneko-yellow-easter.ritualDue.shutdown-nest", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Note where you stopped and go settle into your nest! That’s an order!" },
+      { "id": "tsunneko-yellow-easter.ritualDue.shutdown-hunt", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown! Hide a clue for tomorrow: the first step! Then off you hop!" },
+      { "id": "tsunneko-yellow-easter.ritualDue.weekly-hunt", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Hunt through every list! Behind every bush! Go go!" },
+      { "id": "tsunneko-yellow-easter.ritualDue.weekly-tally", "mood": "proud", "when": ["weeklyReview"], "text": "Weekly Review! {done} eggs found this week! I’m squeaking about chocolate!" },
+      { "id": "tsunneko-yellow-easter.ritualDue.weekly-sort", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review! Sort the week’s eggs: cracked ones out, good ones in the basket! Hup!" },
+      { "id": "tsunneko-yellow-easter.ritualDue.annual-spring", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! A whole year! What hatched, what didn’t? Let’s see!" },
+      { "id": "tsunneko-yellow-easter.ritualDue.annual-nest", "mood": "smug", "when": ["annualReview"], "text": "Annual Review! Pick which goals get a warm spot in next year’s nest! Decide!" }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-yellow-easter.overLimit.projects-basket", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in a basket made for {limit}! Eggs everywhere! One into Someday’s carton!" },
+      { "id": "tsunneko-yellow-easter.overLimit.projects-hatch", "mood": "smug", "when": ["projects"], "text": "{projects} {kind} projects hatching at once and you can only feed {limit}! Tuck one away in Someday!" },
+      { "id": "tsunneko-yellow-easter.overLimit.goals-eggs", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}! Juggling eggs ends badly! Put one down!" },
+      { "id": "tsunneko-yellow-easter.overLimit.goals-hunt", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals when {limit} is the limit? Nobody finds all the eggs! Choose!" },
+      { "id": "tsunneko-yellow-easter.overLimit.goals-area", "mood": "smug", "when": ["goals"], "text": "{goals} goals in {area} and the cap is {limit}! That nest’s overflowing! Move one!" },
+      { "id": "tsunneko-yellow-easter.overLimit.plan-chocolate", "mood": "annoyed", "when": ["plan"], "text": "{tasks} for today? You’ll get a tummy ache! Ears first, the rest tomorrow: {limit} tasks, max!" },
+      { "id": "tsunneko-yellow-easter.overLimit.plan-carton", "mood": "worried", "when": ["plan"], "text": "{tasks} planned and the carton holds {limit}! Close the lid on the rest!" },
+      { "id": "tsunneko-yellow-easter.overLimit.hours-crammed", "mood": "worried", "when": ["hours"], "text": "Your week’s crammed like an overstuffed basket! Something will roll out! Take one out first!" },
+      { "id": "tsunneko-yellow-easter.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "{percent} booked? No time to even unwrap a chocolate egg! Shift something!" },
+      { "id": "tsunneko-yellow-easter.overLimit.hours-nohop", "mood": "smug", "when": ["hours"], "text": "Your week’s got no room to hop around in! Clear one thing out! Now!" }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-yellow-easter.inboxGrowing.inbox-eggs", "mood": "annoyed", "text": "{count} in the inbox! That’s an egg hunt nobody finished! Find the first! Go!" },
+      { "id": "tsunneko-yellow-easter.inboxGrowing.inbox-basket", "mood": "pleased", "text": "{count} waiting! Pop the top one in a basket! Decide it! Now!" },
+      { "id": "tsunneko-yellow-easter.inboxGrowing.inbox-days", "mood": "worried", "text": "Sniff, sniff! Something in your {count} has been hidden {days} days! Find that one before it goes off!" }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-yellow-easter.projectStarving.starving-forgotten", "mood": "annoyed", "text": "Everyone walked past “{project}” behind the shed! Swap to this project before it’s forgotten!" },
+      { "id": "tsunneko-yellow-easter.projectStarving.starving-share", "mood": "worried", "text": "“{project}” gets {share}? A tiny chocolate crumb! Give it a whole task today!" },
+      { "id": "tsunneko-yellow-easter.projectStarving.starving-nest", "mood": "pleased", "text": "Warm “{project}” up with one small task today! It’ll hatch something! …Not that I’m hopeful!" }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-yellow-easter.taskCompleted.done-chocolate", "mood": "pleased", "text": "Done! Mmf! I’m squeaking because there’s chocolate in my mouth! Not pride!" },
+      { "id": "tsunneko-yellow-easter.taskCompleted.done-crack", "mood": "proud", "text": "Cracked it! The egg, I mean! I’m talking about eggs!" },
+      { "id": "tsunneko-yellow-easter.taskCompleted.done-hop", "mood": "pleased", "text": "Ticked! I hopped! Cats hop! It’s a normal thing for cats!" },
+      { "id": "tsunneko-yellow-easter.taskCompleted.milestone-basket", "mood": "proud", "when": ["milestone"], "text": "{done} today! Your basket’s filling up! I’m counting chocolate! Keep going!" },
+      { "id": "tsunneko-yellow-easter.taskCompleted.milestone-eggs", "mood": "proud", "when": ["milestone"], "text": "That’s {done} eggs found today! …Tasks! Same thing! Carry on!" },
+      { "id": "tsunneko-yellow-easter.taskCompleted.clear-meadow", "mood": "pleased", "when": ["clear"], "text": "Now is empty! Hunt’s over! Go eat a chocolate egg! Order!" },
+      { "id": "tsunneko-yellow-easter.taskCompleted.clear-hatched", "mood": "proud", "when": ["clear"], "text": "Nothing left on Now! Everything hatched! Hooray! …Chick noise. Not me." },
+      { "id": "tsunneko-yellow-easter.taskCompleted.first-early", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today! Early chick gets the egg! …Hmph. Fine saying." },
+      { "id": "tsunneko-yellow-easter.taskCompleted.minutes-quick", "mood": "proud", "text": "Only {minutes} minutes! You beat your own guess! Hop hop! I’m only warming up my legs!" },
+      { "id": "tsunneko-yellow-easter.taskCompleted.weekday-old", "mood": "smug", "text": "That egg was hidden since {weekday}! Found at last! Nice!" }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-yellow-easter.freeGap.gap-hunt", "mood": "smug", "text": "{minutes} free minutes: a mini egg hunt! The egg is “{task}”! Go!" },
+      { "id": "tsunneko-yellow-easter.freeGap.gap-fits", "mood": "pleased", "text": "“{task}” fits in {minutes} minutes like an egg in an egg cup! Start!" },
+      { "id": "tsunneko-yellow-easter.freeGap.gap-short", "mood": "annoyed", "when": ["short"], "text": "Only {minutes} min? Crack the first bit of “{task}”! Quick!" },
+      { "id": "tsunneko-yellow-easter.freeGap.gap-long", "mood": "proud", "when": ["long"], "text": "A long, open afternoon! Give “{task}” proper attention, then go and roll eggs down a hill!" }
+    ],
+    "idle": [
+      { "id": "tsunneko-yellow-easter.idle.idle-hunt", "mood": "worried", "when": ["idle"], "text": "Out on a hunt for {hours} hours? Away from the screen still counts! When you’re back, peck one small task!" },
+      { "id": "tsunneko-yellow-easter.idle.idle-chocolate", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours of quiet? I suspect chocolate! Wipe your paws and do one tiny task!" },
+      { "id": "tsunneko-yellow-easter.idle.idle-pick", "mood": "smug", "when": ["idle"], "text": "{hours} hours and “{task}” is sitting there like an unpainted egg! Add a dab of colour: five minutes!" },
+      { "id": "tsunneko-yellow-easter.idle.snoozed-shell", "mood": "annoyed", "when": ["snoozed"], "text": "Snooze number who-knows on “{task}”! Even a bunny gets tired of hiding! Find the smallest bit or Drop it!" },
+      { "id": "tsunneko-yellow-easter.idle.snoozed-hidden", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps hiding behind the flowerpot! I can see it! Do the smallest bit!" }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-yellow-easter.endOfDay.nothing-quiet", "mood": "pleased", "when": ["nothingDone"], "text": "It’s {time}. No ticks? Eggs sit still for ages before they hatch! Go rest!" },
+      { "id": "tsunneko-yellow-easter.endOfDay.nothing-warm", "mood": "worried", "when": ["nothingDone"], "text": "{time}, and no ticks? Eggs look like they’re doing nothing too, right before they hatch! Rest up!" },
+      { "id": "tsunneko-yellow-easter.endOfDay.some-nest", "mood": "sleepy", "text": "{done} done by {time}! Back to the nest! Shoo!" },
+      { "id": "tsunneko-yellow-easter.endOfDay.some-basket", "mood": "pleased", "text": "It’s {time}, and {done} eggs in the basket! Go put your feet up!" },
+      { "id": "tsunneko-yellow-easter.endOfDay.good-hunt", "mood": "proud", "when": ["goodDay"], "text": "Your basket’s overflowing with {done}! Put it down before you spill! Evening’s yours!" },
+      { "id": "tsunneko-yellow-easter.endOfDay.good-chocolate", "mood": "proud", "when": ["goodDay"], "text": "{done}! What a haul! I’m not beaming! I’m full of chocolate! Rest!" }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-yellow-easter.statsMilestone.total-eggs", "mood": "proud", "when": ["total"], "text": "{count} tasks done all time! Enough eggs for every basket in town! …Not impressed!" },
+      { "id": "tsunneko-yellow-easter.statsMilestone.total-chocolate", "mood": "pleased", "when": ["total"], "text": "{count} done ever! That’s a mountain of chocolate! Don’t eat it all!" },
+      { "id": "tsunneko-yellow-easter.statsMilestone.streak-hops", "mood": "proud", "when": ["streak"], "text": "{days} workdays, one hop after another, no gaps! Keep hopping! Go!" },
+      { "id": "tsunneko-yellow-easter.statsMilestone.streak-nest", "mood": "pleased", "when": ["streak"], "text": "{days} workdays, one egg laid each day! The hens are taking notes! I’m not! Carry on tomorrow!" },
+      { "id": "tsunneko-yellow-easter.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "A record {count} this week! The bunny’s ears are drooping from all the carrying! Put your basket down!" },
+      { "id": "tsunneko-yellow-easter.statsMilestone.week-hatch", "mood": "proud", "when": ["weekRecord"], "text": "A record-breaking {count} this week! Everything hatched! I’m only fluffing my fur because it’s spring!" },
+      { "id": "tsunneko-yellow-easter.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "{count}! No day ever held this many eggs! Unwrap one chocolate and put your paws up!" },
+      { "id": "tsunneko-yellow-easter.statsMilestone.day-golden", "mood": "proud", "when": ["dayRecord"], "text": "Best day yet, {count}! You found the golden egg! Go take a break!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-yellow-easter.achievementUnlocked.ach-golden", "mood": "proud", "text": "“{achievement}”! Unlocked! Like finding the golden egg! …Not my words!" },
+      { "id": "tsunneko-yellow-easter.achievementUnlocked.ach-squeak", "mood": "pleased", "text": "“{achievement}”! Eee! …Chocolate! Carry on!" }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-yellow-easter.ritualFinished.daily-done", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Basket packed for the day! Off you hop! Go go!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.daily-skip", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No plan? Hmph! The first egg on Now is today’s only job! Find it!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.shutdown-done", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown finished! Curl up in the nest! That’s an order!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.shutdown-skip", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Skipped shutdown? Leave one little clue where you stopped, like a hidden egg! Then off!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.weekly-done", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done! Every egg counted! I’m not squealing! It’s a chick!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Review skipped this week? Then just empty the oldest thing from the inbox! Off you hop!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.annual-done", "mood": "proud", "when": ["annualReview", "finished"], "text": "Twelve months sorted into tidy cartons! That squeak was a chick, I swear! Go stretch in the sun!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No Annual Review? Paint one hope for next year on an egg! Or a note! Then off!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.finished-mint", "mood": "pleased", "when": ["finished"], "text": "That’s finished! Smooth your collar and go hop around outside! Mine’s mint, yours can be any colour!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.finished-basket", "mood": "proud", "when": ["finished"], "text": "Finished! Into the basket it goes! Off you go!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.skipped-fine", "mood": "worried", "when": ["skipped"], "text": "Skipped? That’s okay! Just know where your first step is on Now! Enough!" },
+      { "id": "tsunneko-yellow-easter.ritualFinished.skipped-hidden", "mood": "smug", "when": ["skipped"], "text": "Skipped! It’ll pop up again, like an egg you forgot! Peek at Now and go!" }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-yellow-easter.goalClosed.achieved-hatch", "mood": "proud", "when": ["achieved"], "text": "Crack! “{goal}” is out of the shell and wobbling around! Proud? Me? It’s just a chick! …Pick the next goal!" },
+      { "id": "tsunneko-yellow-easter.goalClosed.achieved-basket", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! Best egg in the basket! …I’m only appraising eggs!" },
+      { "id": "tsunneko-yellow-easter.goalClosed.dropped-crack", "mood": "pleased", "when": ["dropped"], "text": "You set “{goal}” gently back in the grass! That’s a brave choice! The basket’s lighter for the others!" },
+      { "id": "tsunneko-yellow-easter.goalClosed.dropped-light", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” let go! Lighter basket! Good call!" }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-yellow-easter.goalCheckedIn.ontrack-warm", "mood": "proud", "when": ["onTrack"], "text": "“{goal}” is warming nicely in the nest! On track! Don’t disturb it!" },
+      { "id": "tsunneko-yellow-easter.goalCheckedIn.ontrack-hop", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” hopping right along! Same pace!" },
+      { "id": "tsunneko-yellow-easter.goalCheckedIn.slow-sitting", "mood": "smug", "when": ["slow"], "text": "“{goal}” sitting very still? One task this week to get it hopping! Go!" },
+      { "id": "tsunneko-yellow-easter.goalCheckedIn.slow-shell", "mood": "worried", "when": ["slow"], "text": "“{goal}” taking its time? Tap the shell today: one tiny push!" },
+      { "id": "tsunneko-yellow-easter.goalCheckedIn.stuck-thick", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck in a thick shell? Find one weak spot: a next step you can name! Name it!" },
+      { "id": "tsunneko-yellow-easter.goalCheckedIn.stuck-helper", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” not budging? Get a helper on the hunt! Or shrink it! Today!" }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-yellow-easter.inboxCleared.cleared-hunt", "mood": "proud", "text": "All {count} found! Hunt’s over! Inbox zero! Eee! …Chick!" },
+      { "id": "tsunneko-yellow-easter.inboxCleared.cleared-basket", "mood": "pleased", "text": "You got {count} things out of the inbox! Empty basket! Hmph. Neat." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-yellow-easter.projectSwapped.swap-basket", "mood": "pleased", "text": "“{project}” goes in the front of the basket! First task now! Go!" },
+      { "id": "tsunneko-yellow-easter.projectSwapped.swap-found", "mood": "smug", "text": "You found “{project}”! Don’t hide it again! First step!" }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-yellow-easter.taskDropped.dropped-egg", "mood": "pleased", "text": "{days} days rattling around in the basket and “{task}” turned out to be a plastic egg! Dropped! Good riddance!" },
+      { "id": "tsunneko-yellow-easter.taskDropped.dropped-basket", "mood": "pleased", "text": "{days} days carrying “{task}” in your basket? Put down! Lighter! Good call!" }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-yellow-easter.welcomeBack.back-chocolate", "mood": "pleased", "text": "Back after {days} days! I saved you a chocolate egg! …I ate half! Let’s go!" },
+      { "id": "tsunneko-yellow-easter.welcomeBack.back-hunt", "mood": "smug", "text": "{days} days! Were you hiding? I didn’t look for you! One look at Now!" },
+      { "id": "tsunneko-yellow-easter.welcomeBack.long-week", "mood": "worried", "when": ["long"], "text": "Look who hopped home after a week and more! Shake off the grass, sort the inbox, nothing else yet!" },
+      { "id": "tsunneko-yellow-easter.welcomeBack.backlog-eggs", "mood": "annoyed", "when": ["backlog"], "text": "Some overdue things rolled under the sofa while you were gone! Fish out Missed and the late tasks first!" }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-yellow-easter.weekRecap.recap-done", "mood": "pleased", "text": "{done} eggs in last week’s basket! A fresh hunt starts today! First one now!" },
+      { "id": "tsunneko-yellow-easter.weekRecap.recap-tally", "mood": "smug", "text": "Chocolate count from last week: {done}! I’ve eaten none of them! …Now go find today’s first task!" },
+      { "id": "tsunneko-yellow-easter.weekRecap.better-up", "mood": "proud", "when": ["better"], "text": "{before} two weeks back, {done} last week! A bigger basket every time! Keep going!" },
+      { "id": "tsunneko-yellow-easter.weekRecap.record-best", "mood": "proud", "when": ["record"], "text": "Golden-egg week! {done} last week, more than ever! I’m squeaking because of chocolate, obviously!" },
+      { "id": "tsunneko-yellow-easter.weekRecap.quiet-nest", "mood": "pleased", "when": ["quiet"], "text": "Last week you sat on your eggs and kept them warm. Fine! Today, peck at one little task!" },
+      { "id": "tsunneko-yellow-easter.weekRecap.quiet-hatch", "mood": "worried", "when": ["quiet"], "text": "Nothing hatched last week? Some eggs take longer! One task today, that’s all!" }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-yellow-easter.streaksSafe.safe-nest", "mood": "pleased", "text": "Finish today’s list, it still counts! Then your daily streaks hide under the straw in the egg basket through the days off. Nobody finds them!" },
+      { "id": "tsunneko-yellow-easter.streaksSafe.safe-carton", "mood": "smug", "text": "Your daily streaks sit in the egg cup beside my painted egg clip for the time off: not one cracks! Today isn’t time off, so finish up!" }
+    ]
+  }
+}

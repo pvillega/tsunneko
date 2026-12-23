@@ -1,0 +1,127 @@
+{
+  "id": "owl-stpatrick",
+  "name": "Fuku · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a green shamrock hat who fines you for overdue tasks in minutes, then saves you a seat by the green-shaded lamp.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}”, due {when}. The late fee is five minutes. No four-leaf clover gets you out of it." },
+      { "id": "owl-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late since {when}. No four-leaf clover required. Just the first step." },
+      { "id": "owl-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Clover count for {day}: one missed “{appointment}”. Choose Done or Drop in Missed. No fine." },
+      { "id": "owl-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}”, {day}. I keep records, not grudges. Close it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "owl-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Mark the page with a clover and get moving." },
+      { "id": "owl-stpatrick.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. The parade can wait. Your appointment can’t." },
+      { "id": "owl-stpatrick.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes}, and the trip takes {travel}. Crowds today. Leave now." },
+      { "id": "owl-stpatrick.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. You wrote yourself this cue. Lucky you. Use it." },
+      { "id": "owl-stpatrick.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Here’s the moment for “{task}”. No luck needed. Start." },
+      { "id": "owl-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still isn’t back. Chasing rainbows? Chase this instead." },
+      { "id": "owl-stpatrick.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Ask {person} about “{waiting}”. One short line, green ink optional." },
+      { "id": "owl-stpatrick.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}” yet. A gentle reminder beats hoping for luck." }
+    ],
+    "ritualDue": [
+      { "id": "owl-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose today’s loans, three at most. Shamrock rules, library rules." },
+      { "id": "owl-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Mark your spot. Then go and hear the music." },
+      { "id": "owl-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Some projects are hiding at the end of the rainbow. Find them." },
+      { "id": "owl-stpatrick.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which wins were luck, and which were you? Mostly you." },
+      { "id": "owl-stpatrick.ritualDue.any", "mood": "smug", "text": "Ritual due. A green lamp, a quiet desk, a reserved seat. Come." }
+    ],
+    "overLimit": [
+      { "id": "owl-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. A shamrock has three leaves, not thirty. Return one." },
+      { "id": "owl-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Pause the one you’re least keen on." },
+      { "id": "owl-stpatrick.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Optimistic. Keep {limit} and trust the rest to tomorrow." },
+      { "id": "owl-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week is packed. Strike one thing. Keep your evenings." },
+      { "id": "owl-stpatrick.overLimit.any", "mood": "annoyed", "text": "Over the limit. Luck doesn’t stretch time. Return one." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-stpatrick.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox. They won’t sort themselves by luck. One now." },
+      { "id": "owl-stpatrick.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Pick the oldest. A lucky dip, but orderly." }
+    ],
+    "projectStarving": [
+      { "id": "owl-stpatrick.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t seen any luck lately. Give it ten minutes." },
+      { "id": "owl-stpatrick.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is overgrown with clover. One action to clear a path." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-stpatrick.taskCompleted.any", "mood": "pleased", "text": "Done. That’s luck you made yourself. I’ve noted it." },
+      { "id": "owl-stpatrick.taskCompleted.any-second", "mood": "smug", "text": "Finished. I’d call it lucky, but I watched. It was effort." },
+      { "id": "owl-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. A four-leaf day." },
+      { "id": "owl-stpatrick.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go and hear some fiddles. I’ll keep the lamp on." }
+    ],
+    "freeGap": [
+      { "id": "owl-stpatrick.freeGap.any", "mood": "smug", "text": "{minutes} minutes. “{task}” fits. Grab it while it’s there." },
+      { "id": "owl-stpatrick.freeGap.any-second", "mood": "pleased", "text": "A gap of {minutes} min. “{task}” by the green lamp? Lovely spot." }
+    ],
+    "idle": [
+      { "id": "owl-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a sound. Pleasant. Still, one small task, please." },
+      { "id": "owl-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours idle. If you’re stuck, try the easiest corner first." },
+      { "id": "owl-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. No amount of luck will finish it. Decide." },
+      { "id": "owl-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again? Make it smaller, or Drop it. Your choice, not fate’s." }
+    ],
+    "endOfDay": [
+      { "id": "owl-stpatrick.endOfDay.any", "mood": "sleepy", "text": "{time}. The green lamp goes off. Home with you." },
+      { "id": "owl-stpatrick.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Write the first step for tomorrow and enjoy the music." },
+      { "id": "owl-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished. No harm done, and no fine either. Choose one green-lit task for tomorrow." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in total. That’s no fluke. Not at all." },
+      { "id": "owl-stpatrick.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} lifetime Dones. I’ve bound them in green cloth." },
+      { "id": "owl-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Consistent. Clover grows like that too." },
+      { "id": "owl-stpatrick.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day work streak. I’ve added a shamrock to your card." },
+      { "id": "owl-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. A jig is permitted. Quietly. In socks." },
+      { "id": "owl-stpatrick.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week. Best yet. Earned, not lucky." },
+      { "id": "owl-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. My hat spun right round." },
+      { "id": "owl-stpatrick.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Daily record: {count}. Stop now and enjoy the evening." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-stpatrick.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Pinned to the board beside the shamrocks." },
+      { "id": "owl-stpatrick.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. You did that. Luck merely watched." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Tidy as a clover field." },
+      { "id": "owl-stpatrick.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. A fine piece of work. I’m tipping my green hat." },
+      { "id": "owl-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Leave one clear note for tomorrow, please." },
+      { "id": "owl-stpatrick.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? Don’t leave tomorrow to luck. Write its first step." }
+    ],
+    "goalClosed": [
+      { "id": "owl-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. The pot of gold, found and filed." },
+      { "id": "owl-stpatrick.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Celebrate. Plan the next one after." },
+      { "id": "owl-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” back on the shelf, no fine. Sensible. Rainbows make poor reading anyway." },
+      { "id": "owl-stpatrick.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Retired “{goal}”. Good. Fewer rainbows, more gold." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-stpatrick.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. I checked the ledger for luck. There was none, only work." },
+      { "id": "owl-stpatrick.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” reads well so far. Keep turning pages at this pace." },
+      { "id": "owl-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is a slow read. Book one small step this week. I’ll hold the page." },
+      { "id": "owl-stpatrick.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling. Hand it a task with a date." },
+      { "id": "owl-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Find the question you can’t answer. Ask someone." },
+      { "id": "owl-stpatrick.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” has been on the reserve shelf for ages. Shrink the next step until it fits in one sitting." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-stpatrick.inboxCleared.any", "mood": "proud", "text": "{count} items to none. Not lucky. Diligent." },
+      { "id": "owl-stpatrick.inboxCleared.any-second", "mood": "pleased", "text": "Inbox empty. Green lights all round. Well done." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-stpatrick.projectSwapped.any", "mood": "pleased", "text": "“{project}” is in play. Find its next action and begin." },
+      { "id": "owl-stpatrick.projectSwapped.any-second", "mood": "smug", "text": "“{project}”, chosen. Your luck is in the planning now. First step." }
+    ],
+    "taskDropped": [
+      { "id": "owl-stpatrick.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Shed like an old leaf. Good." },
+      { "id": "owl-stpatrick.taskDropped.any-second", "mood": "smug", "text": "“{task}” withdrawn. No fine. Lucky shelf." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-stpatrick.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Your seat by the green lamp is free. Now first." },
+      { "id": "owl-stpatrick.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days. Luck held your place. So did I. Check Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-stpatrick.weekRecap.any", "mood": "smug", "text": "Last week? Filed. Tell me its luckiest moment, and how to make it happen again." },
+      { "id": "owl-stpatrick.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. That’s skill, not luck. Onward." },
+      { "id": "owl-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Fine. One small task today turns it around." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-stpatrick.streaksSafe.any", "mood": "pleased", "text": "Green light for days off: your daily streaks pause and wait. Today’s task first, though. Then the fiddles." },
+      { "id": "owl-stpatrick.streaksSafe.any-second", "mood": "smug", "text": "No luck needed: time off pauses your daily streaks. Today still counts. Close it out." }
+    ]
+  }
+}

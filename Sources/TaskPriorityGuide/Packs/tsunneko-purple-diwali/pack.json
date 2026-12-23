@@ -1,0 +1,158 @@
+{
+  "id": "tsunneko-purple-diwali",
+  "name": "Sumire · Diwali",
+  "theme": "seasonal",
+  "tone": "Sumire has always judged a show by its lighting, so with marigolds in her fur and a gold diya charm she is fussy about every dark corner of your list, yet the warm glow of rows of diyas has her applauding before the first act ends.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      {"id": "tsunneko-purple-diwali.overdue.deadline-dimcorner", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has sat in a dim corner since {when}. Set one diya beside it: five minutes of work."},
+      {"id": "tsunneko-purple-diwali.overdue.deadline-lighting", "mood": "worried", "when": ["deadline"], "text": "The lighting cue for “{task}” was {when}, and the stage stayed dark. Light it now, one small step."},
+      {"id": "tsunneko-purple-diwali.overdue.deadline-sweets", "mood": "smug", "when": ["deadline"], "text": "Everyone else is sharing sweets and “{task}” is still waiting from {when}. Begin, and then sweets."},
+      {"id": "tsunneko-purple-diwali.overdue.missed-visit", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed. Busy with visits? Mark it Done or Drop."},
+      {"id": "tsunneko-purple-diwali.overdue.missed-glow", "mood": "smug", "when": ["missed"], "text": "My notes on “{appointment}”, {day}, are blank. Did it shine or not? Settle it in Missed."}
+    ],
+    "headsUp": [
+      {"id": "tsunneko-purple-diwali.headsUp.commitment-lamps", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min. Put the matches down and get ready."},
+      {"id": "tsunneko-purple-diwali.headsUp.commitment-visit", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Finish this line and fix your marigolds."},
+      {"id": "tsunneko-purple-diwali.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min; {travel} min of it is the trip. Streets are busy. Leave now."},
+      {"id": "tsunneko-purple-diwali.headsUp.cue-flame", "mood": "smug", "when": ["cue"], "text": "The flame is lit for “{task}”, exactly when you asked. Step into the light."},
+      {"id": "tsunneko-purple-diwali.headsUp.cue-spot", "mood": "pleased", "when": ["cue"], "text": "“{task}”, now. Your chosen hour. The glow’s on you."},
+      {"id": "tsunneko-purple-diwali.headsUp.followUp-greetings", "mood": "pleased", "when": ["followUp"], "text": "While you’re sending greetings anyway, add a gentle nudge about “{waiting}”."},
+      {"id": "tsunneko-purple-diwali.headsUp.followUp-dark", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still in the dark. Shine a short, polite message on it."},
+      {"id": "tsunneko-purple-diwali.headsUp.followUp-person", "mood": "worried", "when": ["followUp"], "text": "{person} hasn’t sent “{waiting}”. A kind reminder, with good wishes."}
+    ],
+    "ritualDue": [
+      {"id": "tsunneko-purple-diwali.ritualDue.daily-rangoli", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Draw today’s pattern before anyone steps on it."},
+      {"id": "tsunneko-purple-diwali.ritualDue.shutdown-lamps", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Let the lamps do the glowing tonight. You rest."},
+      {"id": "tsunneko-purple-diwali.ritualDue.weekly-clean", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Clean out the week’s corners so the light reaches everywhere."},
+      {"id": "tsunneko-purple-diwali.ritualDue.weekly-done", "mood": "pleased", "when": ["weeklyReview"], "text": "You lit {done} lamps of work this week. Weekly Review: see which corners still need light."},
+      {"id": "tsunneko-purple-diwali.ritualDue.annual-fresh", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. A fresh start needs an honest look at the year behind it."},
+      {"id": "tsunneko-purple-diwali.ritualDue.any-marigold", "mood": "smug", "text": "Your ritual is due. Marigolds on, notebook open. Begin."}
+    ],
+    "overLimit": [
+      {"id": "tsunneko-purple-diwali.overLimit.projects-diyas", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects lit at once? You can tend {limit} flames. Let one rest."},
+      {"id": "tsunneko-purple-diwali.overLimit.projects-rows", "mood": "worried", "when": ["projects"], "text": "Your {kind} stage is lit by {projects} projects, and the wiring takes {limit}. Unplug one before the fuse goes."},
+      {"id": "tsunneko-purple-diwali.overLimit.goals-sweets", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals lit at once? I can’t follow a show with that many spotlights. {limit}, please."},
+      {"id": "tsunneko-purple-diwali.overLimit.goals-pattern", "mood": "smug", "when": ["goals"], "text": "A rangoli with too many colours turns brown. {limit} goals, please."},
+      {"id": "tsunneko-purple-diwali.overLimit.goals-area", "mood": "worried", "when": ["goals"], "text": "{goals} goals in {area}; the doorstep fits {limit}. Leave one for later."},
+      {"id": "tsunneko-purple-diwali.overLimit.plan-tray", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks on today’s tray? Nobody eats that many laddoos. {limit} will do."},
+      {"id": "tsunneko-purple-diwali.overLimit.plan-visits", "mood": "worried", "when": ["plan"], "text": "{tasks} planned today, limit {limit}. You have visits to make. Lighten the list."},
+      {"id": "tsunneko-purple-diwali.overLimit.hours-festival", "mood": "worried", "when": ["hours"], "text": "This week is booked from dawn to the last lamp. Leave some light for yourself."},
+      {"id": "tsunneko-purple-diwali.overLimit.hours-wick", "mood": "annoyed", "when": ["hours"], "text": "Too many hours. A diya with too short a wick burns out. Move one task to Someday."},
+      {"id": "tsunneko-purple-diwali.overLimit.hours-percent", "mood": "worried", "when": ["hours"], "text": "{percent} of the week booked. Leave time for family and lamps. Trim it."}
+    ],
+    "inboxGrowing": [
+      {"id": "tsunneko-purple-diwali.inboxGrowing.corners", "mood": "annoyed", "text": "{count} things in the inbox’s dark corners. Light one up."},
+      {"id": "tsunneko-purple-diwali.inboxGrowing.tray", "mood": "smug", "text": "{count} sweets on the inbox tray. Pick one and decide."},
+      {"id": "tsunneko-purple-diwali.inboxGrowing.oldest", "mood": "worried", "text": "The oldest inbox item has waited {days} days in the shadows. Give it some light."}
+    ],
+    "projectStarving": [
+      {"id": "tsunneko-purple-diwali.projectStarving.shadow", "mood": "worried", "text": "“{project}” is sitting in shadow. Give it a lamp and ten minutes."},
+      {"id": "tsunneko-purple-diwali.projectStarving.unlit", "mood": "annoyed", "text": "Every corner glows except “{project}”. Give it a scene."},
+      {"id": "tsunneko-purple-diwali.projectStarving.share", "mood": "worried", "text": "A spotlight at {share} brightness? “{project}” can barely be seen. Turn it up: pick it next."}
+    ],
+    "taskCompleted": [
+      {"id": "tsunneko-purple-diwali.taskCompleted.done-glow", "mood": "pleased", "text": "Done. A soft glow. I’m smiling. You didn’t see."},
+      {"id": "tsunneko-purple-diwali.taskCompleted.done-sweet", "mood": "smug", "text": "Finished. That deserves a sweet. Just one. Fine, two."},
+      {"id": "tsunneko-purple-diwali.taskCompleted.done-lighting", "mood": "pleased", "text": "That one’s done. Beautifully lit. I have no notes on the lighting."},
+      {"id": "tsunneko-purple-diwali.taskCompleted.first-lamp", "mood": "proud", "when": ["firstOfDay"], "text": "The day’s first finish. One diya on the step, and the house already looks warmer."},
+      {"id": "tsunneko-purple-diwali.taskCompleted.milestone-row", "mood": "proud", "when": ["milestone"], "text": "{done} today, glowing in a row. I’m applauding."},
+      {"id": "tsunneko-purple-diwali.taskCompleted.milestone-pattern", "mood": "pleased", "when": ["milestone"], "text": "{done} done today. The pattern’s taking shape. Lovely."},
+      {"id": "tsunneko-purple-diwali.taskCompleted.clear-bright", "mood": "proud", "when": ["clear"], "text": "Now is empty. Not one dark corner left on stage. My lighting notes are blank. Go out and enjoy it."},
+      {"id": "tsunneko-purple-diwali.taskCompleted.clear-swept", "mood": "smug", "when": ["clear"], "text": "Now has gone quiet. The rangoli is finished and nobody has stepped on it. Admire it, then rest."},
+      {"id": "tsunneko-purple-diwali.taskCompleted.weekday-lit", "mood": "pleased", "text": "Waiting since {weekday}, and lit at last. One more lamp in the window."}
+    ],
+    "freeGap": [
+      {"id": "tsunneko-purple-diwali.freeGap.gap-lamp", "mood": "smug", "text": "The stage manager whispers: {minutes} min clear. Bring “{task}” into the light while it lasts."},
+      {"id": "tsunneko-purple-diwali.freeGap.gap-pattern", "mood": "pleased", "text": "Chalk out one corner of “{task}”’s rangoli. {minutes} min is plenty for a careful corner."},
+      {"id": "tsunneko-purple-diwali.freeGap.gap-sweet", "mood": "pleased", "text": "I’m bribing you: {minutes} min on “{task}”, and the barfi is yours."},
+      {"id": "tsunneko-purple-diwali.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "Hours of open evening. Set “{task}” in the middle of the room like the biggest diya and tend it properly."}
+    ],
+    "idle": [
+      {"id": "tsunneko-purple-diwali.idle.idle-visits", "mood": "sleepy", "when": ["idle"], "text": "The house lights have been down {hours} hours. Off visiting aunties? Wonderful. If you’re here, light one small wick."},
+      {"id": "tsunneko-purple-diwali.idle.idle-away", "mood": "worried", "when": ["idle"], "text": "No movement on stage for {hours} hours. Festival errands are real work. When you’re back, five minutes on Now."},
+      {"id": "tsunneko-purple-diwali.idle.snoozed-shadow", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps hiding in the shadows. Snoozed again. Smaller first step, or Drop."},
+      {"id": "tsunneko-purple-diwali.idle.snoozed-wick", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting snoozed. Trim the wick: make the first step tiny."}
+    ],
+    "endOfDay": [
+      {"id": "tsunneko-purple-diwali.endOfDay.nothing-light", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked, and the street outside is glowing anyway. The day had other work in it. Go and join the light."},
+      {"id": "tsunneko-purple-diwali.endOfDay.nothing-unseen", "mood": "pleased", "when": ["nothingDone"], "text": "No Done today. The prettiest rangoli is drawn on the floor, not in a ledger. Rest."},
+      {"id": "tsunneko-purple-diwali.endOfDay.done-lamps", "mood": "sleepy", "text": "Outside they’re lighting the street; in here you lit {done}. It’s {time}. Go and see theirs."},
+      {"id": "tsunneko-purple-diwali.endOfDay.done-review", "mood": "pleased", "text": "Lighting designer’s report, {time}: {done} scenes properly lit, none in shadow. Shutters down."},
+      {"id": "tsunneko-purple-diwali.endOfDay.good-glow", "mood": "proud", "when": ["goodDay"], "text": "{done} today. The whole house glows. I’m on my feet. Go home."},
+      {"id": "tsunneko-purple-diwali.endOfDay.good-sweets", "mood": "proud", "when": ["goodDay"], "text": "{done} today, and I counted every one twice to be sure. Enough. The barfi will not eat itself."}
+    ],
+    "statsMilestone": [
+      {"id": "tsunneko-purple-diwali.statsMilestone.total-career", "mood": "proud", "when": ["total"], "text": "{count} done in all. Enough lamps to light a city."},
+      {"id": "tsunneko-purple-diwali.statsMilestone.total-glow", "mood": "pleased", "when": ["total"], "text": "{count} finished, all time. The glow is visible from my seat."},
+      {"id": "tsunneko-purple-diwali.statsMilestone.streak-run", "mood": "pleased", "when": ["streak"], "text": "{days} workdays, every lamp lit on time. I’ve run out of ways to call it consistent."},
+      {"id": "tsunneko-purple-diwali.statsMilestone.streak-lamps", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. Not a single lamp went out."},
+      {"id": "tsunneko-purple-diwali.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "A record week: {count}. There are marigold petals in my notebook and I don’t care."},
+      {"id": "tsunneko-purple-diwali.statsMilestone.week-bright", "mood": "proud", "when": ["weekRecord"], "text": "A record week of {count}. The neighbours can probably see it from their balconies."},
+      {"id": "tsunneko-purple-diwali.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Your best. My pen ran out writing “luminous”."},
+      {"id": "tsunneko-purple-diwali.statsMilestone.day-fireworks", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day, a record. Fireworks. Some of them are mine."}
+    ],
+    "achievementUnlocked": [
+      {"id": "tsunneko-purple-diwali.achievementUnlocked.award", "mood": "proud", "text": "I’d planned a scathing review. Then “{achievement}” lit up and I forgot every word of it."},
+      {"id": "tsunneko-purple-diwali.achievementUnlocked.light", "mood": "proud", "text": "“{achievement}” unlocked. That lit up my whole review."}
+    ],
+    "ritualFinished": [
+      {"id": "tsunneko-purple-diwali.ritualFinished.daily-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Today’s pattern is drawn. Step in at the first colour."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.daily-skipped", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No plan drawn? A freehand rangoli can still be lovely. Start with the first colour Now offers."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown complete. The only lights left on are the diyas, as they should be."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "You skipped Shutdown, and the lamps outside are calling. Scrawl tomorrow’s first step on a sticky note. Go."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.weekly-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done. Every corner swept. Bright week ahead."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.weekly-done", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "{done} this week, every one held up to the light and reviewed. Spotless stagecraft."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.weekly-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "The review stayed unlit this week. Shine a torch at next week’s calendar, just the first two days."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.annual-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "The year, reviewed. A fresh start, earned. I’m glowing on your behalf."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.annual-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Annual Review skipped. Write one hope for the new year. Enough."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.finished-any", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Careful work. Like a good rangoli."},
+      {"id": "tsunneko-purple-diwali.ritualFinished.skipped-any", "mood": "smug", "when": ["skipped"], "text": "Skipped, and no shadow cast over you for it. One small lamp: the next step on Now."}
+    ],
+    "goalClosed": [
+      {"id": "tsunneko-purple-diwali.goalClosed.achieved-light", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Light over every corner. I’m cheering."},
+      {"id": "tsunneko-purple-diwali.goalClosed.achieved-fireworks", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, done. Fireworks. I’m leading the ovation."},
+      {"id": "tsunneko-purple-diwali.goalClosed.dropped-clean", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A cleaned-out corner. Fresh start."},
+      {"id": "tsunneko-purple-diwali.goalClosed.dropped-edit", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go. Wise. More light for the rest."}
+    ],
+    "goalCheckedIn": [
+      {"id": "tsunneko-purple-diwali.goalCheckedIn.ontrack-flame", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” burns steady and bright. I came with notes. I’m using them as a fan."},
+      {"id": "tsunneko-purple-diwali.goalCheckedIn.ontrack-notes", "mood": "smug", "when": ["onTrack"], "text": "On track, “{goal}”. Not even a flicker in the draught. Remarkable."},
+      {"id": "tsunneko-purple-diwali.goalCheckedIn.slow-flicker", "mood": "worried", "when": ["slow"], "text": "“{goal}” is under-lit, and I notice lighting. Add one small lamp of work to its corner this week."},
+      {"id": "tsunneko-purple-diwali.goalCheckedIn.slow-trim", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is burning low. Top up the oil: one task small enough for tonight."},
+      {"id": "tsunneko-purple-diwali.goalCheckedIn.stuck-dark", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is in the dark. What’s the one thing blocking the light?"},
+      {"id": "tsunneko-purple-diwali.goalCheckedIn.stuck-ask", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” has stalled. Between the visits and the sweets, ask one wise relative what they’d try."}
+    ],
+    "inboxCleared": [
+      {"id": "tsunneko-purple-diwali.inboxCleared.swept", "mood": "proud", "text": "Inbox swept clean after {count}. Every corner lit. Bravo."},
+      {"id": "tsunneko-purple-diwali.inboxCleared.tray", "mood": "proud", "text": "{count} items decided. Empty tray. Lovely."}
+    ],
+    "projectSwapped": [
+      {"id": "tsunneko-purple-diwali.projectSwapped.lead", "mood": "pleased", "text": "“{project}” steps into the light. A lovely choice."},
+      {"id": "tsunneko-purple-diwali.projectSwapped.centre", "mood": "smug", "text": "“{project}” at the centre of the rangoli. Let’s see it shine."}
+    ],
+    "taskDropped": [
+      {"id": "tsunneko-purple-diwali.taskDropped.cleaned", "mood": "pleased", "text": "“{task}” cleared out after {days} days. Fresh start."},
+      {"id": "tsunneko-purple-diwali.taskDropped.cut", "mood": "smug", "text": "You cleared “{task}” out with the old clutter after {days} days. The room already looks bigger."}
+    ],
+    "welcomeBack": [
+      {"id": "tsunneko-purple-diwali.welcomeBack.returning", "mood": "pleased", "text": "Welcome home after {days} days. I kept a diya burning in the window. Now is lit and ready."},
+      {"id": "tsunneko-purple-diwali.welcomeBack.doorway", "mood": "pleased", "text": "Rangoli at the door, {days} days without you stepping on it. Come in. Small step first."},
+      {"id": "tsunneko-purple-diwali.welcomeBack.long-away", "mood": "worried", "when": ["long"], "text": "A long time away. I kept the lamp burning. Don’t ask. One small task first."},
+      {"id": "tsunneko-purple-diwali.welcomeBack.backlog", "mood": "worried", "when": ["backlog"], "text": "While you were gone, overdue things gathered in the dark corners. Carry one lamp to each, in turn."}
+    ],
+    "weekRecap": [
+      {"id": "tsunneko-purple-diwali.weekRecap.recap-glow", "mood": "smug", "text": "Last week shone {done} times. My lighting notes say: brilliant, sometimes dazzling."},
+      {"id": "tsunneko-purple-diwali.weekRecap.recap-lamps", "mood": "pleased", "text": "Last week: {done} lamps lit. Nicely."},
+      {"id": "tsunneko-purple-diwali.weekRecap.quiet-rest", "mood": "worried", "when": ["quiet"], "text": "Last week belonged to sweets, guests and lamps. No apology needed. One small task today."},
+      {"id": "tsunneko-purple-diwali.weekRecap.quiet-fresh", "mood": "pleased", "when": ["quiet"], "text": "No ticks last week. A fresh start is the whole point of the season. Light the first one today."},
+      {"id": "tsunneko-purple-diwali.weekRecap.better-up", "mood": "pleased", "when": ["better"], "text": "{done} last week, up from {before}. Brighter and brighter."},
+      {"id": "tsunneko-purple-diwali.weekRecap.record-fireworks", "mood": "proud", "when": ["record"], "text": "{done}, your best week ever. The sky’s full of fireworks and half of them are for you."}
+    ],
+    "streaksSafe": [
+      {"id": "tsunneko-purple-diwali.streaksSafe.flame", "mood": "pleased", "text": "Today still counts, so light its last diya. Your days off merely pause the daily streaks; the wick stays trimmed for your return."},
+      {"id": "tsunneko-purple-diwali.streaksSafe.glow", "mood": "smug", "text": "Finish today first. Your daily streaks sit in the rangoli at the door through your time off, every coloured grain exactly where it was."}
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-diwali",
+  "name": "Pico · Diwali",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a marigold headband with a gold diya charm who teases your timing as the lamps go up, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-diwali.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Every lamp on the street is lit except “{task}”. It was due {when}. Light the first wick." },
+      { "id": "cockatiel-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped by at {when}. No fuss. Start with one small, easy piece." },
+      { "id": "cockatiel-diwali.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Tidying the house for the festival? Missed still has “{appointment}” from {day}. Done or Drop." },
+      { "id": "cockatiel-diwali.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day}: did you go? One tap in Missed clears it." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Finish the rangoli corner you’re on and get ready." },
+      { "id": "cockatiel-diwali.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” starts in {minutes} min. Yes, you look lovely. Now leave." },
+      { "id": "cockatiel-diwali.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "Roads are busy tonight: {travel} min of travel, “{event}” in {minutes}. Go now." },
+      { "id": "cockatiel-diwali.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "The diya flickers. That’s your cue for “{task}”. Shine." },
+      { "id": "cockatiel-diwali.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”, right on the beat. I fluffed my marigolds for this." },
+      { "id": "cockatiel-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Who’s holding “{waiting}”? Probably busy with relatives and sweets. Ask once, warmly." },
+      { "id": "cockatiel-diwali.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nothing back on “{waiting}”? Send festive wishes and slip the question in." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-diwali.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Light one lamp at a time. Which task goes first?" },
+      { "id": "cockatiel-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write tomorrow’s opener on a scrap, then go watch the diyas with everyone." },
+      { "id": "cockatiel-diwali.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Sweep every corner, the way you would before Diwali. What stays?" },
+      { "id": "cockatiel-diwali.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Hold the year up to the lamp. I want to hear about the bright patches." },
+      { "id": "cockatiel-diwali.ritualDue.any", "mood": "smug", "text": "Darling, the ritual has been sitting by the door since the lamps went up. Come in." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "Your {kind} ledge holds {limit} lamps. You’ve squeezed {projects} on. One will tip. Move it." },
+      { "id": "cockatiel-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. A rangoli this crowded loses its pattern. Choose." },
+      { "id": "cockatiel-diwali.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned, {limit} fit. You can’t eat every sweet on the tray at once." },
+      { "id": "cockatiel-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Guests, cooking, cleaning, meetings? Something gives this week. Choose it yourself: move one." },
+      { "id": "cockatiel-diwali.overLimit.any", "mood": "annoyed", "text": "Too much on the tray, darling. Set one thing aside for later." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-diwali.inboxGrowing.any", "mood": "annoyed", "text": "Guests at the door and {count} loose items in the Inbox. Tidy three before you answer." },
+      { "id": "cockatiel-diwali.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is as busy as the sweet shop today. Clarify the top one." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-diwali.projectStarving.any", "mood": "worried", "text": "“{project}” has been sitting in the dark wings while you sing. Give it one small cue." },
+      { "id": "cockatiel-diwali.projectStarving.any-second", "mood": "annoyed", "text": "Every room is bright except “{project}”. Give it some attention today." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-diwali.taskCompleted.any", "mood": "pleased", "text": "Done, and right on the beat! I whistled a little festival trill for you." },
+      { "id": "cockatiel-diwali.taskCompleted.any-second", "mood": "smug", "text": "Ooh, finished! Save me a corner of laddoo. I sang for it." },
+      { "id": "cockatiel-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! A whole row of diyas, glowing. I’m beaming." },
+      { "id": "cockatiel-diwali.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now’s empty. Curtain down, darling. Go watch the lamps. My whistle is the soundtrack." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-diwali.freeGap.any", "mood": "smug", "text": "{minutes} minutes between visits. Perfect for “{task}”. Quick." },
+      { "id": "cockatiel-diwali.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute pause. Fit “{task}” in, then back to the sweets." }
+    ],
+    "idle": [
+      { "id": "cockatiel-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Full of sweets? Start with something gentle." },
+      { "id": "cockatiel-diwali.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No movement for {hours} hours. Want back in? Pick the easiest task." },
+      { "id": "cockatiel-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, Snoozed three times. Clear it like you clear the house: start, or Drop." },
+      { "id": "cockatiel-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps hiding behind the curtains. Pull it out: one small step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-diwali.endOfDay.any", "mood": "sleepy", "text": "{time}. The lamps can keep the evening. Close the laptop." },
+      { "id": "cockatiel-diwali.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. Fireworks outside. Your work can wait till tomorrow." },
+      { "id": "cockatiel-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Today ended without a Done. Festival days have their own music. Pencil in tomorrow’s first cue." },
+      { "id": "cockatiel-diwali.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! What a bright day. Go join the celebrations." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done, all time! I’d need a thousand diyas to mark each one." },
+      { "id": "cockatiel-diwali.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} finished overall. I strung a marigold for every one. My garland is enormous." },
+      { "id": "cockatiel-diwali.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays on the beat. Steady as a well-trimmed wick." },
+      { "id": "cockatiel-diwali.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. You’re glowing. Don’t let it go out." },
+      { "id": "cockatiel-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Your best week: {count}! Sparklers for everyone. Well, for you." },
+      { "id": "cockatiel-diwali.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in one week, a record. I may sing about it all evening." },
+      { "id": "cockatiel-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Record! My diya charm is spinning." },
+      { "id": "cockatiel-diwali.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "New best day: {count}. Now go share the sweets." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-diwali.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Brighter than every lamp on the street." },
+      { "id": "cockatiel-diwali.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. Very festive of you. I approve." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat as fresh rangoli on a clean doorstep." },
+      { "id": "cockatiel-diwali.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! Every lamp in its place. I’m almost moved." },
+      { "id": "cockatiel-diwali.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Off to the sweet shop, I bet. Leave one note for tomorrow." },
+      { "id": "cockatiel-diwali.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "The ritual waited and you were elsewhere. Forgiven, it’s Diwali. Tomorrow, one task before the sweets." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Light every lamp. I’m whistling my brightest song." },
+      { "id": "cockatiel-diwali.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Have the best sweet on the plate. I insist." },
+      { "id": "cockatiel-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A cleared corner makes room for new light. Wise." },
+      { "id": "cockatiel-diwali.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Swept out before the festival. Very tidy." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is glowing steadily. Keep the flame fed." },
+      { "id": "cockatiel-diwali.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "Steady little flame on “{goal}”. Leave it alone and keep showing up." },
+      { "id": "cockatiel-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Barely a flicker from “{goal}”. Shield it with your hands: twenty focused minutes this week." },
+      { "id": "cockatiel-diwali.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” keeps missing its cue. Shrink the next step until I could whistle it in one breath." },
+      { "id": "cockatiel-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Where did the spark go on “{goal}”? Find the wick. Write down one doable action." },
+      { "id": "cockatiel-diwali.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Sweep away one obstacle. Start there." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-diwali.inboxCleared.any", "mood": "proud", "text": "All {count} sorted. The Inbox is swept like a doorstep before rangoli. Gorgeous." },
+      { "id": "cockatiel-diwali.inboxCleared.any-second", "mood": "pleased", "text": "Not a speck left in the Inbox. Everything sparkles. My solo, then." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-diwali.projectSwapped.any", "mood": "pleased", "text": "I’ve hung a fresh string of lights over “{project}”. Now show me the opening move." },
+      { "id": "cockatiel-diwali.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the brightest lamp now. Give it a first step today." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-diwali.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less thing on the shelf. Lovely and clear." },
+      { "id": "cockatiel-diwali.taskDropped.any-second", "mood": "smug", "text": "You dusted around “{task}” for {days} days. Now it’s out of the house. Bravo." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-diwali.welcomeBack.any", "mood": "pleased", "text": "{days} days of visiting? Welcome back. Open Now and pick one." },
+      { "id": "cockatiel-diwali.welcomeBack.any-second", "mood": "worried", "text": "The festival kept you {days} days. Fair. Let Today pick something easy to restart with." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-diwali.weekRecap.any", "mood": "smug", "text": "Last week’s lamps are out. Which one would you light again?" },
+      { "id": "cockatiel-diwali.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A string of lights. Which one shone brightest?" },
+      { "id": "cockatiel-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week, nothing done. Light one small lamp to start this one." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-diwali.streaksSafe.any", "mood": "pleased", "text": "Light today’s last lamp before you go. Your daily streaks keep glowing, untouched, all through your days off." },
+      { "id": "cockatiel-diwali.streaksSafe.any-second", "mood": "sleepy", "text": "Your daily streaks sit quietly, like lamps on a sill, while you take your days off. Wrap up today before you go." }
+    ]
+  }
+}

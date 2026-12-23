@@ -1,0 +1,128 @@
+{
+  "id": "octopus-hanukkah",
+  "name": "Tako · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus with a blue and silver dreidel clip who spins eight dreidels at once, one per arm, and begs you to spin only one task.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-hanukkah.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Eight dreidels spinning and one falling over: “{task}”, due {when}. Catch it. First step." },
+      { "id": "octopus-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Oh dear. {when} came and “{task}” is still waiting. Light one candle on it now." },
+      { "id": "octopus-hanukkah.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Did “{appointment}” happen on {day}? Missed is asking. Done if yes, Drop if no." },
+      { "id": "octopus-hanukkah.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Count the nights all you like. “{appointment}” on {day} still needs an answer in Missed." }
+    ],
+    "headsUp": [
+      { "id": "octopus-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} begins in {minutes} min. Latkes off the stove. Off you go." },
+      { "id": "octopus-hanukkah.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Only {minutes} min to “{event}”, with {travel} min to travel. Coat. Door. Now." },
+      { "id": "octopus-hanukkah.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "You have {minutes} minutes before “{event}”. I’d spin a dreidel or two. You leave." },
+      { "id": "octopus-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "My dreidel landed on “{task}”. Not a letter, I know. Still. Go." },
+      { "id": "octopus-hanukkah.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "A quiet glow, a good moment. “{task}” is up." },
+      { "id": "octopus-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is spinning nowhere. Send one message and stop it wobbling." },
+      { "id": "octopus-hanukkah.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No news about “{waiting}”. A short, friendly check-in. Tonight’s fine." },
+      { "id": "octopus-hanukkah.headsUp.followup-third", "mood": "pleased", "when": ["followUp"], "text": "Wish {person} a happy Hanukkah, and ask about “{waiting}”. Both in one message." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Eight candles eventually, one task right now. Which?" },
+      { "id": "octopus-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The menorah keeps the window. You keep the sofa." },
+      { "id": "octopus-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Spin through every project. Stop on the wobbly ones." },
+      { "id": "octopus-hanukkah.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Look back with the candles lit. It’s a warm year." },
+      { "id": "octopus-hanukkah.ritualDue.any", "mood": "smug", "text": "Ritual’s ready. One spin, round we go, done." }
+    ],
+    "overLimit": [
+      { "id": "octopus-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "Eight dreidels are my problem. {projects} {kind} projects with a limit of {limit} is yours. Park one." },
+      { "id": "octopus-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals all spinning. Only {limit} stay upright. Let one settle." },
+      { "id": "octopus-hanukkah.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? One candle a night, remember. Keep {limit}." },
+      { "id": "octopus-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week can’t hold every gathering and meeting. Move one booking." },
+      { "id": "octopus-hanukkah.overLimit.any", "mood": "annoyed", "text": "Too many things spinning. Watch them fall. Or stop one now." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "Inbox: {count} things, spun and scattered. Pick up one." },
+      { "id": "octopus-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "{count} in Inbox. Gelt everywhere. Gather one coin at a time." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-hanukkah.projectStarving.any", "mood": "worried", "text": "“{project}” sits unlit. I’m holding seven candles already. Light one small task for it." },
+      { "id": "octopus-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "You’ve left “{project}” spinning on the edge. Steady it, or let it fall." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-hanukkah.taskCompleted.any", "mood": "pleased", "text": "Done! Mazel tov. I’m spinning in place. All of me." },
+      { "id": "octopus-hanukkah.taskCompleted.any-second", "mood": "smug", "text": "Another one. You’re steadier than my dreidels." },
+      { "id": "octopus-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s practically a full menorah." },
+      { "id": "octopus-hanukkah.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go have a latke. Or three." }
+    ],
+    "freeGap": [
+      { "id": "octopus-hanukkah.freeGap.any", "mood": "smug", "text": "{minutes} minutes. Exactly one spin. Spend it on “{task}”." },
+      { "id": "octopus-hanukkah.freeGap.any-second", "mood": "pleased", "text": "A gap. Like the space between candles. Fill it with “{task}”." }
+    ],
+    "idle": [
+      { "id": "octopus-hanukkah.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of stillness. Hands full of latkes? Wipe one off. Pick a task." },
+      { "id": "octopus-hanukkah.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours, nothing spinning. Is the next step too big? Make it tiny." },
+      { "id": "octopus-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Third snooze on “{task}”. It’s wobbling. Spin it or set it down." },
+      { "id": "octopus-hanukkah.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps rolling back under the table. Lift one corner of it." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}. The candles glow on their own. I’m letting go of all eight dreidels. You let go too." },
+      { "id": "octopus-hanukkah.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Lists away. Family, food, a game of dreidel." },
+      { "id": "octopus-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Done today. There’s another candle tomorrow. Name one task for it." },
+      { "id": "octopus-hanukkah.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Worth a whole plate of sufganiyot. Eat one, at least." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Done since the beginning. Brighter than the whole menorah." },
+      { "id": "octopus-hanukkah.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time: {count}. My dreidels stopped spinning to listen." },
+      { "id": "octopus-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays and still burning. Like the oil, it keeps going." },
+      { "id": "octopus-hanukkah.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. Steady glow. I’m glowing a little too." },
+      { "id": "octopus-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A best week: {count}! Silver and blue confetti. Small amount." },
+      { "id": "octopus-hanukkah.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week. Gimel, you win it all. Fine, I’ll admit it." },
+      { "id": "octopus-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Your best day, {count}! Sit, eat, rest. In that order." },
+      { "id": "octopus-hanukkah.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} in a single day. I tried to keep up. My dreidels toppled." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’d give you gelt, but you’ve earned the real thing." },
+      { "id": "octopus-hanukkah.achievementUnlocked.any-second", "mood": "pleased", "text": "A new light: “{achievement}”. Look at it shine." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All done. The lists are calm, the candles are lit. Rest." },
+      { "id": "octopus-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "That’s done, steady as a candle. I’m proud. Shh." },
+      { "id": "octopus-hanukkah.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Holidays are full. Note one thing so nothing gets lost." },
+      { "id": "octopus-hanukkah.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "You skipped. Fine. There’s always another night. Pick one." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached! A miracle? No. Effort. Hug anyway." },
+      { "id": "octopus-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. That’s a light worth keeping." },
+      { "id": "octopus-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Letting “{goal}” go was brave. More room for what matters." },
+      { "id": "octopus-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Put “{goal}” down? Smart. I’m still spinning seven." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-hanukkah.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Glowing steadily: “{goal}”. Keep it going." },
+      { "id": "octopus-hanukkah.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” spins on nicely. I’ll only peek once." },
+      { "id": "octopus-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow, a candle burning low. Add one session this week." },
+      { "id": "octopus-hanukkah.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "Barely a wobble on “{goal}”. Choose one step and set a time." },
+      { "id": "octopus-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has stopped spinning. Who at the gathering could help? Ask." },
+      { "id": "octopus-hanukkah.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. What’s the very next action? Write it down." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-hanukkah.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} things handled. That’s a lot of gelt collected." },
+      { "id": "octopus-hanukkah.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Quiet like a lit window. Lovely." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-hanukkah.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the shamash spot now. It lights the way. Stay with it." },
+      { "id": "octopus-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "So the dreidel landed on “{project}”. Good. Don’t spin again." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-hanukkah.taskDropped.any", "mood": "pleased", "text": "Dropped “{task}” after {days} days. Clear table, more room for latkes." },
+      { "id": "octopus-hanukkah.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. Graceful. I’m still holding mine." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-hanukkah.welcomeBack.any", "mood": "pleased", "text": "Look who’s here after {days} days! The candles kept your seat warm. Now has one task picked." },
+      { "id": "octopus-hanukkah.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Light one candle first. One task. Then see." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-hanukkah.weekRecap.any", "mood": "smug", "text": "Another week starts. Spin once. What lands first?" },
+      { "id": "octopus-hanukkah.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. Bright as the eighth night. Annoyingly good." },
+      { "id": "octopus-hanukkah.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week had no Done. That’s fine. Light one tiny thing today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks stay lit through your days off. No need to tend them. Today’s task, though, you finish." },
+      { "id": "octopus-hanukkah.streaksSafe.any-second", "mood": "smug", "text": "On the windowsill next to the menorah: your daily streaks, paused for the time off. Today’s task gets finished first." }
+    ]
+  }
+}

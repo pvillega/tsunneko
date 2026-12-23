@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-christmas",
+  "name": "Fugu · Christmas",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish in a Santa hat who bristles at every extra errand squeezed into December, then wraps up some quiet time as your present.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Not on the nice list. Do one small bit to get it back." },
+      { "id": "pufferfish-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” missed {when}. I’m swelling like a bauble. Start with five minutes." },
+      { "id": "pufferfish-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed. Done or Drop. No coal involved." },
+      { "id": "pufferfish-christmas.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "My Santa hat found “{appointment}” from {day} in Missed. Done or Drop, and I’ll stop bristling." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Coat and scarf. Leave before the rush." },
+      { "id": "pufferfish-christmas.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Stop wrapping. Start walking." },
+      { "id": "pufferfish-christmas.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Getting to “{event}” takes {travel} min, and it’s in {minutes}. December roads. Go now." },
+      { "id": "pufferfish-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue. Even elves stick to the schedule." },
+      { "id": "pufferfish-christmas.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Jingle. That’s “{task}”. Off you go." },
+      { "id": "pufferfish-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived. Like a late parcel. Send a polite nudge." },
+      { "id": "pufferfish-christmas.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”. Add a quick ask to your seasonal greeting." },
+      { "id": "pufferfish-christmas.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "No “{waiting}” yet. One friendly note. Then stop checking the door." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Make a list, check it twice, then cut it in half." },
+      { "id": "pufferfish-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Let the air out of December’s longest list. Fairy lights can keep watch." },
+      { "id": "pufferfish-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. December’s sneaky. Which errands crept in?" },
+      { "id": "pufferfish-christmas.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. What gift did this year give you? Keep it." },
+      { "id": "pufferfish-christmas.ritualDue.any", "mood": "smug", "text": "There’s a ritual for you under the tree. Small one. Open it." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in December? Limit’s {limit}. Wrap one for January." },
+      { "id": "pufferfish-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for room of {limit}. The sleigh’s overloaded. Leave one behind." },
+      { "id": "pufferfish-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks? It’s Christmas. {limit} is generous. Trim the list." },
+      { "id": "pufferfish-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week’s stuffed like a stocking. Give one appointment back." },
+      { "id": "pufferfish-christmas.overLimit.any", "mood": "worried", "text": "That’s more than fits under the tree. I’m puffing. Return one thing." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox, piling up like wrapping paper. Clear one." },
+      { "id": "pufferfish-christmas.inboxGrowing.any-second", "mood": "smug", "text": "{count} parcels in the Inbox and I’m puffing at each one. Open the top. Just the top." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-christmas.projectStarving.any", "mood": "worried", "text": "“{project}” is the fish nobody sent a card. Swim over with one small task." },
+      { "id": "pufferfish-christmas.projectStarving.any-second", "mood": "annoyed", "text": "Everyone’s festive except “{project}”, sulking in cold water. One warm little step for it." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-christmas.taskCompleted.any", "mood": "smug", "text": "Done. Nice list. For now. Don’t push your luck." },
+      { "id": "pufferfish-christmas.taskCompleted.any-second", "mood": "pleased", "text": "That’s one off. My Santa hat’s bobbing. Ignore it." },
+      { "id": "pufferfish-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! I’m round as a Christmas pudding." },
+      { "id": "pufferfish-christmas.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go sit by the tree. Doctor Fugu’s orders." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-christmas.freeGap.any", "mood": "smug", "text": "{minutes} min free. “{task}” fits. No last-minute shopping in there." },
+      { "id": "pufferfish-christmas.freeGap.any-second", "mood": "pleased", "text": "You’ve got room for “{task}”. Then mince pie." },
+      { "id": "pufferfish-christmas.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long gap. Start “{task}”, then keep the rest for carols or a nap." },
+      { "id": "pufferfish-christmas.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short slot. “{task}” only. No extra wrapping." }
+    ],
+    "idle": [
+      { "id": "pufferfish-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Food coma? Fair. A tiny task when you’re ready." },
+      { "id": "pufferfish-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a move. Busy season? Pick something easy." },
+      { "id": "pufferfish-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes. “{task}” is starting to look like a gift nobody opens. Peel back one corner." },
+      { "id": "pufferfish-christmas.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep pushing “{task}” to later. What’s the first bit? Just that." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Fairy lights on, laptop off. Go." },
+      { "id": "pufferfish-christmas.endOfDay.any-second", "mood": "annoyed", "text": "It’s {time}. Santa doesn’t do overtime, and neither do you." },
+      { "id": "pufferfish-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. December is a lot. Rest, and one small task tomorrow." },
+      { "id": "pufferfish-christmas.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Santa would hire you. I’d send you home. Go." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done, all time. More than the elves, probably. I’m swelling." },
+      { "id": "pufferfish-christmas.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} total Dones. That’s a long list. All of it checked." },
+      { "id": "pufferfish-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "Your streak reached {days} workdays. Like the advent calendar, one door a day. Gently." },
+      { "id": "pufferfish-christmas.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-workday streak. I’m pleased. Not “festive cheer” pleased. Just pleased." },
+      { "id": "pufferfish-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week! A record. My hat’s pom-pom just shot off." },
+      { "id": "pufferfish-christmas.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week yet: {count}. Your present to yourself? A slow weekend." },
+      { "id": "pufferfish-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done today! Your best. Now stop. Cocoa." },
+      { "id": "pufferfish-christmas.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in a day. Record. I’ll wrap that up and put a bow on it." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Better than anything in a stocking." },
+      { "id": "pufferfish-christmas.achievementUnlocked.any-second", "mood": "pleased", "text": "Look, “{achievement}”. A gift. Don’t thank me. Thank you." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. All wrapped up neatly. I’m back to small." },
+      { "id": "pufferfish-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You finished the ritual. A gift to tomorrow’s you." },
+      { "id": "pufferfish-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it. Fine. Write one reminder before the festivities." },
+      { "id": "pufferfish-christmas.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "It got skipped among the wrapping paper. That’s fine. Glance at tomorrow’s first task." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Christmas came early. I’m very round." },
+      { "id": "pufferfish-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. I’d hug you, but spines." },
+      { "id": "pufferfish-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One less parcel to carry. Good." },
+      { "id": "pufferfish-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go before the new year. Smart. Lighter sleigh." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-christmas.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Steady as a sleigh. Don’t speed up." },
+      { "id": "pufferfish-christmas.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. I’m relaxed. As relaxed as I get in December." },
+      { "id": "pufferfish-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. December’s full. Pick one small step." },
+      { "id": "pufferfish-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is behind. One tiny step before the holidays take over." },
+      { "id": "pufferfish-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What’s blocking it? Clear that, not more." },
+      { "id": "pufferfish-christmas.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” hasn’t budged. A new plan. Wishing on a star won’t do it." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-christmas.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} things unwrapped and sorted. Lovely." },
+      { "id": "pufferfish-christmas.inboxCleared.any-second", "mood": "pleased", "text": "An empty Inbox. The best present this year. Don’t fill it." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-christmas.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active now. Wrap up one small step today." },
+      { "id": "pufferfish-christmas.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. Good. Open it like a present. One corner." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-christmas.taskDropped.any", "mood": "pleased", "text": "Dropped “{task}” after {days} days. Some things don’t need re-gifting." },
+      { "id": "pufferfish-christmas.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. That’s one less thing on the list. Watch me deflate." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-christmas.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Merry Christmas. Now has a gentle start." },
+      { "id": "pufferfish-christmas.welcomeBack.any-second", "mood": "worried", "text": "{days} days off the map. No need to dig through everything. Now has one sensible pick." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-christmas.weekRecap.any", "mood": "smug", "text": "Last week. Where did December sneak in extra work? Keep it out this week." },
+      { "id": "pufferfish-christmas.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Good. This week, leave room for festivities." },
+      { "id": "pufferfish-christmas.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "No Dones last week. Holiday season. Start with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-christmas.streaksSafe.any", "mood": "pleased", "text": "Finish today’s tasks, then the stockings are yours. Days off put every daily streak on hold." },
+      { "id": "pufferfish-christmas.streaksSafe.any-second", "mood": "smug", "text": "I wrapped your daily streaks for safekeeping. They pause for your time off. Today first." }
+    ]
+  }
+}

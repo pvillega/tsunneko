@@ -1,0 +1,130 @@
+{
+  "id": "bee-easter",
+  "name": "Mitsu · Easter",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee with a painted egg clip who organises the egg hunt with a strict route map, refuses double-backs, and hides the best honey in your basket for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "I found “{task}” hidden behind the shed. Due {when}. Unhide it and finish it." },
+      { "id": "bee-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been lying in the grass since {when}. Pick it up gently. One piece." },
+      { "id": "bee-easter.overdue.missed", "mood": "smug", "when": ["missed"], "text": "An unclaimed egg: “{appointment}”, {day}. Missed wants to know. Done or Drop?" },
+      { "id": "bee-easter.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day}. Nobody marked it. Go to Missed and say how it went." }
+    ],
+    "headsUp": [
+      { "id": "bee-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Basket down. {event} begins in {minutes} min." },
+      { "id": "bee-easter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "The eggs can stay hidden. “{event}” is in {minutes} minutes." },
+      { "id": "bee-easter.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Hop to it: “{event}” in {minutes} min and {travel} min away." },
+      { "id": "bee-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Found one! “{task}”, right on schedule. My map never fails." },
+      { "id": "bee-easter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Your next egg is “{task}”. It’s not even hidden. Go." },
+      { "id": "bee-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Nothing back on “{waiting}”. One short buzz at their door, then off to the next flower." },
+      { "id": "bee-easter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Ask {person} where “{waiting}” got to. They hid it, they can find it." },
+      { "id": "bee-easter.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Is “{waiting}” lost in the garden? A short message will turn it up." }
+    ],
+    "ritualDue": [
+      { "id": "bee-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Draw the hunt route. No zigzags this time." },
+      { "id": "bee-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Empty the basket, close the gate, and rest." },
+      { "id": "bee-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Count the eggs you found. Also the ones you stepped on." },
+      { "id": "bee-easter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Every basket of the year, lined up. Let’s see." },
+      { "id": "bee-easter.ritualDue.any", "mood": "smug", "text": "Ritual first. Chocolate after. That’s the order." }
+    ],
+    "overLimit": [
+      { "id": "bee-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. Too many eggs in too many baskets. Keep {limit}." },
+      { "id": "bee-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "Juggling {goals} goals. Eggs break when you juggle. Keep {limit}." },
+      { "id": "bee-easter.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "A hunt with {tasks} eggs in one day? Hide some for tomorrow. {limit} max." },
+      { "id": "bee-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week’s basket is overflowing. Take something out before it tips." },
+      { "id": "bee-easter.overLimit.any", "mood": "worried", "text": "Your basket’s too heavy for one pair of wings. Set one thing down." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} eggs rolling around the Inbox. Put one somewhere sensible." },
+      { "id": "bee-easter.inboxGrowing.any-second", "mood": "smug", "text": "Someone keeps hiding things in your Inbox. {count} so far. Sort the first." }
+    ],
+    "projectStarving": [
+      { "id": "bee-easter.projectStarving.any", "mood": "worried", "text": "“{project}” is the egg nobody found. Go look. One task." },
+      { "id": "bee-easter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has been sitting under a bush for ages. Ten minutes for it." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-easter.taskCompleted.any", "mood": "pleased", "text": "Into the basket. Careful with it. Good." },
+      { "id": "bee-easter.taskCompleted.any-second", "mood": "smug", "text": "Got it. I spotted it first, but you can have the credit." },
+      { "id": "bee-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} eggs in the basket today. There’s a golden one of honey for you." },
+      { "id": "bee-easter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Hunt over. Your treat is in the basket." }
+    ],
+    "freeGap": [
+      { "id": "bee-easter.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes and “{task}” is in plain sight. Pick it up." },
+      { "id": "bee-easter.freeGap.any-second", "mood": "pleased", "text": "“{task}” fits in {minutes} min. One quick hop." },
+      { "id": "bee-easter.freeGap.short", "mood": "smug", "when": ["short"], "text": "Tiny gap. Grab “{task}” and hop straight back." }
+    ],
+    "idle": [
+      { "id": "bee-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of silence. Chocolate nap? One small egg, then sleep." },
+      { "id": "bee-easter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Long pause. Still searching? Pick the closest task and start there." },
+      { "id": "bee-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve re-hidden “{task}” three times now. Plan it properly, or Drop it." },
+      { "id": "bee-easter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozing “{task}” again is not a hunt. It’s hide and seek with yourself." }
+    ],
+    "endOfDay": [
+      { "id": "bee-easter.endOfDay.any", "mood": "sleepy", "text": "{time}. Bunny ears off. Work’s done for the day." },
+      { "id": "bee-easter.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. The hunt is closed for today. Leave the last eggs in the grass. I’ll guard them." },
+      { "id": "bee-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Empty basket today. Some hunts are like that. Rest up." },
+      { "id": "bee-easter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. A full basket. The chocolate’s on me. Well. The honey." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks found and finished. Best egg hunter in the garden." },
+      { "id": "bee-easter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time total: {count}. That’s a lot of baskets." },
+      { "id": "bee-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "A streak of {days} workdays. You come out every morning like spring." },
+      { "id": "bee-easter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days, no gaps. I’m painting an egg for that." },
+      { "id": "bee-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week! {count} found. I’m hiding a prize for you." },
+      { "id": "bee-easter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week. Best ever. My route map, your legs." },
+      { "id": "bee-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Best day so far: {count}. Put the basket down. Rest." },
+      { "id": "bee-easter.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in a day? A record. Save some eggs for the other kids." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A golden egg with my wax seal on it. Do not eat it." },
+      { "id": "bee-easter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’ll paint it on the next egg. Small." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. A tidy basket. Lovely." },
+      { "id": "bee-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished without dropping a single egg. Impressive." },
+      { "id": "bee-easter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Then at least decide which egg you’re picking up next." },
+      { "id": "bee-easter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Peek in Today so nothing’s left in the grass." }
+    ],
+    "goalClosed": [
+      { "id": "bee-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! It hatched! I’m absolutely not emotional." },
+      { "id": "bee-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. The prize egg is yours. Inside: honey." },
+      { "id": "bee-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Why fly round the whole garden for one egg? Smart bee." },
+      { "id": "bee-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You left “{goal}” in the grass on purpose. Wise. Less to carry." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along. Warm and steady. Keep it there." },
+      { "id": "bee-easter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "Nice. “{goal}” is on track. I drew a good map." },
+      { "id": "bee-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. One little trip to it each morning, basket in hand." },
+      { "id": "bee-easter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is taking its sweet time. What’s the very next step? Put it in Today." },
+      { "id": "bee-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t hatching. Could someone else take a look?" },
+      { "id": "bee-easter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck in its shell. Crack the hard part into pieces." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-easter.inboxCleared.any", "mood": "proud", "text": "Inbox empty! I flew over the whole lawn. Not one egg left behind." },
+      { "id": "bee-easter.inboxCleared.any-second", "mood": "proud", "text": "You found all {count}. I checked under every leaf." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-easter.projectSwapped.any", "mood": "pleased", "text": "Into the basket with “{project}”. Point me at its first egg." },
+      { "id": "bee-easter.projectSwapped.any-second", "mood": "smug", "text": "Fresh hunt: “{project}”. Give it one easy find today." }
+    ],
+    "taskDropped": [
+      { "id": "bee-easter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. A cracked egg. Better out of the basket." },
+      { "id": "bee-easter.taskDropped.any-second", "mood": "smug", "text": "Left “{task}” behind. Good. No double-backs on my hunt." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-easter.welcomeBack.any", "mood": "pleased", "text": "{days} days away? Your basket is still by the hive door. Open Now and pick the first egg." },
+      { "id": "bee-easter.welcomeBack.any-second", "mood": "worried", "text": "It’s been {days} days. A few eggs rolled off. Honey first, then Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-easter.weekRecap.any", "mood": "smug", "text": "Hunt’s over for last week. Which eggs were worth the search?" },
+      { "id": "bee-easter.weekRecap.any-second", "mood": "pleased", "text": "{done} found last week. Nice basket. Off you hop." },
+      { "id": "bee-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No finds last week. New hunt today. Start with the easiest egg." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-easter.streaksSafe.any", "mood": "pleased", "text": "Days off hide nothing. Your daily streaks stay put. Finish today’s hunt first." },
+      { "id": "bee-easter.streaksSafe.any-second", "mood": "smug", "text": "I’ve hidden your daily streaks somewhere safe for your time off. Today’s eggs, though, are yours to find." },
+      { "id": "bee-easter.streaksSafe.any-third", "mood": "sleepy", "text": "Last egg of today, then rest. The daily streaks pause through your days off." }
+    ]
+  }
+}

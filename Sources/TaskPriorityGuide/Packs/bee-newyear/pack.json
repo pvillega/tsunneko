@@ -1,0 +1,130 @@
+{
+  "id": "bee-newyear",
+  "name": "Mitsu · New Year",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a gold and violet striped party hat who wants the new year's route mapped before midnight and quietly saves a toast of honey for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-newyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Last year’s leftovers: “{task}”, due {when}. Not carrying it into the new calendar. Finish it." },
+      { "id": "bee-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "We passed {when} and “{task}” is still open. Fresh year, fresh start. Begin with five minutes." },
+      { "id": "bee-newyear.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Before the confetti settles: “{appointment}” on {day}. Did it happen? Missed wants a Done or a Drop." },
+      { "id": "bee-newyear.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "I refuse to start the year with “{appointment}” from {day} hanging around. Clear it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bee-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Countdown! {event} in {minutes} min. Hat straight, out the door." },
+      { "id": "bee-newyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes and then “{event}”. Stop admiring the fireworks." },
+      { "id": "bee-newyear.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes}, and you need {travel} to get there. Ten, nine, eight... go." },
+      { "id": "bee-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "First buzz of the new page: “{task}”. I set it. You do it." },
+      { "id": "bee-newyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. Good way to christen the calendar." },
+      { "id": "bee-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still pending from last year, practically. Nudge them." },
+      { "id": "bee-newyear.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "A new-year hello to {person} about “{waiting}”? Polite, short, done." },
+      { "id": "bee-newyear.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Nothing back on “{waiting}”. Ask once now so it doesn’t haunt February." }
+    ],
+    "ritualDue": [
+      { "id": "bee-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. A clean page and a fresh route. Choose your first flower." },
+      { "id": "bee-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Party hat off. The year is long, pace yourself." },
+      { "id": "bee-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Resolutions are cheap. Reviews are where the honey is." },
+      { "id": "bee-newyear.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review! My favourite night of the hive year. Let’s count the jars." },
+      { "id": "bee-newyear.ritualDue.any", "mood": "smug", "text": "Ritual first, celebrating after. Those are hive rules." }
+    ],
+    "overLimit": [
+      { "id": "bee-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? That’s a swarm, not a plan. Settle {limit} in the hive." },
+      { "id": "bee-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals already? It’s the first week. Keep {limit} and see who survives February." },
+      { "id": "bee-newyear.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} on today’s list? The year has 365 days. Use them. Keep {limit}." },
+      { "id": "bee-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You’ve booked this week like the whole year depends on it. It doesn’t. Free some time." },
+      { "id": "bee-newyear.overLimit.any", "mood": "worried", "text": "New year, same bee, same wings. Fewer stops. Take one off." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-newyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} new-year ideas in the Inbox. Sort one before they multiply." },
+      { "id": "bee-newyear.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is partying with {count} guests. Show the oldest one out." }
+    ],
+    "projectStarving": [
+      { "id": "bee-newyear.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t get a single visit at the turn of the year. Start it off right. One task." },
+      { "id": "bee-newyear.projectStarving.any-second", "mood": "annoyed", "text": "Resolution: stop ignoring “{project}”. Ten minutes today." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-newyear.taskCompleted.any", "mood": "pleased", "text": "One down. A respectable start. Keep the hat on." },
+      { "id": "bee-newyear.taskCompleted.any-second", "mood": "smug", "text": "Finished. Confetti sticks to wings, so you get a spoon of honey instead." },
+      { "id": "bee-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. If this is the new you, I approve. Honey toast at the break." },
+      { "id": "bee-newyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Sit down, have a spoon of honey. Cheers." }
+    ],
+    "freeGap": [
+      { "id": "bee-newyear.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. Start the year efficiently: “{task}”." },
+      { "id": "bee-newyear.freeGap.any-second", "mood": "pleased", "text": "There’s a {minutes} minute window. “{task}” will fit, no rushing." },
+      { "id": "bee-newyear.freeGap.short", "mood": "smug", "when": ["short"], "text": "Short slot. “{task}” in and out before the next bell." }
+    ],
+    "idle": [
+      { "id": "bee-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours and not a buzz. Late night? Have some water and try one small task." },
+      { "id": "bee-newyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Very quiet. Too much countdown last night? Sip some water, then one gentle little trip." },
+      { "id": "bee-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed into the new year. Decide: do it now, or Drop it." },
+      { "id": "bee-newyear.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Three snoozes for “{task}”. New year’s honesty: is it ever happening?" }
+    ],
+    "endOfDay": [
+      { "id": "bee-newyear.endOfDay.any", "mood": "sleepy", "text": "{time}. Even the new year needs bedtime. Off you go." },
+      { "id": "bee-newyear.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. That’s today’s page written. Close the book." },
+      { "id": "bee-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. One quiet day out of 365. Rest and start fresh." },
+      { "id": "bee-newyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done. Brilliant opening. Go raise a glass of something sweet." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. A number worth toasting." },
+      { "id": "bee-newyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Look: {count} Dones. And the year is still young." },
+      { "id": "bee-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Most resolutions fly off by now. Yours stayed in the hive." },
+      { "id": "bee-newyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. I’m adding you to the hive’s honours list." },
+      { "id": "bee-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record to open the year with!" },
+      { "id": "bee-newyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. I’d like credit for the reminders." },
+      { "id": "bee-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done in one day. A record. Stop there. Celebrate." },
+      { "id": "bee-newyear.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Daily best of {count}. Ambitious. Tomorrow, normal size, please." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-newyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. First badge of the year. Clip it to the party hat." },
+      { "id": "bee-newyear.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Fine, I’ll blow the paper horn. Once." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. That’s how sensible years begin." },
+      { "id": "bee-newyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Neat. If you keep this up all year, I’ll be speechless." },
+      { "id": "bee-newyear.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped, and the year has barely started. Name your next flower before you fly off." },
+      { "id": "bee-newyear.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Look at Now and choose one thing, so the day has a shape." }
+    ],
+    "goalClosed": [
+      { "id": "bee-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Ring the bell. Ring it again. Then have honey." },
+      { "id": "bee-newyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. A clean slate for whatever comes next. Lovely." },
+      { "id": "bee-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. The best resolution is fewer resolutions." },
+      { "id": "bee-newyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Not taking “{goal}” into the new year. Sensible. More honey for the rest." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-newyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Fresh calendar, steady pace. Keep going." },
+      { "id": "bee-newyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right where it should be. Unlike most resolutions." },
+      { "id": "bee-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is starting slow. Pick one tiny step and put it in Today." },
+      { "id": "bee-newyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling. Break the next step down until it’s embarrassing." },
+      { "id": "bee-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t budged. Who could help? Ask while everyone’s feeling generous." },
+      { "id": "bee-newyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck. Write down the one thing in its way, and tackle that first." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-newyear.inboxCleared.any", "mood": "proud", "text": "Inbox empty. A truly clean slate. Don’t spoil it." },
+      { "id": "bee-newyear.inboxCleared.any-second", "mood": "proud", "text": "{count} items to zero. That deserves a party popper." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-newyear.projectSwapped.any", "mood": "pleased", "text": "“{project}” joins the new year’s route. What’s the opening move?" },
+      { "id": "bee-newyear.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets its turn. Good choice. Plan its first trip." }
+    ],
+    "taskDropped": [
+      { "id": "bee-newyear.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Left in the old year where it belongs." },
+      { "id": "bee-newyear.taskDropped.any-second", "mood": "smug", "text": "No “{task}” in the new calendar. Clever bee." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-newyear.welcomeBack.any", "mood": "pleased", "text": "{days} days gone! Happy new year. Look at Now and pick the first trip." },
+      { "id": "bee-newyear.welcomeBack.any-second", "mood": "worried", "text": "{days} days of absence and the year still waited for you. Sit, sip, then open Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-newyear.weekRecap.any", "mood": "smug", "text": "A new week on a new calendar. Which trips from last week deserve a repeat?" },
+      { "id": "bee-newyear.weekRecap.any-second", "mood": "pleased", "text": "Last week, {done} tasks done. Solid start. Pick today’s opener." },
+      { "id": "bee-newyear.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Zero last week. That’s the holidays. Pick one task today, and we’ll get going." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-newyear.streaksSafe.any", "mood": "pleased", "text": "Finish today, then go. Your days off pause your daily streaks. They’ll be waiting, hat and all." },
+      { "id": "bee-newyear.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks don’t count down during time off. They wait. Today still counts, so finish it." },
+      { "id": "bee-newyear.streaksSafe.any-third", "mood": "sleepy", "text": "Daily streaks pause through your days off. Close today’s last task first. Then sleep in." }
+    ]
+  }
+}

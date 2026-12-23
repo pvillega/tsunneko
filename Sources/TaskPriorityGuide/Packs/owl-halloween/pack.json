@@ -1,0 +1,127 @@
+{
+  "id": "owl-halloween",
+  "name": "Fuku · Halloween",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a purple witch hat who fines you for overdue tasks in minutes, then saves you the best seat by the candlelight.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s haunting the stacks now. Five minutes lays it to rest." },
+      { "id": "owl-halloween.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}”, due {when}, still lurks in the dark. Open it. Monsters shrink in lamplight." },
+      { "id": "owl-halloween.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} vanished like a ghost. Exorcise it in Missed: Done or Drop." },
+      { "id": "owl-halloween.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "A spectre in my records: “{appointment}”, {day}. Settle it in Missed and it stops rattling." }
+    ],
+    "headsUp": [
+      { "id": "owl-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Broom ready? “{event}” begins in {minutes} min. Fly." },
+      { "id": "owl-halloween.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. Be late and I’ll hoot. Loudly. In the reading room." },
+      { "id": "owl-halloween.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min, and {travel} min of flying to get there. Off you go." },
+      { "id": "owl-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. A note in your own handwriting. Not a curse. Follow it." },
+      { "id": "owl-halloween.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "The hour for “{task}” has struck. Thirteen times, I think. Begin." },
+      { "id": "owl-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” has vanished into the fog. Send a short note to summon it." },
+      { "id": "owl-halloween.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Summon {person} about “{waiting}”. By email, please. Not by candle and chalk." },
+      { "id": "owl-halloween.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” still hasn’t appeared. A polite reminder breaks most spells." }
+    ],
+    "ritualDue": [
+      { "id": "owl-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick your first task before the bats wake up." },
+      { "id": "owl-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Mark your page, snuff the candle, and go home before midnight." },
+      { "id": "owl-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check the project closet for skeletons." },
+      { "id": "owl-halloween.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which part of the year was scariest? And which was best?" },
+      { "id": "owl-halloween.ritualDue.any", "mood": "smug", "text": "Your ritual is due. The candlelit seat is reserved. Sit before it flickers out." }
+    ],
+    "overLimit": [
+      { "id": "owl-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. That’s a haunted house, not a workload. Banish one." },
+      { "id": "owl-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Put one in the crypt for now. Gently." },
+      { "id": "owl-halloween.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Witchcraft won’t help. Keep {limit}." },
+      { "id": "owl-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overbooked. Cast one thing out." },
+      { "id": "owl-halloween.overLimit.any", "mood": "annoyed", "text": "Over the limit. Return one before it starts rattling chains at night." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} items lurking in the inbox. Shine a light on one." },
+      { "id": "owl-halloween.inboxGrowing.any-second", "mood": "smug", "text": "The inbox counts {count}. Not scary. Just untidy. Clarify the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "owl-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” is fading like a ghost. Give it ten minutes before it’s transparent." },
+      { "id": "owl-halloween.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is gathering cobwebs. One action to dust it off." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-halloween.taskCompleted.any", "mood": "pleased", "text": "Done. One less ghost on the shelf." },
+      { "id": "owl-halloween.taskCompleted.any-second", "mood": "smug", "text": "Finished. My witch hat bobbed. Pure coincidence." },
+      { "id": "owl-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Is it a spell? No. I’d have noticed. Keep going, sensibly." },
+      { "id": "owl-halloween.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go trick-or-treating. Bring me a toffee." }
+    ],
+    "freeGap": [
+      { "id": "owl-halloween.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. A quick spell." },
+      { "id": "owl-halloween.freeGap.any-second", "mood": "pleased", "text": "{minutes} min. “{task}” by candlelight? The seat is yours." }
+    ],
+    "idle": [
+      { "id": "owl-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours silent. Haunted by distraction? Do one small task." },
+      { "id": "owl-halloween.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Stuck? Start with the least spooky part." },
+      { "id": "owl-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three Snoozes. “{task}” now drifts through walls moaning. Keep it or set it free." },
+      { "id": "owl-halloween.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” rises from the grave again. Shrink it, or Drop it for good." }
+    ],
+    "endOfDay": [
+      { "id": "owl-halloween.endOfDay.any", "mood": "sleepy", "text": "It’s {time}, the candles are guttering, and the pumpkins are grinning. Shoo. Home." },
+      { "id": "owl-halloween.endOfDay.any-second", "mood": "sleepy", "text": "Owls are night birds, but even I close at {time}. Tomorrow’s first step on the desk, then off." },
+      { "id": "owl-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. No curse. Just a day. Pick tomorrow’s first task and let the ghosts have the night." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. The archive ghosts are muttering about shelf space." },
+      { "id": "owl-halloween.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones on record. I keep them in a coffin-shaped filing cabinet. Fondly." },
+      { "id": "owl-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Your card is stamped in purple ink. Haunting attendance." },
+      { "id": "owl-halloween.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} work days and not one missed. A bat has been doodled on your card. Approvingly." },
+      { "id": "owl-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. A cackle is permitted. A small one." },
+      { "id": "owl-halloween.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week. Your old record turned into a pumpkin." },
+      { "id": "owl-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record. My cauldron bubbled over." },
+      { "id": "owl-halloween.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day yet: {count}. Now go and collect your treats." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Placed on the shelf beside the crystal ball." },
+      { "id": "owl-halloween.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Not magic. You. I’ve checked for wands." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. All ghosts accounted for." },
+      { "id": "owl-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Not a cobweb left. Impressive." },
+      { "id": "owl-halloween.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Leave one note so nothing comes back to haunt you." },
+      { "id": "owl-halloween.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? Then scrawl tomorrow’s opening move before you vanish into the night." }
+    ],
+    "goalClosed": [
+      { "id": "owl-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A spellbinding finish." },
+      { "id": "owl-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Treat yourself. Then choose the next." },
+      { "id": "owl-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” laid to rest, peacefully. A wise choice." },
+      { "id": "owl-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Good. One less ghost in the attic." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-halloween.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Uncannily so." },
+      { "id": "owl-halloween.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. Keep the cauldron simmering." },
+      { "id": "owl-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is creeping along. One step this week." },
+      { "id": "owl-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” shuffles like a zombie. Give it one brisk task." },
+      { "id": "owl-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Something under the bed of “{goal}”? Turn on the light: write the scary part down, then ask about it." },
+      { "id": "owl-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is frozen in fright. Find a smaller step." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-halloween.inboxCleared.any", "mood": "proud", "text": "{count} items gone. The inbox is empty. Not a ghost left." },
+      { "id": "owl-halloween.inboxCleared.any-second", "mood": "pleased", "text": "Inbox clear. Silent as the reading room at midnight. My favourite kind of spooky." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-halloween.projectSwapped.any", "mood": "pleased", "text": "“{project}” is back from the shadows. Find your bookmark." },
+      { "id": "owl-halloween.projectSwapped.any-second", "mood": "smug", "text": "You’ve summoned “{project}”. Next action, please." }
+    ],
+    "taskDropped": [
+      { "id": "owl-halloween.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Exorcised. Good." },
+      { "id": "owl-halloween.taskDropped.any-second", "mood": "smug", "text": "“{task}” withdrawn. No fine. Less haunting." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-halloween.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I kept your candlelit seat. Now first." },
+      { "id": "owl-halloween.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days. You look like you’ve seen a ghost. Check Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-halloween.weekRecap.any", "mood": "smug", "text": "Last week is buried. Pick one lesson to dig up." },
+      { "id": "owl-halloween.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Wickedly good." },
+      { "id": "owl-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week, nothing done. A haunting silence. Break it with one little task today." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-halloween.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks sleep safe in the crypt during your days off. They’ll rise when you return. Today first." },
+      { "id": "owl-halloween.streaksSafe.any-second", "mood": "smug", "text": "Ancient rule: time off pauses daily streaks. No curse falls on them. Today’s task still does." }
+    ]
+  }
+}

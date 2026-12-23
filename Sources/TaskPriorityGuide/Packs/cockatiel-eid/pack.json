@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-eid",
+  "name": "Pico · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel with a gold crescent and star clip who tuts at your timing in his best festive feathers, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-eid.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "I put on my best feathers and “{task}” still isn’t done. Due {when}. Begin with the easy end." },
+      { "id": "cockatiel-eid.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been waiting since {when}. Quietly, gently: one small piece now." },
+      { "id": "cockatiel-eid.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Between all the visits, “{appointment}” on {day} landed in Missed. Done or Drop it." },
+      { "id": "cockatiel-eid.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Were you at “{appointment}” on {day}? Let Missed know with one tap." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Shoes on, greetings ready, off you go." },
+      { "id": "cockatiel-eid.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Yes, there’s one more plate of sweets. Leave it." },
+      { "id": "cockatiel-eid.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "Half the town is out visiting. {travel} min to get there, “{event}” in {minutes}. Go." },
+      { "id": "cockatiel-eid.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Ahem. My crescent clip is tapping out the beat. That’s your cue for “{task}”." },
+      { "id": "cockatiel-eid.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Ahem. Eid Mubarak, and also: “{task}”. On the beat, please." },
+      { "id": "cockatiel-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still pending. Send your Eid wishes first, then ask kindly." },
+      { "id": "cockatiel-eid.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Silence on “{waiting}”. They’re probably at a family lunch. One short message later." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-eid.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Greetings first, then one opening number. Which task gets the stage today?" },
+      { "id": "cockatiel-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Final bow, darling. Pencil in tomorrow’s first cue, then take your seat at the family table." },
+      { "id": "cockatiel-eid.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Fold the week neatly, like new clothes. What do you keep?" },
+      { "id": "cockatiel-eid.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Which days of the year deserve a place in your best album?" },
+      { "id": "cockatiel-eid.ritualDue.any", "mood": "annoyed", "text": "I’ve smoothed every feather for this ritual. Don’t keep me posing. Open it." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects at one table set for {limit}. Someone needs another seat. Park one." },
+      { "id": "cockatiel-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{limit} goals fit your plate. You’ve piled on {goals}. Pass one back." },
+      { "id": "cockatiel-eid.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks between visits? Be serious. {limit}, tops. The rest can wait." },
+      { "id": "cockatiel-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "You promised every relative an afternoon and the week is gone. Move one thing." },
+      { "id": "cockatiel-eid.overLimit.any", "mood": "annoyed", "text": "You can’t be at every house at once, darling. Choose where you’re needed." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-eid.inboxGrowing.any", "mood": "annoyed", "text": "{count} messages and notes in the Inbox. Answer the greetings later, sort three now." },
+      { "id": "cockatiel-eid.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox has more visitors than your living room. Clarify the first." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-eid.projectStarving.any", "mood": "worried", "text": "Everyone got a visit except “{project}”. I’m tapping my claw. One small rehearsal, please." },
+      { "id": "cockatiel-eid.projectStarving.any-second", "mood": "annoyed", "text": "Everyone got a greeting except “{project}”. Fix that. Ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-eid.taskCompleted.any", "mood": "pleased", "text": "Done! I’m preening. Purely because of the occasion. Not you." },
+      { "id": "cockatiel-eid.taskCompleted.any-second", "mood": "smug", "text": "Finished. Look at that. Next one before the next guest rings." },
+      { "id": "cockatiel-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today, and you still had time for family. I’m very impressed." },
+      { "id": "cockatiel-eid.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go enjoy the sweets. Bring me a crumb." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-eid.freeGap.any", "mood": "smug", "text": "An intermission of {minutes} min between guests. “{task}” is a short number. Play it now." },
+      { "id": "cockatiel-eid.freeGap.any-second", "mood": "pleased", "text": "Look, a {minutes}-minute lull. “{task}” would fit nicely in there." }
+    ],
+    "idle": [
+      { "id": "cockatiel-eid.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours away from the list. Visiting, I hope. When you’re back, one easy task." },
+      { "id": "cockatiel-eid.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a note from you. Overwhelmed? Choose the tiniest thing." },
+      { "id": "cockatiel-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been put off three times. Decide today: begin it or Drop it." },
+      { "id": "cockatiel-eid.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snooze number three for “{task}”. I can see it hiding behind the cushions. Five minutes." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. The evening belongs to family. Close the laptop softly." },
+      { "id": "cockatiel-eid.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. Even my crest is tired from all the greetings. Stop here." },
+      { "id": "cockatiel-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No tasks closed today, and that’s alright on a day like this. Pick tomorrow’s opener." },
+      { "id": "cockatiel-eid.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done and dressed beautifully. A model festive day. Go celebrate." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done since we started. I’m whistling it from the rooftop." },
+      { "id": "cockatiel-eid.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time total: {count}. A sweet for each and you’d never need lunch again." },
+      { "id": "cockatiel-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without a gap. Patient and steady. I respect that." },
+      { "id": "cockatiel-eid.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-day streak, and you still found time to visit. Show-off." },
+      { "id": "cockatiel-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week! Record! I’m telling every guest who walks in." },
+      { "id": "cockatiel-eid.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Top week so far, {count}. Festive energy, clearly." },
+      { "id": "cockatiel-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Daily record: {count}! My crescent clip nearly flew off." },
+      { "id": "cockatiel-eid.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} done in a day, your best. Now sit down with the family." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! A gift on Eid. I wrapped it in gold, naturally." },
+      { "id": "cockatiel-eid.achievementUnlocked.any-second", "mood": "smug", "text": "Oh, “{achievement}”. Fine. Wear it proudly, like your new outfit." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Tidy and calm. A lovely way to begin the celebrations." },
+      { "id": "cockatiel-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "That was graceful. I’m smoothing my feathers in approval." },
+      { "id": "cockatiel-eid.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Gone visiting instead? Understandable. Jot down one thing you mustn’t forget." },
+      { "id": "cockatiel-eid.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You skipped it this time, which is fine. Tomorrow, start with a single easy task." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached! Something else to celebrate today. I’m singing." },
+      { "id": "cockatiel-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Tell the family. I already did, loudly." },
+      { "id": "cockatiel-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” set aside. Room for what matters more. A kind choice." },
+      { "id": "cockatiel-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Goodbye, “{goal}”. You’ve freed up a whole afternoon for people you love." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-eid.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coming along beautifully. Keep the same gentle rhythm." },
+      { "id": "cockatiel-eid.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}”: on track. I’d say I’m surprised, but I’m too well-mannered today." },
+      { "id": "cockatiel-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is a little behind. Choose one short slot after the visits." },
+      { "id": "cockatiel-eid.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” keeps waiting its turn. Give it the very next free hour." },
+      { "id": "cockatiel-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t moving. What’s one thing you could do in ten minutes?" },
+      { "id": "cockatiel-eid.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Still nothing on “{goal}”. Ask for help if you need it. Then one step." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-eid.inboxCleared.any", "mood": "proud", "text": "Every item answered, all {count} of them. The Inbox is spotless. Eid Mubarak to you." },
+      { "id": "cockatiel-eid.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Peaceful. Let me fill the quiet with a little tune." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-eid.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the place of honour now. What will you do for it first?" },
+      { "id": "cockatiel-eid.projectSwapped.any-second", "mood": "smug", "text": "Fresh clothes, fresh focus: “{project}” is in. Start it before the next guest." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-eid.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less worry to carry from house to house." },
+      { "id": "cockatiel-eid.taskDropped.any-second", "mood": "smug", "text": "Bye, “{task}”. {days} days of guilt, folded away. Good riddance." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-eid.welcomeBack.any", "mood": "pleased", "text": "Eid Mubarak, and welcome home after {days} days. I kept your perch warm. Now has your next pick." },
+      { "id": "cockatiel-eid.welcomeBack.any-second", "mood": "worried", "text": "You were away {days} days. Gently does it. Glance at Today, then one small task." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-eid.weekRecap.any", "mood": "smug", "text": "Last week, in summary? Think about it before I sing it for you." },
+      { "id": "cockatiel-eid.weekRecap.any-second", "mood": "pleased", "text": "You closed {done} last week. Which one would you tell the family about?" },
+      { "id": "cockatiel-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week belonged to family, not the list. Fair. Open this week with a gentle, easy task." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-eid.streaksSafe.any", "mood": "pleased", "text": "Wrap up today’s work first. Then go visit: days off never break your daily streaks." },
+      { "id": "cockatiel-eid.streaksSafe.any-second", "mood": "sleepy", "text": "Your daily streaks will wait politely through your days off, like a guest at the door. Today first." }
+    ]
+  }
+}

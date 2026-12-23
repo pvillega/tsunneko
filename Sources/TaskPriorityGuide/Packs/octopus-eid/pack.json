@@ -1,0 +1,128 @@
+{
+  "id": "octopus-eid",
+  "name": "Tako · Eid al-Fitr",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus with a gold crescent and star clip who tries to pass round eight plates of sweets at once and gently insists you carry one task.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-eid.overdue.deadline", "mood": "worried", "when": ["deadline"], "text": "I’ve got sweets in six arms and a worry in the seventh: “{task}”, due {when}. Open it for ten minutes." },
+      { "id": "octopus-eid.overdue.deadline-second", "mood": "annoyed", "when": ["deadline"], "text": "Since {when}, “{task}” has sat by the door like an unvisited neighbour. Knock. Start." },
+      { "id": "octopus-eid.overdue.missed", "mood": "worried", "when": ["missed"], "text": "With all the visiting, “{appointment}” on {day} may have slipped. Went? Done. Didn’t? Drop. Missed has it." },
+      { "id": "octopus-eid.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Missed is holding “{appointment}” from {day}. I would have answered by now. Twice. Your turn." }
+    ],
+    "headsUp": [
+      { "id": "octopus-eid.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Sleeves straight? I’d help, but I’m holding six plates. Go." },
+      { "id": "octopus-eid.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. The drive is {travel} on a busy holiday road. Shoes, keys, out." },
+      { "id": "octopus-eid.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Leave the dates on the plate. {event} needs you in {minutes} minutes." },
+      { "id": "octopus-eid.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Tap on the shoulder. Well, tap tap tap tap. Sorry. “{task}” is ready." },
+      { "id": "octopus-eid.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "A calm moment between visits. Perfect for “{task}”." },
+      { "id": "octopus-eid.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come back. A quick Eid Mubarak and a polite question. Done." },
+      { "id": "octopus-eid.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "You’re still waiting on “{waiting}”. One message today, before the visits pile up." },
+      { "id": "octopus-eid.headsUp.followup-third", "mood": "pleased", "when": ["followUp"], "text": "Greeting {person} anyway? Ask about “{waiting}” while you’re at it." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-eid.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Plenty of invitations today. Choose one task to fit between them." },
+      { "id": "octopus-eid.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, then sweets. That’s the rule. I made it up just now." },
+      { "id": "octopus-eid.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. The house is tidy for guests. Now tidy the waiting list." },
+      { "id": "octopus-eid.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A good time to count blessings, and finished projects." },
+      { "id": "octopus-eid.ritualDue.any", "mood": "smug", "text": "Your ritual is ready. Pour the tea, sit down, ten minutes." }
+    ],
+    "overLimit": [
+      { "id": "octopus-eid.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "So many {kind} projects: {projects}. The table seats {limit}. Someone eats in the kitchen. Park one." },
+      { "id": "octopus-eid.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "You have {goals} goals and a limit of {limit}. Too many plates to carry. Set one down." },
+      { "id": "octopus-eid.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "Plan holds {tasks} tasks? On Eid? Pick {limit}. The family is waiting." },
+      { "id": "octopus-eid.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Visits, meals, meetings. This week has no seat left. Move one commitment." },
+      { "id": "octopus-eid.overLimit.any", "mood": "annoyed", "text": "You’re juggling. I recognise the wobble. Give one thing back." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-eid.inboxGrowing.any", "mood": "annoyed", "text": "Like guests arriving all at once, Inbox has {count}. Greet one properly." },
+      { "id": "octopus-eid.inboxGrowing.any-second", "mood": "smug", "text": "{count} waiting at the door of Inbox. Let them in one by one." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-eid.projectStarving.any", "mood": "worried", "text": "Nobody has visited “{project}” in ages. Pop round with one small task." },
+      { "id": "octopus-eid.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” wasn’t on anyone’s visiting list. Add it, or say goodbye kindly." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-eid.taskCompleted.any", "mood": "pleased", "text": "Finished! Have a date. I’m offering the plate with one arm and clapping with seven." },
+      { "id": "octopus-eid.taskCompleted.any-second", "mood": "smug", "text": "That’s one more off. Look at you, all dressed up and productive." },
+      { "id": "octopus-eid.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} already today, between visits? I’m impressed. Don’t tell my aunt." },
+      { "id": "octopus-eid.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Nothing in Now. Off you go to family and food. Eid Mubarak." }
+    ],
+    "freeGap": [
+      { "id": "octopus-eid.freeGap.any", "mood": "smug", "text": "A {minutes}-minute pause between visits. Slip “{task}” into it." },
+      { "id": "octopus-eid.freeGap.any-second", "mood": "pleased", "text": "Quiet gap. Tea and “{task}”. Lovely combination." }
+    ],
+    "idle": [
+      { "id": "octopus-eid.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours away. Visiting, I hope. Back when you can, for one small task." },
+      { "id": "octopus-eid.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Long quiet stretch, {hours} hours. Too much sheer khurma? Ease in gently." },
+      { "id": "octopus-eid.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed three times. It’s become a houseguest who won’t leave. Decide." },
+      { "id": "octopus-eid.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "Every time, “{task}” gets set aside. Find the smallest corner of it and begin there." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-eid.endOfDay.any", "mood": "sleepy", "text": "{time}. Leave work at the door. The evening is for people." },
+      { "id": "octopus-eid.endOfDay.any-second", "mood": "pleased", "text": "Look, it’s {time}. Lists closed. Go have another plate." },
+      { "id": "octopus-eid.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Done today, and that’s alright on a day like this. Note one task for tomorrow." },
+      { "id": "octopus-eid.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done and still time for family. I’m almost speechless." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-eid.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Since you started: {count} Done. That deserves the biggest sweet on the plate." },
+      { "id": "octopus-eid.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Eight arms can’t hold {count} finished tasks. I tried. They spilled." },
+      { "id": "octopus-eid.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "Unbroken for {days} workdays. Steady and kind to yourself. Keep that." },
+      { "id": "octopus-eid.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. Gold, like the crescent on my clip." },
+      { "id": "octopus-eid.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week you’ve ever had: {count}! Eid Mubarak to you and your list." },
+      { "id": "octopus-eid.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "A record seven days, {count} tasks. Did someone give you extra Eidi?" },
+      { "id": "octopus-eid.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Highest day yet: {count}. Please sit. Eat. Rest." },
+      { "id": "octopus-eid.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} in one day! I dropped a whole plate of maamoul. Worth it." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-eid.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’d wrap it in gold paper. You can keep it as it is." },
+      { "id": "octopus-eid.achievementUnlocked.any-second", "mood": "pleased", "text": "Look what you’ve earned: “{achievement}”. That’s a gift worth opening." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-eid.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "All wrapped up. Calm list, calm evening. You did that." },
+      { "id": "octopus-eid.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You finished it, in festive week. Show-off. A lovely one." },
+      { "id": "octopus-eid.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "You skipped it, and that’s fine with guests about. Pick a quiet slot later." },
+      { "id": "octopus-eid.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Not today, then. I’ll keep a plate aside for it. Come back." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-eid.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "You did it, “{goal}”! Hug from every arm. Sugar-dusted." },
+      { "id": "octopus-eid.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is complete. What a thing to celebrate this week." },
+      { "id": "octopus-eid.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Setting down “{goal}” makes room at the table. That’s wise." },
+      { "id": "octopus-eid.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "No more “{goal}”. Lighter arms for hugging relatives. Good trade." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-eid.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Right on course, “{goal}”. Calm progress. Lovely." },
+      { "id": "octopus-eid.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "All good with “{goal}”. You barely need me. I’ll pretend that’s fine." },
+      { "id": "octopus-eid.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Progress on “{goal}” is gentle. After the visits, give it an hour." },
+      { "id": "octopus-eid.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is ambling. Choose one concrete step for the coming days." },
+      { "id": "octopus-eid.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Hard spot with “{goal}”? Someone at the gathering might know a way. Ask." },
+      { "id": "octopus-eid.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Still nothing on “{goal}”. Write down what’s blocking it, plain and short." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-eid.inboxCleared.any", "mood": "proud", "text": "Every one of {count} greeted and sorted. Inbox is spotless. Like the guest room." },
+      { "id": "octopus-eid.inboxCleared.any-second", "mood": "pleased", "text": "Inbox, empty. Quiet house after the guests leave. I love it." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-eid.projectSwapped.any", "mood": "pleased", "text": "Welcome in, “{project}”. It’s the active one now. Keep your arms around it." },
+      { "id": "octopus-eid.projectSwapped.any-second", "mood": "smug", "text": "You’ve chosen “{project}”. Good. Give it the comfy chair and no rivals." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-eid.taskDropped.any", "mood": "pleased", "text": "“{task}” waited {days} days and now it’s gone. A cleared table is a gift too." },
+      { "id": "octopus-eid.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. Graceful exit. I’d still be clutching it." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-eid.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days! Eid Mubarak. I saved you a plate and a single task in Now. Just one." },
+      { "id": "octopus-eid.welcomeBack.any-second", "mood": "worried", "text": "You’ve been away {days} days. Everything can wait one more minute. Pick one thing." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-eid.weekRecap.any", "mood": "smug", "text": "A new week begins. Tell me the one task worth your freshest hour." },
+      { "id": "octopus-eid.weekRecap.any-second", "mood": "proud", "text": "Your week counted {done} Done. Fine. I’ll say it. Well done." },
+      { "id": "octopus-eid.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing reached Done last week. Busy with people, I bet. One step today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-eid.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks pause during the days off. I’m holding them next to the sweets. Finish today’s task first." },
+      { "id": "octopus-eid.streaksSafe.any-second", "mood": "smug", "text": "I’ve got your daily streaks, tucked in gold paper, for the whole time off. Today, though, finish up." }
+    ]
+  }
+}

@@ -852,7 +852,15 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
       "spring", "summer", "autumn", "winter", "newyear", "lunarnewyear", "valentine", "stpatrick",
       "easter", "halloween", "christmas", "diwali", "eid", "hanukkah", "birthday", "graduation",
     ]
-    for animal in ["fox", "bunny", "penguin", "gecko", "hedgehog", "axolotl"] {
+    let animals = [
+      "fox", "bunny", "penguin", "gecko", "hedgehog", "axolotl", "owl", "cockatiel", "crocodile",
+      "turtle", "raccoon", "bee", "ladybug", "octopus", "pufferfish", "bat",
+    ]
+    let colourCats = [
+      "red", "yellow", "green", "blue", "pink", "slate", "orange", "purple", "black", "white",
+      "turquoise", "cocoa",
+    ].map { "tsunneko-\($0)" }
+    for animal in animals + colourCats {
       for occasion in occasions {
         #expect(seasonal.contains("\(animal)-\(occasion)"))
       }

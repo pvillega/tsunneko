@@ -1,0 +1,148 @@
+{
+  "id": "tsunneko-white-birthday",
+  "name": "Shiro · Birthday",
+  "theme": "seasonal",
+  "tone": "A fussy white cat who trims your list so you can breathe, and in a polka-dot party cone has decided your one wish today is fewer tasks, and she’s granting it.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-white-birthday.overdue.icing-on", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. You put icing on it and hoped. Scrape that off and write one step." },
+      { "id": "tsunneko-white-birthday.overdue.candle-wax", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late and dripping wax on the tablecloth. Five minutes before it sets." },
+      { "id": "tsunneko-white-birthday.overdue.another-year", "mood": "smug", "when": ["deadline"], "text": "“{task}” is overdue. It’s not getting a year older with you. Do the smallest slice now." },
+      { "id": "tsunneko-white-birthday.overdue.missed-party", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is waiting in Missed with a paper plate. Done or Drop, and it can go home." },
+      { "id": "tsunneko-white-birthday.overdue.missed-balloon", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” drifted into Missed like a loose balloon. Done if it happened, Drop if it didn’t." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-white-birthday.headsUp.commitment-cake", "mood": "worried", "when": ["commitment"], "text": "Last forkful, please. “{event}” is {minutes} min away and I’m wrapping the rest in foil." },
+      { "id": "tsunneko-white-birthday.headsUp.commitment-cone", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Straighten your party hat and wind down." },
+      { "id": "tsunneko-white-birthday.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "“{event}” begins in {minutes} min and it’s {travel} min away. Grab your coat; the cake will wait." },
+      { "id": "tsunneko-white-birthday.headsUp.cue-candle", "mood": "pleased", "when": ["cue"], "text": "Here’s the time you set for “{task}”. Think of it as blowing out one candle." },
+      { "id": "tsunneko-white-birthday.headsUp.cue-plain", "mood": "smug", "when": ["cue"], "text": "“{task}”, please. Today’s wish list has exactly one item on it." },
+      { "id": "tsunneko-white-birthday.headsUp.followup-thanks", "mood": "annoyed", "when": ["followUp"], "text": "Nothing yet on “{waiting}”. A short note, the length of a thank-you card." },
+      { "id": "tsunneko-white-birthday.headsUp.followup-person", "mood": "pleased", "when": ["followUp"], "text": "Give {person} a nudge about “{waiting}”. If they forgot your birthday, mention that too." },
+      { "id": "tsunneko-white-birthday.headsUp.followup-plain", "mood": "worried", "when": ["followUp"], "text": "Still no “{waiting}”? Write a note shorter than a birthday card verse and send it." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-white-birthday.ritualDue.any-wish", "mood": "smug", "text": "A ritual’s due. Short. My wish is that you keep it short." },
+      { "id": "tsunneko-white-birthday.ritualDue.any-plate", "mood": "pleased", "text": "Ritual time. Clear a plate, sit down, do it tidily." },
+      { "id": "tsunneko-white-birthday.ritualDue.plan-present", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Give yourself the present of a short list. I’ll wrap it." },
+      { "id": "tsunneko-white-birthday.ritualDue.shutdown-candles", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Blow out the work candles. One note for tomorrow, then the party." },
+      { "id": "tsunneko-white-birthday.ritualDue.weekly-tidy", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Tidy away the week like the morning after a party. Bin bags at the ready." },
+      { "id": "tsunneko-white-birthday.ritualDue.annual-age", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Another year of you. What was the best bit? Start with that line." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-white-birthday.overLimit.any-candles", "mood": "annoyed", "text": "That’s more candles than the cake can hold. Take some out before the fire alarm." },
+      { "id": "tsunneko-white-birthday.overLimit.any-guests", "mood": "worried", "text": "Too many guests for one small room. Some go home. Pick which." },
+      { "id": "tsunneko-white-birthday.overLimit.projects-slices", "mood": "annoyed", "when": ["projects"], "text": "I’m cutting the cake: {limit} slices for {kind} projects. You’ve invited {projects}. One waits in Someday with the leftovers." },
+      { "id": "tsunneko-white-birthday.overLimit.goals-area", "mood": "worried", "when": ["goals"], "text": "Blowing out {goals} candles in “{area}” takes more breath than {limit}. Wish one goal away for now." },
+      { "id": "tsunneko-white-birthday.overLimit.plan-party", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks planned on your birthday? Absolutely not. {limit}, at most." },
+      { "id": "tsunneko-white-birthday.overLimit.hours-percent", "mood": "worried", "when": ["hours"], "text": "Your week is at {percent}. Keep an evening for cake. That’s not optional." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-white-birthday.inboxGrowing.cards", "mood": "annoyed", "text": "{count} cards piling up in the inbox. Open one. Just one." },
+      { "id": "tsunneko-white-birthday.inboxGrowing.count", "mood": "smug", "text": "The inbox says {count}. That’s not your age. Clarify the top one anyway." },
+      { "id": "tsunneko-white-birthday.inboxGrowing.oldest", "mood": "worried", "text": "A note has sat in the inbox {days} days, like an unopened present. Unwrap it." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-white-birthday.projectStarving.no-slice", "mood": "worried", "text": "Everyone’s had cake but “{project}”, sitting alone at the end of the table. Hand it one small task." },
+      { "id": "tsunneko-white-birthday.projectStarving.no-invite", "mood": "annoyed", "text": "“{project}” wasn’t invited to the party. One line on today’s page." },
+      { "id": "tsunneko-white-birthday.projectStarving.days", "mood": "worried", "text": "{days} days without a visit to “{project}”. Bring it five minutes and a candle." },
+      { "id": "tsunneko-white-birthday.projectStarving.share", "mood": "annoyed", "text": "{share}? That’s not a slice for “{project}”, that’s a crumb. Swap to this project once." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-white-birthday.taskCompleted.candle-out", "mood": "pleased", "text": "Done. Like blowing out a candle in one go. Neat." },
+      { "id": "tsunneko-white-birthday.taskCompleted.crumbs", "mood": "pleased", "text": "Finished, and not a crumb left behind. I’m impressed." },
+      { "id": "tsunneko-white-birthday.taskCompleted.grudge", "mood": "smug", "text": "Ticked. That counts as a present to me. Thank you. Hmph." },
+      { "id": "tsunneko-white-birthday.taskCompleted.milestone-candles", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s a cake with {done} candles. Make a wish." },
+      { "id": "tsunneko-white-birthday.taskCompleted.milestone-slices", "mood": "proud", "when": ["milestone"], "text": "{done} ticks today. I’m cutting you an extra-thin slice of approval." },
+      { "id": "tsunneko-white-birthday.taskCompleted.clear-party", "mood": "smug", "when": ["clear"], "text": "Now is empty. On your birthday. Exactly as I wished." },
+      { "id": "tsunneko-white-birthday.taskCompleted.clear-cake", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now. The only task is cake. I’ll supervise." },
+      { "id": "tsunneko-white-birthday.taskCompleted.minutes", "mood": "pleased", "text": "{minutes} min, inside the estimate. Tidy as a well-cut slice." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-white-birthday.freeGap.gap-slice", "mood": "smug", "text": "A slice of {minutes} min. “{task}” fits. No second helpings." },
+      { "id": "tsunneko-white-birthday.freeGap.gap-pick", "mood": "pleased", "text": "You’ve {minutes} min free. My present to you: I picked “{task}”." },
+      { "id": "tsunneko-white-birthday.freeGap.short-wish", "mood": "worried", "when": ["short"], "text": "A short gap. Start “{task}” before the candles burn down, then stop." },
+      { "id": "tsunneko-white-birthday.freeGap.long-celebrate", "mood": "pleased", "when": ["long"], "text": "A long stretch. “{task}” first, then celebrate. The second part is mandatory." }
+    ],
+    "idle": [
+      { "id": "tsunneko-white-birthday.idle.idle-party", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours and the page is still smooth as fresh icing. Out partying? Lovely. Back? One small thing." },
+      { "id": "tsunneko-white-birthday.idle.idle-gentle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of quiet. Brush the confetti off and choose the easiest thing on Now." },
+      { "id": "tsunneko-white-birthday.idle.snoozed-candle", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps getting snoozed. Blow it out with Drop, or light one step." },
+      { "id": "tsunneko-white-birthday.idle.snoozed-smaller", "mood": "worried", "when": ["snoozed"], "text": "I’ve cut “{task}” into slices for you. Eat the first bite only. That’s it." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-white-birthday.endOfDay.close-cake", "mood": "sleepy", "text": "{time}. Work’s done. The rest of the day belongs to cake." },
+      { "id": "tsunneko-white-birthday.endOfDay.close-cone", "mood": "sleepy", "text": "It’s {time}. Party hat stays on. Notebook comes off. Goodnight, list." },
+      { "id": "tsunneko-white-birthday.endOfDay.nothing-birthday", "mood": "pleased", "when": ["nothingDone"], "text": "No ticks today. You’re allowed. It’s a day for you, not the list." },
+      { "id": "tsunneko-white-birthday.endOfDay.nothing-kind", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked. A day isn’t measured in ticks. Close the page." },
+      { "id": "tsunneko-white-birthday.endOfDay.good-candles", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. More candles than I expected. Now go and blow some out." },
+      { "id": "tsunneko-white-birthday.endOfDay.good-enough", "mood": "proud", "when": ["goodDay"], "text": "{done} things done. Plenty. Your gift to yourself is stopping here." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-white-birthday.statsMilestone.total-candles", "mood": "proud", "when": ["total"], "text": "{count} tasks done in total. Imagine that many candles. The fire brigade would come." },
+      { "id": "tsunneko-white-birthday.statsMilestone.total-album", "mood": "pleased", "when": ["total"], "text": "{count} done all time. I keep the pages, like a photo album." },
+      { "id": "tsunneko-white-birthday.statsMilestone.streak-days", "mood": "pleased", "when": ["streak"], "text": "{days} workdays with a tick, end to end. A string of bunting." },
+      { "id": "tsunneko-white-birthday.statsMilestone.streak-steady", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Steady work. I approve, cone and all." },
+      { "id": "tsunneko-white-birthday.statsMilestone.week-best", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, your best ever. That goes on the card." },
+      { "id": "tsunneko-white-birthday.statsMilestone.week-present", "mood": "pleased", "when": ["weekRecord"], "text": "A record week: {count}. Best present you’ve given yourself." },
+      { "id": "tsunneko-white-birthday.statsMilestone.day-best", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a new best. On your birthday, too. Now stop." },
+      { "id": "tsunneko-white-birthday.statsMilestone.day-wow", "mood": "pleased", "when": ["dayRecord"], "text": "{count} in one day. A record. My party cone fell over." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-white-birthday.achievementUnlocked.present", "mood": "proud", "text": "“{achievement}” arrived with no wrapping at all, which I prefer. It’s going on the mantelpiece." },
+      { "id": "tsunneko-white-birthday.achievementUnlocked.fine", "mood": "pleased", "text": "“{achievement}” unlocked. Fine. I’m pleased. Pass the cake." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-white-birthday.ritualFinished.finished-tidy", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat, short, done. Exactly what I wished for." },
+      { "id": "tsunneko-white-birthday.ritualFinished.finished-neat", "mood": "proud", "when": ["finished"], "text": "Finished nicely. Not a smear of icing anywhere." },
+      { "id": "tsunneko-white-birthday.ritualFinished.skipped-minimum", "mood": "worried", "when": ["skipped"], "text": "Skipped? Today of all days, that’s fine. Glance at Now, pick one thing." },
+      { "id": "tsunneko-white-birthday.ritualFinished.skipped-line", "mood": "pleased", "when": ["skipped"], "text": "Skipping a ritual on a party day is allowed. Note one next step, then cake." },
+      { "id": "tsunneko-white-birthday.ritualFinished.daily-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Day planned. Light, short, plenty of room for cake." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-white-birthday.goalClosed.achieved-wish", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A wish come true. I’m very nearly emotional." },
+      { "id": "tsunneko-white-birthday.goalClosed.achieved-quiet", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Have a slice before starting another." },
+      { "id": "tsunneko-white-birthday.goalClosed.dropped-wish", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Not every wish should be kept. Sensible." },
+      { "id": "tsunneko-white-birthday.goalClosed.dropped-room", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is off the guest list. Honestly, it never brought a present. Good call." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-white-birthday.goalCheckedIn.ontrack-rising", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track, rising like a good sponge. Don’t open the oven." },
+      { "id": "tsunneko-white-birthday.goalCheckedIn.ontrack-nothing", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I’ve no corrections. That’s my present to you." },
+      { "id": "tsunneko-white-birthday.goalCheckedIn.slow-candle", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow, but it’s still lit. Shield it with one small step this week." },
+      { "id": "tsunneko-white-birthday.goalCheckedIn.slow-gentle", "mood": "pleased", "when": ["slow"], "text": "“{goal}” moves slowly. Birthdays come once a year too. One task." },
+      { "id": "tsunneko-white-birthday.goalCheckedIn.stuck-knot", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” has stalled like a candle that won’t light. What’s damp? Name it and we’ll find a dry match." },
+      { "id": "tsunneko-white-birthday.goalCheckedIn.stuck-small", "mood": "worried", "when": ["stuck"], "text": "Stuck on “{goal}”? Take a crumb-sized step. Then another crumb." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-white-birthday.inboxCleared.opened", "mood": "proud", "text": "{count} cards, all opened and sorted. The inbox is empty. Happy birthday to you." },
+      { "id": "tsunneko-white-birthday.inboxCleared.calm", "mood": "pleased", "text": "Inbox empty. Leave it like that. Consider it a gift." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-white-birthday.projectSwapped.guest", "mood": "pleased", "text": "“{project}” is the guest of honour now. Fair enough." },
+      { "id": "tsunneko-white-birthday.projectSwapped.neat", "mood": "smug", "text": "“{project}” is at the head of the table now. I’ve moved its name card myself." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-white-birthday.taskDropped.wish", "mood": "proud", "text": "Make a wish, blow: “{task}”, {days} days old, is out. Lovely smoke." },
+      { "id": "tsunneko-white-birthday.taskDropped.lighter", "mood": "pleased", "text": "{days} days of “{task}”. Gone now. That’s a present to yourself." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-white-birthday.welcomeBack.days-party", "mood": "pleased", "text": "{days} days away. I saved you a slice. One task, then eat it." },
+      { "id": "tsunneko-white-birthday.welcomeBack.days-cone", "mood": "smug", "text": "Back after {days} days. I wore the party hat the whole time. Waiting." },
+      { "id": "tsunneko-white-birthday.welcomeBack.long-gift", "mood": "worried", "when": ["long"], "text": "So long since I saw you that I nearly ate your slice. Nearly. Choose one task, then it’s yours." },
+      { "id": "tsunneko-white-birthday.welcomeBack.backlog-plates", "mood": "worried", "when": ["backlog"], "text": "Dirty plates stacked up while you were gone: a few overdue things. Missed first, Done or Drop. I’ll dry." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-white-birthday.weekRecap.done-candles", "mood": "pleased", "text": "Last week you lit {done} candles, so to speak. A nice cake." },
+      { "id": "tsunneko-white-birthday.weekRecap.done-keep", "mood": "smug", "text": "{done} ticks last week, each one iced neatly. Which recipe worked? Bake that again." },
+      { "id": "tsunneko-white-birthday.weekRecap.quiet-blank", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. That’s allowed. One small thing today, then cake." },
+      { "id": "tsunneko-white-birthday.weekRecap.quiet-page", "mood": "pleased", "when": ["quiet"], "text": "Last week left the page as clean as an uncut cake. I like it. Today, cut one small slice." },
+      { "id": "tsunneko-white-birthday.weekRecap.better-up", "mood": "pleased", "when": ["better"], "text": "{done} after {before}. A better week. I’ll allow a party blower." },
+      { "id": "tsunneko-white-birthday.weekRecap.record-pink", "mood": "proud", "when": ["record"], "text": "{done} last week, your best ever. Pink icing for that number." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-white-birthday.streaksSafe.paused", "mood": "pleased", "text": "The candles on your daily streaks stay unlit over the days off; nobody blows them out. Today’s candle still gets lit: one tick first." },
+      { "id": "tsunneko-white-birthday.streaksSafe.kept", "mood": "smug", "text": "Your daily streaks sit under the glass cake dome through the days off, icing untouched. Today still needs one tick from you." }
+    ]
+  }
+}

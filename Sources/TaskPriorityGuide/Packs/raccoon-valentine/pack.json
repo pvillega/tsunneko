@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-valentine",
+  "name": "Rascal · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A masked raccoon with a red heart clip who rolls its eyes at your hoard of half-loved tasks, then saves you the one chocolate worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. You ghosted it. Call it back and start." },
+      { "id": "raccoon-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Poor “{task}”. Stood up since {when}. Make it up with ten minutes." },
+      { "id": "raccoon-valentine.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day}. Did you show up, or was it a no-show? Settle it in Missed." },
+      { "id": "raccoon-valentine.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Found “{appointment}” from {day} in the card pile. Done or Drop it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Put the stolen chocolates back. “{event}” in {minutes} min. Go." },
+      { "id": "raccoon-valentine.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Put down the chocolate box. Yes, that one." },
+      { "id": "raccoon-valentine.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Being late is not romantic. “{event}” starts in {minutes} min, {travel} of it on the road. Leave." },
+      { "id": "raccoon-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” is ready for you. Try not to swoon." },
+      { "id": "raccoon-valentine.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "A love note from past you: “{task}”. Answer it." },
+      { "id": "raccoon-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” left you on read? Send one short, polite nudge." },
+      { "id": "raccoon-valentine.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}” yet. Check in. Sweetly." },
+      { "id": "raccoon-valentine.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} still owes you “{waiting}”. A friendly note. Hold the roses." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Tip out your heart-shaped box. Keep three you’d actually eat." },
+      { "id": "raccoon-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write tomorrow a little note. Not a love letter. A note." },
+      { "id": "raccoon-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Time to break up with some tasks. Gently." },
+      { "id": "raccoon-valentine.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year together. Which parts did you love?" },
+      { "id": "raccoon-valentine.ritualDue.any", "mood": "smug", "text": "A ritual. Show it some affection. I’ll eat the chocolates meanwhile." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? The limit is {limit}. You can’t date them all. Pick favourites." },
+      { "id": "raccoon-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals all want your heart. Give it to {limit}." },
+      { "id": "raccoon-valentine.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? Your heart’s in the right place. Your schedule isn’t. Keep {limit}." },
+      { "id": "raccoon-valentine.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "No room left this week for anyone. Including you. Cancel one thing." },
+      { "id": "raccoon-valentine.overLimit.any", "mood": "worried", "text": "You said yes to everything. Sweet. Also too much. Let one go." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. More than a secret admirer’s mailbox. Open the oldest." },
+      { "id": "raccoon-valentine.inboxGrowing.any-second", "mood": "smug", "text": "Your inbox is a pile of unopened cards. Read one. Decide." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-valentine.projectStarving.any", "mood": "worried", "text": "Under all your valentines I found “{project}”, unopened. Open it. One task." },
+      { "id": "raccoon-valentine.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” hasn’t had a visit in ages. Twenty minutes. Make it feel special." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-valentine.taskCompleted.any", "mood": "smug", "text": "Done. I’d send you a heart, but I keep them all." },
+      { "id": "raccoon-valentine.taskCompleted.any-second", "mood": "pleased", "text": "Finished. That’s sweet. Literally, I found a toffee. Next up in Now." },
+      { "id": "raccoon-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Fine. I’m a little bit fond of you." },
+      { "id": "raccoon-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Treat yourself. One chocolate. Then glance at Today." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-valentine.freeGap.any", "mood": "smug", "text": "{minutes} minutes with nobody claiming them. Spend them on “{task}”." },
+      { "id": "raccoon-valentine.freeGap.any-second", "mood": "pleased", "text": "A free little window. “{task}” has been waiting for a date." },
+      { "id": "raccoon-valentine.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long gap! Take “{task}” somewhere nice and give it your full attention." }
+    ],
+    "idle": [
+      { "id": "raccoon-valentine.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours mooning? I’ve been rifling your chocolate box. One small task, before it’s empty." },
+      { "id": "raccoon-valentine.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Nothing for {hours} hours. Lovesick or just tired? Either way, one easy thing." },
+      { "id": "raccoon-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Stop leading “{task}” on. Three snoozes is a pattern. Do it or Drop it." },
+      { "id": "raccoon-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps asking you out. You keep saying later. Yes or no?" }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. Close the laptop. Somebody might want your company." },
+      { "id": "raccoon-valentine.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Work can wait. Go be nice to someone. Or yourself." },
+      { "id": "raccoon-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Still worth loving. Pick one small task for tomorrow." },
+      { "id": "raccoon-valentine.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Swoon-worthy. Now go rest." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} finished tasks, ever! That’s a lot of love letters." },
+      { "id": "raccoon-valentine.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. I keep each one in a heart-shaped box. Don’t look." },
+      { "id": "raccoon-valentine.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. You keep coming back. Like me to a good bin. Romantic." },
+      { "id": "raccoon-valentine.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days running. You’re committed. Ugh, it’s cute." },
+      { "id": "raccoon-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. Best ever. I’d give you a rose but I chewed it." },
+      { "id": "raccoon-valentine.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Record week: {count}. You and your list, sitting in a tree." },
+      { "id": "raccoon-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Record. Your heart’s racing. Sit down." },
+      { "id": "raccoon-valentine.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day yet: {count}. Save some charm for tomorrow." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Shiny as a heart-shaped locket. Wear it." },
+      { "id": "raccoon-valentine.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I was going to keep it as a gift for me. It’s yours. Sigh." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. You and your list are on good terms again." },
+      { "id": "raccoon-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted. Look at that. A healthy relationship with your tasks." },
+      { "id": "raccoon-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. No hard feelings. Just check what’s due before you go." },
+      { "id": "raccoon-valentine.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? Fine. At least pick one task you’d miss and keep it close." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! True love. Between you and effort." },
+      { "id": "raccoon-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. I’m not crying. It’s pollen." },
+      { "id": "raccoon-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You broke up with “{goal}”. Healthy. Some things weren’t meant to be." },
+      { "id": "raccoon-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. It’s not you, it’s the goal. Good call." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is a keeper. I rummaged and found no red flags. Stay with it." },
+      { "id": "raccoon-valentine.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. You’re devoted. Ooh, a foil heart. Sorry." },
+      { "id": "raccoon-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” feels a little ignored. Give it some time today." },
+      { "id": "raccoon-valentine.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is waiting by the phone. Call it. Ten minutes today." },
+      { "id": "raccoon-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Let’s talk it out. What’s getting in the way?" },
+      { "id": "raccoon-valentine.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Stop pining. Write the next step down." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-valentine.inboxCleared.any", "mood": "proud", "text": "Inbox empty! Every card opened. I’m almost touched." },
+      { "id": "raccoon-valentine.inboxCleared.any-second", "mood": "pleased", "text": "All {count} handled. Not a single admirer left waiting." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new sweetheart. Give it its first task." },
+      { "id": "raccoon-valentine.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. Bold. Take it out for one small task." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-valentine.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Some things you let go. That’s grown-up." },
+      { "id": "raccoon-valentine.taskDropped.any-second", "mood": "smug", "text": "{days} days pining over “{task}”. Over now. Good riddance. Gently." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-valentine.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I missed you. Barely. Check Now." },
+      { "id": "raccoon-valentine.welcomeBack.any-second", "mood": "worried", "text": "{days} days without you. Not that I counted. Check what’s late first." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-valentine.weekRecap.any", "mood": "smug", "text": "New week. Which tasks from last week still have your heart?" },
+      { "id": "raccoon-valentine.weekRecap.any-second", "mood": "proud", "text": "{done} things finished last week. You and your list are getting serious." },
+      { "id": "raccoon-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Zero Dones last week. Rough patch. One small, kind task today." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-valentine.streaksSafe.any", "mood": "pleased", "text": "I’m holding your daily streaks like a box of chocolates over your days off. Won’t eat one. Today’s task first." },
+      { "id": "raccoon-valentine.streaksSafe.any-second", "mood": "smug", "text": "Finish today, then go be loved. Time off pauses your daily streaks. They’ll still be yours." }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-graduation",
+  "name": "Dot · Graduation",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a mortarboard with a gold tassel who grades every task in red ink and secretly keeps a transcript of your wins.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Late submission. Ten minutes, then hand it in." },
+      { "id": "ladybug-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed for “{task}”. Extensions aren’t automatic. Start the outline." },
+      { "id": "ladybug-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is marked absent in Missed. Done or Drop." },
+      { "id": "ladybug-graduation.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Roll call: “{appointment}”, {day}. No answer. Settle it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Tassel straight. Go." },
+      { "id": "ladybug-graduation.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. The bell’s about to ring." },
+      { "id": "ladybug-graduation.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Red pen ready. “{task}” is up next. Begin with the first question." },
+      { "id": "ladybug-graduation.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Cue for “{task}”. On time, for once. Gold star. Small one." },
+      { "id": "ladybug-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still not returned. Send a polite follow-up." },
+      { "id": "ladybug-graduation.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No word on “{waiting}”. Email them. Short and clear." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-graduation.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Today’s lesson plan. Three items, no electives." },
+      { "id": "ladybug-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. I’m collecting papers. Write tomorrow’s first step neatly on top and go." },
+      { "id": "ladybug-graduation.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Marking time. Red pen ready." },
+      { "id": "ladybug-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year’s transcript. Mine’s thorough." },
+      { "id": "ladybug-graduation.ritualDue.any", "mood": "annoyed", "text": "A ritual is due. Attendance is mandatory. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. I’d mark that as over the word count. The limit is {limit}. Cut one." },
+      { "id": "ladybug-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, room for {limit}. Too many courses. Drop a module." },
+      { "id": "ladybug-graduation.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Course load says {limit}. Defer the rest." },
+      { "id": "ladybug-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is finals-week full. Cut one thing." },
+      { "id": "ladybug-graduation.overLimit.any", "mood": "annoyed", "text": "Too much. Even top students pick their classes. Choose what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox, each with a tiny error I can see from here. Clarify one." },
+      { "id": "ladybug-graduation.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the inbox. Homework piles up. Sort the top one." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-graduation.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t been to class in a while. One task." },
+      { "id": "ladybug-graduation.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is failing attendance. Give it a step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-graduation.taskCompleted.any", "mood": "pleased", "text": "Done. One more credit on my transcript of you." },
+      { "id": "ladybug-graduation.taskCompleted.any-second", "mood": "smug", "text": "Ticked. Full marks. I looked for a mistake. I’m the strict examiner." },
+      { "id": "ladybug-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Honours. I’m not crying. It’s the tassel in my eye." },
+      { "id": "ladybug-graduation.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. I graded the blank page. Full marks. Go and celebrate." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-graduation.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. “{task}” fits them exactly. I measured with my ruler." },
+      { "id": "ladybug-graduation.freeGap.any-second", "mood": "pleased", "text": "{minutes} minutes between classes. Just enough for “{task}”." }
+    ],
+    "idle": [
+      { "id": "ladybug-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours and nothing in my red-ink tally. Exam fatigue? One small task." },
+      { "id": "ladybug-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No ticks for {hours} hours. Start with the easiest question." },
+      { "id": "ladybug-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Procrastination isn’t a major. Three snoozes on “{task}”: split it." },
+      { "id": "ladybug-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}”, snoozed again. Noted in red. Make it smaller." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. School’s out. Put the pen down." },
+      { "id": "ladybug-graduation.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close the books. Tomorrow’s another lecture." },
+      { "id": "ladybug-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Blank answer sheet today. It isn’t graded. Write tomorrow’s first question down and rest." },
+      { "id": "ladybug-graduation.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Top of the class. Hmph. Well done." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all-time. That’s a degree’s worth of Dones." },
+      { "id": "ladybug-graduation.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones in total. Your transcript runs to several pages." },
+      { "id": "ladybug-graduation.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays, every one ticked in my register. I checked twice. Spotless." },
+      { "id": "ladybug-graduation.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "No absences in {days} workdays. I took the register." },
+      { "id": "ladybug-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. I wrote it on your transcript in gold ink." },
+      { "id": "ladybug-graduation.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week yet: {count}. A distinction." },
+      { "id": "ladybug-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Record. Throwing my cap. Carefully." },
+      { "id": "ladybug-graduation.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in one day! I marked it for errors. Found none. Your best day yet." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Graduated with honours. I signed the certificate." },
+      { "id": "ladybug-graduation.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” earned. Framed. On my wall." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. I marked it in red: zero corrections. Hmph." },
+      { "id": "ladybug-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I graded it. A plus. Don’t tell the others." },
+      { "id": "ladybug-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Leave one note for yourself before the lesson fades." },
+      { "id": "ladybug-graduation.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. Marked absent. Check Today once." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved! I moved my own tassel for you. Only this once." },
+      { "id": "ladybug-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Diploma in hand. I’m misty. Briefly." },
+      { "id": "ladybug-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A tidy decision. I’ve struck it from the syllabus with a ruler." },
+      { "id": "ladybug-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Knowing what to skip is a skill too." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-graduation.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Passing with distinction." },
+      { "id": "ladybug-graduation.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” right on course. No red ink needed." },
+      { "id": "ladybug-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind the syllabus. Set yourself one small assignment for it." },
+      { "id": "ladybug-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” lagging. Office hours: plan one step, date it." },
+      { "id": "ladybug-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stuck on “{goal}”? Ask someone who’s done it. One question." },
+      { "id": "ladybug-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Name the hardest part. Study that." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-graduation.inboxCleared.any", "mood": "proud", "text": "Top marks: {count} items down to none. Inbox passed." },
+      { "id": "ladybug-graduation.inboxCleared.any-second", "mood": "pleased", "text": "Nothing left in the inbox. Everything marked." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-graduation.projectSwapped.any", "mood": "pleased", "text": "“{project}” enrolled. First lesson?" },
+      { "id": "ladybug-graduation.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is your new course. Good pick. First assignment?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less class you didn’t need." },
+      { "id": "ladybug-graduation.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” on the syllabus. Withdrawn. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-graduation.welcomeBack.any", "mood": "pleased", "text": "{days} days of absence, excused. Back to class: pick one task." },
+      { "id": "ladybug-graduation.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Catch up slowly. One task first." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-graduation.weekRecap.any", "mood": "smug", "text": "I’ve graded last week. Your homework: decide what was worth the effort." },
+      { "id": "ladybug-graduation.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Honour roll." },
+      { "id": "ladybug-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A blank exam book last week. Nobody’s grading. Write one answer today." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-graduation.streaksSafe.any", "mood": "pleased", "text": "Hand in today’s work first. Then your days off pause the daily streaks. No absences recorded." },
+      { "id": "ladybug-graduation.streaksSafe.any-second", "mood": "smug", "text": "Time off pauses your daily streaks. My register stays open. Finish today, then go." }
+    ]
+  }
+}

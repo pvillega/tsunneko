@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-autumn",
+  "name": "Dot · Autumn",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a beret with a maple leaf who notices every leaf out of place and quietly keeps a tally of your wins in her sketchbook.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-autumn.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s been lying there like a soggy leaf. Pick it up." },
+      { "id": "ladybug-autumn.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I noticed {when} slipped by for “{task}”. What’s the five-minute version?" },
+      { "id": "ladybug-autumn.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} fell off the branch. Mark it Done or Drop in Missed." },
+      { "id": "ladybug-autumn.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Small detail: “{appointment}”, {day}. Did you go? Missed is waiting for an answer." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-autumn.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Scarf, keys, notes. I’ll check the list." },
+      { "id": "ladybug-autumn.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes left before “{event}”. Stop raking and get ready." },
+      { "id": "ladybug-autumn.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” now. I sketched you doing it already. Make me accurate." },
+      { "id": "ladybug-autumn.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. A crisp start. Like the air." },
+      { "id": "ladybug-autumn.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still no “{waiting}”? Leaves fell faster. Send a short reminder." },
+      { "id": "ladybug-autumn.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” has gone quiet. One tidy follow-up and it’s off your mind." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-autumn.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Rake today into one neat pile. Pick the top three." },
+      { "id": "ladybug-autumn.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The light’s fading early. Note tomorrow’s first step and stop." },
+      { "id": "ladybug-autumn.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Leaves everywhere. Let’s sweep the week before it rains." },
+      { "id": "ladybug-autumn.ritualDue.annualreview", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Harvest time. I’ve kept the tally, obviously." },
+      { "id": "ladybug-autumn.ritualDue.any", "mood": "smug", "text": "A ritual is due. I’ve sharpened my pencil. Open it, please." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-autumn.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and a limit of {limit}. Bag one up for spring." },
+      { "id": "ladybug-autumn.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals in one basket that holds {limit}. Which apples stay?" },
+      { "id": "ladybug-autumn.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned, {limit} allowed. I’m an artist, not a magician. Trim." },
+      { "id": "ladybug-autumn.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week’s hours are heaped too high. Something has to blow away. Choose." },
+      { "id": "ladybug-autumn.overLimit.any", "mood": "annoyed", "text": "That’s more than fits. My eye twitches at the clutter. Let one go." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-autumn.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox, piling like leaves on a step. Clear one." },
+      { "id": "ladybug-autumn.inboxGrowing.any-second", "mood": "worried", "text": "{count} unsorted. I’ve started a sketch called “Inbox, Overflowing”. Don’t make me finish it." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-autumn.projectStarving.any", "mood": "worried", "text": "“{project}” is losing its colour. One task brings it back." },
+      { "id": "ladybug-autumn.projectStarving.any-second", "mood": "annoyed", "text": "You’ve walked past “{project}” for a while now. Stop and give it one step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-autumn.taskCompleted.any", "mood": "pleased", "text": "Done. One more stroke on my canvas. You’re not allowed to peek." },
+      { "id": "ladybug-autumn.taskCompleted.any-second", "mood": "smug", "text": "Finished. I looked for a wobbly line. Found none. Irritating." },
+      { "id": "ladybug-autumn.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. A proper harvest. I’m warmer than my cider." },
+      { "id": "ladybug-autumn.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Not a leaf on the path. Take a walk." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-autumn.freeGap.any", "mood": "smug", "text": "Press “{task}” into those {minutes} free minutes, like a leaf in a heavy book. It’ll keep." },
+      { "id": "ladybug-autumn.freeGap.any-second", "mood": "pleased", "text": "I found {minutes} minutes. “{task}” belongs there. Go." }
+    ],
+    "idle": [
+      { "id": "ladybug-autumn.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Tea’s gone cold and {hours} hours drifted by. Rake one small task into the pile." },
+      { "id": "ladybug-autumn.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Fog rolled in {hours} hours ago and nothing’s moved. Find the path’s first stone. Any small task." },
+      { "id": "ladybug-autumn.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It won’t fall off on its own. Split it." },
+      { "id": "ladybug-autumn.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” again. Snoozed. I sketched a little sad face beside it. Shrink it." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-autumn.endOfDay.any", "mood": "sleepy", "text": "{time}. Dusk comes early now. Put your tools down." },
+      { "id": "ladybug-autumn.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Close the sketchbook. Tomorrow has fresh pages." },
+      { "id": "ladybug-autumn.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked today. The leaves still fell. Tomorrow, one task. Small." },
+      { "id": "ladybug-autumn.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done before {time}. I drew them all in. Exquisite day." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-autumn.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in total. My sketchbook is nearly full. Of you." },
+      { "id": "ladybug-autumn.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks, all-time. More than leaves on my favourite tree. I counted." },
+      { "id": "ladybug-autumn.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays without a break. A perfect line of brushstrokes." },
+      { "id": "ladybug-autumn.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-day streak. I tried to find a skipped day. Couldn’t." },
+      { "id": "ladybug-autumn.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a new record. I’m framing it." },
+      { "id": "ladybug-autumn.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever, {count}. Not bad. Exceptionally not bad." },
+      { "id": "ladybug-autumn.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Record. I need a bigger canvas." },
+      { "id": "ladybug-autumn.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. My beret nearly fell off. Nearly." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-autumn.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}” earned. I painted a tiny maple leaf beside it." },
+      { "id": "ladybug-autumn.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I spotted it coming weeks ago. Well done anyway." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-autumn.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. Neat as a stack of raked leaves." },
+      { "id": "ladybug-autumn.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done. I inspected every corner. Nothing out of place. Hmph. Good." },
+      { "id": "ladybug-autumn.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "You skipped it. Write down one loose end before the wind takes it." },
+      { "id": "ladybug-autumn.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. Fine. Look at Now before you wander off." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-autumn.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Ripe and gathered. My best dot goes here." },
+      { "id": "ladybug-autumn.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did “{goal}”. I’m pretending not to smile under the beret." },
+      { "id": "ladybug-autumn.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropping “{goal}” is like raking. Clears the ground. Good." },
+      { "id": "ladybug-autumn.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” let go, like a leaf in the wind. Graceful. Sensible." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-autumn.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. My critique: nothing. Rare." },
+      { "id": "ladybug-autumn.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” holding steady. Same brush, same strokes next week." },
+      { "id": "ladybug-autumn.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is ripening slowly. One small step on the calendar, please." },
+      { "id": "ladybug-autumn.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” barely budged. Sketch the next tiny step and do it." },
+      { "id": "ladybug-autumn.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the mud. What’s under the wheel?" },
+      { "id": "ladybug-autumn.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t budged. Name one obstacle. Write it down." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-autumn.inboxCleared.any", "mood": "proud", "text": "Empty inbox! It hit {count} at its peak. Now it’s a swept path." },
+      { "id": "ladybug-autumn.inboxCleared.any-second", "mood": "pleased", "text": "Inbox clear. I checked the corners for strays. None." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-autumn.projectSwapped.any", "mood": "pleased", "text": "“{project}” is on the easel now. Draw the first line." },
+      { "id": "ladybug-autumn.projectSwapped.any-second", "mood": "smug", "text": "So it’s “{project}” this season. Fine choice. First task?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-autumn.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. A blank patch of canvas again. Lovely." },
+      { "id": "ladybug-autumn.taskDropped.any-second", "mood": "smug", "text": "{days} days “{task}” sat there. Let it fall. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-autumn.welcomeBack.any", "mood": "pleased", "text": "The leaves turned while you were gone {days} days. Open Now and take the top one." },
+      { "id": "ladybug-autumn.welcomeBack.any-second", "mood": "worried", "text": "{days} days and not one tick? Fine. I kept the sketchbook open. Ease in with one task." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-autumn.weekRecap.any", "mood": "smug", "text": "Last week’s in the sketchbook. Pick one line to redraw this week." },
+      { "id": "ladybug-autumn.weekRecap.any-second", "mood": "proud", "text": "{done} last week. I painted every one. My hand hurts. Worth it." },
+      { "id": "ladybug-autumn.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A blank page last week. That’s fine. First stroke today." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-autumn.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks are pressed flat in my sketchbook for your days off. Not a crease. Today’s page first." },
+      { "id": "ladybug-autumn.streaksSafe.any-second", "mood": "sleepy", "text": "Wrap up today. Then time off pauses your daily streaks. I’ll keep them pressed." }
+    ]
+  }
+}

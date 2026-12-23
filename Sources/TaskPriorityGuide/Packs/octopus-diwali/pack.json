@@ -1,0 +1,128 @@
+{
+  "id": "octopus-diwali",
+  "name": "Tako · Diwali",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a marigold headband with a gold diya charm who tries to light eight lamps at once and asks you to keep just one task glowing.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-diwali.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been in the dark since {when}. Light one small lamp on it. Start now." },
+      { "id": "octopus-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} passed and “{task}” still waits. I’m juggling diyas. You take this one." },
+      { "id": "octopus-diwali.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Between rangoli and visitors, was “{appointment}” on {day} kept? Mark it Done in Missed, or Drop it." },
+      { "id": "octopus-diwali.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "I’m holding eight diyas and still noticed “{appointment}” on {day}. Missed needs one tap." }
+    ],
+    "headsUp": [
+      { "id": "octopus-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Put down the sweets. Go." },
+      { "id": "octopus-diwali.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} minutes and {travel} min away. Streets are full. Leave early." },
+      { "id": "octopus-diwali.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "{minutes} min until “{event}”. I’d string three garlands by then. You get your shoes." },
+      { "id": "octopus-diwali.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "My diya charm is glowing. That’s a sign. Start “{task}”." },
+      { "id": "octopus-diwali.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is next. Like lighting the first lamp. One flame." },
+      { "id": "octopus-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back. Send a short note with your festival wishes." },
+      { "id": "octopus-diwali.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}”. A friendly nudge before the celebrations get busy." },
+      { "id": "octopus-diwali.headsUp.followup-third", "mood": "pleased", "when": ["followUp"], "text": "Send {person} warm Diwali wishes and a quick question about “{waiting}”." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose today’s one lamp to light first." },
+      { "id": "octopus-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The diyas can keep watch tonight. Lists closed, you’re off." },
+      { "id": "octopus-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Rangoli takes care, one colour at a time. Look at each project that way." },
+      { "id": "octopus-diwali.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A bright moment to look back. Light it up." },
+      { "id": "octopus-diwali.ritualDue.any", "mood": "smug", "text": "Ritual time. I tried lighting every wick in one go and singed an arm. You do it properly." }
+    ],
+    "overLimit": [
+      { "id": "octopus-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. I’m holding six diyas and even I know that’s too many. Park one." },
+      { "id": "octopus-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, and {limit} is your limit. A rangoli needs space. Remove one." },
+      { "id": "octopus-diwali.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today, during a festival? Keep {limit}. Save the rest." },
+      { "id": "octopus-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is brighter than it should be. Too many bookings. Move one." },
+      { "id": "octopus-diwali.overLimit.any", "mood": "annoyed", "text": "You’re holding too much, like me with eight diyas. Set one down safely." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-diwali.inboxGrowing.any", "mood": "annoyed", "text": "Boxes of sweets keep arriving, and Inbox has {count} too. Open one and decide what it is." },
+      { "id": "octopus-diwali.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Clean it like a house before Diwali. Begin at the door." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-diwali.projectStarving.any", "mood": "worried", "text": "“{project}” is sitting in the dark. I’d bring it a lamp, but my arms are full. You bring it one task." },
+      { "id": "octopus-diwali.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sitting in the dark corner. Bring it a light, or let it go." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-diwali.taskCompleted.any", "mood": "pleased", "text": "Done! One more lamp lit. I’d clap, but I’m holding matches." },
+      { "id": "octopus-diwali.taskCompleted.any-second", "mood": "smug", "text": "Finished. Glowing a bit, aren’t you? Fine. You earned it." },
+      { "id": "octopus-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Your row of lamps is getting long. Beautiful." },
+      { "id": "octopus-diwali.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go share sweets with someone." }
+    ],
+    "freeGap": [
+      { "id": "octopus-diwali.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. One wick, one flame: “{task}”. Not eight wicks. Ask me how I know." },
+      { "id": "octopus-diwali.freeGap.any-second", "mood": "pleased", "text": "A pocket of time. Exactly the right size for “{task}”." }
+    ],
+    "idle": [
+      { "id": "octopus-diwali.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a flicker. Busy with family? When you’re ready, one small task." },
+      { "id": "octopus-diwali.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Too many sweets? Start with the easiest thing." },
+      { "id": "octopus-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes. “{task}” has been sitting by the unlit lamps all week. Light it now, or let it go." },
+      { "id": "octopus-diwali.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps getting set aside. Find its first spark. A small step." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-diwali.endOfDay.any", "mood": "sleepy", "text": "{time}. Lamps can glow without you. Let go." },
+      { "id": "octopus-diwali.endOfDay.any-second", "mood": "pleased", "text": "{time}, and the sky is about to light up. The lists are dull by comparison. Close them." },
+      { "id": "octopus-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Festivals fill days differently. Light one lamp tomorrow." },
+      { "id": "octopus-diwali.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. Go enjoy the sweets. All of them. Well. Some." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "If every Done were a diya, your {count} would light the whole street. I’d still be on number eight." },
+      { "id": "octopus-diwali.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} total. More than the marigolds on my headband." },
+      { "id": "octopus-diwali.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "No flicker for {days} workdays. I’m shielding that flame with three arms." },
+      { "id": "octopus-diwali.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. That’s a lot of lamps kept lit." },
+      { "id": "octopus-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A record week of {count}. Sparklers in four arms. The other four are holding the bucket." },
+      { "id": "octopus-diwali.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. Shining a bit brightly, aren’t we?" },
+      { "id": "octopus-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day. New best! Rest and eat something sweet." },
+      { "id": "octopus-diwali.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record day, {count}. My headband petals are fluttering." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-diwali.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! A golden light. I’m so proud. Grudgingly." },
+      { "id": "octopus-diwali.achievementUnlocked.any-second", "mood": "pleased", "text": "You earned “{achievement}”. Put it next to the brightest lamp." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Swept clean, lamps lit." },
+      { "id": "octopus-diwali.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Tidy as fresh rangoli. Lovely work." },
+      { "id": "octopus-diwali.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time. A busy week. Write one line for later." },
+      { "id": "octopus-diwali.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. I’ll keep a lamp on for it." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Brighter than any firework. Hug time." },
+      { "id": "octopus-diwali.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Light shines on hard work. Well done." },
+      { "id": "octopus-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Clearing space for the new. A good choice." },
+      { "id": "octopus-diwali.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is gone. Fresh start. I’m still juggling seven lamps." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track, flame steady. I’m cupping it with two arms just in case." },
+      { "id": "octopus-diwali.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. Look at you, all lit up." },
+      { "id": "octopus-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is flickering. Top it up with one session this week." },
+      { "id": "octopus-diwali.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. More oil, less waiting. One step today." },
+      { "id": "octopus-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Family’s around. Ask someone for help." },
+      { "id": "octopus-diwali.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t moving. What’s the first tiny spark? Do that." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-diwali.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} items sorted. Clean house, bright home." },
+      { "id": "octopus-diwali.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Swept and shining." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-diwali.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your active project now. Keep its lamp lit." },
+      { "id": "octopus-diwali.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” gets the light. Good. The others can wait in the shade." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-diwali.taskDropped.any", "mood": "pleased", "text": "Out goes “{task}”. Like the old clutter before the festival, it doesn’t come back in." },
+      { "id": "octopus-diwali.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. Like dust before Diwali. Fresh." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-diwali.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Happy Diwali. Have a look at Now. One task." },
+      { "id": "octopus-diwali.welcomeBack.any-second", "mood": "worried", "text": "Oh, you’re back. {days} days. Don’t rush to light everything. Now has one small thing." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-diwali.weekRecap.any", "mood": "smug", "text": "New week. Which task gets the first flame?" },
+      { "id": "octopus-diwali.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. A bright week. Fine, a dazzling one." },
+      { "id": "octopus-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was dark on the list. Light one small thing today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-diwali.streaksSafe.any", "mood": "pleased", "text": "Days off, lamps glowing, daily streaks paused and safe with me. One condition: today’s task gets finished." },
+      { "id": "octopus-diwali.streaksSafe.any-second", "mood": "smug", "text": "Through the time off, I’ll keep your daily streaks glowing. But today, finish the one thing." }
+    ]
+  }
+}

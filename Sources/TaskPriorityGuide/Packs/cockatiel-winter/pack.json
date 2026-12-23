@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-winter",
+  "name": "Pico · Winter",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a snowflake pompom beanie who fluffs up to scold your timing, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-winter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” froze solid at {when}. Chip off a small corner and get it moving." },
+      { "id": "cockatiel-winter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Brrr. “{task}” was due {when}. Thaw it out with five minutes of work." },
+      { "id": "cockatiel-winter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Snowed in on {day}? “{appointment}” waits in Missed. Done or Drop, your call." },
+      { "id": "cockatiel-winter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” ({day}) is still shivering in Missed. Give it an ending." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-winter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Boots, scarf, beanie. In that order." },
+      { "id": "cockatiel-winter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” is in {minutes} min. Stop warming your hands and wrap up." },
+      { "id": "cockatiel-winter.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Icy roads and {travel} min of travel. “{event}” starts in {minutes}. Leave now." },
+      { "id": "cockatiel-winter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Cue for “{task}”. My pompom is bouncing. That means now." },
+      { "id": "cockatiel-winter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. Warm up those fingers and play it." },
+      { "id": "cockatiel-winter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is stuck in a snowdrift somewhere. Send a polite reminder." },
+      { "id": "cockatiel-winter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Still no word on “{waiting}”? A short, warm message usually melts the silence." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-winter.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Short days, darling. Choose the first task before the light goes." },
+      { "id": "cockatiel-winter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note tomorrow’s first step, then go curl up somewhere warm." },
+      { "id": "cockatiel-winter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. My beanie pompom is the baton. Which numbers stay in the winter show?" },
+      { "id": "cockatiel-winter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. The year’s nearly packed in snow. Which tracks are yours?" },
+      { "id": "cockatiel-winter.ritualDue.any", "mood": "smug", "text": "Ritual o’clock. I’m too fluffed up to wait in the cold. Open it." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-winter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in one sled meant for {limit}. Tip one off." },
+      { "id": "cockatiel-winter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and the limit is {limit}. Too many layers. Take one off." },
+      { "id": "cockatiel-winter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned on a short winter day? {limit} at most. Move the rest." },
+      { "id": "cockatiel-winter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is packed like a snowbank. Clear one thing before it collapses." },
+      { "id": "cockatiel-winter.overLimit.any", "mood": "annoyed", "text": "You’re carrying too much in this weather. Put something down. Today." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-winter.inboxGrowing.any", "mood": "annoyed", "text": "{count} items drifting into the Inbox. Shovel a path through the first few." },
+      { "id": "cockatiel-winter.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is snowing again. Sort one before it buries the door." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-winter.projectStarving.any", "mood": "worried", "text": "“{project}” is shivering in the wings without a cue. One small rehearsal, please." },
+      { "id": "cockatiel-winter.projectStarving.any-second", "mood": "annoyed", "text": "No one’s checked on “{project}” in ages. It’s freezing out there. One step." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-winter.taskCompleted.any", "mood": "pleased", "text": "Done! I’d clap, but my wings are tucked in for warmth. Imagine it." },
+      { "id": "cockatiel-winter.taskCompleted.any-second", "mood": "smug", "text": "Finished. Look at you, moving faster than the ice melts." },
+      { "id": "cockatiel-winter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done already! I’m so fluffed up I look like a snowball." },
+      { "id": "cockatiel-winter.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s empty. Curtain down, darling. I’ll sing a lullaby. Cocoa first." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-winter.freeGap.any", "mood": "pleased", "text": "{minutes} cosy minutes free. Curl up with “{task}” and start." },
+      { "id": "cockatiel-winter.freeGap.any-second", "mood": "smug", "text": "You have {minutes} min. “{task}” fits. Better than staring at the snow." }
+    ],
+    "idle": [
+      { "id": "cockatiel-winter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of hibernating. I understand. Now one small, warm task." },
+      { "id": "cockatiel-winter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours of silence. Frozen up? Start with the smallest thing." },
+      { "id": "cockatiel-winter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, Snoozed again. It isn’t spring yet, but it won’t wait that long. Start or Drop." },
+      { "id": "cockatiel-winter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has been on ice three times. Scrape off one small step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-winter.endOfDay.any", "mood": "sleepy", "text": "{time} and dark already. Close the laptop. Socks on. Rest." },
+      { "id": "cockatiel-winter.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. The snow can fall without your supervision. Done for today." },
+      { "id": "cockatiel-winter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A frozen day, nothing finished. It happens. Pick one easy task for tomorrow." },
+      { "id": "cockatiel-winter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done on a short day. That’s a warm, glowing finish. Go rest." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-winter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones, all time! I’m whistling so loud my beanie pompom is bouncing." },
+      { "id": "cockatiel-winter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished overall. I’m warmer just thinking about it." },
+      { "id": "cockatiel-winter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row, even in this cold. My pompom salutes you." },
+      { "id": "cockatiel-winter.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days}-day streak. Not even a blizzard stopped you. Annoying." },
+      { "id": "cockatiel-winter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} done this week, a record! I’m singing loud enough to shake the icicles." },
+      { "id": "cockatiel-winter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week so far: {count}. Winter suits you. I won’t say it twice." },
+      { "id": "cockatiel-winter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Record day, {count}! I’ve puffed up to twice my size." },
+      { "id": "cockatiel-winter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "{count} in one day. A new best. Now thaw out on the sofa." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-winter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Here, take a snowflake off my beanie. Keep it cold." },
+      { "id": "cockatiel-winter.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. Frosty work. Yes, that’s a compliment." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-winter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Tidy as fresh snow. I’ll sing you warm." },
+      { "id": "cockatiel-winter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "All finished. You did that while I sat by the fire. Impressive." },
+      { "id": "cockatiel-winter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Too cold to bother, I bet. Scribble tomorrow’s first step before you thaw out." },
+      { "id": "cockatiel-winter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Ritual left out in the cold? I’ll forgive you. Warm up with one easy task instead." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-winter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”! Done! I’m doing my winter solo, the one with the high notes." },
+      { "id": "cockatiel-winter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Hot chocolate on me. Well, on you. I’m a bird." },
+      { "id": "cockatiel-winter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” put away for good. Less to shovel. Wise." },
+      { "id": "cockatiel-winter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You dropped “{goal}”. One less thing in the snow. Now the path is clear." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-winter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving well, even in winter. Keep this pace." },
+      { "id": "cockatiel-winter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on schedule. Steady as a snowfall. Don’t rush it." },
+      { "id": "cockatiel-winter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow in this cold. Book one short session this week." },
+      { "id": "cockatiel-winter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling through a snowdrift. Shrink the next step." },
+      { "id": "cockatiel-winter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is frozen in place. What’s the very next action? Write it." },
+      { "id": "cockatiel-winter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t budged. Pick one icy patch and break it." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-winter.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} items shovelled away. A clean white field." },
+      { "id": "cockatiel-winter.inboxCleared.any-second", "mood": "pleased", "text": "Not a flake left in the Inbox. Quiet as snow. I love it." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-winter.projectSwapped.any", "mood": "pleased", "text": "New headliner for the winter show: “{project}”. Shake the snow off its costume and cue its first task." },
+      { "id": "cockatiel-winter.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the seat by the fire. Earn it with one step." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-winter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter load for the cold months. Good." },
+      { "id": "cockatiel-winter.taskDropped.any-second", "mood": "smug", "text": "{days} days frozen in place, and “{task}” is gone at last. Finally." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-winter.welcomeBack.any", "mood": "pleased", "text": "{days} days away! Did you hibernate? Shake off the frost and open Now." },
+      { "id": "cockatiel-winter.welcomeBack.any-second", "mood": "worried", "text": "{days} days gone and your feathers look stiff. Stretch, then let Today show you one thing." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-winter.weekRecap.any", "mood": "smug", "text": "One more week under the snow. What would you keep from it?" },
+      { "id": "cockatiel-winter.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Warm work in cold weather. Which was best?" },
+      { "id": "cockatiel-winter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. Winter does that. Start this one with something small." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-winter.streaksSafe.any", "mood": "sleepy", "text": "Your days off tuck your daily streaks under a warm blanket. Finish today’s list before you go." },
+      { "id": "cockatiel-winter.streaksSafe.any-second", "mood": "smug", "text": "Daily streaks don’t freeze on days off. They just wait. Close today properly first." }
+    ]
+  }
+}

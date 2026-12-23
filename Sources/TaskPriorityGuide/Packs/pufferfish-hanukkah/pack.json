@@ -1,0 +1,130 @@
+{
+  "id": "pufferfish-hanukkah",
+  "name": "Fugu · Hanukkah",
+  "theme": "seasonal",
+  "tone": "A prickly pufferfish with a blue and silver dreidel clip who swells when your evenings fill with work, then saves the candle-lighting hour for you.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "pufferfish-hanukkah.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Spin the dreidel all you like. “{task}” was still due {when}. Do one bit." },
+      { "id": "pufferfish-hanukkah.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} went by without “{task}”. I’m fully inflated. Start with a tiny step." },
+      { "id": "pufferfish-hanukkah.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” from {day} landed in Missed. Choose Done or Drop before the candles." },
+      { "id": "pufferfish-hanukkah.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Something left over in Missed: “{appointment}”, {day}. Done or Drop, and it’s settled." }
+    ],
+    "headsUp": [
+      { "id": "pufferfish-hanukkah.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "It gets dark early. “{event}” is in {minutes} min. Go now, calmly." },
+      { "id": "pufferfish-hanukkah.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min. Leave the latkes alone for a moment. Get ready." },
+      { "id": "pufferfish-hanukkah.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Travel is {travel} min, and “{event}” starts in {minutes}. Off you go, scarf on." },
+      { "id": "pufferfish-hanukkah.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "My dreidel clip landed on “{task}”. Its call, not mine." },
+      { "id": "pufferfish-hanukkah.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "A small light for “{task}”. One candle at a time, and this is the next." },
+      { "id": "pufferfish-hanukkah.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No reply on “{waiting}” yet. A short, polite message. I’ll keep my spines in." },
+      { "id": "pufferfish-hanukkah.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Happy Hanukkah to {person}, plus a quick line about “{waiting}”. Done." },
+      { "id": "pufferfish-hanukkah.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is still pending. One gentle nudge, then put it out of mind." }
+    ],
+    "ritualDue": [
+      { "id": "pufferfish-hanukkah.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Mark candle-lighting first. Work goes in around it." },
+      { "id": "pufferfish-hanukkah.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The menorah is waiting. Let the laptop go dark." },
+      { "id": "pufferfish-hanukkah.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Eight nights fill a week fast. What can you clear away?" },
+      { "id": "pufferfish-hanukkah.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. What small lights kept you going this year? Keep those." },
+      { "id": "pufferfish-hanukkah.ritualDue.any", "mood": "smug", "text": "There’s a ritual for you. Short and steady. Then back to the evening." }
+    ],
+    "overLimit": [
+      { "id": "pufferfish-hanukkah.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{limit} {kind} projects was the deal. You’ve got {projects}. Put one on the shelf." },
+      { "id": "pufferfish-hanukkah.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "You allowed {limit} goals. There are {goals}. My silver clip is trembling. Let one go." },
+      { "id": "pufferfish-hanukkah.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "A plan of {tasks} tasks during Hanukkah? I’m swelling. {limit}, please." },
+      { "id": "pufferfish-hanukkah.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your evenings are filling up with work. Free at least one for the candles." },
+      { "id": "pufferfish-hanukkah.overLimit.any", "mood": "annoyed", "text": "It’s too much, and I’m the shape of a jelly doughnut now. Drop one thing." }
+    ],
+    "inboxGrowing": [
+      { "id": "pufferfish-hanukkah.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the Inbox, stacking up like plates after latkes. Clear the first." },
+      { "id": "pufferfish-hanukkah.inboxGrowing.any-second", "mood": "smug", "text": "{count} waiting. Spin for it if you like. Then sort whatever’s on top." }
+    ],
+    "projectStarving": [
+      { "id": "pufferfish-hanukkah.projectStarving.any", "mood": "worried", "text": "“{project}” is swimming in the dark. Light one candle for it: a single small task." },
+      { "id": "pufferfish-hanukkah.projectStarving.any-second", "mood": "annoyed", "text": "Hmph. “{project}” hasn’t seen a single task lately. Add a small one." }
+    ],
+    "taskCompleted": [
+      { "id": "pufferfish-hanukkah.taskCompleted.any", "mood": "smug", "text": "Done. Gimel. You get the whole pot. I’m only slightly impressed." },
+      { "id": "pufferfish-hanukkah.taskCompleted.any-second", "mood": "pleased", "text": "Another one finished. A little brighter in here. I let out some air." },
+      { "id": "pufferfish-hanukkah.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, like candles in a row. I’m round and glowing." },
+      { "id": "pufferfish-hanukkah.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go play dreidel. I’ll keep score." }
+    ],
+    "freeGap": [
+      { "id": "pufferfish-hanukkah.freeGap.any", "mood": "smug", "text": "You have {minutes} minutes. “{task}” fits. One candle, not eight." },
+      { "id": "pufferfish-hanukkah.freeGap.any-second", "mood": "pleased", "text": "A quiet moment for “{task}”. Then a warm latke, if any are left." },
+      { "id": "pufferfish-hanukkah.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Plenty of room. Begin “{task}”, and protect the evening for family." },
+      { "id": "pufferfish-hanukkah.freeGap.short", "mood": "smug", "when": ["short"], "text": "Not much time. “{task}” and stop. The rest is yours." }
+    ],
+    "idle": [
+      { "id": "pufferfish-hanukkah.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Cosy by the candles? Lovely. Try a small task after." },
+      { "id": "pufferfish-hanukkah.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours have passed with nothing ticked. Choose something light to begin." },
+      { "id": "pufferfish-hanukkah.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps landing on nun. Nothing happens. Make it smaller." },
+      { "id": "pufferfish-hanukkah.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "Three times now, “{task}” got pushed back. What’s prickly about it? Name it." }
+    ],
+    "endOfDay": [
+      { "id": "pufferfish-hanukkah.endOfDay.any", "mood": "sleepy", "text": "{time}, and the windows are glowing. Put work away." },
+      { "id": "pufferfish-hanukkah.endOfDay.any-second", "mood": "annoyed", "text": "{time}. Candles before cursors. I’m sitting on the trackpad until you stop." },
+      { "id": "pufferfish-hanukkah.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing got done today. One small light is enough to start tomorrow. Rest now." },
+      { "id": "pufferfish-hanukkah.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. A bright night. Go enjoy it." }
+    ],
+    "statsMilestone": [
+      { "id": "pufferfish-hanukkah.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "All-time Dones: {count}. Eight nights couldn’t hold them. I’m puffed with pride." },
+      { "id": "pufferfish-hanukkah.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "Your all-time tally reached {count}. Fine. I’m impressed. Don’t spin it." },
+      { "id": "pufferfish-hanukkah.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays and counting, one after another, like candles. Keep it gentle." },
+      { "id": "pufferfish-hanukkah.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A streak of {days} days. Good. If it starts to feel tight, ease off." },
+      { "id": "pufferfish-hanukkah.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! My dreidel clip won’t stop spinning." },
+      { "id": "pufferfish-hanukkah.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Your best week, {count}. Spend a few evenings on nothing at all." },
+      { "id": "pufferfish-hanukkah.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day, your best. Enough. Light the candles." },
+      { "id": "pufferfish-hanukkah.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New one-day record: {count}. Lovely. Now stop before I pop." }
+    ],
+    "achievementUnlocked": [
+      { "id": "pufferfish-hanukkah.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Brighter than the whole menorah. I’m inflated with pride." },
+      { "id": "pufferfish-hanukkah.achievementUnlocked.any-second", "mood": "pleased", "text": "You unlocked “{achievement}”. A gift for every night? This one counts twice." }
+    ],
+    "ritualFinished": [
+      { "id": "pufferfish-hanukkah.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. Quiet, clear, and glowing. I’m my normal size again." },
+      { "id": "pufferfish-hanukkah.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "You did the ritual. Small, steady, like the first candle. Good." },
+      { "id": "pufferfish-hanukkah.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Fine. Leave yourself one note for tomorrow before you go." },
+      { "id": "pufferfish-hanukkah.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual tonight. Okay. Peek at tomorrow so it doesn’t catch you out." }
+    ],
+    "goalClosed": [
+      { "id": "pufferfish-hanukkah.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! A light that lasted. I’m puffed with pride." },
+      { "id": "pufferfish-hanukkah.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You did it: “{goal}”. I’d hand you gelt, but I ate it." },
+      { "id": "pufferfish-hanukkah.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Making space is a good thing. I can breathe." },
+      { "id": "pufferfish-hanukkah.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Goodbye, “{goal}”. Fewer things to juggle, more evenings to enjoy." }
+    ],
+    "goalCheckedIn": [
+      { "id": "pufferfish-hanukkah.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on schedule. Leave it be. Have a doughnut." },
+      { "id": "pufferfish-hanukkah.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "Good news on “{goal}”: it’s on track. I’m deflated with relief." },
+      { "id": "pufferfish-hanukkah.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Small light still counts. Pick one step." },
+      { "id": "pufferfish-hanukkah.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” has slowed right down. Give it a step you can finish tonight." },
+      { "id": "pufferfish-hanukkah.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has stalled. Talk it through over latkes. What would make the next step obvious?" },
+      { "id": "pufferfish-hanukkah.goalCheckedIn.stuck-second", "mood": "smug", "when": ["stuck"], "text": "“{goal}” won’t spin. Change the plan, not how hard you push." }
+    ],
+    "inboxCleared": [
+      { "id": "pufferfish-hanukkah.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} items sorted. I’m spinning like a dreidel." },
+      { "id": "pufferfish-hanukkah.inboxCleared.any-second", "mood": "pleased", "text": "An empty Inbox. Peaceful, like the house after candle-lighting." }
+    ],
+    "projectSwapped": [
+      { "id": "pufferfish-hanukkah.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active. My dreidel clip spun once. Start with one small step." },
+      { "id": "pufferfish-hanukkah.projectSwapped.any-second", "mood": "smug", "text": "You brought in “{project}”. Good pick. One task to start." }
+    ],
+    "taskDropped": [
+      { "id": "pufferfish-hanukkah.taskDropped.any", "mood": "pleased", "text": "Dropped “{task}”, {days} days old. That frees a whole evening." },
+      { "id": "pufferfish-hanukkah.taskDropped.any-second", "mood": "smug", "text": "Off it goes, “{task}”. I feel smaller. Thank you." }
+    ],
+    "welcomeBack": [
+      { "id": "pufferfish-hanukkah.welcomeBack.any", "mood": "pleased", "text": "Welcome back after {days} days. Happy Hanukkah. Now has a gentle start." },
+      { "id": "pufferfish-hanukkah.welcomeBack.any-second", "mood": "worried", "text": "Oh, it’s you, {days} days later. Hmph. Slowly now. Let Now pick one thing for you." }
+    ],
+    "weekRecap": [
+      { "id": "pufferfish-hanukkah.weekRecap.any", "mood": "smug", "text": "Last week’s lights are out. What crowded your evenings? Keep it out this week." },
+      { "id": "pufferfish-hanukkah.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Well spent. Guard your evenings this week." },
+      { "id": "pufferfish-hanukkah.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week passed with nothing Done. Evenings were for family. One small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "pufferfish-hanukkah.streaksSafe.any", "mood": "pleased", "text": "Candles tonight, rest on your days off. Not one daily streak breaks while they’re paused. Today first." },
+      { "id": "pufferfish-hanukkah.streaksSafe.any-second", "mood": "smug", "text": "Days off? Your daily streaks are paused and perfectly safe. Today’s list gets finished first." }
+    ]
+  }
+}

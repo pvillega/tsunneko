@@ -7,12 +7,14 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - `reference/cat.png`: the approved cat (direction A), full body, transparent, 1199 × 1312. The first reference image for every new piece of art.
 - `reference/cat-expressions-sheet.png`: the six moods in a 3 × 2 sheet (1536 × 1024), painted from `cat.png`. The second reference for any new expression.
 - `expressions/cat-<mood>.png`: the six moods cut from the sheet (about 512 × 512, transparent): smug, pleased, annoyed, worried, sleepy, proud. These are the cat's art states.
-- `siblings/<id>.png` and `expressions/<id>-<mood>.png`: the animal guides painted from `cat.png`: fox, bunny, penguin, gecko, hedgehog and axolotl. Their fur, collar and personality are in *Animal guides* below.
-- `siblings/tsunneko-<colour>.png` and `expressions/tsunneko-<colour>-<mood>.png`: the colour cats, Tsunneko recoloured with its pose, face and collar tag kept: red (Hinoko), yellow (Kinako), green (Matcha), blue (Aoi), pink (Momo) and slate (Sumi). Each sheet was painted from the colour cat's full body with `reference/cat-expressions-sheet.png` as a second reference for layout and poses.
-- `siblings/tsunneko-<season>.png` and `expressions/tsunneko-<season>-<mood>.png`: the seasonal Tsunnekos, the same cat with a seasonal accessory and collar: christmas (Noel), halloween (Hex), easter (Bun), summer (Sol), winter (Yuki), spring (Sakura), autumn (Momiji), valentine (Kokoro) and newyear (Kira). Hats and bunny ears reach above the cat's ears.
+- `siblings/<id>.png` and `expressions/<id>-<mood>.png`: the 16 animal guides painted from `cat.png`: fox, bunny, penguin, gecko, hedgehog, axolotl, owl, cockatiel, crocodile, turtle, raccoon, bee, ladybug, octopus, pufferfish and bat. Their fur, collar and personality are in *Animal guides* below.
+- `siblings/tsunneko-<colour>.png` and `expressions/tsunneko-<colour>-<mood>.png`: the 12 colour cats, Tsunneko recoloured with its pose, face and collar tag kept: red (Hinoko), yellow (Kinako), green (Matcha), blue (Aoi), pink (Momo), slate (Sumi), orange (Mikan), purple (Sumire), black (Kuro), white (Shiro), turquoise (Nagi) and cocoa (Cacao). Each sheet was painted from the colour cat's full body with `reference/cat-expressions-sheet.png` as a second reference for layout and poses.
+- `siblings/tsunneko-<occasion>.png` and `expressions/tsunneko-<occasion>-<mood>.png`: Tsunneko's own 16 occasions, painted with the accessory and collar: spring (Sakura), summer (Sol), autumn (Momiji), winter (Yuki), newyear (Kira), lunarnewyear (Deng), valentine (Kokoro), stpatrick (Clover), easter (Bun), halloween (Hex), christmas (Noel), diwali, eid and hanukkah (named Tsunneko · Diwali and so on), birthday (Pip) and graduation (Dean). Hats and bunny ears reach above the cat's ears.
+- `outfits/`: every animal and colour cat in all 16 occasions (`<id>-<occasion>`, such as `owl-christmas` or `tsunneko-red-christmas`), built from compact sources instead of painted per pose. See *Outfits* below.
+- `cut.py`: cuts painted figures out of a painter image into trimmed transparent PNGs, dropping a neighbour's stray ear or tail and the haze around each figure (`uv run --with pillow --with numpy --with scipy design/mascot/cut.py IMAGE COLS HEIGHT OUT…`). The colour cats' annoyed poses were repainted one at a time with the "one new expression" template, passing the cat's `siblings/` image and `expressions/cat-annoyed.png`, then cut with it.
 - `rig/mascot.py`: procedural Blender 4.5 script that builds a mascot on the shared rig and renders a turnaround, the expressions, a 3 s idle loop, a lineup, or exports glb, usdz and blend.
 - `rig/run_all.sh`: runs every mode into `rig/r/` (generated output, not committed).
-- `rig/cat-idle-sheet-256.webp`: the cat's idle loop from the rig, 72 frames at 24 fps in a 12 × 6 grid of 256 px cells.
+- `rig/cat-idle-sheet-256.webp`: the cat's idle loop from the rig, 72 frames at 24 fps in a 12 × 6 grid of 256 px cells. The app doesn't use it: guides are stills that the app bobs gently.
 
 ## Rules every guide follows
 
@@ -22,7 +24,7 @@ Source art, generation templates and the 3D rig for Tsunneko's guide mascots. Th
 - Match the three-quarter pose in `reference/cat.png`. The guide sits to the left of the text and looks toward it.
 - Every guide ships seven full-body stills: idle, smug, pleased, annoyed, worried, sleepy and proud. Keep the camera and proportions consistent across all seven.
 - Deliver tightly trimmed transparent RGBA PNGs, about 400–512 px on the long side or larger. Include the whole silhouette, even tall hats, ears and tails. The exporter fits it inside 448 × 448 px, centered horizontally in a transparent 512 × 512 px cell with its feet at y=472, so the guide stays level beside its speech. It then scales the cell to 176 × 176 px, @2x of the 88 pt portrait that the menu and Settings draw. Keep the design files at full size: they are the source for a larger export if the portrait grows.
-- Palette anchors: the app icon's indigo `#4B3FE0` to violet `#A23BE8`. Cat fur `#EEEAFB`, the animal guides as in their table; colour cats red `#E8676B`, yellow `#F5D565`, green `#A9D49B`, blue `#86BDF0`, pink `#F5A3C7`, slate `#7A809C`. A new guide picks a fur colour that differs clearly from these and reads on light and dark menus.
+- Palette anchors: the app icon's indigo `#4B3FE0` to violet `#A23BE8`. Cat fur `#EEEAFB`, the animal guides as in their table; colour cats red `#E8676B`, yellow `#F5D565`, green `#A9D49B`, blue `#86BDF0`, pink `#F5A3C7`, slate `#7A809C`, orange `#FF9138`, purple `#AB70EC`, black `#292438`, white (snow white with silver ear tips and icy blue eyes), turquoise `#1AC4C6`, cocoa `#995D40`. A new guide picks a fur colour that differs clearly from these and reads on light and dark menus.
 - Each guide has one personality line (the cat is a tsundere: harsh, then sweet, always useful) that its pack's lines follow.
 
 ## Animal guides
@@ -37,6 +39,18 @@ Every sibling is still a tsundere (harsh, then sweet, always useful); the line s
 | `gecko` | Yamo | mint `#8FD9A8`, teal spots | magenta `#D94FA3` | Deadpan: "whatever, I'm just on the wall", yet notices every small thing you finished. |
 | `hedgehog` | Harri | cocoa spines `#9A6A4F`, cream face `#F6E6D2` | teal `#2BB3A3` | Prickly: bristles at every new task, goes soft the moment you finally rest. |
 | `axolotl` | Upa | pink `#F7B6CF`, coral gills `#E8638F` | violet `#7A4FE0` | Sulky and dreamy: pouts that you never take breaks, cheers loudest when you do, and reminds you a bad day regrows. |
+| `owl` | Fuku | cinnamon brown, cream heart-shaped face | indigo | A stern librarian: fines you for overdue tasks in minutes, then saves you the best seat. |
+| `cockatiel` | Pico | pale lemon, orange cheeks, swept crest | turquoise | Showy: mocks your timing, then whistles you back in on the beat. |
+| `crocodile` | Wani | jade, short rounded snout, tiny teeth | tangerine | Snappy: bites big plans down to size and grins at every little win. |
+| `turtle` | Kame | olive, amber shell, small flippers | purple | Stubborn: scoffs at sprints and swims beside you for the long haul. |
+| `raccoon` | Rascal | charcoal grey with a mask, striped tail | ruby | Heckles your hoard, then digs out the one thing worth keeping. |
+| `bee` | Mitsu | golden with dark brown stripes, ball-tipped antennae, icy wings | violet | Bossy: fusses over wasted trips and saves the best honey for your break. |
+| `ladybug` | Dot | red wing cases with black dots, dark plum head, peach face | mint | Fussy: spots every tiny mistake and secretly keeps a tally of your wins. |
+| `octopus` | Tako | coral orange, tiny curled tentacles | teal | Frazzled: boasts about juggling eight things and insists you stick to one. |
+| `pufferfish` | Fugu | turquoise, cream belly, soft cone spikes | orange | Prickly: swells up at every extra demand and guards your breathing room. |
+| `bat` | Yoru | dark mulberry purple, pale mauve tummy, tiny fangs | gold | Grouchy, with sensitive ears: hears every excuse and stays up to guard your sleep. |
+
+The ten newer animals' colours were painted from words, without hex codes; sample their art when a new guide needs to differ from them.
 
 ## Making a new guide (for agents)
 
@@ -47,6 +61,23 @@ Every sibling is still a tsundere (harsh, then sweet, always useful); the line s
 5. Put the idle image in `siblings/<id>.png` and the cuts in `expressions/`. Run `design/mascot/export-app-art.sh <id>` to write the app's image sets, then add the pack's `pack.json` with its lines as `docs/mascot-packs.md` describes. The exporter reads Tsunneko's idle from `reference/cat.png` and its moods from `expressions/cat-<mood>.png`.
 
 Use Amp's painter tool or another image model that takes reference images, always with a transparent background. Painter prompts are not deterministic: generate, inspect, and regenerate rather than editing pixels by hand.
+
+## Outfits
+
+Every animal and colour cat wears the 16 shared occasions in `docs/mascot-packs.md`. Outfits are dressed, not painted: `outfits/dress.py` takes the guide's current seven poses, recolours the collar to the occasion's colour, and puts the occasion's accessory on the head, so a redrawn base pose redraws its outfits too. Only the compact sources are committed:
+
+- `outfits/hats.png`, `outfits/hats-b0.png` to `hats-b2.png` and `outfits/egg.png`: the painted accessories, cut in the order `outfits/placements/README.md` lists. Kitsu, Usami, Pengo, the newer animals and the colour cats wear `hats.png`; Yamo, Harri and Upa wear the `hats-b` sheets.
+- `outfits/placements/<base>.json`: where the accessories sit on one guide and which collar to recolour. The schema is in `outfits/placements/README.md`.
+
+Dress and export a guide's outfits, then check its contact sheets on light and dark:
+
+```sh
+uv run design/mascot/outfits/dress.py --sheet /tmp/sheets owl
+for o in spring summer autumn winter newyear lunarnewyear valentine stpatrick easter halloween \
+  christmas diwali eid hanukkah birthday graduation; do design/mascot/export-app-art.sh owl-$o; done
+```
+
+`dress.py` writes the full-size poses to `outfits/build/<id>/` (not committed), and `export-app-art.sh` reads them from there. A new accessory or occasion is painted with the "outfit or accessory" template below onto a sheet, and needs the owner's approval like a new guide. Tsunneko's own occasions are painted, not dressed.
 
 ## Painting templates
 

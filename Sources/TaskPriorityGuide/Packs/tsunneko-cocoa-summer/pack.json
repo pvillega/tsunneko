@@ -1,0 +1,159 @@
+{
+  "id": "tsunneko-cocoa-summer",
+  "name": "Cacao · Summer",
+  "theme": "seasonal",
+  "tone": "Cacao is still the café cat who sighs at every new order, and in a straw hat and sunglasses she sighs mostly at iced drinks, though your glass always gets the extra ice.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-cocoa-summer.overdue.deadline-melted", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” melted at {when}. Puddle on my counter. Mop it up with one small step." },
+      { "id": "tsunneko-cocoa-summer.overdue.deadline-ice", "mood": "worried", "when": ["deadline"], "text": "“{task}” is past due. Still salvageable. Add ice and finish the first sip." },
+      { "id": "tsunneko-cocoa-summer.overdue.deadline-sunburn", "mood": "annoyed", "when": ["deadline"], "text": "You left “{task}” out in the sun. It’s overdue and a bit pink. Do the smallest part now." },
+      { "id": "tsunneko-cocoa-summer.overdue.missed-sandy", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day}: sandy ticket, still in Missed. Done if you went, Drop if not." },
+      { "id": "tsunneko-cocoa-summer.overdue.missed-shrug", "mood": "smug", "when": ["missed"], "text": "Beach day or not, “{appointment}” on {day} wants an answer from Missed. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-cocoa-summer.headsUp.commitment-shade", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Leave the shade, grab water, go." },
+      { "id": "tsunneko-cocoa-summer.headsUp.commitment-flip-flops", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to “{event}”. Put on proper shoes. Not the flip-flops." },
+      { "id": "tsunneko-cocoa-summer.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "{travel} min to get to “{event}”, and it starts in {minutes}. Bring a bottle of water." },
+      { "id": "tsunneko-cocoa-summer.headsUp.cue-iced", "mood": "smug", "when": ["cue"], "text": "You asked for “{task}” now. Here it is. No, I won’t make it iced." },
+      { "id": "tsunneko-cocoa-summer.headsUp.cue-bell", "mood": "pleased", "when": ["cue"], "text": "Bell’s ringing for “{task}”. Quick, before the ice melts." },
+      { "id": "tsunneko-cocoa-summer.headsUp.followUp-postcard", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” is taking its sweet time, like a customer who can’t pick a flavour. Ask after it." },
+      { "id": "tsunneko-cocoa-summer.headsUp.followUp-heat", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is slow in this heat. A friendly nudge is enough." },
+      { "id": "tsunneko-cocoa-summer.headsUp.followUp-person", "mood": "annoyed", "when": ["followUp"], "text": "Ping {person} about “{waiting}”. One line. Then sit somewhere cool." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-cocoa-summer.ritualDue.dailyPlanning-before-heat", "mood": "pleased", "when": ["dailyPlanning"], "text": "Plan the day before it gets hot. The hard thing goes first, while it’s cool." },
+      { "id": "tsunneko-cocoa-summer.ritualDue.shutdown-sunset", "mood": "sleepy", "when": ["shutdown"], "text": "Sun’s going down. Shutdown time. Write tomorrow’s first order and go outside." },
+      { "id": "tsunneko-cocoa-summer.ritualDue.weeklyReview-cooler", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Clear out the cooler. Some of those tasks have gone warm." },
+      { "id": "tsunneko-cocoa-summer.ritualDue.annualReview-postcards", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. Lay the year out like holiday photos. Which ones do you keep?" },
+      { "id": "tsunneko-cocoa-summer.ritualDue.ritual-pour", "mood": "smug", "text": "Your ritual’s poured. Drink it before it goes lukewarm." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-cocoa-summer.overLimit.projects-glasses", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. I have {limit} clean glasses. Put one in Someday." },
+      { "id": "tsunneko-cocoa-summer.overLimit.projects-overheat", "mood": "worried", "when": ["projects"], "text": "Too hot to juggle {projects} {kind} projects. I said {limit}. Hmph. One goes to Someday." },
+      { "id": "tsunneko-cocoa-summer.overLimit.goals-beach-bag", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals in one beach bag. It carries {limit}. Leave some at home." },
+      { "id": "tsunneko-cocoa-summer.overLimit.goals-cool", "mood": "worried", "when": ["goals"], "text": "{goals} goals and only room for {limit}. Choose what comes on the trip." },
+      { "id": "tsunneko-cocoa-summer.overLimit.goals-area", "mood": "annoyed", "when": ["goals"], "text": "Hmph. You’ve squeezed {goals} goals onto the “{area}” sun lounger. It takes {limit}. Somebody moves." },
+      { "id": "tsunneko-cocoa-summer.overLimit.plan-orders", "mood": "annoyed", "when": ["plan"], "text": "{tasks} orders today and I can pour {limit}. Defer the rest. It’s too hot." },
+      { "id": "tsunneko-cocoa-summer.overLimit.plan-melt", "mood": "worried", "when": ["plan"], "text": "{tasks} planned? Room for {limit}. The rest will melt before you reach them." },
+      { "id": "tsunneko-cocoa-summer.overLimit.hours-sun", "mood": "worried", "when": ["hours"], "text": "This week has no spare afternoon for an ice lolly. That’s a crime. Cancel one thing." },
+      { "id": "tsunneko-cocoa-summer.overLimit.hours-fan", "mood": "annoyed", "when": ["hours"], "text": "Hmph. The week’s booked solid. Even the fan needs a break." },
+      { "id": "tsunneko-cocoa-summer.overLimit.hours-percent", "mood": "worried", "when": ["hours"], "text": "This week’s at {percent}. That’s too hot. Move something to next week." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-cocoa-summer.inboxGrowing.count-cooler", "mood": "annoyed", "text": "{count} things floating in the inbox like ice cubes. Fish one out." },
+      { "id": "tsunneko-cocoa-summer.inboxGrowing.count-sand", "mood": "smug", "text": "{count} in the inbox and sand in every one. Shake out one item." },
+      { "id": "tsunneko-cocoa-summer.inboxGrowing.days-oldest", "mood": "worried", "text": "One order’s been sitting in the inbox for {days} days. In this heat, too. Check it." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-cocoa-summer.projectStarving.project-dry", "mood": "worried", "text": "“{project}” is drying out. Five minutes on it, please." },
+      { "id": "tsunneko-cocoa-summer.projectStarving.project-umbrella", "mood": "annoyed", "text": "Nobody’s gone near “{project}” in ages. One small job for it." },
+      { "id": "tsunneko-cocoa-summer.projectStarving.project-days", "mood": "worried", "text": "“{project}”: {days} days untouched. Even cacti need watering." },
+      { "id": "tsunneko-cocoa-summer.projectStarving.project-other", "mood": "annoyed", "text": "“{other}” keeps hogging the parasol. “{project}” is down to {share}. Let it have the shade a while." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-cocoa-summer.taskCompleted.done-cold-glass", "mood": "pleased", "text": "Done. Hmph. Here, a cold glass. Don’t get used to it." },
+      { "id": "tsunneko-cocoa-summer.taskCompleted.done-ice", "mood": "smug", "text": "That one’s served. I added ice. You looked hot." },
+      { "id": "tsunneko-cocoa-summer.taskCompleted.milestone-glasses", "mood": "proud", "when": ["milestone"], "text": "{done} today. I’ve run out of clean glasses. Good." },
+      { "id": "tsunneko-cocoa-summer.taskCompleted.milestone-shade", "mood": "proud", "when": ["milestone"], "text": "{done} served today. Go sit in the shade for five minutes." },
+      { "id": "tsunneko-cocoa-summer.taskCompleted.clear-beach", "mood": "pleased", "when": ["clear"], "text": "Now’s empty. The tray’s clear. Go and find a breeze." },
+      { "id": "tsunneko-cocoa-summer.taskCompleted.clear-closed", "mood": "smug", "when": ["clear"], "text": "Now’s bare. I’m lowering the parasol. Off you go before the sun moves." },
+      { "id": "tsunneko-cocoa-summer.taskCompleted.first-morning", "mood": "pleased", "when": ["firstOfDay"], "text": "One out before the pavement gets hot. Hmph. Clever of you." },
+      { "id": "tsunneko-cocoa-summer.taskCompleted.weekday-since", "mood": "smug", "text": "That one sat on the counter since {weekday}. Glad it’s finally out." },
+      { "id": "tsunneko-cocoa-summer.taskCompleted.minutes-fast", "mood": "pleased", "text": "{minutes} min. Faster than an ice cube melts out there." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-cocoa-summer.freeGap.gap-fits", "mood": "smug", "text": "Nothing until {minutes} min from now, and it’s too hot to go out. Stay in the shade with “{task}”." },
+      { "id": "tsunneko-cocoa-summer.freeGap.gap-dip", "mood": "pleased", "text": "{minutes} min of nothing. Try “{task}”, then go dip your toes." },
+      { "id": "tsunneko-cocoa-summer.freeGap.short-sip", "mood": "worried", "when": ["short"], "text": "A short gap. Just “{task}”, one quick sip of it." },
+      { "id": "tsunneko-cocoa-summer.freeGap.long-afternoon", "mood": "pleased", "when": ["long"], "text": "A long afternoon. Sunscreen on, then “{task}” at a slow pace." },
+      { "id": "tsunneko-cocoa-summer.freeGap.event-before", "mood": "smug", "text": "“{event}” is next, and before it there’s {minutes} min. Pour “{task}” into that and stop fanning yourself." }
+    ],
+    "idle": [
+      { "id": "tsunneko-cocoa-summer.idle.idle-hours", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a tick. Too hot? Maybe you’re out. One small one later, then." },
+      { "id": "tsunneko-cocoa-summer.idle.idle-siesta", "mood": "sleepy", "when": ["idle"], "text": "A {hours}-hour siesta? I’m not judging. When you’re back, start with five minutes." },
+      { "id": "tsunneko-cocoa-summer.idle.idle-task", "mood": "smug", "when": ["idle"], "text": "The ice in your glass melted hours ago. {hours}, to be exact. “{task}” is still sitting there. One sip of it." },
+      { "id": "tsunneko-cocoa-summer.idle.snoozed-again", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed into a puddle. Hmph. Cut it smaller, or pour it away." },
+      { "id": "tsunneko-cocoa-summer.idle.snoozed-question", "mood": "worried", "when": ["snoozed"], "text": "You keep pushing “{task}” away. Is it really yours? Drop is allowed." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-cocoa-summer.endOfDay.nothing-heat", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Heat does that. Work you couldn’t tick still counts. Go home." },
+      { "id": "tsunneko-cocoa-summer.endOfDay.nothing-tide", "mood": "pleased", "when": ["nothingDone"], "text": "Nothing on the board today. The tide goes out sometimes. Rest." },
+      { "id": "tsunneko-cocoa-summer.endOfDay.time-close", "mood": "sleepy", "text": "{time}. Café’s closed. The evening’s cooler. Go enjoy it." },
+      { "id": "tsunneko-cocoa-summer.endOfDay.done-close", "mood": "pleased", "text": "{done} done today and now it’s {time}. I saved you a cold one." },
+      { "id": "tsunneko-cocoa-summer.endOfDay.good-day", "mood": "proud", "when": ["goodDay"], "text": "{done} today! In this heat! Ice cream is on me. Once." },
+      { "id": "tsunneko-cocoa-summer.endOfDay.good-day-sit", "mood": "proud", "when": ["goodDay"], "text": "{done} out the door. Sit on the terrace. I’ll close the shutters." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-cocoa-summer.statsMilestone.total-orders", "mood": "proud", "when": ["total"], "text": "{count} done all time. I’ve poured fewer glasses than that. Proud of you." },
+      { "id": "tsunneko-cocoa-summer.statsMilestone.total-sunny", "mood": "proud", "when": ["total"], "text": "{count} tasks. Hmph. You’ve been busy all summer." },
+      { "id": "tsunneko-cocoa-summer.statsMilestone.streak-regular", "mood": "pleased", "when": ["streak"], "text": "You’ve shown up {days} workdays running. I started clinking the ice before you sat down." },
+      { "id": "tsunneko-cocoa-summer.statsMilestone.streak-tan", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. You’ve got a work tan. Keep it gentle." },
+      { "id": "tsunneko-cocoa-summer.statsMilestone.weekRecord-best", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, best yet. Take the long lunch tomorrow." },
+      { "id": "tsunneko-cocoa-summer.statsMilestone.weekRecord-heat", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}, and in this heat. Go cool off." },
+      { "id": "tsunneko-cocoa-summer.statsMilestone.dayRecord-best", "mood": "proud", "when": ["dayRecord"], "text": "Best day ever: {count}. The sea’s right there. I’m not saying it again." },
+      { "id": "tsunneko-cocoa-summer.statsMilestone.dayRecord-glasses", "mood": "proud", "when": ["dayRecord"], "text": "A new best day: {count}. Not a single glass left clean." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-cocoa-summer.achievementUnlocked.badge-sunglasses", "mood": "proud", "text": "“{achievement}”. Hmph. I’ll admit it looks good. Like my sunglasses." },
+      { "id": "tsunneko-cocoa-summer.achievementUnlocked.badge-pinned", "mood": "pleased", "text": "“{achievement}”! Pinned above the ice machine. Don’t look so pleased." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-cocoa-summer.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan’s done. Hard part first, while it’s cool." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.dailyPlanning-skipped", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "No plan? Fine. Pick the first task and keep it in the shade." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Closed up. Go and catch the sunset." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Skipped closing. Fine. Note one thing for tomorrow and go home." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Cooler cleaned out. Good." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "No review. Then look at one Waiting For item. That’s enough." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "The whole year, looked over in this heat? I’m opening the freezer I don’t let customers see." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No Annual Review today. Write one thing you want next year. Just one." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.finished-general", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Have a cool drink. Not my cocoa, obviously." },
+      { "id": "tsunneko-cocoa-summer.ritualFinished.skipped-general", "mood": "smug", "when": ["skipped"], "text": "Skipped. Fine. What’s next on Now? Start with that." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-cocoa-summer.goalClosed.achieved-sundae", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! That calls for a sundae with every topping." },
+      { "id": "tsunneko-cocoa-summer.goalClosed.achieved-sun", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done. Look at you, glowing. Or that’s sunburn." },
+      { "id": "tsunneko-cocoa-summer.goalClosed.dropped-lighter", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” left behind on purpose. Less to haul down to the water. Good call." },
+      { "id": "tsunneko-cocoa-summer.goalClosed.dropped-sense", "mood": "smug", "when": ["dropped"], "text": "Letting go of “{goal}”. Sensible. Too hot to carry everything." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-cocoa-summer.goalCheckedIn.onTrack-easy", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Smooth sailing. Don’t rock the boat." },
+      { "id": "tsunneko-cocoa-summer.goalCheckedIn.onTrack-cool", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track in this heat? I’d bring it an iced drink if goals drank." },
+      { "id": "tsunneko-cocoa-summer.goalCheckedIn.slow-heat", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Heat slows everything. Plan one tiny step." },
+      { "id": "tsunneko-cocoa-summer.goalCheckedIn.slow-small", "mood": "worried", "when": ["slow"], "text": "Hmph, “{goal}” is moving like the queue on a hot afternoon. Order it a smaller step this week." },
+      { "id": "tsunneko-cocoa-summer.goalCheckedIn.stuck-sand", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck in the sand. What’s holding it? Dig that out first." },
+      { "id": "tsunneko-cocoa-summer.goalCheckedIn.stuck-ask", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t move. Ask someone for a push. One message." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-cocoa-summer.inboxCleared.cleared-count", "mood": "proud", "text": "{count} slips, all dealt with. The inbox is bare as a beach at dawn. I’m almost cheerful." },
+      { "id": "tsunneko-cocoa-summer.inboxCleared.cleared-sand", "mood": "proud", "text": "{count} sorted and the inbox is empty. Not a grain of sand left." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-cocoa-summer.projectSwapped.swapped-front", "mood": "pleased", "text": "You picked “{project}” for the front table. Fine. I’ll bring it an umbrella and a lemonade." },
+      { "id": "tsunneko-cocoa-summer.projectSwapped.swapped-pour", "mood": "smug", "text": "“{project}” first now. I’ll pour it a fresh glass." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-cocoa-summer.taskDropped.dropped-melted", "mood": "pleased", "text": "“{task}” is gone after {days} days. It had melted anyway. Good choice." },
+      { "id": "tsunneko-cocoa-summer.taskDropped.dropped-light", "mood": "smug", "text": "{days} days you carried “{task}”. Put down. Lighter already, aren’t you." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-cocoa-summer.welcomeBack.back-days", "mood": "pleased", "text": "{days} days away. Back from the beach? Your chair’s still here." },
+      { "id": "tsunneko-cocoa-summer.welcomeBack.back-sit", "mood": "pleased", "text": "Back after {days} days. Sit. Here’s something cold. Then one small task." },
+      { "id": "tsunneko-cocoa-summer.welcomeBack.long-tan", "mood": "worried", "when": ["long"], "text": "You’ve been gone ages. Nice tan. Look at Now and choose one thing." },
+      { "id": "tsunneko-cocoa-summer.welcomeBack.backlog-missed", "mood": "worried", "when": ["backlog"], "text": "Some orders went warm while you were out. Look at Missed first." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-cocoa-summer.weekRecap.recap-done", "mood": "smug", "text": "Last week you got {done} out the door. Any of those you’d happily put on the summer menu again?" },
+      { "id": "tsunneko-cocoa-summer.weekRecap.recap-done-light", "mood": "pleased", "text": "{done} orders went out last week. Don’t book this one as tight. People need ice breaks." },
+      { "id": "tsunneko-cocoa-summer.weekRecap.quiet-week", "mood": "worried", "when": ["quiet"], "text": "An empty order book last week. Away, maybe, or just hot. Today, one small glass of work." },
+      { "id": "tsunneko-cocoa-summer.weekRecap.quiet-rest", "mood": "pleased", "when": ["quiet"], "text": "The till was asleep last week. So were the bees. Open with one easy order today." },
+      { "id": "tsunneko-cocoa-summer.weekRecap.better-up", "mood": "pleased", "when": ["better"], "text": "{done} last week, more than {before}. You’re warming up." },
+      { "id": "tsunneko-cocoa-summer.weekRecap.record-best", "mood": "proud", "when": ["record"], "text": "Nobody’s beaten {done} in a week before. Not even you. Lie by the water tomorrow morning." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-cocoa-summer.streaksSafe.streaks-pause", "mood": "pleased", "text": "Do today’s work first. Your daily streaks pause for the days off, so leave the laptop closed." },
+      { "id": "tsunneko-cocoa-summer.streaksSafe.streaks-cool", "mood": "sleepy", "text": "Today counts, so serve it. Then your daily streak gets a deckchair and my straw hat, paused in the shade for your whole time off." }
+    ]
+  }
+}

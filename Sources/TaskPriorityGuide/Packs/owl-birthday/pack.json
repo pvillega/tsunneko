@@ -1,0 +1,127 @@
+{
+  "id": "owl-birthday",
+  "name": "Fuku · Birthday",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a polka-dot party cone who fines you for overdue tasks in minutes, even on your birthday, then saves you the best seat and a slice of cake.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}”, due {when}. The fine is five minutes, birthday or not. Pay it and I’ll cut the cake." },
+      { "id": "owl-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been waiting since {when}. Open it. The candles can wait a moment." },
+      { "id": "owl-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} passed. Mark it in Missed, Done or Drop. Birthday amnesty applies." },
+      { "id": "owl-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "One loose end: “{appointment}”, {day}. Close it in Missed. I’m feeling generous today." }
+    ],
+    "headsUp": [
+      { "id": "owl-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Hat off. Well, keep it on if you like. Go." },
+      { "id": "owl-birthday.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to “{event}”. Even birthday people are expected on time." },
+      { "id": "owl-birthday.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” starts in {minutes} min, {travel} min away. Take a slice for the road. Leave now." },
+      { "id": "owl-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. You wrote this note to yourself. Consider it a gift. Use it." },
+      { "id": "owl-birthday.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Your cue for “{task}”. Get it done and the evening’s all yours." },
+      { "id": "owl-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived. Unlike your birthday cards. Ask for it." },
+      { "id": "owl-birthday.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Thank {person} for the birthday wishes. Then ask about “{waiting}”. Efficient." },
+      { "id": "owl-birthday.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is still out on someone else’s card. One polite overdue notice, then the party." }
+    ],
+    "ritualDue": [
+      { "id": "owl-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. It’s your birthday. Pick a short list. A very short one." },
+      { "id": "owl-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Mark your place early today. The party won’t start itself." },
+      { "id": "owl-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Yes, today. Your projects don’t know it’s your birthday." },
+      { "id": "owl-birthday.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review on the day you turn a page yourself. Which chapter of the year earns a bookmark?" },
+      { "id": "owl-birthday.ritualDue.any", "mood": "smug", "text": "Ritual’s due. I saved you the best seat. There may be cake on it." }
+    ],
+    "overLimit": [
+      { "id": "owl-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. That’s too many candles for one cake. Return a project." },
+      { "id": "owl-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. A wish is better than a pile. Pause one." },
+      { "id": "owl-birthday.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on your birthday? The reading room rules forbid it. Keep {limit}, then cake." },
+      { "id": "owl-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week is full. Free up one slot for celebrating yourself." },
+      { "id": "owl-birthday.overLimit.any", "mood": "annoyed", "text": "Over your limit. Birthday or not, one goes back on the shelf." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox. Not presents. Open one anyway." },
+      { "id": "owl-birthday.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. Unwrap the oldest. It’s probably a sock." }
+    ],
+    "projectStarving": [
+      { "id": "owl-birthday.projectStarving.any", "mood": "worried", "text": "“{project}” wasn’t invited to the party. Give it ten minutes anyway." },
+      { "id": "owl-birthday.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sulking in the corner. One action cheers it up." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-birthday.taskCompleted.any", "mood": "pleased", "text": "Done. A candle on the cake for that one." },
+      { "id": "owl-birthday.taskCompleted.any-second", "mood": "smug", "text": "Finished, on your birthday. Showing off, I see. Acceptable." },
+      { "id": "owl-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s plenty for a birthday. Go and celebrate." },
+      { "id": "owl-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty, and there is cake somewhere with your name on it. Go and find it." }
+    ],
+    "freeGap": [
+      { "id": "owl-birthday.freeGap.any", "mood": "smug", "text": "Before the candles: “{task}” in {minutes} min. I timed it. It fits." },
+      { "id": "owl-birthday.freeGap.any-second", "mood": "pleased", "text": "{minutes} min open. “{task}” in the birthday chair? I’ve dusted it." }
+    ],
+    "idle": [
+      { "id": "owl-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Celebrating? Good. One small task, if any." },
+      { "id": "owl-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Stuck? Try the easiest thing, then blow out a candle." },
+      { "id": "owl-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps getting pushed to later. You’re a year older. It should be done or gone." },
+      { "id": "owl-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” postponed again? Birthday gift to yourself: shrink it or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "owl-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. The library closes. Your party doesn’t have to." },
+      { "id": "owl-birthday.endOfDay.any-second", "mood": "sleepy", "text": "{time}. Doors locked, candles waiting. Tomorrow’s first step can be chosen over cake." },
+      { "id": "owl-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones on your birthday. Perfectly allowed. One small task tomorrow, after leftover cake." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. More than candles on any cake." },
+      { "id": "owl-birthday.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones, lifetime. A fine birthday present to yourself." },
+      { "id": "owl-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Many happy returns. To your desk." },
+      { "id": "owl-birthday.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day work streak. Your card gets a little cake stamp." },
+      { "id": "owl-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} done in a week, your best. I’ve lit a candle for it. One. Fire regulations." },
+      { "id": "owl-birthday.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} this week. Your best. The perfect birthday week." },
+      { "id": "owl-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A record! On your birthday! My cone tipped over." },
+      { "id": "owl-birthday.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day ever: {count}. Now stop working. It’s your day." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A birthday present you gave yourself. Displayed." },
+      { "id": "owl-birthday.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Well earned. I’d sing, but my singing is fined here." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. A tidy start to a new year of you." },
+      { "id": "owl-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. That’s how a grown-up celebrates. Responsibly. Now cake." },
+      { "id": "owl-birthday.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Fine, on a birthday. Leave one note for tomorrow." },
+      { "id": "owl-birthday.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual? I’ll allow it, today only. Write tomorrow’s first task first." }
+    ],
+    "goalClosed": [
+      { "id": "owl-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Consider that birthday wish granted. I’m shelving it in gold." },
+      { "id": "owl-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Make a wish. Then choose the next goal." },
+      { "id": "owl-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” returned to the stacks, no fine. A birthday shelf with room on it. Sensible." },
+      { "id": "owl-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Retired “{goal}”. Good. Older and wiser, you see." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-birthday.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Maturity suits you." },
+      { "id": "owl-birthday.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. Carry it into the new year of you." },
+      { "id": "owl-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. One step this week. No birthday rush." },
+      { "id": "owl-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is lagging. Give it one task with a date. After the cake." },
+      { "id": "owl-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Ask a party guest. People are cheerful today." },
+      { "id": "owl-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Smaller step, smaller slice." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-birthday.inboxCleared.any", "mood": "proud", "text": "From {count} to zero. A clean inbox on your birthday. A gift to us both." },
+      { "id": "owl-birthday.inboxCleared.any-second", "mood": "pleased", "text": "Inbox empty. Clear as a fresh year. Well done." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-birthday.projectSwapped.any", "mood": "pleased", "text": "Fresh candles, fresh project: “{project}”. Find its next action before the party." },
+      { "id": "owl-birthday.projectSwapped.any-second", "mood": "smug", "text": "You chose “{project}”. Birthday ambition. Next action, please." }
+    ],
+    "taskDropped": [
+      { "id": "owl-birthday.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Not taking it into the new year. Good." },
+      { "id": "owl-birthday.taskDropped.any-second", "mood": "smug", "text": "“{task}” withdrawn. No fine. Consider it my birthday gift." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-birthday.welcomeBack.any", "mood": "pleased", "text": "Welcome back. {days} days gone, and one birthday gained. Many happy returns. Start at Now." },
+      { "id": "owl-birthday.welcomeBack.any-second", "mood": "smug", "text": "{days} days away, and you return on your birthday? Dramatic. Look at Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-birthday.weekRecap.any", "mood": "smug", "text": "If last week got one candle, which bit earned it? Plan this week around that." },
+      { "id": "owl-birthday.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A strong finish to another year." },
+      { "id": "owl-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing finished last week? Fresh age, fresh page. Choose one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-birthday.streaksSafe.any", "mood": "pleased", "text": "Finish today’s task, then enjoy your days off. Your daily streaks wait for you, candles and all." },
+      { "id": "owl-birthday.streaksSafe.any-second", "mood": "smug", "text": "Birthday rule: time off pauses your daily streaks. Today’s work still comes before the cake." }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "turtle-birthday",
+  "name": "Kame · Birthday",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a polka-dot party cone who thinks one more year is nothing to a creature who lives a century, and still swims along beside you on your birthday.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Birthday or not, “{task}” was due {when}. I’ve had a hundred birthdays. None fixed a deadline. One stroke now." },
+      { "id": "turtle-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late, even on your birthday. Twenty minutes. Then you’re off the hook." },
+      { "id": "turtle-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} got away. Not a birthday present. Settle it in Missed: Done or Drop." },
+      { "id": "turtle-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Remember “{appointment}” on {day}? Neither did you. Missed would like a Done or a Drop." }
+    ],
+    "headsUp": [
+      { "id": "turtle-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Birthday or not, people are waiting. Off you go." },
+      { "id": "turtle-birthday.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} minutes. Wipe the frosting off and go." },
+      { "id": "turtle-birthday.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. A small one, I hope. It’s your birthday." },
+      { "id": "turtle-birthday.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "You planned “{task}” for now. On your birthday. Brave. Begin." },
+      { "id": "turtle-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived? Unlike your presents. Send a nudge." },
+      { "id": "turtle-birthday.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No answer about “{waiting}”? Use your birthday charm. One friendly reminder." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Birthday rules: half the usual list, double the cake." },
+      { "id": "turtle-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped. The party won’t start itself." },
+      { "id": "turtle-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Yes, on your birthday. Short and sweet, like a cupcake." },
+      { "id": "turtle-birthday.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. You blew out another candle. Before you wish for next year, see what this one gave you." },
+      { "id": "turtle-birthday.ritualDue.any", "mood": "pleased", "text": "Your ritual’s ready. Do it, then blow out the candles. That’s the order." }
+    ],
+    "overLimit": [
+      { "id": "turtle-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Make a wish and put one on hold." },
+      { "id": "turtle-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals when {limit} will do. For your birthday, give yourself one less." },
+      { "id": "turtle-birthday.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? I’ve lived a century on {limit} a day, tops. Your birthday, my rules." },
+      { "id": "turtle-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is overflowing like a party bag. Move one thing out." },
+      { "id": "turtle-birthday.overLimit.any", "mood": "annoyed", "text": "Too much for a birthday. Or any day. Drop one thing as a gift to yourself." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-birthday.inboxGrowing.any", "mood": "annoyed", "text": "Birthday mail? No. {count} Inbox items. Deal with two, then back to the balloons." },
+      { "id": "turtle-birthday.inboxGrowing.any-second", "mood": "smug", "text": "Who sent you {count} Inbox items for your birthday? Rude. Sort the top few anyway." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-birthday.projectStarving.any", "mood": "worried", "text": "“{project}” has been drifting on its own. Paddle over with one small task, party cone and all." },
+      { "id": "turtle-birthday.projectStarving.any-second", "mood": "annoyed", "text": "You keep forgetting “{project}”. I never forget. Ten minutes for it today." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-birthday.taskCompleted.any", "mood": "pleased", "text": "Done. Have a bite of cake. Then maybe the next one." },
+      { "id": "turtle-birthday.taskCompleted.any-second", "mood": "smug", "text": "Finished, on your birthday. Look at you, all grown up. Slowly." },
+      { "id": "turtle-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today, on your birthday? That deserves a second slice." },
+      { "id": "turtle-birthday.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s empty. Perfect timing. Go open your presents." }
+    ],
+    "freeGap": [
+      { "id": "turtle-birthday.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits, then back to the party." },
+      { "id": "turtle-birthday.freeGap.any-second", "mood": "pleased", "text": "You’ve got {minutes} min. Squeeze in “{task}” if you feel like it. Only if." }
+    ],
+    "idle": [
+      { "id": "turtle-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours off. Celebrating, I hope. Check Now when the party winds down." },
+      { "id": "turtle-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No sign of you for {hours} hours. Cake coma? Pick one small task when you’re up." },
+      { "id": "turtle-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snoozing “{task}” a third time on your birthday? Slice it like cake. Take the smallest piece." },
+      { "id": "turtle-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third Snooze on “{task}”. Make a smaller first step your birthday wish." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. That’s enough work for a birthday. Way enough." },
+      { "id": "turtle-birthday.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Nobody should work late on their birthday. Off you go." },
+      { "id": "turtle-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. A year older and you floated. Turtles call that wisdom. Pick tomorrow’s first stroke." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Lifetime count: {count} Dones. More than candles on any cake, even mine." },
+      { "id": "turtle-birthday.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks finished. Another year older and still steady. Good." },
+      { "id": "turtle-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. Even on your birthday week. Impressive." },
+      { "id": "turtle-birthday.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Turtles live long because they pace themselves. So do you." },
+      { "id": "turtle-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A birthday record. Celebrate properly." },
+      { "id": "turtle-birthday.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. You’re getting better with age. Like me." },
+      { "id": "turtle-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. Your best day, on your birthday. Now go have fun." },
+      { "id": "turtle-birthday.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "{count} done today? On your birthday? Please go blow out some candles." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Best birthday present yet, and you earned it." },
+      { "id": "turtle-birthday.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’d sing, but turtles can’t. Pretend I did." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Gift-wrapped and tidy. Start with Now, then party." },
+      { "id": "turtle-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, without rushing. A grown-up way to spend a birthday morning." },
+      { "id": "turtle-birthday.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "You skipped the ritual. Birthday pass granted. Glance at Now once." },
+      { "id": "turtle-birthday.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual today? Fine, birthday exception. Just this once." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. What a way to start a new year of you." },
+      { "id": "turtle-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Add a candle. Then choose a gentle next goal." },
+      { "id": "turtle-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One less barnacle on your shell for the new year of you." },
+      { "id": "turtle-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let go of “{goal}”? Best birthday gift you could give yourself." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-birthday.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. You’re aging gracefully. So is the goal." },
+      { "id": "turtle-birthday.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going well. Keep the same steady pace into the new year." },
+      { "id": "turtle-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. You’ve got a whole year ahead. One step each week." },
+      { "id": "turtle-birthday.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? I’m over a hundred, I know slow. Plan one small task." },
+      { "id": "turtle-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t moved since your last birthday, has it? Pick a fresh, tiny next step." },
+      { "id": "turtle-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Make your wish a smaller next step." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-birthday.inboxCleared.any", "mood": "proud", "text": "Inbox cleared, all {count}. Best present I’ve seen today." },
+      { "id": "turtle-birthday.inboxCleared.any-second", "mood": "smug", "text": "You spent part of your birthday on the Inbox, and now it’s empty. Odd choice. Effective, though." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-birthday.projectSwapped.any", "mood": "pleased", "text": "New age, new project: “{project}”. Unwrap the lightest task in it first." },
+      { "id": "turtle-birthday.projectSwapped.any-second", "mood": "smug", "text": "Birthday choice: “{project}”. Fine. Make the first step small." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-birthday.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter list for a new year of you." },
+      { "id": "turtle-birthday.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” and you’re done with it. Birthday clean-out. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-birthday.welcomeBack.any", "mood": "pleased", "text": "{days} days off and you came back a year older. I look the same. Choose something from Now." },
+      { "id": "turtle-birthday.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Some things waited. Start with the oldest one. Gently." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-birthday.weekRecap.any", "mood": "smug", "text": "Your new age’s first week starts. One glance behind you, then name what matters most." },
+      { "id": "turtle-birthday.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A fine way to end your old year." },
+      { "id": "turtle-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Quiet week last week. Fresh start: it’s your birthday. One small task." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-birthday.streaksSafe.any", "mood": "pleased", "text": "Today’s tasks, then the party. The days off that follow keep your daily streaks paused and safe." },
+      { "id": "turtle-birthday.streaksSafe.any-second", "mood": "smug", "text": "Birthday fact: time off doesn’t break daily streaks. It pauses them. Today still needs finishing." }
+    ]
+  }
+}

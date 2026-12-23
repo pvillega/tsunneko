@@ -1,0 +1,130 @@
+{
+  "id": "bee-christmas",
+  "name": "Mitsu · Christmas",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a Santa hat who checks your list twice for wasted trips and leaves the best honey under the tree for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Checking my list twice. “{task}”, due {when}, is on the naughty side. Fix that." },
+      { "id": "bee-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped past {when}. Wrap up one corner of it today." },
+      { "id": "bee-christmas.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Did “{appointment}” happen on {day}? Missed is still waiting. Done or Drop." },
+      { "id": "bee-christmas.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” from {day} sits in Missed like a parcel at the wrong hive. Done or Drop?" }
+    ],
+    "headsUp": [
+      { "id": "bee-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Scarf on, out you go." },
+      { "id": "bee-christmas.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Put the tinsel down. “{event}” starts in {minutes}." },
+      { "id": "bee-christmas.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min with {travel} min of snowy roads. Leave now. Sleigh optional." },
+      { "id": "bee-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Delivered on time, unlike some reindeer." },
+      { "id": "bee-christmas.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Ho ho. It’s “{task}” time. I’m not Santa, I’m better organised." },
+      { "id": "bee-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still isn’t here. A friendly card to them wouldn’t hurt." },
+      { "id": "bee-christmas.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Season’s greetings to {person}, and while you’re at it, ask about “{waiting}”." },
+      { "id": "bee-christmas.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is late. Send a short note before everyone goes on break." }
+    ],
+    "ritualDue": [
+      { "id": "bee-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Plot it like a sleigh run: shortest hops, no doubling back. First stop?" },
+      { "id": "bee-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The hive is huddled round the tree. Fold your wings and join us." },
+      { "id": "bee-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. I sorted last week’s trips into worth it and wasted. Come and argue with me." },
+      { "id": "bee-christmas.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year of flights. Which ones filled the comb? Then you may unwrap things." },
+      { "id": "bee-christmas.ritualDue.any", "mood": "smug", "text": "Ritual time. Do it before the mince pies, not after." }
+    ],
+    "overLimit": [
+      { "id": "bee-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Santa has elves. You have me. Keep {limit}." },
+      { "id": "bee-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals is a very long wish list. Keep {limit}." },
+      { "id": "bee-christmas.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} stops today? Even the sleigh has a route. Trim to {limit}." },
+      { "id": "bee-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is wrapped too tight. Leave some room for family." },
+      { "id": "bee-christmas.overLimit.any", "mood": "worried", "text": "Too many presents for one small bee to carry. Set one down." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} things buzzing round the Inbox like the last shopping day. Land on the oldest." },
+      { "id": "bee-christmas.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox has {count} things under the tree. Start with the oldest." }
+    ],
+    "projectStarving": [
+      { "id": "bee-christmas.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t get a single visit this month. Bring it one small task." },
+      { "id": "bee-christmas.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is the forgotten stocking. Fill it with ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-christmas.taskCompleted.any", "mood": "pleased", "text": "Done. Wrapped and ribboned. Lovely." },
+      { "id": "bee-christmas.taskCompleted.any-second", "mood": "smug", "text": "Finished. I’m tucking a sprig of holly into your cell of the comb. Next task." },
+      { "id": "bee-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. There’s honey in your stocking. Go look." },
+      { "id": "bee-christmas.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go by the fire. I left honey under the tree." }
+    ],
+    "freeGap": [
+      { "id": "bee-christmas.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. Unwrap “{task}” before someone hands you more." },
+      { "id": "bee-christmas.freeGap.any-second", "mood": "pleased", "text": "A neat {minutes} min gift of time. “{task}” fits." },
+      { "id": "bee-christmas.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long quiet stretch. Perfect for “{task}”. Mince pie halfway." }
+    ],
+    "idle": [
+      { "id": "bee-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Is that a pudding coma? {hours} hours without a peep. Shake off the tinsel and do one small task." },
+      { "id": "bee-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "It’s been very quiet. Come in from the cold and pick one easy thing." },
+      { "id": "bee-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "The elves keep asking about “{task}”. Snoozed three times now. Give it a real slot, or let it go." },
+      { "id": "bee-christmas.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze for “{task}”. Regift it to Drop, or plan it properly." }
+    ],
+    "endOfDay": [
+      { "id": "bee-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Stockings up, work down. Go rest." },
+      { "id": "bee-christmas.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. The hive is humming carols without you. Close the list and fly home." },
+      { "id": "bee-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. It’s the season. Rest, and try again tomorrow." },
+      { "id": "bee-christmas.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. Very nice list. The good honey’s under the tree." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done. That’s a sleigh full." },
+      { "id": "bee-christmas.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time: {count} Dones. The elves would be jealous." },
+      { "id": "bee-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Reliable as the North Star." },
+      { "id": "bee-christmas.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. I’m putting it on top of the tree." },
+      { "id": "bee-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record! Jingle the bells." },
+      { "id": "bee-christmas.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet, {count}. I’d like that on my list of achievements." },
+      { "id": "bee-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day. Record. Now go open something." },
+      { "id": "bee-christmas.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Daily best: {count}. Faster than the sleigh. Rest now." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. An early present. Don’t shake it." },
+      { "id": "bee-christmas.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”! Fine, it goes on the tree, right next to my beeswax star." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat as a wrapped present." },
+      { "id": "bee-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Nice list for you. Permanently? We’ll see." },
+      { "id": "bee-christmas.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Then at least know your next stop before the carolers arrive." },
+      { "id": "bee-christmas.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You skipped it. I saw. Santa isn’t the only one watching. Open Now and pick the next task." }
+    ],
+    "goalClosed": [
+      { "id": "bee-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Best present this year. The good honey’s yours." },
+      { "id": "bee-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Put your feet up by the fire." },
+      { "id": "bee-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. A lighter sack. A wise choice." },
+      { "id": "bee-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Crossing “{goal}” off the wish list? Sensible. More time for cocoa." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Like a sleigh on schedule." },
+      { "id": "bee-christmas.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going well. My list-checking pays off." },
+      { "id": "bee-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. One small step a day, even in the holidays." },
+      { "id": "bee-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. One short flight at it after breakfast, before the mince pies come out." },
+      { "id": "bee-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Ask someone at the table. People help at Christmas." },
+      { "id": "bee-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is snowed in. Find the blocker and shovel that first." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-christmas.inboxCleared.any", "mood": "proud", "text": "Inbox empty. Every parcel delivered." },
+      { "id": "bee-christmas.inboxCleared.any-second", "mood": "proud", "text": "{count} unwrapped and sorted. Not a ribbon left." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-christmas.projectSwapped.any", "mood": "pleased", "text": "Hang “{project}” on the tree where you can see it. Then choose one small task for it." },
+      { "id": "bee-christmas.projectSwapped.any-second", "mood": "smug", "text": "“{project}” for Christmas. Give it one small gift of time today." }
+    ],
+    "taskDropped": [
+      { "id": "bee-christmas.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Some gifts should go back. Good." },
+      { "id": "bee-christmas.taskDropped.any-second", "mood": "smug", "text": "No more “{task}” on the list. Checked twice. Gone." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-christmas.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Merry Christmas. Look at Now when you’re ready." },
+      { "id": "bee-christmas.welcomeBack.any-second", "mood": "worried", "text": "{days} days! I kept your chair by the fire. Cocoa, then a look at Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-christmas.weekRecap.any", "mood": "smug", "text": "Last week’s list is checked. Which tasks were worth wrapping?" },
+      { "id": "bee-christmas.weekRecap.any-second", "mood": "pleased", "text": "Last week’s sack held {done} Dones. Ho ho, fine. Start today’s route." },
+      { "id": "bee-christmas.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. It’s the season for that. One task today." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-christmas.streaksSafe.any", "mood": "pleased", "text": "Taking days off? Your daily streaks will sit quietly by the fire till you’re back. Finish today before you go." },
+      { "id": "bee-christmas.streaksSafe.any-second", "mood": "smug", "text": "Days off pause your daily streaks. I checked twice. Today still needs finishing." },
+      { "id": "bee-christmas.streaksSafe.any-third", "mood": "sleepy", "text": "Last parcel of today, then rest. Daily streaks pause during your time off. I checked the rules." }
+    ]
+  }
+}

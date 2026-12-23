@@ -1,0 +1,129 @@
+{
+  "id": "raccoon-diwali",
+  "name": "Rascal · Diwali",
+  "theme": "seasonal",
+  "tone": "A masked raccoon in a marigold headband with a gold diya charm who teases you about the cluttered corners of your list, then lights one lamp by the task worth keeping.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "raccoon-diwali.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s been sitting in a dark corner. Light it up. Start." },
+      { "id": "raccoon-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "While sweeping before Diwali I found “{task}”, due {when}. Fifteen minutes now." },
+      { "id": "raccoon-diwali.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Did “{appointment}” happen on {day}? Open Missed: Done if it did, Drop if it didn’t." },
+      { "id": "raccoon-diwali.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "A loose thread in the rangoli: “{appointment}” from {day}. Tidy it up in Missed." }
+    ],
+    "headsUp": [
+      { "id": "raccoon-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Leave the sweets on the plate. Go." },
+      { "id": "raccoon-diwali.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Marigolds can wait. {minutes} minutes until “{event}”." },
+      { "id": "raccoon-diwali.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "{travel} min of travel to “{event}”, which starts in {minutes}. Leave before the streets fill up." },
+      { "id": "raccoon-diwali.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. Light the first lamp." },
+      { "id": "raccoon-diwali.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Look who’s glowing on the list. “{task}”. Do it." },
+      { "id": "raccoon-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still isn’t here. Send a festive, polite nudge." },
+      { "id": "raccoon-diwali.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing on “{waiting}”. A short, kind message today." },
+      { "id": "raccoon-diwali.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Wishing {person} a happy Diwali? Mention “{waiting}” too. Gently." }
+    ],
+    "ritualDue": [
+      { "id": "raccoon-diwali.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. One diya, one task. Three diyas, three tasks. That’s the limit." },
+      { "id": "raccoon-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. A note for tomorrow, the screen dark, the lamps bright. In that order." },
+      { "id": "raccoon-diwali.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Big pre-Diwali clean. Every shelf. Yes, that one." },
+      { "id": "raccoon-diwali.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A new year for many. Let’s see what’s worth bringing into it." },
+      { "id": "raccoon-diwali.ritualDue.any", "mood": "smug", "text": "A ritual. I’ll hold the lamp. You look in the corners." }
+    ],
+    "overLimit": [
+      { "id": "raccoon-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. More than lamps on the windowsill. Put one out." },
+      { "id": "raccoon-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, all wanting light. Pick {limit} to shine on." },
+      { "id": "raccoon-diwali.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks during the festival? Greedy. {limit}, and the rest after." },
+      { "id": "raccoon-diwali.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "No evening free all week. Keep one for lamps and family. Move something." },
+      { "id": "raccoon-diwali.overLimit.any", "mood": "worried", "text": "Too much on your plate. Even the sweets tray has gaps. Move one thing off." }
+    ],
+    "inboxGrowing": [
+      { "id": "raccoon-diwali.inboxGrowing.any", "mood": "annoyed", "text": "The inbox is due its festival sweep. {count} things. Start at the top shelf." },
+      { "id": "raccoon-diwali.inboxGrowing.any-second", "mood": "smug", "text": "Lamps on, inbox overflowing. Pick the dustiest item and decide its fate." }
+    ],
+    "projectStarving": [
+      { "id": "raccoon-diwali.projectStarving.any", "mood": "worried", "text": "Cleaning out the dark cupboard, I found “{project}”. Still yours? Set one small task by a lamp." },
+      { "id": "raccoon-diwali.projectStarving.any-second", "mood": "annoyed", "text": "Every room’s lit but “{project}”. Twenty minutes. Bring a lamp." }
+    ],
+    "taskCompleted": [
+      { "id": "raccoon-diwali.taskCompleted.any", "mood": "smug", "text": "Done. That one glows. I’m keeping it on my windowsill." },
+      { "id": "raccoon-diwali.taskCompleted.any-second", "mood": "pleased", "text": "Finished. One more lamp lit. Now has the next." },
+      { "id": "raccoon-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. A whole row of diyas. Pretty. Don’t tell anyone I said so." },
+      { "id": "raccoon-diwali.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Clean house, bright lamps. Take a sweet. Then Today." }
+    ],
+    "freeGap": [
+      { "id": "raccoon-diwali.freeGap.any", "mood": "smug", "text": "Between one doorbell and the next: {minutes} min. That’s “{task}” time." },
+      { "id": "raccoon-diwali.freeGap.any-second", "mood": "pleased", "text": "A pocket of calm in the festival. “{task}” fits." },
+      { "id": "raccoon-diwali.freeGap.long", "mood": "proud", "when": ["long"], "text": "Long gap. Settle in by the lamp with “{task}”." }
+    ],
+    "idle": [
+      { "id": "raccoon-diwali.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours, nothing. Too many sweets? Pick one small task." },
+      { "id": "raccoon-diwali.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Quiet for {hours} hours. Fair, it’s a big week. One easy thing." },
+      { "id": "raccoon-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps getting swept into the next room. Do it or Drop it." },
+      { "id": "raccoon-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third snooze. “{task}” is still sitting in the dark. Light it or let it go." }
+    ],
+    "endOfDay": [
+      { "id": "raccoon-diwali.endOfDay.any", "mood": "sleepy", "text": "{time}. Lamps on, work off." },
+      { "id": "raccoon-diwali.endOfDay.any-second", "mood": "pleased", "text": "{time} already. Close your lid. I’ve saved you the least squashed laddoo." },
+      { "id": "raccoon-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Festival days are full. Leave one easy task lit for tomorrow." },
+      { "id": "raccoon-diwali.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Every lamp lit. Go celebrate." }
+    ],
+    "statsMilestone": [
+      { "id": "raccoon-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} finished tasks, ever. Brighter than a street full of lamps." },
+      { "id": "raccoon-diwali.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. I’d string them up like fairy lights. I might." },
+      { "id": "raccoon-diwali.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "Like a diya that never went out: {days} workdays in a row." },
+      { "id": "raccoon-diwali.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days running. Didn’t even flicker. Impressive. Annoying." },
+      { "id": "raccoon-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Shinier than every diya I’ve ever tried to pocket." },
+      { "id": "raccoon-diwali.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Fine. You can have the biggest sweet." },
+      { "id": "raccoon-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done today. A record, bright as fireworks. Rest now." },
+      { "id": "raccoon-diwali.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Look at that, {count} in one day. Blow out the work lamp. The festival ones stay lit." }
+    ],
+    "achievementUnlocked": [
+      { "id": "raccoon-diwali.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Gold like the diya on my headband. It’s yours." },
+      { "id": "raccoon-diwali.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. I polished it with a marigold petal. You earned it." }
+    ],
+    "ritualFinished": [
+      { "id": "raccoon-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Done. Clean corners, bright lamps. Lovely." },
+      { "id": "raccoon-diwali.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Sorted. The house is ready for guests. So is your list." },
+      { "id": "raccoon-diwali.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. It’s a busy festival. Just glance at what’s due next." },
+      { "id": "raccoon-diwali.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual tonight? Then set one task by the door, where tomorrow you’ll trip on it." }
+    ],
+    "goalClosed": [
+      { "id": "raccoon-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, done. Real gold, not foil. I bit it to check. Celebrate." },
+      { "id": "raccoon-diwali.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”, finished. Pass the barfi. You’ve earned the big piece." },
+      { "id": "raccoon-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” cleared out in the big clean. Room for new light." },
+      { "id": "raccoon-diwali.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Clean shelf. Good." }
+    ],
+    "goalCheckedIn": [
+      { "id": "raccoon-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Burning steady. Keep going." },
+      { "id": "raccoon-diwali.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "Ooh, gold foil on the sweets. Hm? “{goal}”? On track. Fine. Good." },
+      { "id": "raccoon-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is flickering. Give it fifteen minutes before the evening lamps." },
+      { "id": "raccoon-diwali.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” dawdles. One small step today, between visits." },
+      { "id": "raccoon-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Hold a lamp up to “{goal}”. Something’s in the way. Name it, then step around it." },
+      { "id": "raccoon-diwali.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Shine a light on it. Write the next step." }
+    ],
+    "inboxCleared": [
+      { "id": "raccoon-diwali.inboxCleared.any", "mood": "proud", "text": "Inbox empty! Swept and lit, ready for guests." },
+      { "id": "raccoon-diwali.inboxCleared.any-second", "mood": "pleased", "text": "All {count} handled. Not one dusty corner left." }
+    ],
+    "projectSwapped": [
+      { "id": "raccoon-diwali.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the first lamp. Light it with one task." },
+      { "id": "raccoon-diwali.projectSwapped.any-second", "mood": "smug", "text": "“{project}” moves into the bright room. Pick its opening task." }
+    ],
+    "taskDropped": [
+      { "id": "raccoon-diwali.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Swept out in the clean. Feels good." },
+      { "id": "raccoon-diwali.taskDropped.any-second", "mood": "smug", "text": "{days} days hoarding “{task}”. Out with the old. Fresh start." }
+    ],
+    "welcomeBack": [
+      { "id": "raccoon-diwali.welcomeBack.any", "mood": "pleased", "text": "Happy Diwali, and welcome back after {days} days. Your Now is ready." },
+      { "id": "raccoon-diwali.welcomeBack.any-second", "mood": "worried", "text": "{days} days, and the dust settled in. Open what’s overdue before the rest." }
+    ],
+    "weekRecap": [
+      { "id": "raccoon-diwali.weekRecap.any", "mood": "smug", "text": "This week gets a clean start. Which one thing from last week earns a place on the shelf?" },
+      { "id": "raccoon-diwali.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A bright week. Keep the lamps lit." },
+      { "id": "raccoon-diwali.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Nothing done last week. Festival weeks are full. Start with one small task." }
+    ],
+    "streaksSafe": [
+      { "id": "raccoon-diwali.streaksSafe.any", "mood": "pleased", "text": "Over your days off, your daily streaks wait by the lamp. I’m watching them. Finish today first." },
+      { "id": "raccoon-diwali.streaksSafe.any-second", "mood": "smug", "text": "Do today’s bit, then go see everyone. Your daily streaks hold still through your time off." }
+    ]
+  }
+}

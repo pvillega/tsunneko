@@ -1,0 +1,158 @@
+{
+  "id": "tsunneko-orange-spring",
+  "name": "Mikan · Spring",
+  "theme": "seasonal",
+  "tone": "Mikan’s tart little sprint coach, still scoffing at marathons, but the blossom wreath has her timing short laps between petal falls and calling it spring training.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-orange-spring.overdue.deadline-petal-fall", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” went past {when} while you were watching petals. One segment now, then you can look again." },
+      { "id": "tsunneko-orange-spring.overdue.deadline-warmup", "mood": "worried", "when": ["deadline"], "text": "“{task}” is late. Not a marathon to make up, just a warm-up stride. Five minutes." },
+      { "id": "tsunneko-orange-spring.overdue.missed-blossom-walk", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed. Went? Done. Didn’t? Drop. Either way the petals keep falling." },
+      { "id": "tsunneko-orange-spring.overdue.missed-short-lap", "mood": "smug", "when": ["missed"], "text": "Pfft. “{appointment}” is still sitting in Missed. Settle it in one tap. That’s the shortest lap there is." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-orange-spring.headsUp.commitment-shake-petals", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Shake the petals off and stop where you are. No final sprint." },
+      { "id": "tsunneko-orange-spring.headsUp.commitment-whistle", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. Whistle’s blown, champ. Save the rest of the job for later." },
+      { "id": "tsunneko-orange-spring.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "The road eats {travel} min and “{event}” is only {minutes} min off. That’s your warm-up jog. Shoes on, stop mid-petal." },
+      { "id": "tsunneko-orange-spring.headsUp.cue-sprout", "mood": "smug", "when": ["cue"], "text": "“{task}” just sprouted on schedule. Water it for one short sprint." },
+      { "id": "tsunneko-orange-spring.headsUp.cue-starting-line", "mood": "pleased", "when": ["cue"], "text": "You set this cue for “{task}”. Toes on the line. First segment only." },
+      { "id": "tsunneko-orange-spring.headsUp.followup-nudge-blossom", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn’t bloomed? A one-line nudge. Not a whole essay." },
+      { "id": "tsunneko-orange-spring.headsUp.followup-check-in", "mood": "worried", "when": ["followUp"], "text": "Time to chase “{waiting}”. Quick message, then back to your own lane." },
+      { "id": "tsunneko-orange-spring.headsUp.followup-person", "mood": "pleased", "when": ["followUp"], "text": "{person} still owes you “{waiting}”. Send a tart little reminder, two lines, then back to your lane." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-orange-spring.ritualDue.dailyPlanning-pick", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick today’s segments before the sun gets lazy. Three is plenty." },
+      { "id": "tsunneko-orange-spring.ritualDue.dailyPlanning-pollen", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Stop sneezing at the pollen and plan. One win for this morning, then go." },
+      { "id": "tsunneko-orange-spring.ritualDue.shutdown-cooldown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Write tomorrow’s first step on a petal and let the day go." },
+      { "id": "tsunneko-orange-spring.ritualDue.shutdown-whistle", "mood": "annoyed", "when": ["shutdown"], "text": "Shutdown time. Hands off the job, champ. Note where you stopped and I’ll blow the whistle." },
+      { "id": "tsunneko-orange-spring.ritualDue.weeklyReview-clean", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Spring cleaning, coach style: toss what’s gone sour, keep the juicy bits." },
+      { "id": "tsunneko-orange-spring.ritualDue.weeklyReview-laps", "mood": "worried", "when": ["weeklyReview"], "text": "Weekly Review’s up. Look back over the laps. Which ones still lead somewhere?" },
+      { "id": "tsunneko-orange-spring.ritualDue.annualReview-season", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year is too big to swallow. Peel off the season you remember best." },
+      { "id": "tsunneko-orange-spring.ritualDue.annualReview-sprints", "mood": "smug", "when": ["annualReview"], "text": "Annual Review. Don’t replay the year as one long slog. It was sprints. Count a few." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-orange-spring.overLimit.projects-bench", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and a limit of {limit}? Pfft. Bench one until it blooms again." },
+      { "id": "tsunneko-orange-spring.overLimit.projects-tangle", "mood": "worried", "when": ["projects"], "text": "{projects} {kind} projects in one wreath? It’s tangled, champ. Move one to Someday." },
+      { "id": "tsunneko-orange-spring.overLimit.goals-paws", "mood": "annoyed", "when": ["goals"], "text": "Too many goals in the basket. Keep {limit}. Plant the rest next season." },
+      { "id": "tsunneko-orange-spring.overLimit.goals-sprint", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Nobody sprints in that many directions. Pick." },
+      { "id": "tsunneko-orange-spring.overLimit.goals-area", "mood": "smug", "when": ["goals"], "text": "Seedlings everywhere: {goals} goals sprouting in “{area}”. Thin them to {limit} so any can grow." },
+      { "id": "tsunneko-orange-spring.overLimit.plan-petals", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today? That’s a marathon wearing flowers. Cut it to {limit}." },
+      { "id": "tsunneko-orange-spring.overLimit.plan-segment", "mood": "worried", "when": ["plan"], "text": "{tasks} planned, limit {limit}. I said segments, not the whole orchard." },
+      { "id": "tsunneko-orange-spring.overLimit.hours-squeeze", "mood": "worried", "when": ["hours"], "text": "This week’s schedule is bursting like a bud in a heatwave. Push one job out." },
+      { "id": "tsunneko-orange-spring.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "{percent} of your week booked? Even blossoms need gaps. Move something to Someday." },
+      { "id": "tsunneko-orange-spring.overLimit.hours-rest", "mood": "worried", "when": ["hours"], "text": "Too many hours planned. Rest days are part of training. Take one job off the week." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-orange-spring.inboxGrowing.pile", "mood": "annoyed", "text": "Petals on the path again: {count} inbox items. Pfft. Sweep the top one." },
+      { "id": "tsunneko-orange-spring.inboxGrowing.clarify", "mood": "smug", "text": "{count} unpeeled things in the inbox. Pick the one on top and decide what it is. Drill over." },
+      { "id": "tsunneko-orange-spring.inboxGrowing.age", "mood": "worried", "text": "{count} in the inbox and the oldest is {days} days old. Peel that one first." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-orange-spring.projectStarving.wilting", "mood": "worried", "text": "Pfft. “{project}” hasn’t run a lap since the buds opened. Ten minutes on it, coach’s pick." },
+      { "id": "tsunneko-orange-spring.projectStarving.shade", "mood": "smug", "text": "“{project}” has been standing in the shade all season. One short lap with it today." },
+      { "id": "tsunneko-orange-spring.projectStarving.unseen", "mood": "annoyed", "text": "{days} days since “{project}” saw any light? Swap it in for one sprint." },
+      { "id": "tsunneko-orange-spring.projectStarving.share-other", "mood": "smug", "text": "“{project}” gets {share} while “{other}” hogs the track. Change lanes for a lap." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-orange-spring.taskCompleted.done-tart", "mood": "pleased", "text": "Done. Not bad. Hmph, I’ll allow one petal of praise." },
+      { "id": "tsunneko-orange-spring.taskCompleted.done-segment", "mood": "smug", "text": "That’s a segment eaten. Tart, wasn’t it? Good." },
+      { "id": "tsunneko-orange-spring.taskCompleted.first-bloom", "mood": "proud", "when": ["firstOfDay"], "text": "First tick of the morning, before the petals even dried. Hmph. Good start, champ." },
+      { "id": "tsunneko-orange-spring.taskCompleted.milestone-done", "mood": "proud", "when": ["milestone"], "text": "{done} today! Who trained you? Oh, right. Me." },
+      { "id": "tsunneko-orange-spring.taskCompleted.milestone-bunch", "mood": "pleased", "when": ["milestone"], "text": "{done} done already. That’s a whole sprig. Water break before the next." },
+      { "id": "tsunneko-orange-spring.taskCompleted.clear-empty", "mood": "smug", "when": ["clear"], "text": "Now’s cleared out. Sit under the cherry tree and do absolutely nothing. I’m holding the stopwatch hostage." },
+      { "id": "tsunneko-orange-spring.taskCompleted.clear-bare", "mood": "pleased", "when": ["clear"], "text": "Nothing left on Now. Clean branch. Leave it bare for a bit." },
+      { "id": "tsunneko-orange-spring.taskCompleted.minutes-quick", "mood": "proud", "text": "{minutes} minutes and done. See? A sprint, not a marathon." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-orange-spring.freeGap.gap-fits", "mood": "smug", "text": "{minutes} min free. “{task}” fits. One short lap, then smell the flowers." },
+      { "id": "tsunneko-orange-spring.freeGap.gap-peel", "mood": "pleased", "text": "{minutes} min of blue sky. Pfft, don’t waste it. A quick sprint at “{task}”, then petals." },
+      { "id": "tsunneko-orange-spring.freeGap.gap-short", "mood": "worried", "when": ["short"], "text": "Not much time. One quick segment of “{task}” and stop when the whistle goes." },
+      { "id": "tsunneko-orange-spring.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "A long gap! Split “{task}” into short runs with stretches between. Like spring rain." }
+    ],
+    "idle": [
+      { "id": "tsunneko-orange-spring.idle.idle-hours", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours and the stopwatch hasn’t moved. Out among the blossoms? Fine. Back? One tiny lap." },
+      { "id": "tsunneko-orange-spring.idle.idle-stretch", "mood": "worried", "when": ["idle"], "text": "Quiet for {hours} hours. If you were out in the garden, good. Back now? Five minutes." },
+      { "id": "tsunneko-orange-spring.idle.idle-task", "mood": "smug", "when": ["idle"], "text": "{hours} quiet hours. “{task}” is right there. Peel off one bit." },
+      { "id": "tsunneko-orange-spring.idle.snoozed-bud", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again? It’ll never bloom like that. Cut it smaller." },
+      { "id": "tsunneko-orange-spring.idle.snoozed-dodge", "mood": "smug", "when": ["snoozed"], "text": "You keep stepping around “{task}”. Make it a two-minute drill. Or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-orange-spring.endOfDay.time-cooldown", "mood": "sleepy", "text": "{time}. Day’s done. Cool down and let the petals settle." },
+      { "id": "tsunneko-orange-spring.endOfDay.time-whistle", "mood": "pleased", "text": "It’s {time}. Final whistle. Leave the rest for tomorrow’s warm-up." },
+      { "id": "tsunneko-orange-spring.endOfDay.nothing-ticks", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. Ticks aren’t everything. Plenty of work never lands on a list. Rest." },
+      { "id": "tsunneko-orange-spring.endOfDay.good-pace", "mood": "proud", "when": ["goodDay"], "text": "{done} today. Good pace. Don’t ruin it with a bonus lap." },
+      { "id": "tsunneko-orange-spring.endOfDay.good-basket", "mood": "proud", "when": ["goodDay"], "text": "{done} done! A full basket. Go home before I get sentimental." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-orange-spring.statsMilestone.total-blossoms", "mood": "proud", "when": ["total"], "text": "{count} tasks done all time. Little sprints, huge tree." },
+      { "id": "tsunneko-orange-spring.statsMilestone.total-peel", "mood": "pleased", "when": ["total"], "text": "{count} in total! I said one slice at a time and look at you." },
+      { "id": "tsunneko-orange-spring.statsMilestone.streak-days", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Keep it gentle. No need to show off to the bees." },
+      { "id": "tsunneko-orange-spring.statsMilestone.streak-warm", "mood": "proud", "when": ["streak"], "text": "{days} days running. Steady legs. Next one’s a light jog." },
+      { "id": "tsunneko-orange-spring.statsMilestone.week-best", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week? That’s your record. Press it in a book like a blossom. Don’t try to grow a bigger one." },
+      { "id": "tsunneko-orange-spring.statsMilestone.week-record", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week, a record. Spring legs, clearly. Cool down anyway." },
+      { "id": "tsunneko-orange-spring.statsMilestone.day-best", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, best day yet! Stop running. Sit under a tree." },
+      { "id": "tsunneko-orange-spring.statsMilestone.day-record", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. Fine. Impressive. Now drink some water." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-orange-spring.achievementUnlocked.badge-wreath", "mood": "proud", "text": "“{achievement}”! I’ll tuck it into the wreath. Don’t let it go to your head." },
+      { "id": "tsunneko-orange-spring.achievementUnlocked.badge-medal", "mood": "pleased", "text": "You unlocked “{achievement}”. A small medal for small sprints. Well earned." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-orange-spring.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan’s ready. First lap easy. No sprinting before you’ve stretched." },
+      { "id": "tsunneko-orange-spring.ritualFinished.dailyPlanning-skipped", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "No plan today? Pick one thing and start there. That’s enough of a map." },
+      { "id": "tsunneko-orange-spring.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown done. Kick off your shoes. The garden can grow without you." },
+      { "id": "tsunneko-orange-spring.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No shutdown tonight. One petal-sized note for tomorrow’s start, then stop." },
+      { "id": "tsunneko-orange-spring.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. All the dead leaves are gone. Nice work, champ." },
+      { "id": "tsunneko-orange-spring.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the review. Fine. Glance at Waiting For for one minute and call it training." },
+      { "id": "tsunneko-orange-spring.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "The year’s reviewed. Look how much grew from little sprints." },
+      { "id": "tsunneko-orange-spring.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No year-long replay? Pfft, fine. Pick one sprint you want to run this year. That’s your whole review." },
+      { "id": "tsunneko-orange-spring.ritualFinished.finished-any", "mood": "pleased", "when": ["finished"], "text": "Finished, and before the petals settled. That’s the length I like." },
+      { "id": "tsunneko-orange-spring.ritualFinished.skipped-any", "mood": "worried", "when": ["skipped"], "text": "Skipped. No penalty laps. Pick the next step and keep moving." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-orange-spring.goalClosed.achieved-bloom", "mood": "proud", "when": ["achieved"], "text": "Full bloom. “{goal}” is finished. I’m sneezing with pride. Allergies, obviously." },
+      { "id": "tsunneko-orange-spring.goalClosed.achieved-line", "mood": "proud", "when": ["achieved"], "text": "Sprint by sprint, petal by petal, “{goal}” crossed the line. Told you it would." },
+      { "id": "tsunneko-orange-spring.goalClosed.dropped-prune", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” off the branch. Hmph, smart call. That’s energy back for the sprints that matter." },
+      { "id": "tsunneko-orange-spring.goalClosed.dropped-lighter", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is gone. Less weight on the run. Smart." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-orange-spring.goalCheckedIn.onTrack-steady", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” on track. Keep that stride. Don’t sprint to impress me." },
+      { "id": "tsunneko-orange-spring.goalCheckedIn.onTrack-growing", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is growing nicely. Hmph. Keep watering it." },
+      { "id": "tsunneko-orange-spring.goalCheckedIn.slow-shorter", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Shorter laps, more often. Five minutes today." },
+      { "id": "tsunneko-orange-spring.goalCheckedIn.slow-soil", "mood": "worried", "when": ["slow"], "text": "“{goal}” is taking its time. Seeds do. One small step this week." },
+      { "id": "tsunneko-orange-spring.goalCheckedIn.stuck-split", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck? Stop pushing the whole tree. Find one twig to move." },
+      { "id": "tsunneko-orange-spring.goalCheckedIn.stuck-ask", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck. What’s blocking it? Write that down as the next step." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-orange-spring.inboxCleared.cleared-swept", "mood": "proud", "text": "{count} down to zero! The path is swept. Look at it." },
+      { "id": "tsunneko-orange-spring.inboxCleared.cleared-sprint", "mood": "smug", "text": "Inbox empty, from {count}. That was quick. Did you even break a sweat?" }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-orange-spring.projectSwapped.swap-sun", "mood": "pleased", "text": "“{project}” gets the sunny spot. Good. Start with a small step." },
+      { "id": "tsunneko-orange-spring.projectSwapped.swap-lane", "mood": "smug", "text": "“{project}” is first now. Off you go. Easy pace." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-orange-spring.taskDropped.drop-weed", "mood": "pleased", "text": "{days} days “{task}” sat in your basket going soft. Tossed. Now your basket’s got room for fresh fruit." },
+      { "id": "tsunneko-orange-spring.taskDropped.drop-light", "mood": "smug", "text": "{days} days of carrying “{task}”, and now it’s gone. Lighter legs already." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-orange-spring.welcomeBack.back-warm", "mood": "pleased", "text": "Back after {days} days! No catching up. A gentle warm-up first." },
+      { "id": "tsunneko-orange-spring.welcomeBack.back-bloomed", "mood": "smug", "text": "{days} days away and the trees bloomed without you. Hmph. Let’s start small." },
+      { "id": "tsunneko-orange-spring.welcomeBack.long-break", "mood": "worried", "when": ["long"], "text": "A long break. Good. Look at Now and pick one easy thing." },
+      { "id": "tsunneko-orange-spring.welcomeBack.backlog-oldest", "mood": "worried", "when": ["backlog"], "text": "Some deadlines wilted while you were away. Don’t sprint at the whole bed. Peel off the oldest one." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-orange-spring.weekRecap.recap-done", "mood": "smug", "text": "Last week you peeled {done}. Fine. Pick a pace for this one you could keep all spring." },
+      { "id": "tsunneko-orange-spring.weekRecap.recap-segments", "mood": "pleased", "text": "Last week: {done} segments. Keep the ones that tasted good." },
+      { "id": "tsunneko-orange-spring.weekRecap.better", "mood": "pleased", "when": ["better"], "text": "From {before} to {done}. Your legs sprouted. Hmph. Don’t let it go to your head, sprout." },
+      { "id": "tsunneko-orange-spring.weekRecap.record", "mood": "proud", "when": ["record"], "text": "{done} last week. Best week yet! No chasing it. Just enjoy it." },
+      { "id": "tsunneko-orange-spring.weekRecap.quiet-rest", "mood": "worried", "when": ["quiet"], "text": "Last week was buds, not blossoms. Buds count. Peel off one small thing today and see." },
+      { "id": "tsunneko-orange-spring.weekRecap.quiet-fine", "mood": "pleased", "when": ["quiet"], "text": "Nothing ticked last week. No catch-up laps. Pick one easy thing." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-orange-spring.streaksSafe.rest-lap", "mood": "smug", "text": "Rest lap coming: days off, with your daily streaks paused at the line. Today’s lap isn’t a rest lap, so sprint once." },
+      { "id": "tsunneko-orange-spring.streaksSafe.hold", "mood": "pleased", "text": "Finish today’s lap. During the days off your daily streaks wait at the line for you." }
+    ]
+  }
+}

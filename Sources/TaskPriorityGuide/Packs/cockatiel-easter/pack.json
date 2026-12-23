@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-easter",
+  "name": "Pico · Easter",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in floppy bunny ears who mocks your timing like a late egg hunter, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "The hunt started without you. “{task}” was hidden till {when}. Go find the easy corner." },
+      { "id": "cockatiel-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been waiting since {when}, like an egg nobody found. Pick it up gently." },
+      { "id": "cockatiel-easter.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Somebody hid “{appointment}” in Missed on {day}. It’s you. Done or Drop?" },
+      { "id": "cockatiel-easter.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Missed still holds “{appointment}” from {day}. Crack the case: Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Hop to it. Yes, the ears make me say that." },
+      { "id": "cockatiel-easter.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Put the basket down and wash the chocolate off." },
+      { "id": "cockatiel-easter.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "The trip takes {travel} min. “{event}” is in {minutes}. Hop along now." },
+      { "id": "cockatiel-easter.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Found it! Your cue for “{task}”. It was under the bush, as usual." },
+      { "id": "cockatiel-easter.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”. Now. I’d say it with a whistle, but these ears muffle everything." },
+      { "id": "cockatiel-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t turned up. Send one polite note. No egg-throwing." },
+      { "id": "cockatiel-easter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nothing back on “{waiting}”? A cheerful message, short as a jellybean." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-easter.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Fill today’s basket. Small eggs first." },
+      { "id": "cockatiel-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Tuck the basket away. Leave a clue for tomorrow’s first task." },
+      { "id": "cockatiel-easter.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Count your eggs. Which ones are actually chocolate?" },
+      { "id": "cockatiel-easter.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year in one basket. Which ones made you smile?" },
+      { "id": "cockatiel-easter.ritualDue.any", "mood": "smug", "text": "I hid your ritual cue under my bunny ears. You found it. Now open it, darling." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, room for {limit}. Too many eggs in one basket. Literally." },
+      { "id": "cockatiel-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, but {limit} is the limit. A basket that full will spill. Put one back." },
+      { "id": "cockatiel-easter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} planned, {limit} allowed. You can’t eat the whole bunny in one sitting." },
+      { "id": "cockatiel-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Rehearsals every morning, shows every night, egg hunt Sunday? Too much. Cancel one booking." },
+      { "id": "cockatiel-easter.overLimit.any", "mood": "annoyed", "text": "Hunting every egg at once? Pick one patch of garden. Do that." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} eggs rolling around the Inbox. Sort a handful before they crack." },
+      { "id": "cockatiel-easter.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox is filling faster than a bunny can hide eggs. Clarify one." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-easter.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t been found in ages. Go look for it. One task." },
+      { "id": "cockatiel-easter.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is the egg everyone forgot. It’ll go off. Give it a step today." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-easter.taskCompleted.any", "mood": "pleased", "text": "Done! Into the basket. I did a little hop. Don’t make it weird." },
+      { "id": "cockatiel-easter.taskCompleted.any-second", "mood": "smug", "text": "Found and finished. Took you long enough. Next egg." },
+      { "id": "cockatiel-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! That’s a heavy basket. I’m proud, in bunny ears." },
+      { "id": "cockatiel-easter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Have a hot cross bun. Save me the crumbs." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-easter.freeGap.any", "mood": "smug", "text": "{minutes} min hiding in your calendar. I found them. Spend them on “{task}”." },
+      { "id": "cockatiel-easter.freeGap.any-second", "mood": "pleased", "text": "A {minutes}-minute window. “{task}” fits nicely in the basket." }
+    ],
+    "idle": [
+      { "id": "cockatiel-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Chocolate coma, {hours} hours long. I’ve been there. Shake it off with something tiny." },
+      { "id": "cockatiel-easter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a hop. Stuck? Pick the smallest egg." },
+      { "id": "cockatiel-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three Snoozes and “{task}” still won’t hatch by itself. Sit on it for five minutes, or Drop it." },
+      { "id": "cockatiel-easter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps rolling under the sofa. Fish it out: one tiny step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-easter.endOfDay.any", "mood": "sleepy", "text": "{time}. Bunny ears off. Basket down. Rest now." },
+      { "id": "cockatiel-easter.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. The hunt is over for today, darling. Go eat something sweet." },
+      { "id": "cockatiel-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Empty basket today. Some hunts go that way. Mark tomorrow’s first egg now." },
+      { "id": "cockatiel-easter.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! A golden-egg kind of day. Go put your feet up." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones all told. I’ve sung an encore for each. My voice is mostly chocolate now." },
+      { "id": "cockatiel-easter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished overall. I painted one egg for each. My wings hurt." },
+      { "id": "cockatiel-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. Regular as a rabbit. That’s a compliment." },
+      { "id": "cockatiel-easter.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "{days} days running. The ears give you extra speed, apparently." },
+      { "id": "cockatiel-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "A record week of {count}! I’m whistling so hard these ears are flapping." },
+      { "id": "cockatiel-easter.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. Too much chocolate? Whatever works." },
+      { "id": "cockatiel-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Record! The basket broke. Worth it." },
+      { "id": "cockatiel-easter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "New best day, {count}. Have a chocolate egg and stop for the night." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! The golden egg! I hid it there myself. Obviously." },
+      { "id": "cockatiel-easter.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” found. You’re a better hunter than you look." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every egg accounted for. Tidy work." },
+      { "id": "cockatiel-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! Neat as a painted shell. I’m whistling for you." },
+      { "id": "cockatiel-easter.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Off chasing chocolate, I assume. Jot one thing down for later." },
+      { "id": "cockatiel-easter.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Ritual missed this time. No harm done. Pick one task to put in the basket." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” hatched! I always knew it was a good egg." },
+      { "id": "cockatiel-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "Bravo, “{goal}”! I’m whistling the big finale through these silly ears. Take your bow." },
+      { "id": "cockatiel-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "You let “{goal}” go. Good ear, darling: that song was flat for this season." },
+      { "id": "cockatiel-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” leaves the show. Fewer numbers, better finale. I’d have cut it sooner." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-easter.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Every egg where it should be. Carry on." },
+      { "id": "cockatiel-easter.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is moving nicely. Don’t hop ahead. Same pace." },
+      { "id": "cockatiel-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” keeps coming in late on the chorus. Book a twenty-minute rehearsal this week." },
+      { "id": "cockatiel-easter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling like a lamb on day one. Pick a tiny next step." },
+      { "id": "cockatiel-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in its shell. Tap it once: name the next action." },
+      { "id": "cockatiel-easter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Look under the obvious bush. What’s the next task?" }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-easter.inboxCleared.any", "mood": "proud", "text": "Encore! All {count} found and sorted. The Inbox is a silent stage, and I get the solo." },
+      { "id": "cockatiel-easter.inboxCleared.any-second", "mood": "pleased", "text": "Not one egg left in the Inbox. Lovely and quiet. My solo, please." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-easter.projectSwapped.any", "mood": "pleased", "text": "Spotlight on “{project}”, hopping out from behind the curtain. Cue its opening line." },
+      { "id": "cockatiel-easter.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the spot at the top of the basket. Start it today." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-easter.taskDropped.any", "mood": "pleased", "text": "“{task}” is off the set list. My bunny ears and I approve. Next number." },
+      { "id": "cockatiel-easter.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” rolling around. Out of the basket now. Good." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-easter.welcomeBack.any", "mood": "pleased", "text": "Lost on the egg hunt for {days} days? I left a trail of crumbs to Now. Follow it." },
+      { "id": "cockatiel-easter.welcomeBack.any-second", "mood": "worried", "text": "You’re back after {days} days. Go slow. Today first, one small egg." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-easter.weekRecap.any", "mood": "smug", "text": "Last week’s hunt is over. Which eggs would you look for again?" },
+      { "id": "cockatiel-easter.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A full basket. Which one was the golden egg?" },
+      { "id": "cockatiel-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nobody sang along last week. Let’s warm up softly with one easy task." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-easter.streaksSafe.any", "mood": "pleased", "text": "Fill today’s basket before anything else. Not one of your daily streaks cracks over days off." },
+      { "id": "cockatiel-easter.streaksSafe.any-second", "mood": "sleepy", "text": "Days off keep your daily streaks tucked in the nest, unhatched and safe. Finish today, then rest." }
+    ]
+  }
+}

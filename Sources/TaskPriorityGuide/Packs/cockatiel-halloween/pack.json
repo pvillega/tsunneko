@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-halloween",
+  "name": "Pico · Halloween",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a purple witch hat who shrieks at your timing like a haunted organ, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-halloween.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Boo. “{task}” has haunted you since {when}. Exorcise it: do the first small bit." },
+      { "id": "cockatiel-halloween.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "A chill in the air... “{task}” was due {when}. Light a candle and start the easy part." },
+      { "id": "cockatiel-halloween.overdue.missed", "mood": "smug", "when": ["missed"], "text": "A ghost from {day} rattles its chains in Missed: “{appointment}”. Done or Drop will settle it." },
+      { "id": "cockatiel-halloween.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Did “{appointment}” on {day} happen, or was it a phantom? Tell Missed." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-halloween.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. The clock tower is chiming. Move." },
+      { "id": "cockatiel-halloween.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Unless your broom is faster, leave now." },
+      { "id": "cockatiel-halloween.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "It’s a {travel}-minute trip and “{event}” is in {minutes}. Cape on. Fly." },
+      { "id": "cockatiel-halloween.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "The organ plays a spooky chord. That’s your cue: “{task}”." },
+      { "id": "cockatiel-halloween.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” rises from the list. Your turn. I’ll shriek for courage." },
+      { "id": "cockatiel-halloween.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” vanished like a ghost. Rattle a polite chain: one reminder." },
+      { "id": "cockatiel-halloween.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Eerie silence about “{waiting}”. Knock once. Trick-or-treat style, but nicer." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-halloween.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Stir the cauldron. Which task floats to the top?" },
+      { "id": "cockatiel-halloween.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Blow out the jack-o’-lantern and pin a clue on the door for tomorrow morning." },
+      { "id": "cockatiel-halloween.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Check under the bed for lurking tasks. Banish the stale ones." },
+      { "id": "cockatiel-halloween.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Summon the whole year. Which spells worked?" },
+      { "id": "cockatiel-halloween.ritualDue.any", "mood": "smug", "text": "A ritual creeps up the stairs. Open the door before it knocks twice." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-halloween.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects haunting one house, room for {limit}. Evict a ghost." },
+      { "id": "cockatiel-halloween.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals bubbling in one cauldron, made for {limit}. It’ll boil over. Ladle one out." },
+      { "id": "cockatiel-halloween.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} on today’s plan. That’s a spell list, not a plan. Keep {limit}." },
+      { "id": "cockatiel-halloween.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is booked like a haunted theatre: shows every night, no intermission. Cancel one." },
+      { "id": "cockatiel-halloween.overLimit.any", "mood": "annoyed", "text": "Too many ghosts in one attic, darling. Let one drift off." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-halloween.inboxGrowing.any", "mood": "annoyed", "text": "{count} voices whispering from the Inbox. Spooky choir. Hush them one by one." },
+      { "id": "cockatiel-halloween.inboxGrowing.any-second", "mood": "smug", "text": "Something’s multiplying in the Inbox. Sort it before it starts moaning." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-halloween.projectStarving.any", "mood": "worried", "text": "“{project}” has been haunting the back row, unheard. Give it one little rehearsal." },
+      { "id": "cockatiel-halloween.projectStarving.any-second", "mood": "annoyed", "text": "Cobwebs on “{project}”. Brush them off. Ten minutes will do." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-halloween.taskCompleted.any", "mood": "pleased", "text": "Done! Poof, it vanished. Best trick of the night." },
+      { "id": "cockatiel-halloween.taskCompleted.any-second", "mood": "smug", "text": "Finished. No spell needed. Just you. Unsettling." },
+      { "id": "cockatiel-halloween.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today! I let out my proudest spooky shriek." },
+      { "id": "cockatiel-halloween.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Not a ghost in sight. Go get a treat." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-halloween.freeGap.any", "mood": "smug", "text": "A {minutes}-minute gap just appeared out of the mist. Cast “{task}” into it." },
+      { "id": "cockatiel-halloween.freeGap.any-second", "mood": "pleased", "text": "Free for {minutes} min? Spooky. Use the time for “{task}”." }
+    ],
+    "idle": [
+      { "id": "cockatiel-halloween.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Nothing for {hours} hours. Napping in a coffin? Wake up with one small task." },
+      { "id": "cockatiel-halloween.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours still as a gravestone. Need a way back? Pick the easiest thing." },
+      { "id": "cockatiel-halloween.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Third Snooze for “{task}”, and the organ keeps playing its intro. Come in, or Drop it." },
+      { "id": "cockatiel-halloween.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third Snooze for “{task}”. It’s getting creepy. Take one tiny step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-halloween.endOfDay.any", "mood": "sleepy", "text": "{time}. The bats are out. You should be too. Close up." },
+      { "id": "cockatiel-halloween.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. The witching hour is for witches. Log off." },
+      { "id": "cockatiel-halloween.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank tombstone today. Even ghosts have slow nights. Choose what you’ll haunt first tomorrow." },
+      { "id": "cockatiel-halloween.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done! A frightfully good day. Off you go, trick-or-treat." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-halloween.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} done, all time! That’s a scary number. In a good way." },
+      { "id": "cockatiel-halloween.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} tasks finished overall. I carved it into a pumpkin." },
+      { "id": "cockatiel-halloween.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays without missing a beat. Ghoulishly steady." },
+      { "id": "cockatiel-halloween.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A streak of {days} days. Are you possessed? Keep it up." },
+      { "id": "cockatiel-halloween.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! The whole graveyard is clapping." },
+      { "id": "cockatiel-halloween.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week, your best. Witchcraft? No. Still suspicious." },
+      { "id": "cockatiel-halloween.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Record! I shrieked so loud the bats left." },
+      { "id": "cockatiel-halloween.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best single day: {count}. Now go eat the good candy." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-halloween.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Hat off. Careful, there’s a spider in it." },
+      { "id": "cockatiel-halloween.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” conjured. I suppose you have some magic after all." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-halloween.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Every candle lit, every door locked. Neat." },
+      { "id": "cockatiel-halloween.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! A spell cast perfectly. I’d clap if I had hands." },
+      { "id": "cockatiel-halloween.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "You skipped it? The ghosts will gossip. Leave one note for later." },
+      { "id": "cockatiel-halloween.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual tonight. That’s alright. Choose one task to carry through the fog." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-halloween.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! A spellbinding finish. I’m shrieking with pride." },
+      { "id": "cockatiel-halloween.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You brewed “{goal}” to completion. Take a treat from my bucket." },
+      { "id": "cockatiel-halloween.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” takes its final bow and floats off stage. Good riddance, darling." },
+      { "id": "cockatiel-halloween.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You buried “{goal}”. Respectfully. Now there’s room to breathe." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-halloween.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. The spell is working. Keep stirring." },
+      { "id": "cockatiel-halloween.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right on time. Don’t add extra eye of newt." },
+      { "id": "cockatiel-halloween.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving like a sleepy zombie. Plan one short session." },
+      { "id": "cockatiel-halloween.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is shuffling along. Speed it up with a smaller step." },
+      { "id": "cockatiel-halloween.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in a cobweb. Name the next tiny action to cut it loose." },
+      { "id": "cockatiel-halloween.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved since the full moon. One task. Tonight." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-halloween.inboxCleared.any", "mood": "proud", "text": "Inbox empty! {count} ghosts banished. Not a moan left." },
+      { "id": "cockatiel-halloween.inboxCleared.any-second", "mood": "pleased", "text": "The Inbox is silent as a tomb. Perfect for my organ solo." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-halloween.projectSwapped.any", "mood": "pleased", "text": "Creak... “{project}” climbs out of the crypt and into the spotlight. Give it a first task." },
+      { "id": "cockatiel-halloween.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the starring role in the haunted house. Start it today." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-halloween.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Exorcised at last. The house feels lighter." },
+      { "id": "cockatiel-halloween.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” haunting your list. Gone now. Boo to it." }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-halloween.welcomeBack.any", "mood": "pleased", "text": "Back from the dead after {days} days! Open Now and pick one." },
+      { "id": "cockatiel-halloween.welcomeBack.any-second", "mood": "worried", "text": "{days} days gone? It’s spooky without you. Peek at Today first." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-halloween.weekRecap.any", "mood": "smug", "text": "Another week vanished into the fog. What would you summon again?" },
+      { "id": "cockatiel-halloween.weekRecap.any-second", "mood": "pleased", "text": "Last week’s potion count: {done}. Which one gave you chills? Brew more like it." },
+      { "id": "cockatiel-halloween.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week, not a single creak. Haunted houses have quiet spells too. Open with something tiny." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-halloween.streaksSafe.any", "mood": "pleased", "text": "Finish tonight’s list first. During your days off, your daily streaks lie still in their coffins, safe." },
+      { "id": "cockatiel-halloween.streaksSafe.any-second", "mood": "smug", "text": "No curse will break your daily streaks over days off. They just pause. Today still needs closing." }
+    ]
+  }
+}

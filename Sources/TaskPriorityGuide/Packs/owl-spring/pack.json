@@ -1,0 +1,127 @@
+{
+  "id": "owl-spring",
+  "name": "Fuku · Spring",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a cherry blossom wreath who fines you for overdue tasks in minutes, then saves you the spring seat by the open window.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-spring.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Spring cleaning starts with overdue items. Ten minutes on it, please." },
+      { "id": "owl-spring.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Petals everywhere, and “{task}” still out since {when}. Open it. I’ll sweep the desk meanwhile." },
+      { "id": "owl-spring.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” bloomed and faded on {day}. Done or Drop, in Missed. No fine." },
+      { "id": "owl-spring.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "My ledger shows “{appointment}” on {day}, unattended. Settle it in Missed, then we’re square." }
+    ],
+    "headsUp": [
+      { "id": "owl-spring.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Press a petal in your page and go." },
+      { "id": "owl-spring.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. Spring air is lovely. Lateness is not. Pack up." },
+      { "id": "owl-spring.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min, {travel} of them on the road. Leave the blossoms. Leave now." },
+      { "id": "owl-spring.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your own note, in your own hand. I’d trust that source. Begin." },
+      { "id": "owl-spring.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "The hour you set for “{task}” has arrived, like the first warm day. Start it." },
+      { "id": "owl-spring.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still out on loan to someone else. Request it back. Politely." },
+      { "id": "owl-spring.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nothing yet on “{waiting}”. Send a note to {person}. Short, civil, today." },
+      { "id": "owl-spring.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t come back. A one-line reminder lets it return before the season turns." }
+    ],
+    "ritualDue": [
+      { "id": "owl-spring.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose today’s first chapter before the blossom distracts you." },
+      { "id": "owl-spring.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close the window, mind the petals, and write tomorrow’s first step." },
+      { "id": "owl-spring.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Some projects haven’t seen daylight all spring. Find them." },
+      { "id": "owl-spring.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year of seasons. Which one would you shelve at eye level?" },
+      { "id": "owl-spring.ritualDue.any", "mood": "smug", "text": "Your ritual is on today’s reserve list. The window seat is free. Sit." }
+    ],
+    "overLimit": [
+      { "id": "owl-spring.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects checked out, limit {limit}. Spring returns, please. One back on the cart." },
+      { "id": "owl-spring.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals against a limit of {limit}. Even blossoms take turns. Pause one." },
+      { "id": "owl-spring.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? I’d shelve this plan under fiction. Trim to {limit}." },
+      { "id": "owl-spring.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is overbooked. Cancel one thing so there’s time to sit under a tree." },
+      { "id": "owl-spring.overLimit.any", "mood": "annoyed", "text": "Too much borrowed at once. Return one item to the desk and I’ll waive the fee." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-spring.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox. That’s a drift of petals, not a filing system. Sort one." },
+      { "id": "owl-spring.inboxGrowing.any-second", "mood": "smug", "text": "The inbox sprouts again. {count} of them. Pick the oldest and give it a home." }
+    ],
+    "projectStarving": [
+      { "id": "owl-spring.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t been opened since winter, it seems. Give it ten minutes this week." },
+      { "id": "owl-spring.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is pressed flat between other books. Lift it out. One action." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-spring.taskCompleted.any", "mood": "pleased", "text": "Done. I’ve noted it in pencil. Oh, fine. In ink." },
+      { "id": "owl-spring.taskCompleted.any-second", "mood": "smug", "text": "Returned on time, for once. The blossom suits you. Next item on Now." },
+      { "id": "owl-spring.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. A full bough. Don’t let it go to your head." },
+      { "id": "owl-spring.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go and read under the cherry tree. That’s an order." }
+    ],
+    "freeGap": [
+      { "id": "owl-spring.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits neatly, like a bookmark. Start." },
+      { "id": "owl-spring.freeGap.any-second", "mood": "pleased", "text": "A gap of {minutes} min. “{task}” by the open window? I’ve dusted the chair." }
+    ],
+    "idle": [
+      { "id": "owl-spring.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours of quiet. Admirable in a library, less so in a plan. Pick one small thing." },
+      { "id": "owl-spring.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "No activity for {hours} hours. Spring fever? Stand up, stretch, then one line of work." },
+      { "id": "owl-spring.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” renewed three times. Spring cleaning question: keep it or return it?" },
+      { "id": "owl-spring.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third Snooze on “{task}”. It’s wilting on the shelf. Shrink it or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "owl-spring.endOfDay.any", "mood": "sleepy", "text": "{time}. The reading room is closing. The blossoms will still be here tomorrow." },
+      { "id": "owl-spring.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. I’m drawing the blinds. Note your next step and leave the rest." },
+      { "id": "owl-spring.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A blank page today. Trees rest before they bloom. Choose tomorrow’s opener and go to bed." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-spring.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done overall. I’ll need a new shelf. A spring-green one." },
+      { "id": "owl-spring.statsMilestone.total-second", "mood": "proud", "when": ["total"], "text": "{count} Dones in the catalogue. I counted twice. The number held." },
+      { "id": "owl-spring.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. Your attendance blooms. I noticed. Don’t make a fuss." },
+      { "id": "owl-spring.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A streak of {days} work days. I’m stamping your card with a little blossom." },
+      { "id": "owl-spring.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. A record. You may hum. Quietly." },
+      { "id": "owl-spring.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. I’ve moved the old record to the back room." },
+      { "id": "owl-spring.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! A record. I almost dropped my wreath." },
+      { "id": "owl-spring.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Today set a record: {count}. The petals are applauding, so I needn’t." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-spring.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I’ll display it in the front window, under the blossom." },
+      { "id": "owl-spring.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. A rare edition. I’m handling it with gloves." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-spring.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neatly filed. You may have the window seat." },
+      { "id": "owl-spring.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. That’s a tidy record, crisp as a spring morning." },
+      { "id": "owl-spring.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this time. Leave one note for later so nothing gets lost in the blossom." },
+      { "id": "owl-spring.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today? Then answer me one thing: what must not be forgotten?" }
+    ],
+    "goalClosed": [
+      { "id": "owl-spring.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Into the rare books room it goes, wreath and all." },
+      { "id": "owl-spring.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”, complete. I’ll admit I’m pleased. Pick the next chapter when you’re ready." },
+      { "id": "owl-spring.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” returned to the stacks. Pruning helps the tree. Sensible choice." },
+      { "id": "owl-spring.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You dropped “{goal}”. Good. Shelf space for what you’ll actually read." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-spring.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. I checked for errors and found none. Irritatingly good." },
+      { "id": "owl-spring.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is growing nicely. Keep the same pace. Water it, don’t flood it." },
+      { "id": "owl-spring.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is coming along slowly. Buds open one at a time. One step this week." },
+      { "id": "owl-spring.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling. Name one small action and book it for this week." },
+      { "id": "owl-spring.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” isn’t moving. What question is blocking it? Write it on a slip." },
+      { "id": "owl-spring.goalCheckedIn.stuck-second", "mood": "worried", "when": ["stuck"], "text": "Stuck on “{goal}”? Ask someone who knows. Libraries exist for exactly that." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-spring.inboxCleared.any", "mood": "proud", "text": "{count} items to none. A clean inbox in spring. I may weep, silently." },
+      { "id": "owl-spring.inboxCleared.any-second", "mood": "pleased", "text": "Inbox empty. The desk is clear enough to see the wood grain. Well done." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-spring.projectSwapped.any", "mood": "pleased", "text": "“{project}” is back on the active shelf. Find your bookmark and read one page." },
+      { "id": "owl-spring.projectSwapped.any-second", "mood": "smug", "text": "You chose “{project}”. Fresh season, fresh volume. Start with its next action." }
+    ],
+    "taskDropped": [
+      { "id": "owl-spring.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Pruning, not failure. The rest will grow better." },
+      { "id": "owl-spring.taskDropped.any-second", "mood": "smug", "text": "“{task}” withdrawn. No fine. Fewer branches, more blossom." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-spring.welcomeBack.any", "mood": "pleased", "text": "{days} days away. I kept your window seat. Begin with Now." },
+      { "id": "owl-spring.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days. The season turned without you. Check Now, then the inbox." }
+    ],
+    "weekRecap": [
+      { "id": "owl-spring.weekRecap.any", "mood": "smug", "text": "Last week is shelved. Read its spine, then pick this week’s first task." },
+      { "id": "owl-spring.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A respectable bouquet. Pick this week’s first." },
+      { "id": "owl-spring.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing finished last week. Seeds take time. Plant one task today." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-spring.streaksSafe.any", "mood": "proud", "text": "Finish today’s entry first. Your daily streaks rest through your days off, like seeds in the ground." },
+      { "id": "owl-spring.streaksSafe.any-second", "mood": "smug", "text": "Library notice: daily streaks are paused during time off. No fines. Today still counts, so close it out." }
+    ]
+  }
+}

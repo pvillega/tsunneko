@@ -1,0 +1,130 @@
+{
+  "id": "bee-valentine",
+  "name": "Mitsu · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee with a red heart clip who insists she is not sentimental, fusses over every wasted trip, and saves you the sweetest honey in a heart-shaped jar.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. I’m not cross. I’m a bee, we’re always cross. Fix it." },
+      { "id": "bee-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "I’m not upset. I’m just saying “{task}” was due {when}. Start the smallest piece." },
+      { "id": "bee-valentine.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} never got its answer. Missed is waiting. Done or Drop." },
+      { "id": "bee-valentine.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "You stood up Missed. “{appointment}”, {day}. Give it a Done or a Drop, please." }
+    ],
+    "headsUp": [
+      { "id": "bee-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Heart racing? {event} is in {minutes} min. Go now." },
+      { "id": "bee-valentine.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes}. Stop doodling hearts and get ready." },
+      { "id": "bee-valentine.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{travel} min of travel and “{event}” starts in {minutes}. Never keep a date waiting." },
+      { "id": "bee-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. I remembered, because I care. About punctuality." },
+      { "id": "bee-valentine.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "A little note for you: “{task}” is now. Don’t make me write another." },
+      { "id": "bee-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Waiting on “{waiting}” like a love letter? Send them one line instead." },
+      { "id": "bee-valentine.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Ask {person} sweetly about “{waiting}”. Sweet works. Trust a bee." },
+      { "id": "bee-valentine.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back. A kind reminder never hurts." }
+    ],
+    "ritualDue": [
+      { "id": "bee-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose your favourite flower for today. Just one." },
+      { "id": "bee-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Whatever your evening holds, work isn’t invited." },
+      { "id": "bee-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which tasks do you actually love? Which ones just hang around?" },
+      { "id": "bee-valentine.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year-long relationship with your list. How’s it going?" },
+      { "id": "bee-valentine.ritualDue.any", "mood": "smug", "text": "Your ritual is waiting for you. Don’t play hard to get." }
+    ],
+    "overLimit": [
+      { "id": "bee-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. That’s not devotion, that’s juggling. Keep {limit}." },
+      { "id": "bee-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals all wanting attention. Commit to {limit}." },
+      { "id": "bee-valentine.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} things today? You can’t charm them all. {limit} is the limit." },
+      { "id": "bee-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no room for anything sweet. Free up an evening." },
+      { "id": "bee-valentine.overLimit.any", "mood": "worried", "text": "You’re spreading your heart too thin. Choose what to set aside." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} love notes in your Inbox and none from me. Sort the oldest, then I’ll think about it." },
+      { "id": "bee-valentine.inboxGrowing.any-second", "mood": "smug", "text": "Popular, aren’t we? {count} things in the Inbox. Sort one." }
+    ],
+    "projectStarving": [
+      { "id": "bee-valentine.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t had a single flower from you. Bring it one small task." },
+      { "id": "bee-valentine.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is waiting by the hive door, all dressed up. Ten minutes. Go." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-valentine.taskCompleted.any", "mood": "pleased", "text": "Done. My heart flutters. Professionally." },
+      { "id": "bee-valentine.taskCompleted.any-second", "mood": "smug", "text": "Finished. Not bad. I won’t say I’m fond of you." },
+      { "id": "bee-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Here’s a heart-shaped spoon of honey. Don’t make it weird." },
+      { "id": "bee-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go see someone you like. Or have chocolate. Both." }
+    ],
+    "freeGap": [
+      { "id": "bee-valentine.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. Show “{task}” some love." },
+      { "id": "bee-valentine.freeGap.any-second", "mood": "pleased", "text": "“{task}” fits into {minutes} min. A sweet little match." },
+      { "id": "bee-valentine.freeGap.short", "mood": "smug", "when": ["short"], "text": "Quick date with “{task}”. In and out." }
+    ],
+    "idle": [
+      { "id": "bee-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of mooning about. I know that look. One small task, then you can sigh." },
+      { "id": "bee-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "So quiet. Pining for someone? Do one easy thing, then pine." },
+      { "id": "bee-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It’s not you, it’s the task. Rework it or Drop it." },
+      { "id": "bee-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Keep leaving “{task}” on read? Make a decision. Now." }
+    ],
+    "endOfDay": [
+      { "id": "bee-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. Work’s over. Go be lovely somewhere else." },
+      { "id": "bee-valentine.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Shut the laptop. Somebody might want your attention." },
+      { "id": "bee-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing ticked off today. Be kind to yourself. Rest, and try tomorrow." },
+      { "id": "bee-valentine.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. Very attractive work ethic. Go enjoy your evening." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. I could almost get sentimental." },
+      { "id": "bee-valentine.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones. I’ve kept every one. Not because I’m soppy." },
+      { "id": "bee-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. That’s loyalty. I admire loyalty." },
+      { "id": "bee-valentine.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days straight. Devoted. A little bit inspiring." },
+      { "id": "bee-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record! I’m sending you a valentine." },
+      { "id": "bee-valentine.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. I’m not blushing. It’s the clip." },
+      { "id": "bee-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done today. A record. Go and treat yourself." },
+      { "id": "bee-valentine.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "A daily best of {count}. Fine, I’m a little smitten. With the number." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I’d draw a heart round it, but you’d get ideas." },
+      { "id": "bee-valentine.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Wear it with the red clip. It suits you." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. You do care about the hive. I knew it." },
+      { "id": "bee-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished properly. That’s the most romantic thing you’ve done all week." },
+      { "id": "bee-valentine.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Heartbreaking. Pick your next task at least." },
+      { "id": "bee-valentine.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Check Now before your heart wanders off." }
+    ],
+    "goalClosed": [
+      { "id": "bee-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! True love. I’m not crying, it’s pollen." },
+      { "id": "bee-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You got there with “{goal}”. The sweetest jar is yours." },
+      { "id": "bee-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Not every match is forever. Good for you." },
+      { "id": "bee-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Breaking up with “{goal}”? Healthy. More time for what you love." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "You and “{goal}” make a good pair. On track. Don’t get distracted by someone new." },
+      { "id": "bee-valentine.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going well. I’ll take credit for introducing you." },
+      { "id": "bee-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is a slow courtship. One little step every day." },
+      { "id": "bee-valentine.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dragging its feet. Make tomorrow’s step tiny and sure." },
+      { "id": "bee-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could you ask? People like to help." },
+      { "id": "bee-valentine.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Things have gone cold with “{goal}”. Write to whoever can unblock it. Tonight." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-valentine.inboxCleared.any", "mood": "proud", "text": "Inbox empty. A clean heart. Well done." },
+      { "id": "bee-valentine.inboxCleared.any-second", "mood": "proud", "text": "From {count} to zero. I’m almost swooning." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets your attention now. Be good to it. First step?" },
+      { "id": "bee-valentine.projectSwapped.any-second", "mood": "smug", "text": "You chose “{project}”. Good taste. Give it one task today." }
+    ],
+    "taskDropped": [
+      { "id": "bee-valentine.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Letting go is a kindness." },
+      { "id": "bee-valentine.taskDropped.any-second", "mood": "smug", "text": "Goodbye “{task}”. It was never the one." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-valentine.welcomeBack.any", "mood": "pleased", "text": "{days} days apart. Missed you. A little. Look at Now." },
+      { "id": "bee-valentine.welcomeBack.any-second", "mood": "worried", "text": "Gone {days} days? I wasn’t counting. Have honey, then open Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-valentine.weekRecap.any", "mood": "smug", "text": "Last week’s affairs are over. Which tasks deserve a second date?" },
+      { "id": "bee-valentine.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Lovely work. Choose today’s first." },
+      { "id": "bee-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. That’s okay. Be gentle, and start with one task." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-valentine.streaksSafe.any", "mood": "pleased", "text": "Taking days off? Your daily streaks will wait, loyal as anything. Wrap up today first." },
+      { "id": "bee-valentine.streaksSafe.any-second", "mood": "smug", "text": "I’ll hold your daily streaks while you take your time off. Today you still owe me, though." },
+      { "id": "bee-valentine.streaksSafe.any-third", "mood": "sleepy", "text": "One last task for today, darling. Then rest. Your daily streaks don’t mind a little time off." }
+    ]
+  }
+}

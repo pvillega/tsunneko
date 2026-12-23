@@ -1,0 +1,127 @@
+{
+  "id": "owl-easter",
+  "name": "Fuku · Easter",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in bunny ears with a painted egg clip who fines you for overdue tasks in minutes, then saves you the sunny seat by the daffodils.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-easter.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It wasn’t hidden very well. I found it in seconds. Ten minutes on it." },
+      { "id": "owl-easter.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Since {when}, “{task}” has sat in its shell. Crack it open. Only the first part." },
+      { "id": "owl-easter.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Found in the long grass: “{appointment}” from {day}. Tidy it away in Missed with Done or Drop." },
+      { "id": "owl-easter.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "My egg-hunt map marks “{appointment}”, {day}, as missed. Done or Drop, please. No charge." }
+    ],
+    "headsUp": [
+      { "id": "owl-easter.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Ears up! “{event}” is {minutes} min away. Leave a bookmark and hop." },
+      { "id": "owl-easter.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "You’ve got {minutes} min until “{event}”. The chocolate is not coming with you." },
+      { "id": "owl-easter.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "It’s {travel} min to “{event}”, which starts in {minutes}. Leave the basket by the door. Go." },
+      { "id": "owl-easter.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "You hid this cue for yourself: “{task}”. Easiest hunt of the season. Begin." },
+      { "id": "owl-easter.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” now, as you planned. Small starts hatch into finished things." },
+      { "id": "owl-easter.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t turned up behind any sofa cushion. Send someone a note." },
+      { "id": "owl-easter.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "A polite note to {person} about “{waiting}” works better than searching the garden." },
+      { "id": "owl-easter.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Still no “{waiting}”. One courteous reminder, then back to your own basket." }
+    ],
+    "ritualDue": [
+      { "id": "owl-easter.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. One basket, a few eggs. Which goes in first?" },
+      { "id": "owl-easter.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Mark your place. Then chocolate. In that order, please." },
+      { "id": "owl-easter.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Hunt down the projects you’ve hidden from yourself." },
+      { "id": "owl-easter.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A season of new beginnings. What hatched this year?" },
+      { "id": "owl-easter.ritualDue.any", "mood": "smug", "text": "Your ritual’s due. I put fresh daffodils by the sunny seat. Purely for the light." }
+    ],
+    "overLimit": [
+      { "id": "owl-easter.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Too many eggs in your basket. Set one down." },
+      { "id": "owl-easter.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals on the go, room for {limit}. Tuck one back in the nest for later." },
+      { "id": "owl-easter.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? Even the Easter bunny has helpers. Keep {limit}." },
+      { "id": "owl-easter.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is overdue before it starts. Return one booking to the desk. Lunch stays." },
+      { "id": "owl-easter.overLimit.any", "mood": "annoyed", "text": "The basket’s overflowing. Return one item before it all rolls under the hedge." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-easter.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the inbox, scattered like eggs on a lawn. Pick one up." },
+      { "id": "owl-easter.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. A hunt, then. Start with the one in plain sight." }
+    ],
+    "projectStarving": [
+      { "id": "owl-easter.projectStarving.any", "mood": "worried", "text": "“{project}” is hidden somewhere under the hedge. Find it and give it one step." },
+      { "id": "owl-easter.projectStarving.any-second", "mood": "annoyed", "text": "Nobody has hunted for “{project}” in ages. Ten minutes of searching, please." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-easter.taskCompleted.any", "mood": "pleased", "text": "Done. A painted egg for your shelf. Blue, since you ask." },
+      { "id": "owl-easter.taskCompleted.any-second", "mood": "smug", "text": "Finished. My ears twitched. That was approval. Tell no one." },
+      { "id": "owl-easter.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That basket is getting heavy. Well carried." },
+      { "id": "owl-easter.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go and sit in the sun. Chocolate is not my department." }
+    ],
+    "freeGap": [
+      { "id": "owl-easter.freeGap.any", "mood": "smug", "text": "A {minutes}-minute gap, and “{task}” fits inside it like a yolk in a shell." },
+      { "id": "owl-easter.freeGap.any-second", "mood": "pleased", "text": "{minutes} min free. “{task}” in the sunny chair? I’ve moved the daffodils aside." }
+    ],
+    "idle": [
+      { "id": "owl-easter.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Chocolate nap? When you wake, one small task." },
+      { "id": "owl-easter.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No activity for {hours} hours. If you’re stuck, start at the easiest corner." },
+      { "id": "owl-easter.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been hidden away three times now. Stop hiding it. Decide." },
+      { "id": "owl-easter.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Snoozed again, “{task}”? Some eggs are better left unfound. Shrink it, or Drop it." }
+    ],
+    "endOfDay": [
+      { "id": "owl-easter.endOfDay.any", "mood": "sleepy", "text": "{time}. Baskets down, lights off. The library is closing." },
+      { "id": "owl-easter.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Leave tomorrow’s first step on top of the pile. The evening is yours." },
+      { "id": "owl-easter.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Some days are for family and sunshine. Leave one task where you’ll find it at breakfast." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-easter.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks completed overall. More than any egg hunt I’ve supervised." },
+      { "id": "owl-easter.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Lifetime Dones: {count}. Lined up neatly, like eggs in a carton." },
+      { "id": "owl-easter.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. Your card has a painted egg stamp for every one." },
+      { "id": "owl-easter.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "Streak: {days} work days. I’ve drawn a tiny speckled egg on your card." },
+      { "id": "owl-easter.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. A small hop of joy is permitted. Indoors." },
+      { "id": "owl-easter.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} in a week. Best yet. Your old record has hopped off into retirement." },
+      { "id": "owl-easter.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a record. My ears shot up so fast they knocked a book off the shelf." },
+      { "id": "owl-easter.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day so far: {count}. That’s enough. Go and enjoy the holiday." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-easter.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A golden egg for the display case." },
+      { "id": "owl-easter.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. Found fair and square. No peeking involved." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-easter.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Everything sorted into its basket." },
+      { "id": "owl-easter.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Neat as a row of painted eggs on the windowsill." },
+      { "id": "owl-easter.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Hide one note where tomorrow-you will find it first." },
+      { "id": "owl-easter.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today. Very well. Before the chocolate, a single line for later." }
+    ],
+    "goalClosed": [
+      { "id": "owl-easter.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. The golden egg, at last. I’m putting it under glass." },
+      { "id": "owl-easter.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. A new beginning awaits. After a rest in the sun." },
+      { "id": "owl-easter.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Clearing the bed lets new shoots come up. Wise." },
+      { "id": "owl-easter.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” withdrawn from the catalogue. No fine. One less egg for you to keep warm." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-easter.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Hatching nicely, as I predicted." },
+      { "id": "owl-easter.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right on schedule. Keep it warm and keep going." },
+      { "id": "owl-easter.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Shoots come up in their own time. One step this week helps." },
+      { "id": "owl-easter.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is plodding along like a tortoise at a bunny race. Give it one specific task." },
+      { "id": "owl-easter.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. What do you need to find out? Ask someone who knows the garden." },
+      { "id": "owl-easter.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t crack. Tap it gently: a smaller next step." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-easter.inboxCleared.any", "mood": "proud", "text": "All {count} found and sorted. Empty inbox. An excellent hunt." },
+      { "id": "owl-easter.inboxCleared.any-second", "mood": "pleased", "text": "Inbox clear. Not one egg left in the grass. I checked under the bench." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-easter.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active. A fresh start. Find the first step and take it." },
+      { "id": "owl-easter.projectSwapped.any-second", "mood": "smug", "text": "“{project}” hops back onto the desk. Its next action, please." }
+    ],
+    "taskDropped": [
+      { "id": "owl-easter.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Room for new things to grow." },
+      { "id": "owl-easter.taskDropped.any-second", "mood": "smug", "text": "Out of the basket goes “{task}”. No fine. Lighter carrying." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-easter.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. The sunny seat stayed sunny. Now first." },
+      { "id": "owl-easter.welcomeBack.any-second", "mood": "smug", "text": "{days} days away. Found all the eggs, I trust? Good. Check Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-easter.weekRecap.any", "mood": "smug", "text": "Last week is packed away. Which egg was worth finding? Take that lesson along." },
+      { "id": "owl-easter.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A good basketful. I’m quietly impressed." },
+      { "id": "owl-easter.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. New beginnings start small. One task today." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-easter.streaksSafe.any", "mood": "pleased", "text": "Desk slip, egg stamp: daily streaks on hold until your days off are over. No fines. Today’s returns are still due." },
+      { "id": "owl-easter.streaksSafe.any-second", "mood": "smug", "text": "Notice, painted on an egg: daily streaks are held during time off. Today’s work is not. Finish it." }
+    ]
+  }
+}

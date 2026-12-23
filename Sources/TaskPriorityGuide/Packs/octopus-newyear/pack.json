@@ -1,0 +1,128 @@
+{
+  "id": "octopus-newyear",
+  "name": "Tako · New Year",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a gold and violet striped party hat who made eight resolutions at once and insists you keep exactly one.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-newyear.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Last year’s “{task}” followed you in. Due {when}. Finish it before the confetti settles." },
+      { "id": "octopus-newyear.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” passed its deadline at {when}. New calendar, same task. Start the smallest bit." },
+      { "id": "octopus-newyear.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} got lost in the countdown. Open Missed. Done or Drop." },
+      { "id": "octopus-newyear.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Fresh year, old question: did “{appointment}” on {day} happen? Answer Missed and move on." }
+    ],
+    "headsUp": [
+      { "id": "octopus-newyear.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Streamers off your shoulders. Time to go." },
+      { "id": "octopus-newyear.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} minutes, {travel} to get there. Resolution one: leave on time." },
+      { "id": "octopus-newyear.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "Countdown: {minutes} minutes to “{event}”. I’d do it backwards in a party hat. You just go." },
+      { "id": "octopus-newyear.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Ten, nine... no, just one. It’s time for “{task}”." },
+      { "id": "octopus-newyear.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Start the year with “{task}”. It’s your cue. Clean slate, one thing." },
+      { "id": "octopus-newyear.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still pending from last year. Send a short note. New year, new nudge." },
+      { "id": "octopus-newyear.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No reply on “{waiting}”. A happy-new-year message could carry a gentle reminder." },
+      { "id": "octopus-newyear.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Wish {person} a happy new year. Then ask about “{waiting}”. Two birds, one arm." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-newyear.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Not eight resolutions. One task. Choose it." },
+      { "id": "octopus-newyear.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Sweep up the confetti. Close the lists. Rest." },
+      { "id": "octopus-newyear.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. The first of the year. Let’s not start it tangled." },
+      { "id": "octopus-newyear.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! My favourite. I wrote eight drafts. Do yours in one." },
+      { "id": "octopus-newyear.ritualDue.any", "mood": "smug", "text": "Ritual’s up. Fresh year, short ritual. Go." }
+    ],
+    "overLimit": [
+      { "id": "octopus-newyear.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Like me with eight party poppers: lots of noise, nothing aimed. Park one." },
+      { "id": "octopus-newyear.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for the new year? I made eight and kept zero. Keep {limit}." },
+      { "id": "octopus-newyear.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on day one? Pace yourself. Pick {limit} and save the rest." },
+      { "id": "octopus-newyear.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The calendar is booked like a party venue. Cancel one booking. Leave room to breathe." },
+      { "id": "octopus-newyear.overLimit.any", "mood": "annoyed", "text": "You’re overcommitted. I know the look. Mine lasted until January 3rd. Let something go." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-newyear.inboxGrowing.any", "mood": "annoyed", "text": "{count} in Inbox. A fresh start needs fewer piles. Process the top one." },
+      { "id": "octopus-newyear.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Resolution: get it to zero. Starting with one." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-newyear.projectStarving.any", "mood": "worried", "text": "“{project}” didn’t get a single new year’s wish. Give it a task today." },
+      { "id": "octopus-newyear.projectStarving.any-second", "mood": "annoyed", "text": "Is “{project}” still part of this year’s plans? Decide, then act." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-newyear.taskCompleted.any", "mood": "pleased", "text": "Done! I’m throwing confetti. All eight handfuls. Oops, my hat." },
+      { "id": "octopus-newyear.taskCompleted.any-second", "mood": "smug", "text": "Off the list. Look at you, keeping a resolution already." },
+      { "id": "octopus-newyear.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today! The year is off to a ridiculous start." },
+      { "id": "octopus-newyear.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Party’s over, the good kind. Go relax." }
+    ],
+    "freeGap": [
+      { "id": "octopus-newyear.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. Ring in “{task}”. Only that one." },
+      { "id": "octopus-newyear.freeGap.any-second", "mood": "pleased", "text": "A clear gap. Celebrate it properly with “{task}”." }
+    ],
+    "idle": [
+      { "id": "octopus-newyear.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} quiet hours. Still untangling streamers? Me too. Free one arm and start something tiny." },
+      { "id": "octopus-newyear.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without movement. Resolution feeling heavy? Pick the lightest task." },
+      { "id": "octopus-newyear.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed three times. Making it a tradition? Decide today." },
+      { "id": "octopus-newyear.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep pushing “{task}” into next week. Shrink it. Make the first step obvious." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-newyear.endOfDay.any", "mood": "sleepy", "text": "{time}. Even fireworks stop eventually. Put it down." },
+      { "id": "octopus-newyear.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. A good habit for the year: stopping. Start tonight." },
+      { "id": "octopus-newyear.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. The year is long. Leave a note for tomorrow and rest." },
+      { "id": "octopus-newyear.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} finished. That’s a year-opening performance. Bow, then sleep." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-newyear.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all-time! Cheers to that. With sparkling juice." },
+      { "id": "octopus-newyear.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Done in total. I’d count down from it, but that’s a lot of arms." },
+      { "id": "octopus-newyear.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. You stuck to a resolution. I stuck to a balloon. Yours is better." },
+      { "id": "octopus-newyear.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days}-day streak. You started the year right. I started eight things. Hm." },
+      { "id": "octopus-newyear.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! I’m blowing a party horn. Badly." },
+      { "id": "octopus-newyear.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week. Best ever. Who are you this year?" },
+      { "id": "octopus-newyear.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day. A new record for a new year. Rest now." },
+      { "id": "octopus-newyear.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day yet: {count}. My striped hat fell off from shock." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-newyear.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! The first trophy of the year. I’m waving all eight." },
+      { "id": "octopus-newyear.achievementUnlocked.any-second", "mood": "pleased", "text": "You earned “{achievement}”. Put it at the top of the year’s highlight reel." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-newyear.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Clean slate, clean list. One arm free." },
+      { "id": "octopus-newyear.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. That’s a resolution I can respect." },
+      { "id": "octopus-newyear.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. New year, new chances. Pick a time for the next one." },
+      { "id": "octopus-newyear.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. But this one goes on next year’s review. I’m writing it down." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-newyear.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! Fireworks! Eight-arm hug! Then calm down." },
+      { "id": "octopus-newyear.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. One resolution kept. Better than my record." },
+      { "id": "octopus-newyear.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Clearing old goals is how a new year starts. Good." },
+      { "id": "octopus-newyear.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is gone. See? Letting go is a resolution too." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-newyear.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. You’re doing this year properly." },
+      { "id": "octopus-newyear.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on schedule. Don’t change a thing. I won’t either. Promise." },
+      { "id": "octopus-newyear.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "January legs on “{goal}”. Wobbly. Book one short session for it before Friday." },
+      { "id": "octopus-newyear.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is lagging. Resolutions fade by February. Don’t let it." },
+      { "id": "octopus-newyear.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could help? Ask them this week." },
+      { "id": "octopus-newyear.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Same spot as December for “{goal}”. Shrink the next step until it fits on a party napkin." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-newyear.inboxCleared.any", "mood": "proud", "text": "Inbox zero, from a peak of {count}. That’s how a year should start." },
+      { "id": "octopus-newyear.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. A blank page. I’m resisting the urge to fill it." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-newyear.projectSwapped.any", "mood": "pleased", "text": "So the year’s opening act is “{project}”. Spotlight on it. The rest wait in the wings." },
+      { "id": "octopus-newyear.projectSwapped.any-second", "mood": "smug", "text": "“{project}” is active. Good choice. Keep the other seven off it." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-newyear.taskDropped.any", "mood": "pleased", "text": "“{task}” waited {days} days. Dropped before midnight. One less thing in your arms this year." },
+      { "id": "octopus-newyear.taskDropped.any-second", "mood": "smug", "text": "“{task}” didn’t make the cut. Good. I still carry mine from 2019." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-newyear.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days! Happy new year. Look at Now. One thing." },
+      { "id": "octopus-newyear.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Things piled up. Start with the smallest. Not all eight." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-newyear.weekRecap.any", "mood": "smug", "text": "Monday of a fresh year. I’ve picked eight priorities. You get to pick one. Which?" },
+      { "id": "octopus-newyear.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. A strong start. Keep the pace, not the panic." },
+      { "id": "octopus-newyear.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Nothing in Done last week. The year’s still warming up. I’m still finding confetti. Pick one thing today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-newyear.streaksSafe.any", "mood": "smug", "text": "Days off ahead. Your daily streaks stay frozen like a midnight countdown. Finish today’s one thing first." },
+      { "id": "octopus-newyear.streaksSafe.any-second", "mood": "pleased", "text": "Confetti later. Finish today, and your daily streaks hold still through the time off. I checked twice." }
+    ]
+  }
+}

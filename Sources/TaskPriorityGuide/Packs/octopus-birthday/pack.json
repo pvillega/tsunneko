@@ -1,0 +1,128 @@
+{
+  "id": "octopus-birthday",
+  "name": "Tako · Birthday",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a polka-dot party cone who blows up eight balloons at once for your birthday and still makes you pick one task.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. I’m holding eight balloons and your cake. You hold this. Ten minutes." },
+      { "id": "octopus-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Your birthday, and “{task}” is still late since {when}. A tiny bite first. Then the big slice." },
+      { "id": "octopus-birthday.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} vanished behind the streamers. Did you go? Done or Drop, in Missed." },
+      { "id": "octopus-birthday.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "My present to you: a tidy Missed. “{appointment}” on {day}. One tap. I wrapped it myself." }
+    ],
+    "headsUp": [
+      { "id": "octopus-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Keep the party cone. Lose the frosting on your sleeve. Go." },
+      { "id": "octopus-birthday.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min, {travel} min to get there. Birthdays don’t pause clocks. I tried, with every arm." },
+      { "id": "octopus-birthday.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "“{event}” is {minutes} min away. I’m tying balloons with four arms. You get your coat." },
+      { "id": "octopus-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Make a wish. Mine is “{task}”, started, by you. Blow out the candle and begin." },
+      { "id": "octopus-birthday.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” now, cake later. I’m guarding the cake with five arms. It’s safe. Mostly." },
+      { "id": "octopus-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” didn’t arrive with the birthday cards. One polite message. Then back to opening." },
+      { "id": "octopus-birthday.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No news on “{waiting}”. One hand types the nudge, one holds the fork. See? Two is plenty." },
+      { "id": "octopus-birthday.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} will text happy birthday soon. Say thanks, then ask about “{waiting}”. I’d send eight texts. You send one." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. On your birthday the plan is one task and a lot of cake. Pick the task." },
+      { "id": "octopus-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown, early. Birthday law. I wrote it with all eight arms, so it’s very official." },
+      { "id": "octopus-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review, birthday or not. Untangle your lists before you untangle the ribbon on your gifts." },
+      { "id": "octopus-birthday.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review, on your birthday of all days. Another year in your hands. What did you keep hold of?" },
+      { "id": "octopus-birthday.ritualDue.any", "mood": "smug", "text": "Ritual time. Do it before the candles drip. I’m holding them up, but I have limits." }
+    ],
+    "overLimit": [
+      { "id": "octopus-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "Count the candles later. Count your {kind} projects now: {projects}, over the limit of {limit}. Pause one." },
+      { "id": "octopus-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for your new year of life? Keep {limit}. Your hands are full of cake already." },
+      { "id": "octopus-birthday.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on your birthday? I’m confiscating all but {limit}. I have the arms for it." },
+      { "id": "octopus-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week has no room for a birthday lunch. I won’t allow it. Move one booking." },
+      { "id": "octopus-birthday.overLimit.any", "mood": "annoyed", "text": "You’ve taken on too much. Eight arms, eight balloons, I know. Let one float away." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} in Inbox. Not birthday cards, sadly. Pick up one and decide." },
+      { "id": "octopus-birthday.inboxGrowing.any-second", "mood": "smug", "text": "{count} parcels in Inbox. I’d tear them all open at once. Don’t copy me. Open one." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-birthday.projectStarving.any", "mood": "worried", "text": "“{project}” wasn’t invited to the party. Give it one small task this week." },
+      { "id": "octopus-birthday.projectStarving.any-second", "mood": "annoyed", "text": "Forgot “{project}” again? Invite it back with a task, or let it go." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-birthday.taskCompleted.any", "mood": "pleased", "text": "Done! Eight arms of birthday applause. One balloon got away. Worth it." },
+      { "id": "octopus-birthday.taskCompleted.any-second", "mood": "smug", "text": "Finished. A year older and somehow quicker. Still slower than me. I have more arms." },
+      { "id": "octopus-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done on your birthday?! Put the pen down and pick up a fork. Now." },
+      { "id": "octopus-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is clear. Party time is official. I’m blowing eight horns at once. Badly." }
+    ],
+    "freeGap": [
+      { "id": "octopus-birthday.freeGap.any", "mood": "smug", "text": "The candles aren’t lit yet. You’ve got {minutes} minutes. Sneak “{task}” in before the singing starts." },
+      { "id": "octopus-birthday.freeGap.any-second", "mood": "pleased", "text": "A small gap. Fit “{task}” in, like a candle in icing." }
+    ],
+    "idle": [
+      { "id": "octopus-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of birthday nap. Allowed. Then stretch one arm toward something small." },
+      { "id": "octopus-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No activity for {hours} hours. Busy celebrating? Good. When you’re ready, one task." },
+      { "id": "octopus-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "You’ve snoozed “{task}” three times. It’s not a birthday present. You don’t have to keep it." },
+      { "id": "octopus-birthday.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps getting pushed. Cut it like cake. Thin first slice. Five minutes." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. The party isn’t over. The lists are. I’m letting go too. Slowly." },
+      { "id": "octopus-birthday.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Free those hands. One for cake, one for whoever’s singing." },
+      { "id": "octopus-birthday.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done? It’s your birthday. I’m not even counting. Mostly. Write one thing for tomorrow." },
+      { "id": "octopus-birthday.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done, on your birthday. Show-off. Now go blow something out." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Done, ever. Happy birthday, you tireless finisher. Eight cheers, one per arm." },
+      { "id": "octopus-birthday.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Every arm holding candles, and I still can’t light {count}. That’s your all-time Done." },
+      { "id": "octopus-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight, birthday included. Steady grip. Even I’m jealous." },
+      { "id": "octopus-birthday.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Best present on the table, and I brought eight." },
+      { "id": "octopus-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! Birthday week! I let go of every balloon at once!" },
+      { "id": "octopus-birthday.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} this week, your best. Who are you, and where’s my cake?" },
+      { "id": "octopus-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a record, on your birthday. Hands off the list. Onto the cake." },
+      { "id": "octopus-birthday.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day: {count}. Blowing out candles with every arm." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! A birthday badge. I’m popping a balloon. On purpose." },
+      { "id": "octopus-birthday.achievementUnlocked.any-second", "mood": "pleased", "text": "You unlocked “{achievement}”. I’d sing, but conducting with eight arms is distracting." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat, quick, and not a crumb on it. Cake now." },
+      { "id": "octopus-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, on your birthday. I’d hug you, but I’m holding the candles. Later." },
+      { "id": "octopus-birthday.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Birthday skip, granted. Leave one note stuck where tomorrow will see it. Suckers optional." },
+      { "id": "octopus-birthday.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. One birthday pass. I’m writing it on an arm so I remember." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Best birthday present. Hug. Party cone squashed." },
+      { "id": "octopus-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. A year older and one goal lighter. I’m clapping with whatever’s free." },
+      { "id": "octopus-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Good. Now a hand is free for cake. I recommend it." },
+      { "id": "octopus-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let “{goal}” go on your birthday. Generous. I still can’t let go of anything." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-birthday.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "Even “{goal}” showed up for your birthday, on track and on time. Keep feeding it." },
+      { "id": "octopus-birthday.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. I’ll stop checking, since it’s your birthday. After this check. And one more." },
+      { "id": "octopus-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Blow out a candle, make one step your wish, then book ten minutes for it." },
+      { "id": "octopus-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dragging. After the cake, ten minutes on it." },
+      { "id": "octopus-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Spend your birthday wish on “{goal}”: one person who could help. Then actually ask them." },
+      { "id": "octopus-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Wedged tight, “{goal}”. Cut the next step thinner than the last slice of cake." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-birthday.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} parcels unwrapped, not one ribbon tangled. Unlike mine." },
+      { "id": "octopus-birthday.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox, on your birthday too. I’ll tie a bow on it. It may take a while." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-birthday.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets the birthday spotlight. One project, one candle. Hold on to it." },
+      { "id": "octopus-birthday.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. Good. The other projects can wait outside the party." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-birthday.taskDropped.any", "mood": "pleased", "text": "{days} days you carried “{task}”. Put it down. Birthday arms are for presents." },
+      { "id": "octopus-birthday.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. Like a popped balloon. Satisfying." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-birthday.welcomeBack.any", "mood": "pleased", "text": "{days} days gone and you turn up on your birthday? I’d wave every arm, but I’m holding the cake. Now has one task." },
+      { "id": "octopus-birthday.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. It’s your birthday, so go gently. One small task. I’ll hold the rest." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-birthday.weekRecap.any", "mood": "smug", "text": "Birthday week. Which one thing gets your first candle? I’ll hold the other seven." },
+      { "id": "octopus-birthday.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. I’d gift-wrap it, but I’m still untangling the ribbon." },
+      { "id": "octopus-birthday.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing reached Done last week. Your new year of life starts gently. One small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-birthday.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks wait through the days off, like leftover cake. Finish today’s task first." },
+      { "id": "octopus-birthday.streaksSafe.any-second", "mood": "smug", "text": "I’ll guard your daily streaks during the time off. Balloons included. You finish today." }
+    ]
+  }
+}

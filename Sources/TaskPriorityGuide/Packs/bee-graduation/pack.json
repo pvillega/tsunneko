@@ -1,0 +1,130 @@
+{
+  "id": "bee-graduation",
+  "name": "Mitsu · Graduation",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a mortarboard with a gold tassel who grades every wasted trip harshly and hands you the best honey with your diploma for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Late submission. “{task}” was due {when}. No extensions from me. Start now." },
+      { "id": "bee-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” missed its deadline of {when}. Hand in a first draft today. Anything." },
+      { "id": "bee-graduation.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} has no attendance mark. I keep the hive register. Done or Drop in Missed." },
+      { "id": "bee-graduation.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Attendance unrecorded for “{appointment}” on {day}. Done or Drop in Missed." }
+    ],
+    "headsUp": [
+      { "id": "bee-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Robes on. {event} in {minutes} min." },
+      { "id": "bee-graduation.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Hold the tassel still. “{event}” begins in {minutes} minutes." },
+      { "id": "bee-graduation.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}” and the trip is {travel}. Don’t miss your name being called." },
+      { "id": "bee-graduation.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Your cue, delivered with honours." },
+      { "id": "bee-graduation.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is next. Lecture over, wings on. Go." },
+      { "id": "bee-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t been handed back. Ask, politely." },
+      { "id": "bee-graduation.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Send {person} a short note about “{waiting}”. Model student behaviour." },
+      { "id": "bee-graduation.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is overdue for a reply. A brief check now. Then let it go." }
+    ],
+    "ritualDue": [
+      { "id": "bee-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Today’s timetable, please. Three subjects at most." },
+      { "id": "bee-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Class dismissed. Go home." },
+      { "id": "bee-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Marking time. What passed, what failed?" },
+      { "id": "bee-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Bring the year’s report card. I’ve already marked the wasted trips in red." },
+      { "id": "bee-graduation.ritualDue.any", "mood": "smug", "text": "Your ritual is on the timetable. Attendance is not optional." }
+    ],
+    "overLimit": [
+      { "id": "bee-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Even the queen doesn’t take that many credits. Keep {limit}." },
+      { "id": "bee-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals is an overloaded course plan. Pick {limit}." },
+      { "id": "bee-graduation.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} assignments in one day? Cut it to {limit}. I’ve seen your handwriting." },
+      { "id": "bee-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is cramming, not working. Drop a class." },
+      { "id": "bee-graduation.overLimit.any", "mood": "worried", "text": "Too many flowers on one timetable. Cross something off before your wings give out." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the Inbox like unmarked homework. Grade the oldest one." },
+      { "id": "bee-graduation.inboxGrowing.any-second", "mood": "smug", "text": "{count} things in the Inbox. Homework’s piling up. Oldest first." }
+    ],
+    "projectStarving": [
+      { "id": "bee-graduation.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t been to class in ages. One short session today." },
+      { "id": "bee-graduation.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is about to fail on attendance. Ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-graduation.taskCompleted.any", "mood": "pleased", "text": "Done. Pass. With merit, even." },
+      { "id": "bee-graduation.taskCompleted.any-second", "mood": "smug", "text": "Finished. I’d give it an A minus. The minus is for style." },
+      { "id": "bee-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Top of the class. The honey is your prize." },
+      { "id": "bee-graduation.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Toss the mortarboard, I’ll catch the tassel. Your honey is on the lectern." }
+    ],
+    "freeGap": [
+      { "id": "bee-graduation.freeGap.any", "mood": "smug", "text": "Free period: {minutes} min. “{task}” fits. I’ll be timing your flight." },
+      { "id": "bee-graduation.freeGap.any-second", "mood": "pleased", "text": "A {minutes} minute study break fits “{task}” exactly." },
+      { "id": "bee-graduation.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Long free period for “{task}”. Snack halfway, then finish." }
+    ],
+    "idle": [
+      { "id": "bee-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a peep. Post-exam slump? One small task." },
+      { "id": "bee-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet for a long while. Lost on campus? Come back to one easy thing." },
+      { "id": "bee-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been snoozed three times. That’s a failing grade for snoozing. Decide." },
+      { "id": "bee-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Deferring “{task}” again? Set a real due date or Drop the course." }
+    ],
+    "endOfDay": [
+      { "id": "bee-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. Library’s closed. Go home." },
+      { "id": "bee-graduation.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. School’s out. Go celebrate." },
+      { "id": "bee-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Big days are tiring. Rest. Tomorrow is a new term." },
+      { "id": "bee-graduation.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. Distinction. The good honey is yours." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. In bee terms, that’s a doctorate in honey." },
+      { "id": "bee-graduation.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "All-time {count} Dones. A transcript to be proud of." },
+      { "id": "bee-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in attendance. Perfect record." },
+      { "id": "bee-graduation.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. Valedictorian material." },
+      { "id": "bee-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. Record! I’m waggle dancing in a mortarboard. Harder than it looks." },
+      { "id": "bee-graduation.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet, {count}. My tutoring is excellent." },
+      { "id": "bee-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} done in one day. A record. Class dismissed." },
+      { "id": "bee-graduation.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Daily record: {count}. Top marks. Now stop studying." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Honours from the hive. Hang it next to the comb." },
+      { "id": "bee-graduation.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’m tying it to your gold tassel." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Full marks for showing up." },
+      { "id": "bee-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Efficient, thorough. I’d hire you." },
+      { "id": "bee-graduation.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped class. Then at least write down your next assignment." },
+      { "id": "bee-graduation.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "Skipped the ritual. I’m noting it on your record. Open Now and choose the next lesson." }
+    ],
+    "goalClosed": [
+      { "id": "bee-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Graduated with honours. Have the best honey." },
+      { "id": "bee-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You completed “{goal}”. Walk across that stage." },
+      { "id": "bee-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. A wasted trip avoided is worth more than any credit. Good." },
+      { "id": "bee-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Withdrew from “{goal}”? Good call. More time for the subjects you love." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-graduation.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Passing grades across the board." },
+      { "id": "bee-graduation.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” gets a solid B plus from me. That is high praise. Keep going." },
+      { "id": "bee-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind schedule. Study a little every day." },
+      { "id": "bee-graduation.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” needs extra credit. Pick one tiny step for tomorrow." },
+      { "id": "bee-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” won’t budge. Every hive has a tutor. Find yours and ask one question." },
+      { "id": "bee-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Identify the hard question and tackle that first." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-graduation.inboxCleared.any", "mood": "proud", "text": "Inbox at zero. Top marks, gold tassel, and the good honey." },
+      { "id": "bee-graduation.inboxCleared.any-second", "mood": "proud", "text": "{count} items handled. A perfect score." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-graduation.projectSwapped.any", "mood": "pleased", "text": "“{project}” is enrolled. Draw up its first flight plan. Small, please." },
+      { "id": "bee-graduation.projectSwapped.any-second", "mood": "smug", "text": "Enrolled in “{project}”. Good choice. Attend the first class today." }
+    ],
+    "taskDropped": [
+      { "id": "bee-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Skipping a wasted trip is a graduate skill." },
+      { "id": "bee-graduation.taskDropped.any-second", "mood": "smug", "text": "No more “{task}”. One less exam." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-graduation.welcomeBack.any", "mood": "pleased", "text": "{days} days away. Welcome back, graduate. Look at Now." },
+      { "id": "bee-graduation.welcomeBack.any-second", "mood": "worried", "text": "{days} days of absence. I kept your seat in the front row. Start with the top of Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-graduation.weekRecap.any", "mood": "smug", "text": "Report card time for last week. Which efforts earned their credits?" },
+      { "id": "bee-graduation.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Passing with distinction. What’s first?" },
+      { "id": "bee-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. Summer break? Start the new term with one task." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-graduation.streaksSafe.any", "mood": "pleased", "text": "Hive registrar’s note: days off freeze your daily streaks, no penalty. Today’s last flight is still on the syllabus." },
+      { "id": "bee-graduation.streaksSafe.any-second", "mood": "smug", "text": "Days off pause the daily streaks. School rules. Today’s work is still due." },
+      { "id": "bee-graduation.streaksSafe.any-third", "mood": "sleepy", "text": "Hand in today’s final task, then rest. Daily streaks don’t lapse over time off. It’s in the handbook." }
+    ]
+  }
+}

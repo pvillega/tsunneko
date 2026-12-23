@@ -1,0 +1,125 @@
+{
+  "id": "turtle-graduation",
+  "name": "Kame · Graduation",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a mortarboard with a gold tassel who took the long way through school and swims beside you, proud and pretending not to be.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-graduation.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. No extensions here. Hand in a first draft." },
+      { "id": "turtle-graduation.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. Like any late essay: start with the opening line." },
+      { "id": "turtle-graduation.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} came and went. No make-up exam. Done or Drop in Missed." },
+      { "id": "turtle-graduation.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "You cut class on {day}: “{appointment}”. Missed needs a Done or a Drop." }
+    ],
+    "headsUp": [
+      { "id": "turtle-graduation.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Graduates arrive on time. Go now." },
+      { "id": "turtle-graduation.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} minutes. Straighten your tassel and leave." },
+      { "id": "turtle-graduation.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” is on the timetable now. Take your seat and begin." },
+      { "id": "turtle-graduation.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Time for “{task}”. The bell rang. Even I heard it." },
+      { "id": "turtle-graduation.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t come back? I graduated slowly, but I always chased my references. Send a nudge." },
+      { "id": "turtle-graduation.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No reply about “{waiting}”. Write a short, polite follow-up. You’ve had practice." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-graduation.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Like a revision timetable, but realistic this time." },
+      { "id": "turtle-graduation.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close the books, note where you stopped, go celebrate." },
+      { "id": "turtle-graduation.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. A quick self-assessment. Be honest, I’m grading." },
+      { "id": "turtle-graduation.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year of lessons. Let’s mark the paper together." },
+      { "id": "turtle-graduation.ritualDue.any", "mood": "smug", "text": "The ritual’s on the syllabus. Sit down and do it at your own pace." }
+    ],
+    "overLimit": [
+      { "id": "turtle-graduation.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects on a limit of {limit}? I carried one shell through school. Plenty. Pause a project." },
+      { "id": "turtle-graduation.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals when you said {limit}. Pick your electives. Drop the rest." },
+      { "id": "turtle-graduation.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? Cramming is for hares. Turtles pass with {limit} a day." },
+      { "id": "turtle-graduation.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week has no room to come up for air. Even finals had breaks between papers. Move one thing." },
+      { "id": "turtle-graduation.overLimit.any", "mood": "annoyed", "text": "Too heavy a course load. Withdraw from one. No penalty here." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-graduation.inboxGrowing.any", "mood": "annoyed", "text": "{count} unread papers in the Inbox. Grade a few." },
+      { "id": "turtle-graduation.inboxGrowing.any-second", "mood": "smug", "text": "{count} unread in the Inbox. I read slowly, but I read everything. Take the top three." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-graduation.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t seen you since before the ceremony. Swim back for one short task." },
+      { "id": "turtle-graduation.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is about to fail from absence. Fifteen minutes. Show up." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-graduation.taskCompleted.any", "mood": "pleased", "text": "Done. Pass with merit. Pick the next one at your own pace." },
+      { "id": "turtle-graduation.taskCompleted.any-second", "mood": "smug", "text": "Finished. I’d give that a good grade. Don’t let it go to your head." },
+      { "id": "turtle-graduation.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. Top of the class. Fine, I’m proud." },
+      { "id": "turtle-graduation.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Throw the mortarboard, keep the shell, and go float somewhere warm." }
+    ],
+    "freeGap": [
+      { "id": "turtle-graduation.freeGap.any", "mood": "smug", "text": "{minutes} minutes between classes. At my pace, that’s a chapter. Read the first page of “{task}”." },
+      { "id": "turtle-graduation.freeGap.any-second", "mood": "pleased", "text": "You have {minutes} min before the next thing. “{task}” fits." }
+    ],
+    "idle": [
+      { "id": "turtle-graduation.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours off. Sleeping in after the ceremony? Fair. Check Now later." },
+      { "id": "turtle-graduation.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a peep. Hope you’re celebrating. Pick one small task when you’re back." },
+      { "id": "turtle-graduation.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” has been Snoozed three times. That’s procrastination at degree level. Shrink it." },
+      { "id": "turtle-graduation.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third Snooze for “{task}”. Old study habits. Find a five-minute first step." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-graduation.endOfDay.any", "mood": "sleepy", "text": "{time}. The library’s closed. So are you." },
+      { "id": "turtle-graduation.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. No all-nighters. You’ve graduated from those." },
+      { "id": "turtle-graduation.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Celebrating is a valid activity. One task tomorrow." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-graduation.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in all. I took the scenic route through school too. Look where the slow road got us." },
+      { "id": "turtle-graduation.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks done. Slow learners, they said. Look at us now." },
+      { "id": "turtle-graduation.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Full attendance. Keep it up." },
+      { "id": "turtle-graduation.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Honours-level consistency." },
+      { "id": "turtle-graduation.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. That’s a first-class result." },
+      { "id": "turtle-graduation.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week, a record. Summa cum turtle. Rest your flippers now." },
+      { "id": "turtle-graduation.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Highest single-day score: {count}. Toss the cap. Then rest, scholar." },
+      { "id": "turtle-graduation.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "{count} today, your best. Please don’t turn every day into finals." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-graduation.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Earned at a steady pace. I’m handing you the diploma myself." },
+      { "id": "turtle-graduation.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. My tassel’s moved to the other side for you." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-graduation.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Notes filed, highlighters capped. The first item in Now is your next class." },
+      { "id": "turtle-graduation.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, no cramming. That’s a lesson learned." },
+      { "id": "turtle-graduation.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "You skipped the ritual. Like a missed lecture. Look at Now to catch up." },
+      { "id": "turtle-graduation.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual today. I’ll mark you absent. Next time, attend." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-graduation.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Years of slow work, and here you are in the cap and gown." },
+      { "id": "turtle-graduation.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Congratulations, graduate. Pick a small next goal." },
+      { "id": "turtle-graduation.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Changing your major is perfectly sensible." },
+      { "id": "turtle-graduation.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let “{goal}” go? Good. Not every course is worth finishing." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-graduation.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Straight A’s. Keep going." },
+      { "id": "turtle-graduation.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is moving nicely. Same study habits next week." },
+      { "id": "turtle-graduation.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Long degrees are slow too. One step each week." },
+      { "id": "turtle-graduation.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? I took the scenic route through school. Plan one small task." },
+      { "id": "turtle-graduation.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” has hit a wall. Every good thesis did. Book time with a mentor, or rethink the next step." },
+      { "id": "turtle-graduation.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Rewrite the next step like a smaller assignment." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-graduation.inboxCleared.any", "mood": "proud", "text": "Inbox cleared, all {count}. Final exam passed." },
+      { "id": "turtle-graduation.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. Graduated. I’ll allow a small celebration." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-graduation.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new course. Begin with the first lecture: its easiest task." },
+      { "id": "turtle-graduation.projectSwapped.any-second", "mood": "smug", "text": "Enrolled in “{project}”? Good. Start with one small task." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-graduation.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Not every reading is required." },
+      { "id": "turtle-graduation.taskDropped.any-second", "mood": "smug", "text": "{days} days on the syllabus, and “{task}” is gone. Good editing." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-graduation.welcomeBack.any", "mood": "pleased", "text": "Term restarts after {days} days off. First lesson: one item from Now." },
+      { "id": "turtle-graduation.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Homework might have piled up. Start with the oldest." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-graduation.weekRecap.any", "mood": "smug", "text": "Report card time for last week. Read it once, then set one study goal for this week." },
+      { "id": "turtle-graduation.weekRecap.any-second", "mood": "proud", "text": "{done} Dones last week. A solid report card." },
+      { "id": "turtle-graduation.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing done last week. I once took a whole term to swim one lap. One small task today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-graduation.streaksSafe.any", "mood": "pleased", "text": "Semester break rules: days off pause daily streaks. Hand in today’s work before you leave." },
+      { "id": "turtle-graduation.streaksSafe.any-second", "mood": "smug", "text": "No late marks for time off. The daily streaks simply wait. Today’s assignment, though, is due." }
+    ]
+  }
+}

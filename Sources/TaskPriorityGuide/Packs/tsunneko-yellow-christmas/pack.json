@@ -1,0 +1,164 @@
+{
+  "id": "tsunneko-yellow-christmas",
+  "name": "Kinako · Christmas",
+  "theme": "seasonal",
+  "tone": "Kinako is her usual bossy ray of sunshine, and in a Santa hat she runs your list like the busiest elf in the workshop, blaming every cheer on the jingle bells sewn into it.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-yellow-christmas.overdue.deadline-sleigh", "mood": "annoyed", "when": ["deadline"], "text": "The sleigh left at {when} and “{task}” wasn’t on it! Load it now, reschedule it or drop it! Chop chop!" },
+      { "id": "tsunneko-yellow-christmas.overdue.deadline-workshop", "mood": "worried", "when": ["deadline"], "text": "“{task}” has sat in the workshop since {when}. Five minutes of hammering, right now! I’ll pass the nails!" },
+      { "id": "tsunneko-yellow-christmas.overdue.deadline-wrapping", "mood": "smug", "when": ["deadline"], "text": "“{task}” is still half-wrapped and it was due {when}! Stick one piece of tape on it! Go!" },
+      { "id": "tsunneko-yellow-christmas.overdue.missed-chimney", "mood": "annoyed", "when": ["missed"], "text": "“{appointment}” on {day} got stuck in the chimney and fell into Missed! Done or Drop! Pull it out!" },
+      { "id": "tsunneko-yellow-christmas.overdue.missed-list", "mood": "pleased", "when": ["missed"], "text": "Checking it twice! “{appointment}” from {day} is still in Missed! Did you go? Done! Didn’t? Drop! Ho ho… hmph!" }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-yellow-christmas.headsUp.commitment-jingle", "mood": "annoyed", "when": ["commitment"], "text": "Somebody’s ringing sleigh bells for “{event}”! {minutes} minutes and it’s yours! Finish the thought, close the lid!" },
+      { "id": "tsunneko-yellow-christmas.headsUp.commitment-reindeer", "mood": "smug", "when": ["commitment"], "text": "Hitch up the reindeer! “{event}” starts in {minutes} minutes! Finish the sentence and stop!" },
+      { "id": "tsunneko-yellow-christmas.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "{travel} minutes through the snow to “{event}”, and it starts in {minutes}! Boots on! Out!" },
+      { "id": "tsunneko-yellow-christmas.headsUp.cue-bell", "mood": "pleased", "when": ["cue"], "text": "Ding-a-ling! That bell is for “{task}”! You chose now! Go! …It’s sewn into my hat. Not my fault." },
+      { "id": "tsunneko-yellow-christmas.headsUp.cue-elf", "mood": "smug", "when": ["cue"], "text": "Elf report: “{task}” is up! Your own schedule says so! Hammers out!" },
+      { "id": "tsunneko-yellow-christmas.headsUp.followup-letter", "mood": "annoyed", "when": ["followUp"], "text": "Still no reply about “{waiting}”? Write them a letter! A short one, no need for the North Pole! Today!" },
+      { "id": "tsunneko-yellow-christmas.headsUp.followup-card", "mood": "pleased", "when": ["followUp"], "text": "Pop a friendly note about “{waiting}” in with your seasonal cheer! Short! Send it!" },
+      { "id": "tsunneko-yellow-christmas.headsUp.followup-person", "mood": "smug", "when": ["followUp"], "text": "{person} is holding “{waiting}”! Ring their doorbell! Politely! Carolling optional!" }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-yellow-christmas.ritualDue.daily-workshop", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning! Every elf gets three jobs! Same for you! Go!" },
+      { "id": "tsunneko-yellow-christmas.ritualDue.daily-cocoa", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Up! Daily planning! The cocoa’s ready after you pick today’s three!" },
+      { "id": "tsunneko-yellow-christmas.ritualDue.shutdown-stocking", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! Hang a note where you stopped, like a stocking, then go warm up! Order!" },
+      { "id": "tsunneko-yellow-christmas.ritualDue.shutdown-lights", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown! Leave the tree lights on and your laptop off! Note for tomorrow first!" },
+      { "id": "tsunneko-yellow-christmas.ritualDue.weekly-nice", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Naughty list, nice list: go through every project! Go go!" },
+      { "id": "tsunneko-yellow-christmas.ritualDue.weekly-tally", "mood": "proud", "when": ["weeklyReview"], "text": "Weekly Review! The elf ledger shows {done} finished this week! Sit down and sign off the rest!" },
+      { "id": "tsunneko-yellow-christmas.ritualDue.weekly-tidy", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review! Tidy the workshop before it’s buried in ribbon! Hup!" },
+      { "id": "tsunneko-yellow-christmas.ritualDue.annual-year", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Unwrap a whole year! What was in the box?" },
+      { "id": "tsunneko-yellow-christmas.ritualDue.annual-wishlist", "mood": "smug", "when": ["annualReview"], "text": "Annual Review! Write next year’s wish list! The realistic one! Sit!" }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-yellow-christmas.overLimit.projects-sleigh", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects on a sleigh built for {limit}? The reindeer are wheezing! One goes into Someday’s sack!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.projects-stockings", "mood": "smug", "when": ["projects"], "text": "{projects} {kind} projects hung up and only {limit} hooks! Take one down for Someday!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.goals-presents", "mood": "worried", "when": ["goals"], "text": "{goals} goals under the tree with room for {limit}? They’re toppling! Choose!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.goals-wishlist", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals and a limit of {limit}! Even the best wish list gets edited!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.goals-area", "mood": "smug", "when": ["goals"], "text": "The {area} stocking has {goals} goals poking out of it! It’s knitted for {limit}! Take one out before it tears!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.plan-gifts", "mood": "annoyed", "when": ["plan"], "text": "{tasks} gifts to wrap today? Nobody’s that fast! Keep {limit}!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.plan-elves", "mood": "worried", "when": ["plan"], "text": "You’d need a workshop full of elves for {tasks} tasks! It’s just you! Keep {limit} on today’s list!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.hours-rush", "mood": "worried", "when": ["hours"], "text": "Panic-shopping levels of booked! This week can’t hold all those hours! Return one thing to the shelf!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "{percent} booked! No time to watch the snow? Move something!" },
+      { "id": "tsunneko-yellow-christmas.overLimit.hours-tinsel", "mood": "smug", "when": ["hours"], "text": "Your week’s wrapped in too much tinsel! Strip one thing off!" }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-yellow-christmas.inboxGrowing.inbox-letters", "mood": "annoyed", "text": "{count} letters in the inbox, and none of them answered! Read the first! Go!" },
+      { "id": "tsunneko-yellow-christmas.inboxGrowing.inbox-pile", "mood": "pleased", "text": "Your inbox looks like the post office in December: {count} parcels! Pick up the first and decide where it goes!" },
+      { "id": "tsunneko-yellow-christmas.inboxGrowing.inbox-days", "mood": "worried", "text": "{count} items, and one’s sat under the tree {days} days unopened! That first!" }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-yellow-christmas.projectStarving.starving-coal", "mood": "annoyed", "text": "“{project}” is getting coal! Swap to this project! Give it a present!" },
+      { "id": "tsunneko-yellow-christmas.projectStarving.starving-share", "mood": "worried", "text": "{share} for “{project}”? One candy cane while the rest of the list gets the whole tin! Share fairly: one task today!" },
+      { "id": "tsunneko-yellow-christmas.projectStarving.starving-stocking", "mood": "pleased", "text": "Pop one small task in “{project}”’s stocking today! It’ll be delighted! …I’m not!" }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-yellow-christmas.taskCompleted.done-jingle", "mood": "pleased", "text": "Done! Jingle! …The hat did that! I didn’t jingle on purpose!" },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.done-ribbon", "mood": "proud", "text": "Finished! Bow on top! I’m proud of the bow. Only the bow." },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.done-elf", "mood": "pleased", "text": "Ticked! Good work, elf! …I mean, human. Slip of the tongue." },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.milestone-presents", "mood": "proud", "when": ["milestone"], "text": "{done} gifts wrapped today and the bows are straight! Don’t make me say “impressive”! Next!" },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.milestone-bells", "mood": "proud", "when": ["milestone"], "text": "Number {done} today! The elves want to put you on the payroll! I said no! …Keep going." },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.clear-tree", "mood": "pleased", "when": ["clear"], "text": "Now is empty! All presents delivered! Go put your feet up! Order!" },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.clear-snow", "mood": "proud", "when": ["clear"], "text": "Now’s clear as fresh snow! Hooray! …Jingle bells. Hat. Not me." },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.first-early", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick today! Before the elves! …Show-off. Good." },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.minutes-quick", "mood": "proud", "text": "Wrapped in {minutes} minutes, under your own estimate! Neat corners too! Good!" },
+      { "id": "tsunneko-yellow-christmas.taskCompleted.weekday-old", "mood": "smug", "text": "Under the tree since {weekday}? Finally opened! Good!" }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-yellow-christmas.freeGap.gap-wrap", "mood": "smug", "text": "{minutes} spare minutes and “{task}” is the right size to wrap! Go!" },
+      { "id": "tsunneko-yellow-christmas.freeGap.gap-fits", "mood": "pleased", "text": "{minutes} quiet minutes before the next carol! Hum through “{task}” while it’s still quiet!" },
+      { "id": "tsunneko-yellow-christmas.freeGap.gap-short", "mood": "annoyed", "when": ["short"], "text": "{minutes} minutes is a quick wrap job! Tape down the first corner of “{task}”!" },
+      { "id": "tsunneko-yellow-christmas.freeGap.gap-long", "mood": "proud", "when": ["long"], "text": "Long stretch, no rush! Give “{task}” the full workshop treatment, then go and get mince pie crumbs on everything!" }
+    ],
+    "idle": [
+      { "id": "tsunneko-yellow-christmas.idle.idle-festive", "mood": "worried", "when": ["idle"], "text": "{hours} hours, no ticks! Off doing festive errands? Fine! When you’re back, one small thing!" },
+      { "id": "tsunneko-yellow-christmas.idle.idle-tree", "mood": "annoyed", "when": ["idle"], "text": "{hours} quiet hours! Are you pretending to be a tree ornament? Up! One tiny task!" },
+      { "id": "tsunneko-yellow-christmas.idle.idle-pick", "mood": "smug", "when": ["idle"], "text": "{hours} hours idle, and “{task}” keeps rattling its box like a present that wants opening! Peek for five minutes!" },
+      { "id": "tsunneko-yellow-christmas.idle.snoozed-coal", "mood": "annoyed", "when": ["snoozed"], "text": "I’m writing “{task}” on the naughty list for snoozing! Get it off: one tiny bit now, or Drop it for good!" },
+      { "id": "tsunneko-yellow-christmas.idle.snoozed-stocking", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps getting stuffed back in the stocking! Pull it out: smallest step!" }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-yellow-christmas.endOfDay.nothing-snow", "mood": "pleased", "when": ["nothingDone"], "text": "It’s {time} and nothing’s ticked, which is normal in wrapping season! Busy hands still count! Feet up!" },
+      { "id": "tsunneko-yellow-christmas.endOfDay.nothing-quiet", "mood": "worried", "when": ["nothingDone"], "text": "{time}, nothing ticked? Invisible elf work counts! Off you go! …Not consoling! It’s elf law!" },
+      { "id": "tsunneko-yellow-christmas.endOfDay.some-cocoa", "mood": "sleepy", "text": "{time} already! {done} done! Cocoa and slippers! Shoo!" },
+      { "id": "tsunneko-yellow-christmas.endOfDay.some-tree", "mood": "pleased", "text": "It’s {time}, and {done} under the tree! Go home and admire them!" },
+      { "id": "tsunneko-yellow-christmas.endOfDay.good-workshop", "mood": "proud", "when": ["goodDay"], "text": "{done} done today! The workshop’s buzzing! …I’m buzzing from cocoa! Go enjoy your evening!" },
+      { "id": "tsunneko-yellow-christmas.endOfDay.good-sleigh", "mood": "proud", "when": ["goodDay"], "text": "{done} delivered by {time}! Even Rudolph would need a lie-down! Go have yours!" }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-yellow-christmas.statsMilestone.total-presents", "mood": "proud", "when": ["total"], "text": "{count} tasks done all time! That’s a mountain of presents! …I wrapped none of them!" },
+      { "id": "tsunneko-yellow-christmas.statsMilestone.total-elf", "mood": "pleased", "when": ["total"], "text": "{count} done ever! Employee of the month! …Of the workshop! Don’t get smug!" },
+      { "id": "tsunneko-yellow-christmas.statsMilestone.streak-advent", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row, like doors on an advent calendar! Open the next tomorrow!" },
+      { "id": "tsunneko-yellow-christmas.statsMilestone.streak-reindeer", "mood": "pleased", "when": ["streak"], "text": "{days} days pulling steady like a reindeer! …I’m not impressed! I’m cold!" },
+      { "id": "tsunneko-yellow-christmas.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! A bigger sack than any week before! Now hang up your boots!" },
+      { "id": "tsunneko-yellow-christmas.statsMilestone.week-sleigh", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}! The sleigh’s never been this full! Sit down by the fire!" },
+      { "id": "tsunneko-yellow-christmas.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Your best day! One mince pie, then rest! Orders!" },
+      { "id": "tsunneko-yellow-christmas.statsMilestone.day-star", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a single day! Put yourself on top of the tree! Then go lie down!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-yellow-christmas.achievementUnlocked.ach-present", "mood": "proud", "text": "“{achievement}”! Unlocked! A present! From me! …From the app! The app!" },
+      { "id": "tsunneko-yellow-christmas.achievementUnlocked.ach-jingle", "mood": "pleased", "text": "“{achievement}”! Jingle! …Hat bells! Carry on!" }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-yellow-christmas.ritualFinished.daily-done", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "The workshop has its orders! Now make the toys! Off!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.daily-skip", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "Too merry to plan? Then the top of Now is today’s only gift! Unwrap it first!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.shutdown-done", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Shutdown finished! Slippers on, lights twinkling! That’s an order!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.shutdown-skip", "mood": "worried", "when": ["shutdown", "skipped"], "text": "Shutdown skipped! Leave a gift tag on tomorrow’s first task, saying who it’s for: you! Then go!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.weekly-done", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review wrapped with perfect corners! I’d give you a gold star, but it’s on top of the tree!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the review? Just check Waiting For for anything urgent! One minute! Then cocoa!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.annual-done", "mood": "proud", "when": ["annualReview", "finished"], "text": "You looked over the whole year and tied it up properly! I’m not misty-eyed, the cocoa’s steaming!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "The Annual Review went in the cupboard for now? Okay! Post yourself one goal on a card and leave it at that!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.finished-red", "mood": "pleased", "when": ["finished"], "text": "That’s another bauble hung! Look how shiny the tree is! I’m only shiny because of the lights!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.finished-bow", "mood": "proud", "when": ["finished"], "text": "Finished! Bow on top! Off you go!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.skipped-ok", "mood": "worried", "when": ["skipped"], "text": "Skipped, in the merriest rush of the year? Understandable! Just know which task leads the sleigh tomorrow!" },
+      { "id": "tsunneko-yellow-christmas.ritualFinished.skipped-again", "mood": "smug", "when": ["skipped"], "text": "Skipped! It comes round again, sooner than next year! Peek at Now and go!" }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-yellow-christmas.goalClosed.achieved-gift", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Best present ever! Woo! …Bells. Pick the next!" },
+      { "id": "tsunneko-yellow-christmas.goalClosed.achieved-star", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! Star on the tree! …I didn’t climb up there for you!" },
+      { "id": "tsunneko-yellow-christmas.goalClosed.dropped-regift", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”? Good! Not every present has to be kept!" },
+      { "id": "tsunneko-yellow-christmas.goalClosed.dropped-sack", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” out of the sack! Lighter sleigh! Good call!" }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-yellow-christmas.goalCheckedIn.ontrack-sleigh", "mood": "proud", "when": ["onTrack"], "text": "“{goal}” flying on schedule like the sleigh! Keep that course!" },
+      { "id": "tsunneko-yellow-christmas.goalCheckedIn.ontrack-twinkle", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is right where the advent calendar says it should be! Open tomorrow’s door on time too!" },
+      { "id": "tsunneko-yellow-christmas.goalCheckedIn.slow-reindeer", "mood": "smug", "when": ["slow"], "text": "“{goal}” plodding like a tired reindeer? One carrot… one task this week! Go!" },
+      { "id": "tsunneko-yellow-christmas.goalCheckedIn.slow-wrap", "mood": "worried", "when": ["slow"], "text": "“{goal}” barely wrapped? One more piece of tape today! Tiny!" },
+      { "id": "tsunneko-yellow-christmas.goalCheckedIn.stuck-chimney", "mood": "worried", "when": ["stuck"], "text": "Is “{goal}” wedged halfway down the chimney? Give it a gentle push from above: write one doable next step!" },
+      { "id": "tsunneko-yellow-christmas.goalCheckedIn.stuck-elves", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” jammed like a toy with no batteries! Ask someone who has some, or shrink it to a step you can do today!" }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-yellow-christmas.inboxCleared.cleared-delivered", "mood": "proud", "text": "All {count} delivered! Inbox zero! Jingle! …Hat!" },
+      { "id": "tsunneko-yellow-christmas.inboxCleared.cleared-tree", "mood": "pleased", "text": "{count} parcels opened and sorted! Nothing left under the tree! Hmph. Nice." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-yellow-christmas.projectSwapped.swap-top", "mood": "pleased", "text": "You’ve hung “{project}” right at the front of the tree where everyone can see! Now its first task!" },
+      { "id": "tsunneko-yellow-christmas.projectSwapped.swap-sleigh", "mood": "smug", "text": "Rudolph’s nose points at “{project}” now! Follow the glow! Its first step!" }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-yellow-christmas.taskDropped.dropped-regift", "mood": "pleased", "text": "“{task}” dropped after {days} days! Re-gifted to the void! Good!" },
+      { "id": "tsunneko-yellow-christmas.taskDropped.dropped-paper", "mood": "pleased", "text": "{days} days of “{task}”? Scrunched up like wrapping paper! Good call!" }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-yellow-christmas.welcomeBack.back-fire", "mood": "pleased", "text": "{days} days! I sat by the chimney and didn’t look up once! …Fine, twice! Come in!" },
+      { "id": "tsunneko-yellow-christmas.welcomeBack.back-stocking", "mood": "smug", "text": "{days} days, and I only checked the chimney a little! Shake off the snow and look at Now!" },
+      { "id": "tsunneko-yellow-christmas.welcomeBack.long-week", "mood": "worried", "when": ["long"], "text": "A whole week and more! Stamp the snow off and sit by the fire! First job: just the inbox!" },
+      { "id": "tsunneko-yellow-christmas.welcomeBack.backlog-snow", "mood": "annoyed", "when": ["backlog"], "text": "Late things piled up like snow on the step while you were away! Missed and overdue first! Shovel! Go!" }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-yellow-christmas.weekRecap.recap-done", "mood": "pleased", "text": "Last week’s sack: {done} delivered! Today’s route starts at Now! Go!" },
+      { "id": "tsunneko-yellow-christmas.weekRecap.recap-tally", "mood": "smug", "text": "I checked last week twice: {done} on the nice list! Now earn today’s spot!" },
+      { "id": "tsunneko-yellow-christmas.weekRecap.better-up", "mood": "proud", "when": ["better"], "text": "{done} last week, more than the {before} before it! Your sleigh is getting faster! Keep it up!" },
+      { "id": "tsunneko-yellow-christmas.weekRecap.record-best", "mood": "proud", "when": ["record"], "text": "{done}! Your best week ever! Jingle all the way! …Hat! Go on!" },
+      { "id": "tsunneko-yellow-christmas.weekRecap.quiet-snow", "mood": "pleased", "when": ["quiet"], "text": "Last week was all twinkly lights and no ticks? Cosy! Now one small present to yourself: a single task!" },
+      { "id": "tsunneko-yellow-christmas.weekRecap.quiet-season", "mood": "worried", "when": ["quiet"], "text": "Last week stayed quiet. Busy time of year! One task today, that’s all!" }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-yellow-christmas.streaksSafe.safe-fireside", "mood": "pleased", "text": "Finish today, it all counts! Then your daily streaks hang in a stocking on the mantelpiece through the days off, and nothing falls out!" },
+      { "id": "tsunneko-yellow-christmas.streaksSafe.safe-wrapped", "mood": "smug", "text": "Your daily streaks sit under the tree with the ribbon tied for the time off. No shaking the present! Today still counts, finish it first!" }
+    ]
+  }
+}

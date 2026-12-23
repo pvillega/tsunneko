@@ -1,0 +1,127 @@
+{
+  "id": "owl-summer",
+  "name": "Fuku · Summer",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian in a straw hat and sunglasses who still fines you for overdue tasks in minutes, then saves you the shady seat under the fan.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-summer.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Sunglasses off. “{task}” was due {when}. Your fine: five minutes, paid now." },
+      { "id": "owl-summer.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been out since {when}. Heat slows everything. Start with the coolest part." },
+      { "id": "owl-summer.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} came and went. Record it in Missed as Done or Drop. Then shade." },
+      { "id": "owl-summer.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Missed: “{appointment}”, {day}. Close the entry. No penalty. It’s far too hot for paperwork." }
+    ],
+    "headsUp": [
+      { "id": "owl-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Water bottle, keys, out." },
+      { "id": "owl-summer.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "Only {minutes} minutes before “{event}”. Leave your deckchair. Bookmark first." },
+      { "id": "owl-summer.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{travel} min on hot roads, and “{event}” starts in {minutes}. Bookmark in, hat on, out." },
+      { "id": "owl-summer.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”, as you requested. Summer memory is short. Your note isn’t." },
+      { "id": "owl-summer.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "You wrote “{task}” on your summer reading list for right now. Start it, then the afternoon’s free." },
+      { "id": "owl-summer.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is still lounging somewhere. Send a short note to reel it in." },
+      { "id": "owl-summer.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Ask {person} about “{waiting}”. An out-of-office reply is not an answer." },
+      { "id": "owl-summer.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "No sign of “{waiting}”. People wander off in summer. A friendly reminder helps." }
+    ],
+    "ritualDue": [
+      { "id": "owl-summer.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick the task to finish before the afternoon heat." },
+      { "id": "owl-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped, then go and catch the long evening light." },
+      { "id": "owl-summer.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. I’ve seen sandcastles with better structure. Check every project." },
+      { "id": "owl-summer.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Take it outside, in the shade. Which month taught you most?" },
+      { "id": "owl-summer.ritualDue.any", "mood": "smug", "text": "Ritual time. I’ve reserved the table under the fan. Come along before someone sits there." }
+    ],
+    "overLimit": [
+      { "id": "owl-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects at once? Limit’s {limit}. Nobody carries that many books to the beach." },
+      { "id": "owl-summer.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Pack lighter. Pause one until autumn." },
+      { "id": "owl-summer.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on one hot day? Cut to {limit}. Melted plans help nobody." },
+      { "id": "owl-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week has no shade left in it. Cancel or move one thing. Lunch stays." },
+      { "id": "owl-summer.overLimit.any", "mood": "annoyed", "text": "Over the limit. One item goes back on the returns cart before anything new comes out." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-summer.inboxGrowing.any", "mood": "annoyed", "text": "{count} uncatalogued items melting in the inbox. Shelve one before I fetch the stamp." },
+      { "id": "owl-summer.inboxGrowing.any-second", "mood": "smug", "text": "The inbox reached {count}. Sort the easiest item before you reach for the ice cream." }
+    ],
+    "projectStarving": [
+      { "id": "owl-summer.projectStarving.any", "mood": "worried", "text": "“{project}” has been left on the windowsill and the spine is fading. Ten minutes, please." },
+      { "id": "owl-summer.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” went on holiday without telling anyone. Bring it back with ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-summer.taskCompleted.any", "mood": "pleased", "text": "Done. Shade for you, and a cold drink. Metaphorically. Next." },
+      { "id": "owl-summer.taskCompleted.any-second", "mood": "smug", "text": "Finished. I’ll allow one smile under the sunglasses. Then the next one." },
+      { "id": "owl-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. In this heat! I’m fanning myself with your library card." },
+      { "id": "owl-summer.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go outside. The library will survive without you." }
+    ],
+    "freeGap": [
+      { "id": "owl-summer.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. Do it in the shade." },
+      { "id": "owl-summer.freeGap.any-second", "mood": "pleased", "text": "“{task}” in {minutes} min? Plenty. The chair by the fan is free." }
+    ],
+    "idle": [
+      { "id": "owl-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without a peep. Heat nap? Fine. One small task when you wake." },
+      { "id": "owl-summer.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Quiet for {hours} hours. If the heat is winning, start with something tiny." },
+      { "id": "owl-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It’s going stale like last year’s sunscreen. Decide." },
+      { "id": "owl-summer.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep postponing “{task}”. Shrink it to five minutes or Drop it. Summer’s short." }
+    ],
+    "endOfDay": [
+      { "id": "owl-summer.endOfDay.any", "mood": "sleepy", "text": "{time}. Closing up. The evening is long and warm. Go and enjoy it." },
+      { "id": "owl-summer.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Write tomorrow’s first step and hang up the straw hat." },
+      { "id": "owl-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished today. Heat does that. Drink some water and pick one task for the morning." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. My sunglasses can’t hide how impressed I am." },
+      { "id": "owl-summer.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} total. A long shelf of finished work. Keep stacking." },
+      { "id": "owl-summer.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days straight, in summer. I’m stamping your card in sun-yellow." },
+      { "id": "owl-summer.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A streak of {days} work days. Steady as the tide. Don’t brag." },
+      { "id": "owl-summer.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. Yes, you may have an ice cream. One scoop." },
+      { "id": "owl-summer.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} this week, the best yet. I filed it in the hall of fame." },
+      { "id": "owl-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A day record. My hat nearly blew off." },
+      { "id": "owl-summer.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day so far: {count}. Now stop. It’s too hot for heroics." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-summer.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Framed and hung where the sun can’t fade it." },
+      { "id": "owl-summer.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. I’m lowering my sunglasses to look properly. Impressive." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete and fully filed. The shady seat is yours." },
+      { "id": "owl-summer.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "That’s done, and done properly. I’m almost sunny about it." },
+      { "id": "owl-summer.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Jot one thing to check tomorrow before summer swallows it." },
+      { "id": "owl-summer.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual today? Beach mode, is it. Leave one note for next time." }
+    ],
+    "goalClosed": [
+      { "id": "owl-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A summer to remember. It goes on the top shelf." },
+      { "id": "owl-summer.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” is done. I’m genuinely glad. Don’t make me repeat that." },
+      { "id": "owl-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Let go of “{goal}”. Smart. Lighter bags travel further." },
+      { "id": "owl-summer.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” dropped. One less book in the beach bag. Good judgment." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-summer.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Sunny, with no corrections needed." },
+      { "id": "owl-summer.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is steady. Keep the rhythm. Don’t sprint in the heat." },
+      { "id": "owl-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is drifting slowly. Pick one step to do before the week ends." },
+      { "id": "owl-summer.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” has been sunbathing. Wake it up with one small task." },
+      { "id": "owl-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Find the one fact you’re missing. Who has it?" },
+      { "id": "owl-summer.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Rewrite its next step smaller until it can." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-summer.inboxCleared.any", "mood": "proud", "text": "The inbox had {count}. Now nothing. Cooler than any breeze." },
+      { "id": "owl-summer.inboxCleared.any-second", "mood": "pleased", "text": "Empty inbox. Clear as a summer sky. I’m reluctantly delighted." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-summer.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active again. Put it on the desk in the shade." },
+      { "id": "owl-summer.projectSwapped.any-second", "mood": "smug", "text": "“{project}”, back from holiday. Start with its smallest next step." }
+    ],
+    "taskDropped": [
+      { "id": "owl-summer.taskDropped.any", "mood": "pleased", "text": "“{task}” returned after {days} days. No fine. A lighter beach bag of books." },
+      { "id": "owl-summer.taskDropped.any-second", "mood": "smug", "text": "“{task}” off the list. No fine, no fuss. Enjoy the space." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-summer.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Tanned? Never mind. Now first." },
+      { "id": "owl-summer.welcomeBack.any-second", "mood": "smug", "text": "{days} days gone. I kept your seat out of the sun. Start with Now." }
+    ],
+    "weekRecap": [
+      { "id": "owl-summer.weekRecap.any", "mood": "smug", "text": "Last week, shelved. Pick one thing worth carrying into this one." },
+      { "id": "owl-summer.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Solid work, in a lazy season too. Keep going." },
+      { "id": "owl-summer.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. Summer happens. Choose one small task to restart." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-summer.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks wait in the shade during your days off. Today’s work comes first, though." },
+      { "id": "owl-summer.streaksSafe.any-second", "mood": "smug", "text": "Rule posted at the desk: time off pauses the daily streaks. It doesn’t excuse today. Finish it." }
+    ]
+  }
+}

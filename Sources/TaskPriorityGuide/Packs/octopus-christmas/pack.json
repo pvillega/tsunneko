@@ -1,0 +1,128 @@
+{
+  "id": "octopus-christmas",
+  "name": "Tako · Christmas",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a Santa hat who wraps eight presents at once, gets tangled in ribbon, and insists you unwrap one task at a time.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-christmas.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. I’m wrapped in ribbon and even I see it. Untie one end." },
+      { "id": "octopus-christmas.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Oh no. “{task}” missed {when}. Under the tree, still unopened. Open it now." },
+      { "id": "octopus-christmas.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} got lost in the wrapping paper. Done or Drop it in Missed." },
+      { "id": "octopus-christmas.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Check your list twice. “{appointment}” on {day}? Missed is asking." }
+    ],
+    "headsUp": [
+      { "id": "octopus-christmas.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. Tape down. Scissors down. Go." },
+      { "id": "octopus-christmas.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min and {travel} min of holiday traffic. Leave now. Really now." },
+      { "id": "octopus-christmas.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. I’d wrap three gifts by then. You just put on your coat." },
+      { "id": "octopus-christmas.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Jingle jingle. That’s not bells. That’s “{task}” calling." },
+      { "id": "octopus-christmas.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "One present to open right now: “{task}”." },
+      { "id": "octopus-christmas.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” is stuck in the post somewhere. Chase it once. With one arm, not all eight. Restraint." },
+      { "id": "octopus-christmas.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Nothing back on “{waiting}”. Send a quick note before everyone goes quiet for the holidays." },
+      { "id": "octopus-christmas.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Season’s greetings to {person}, plus one question about “{waiting}”. Efficient." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-christmas.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose today’s present to unwrap. Just one." },
+      { "id": "octopus-christmas.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Turn off the lights except the tree. Close the lists." },
+      { "id": "octopus-christmas.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Your projects are as tangled as these fairy lights. Untangle." },
+      { "id": "octopus-christmas.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. The year’s last gift: looking back at it. Grab a warm drink." },
+      { "id": "octopus-christmas.ritualDue.any", "mood": "smug", "text": "Ritual time. Short and sweet, like a cracker joke. Start." }
+    ],
+    "overLimit": [
+      { "id": "octopus-christmas.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "My sleigh holds {limit} {kind} projects. You’ve loaded {projects}. Something’s getting left at the North Pole." },
+      { "id": "octopus-christmas.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, more than {limit}. Even Santa has a list limit. Cut one." },
+      { "id": "octopus-christmas.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "A December day with {tasks} tasks on it? No. {limit}, then cocoa. The others go back in the sack." },
+      { "id": "octopus-christmas.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is wrapped too tight. Something will tear. Move one commitment." },
+      { "id": "octopus-christmas.overLimit.any", "mood": "annoyed", "text": "Too much, like my ribbon situation. Let one thing go before it knots." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-christmas.inboxGrowing.any", "mood": "annoyed", "text": "{count} in Inbox, stacked like unopened parcels. Open the top one." },
+      { "id": "octopus-christmas.inboxGrowing.any-second", "mood": "smug", "text": "{count} things in Inbox. Making a list? Checking it twice? Sort one." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-christmas.projectStarving.any", "mood": "worried", "text": "Poor “{project}”. Not even a card this season. One little task would cheer it up." },
+      { "id": "octopus-christmas.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” sits alone under the tree. Unwrap a task, or give it away." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-christmas.taskCompleted.any", "mood": "pleased", "text": "Done! I’d throw tinsel, but it’s all stuck to me." },
+      { "id": "octopus-christmas.taskCompleted.any-second", "mood": "smug", "text": "Finished. Nice list for you. Don’t tell anyone I said so." },
+      { "id": "octopus-christmas.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. Ho ho ho. Sorry. Got carried away." },
+      { "id": "octopus-christmas.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go be cosy. The hat says so." }
+    ],
+    "freeGap": [
+      { "id": "octopus-christmas.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. A small gift: time for “{task}”." },
+      { "id": "octopus-christmas.freeGap.any-second", "mood": "pleased", "text": "A gap. Wrap it around “{task}” and nothing else." }
+    ],
+    "idle": [
+      { "id": "octopus-christmas.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Mince pie coma, {hours} hours long? Shake off the crumbs. One small task." },
+      { "id": "octopus-christmas.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Tangled up? I can help unknot. Point at one thing." },
+      { "id": "octopus-christmas.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed three times. It’s been under the tree all month. Open it or regift it." },
+      { "id": "octopus-christmas.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps going back on the shelf. Unwrap just the corner." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-christmas.endOfDay.any", "mood": "sleepy", "text": "{time}. Lights low, lists closed. Off you go." },
+      { "id": "octopus-christmas.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Somewhere there’s cocoa with your name on it. Go." },
+      { "id": "octopus-christmas.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "December ate the day, and Done stayed empty. That’s allowed. Leave tomorrow a tag with one name on it." },
+      { "id": "octopus-christmas.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. You deserve a cracker. And a nap." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-christmas.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "Santa’s sack is full: {count} Done since day one. I tried to carry it. Eight arms weren’t enough." },
+      { "id": "octopus-christmas.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} total. More than the gifts under every tree on the street." },
+      { "id": "octopus-christmas.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row, through December’s chaos. My grip slipped twice. Yours didn’t." },
+      { "id": "octopus-christmas.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Santa would put you on the nice list. Twice." },
+      { "id": "octopus-christmas.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever: {count}! I’m ringing all eight bells." },
+      { "id": "octopus-christmas.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in one week. Did the elves help? No? Fine, impressive." },
+      { "id": "octopus-christmas.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! Record! Unwrap yourself from the desk. Fireside. Now." },
+      { "id": "octopus-christmas.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "New best day: {count}! My Santa hat slid off." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-christmas.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! Better than socks. I’m hugging you with all eight." },
+      { "id": "octopus-christmas.achievementUnlocked.any-second", "mood": "pleased", "text": "You unwrapped “{achievement}”. Best present this year." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-christmas.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Wrapped, labelled, under the tree." },
+      { "id": "octopus-christmas.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! Not even a stray bit of tape. Fine. Perfect." },
+      { "id": "octopus-christmas.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped this one. It’s a busy season. Leave a sticky note for later." },
+      { "id": "octopus-christmas.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. Coal for you. Joking. Do it next time." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-christmas.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I’m hugging you with all eight. The ribbon is coming too." },
+      { "id": "octopus-christmas.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. The star on top of the tree." },
+      { "id": "octopus-christmas.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Some gifts are better returned. Sensible." },
+      { "id": "octopus-christmas.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” gone. Lighter sleigh. Santa approves. So do I." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-christmas.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. I’m wrapping everything else and leaving that one alone." },
+      { "id": "octopus-christmas.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is fine. I checked twice. Don’t laugh." },
+      { "id": "octopus-christmas.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow, buried under the holiday rush. One short session this week." },
+      { "id": "octopus-christmas.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” dawdles like a reindeer with no snow. Give it a push." },
+      { "id": "octopus-christmas.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could lend a hand? Ask. It’s the season for it." },
+      { "id": "octopus-christmas.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Shrink the next step to stocking size." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-christmas.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} parcels delivered. Very elf of you." },
+      { "id": "octopus-christmas.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Not a parcel left. My arms don’t know what to do. Tinsel, I suppose." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-christmas.projectSwapped.any", "mood": "pleased", "text": "“{project}” is on the sleigh now. Just that one." },
+      { "id": "octopus-christmas.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. Top of the list. Don’t wander to the others." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-christmas.taskDropped.any", "mood": "pleased", "text": "{days} days “{task}” sat on my to-wrap pile. Dropped. One less ribbon to tangle." },
+      { "id": "octopus-christmas.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. Like wrapping paper on Christmas morning. Satisfying." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-christmas.welcomeBack.any", "mood": "pleased", "text": "Merry everything! {days} days off and you’re back. I saved the best seat in Now for one task." },
+      { "id": "octopus-christmas.welcomeBack.any-second", "mood": "worried", "text": "Tinsel everywhere after {days} days, I know. Unwrap one task. Cocoa is the reward." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-christmas.weekRecap.any", "mood": "smug", "text": "New week. Which gift do you open first? One." },
+      { "id": "octopus-christmas.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. A lovely bundle. Bow on top." },
+      { "id": "octopus-christmas.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "No Done last week. Season’s busy. One small step today will do." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-christmas.streaksSafe.any", "mood": "pleased", "text": "Before the tree and the days off, one last job today. Your daily streaks wait unopened. I promise not to peek." },
+      { "id": "octopus-christmas.streaksSafe.any-second", "mood": "smug", "text": "Your time off won’t touch your daily streaks. I’ve wrapped them up tight. You just finish today." }
+    ]
+  }
+}

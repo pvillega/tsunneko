@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-valentine",
+  "name": "Dot · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug with a red heart clip who corrects the spelling on your love notes and secretly keeps a heart-shaped tally of your wins.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. You stood it up. Apologise with ten minutes." },
+      { "id": "ladybug-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has been waiting since {when}. It still likes you. Start now." },
+      { "id": "ladybug-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "You left “{appointment}” from {day} hanging in Missed. Done or Drop. Don’t ghost it." },
+      { "id": "ladybug-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "{day}: “{appointment}”. Did you show up? Tell Missed. Tell me." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Fix your hair. I already fixed mine." },
+      { "id": "ladybug-valentine.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. Being late isn’t romantic. Go." },
+      { "id": "ladybug-valentine.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up. Show it some love." },
+      { "id": "ladybug-valentine.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}”, right on time. I’d call that a date." },
+      { "id": "ladybug-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "No answer about “{waiting}”? Don’t wait by the phone. Nudge." },
+      { "id": "ladybug-valentine.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t replied. A kind, short message usually works." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-valentine.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Pick the tasks you’d actually say yes to." },
+      { "id": "ladybug-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Kiss work goodnight. Not literally. Leave a note." },
+      { "id": "ladybug-valentine.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Time to see which tasks loved you back." },
+      { "id": "ladybug-valentine.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year of tiny wins. My heart tally overflowed." },
+      { "id": "ladybug-valentine.ritualDue.any", "mood": "annoyed", "text": "A ritual is due. It sent you a card. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? You can’t date them all. Keep {limit}." },
+      { "id": "ladybug-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and a heart that fits {limit}. Choose the ones you love." },
+      { "id": "ladybug-valentine.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks, {limit} slots. I adore ambition. Not this much." },
+      { "id": "ladybug-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no room for you. Cancel one thing. Gently." },
+      { "id": "ladybug-valentine.overLimit.any", "mood": "annoyed", "text": "Too many suitors for one calendar. Say no to one. Politely." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} unread admirers in the inbox. Sort one out." },
+      { "id": "ladybug-valentine.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the inbox. At least one of those notes is junk. Clarify the top one." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-valentine.projectStarving.any", "mood": "worried", "text": "“{project}” feels ignored. Send it one little task." },
+      { "id": "ladybug-valentine.projectStarving.any-second", "mood": "annoyed", "text": "You keep ghosting “{project}”. One step. Today." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-valentine.taskCompleted.any", "mood": "pleased", "text": "Done. A tiny heart on my tally. Don’t make it weird." },
+      { "id": "ladybug-valentine.taskCompleted.any-second", "mood": "smug", "text": "Ticked. Clean work. I almost swooned. Almost." },
+      { "id": "ladybug-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. My heart clip is twitching. Pretend you didn’t see." },
+      { "id": "ladybug-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go treat yourself. You’ve been very good." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-valentine.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” has been eyeing them." },
+      { "id": "ladybug-valentine.freeGap.any-second", "mood": "pleased", "text": "{minutes} minutes free. I’ve spotted “{task}” glancing your way. Spend them together." }
+    ],
+    "idle": [
+      { "id": "ladybug-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of daydreaming. I counted the sighs. One small task now." },
+      { "id": "ladybug-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Heartache, or just {hours} hours of scrolling? Either way, pick something easy." },
+      { "id": "ladybug-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes and “{task}” is getting the message. Split it, or Drop it kindly." },
+      { "id": "ladybug-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Mixed signals: you keep snoozing “{task}”. Make it smaller and commit." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. Close the laptop. Somebody nice is waiting. Possibly the sofa." },
+      { "id": "ladybug-valentine.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Work’s done flirting with you. Rest." },
+      { "id": "ladybug-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today, and I still like you. Annoyingly. Tomorrow, one task you fancy." },
+      { "id": "ladybug-valentine.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. I’m sending you a card. It’s mostly dots." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks, all-time. That’s a lot of tiny hearts in my ledger." },
+      { "id": "ladybug-valentine.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones in total. I keep every one. Sentimental? Me? Never." },
+      { "id": "ladybug-valentine.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays, each with a tiny heart on my tally. Not that I’m sentimental." },
+      { "id": "ladybug-valentine.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Devotion, {days} workdays of it. I spotted the pattern early." },
+      { "id": "ladybug-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week, a record. I may have blushed a darker red." },
+      { "id": "ladybug-valentine.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week yet: {count}. Love that for you. Quietly." },
+      { "id": "ladybug-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! Record. My heart went thump. Ignore that." },
+      { "id": "ladybug-valentine.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in one day. New best. I knew you had it in you." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I’ve drawn a heart around it. A small, neat one." },
+      { "id": "ladybug-valentine.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Consider this my valentine. Don’t tell anyone." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual finished. Thoughtful. I like thoughtful." },
+      { "id": "ladybug-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Done. Not a smudge. Like a perfectly sealed card." },
+      { "id": "ladybug-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it? Leave yourself a short note. Future you will appreciate it." },
+      { "id": "ladybug-valentine.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. I’m not hurt. Look at Now once, please." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! True love. Between you and the goal. Fine, me too." },
+      { "id": "ladybug-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. A happy ending. I’m dotting the i." },
+      { "id": "ladybug-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Breaking up with the wrong goal is healthy." },
+      { "id": "ladybug-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. It wasn’t right for you. I could tell." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-valentine.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. I read the whole love letter. No spelling mistakes." },
+      { "id": "ladybug-valentine.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going beautifully. Not one red flag. I looked." },
+      { "id": "ladybug-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Things with “{goal}” are moving slowly. Ask it out: one small step by Friday." },
+      { "id": "ladybug-valentine.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "You’ve been neglecting “{goal}”. It deserves attention. A real step." },
+      { "id": "ladybug-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "Stuck on “{goal}”? Ask someone you trust for one idea." },
+      { "id": "ladybug-valentine.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Name what’s in the way. Be honest." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-valentine.inboxCleared.any", "mood": "proud", "text": "I adore an empty inbox. You emptied it. Draw your own conclusions." },
+      { "id": "ladybug-valentine.inboxCleared.any-second", "mood": "pleased", "text": "Inbox: empty. My heart: full. Forget I said that. Carry on." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new favourite. Take it out for one task." },
+      { "id": "ladybug-valentine.projectSwapped.any-second", "mood": "smug", "text": "So it’s “{project}” now. I saw that crush coming. First step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-valentine.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Some things aren’t meant to be. Good." },
+      { "id": "ladybug-valentine.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}”. You deserved better. Well dropped." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-valentine.welcomeBack.any", "mood": "pleased", "text": "{days} days apart. I missed you. Slightly. Pick one task." },
+      { "id": "ladybug-valentine.welcomeBack.any-second", "mood": "worried", "text": "Don’t panic about the {days} days away. One small thing first, then the next." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-valentine.weekRecap.any", "mood": "smug", "text": "Last week had a favourite task, I bet. Tell me which, and schedule its cousin." },
+      { "id": "ladybug-valentine.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. Each got a little heart. I’m not sentimental." },
+      { "id": "ladybug-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was quiet. No harm. Start with one task you like." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-valentine.streaksSafe.any", "mood": "pleased", "text": "Loyal to the end: your daily streaks wait out your time off. Finish today’s tasks first." },
+      { "id": "ladybug-valentine.streaksSafe.any-second", "mood": "smug", "text": "Days off pause the daily streaks. I’ll hold them close to my heart clip. Today comes first." }
+    ]
+  }
+}

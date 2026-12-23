@@ -1,0 +1,166 @@
+{
+  "id": "tsunneko-pink-stpatrick",
+  "name": "Momo · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "Momo swears the shamrock hat is the only green thing about her, and on St Patrick’s Day she hunts for four-leaf clovers in your task list, pouts about luck, and keeps tipping you off to the pot of gold you’ve already earned.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-pink-stpatrick.overdue.deadline-clover", "mood": "annoyed", "when": ["deadline"], "text": "No four-leaf clover will save “{task}”! It was due {when}! Open it yourself!" },
+      { "id": "tsunneko-pink-stpatrick.overdue.deadline-luck", "mood": "worried", "when": ["deadline"], "text": "“{task}” ran out of luck at {when}. Five minutes on it and we’ll make our own! I’m not fretting!" },
+      { "id": "tsunneko-pink-stpatrick.overdue.deadline-rainbow", "mood": "annoyed", "when": ["deadline"], "text": "You went chasing rainbows and “{task}” passed {when}! Hmph! Come back and do it!" },
+      { "id": "tsunneko-pink-stpatrick.overdue.missed-parade", "mood": "annoyed", "when": ["missed"], "text": "The pipers came and went on {day}, and so did “{appointment}”. It’s in Missed now. Done or Drop?" },
+      { "id": "tsunneko-pink-stpatrick.overdue.missed-shamrock", "mood": "smug", "when": ["missed"], "text": "I tucked a shamrock next to “{appointment}” ({day}) in Missed. It didn’t help. Done or Drop, please!" },
+      { "id": "tsunneko-pink-stpatrick.overdue.missed-pinch", "mood": "worried", "when": ["missed"], "text": "I won’t pinch you for it, but “{appointment}” has been in Missed since {day}. Done or Drop, please!" }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-pink-stpatrick.headsUp.commitment-green", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min! Put on something green and go! Not for me! For luck!" },
+      { "id": "tsunneko-pink-stpatrick.headsUp.commitment-fiddle", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. No stopping to listen to the fiddles! I’m not nagging!" },
+      { "id": "tsunneko-pink-stpatrick.headsUp.commitment-travel", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” in {minutes} min, {travel} of them on the road! The parade blocks streets! Leave now!" },
+      { "id": "tsunneko-pink-stpatrick.headsUp.cue-lucky", "mood": "pleased", "when": ["cue"], "text": "“{task}”, right when you wanted it! Not luck! You planned it! Start!" },
+      { "id": "tsunneko-pink-stpatrick.headsUp.cue-gold", "mood": "smug", "when": ["cue"], "text": "Your reminder: “{task}”. The pot of gold is at the end of it. Probably!" },
+      { "id": "tsunneko-pink-stpatrick.headsUp.followup-leprechaun", "mood": "annoyed", "when": ["followUp"], "text": "Did a leprechaun hide “{waiting}”?! Send a short message and find out!" },
+      { "id": "tsunneko-pink-stpatrick.headsUp.followup-charm", "mood": "smug", "when": ["followUp"], "text": "One charming line about “{waiting}”, please! Charming, not cute! I’d know the difference!" },
+      { "id": "tsunneko-pink-stpatrick.headsUp.followup-person", "mood": "annoyed", "when": ["followUp"], "text": "{person} still hasn’t handed over “{waiting}”! Ask! Luck won’t do it! *pout*" }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-pink-stpatrick.ritualDue.daily-four", "mood": "annoyed", "when": ["dailyPlanning"], "text": "Daily planning! Pick three leaves for today. A fourth if you’re lucky! Not more!" },
+      { "id": "tsunneko-pink-stpatrick.ritualDue.daily-map", "mood": "smug", "when": ["dailyPlanning"], "text": "Plan the day! Every treasure hunt needs a map! Hmph! Draw it!" },
+      { "id": "tsunneko-pink-stpatrick.ritualDue.shutdown-music", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown! There’s music somewhere! Note where you stopped and go hear it!" },
+      { "id": "tsunneko-pink-stpatrick.ritualDue.shutdown-hat", "mood": "worried", "when": ["shutdown"], "text": "Shutdown time! Hang up the green hat! I’m not fussing! It’s just the hour!" },
+      { "id": "tsunneko-pink-stpatrick.ritualDue.weekly-fields", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review! Hmph! Pull on your wellies and check each project for a next step. Every last one!" },
+      { "id": "tsunneko-pink-stpatrick.ritualDue.weekly-stew", "mood": "smug", "when": ["weeklyReview"], "text": "*pout* Weekly Review time. I made stew. For me. There’s extra. Coincidence!" },
+      { "id": "tsunneko-pink-stpatrick.ritualDue.weekly-done", "mood": "proud", "when": ["weeklyReview"], "text": "Hmph! {done} ticks this week, and not a speck of luck in them! Weekly Review now!" },
+      { "id": "tsunneko-pink-stpatrick.ritualDue.annual-rainbow", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review! Hmph! Walk the year from one end of the rainbow to the other!" },
+      { "id": "tsunneko-pink-stpatrick.ritualDue.annual-gold", "mood": "annoyed", "when": ["annualReview"], "text": "Annual Review! A year of coins in the pot. Tip it out and count them! I’ll hold the pot. Hmph!" }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-pink-stpatrick.overLimit.projects-pots", "mood": "annoyed", "when": ["projects"], "text": "Limit {limit}, and {projects} {kind} projects?! Even a leprechaun only guards one pot! Move one to Someday!" },
+      { "id": "tsunneko-pink-stpatrick.overLimit.projects-leaves", "mood": "smug", "when": ["projects"], "text": "{kind} projects: {projects}! A clover only has room for {limit}… ish! Pluck one into Someday." },
+      { "id": "tsunneko-pink-stpatrick.overLimit.goals-rainbows", "mood": "annoyed", "when": ["goals"], "text": "Hmph! {goals} goals and a limit of {limit}. Which ones would you keep if luck ran out? Keep those!" },
+      { "id": "tsunneko-pink-stpatrick.overLimit.goals-pocket", "mood": "worried", "when": ["goals"], "text": "{goals} goals stuffed in a pocket for {limit}! *pout* Tuck one away in Someday." },
+      { "id": "tsunneko-pink-stpatrick.overLimit.goals-area", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals sprouting in {area}, limit {limit}! It’s a clover patch! Pick one to leave!" },
+      { "id": "tsunneko-pink-stpatrick.overLimit.plan-parade", "mood": "annoyed", "when": ["plan"], "text": "A limit of {limit} and {tasks} tasks today? My shamrock is wilting at the sight! Skip a few!" },
+      { "id": "tsunneko-pink-stpatrick.overLimit.plan-luck", "mood": "worried", "when": ["plan"], "text": "{tasks} tasks and only room for {limit}? Hmph! You’d need a leprechaun’s luck! Skip a few!" },
+      { "id": "tsunneko-pink-stpatrick.overLimit.hours-crowded", "mood": "worried", "when": ["hours"], "text": "Your week looks like a packed parade route! I can’t even see the pavement! Move one thing to Someday!" },
+      { "id": "tsunneko-pink-stpatrick.overLimit.hours-jig", "mood": "annoyed", "when": ["hours"], "text": "Too many hours this week! You can’t jig all week long! *pout* Take something out!" },
+      { "id": "tsunneko-pink-stpatrick.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "{percent} of the week? Hmph! No luck in the world stretches that far! Remove something!" }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-pink-stpatrick.inboxGrowing.clovers", "mood": "annoyed", "text": "{count} things in the inbox! It’s a clover patch! Pick one and look at it properly!" },
+      { "id": "tsunneko-pink-stpatrick.inboxGrowing.lucky", "mood": "worried", "text": "{count} inbox items! Lucky number? No! Clarify one!" },
+      { "id": "tsunneko-pink-stpatrick.inboxGrowing.days", "mood": "annoyed", "text": "{count} items, and one’s been there {days} days like a lost coin! Find it! Clarify it!" }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-pink-stpatrick.projectStarving.lonely", "mood": "worried", "text": "“{project}” is all alone at the end of the rainbow! Swap to it! I’m not sentimental!" },
+      { "id": "tsunneko-pink-stpatrick.projectStarving.green", "mood": "annoyed", "text": "“{project}” is turning green with envy! Hmph! One task for it today!" },
+      { "id": "tsunneko-pink-stpatrick.projectStarving.days", "mood": "annoyed", "text": "{days} days, and “{project}” hasn’t seen a soul! One task!" },
+      { "id": "tsunneko-pink-stpatrick.projectStarving.share", "mood": "worried", "text": "Hmph! “{project}” with only {share}? Give it more than a coin! Swap to it!" }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.gold", "mood": "pleased", "text": "Done! There’s your gold! …It’s a tick. Same thing!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.hat", "mood": "smug", "text": "Done! Hmph! Somebody whistle a tune. Not me! I’m too dignified!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.clover", "mood": "pleased", "text": "Done! You found a four-leaf… a finished task! Even rarer!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.milestone-pot", "mood": "proud", "when": ["milestone"], "text": "Ooh, {done}! Clink, clink! That’s coins going in the pot! Don’t ask why I’m listening! Keep going!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.milestone-jig", "mood": "proud", "when": ["milestone"], "text": "That’s {done}! I could dance a jig! I won’t! …One step! Keep going!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.clear-rainbow", "mood": "pleased", "when": ["clear"], "text": "Now is empty! I’d say you’re a lucky duck, but it wasn’t luck, was it? Hmph! Go put your feet up!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.clear-pinch", "mood": "proud", "when": ["clear"], "text": "Nothing left on Now?! Somebody pinch me! Not you! Ugh! Go rest!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.first-luck", "mood": "pleased", "when": ["firstOfDay"], "text": "First tick of the day! Not beginner’s luck! You! Don’t grin!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.weekday", "mood": "smug", "text": "You buried that on {weekday} and finally dug it up! Treasure! Hmph!" },
+      { "id": "tsunneko-pink-stpatrick.taskCompleted.minutes", "mood": "proud", "text": "{minutes} minutes! A fiddle reel takes longer! Hmph! I wasn’t tapping my foot!" }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-pink-stpatrick.freeGap.gap-treasure", "mood": "pleased", "text": "{minutes} free minutes! A little treasure! Spend it on “{task}”!" },
+      { "id": "tsunneko-pink-stpatrick.freeGap.gap-lucky", "mood": "smug", "text": "Lucky you, {minutes} minutes free! “{task}” fits like a coin in a pot. Go!" },
+      { "id": "tsunneko-pink-stpatrick.freeGap.short-reel", "mood": "annoyed", "when": ["short"], "text": "Just {minutes} min? One quick reel with “{task}”! Short is fine!" },
+      { "id": "tsunneko-pink-stpatrick.freeGap.long-field", "mood": "proud", "when": ["long"], "text": "A long gap! “{task}” gets a whole green field! You’ll be grand… begin!" },
+      { "id": "tsunneko-pink-stpatrick.freeGap.event-before", "mood": "worried", "text": "Before “{event}” there’s {minutes} min. Tuck “{task}” in there like a coin in your shoe!" }
+    ],
+    "idle": [
+      { "id": "tsunneko-pink-stpatrick.idle.idle-parade", "mood": "annoyed", "when": ["idle"], "text": "{hours} hours and no ticks? If you’re off waving at floats, wave at one for me! Otherwise, one small task." },
+      { "id": "tsunneko-pink-stpatrick.idle.idle-away", "mood": "worried", "when": ["idle"], "text": "{hours} quiet hours. Maybe you’re doing un-tickable things. Grand. If not, one tiny step. *pout*" },
+      { "id": "tsunneko-pink-stpatrick.idle.idle-task", "mood": "annoyed", "when": ["idle"], "text": "Is “{task}” hiding under a toadstool? It’s been {hours} hours! Lift the toadstool! Five minutes!" },
+      { "id": "tsunneko-pink-stpatrick.idle.snoozed-leprechaun", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, snoozed again?! It keeps hiding like a leprechaun! Catch just the first step!" },
+      { "id": "tsunneko-pink-stpatrick.idle.snoozed-drop", "mood": "worried", "when": ["snoozed"], "text": "“{task}” keeps getting snoozed. Shrink it, or Drop it! No bad luck in that!" }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-pink-stpatrick.endOfDay.nothing-luck", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. That’s not bad luck, it’s a day! Rest. Tomorrow, one thing." },
+      { "id": "tsunneko-pink-stpatrick.endOfDay.nothing-unseen", "mood": "pleased", "when": ["nothingDone"], "text": "Nothing ticked? Lots of good work never gets one! Hmph! Off you go!" },
+      { "id": "tsunneko-pink-stpatrick.endOfDay.done-time", "mood": "proud", "text": "{done} ticks before {time}! Hmph! I’d call it luck, but I watched you work! Go home!" },
+      { "id": "tsunneko-pink-stpatrick.endOfDay.done-music", "mood": "pleased", "text": "{done} ticks! Hmph! Hear that fiddle? It’s playing “stop working”. I asked it to!" },
+      { "id": "tsunneko-pink-stpatrick.endOfDay.time-close", "mood": "sleepy", "text": "{time}! Hang the shamrock hat on the hook and go. I’ll mind it. Hmph!" },
+      { "id": "tsunneko-pink-stpatrick.endOfDay.good-gold", "mood": "proud", "when": ["goodDay"], "text": "{done} done! A pot-of-gold day! Brilliant… lucky! No! Earned! Rest!" },
+      { "id": "tsunneko-pink-stpatrick.endOfDay.good-green", "mood": "pleased", "when": ["goodDay"], "text": "{done} today! I’m not green with envy! I’m pink with… nothing! Go relax!" }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-pink-stpatrick.statsMilestone.total-coins", "mood": "proud", "when": ["total"], "text": "{count} done, all time! Hmph! A leprechaun would need a second pot!" },
+      { "id": "tsunneko-pink-stpatrick.statsMilestone.total-luck", "mood": "smug", "when": ["total"], "text": "{count} done ever! And not one by luck! Hmph! Impressive!" },
+      { "id": "tsunneko-pink-stpatrick.statsMilestone.streak-clovers", "mood": "proud", "when": ["streak"], "text": "{days} workdays running! Four-leaf clovers are rarer than that, but not by much! Don’t stop!" },
+      { "id": "tsunneko-pink-stpatrick.statsMilestone.streak-charm", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight! I’m keeping a lucky charm for it. Don’t look in my pocket!" },
+      { "id": "tsunneko-pink-stpatrick.statsMilestone.week-rainbow", "mood": "proud", "when": ["weekRecord"], "text": "{count} ticks, your best week ever! Hmph! Even the rainbow looks jealous. I don’t!" },
+      { "id": "tsunneko-pink-stpatrick.statsMilestone.week-hat", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever: {count}! I threw my hat in the air! It landed on a goat! Don’t ask!" },
+      { "id": "tsunneko-pink-stpatrick.statsMilestone.day-rest", "mood": "worried", "when": ["dayRecord"], "text": "{count} today! Record! Hmph! Put the kettle on and sit. Luck needs rest, and so do you!" },
+      { "id": "tsunneko-pink-stpatrick.statsMilestone.day-jig", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Best ever! One jig! A small jig! Don’t watch!" }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-pink-stpatrick.achievementUnlocked.clover", "mood": "pleased", "text": "“{achievement}”! I’d dance for it, but somebody might be watching! You, mostly! Congratulations!" },
+      { "id": "tsunneko-pink-stpatrick.achievementUnlocked.gold", "mood": "proud", "text": "“{achievement}”! Pure gold! You’re… adequately golden! Congratulations!" }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.daily-map", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Day planned! Treasure map ready! Go dig up the first one!" },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.daily-skip", "mood": "annoyed", "when": ["dailyPlanning", "skipped"], "text": "No planning? Hmph. Shut your eyes and pick the one must-do on Now that scares you least. Go!" },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.shutdown-music", "mood": "pleased", "when": ["shutdown", "finished"], "text": "Shut down! I can hear a fiddle somewhere. Follow it! Not too far!" },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.shutdown-skip", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No shutdown? Fine. Scribble where you stopped. One line, and off with you!" },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.weekly-fields", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review done! Every project has a next step! You’re grand… thorough! Thorough!" },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.weekly-skip", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "Skipped the Weekly Review? *pout* Glance at the calendar for next week. That’ll do for luck." },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.annual-gold", "mood": "proud", "when": ["annualReview", "finished"], "text": "The whole year, reviewed! You counted every coin! I’m so prou… so present. I was present. Go celebrate!" },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.annual-skip", "mood": "worried", "when": ["annualReview", "skipped"], "text": "Skipped the year’s review? Hmph. If you found a pot of gold, what would you spend it on? Write that down." },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.finished-grand", "mood": "pleased", "when": ["finished"], "text": "Ritual done! Grand! …Is that the word? I heard it at the parade! Grand!" },
+      { "id": "tsunneko-pink-stpatrick.ritualFinished.skipped-minimum", "mood": "worried", "when": ["skipped"], "text": "Skipped? Hmph. Fine. Do the littlest leaf of it and move on." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-pink-stpatrick.goalClosed.achieved-gold", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! You found the gold! I’m not tearing up! It’s the green dye!" },
+      { "id": "tsunneko-pink-stpatrick.goalClosed.achieved-jig", "mood": "proud", "when": ["achieved"], "text": "You did “{goal}”! I’m dancing! A tiny jig! It doesn’t count!" },
+      { "id": "tsunneko-pink-stpatrick.goalClosed.dropped-luck", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. That’s not bad luck, that’s good sense! Smart! Don’t grin!" },
+      { "id": "tsunneko-pink-stpatrick.goalClosed.dropped-rainbow", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is gone. Not every rainbow is worth chasing! Wise! I mean, fine!" }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-pink-stpatrick.goalCheckedIn.ontrack-clover", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track! Hmph! I’m not surprised. A little surprised! Keep it up!" },
+      { "id": "tsunneko-pink-stpatrick.goalCheckedIn.ontrack-green", "mood": "proud", "when": ["onTrack"], "text": "Clover-green lights for “{goal}”! It’s on track! Hmph! Keep it moving!" },
+      { "id": "tsunneko-pink-stpatrick.goalCheckedIn.slow-stroll", "mood": "worried", "when": ["slow"], "text": "“{goal}” is strolling, not marching. Hmph! Pick up the pace with one task this week!" },
+      { "id": "tsunneko-pink-stpatrick.goalCheckedIn.slow-luck", "mood": "annoyed", "when": ["slow"], "text": "*pout* “{goal}” won’t speed up by luck. Put one small step on Now!" },
+      { "id": "tsunneko-pink-stpatrick.goalCheckedIn.stuck-pot", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? Maybe the gold’s further than it looked. Write a smaller next step!" },
+      { "id": "tsunneko-pink-stpatrick.goalCheckedIn.stuck-ask", "mood": "annoyed", "when": ["stuck"], "text": "Lost the way to “{goal}”? Hmph! Asking for directions isn’t losing! Ask someone!" }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-pink-stpatrick.inboxCleared.clovers", "mood": "proud", "text": "You picked all {count} clovers! None left! Hmph! I was going to help, honest!" },
+      { "id": "tsunneko-pink-stpatrick.inboxCleared.lucky", "mood": "pleased", "text": "From {count} to empty! Not luck! You! I’m only slightly impressed!" }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-pink-stpatrick.projectSwapped.rainbow", "mood": "pleased", "text": "“{project}” first?! What a fine pick! …Fine. Just fine. Open its next step!" },
+      { "id": "tsunneko-pink-stpatrick.projectSwapped.lucky", "mood": "smug", "text": "Hmph! “{project}” first! Even a leprechaun would agree, I’m sure! Not that I asked one! Go!" }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-pink-stpatrick.taskDropped.charm", "mood": "pleased", "text": "“{task}” dropped after {days} days! It was never a lucky charm! Smart!" },
+      { "id": "tsunneko-pink-stpatrick.taskDropped.wise", "mood": "proud", "text": "Hmph! {days} days was a long time to carry “{task}” for luck. Dropped! Good!" }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-pink-stpatrick.welcomeBack.clover", "mood": "pleased", "text": "You’re back! {days} days! I found a four-leaf clover and saved it for you! It’s three leaves now. Now?" },
+      { "id": "tsunneko-pink-stpatrick.welcomeBack.pot", "mood": "smug", "text": "{days} days! Hmph! I sat at the end of the rainbow waiting. It was boring! Let’s look at Now." },
+      { "id": "tsunneko-pink-stpatrick.welcomeBack.long-path", "mood": "worried", "when": ["long"], "text": "{days} days away! Don’t chase everything at once. One inbox item. I’ll sit right here. Hmph!" },
+      { "id": "tsunneko-pink-stpatrick.welcomeBack.backlog-pinch", "mood": "annoyed", "when": ["backlog"], "text": "Overdue things snuck in while you were gone, like leprechauns! Catch the oldest first! Hmph!" }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-pink-stpatrick.weekRecap.lucky", "mood": "pleased", "text": "{done} done last week, and none of it by luck! Hmph! Which one are you proudest of?" },
+      { "id": "tsunneko-pink-stpatrick.weekRecap.gold", "mood": "smug", "text": "{done} ticks last week! Shiny! Not gold, but shiny! Choose this week’s first and polish it!" },
+      { "id": "tsunneko-pink-stpatrick.weekRecap.quiet-clover", "mood": "worried", "when": ["quiet"], "text": "Last week stayed still. Hmph, that happens! Find one small clover of a task for this week." },
+      { "id": "tsunneko-pink-stpatrick.weekRecap.quiet-fresh", "mood": "pleased", "when": ["quiet"], "text": "Not one tick last week? Okay! Wear something green for courage and do one easy task!" },
+      { "id": "tsunneko-pink-stpatrick.weekRecap.better-rainbow", "mood": "proud", "when": ["better"], "text": "{done}, and the week before only {before}! Hmph! I’m not doing a jig. My feet are just cold!" },
+      { "id": "tsunneko-pink-stpatrick.weekRecap.record-gold", "mood": "proud", "when": ["record"], "text": "{done}! Best week ever! Leprechauns would be jealous! I’m not! Just… impressed! Shh!" }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-pink-stpatrick.streaksSafe.clover", "mood": "pleased", "text": "I pressed your daily streaks in my book beside a four-leaf clover. They keep flat and safe through the days off! Today still counts, so finish it!" },
+      { "id": "tsunneko-pink-stpatrick.streaksSafe.pocket", "mood": "smug", "text": "Hmph! Your daily streaks sit in a pot of gold under my shamrock hat. Not a coin goes missing during the days off! Today still needs doing!" }
+    ]
+  }
+}

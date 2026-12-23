@@ -1,0 +1,127 @@
+{
+  "id": "cockatiel-spring",
+  "name": "Pico · Spring",
+  "theme": "seasonal",
+  "tone": "A showy cockatiel in a cherry blossom wreath who mocks your timing like a late bloomer’s, then whistles you back in on the beat.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "cockatiel-spring.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Even the slow buds opened before this. Do the first small step." },
+      { "id": "cockatiel-spring.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} came and went for “{task}”. Shake off the petals and play the opening bar." },
+      { "id": "cockatiel-spring.overdue.missed", "mood": "smug", "when": ["missed"], "text": "“{appointment}” on {day} has wilted in Missed. Done or Drop, and tidy the stage." },
+      { "id": "cockatiel-spring.overdue.missed-second", "mood": "worried", "when": ["missed"], "text": "Did you make it to “{appointment}” on {day}? Tell Missed: Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "cockatiel-spring.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Brush the pollen off and head for the wings." },
+      { "id": "cockatiel-spring.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” in {minutes} min. Leave now and you can stroll, not flap." },
+      { "id": "cockatiel-spring.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”, {travel} of them on the road. April showers wait for no bird." },
+      { "id": "cockatiel-spring.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Blossom’s out, and so is your cue. “{task}”, now, please." },
+      { "id": "cockatiel-spring.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "“{task}” is up next. I fluffed my crest for this. Don’t waste it." },
+      { "id": "cockatiel-spring.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t sprouted. A short nudge helps it along." },
+      { "id": "cockatiel-spring.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No answer on “{waiting}”? Chirp once, politely. Not my style, but it works." }
+    ],
+    "ritualDue": [
+      { "id": "cockatiel-spring.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Fresh morning, fresh set list. Choose your first song." },
+      { "id": "cockatiel-spring.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The blossoms close at dusk and so do you. Leave tomorrow a note." },
+      { "id": "cockatiel-spring.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. I’m tidying the set list in my wreath. Which songs stay?" },
+      { "id": "cockatiel-spring.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A whole year of bloom and frost. Pick the bits worth replaying." },
+      { "id": "cockatiel-spring.ritualDue.any", "mood": "annoyed", "text": "Your ritual’s waiting in the wings, darling. Open it and I’ll stop tapping my foot." }
+    ],
+    "overLimit": [
+      { "id": "cockatiel-spring.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in bloom, room for {limit}. Prune one back before it chokes the rest." },
+      { "id": "cockatiel-spring.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals on a stage built for {limit}. Some of them can wait for next season." },
+      { "id": "cockatiel-spring.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} for today? The flowerbed fits {limit}. Replant the rest tomorrow." },
+      { "id": "cockatiel-spring.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week’s too full to breathe. Spring needs space. Move one thing out." },
+      { "id": "cockatiel-spring.overLimit.any", "mood": "annoyed", "text": "Too much at once, even for a star like me. Cut one number from the show." }
+    ],
+    "inboxGrowing": [
+      { "id": "cockatiel-spring.inboxGrowing.any", "mood": "annoyed", "text": "{count} seedlings piled in the Inbox. Sort a few before they tangle." },
+      { "id": "cockatiel-spring.inboxGrowing.any-second", "mood": "smug", "text": "Your Inbox is sprouting faster than my wreath. Clarify the top one." }
+    ],
+    "projectStarving": [
+      { "id": "cockatiel-spring.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t had a drop of water lately. Give it one small task." },
+      { "id": "cockatiel-spring.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}” is wilting backstage. One rehearsal today, please." }
+    ],
+    "taskCompleted": [
+      { "id": "cockatiel-spring.taskCompleted.any", "mood": "pleased", "text": "Done! A petal falls in your honour. Fine, I knocked it off myself." },
+      { "id": "cockatiel-spring.taskCompleted.any-second", "mood": "smug", "text": "That one’s finished. Late bloomer, but it bloomed. Next." },
+      { "id": "cockatiel-spring.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s a whole branch in flower. I’m whistling, quietly." },
+      { "id": "cockatiel-spring.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now’s empty. Curtain down. Go sing to the sunshine. I’ll warm the perch." }
+    ],
+    "freeGap": [
+      { "id": "cockatiel-spring.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits like a petal in my crest. Start." },
+      { "id": "cockatiel-spring.freeGap.any-second", "mood": "pleased", "text": "A gap of {minutes} min, and “{task}” is ready to grow. Plant it now." }
+    ],
+    "idle": [
+      { "id": "cockatiel-spring.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a peep. Spring fever? Hum one note and start small." },
+      { "id": "cockatiel-spring.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours dozing in the sunshine. Cute. Now pick one easy task." },
+      { "id": "cockatiel-spring.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. It’s spring, not hibernation. Start it or Drop it." },
+      { "id": "cockatiel-spring.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep pressing Snooze on “{task}”. Plant the first seed: one tiny step." }
+    ],
+    "endOfDay": [
+      { "id": "cockatiel-spring.endOfDay.any", "mood": "sleepy", "text": "{time}. The blossoms are folding up. Your turn. Leave a note for tomorrow." },
+      { "id": "cockatiel-spring.endOfDay.any-second", "mood": "smug", "text": "It’s {time}, darling. Even spring evenings end. Close the lid." },
+      { "id": "cockatiel-spring.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing finished today. Some buds take longer. Pick tomorrow’s first one now." },
+      { "id": "cockatiel-spring.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. A proper spring show. Go take your bow." }
+    ],
+    "statsMilestone": [
+      { "id": "cockatiel-spring.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones, all time. I’ve whistled one bar for each. It’s a symphony now." },
+      { "id": "cockatiel-spring.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} finished overall! I’ll weave it into my wreath. Keep going." },
+      { "id": "cockatiel-spring.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. You’re as regular as the swallows now." },
+      { "id": "cockatiel-spring.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "A {days}-day streak. I’d call it beginner’s luck, but it keeps growing." },
+      { "id": "cockatiel-spring.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Your best yet! The whole orchard heard me sing." },
+      { "id": "cockatiel-spring.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "New weekly best: {count}. Spring suits you. Don’t let it go to your head." },
+      { "id": "cockatiel-spring.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! Record! My blossoms are shaking loose." },
+      { "id": "cockatiel-spring.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "A daily record of {count}. Showing off is my job. Rest now." }
+    ],
+    "achievementUnlocked": [
+      { "id": "cockatiel-spring.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}” unlocked! I’m tucking a fresh blossom behind your ear." },
+      { "id": "cockatiel-spring.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}”. Hmph. Nice. I’ll add it to the spring programme." }
+    ],
+    "ritualFinished": [
+      { "id": "cockatiel-spring.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done, right on the beat. A tidy little spring dance." },
+      { "id": "cockatiel-spring.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished! That was graceful. Almost as graceful as me." },
+      { "id": "cockatiel-spring.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it? The flowers won’t plan themselves. Leave one note for next time." },
+      { "id": "cockatiel-spring.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. Fine. Pick one thing to carry forward and let it bloom." }
+    ],
+    "goalClosed": [
+      { "id": "cockatiel-spring.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” is in full bloom! I knew it would flower. Obviously." },
+      { "id": "cockatiel-spring.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Take the blossom from my wreath. Just one." },
+      { "id": "cockatiel-spring.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” pruned. Good call. More sun for what stays." },
+      { "id": "cockatiel-spring.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Smart gardening. The rest will grow faster." }
+    ],
+    "goalCheckedIn": [
+      { "id": "cockatiel-spring.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is growing right on schedule. Keep watering it." },
+      { "id": "cockatiel-spring.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Don’t rush it. Flowers hate being pulled." },
+      { "id": "cockatiel-spring.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is behind the beat, like a shy chick. Count it in with one small step this week." },
+      { "id": "cockatiel-spring.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is crawling like a cold April. Pick a smaller next step." },
+      { "id": "cockatiel-spring.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” hasn’t budged. What’s blocking the light? Name the next action." },
+      { "id": "cockatiel-spring.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” is stuck in the mud. Find one dry stepping stone and take it." }
+    ],
+    "inboxCleared": [
+      { "id": "cockatiel-spring.inboxCleared.any", "mood": "proud", "text": "Inbox clear! All {count} sorted. Fresh as a spring morning." },
+      { "id": "cockatiel-spring.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Not a weed in sight. I’ll sing over the quiet." }
+    ],
+    "projectSwapped": [
+      { "id": "cockatiel-spring.projectSwapped.any", "mood": "pleased", "text": "Spotlight on “{project}”! The blossom backdrop is up. Sing its opening line." },
+      { "id": "cockatiel-spring.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the front of the stage. Plant its first step today." }
+    ],
+    "taskDropped": [
+      { "id": "cockatiel-spring.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Deadheading keeps the plant healthy. Good." },
+      { "id": "cockatiel-spring.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}”, gone to compost. Lighter already, aren’t you?" }
+    ],
+    "welcomeBack": [
+      { "id": "cockatiel-spring.welcomeBack.any", "mood": "pleased", "text": "{days} days away and nobody hummed along with me. Rude. Open Now." },
+      { "id": "cockatiel-spring.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days? Check Today first, then pick one easy bloom." }
+    ],
+    "weekRecap": [
+      { "id": "cockatiel-spring.weekRecap.any", "mood": "smug", "text": "Last week is over. What grew, and what needs pruning? Think about it." },
+      { "id": "cockatiel-spring.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. A good crop. Which one goes back on stage?" },
+      { "id": "cockatiel-spring.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A quiet week. Seeds rest before they sprout. Start with one small thing." }
+    ],
+    "streaksSafe": [
+      { "id": "cockatiel-spring.streaksSafe.any", "mood": "pleased", "text": "Finish today’s set first. Then the days off pause your daily streaks, like blossoms closing at night." },
+      { "id": "cockatiel-spring.streaksSafe.any-second", "mood": "smug", "text": "Your daily streaks will sit still through your days off. Today still counts, so wrap it up." }
+    ]
+  }
+}

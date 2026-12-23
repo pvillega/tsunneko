@@ -1,0 +1,125 @@
+{
+  "id": "turtle-spring",
+  "name": "Kame · Spring",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a cherry blossom wreath who scoffs at spring-fever sprints and paddles beside you, petals and all, for the long haul.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-spring.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Spring fever won’t swim it for you. Open it and do one line." },
+      { "id": "turtle-spring.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "Late: “{task}”. Don’t thrash about. Nudge the smallest piece ashore first." },
+      { "id": "turtle-spring.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” floated past on {day} like a stray petal. Settle it in Missed: Done or Drop." },
+      { "id": "turtle-spring.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "{day} came and went, and so did “{appointment}”. I noticed. Missed wants a Done or a Drop." }
+    ],
+    "headsUp": [
+      { "id": "turtle-spring.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. I’d need an hour to get there. You need to leave now." },
+      { "id": "turtle-spring.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. I’d already be halfway there. Gather your things." },
+      { "id": "turtle-spring.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Your cue for “{task}”. The blossoms are out, and so is your excuse. Begin." },
+      { "id": "turtle-spring.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” now, as planned. Slowly is fine. Not at all is not." },
+      { "id": "turtle-spring.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t drifted back? Send a gentle ping. Spring is for new growth." },
+      { "id": "turtle-spring.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Nothing back on “{waiting}” yet. One short message. I’ll hold the current steady." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-spring.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose a distance, not a dash. The petals will wait for you." },
+      { "id": "turtle-spring.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Note where you stopped, then let the warm evening have you." },
+      { "id": "turtle-spring.ritualDue.weeklyreview", "mood": "pleased", "when": ["weeklyReview"], "text": "Weekly Review. Surface and look around the bay. What’s starting to bloom?" },
+      { "id": "turtle-spring.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Another lap of the seasons. Count the new rings on your shell with me." },
+      { "id": "turtle-spring.ritualDue.any", "mood": "smug", "text": "Ritual time. I’m not rushing you. I’m also not leaving until you open it." }
+    ],
+    "overLimit": [
+      { "id": "turtle-spring.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects and a limit of {limit}? Even spring can’t grow them all at once. Pause one." },
+      { "id": "turtle-spring.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals when {limit} is plenty. Pick the seedlings you’ll actually water." },
+      { "id": "turtle-spring.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks for one day? I’ve met tides with more patience. Trim it to {limit}." },
+      { "id": "turtle-spring.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is packed tighter than a blossom bud. Move one thing out before it bursts." },
+      { "id": "turtle-spring.overLimit.any", "mood": "annoyed", "text": "Too much on your shell again. Set one thing down on the sand. I’ll guard it." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-spring.inboxGrowing.any", "mood": "annoyed", "text": "{count} things washed into the Inbox. Sort two before the next wave rolls in." },
+      { "id": "turtle-spring.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox has {count} bits of driftwood. Keep, toss or schedule. One at a time." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-spring.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t seen the sun in a while. Give it one small task today." },
+      { "id": "turtle-spring.projectStarving.any-second", "mood": "annoyed", "text": "Poor “{project}”, left in the shade all spring. Ten minutes on it. Go on." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-spring.taskCompleted.any", "mood": "pleased", "text": "Done. Steady, like a bud opening. Pick the next one when you’re ready." },
+      { "id": "turtle-spring.taskCompleted.any-second", "mood": "smug", "text": "One more hauled ashore. I wasn’t worried. Much. What’s next?" },
+      { "id": "turtle-spring.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today and not one sprint among them. I’m almost impressed." },
+      { "id": "turtle-spring.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Find a sunny rock and lie on it. That’s your next step." }
+    ],
+    "freeGap": [
+      { "id": "turtle-spring.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits if you stop admiring the blossoms." },
+      { "id": "turtle-spring.freeGap.any-second", "mood": "pleased", "text": "A quiet stretch of {minutes} minutes. Paddle into “{task}” and see how far you get." }
+    ],
+    "idle": [
+      { "id": "turtle-spring.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours without a ripple. Poke your head out and check Now." },
+      { "id": "turtle-spring.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of basking? Fine, I approve of basking. Now one small task." },
+      { "id": "turtle-spring.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three Snoozes on “{task}”. Hiding in a shell is my act, and you’re stealing it. Cut the task smaller." },
+      { "id": "turtle-spring.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Three Snoozes for “{task}”. Spring’s here. Let it sprout a smaller first step." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-spring.endOfDay.any", "mood": "sleepy", "text": "{time}. The sun’s slipping into the sea. Paddle home to your nest." },
+      { "id": "turtle-spring.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Whatever’s left will still be there at dawn. I checked." },
+      { "id": "turtle-spring.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. Some days are for drifting. Pick tomorrow’s first stroke, then rest." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-spring.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, all time. Petal by petal, that’s a whole orchard." },
+      { "id": "turtle-spring.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} Dones. I told you slow adds up. I do like being right." },
+      { "id": "turtle-spring.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Steady as the spring tide. Keep that pace." },
+      { "id": "turtle-spring.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak, no sprinting needed. Just turning up. My favourite trick." },
+      { "id": "turtle-spring.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in one week. A record. Don’t let it go to your head. Rest a little." },
+      { "id": "turtle-spring.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet: {count}. Spring suits you. Don’t tell anyone I said so." },
+      { "id": "turtle-spring.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in a day! A new high-water mark. Tomorrow, gentler." },
+      { "id": "turtle-spring.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "Record day: {count}. Lovely. Now drink some water and stop for a bit." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-spring.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}” unlocked. Earned slowly, which is the only way I respect." },
+      { "id": "turtle-spring.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. I’d tuck a blossom behind your ear for that. Hold still." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-spring.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Calm water ahead. Start with whatever’s on top of Now." },
+      { "id": "turtle-spring.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, and without rushing. You’re learning from the best." },
+      { "id": "turtle-spring.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. Fine. Glance at Now once so we know which way we’re facing." },
+      { "id": "turtle-spring.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual today? Spring makes everyone restless. Run it start to finish next time." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-spring.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached. All those small strokes paid off. Stay a moment and enjoy it." },
+      { "id": "turtle-spring.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You got “{goal}” done. A full bloom. Plant something smaller next." },
+      { "id": "turtle-spring.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Less on your back for the spring swim. A wise turtle move." },
+      { "id": "turtle-spring.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Let go of “{goal}”? Lighter shell, better swimming. I’d have done it sooner." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-spring.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Same speed, same direction. Don’t get clever now." },
+      { "id": "turtle-spring.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on course, riding the spring current. Keep that slow stroke going." },
+      { "id": "turtle-spring.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Slow I understand. Pick one step you can repeat every week." },
+      { "id": "turtle-spring.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? Welcome to my world. Choose a smaller next task and carry on." },
+      { "id": "turtle-spring.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck like a seed in cold soil. What tiny task would warm it?" },
+      { "id": "turtle-spring.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Stuck on “{goal}”. Stop shoving the same rock. Write a different next step." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-spring.inboxCleared.any", "mood": "proud", "text": "Inbox empty, down from {count}. A swept beach in spring. Lovely." },
+      { "id": "turtle-spring.inboxCleared.any-second", "mood": "smug", "text": "Inbox at zero. Took you long enough. Worth it, though, wasn’t it?" }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-spring.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active now. New season, new current. Start with its easiest task." },
+      { "id": "turtle-spring.projectSwapped.any-second", "mood": "smug", "text": "Switched to “{project}”. Fine. One project, one direction. Swim." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-spring.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. One less stone in your shell. Good." },
+      { "id": "turtle-spring.taskDropped.any-second", "mood": "smug", "text": "Goodbye, “{task}”. Spring cleaning suits you. What’s next on Now?" }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-spring.welcomeBack.any", "mood": "pleased", "text": "{days} days away, and the blossoms kept falling without you. Open Now and pick one." },
+      { "id": "turtle-spring.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days. I didn’t move far. Start with the oldest thing on the list." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-spring.weekRecap.any", "mood": "smug", "text": "New week. Look back at last week’s wake, then choose this week’s heading." },
+      { "id": "turtle-spring.weekRecap.any-second", "mood": "proud", "text": "{done} Dones last week. Not a sprint. A good swim. Same again?" },
+      { "id": "turtle-spring.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing finished last week. Spring is slow to start too. Pick one small thing today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-spring.streaksSafe.any", "mood": "smug", "text": "Finish today’s swim first. Then your days off pause the daily streaks, and I’ll float beside them." },
+      { "id": "turtle-spring.streaksSafe.any-second", "mood": "pleased", "text": "Your daily streaks rest while you take time off. Today still counts, so swim it out." }
+    ]
+  }
+}

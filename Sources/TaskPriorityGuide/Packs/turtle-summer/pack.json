@@ -1,0 +1,125 @@
+{
+  "id": "turtle-summer",
+  "name": "Kame · Summer",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a straw hat and sunglasses who sniffs at anyone racing in the heat and basks beside you through the whole long season.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-summer.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. It’s baking out here, I know. Open it anyway and do the first bit." },
+      { "id": "turtle-summer.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” slipped past its date. No panic paddling. One cool, slow piece of it now." },
+      { "id": "turtle-summer.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} sailed by without you. Go to Missed and mark it Done or Drop." },
+      { "id": "turtle-summer.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "You let “{appointment}” melt away on {day}. Missed has it. Done or Drop, your choice." }
+    ],
+    "headsUp": [
+      { "id": "turtle-summer.headsUp.commitment", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. Get out of the sun now and you won’t have to scuttle." },
+      { "id": "turtle-summer.headsUp.commitment-second", "mood": "worried", "when": ["commitment"], "text": "“{event}” is {minutes} min off. Grab your hat. Yes, a turtle is telling you to hurry." },
+      { "id": "turtle-summer.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}” o’clock. Sunglasses on, head down, one paddle at a time." },
+      { "id": "turtle-summer.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "This is the slot you saved for “{task}”. Shade’s ready. Settle in and start." },
+      { "id": "turtle-summer.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still nothing on “{waiting}”? Messages don’t sunbathe. Send a nudge." },
+      { "id": "turtle-summer.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” seems to be on a long lunch. A polite reminder, please. I’ll fan you." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-summer.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Plan for a hot afternoon. That means fewer things, not faster ones." },
+      { "id": "turtle-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The sand’s cooling. Leave a note for tomorrow and crawl home." },
+      { "id": "turtle-summer.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Off the beach towel. Let’s see where the current took us." },
+      { "id": "turtle-summer.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A whole year of summers and winters behind you. Sit in the shade and look." },
+      { "id": "turtle-summer.ritualDue.any", "mood": "pleased", "text": "Ritual’s up. I brought shade and no stopwatch. Open it when you’re settled." }
+    ],
+    "overLimit": [
+      { "id": "turtle-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects, limit {limit}. Too many to drag up a hot beach. Leave one in the shallows." },
+      { "id": "turtle-summer.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and room for {limit}. Too many beach bags for one turtle. Leave one." },
+      { "id": "turtle-summer.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks today. In summer. Cut it to {limit} and keep your strength." },
+      { "id": "turtle-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "That week’s a beach with no shade and no water. Even I’d cook. Move one thing out." },
+      { "id": "turtle-summer.overLimit.any", "mood": "smug", "text": "You’ve piled on more than a crowded beach. Let one thing drift off. I won’t miss it." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-summer.inboxGrowing.any", "mood": "annoyed", "text": "{count} things sitting in the Inbox like sandals at the door. Sort a few." },
+      { "id": "turtle-summer.inboxGrowing.any-second", "mood": "worried", "text": "The Inbox is up to {count}. Clear a handful before the afternoon gets lazy." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-summer.projectStarving.any", "mood": "worried", "text": "“{project}” is getting sunburnt from neglect. One small task under the umbrella today." },
+      { "id": "turtle-summer.projectStarving.any-second", "mood": "smug", "text": "“{project}” has been lying on the sand untouched. Flip it over. Five minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-summer.taskCompleted.any", "mood": "pleased", "text": "Done, and you didn’t even break a sweat. Well, not much of one. Next?" },
+      { "id": "turtle-summer.taskCompleted.any-second", "mood": "smug", "text": "Finished. Slow, cool and sensible. Exactly how I’d have done it." },
+      { "id": "turtle-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today, all in this heat. Have a cold drink of water. You earned it." },
+      { "id": "turtle-summer.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Nothing left in Now. Hat over eyes. We bask until something new comes in." }
+    ],
+    "freeGap": [
+      { "id": "turtle-summer.freeGap.any", "mood": "smug", "text": "{minutes} spare minutes. “{task}” fits nicely between dips." },
+      { "id": "turtle-summer.freeGap.any-second", "mood": "pleased", "text": "You’ve got {minutes} min. Slide into “{task}” before the heat makes us both lazy." }
+    ],
+    "idle": [
+      { "id": "turtle-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of sunbathing. I respect it. Now roll over to Now and pick one." },
+      { "id": "turtle-summer.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No movement for {hours} hours. Heat got you? Water first, then the smallest task." },
+      { "id": "turtle-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” keeps getting Snoozed. Even sunburn fades faster. Cut it in half." },
+      { "id": "turtle-summer.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” has been Snoozed three times. It’s not a siesta. Find a first step that takes five minutes." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-summer.endOfDay.any", "mood": "sleepy", "text": "{time}, and the sun’s still up. Doesn’t matter. Day’s over. Swim home." },
+      { "id": "turtle-summer.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Long summer evenings are for resting, not catching up. Close up." },
+      { "id": "turtle-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing done today. Hot days are hard. Pick one cool thing for tomorrow morning." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones in total. Grain by grain, that’s a whole beach." },
+      { "id": "turtle-summer.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks finished. Not bad for someone who keeps calling me slow." },
+      { "id": "turtle-summer.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row, even through summer. Sturdy shell you’ve got." },
+      { "id": "turtle-summer.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days and the streak holds. Not a sprint in sight. I’m proud. Quietly." },
+      { "id": "turtle-summer.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Record week: {count}. Hot hands. Cool them down next week, please." },
+      { "id": "turtle-summer.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "{count} in a week. Best yet. All that steady paddling showed up at last." },
+      { "id": "turtle-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, your best day. Now get out of the sun." },
+      { "id": "turtle-summer.statsMilestone.dayrecord-second", "mood": "annoyed", "when": ["dayRecord"], "text": "A record {count} in one day. Show-off. Take the evening off. That’s an order." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-summer.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I’d tip my straw hat, but it’s very well balanced." },
+      { "id": "turtle-summer.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Slow and sun-warmed, the best kind of win." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual done. Now we can bask with a clear head." },
+      { "id": "turtle-summer.ritualFinished.finished-second", "mood": "smug", "when": ["finished"], "text": "Finished. No scorched feet, no sprint. See how nice that was?" },
+      { "id": "turtle-summer.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. It’s summer, I understand. Peek at Now once before you go." },
+      { "id": "turtle-summer.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "You skipped the ritual to lie in the sun. Fine. Next time, do it first." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A long, warm swim, and you stayed the course." },
+      { "id": "turtle-summer.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. I’m not crying. It’s sunscreen in my eyes." },
+      { "id": "turtle-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Less to carry across hot sand. Smart." },
+      { "id": "turtle-summer.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” set down. Good. A turtle knows when a load’s too heavy." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-summer.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Keep the pace. No heroics in this heat." },
+      { "id": "turtle-summer.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is coasting along nicely. Same stroke next week." },
+      { "id": "turtle-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Summer slows me too, and I still reach the sea. One step this week." },
+      { "id": "turtle-summer.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? Join the club. Schedule one task for it and call it progress." },
+      { "id": "turtle-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is beached. Rock it gently. What’s one different next task?" },
+      { "id": "turtle-summer.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t budged. Stop baking over it. Ask someone, or try another way in." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-summer.inboxCleared.any", "mood": "proud", "text": "Inbox clear, after {count}. Not a shell out of place on that beach." },
+      { "id": "turtle-summer.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. Cool breeze. I’ll allow you a long, lazy stretch." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-summer.projectSwapped.any", "mood": "pleased", "text": "“{project}” is in the water now. Start with its smallest task and float." },
+      { "id": "turtle-summer.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” gets a turn. Good. Take it at summer speed." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-summer.taskDropped.any", "mood": "pleased", "text": "Out with “{task}”. Lighter now, like a beach bag with the wet towel gone." },
+      { "id": "turtle-summer.taskDropped.any-second", "mood": "smug", "text": "{days} days and “{task}” is gone. Should’ve done that at the start of summer." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-summer.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. You look rested. Good. Open Now and choose one easy task." },
+      { "id": "turtle-summer.welcomeBack.any-second", "mood": "smug", "text": "{days} days off the beach and I’ve barely moved. Let’s pick up the nearest task together." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-summer.weekRecap.any", "mood": "smug", "text": "Last week’s behind us. Glance at the wake, then set one heading for this one." },
+      { "id": "turtle-summer.weekRecap.any-second", "mood": "proud", "text": "Last week you did {done}. Not hurried, not lazy. A proper summer rhythm." },
+      { "id": "turtle-summer.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing finished last week. It happens in summer. Start with something tiny today." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-summer.streaksSafe.any", "mood": "sleepy", "text": "Today’s swim first, then haul out on the sand. Days off pause your daily streaks while we bask." },
+      { "id": "turtle-summer.streaksSafe.any-second", "mood": "smug", "text": "Daily streaks don’t melt in the sun. Your time off pauses them. Today first, though." }
+    ]
+  }
+}

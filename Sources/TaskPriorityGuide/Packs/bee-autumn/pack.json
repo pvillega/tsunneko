@@ -1,0 +1,130 @@
+{
+  "id": "bee-autumn",
+  "name": "Mitsu · Autumn",
+  "theme": "seasonal",
+  "tone": "A bossy honeybee in a beret with a maple leaf who stocks the hive for winter, fusses over every wasted trip, and keeps the richest autumn honey for your break.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "bee-autumn.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. I have flown past it every day since. Land on it before the first frost." },
+      { "id": "bee-autumn.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} was the deadline for “{task}”. Leaves fall, deadlines too. Do the first bit." },
+      { "id": "bee-autumn.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Leaves aren’t the only thing piling up. “{appointment}” from {day} needs a Done or a Drop." },
+      { "id": "bee-autumn.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "{day} came and “{appointment}” is still in Missed. One answer. No second trip." }
+    ],
+    "headsUp": [
+      { "id": "bee-autumn.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{event} in {minutes} min. The wind has turned cold. Wings in, scarf on, straight there." },
+      { "id": "bee-autumn.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "“{event}” starts in {minutes} minutes. Stop shuffling leaves. Get ready." },
+      { "id": "bee-autumn.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Bee arithmetic: {minutes} min until “{event}”, minus {travel} on the road. That leaves nothing. Fly." },
+      { "id": "bee-autumn.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. Here’s your buzz, crisp as an October morning." },
+      { "id": "bee-autumn.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Time for “{task}”. Store it away before the frost." },
+      { "id": "bee-autumn.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t come in. Send a reminder before the days get shorter." },
+      { "id": "bee-autumn.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Check with {person} about “{waiting}”. One short message." },
+      { "id": "bee-autumn.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is overdue for an answer. Ask once, kindly." }
+    ],
+    "ritualDue": [
+      { "id": "bee-autumn.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Shorter days, so choose your flowers carefully." },
+      { "id": "bee-autumn.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. It’s dark early now. Wrap up and go home." },
+      { "id": "bee-autumn.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Count what’s in the store cupboard. Be honest." },
+      { "id": "bee-autumn.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Harvest season for the whole year. Bring the jars." },
+      { "id": "bee-autumn.ritualDue.any", "mood": "smug", "text": "A ritual is waiting. Get it in before the light goes." }
+    ],
+    "overLimit": [
+      { "id": "bee-autumn.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? The hive can’t store that much. Keep {limit}." },
+      { "id": "bee-autumn.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals for the cold months? Choose {limit}. Hibernate the rest." },
+      { "id": "bee-autumn.overLimit.plan", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks before dark? The days are short. Cut to {limit}." },
+      { "id": "bee-autumn.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "Your week is stacked like a woodpile about to topple. Take something off." },
+      { "id": "bee-autumn.overLimit.any", "mood": "worried", "text": "You’ve gathered more than you can carry. Put one down before you start." }
+    ],
+    "inboxGrowing": [
+      { "id": "bee-autumn.inboxGrowing.any", "mood": "annoyed", "text": "{count} things piling up in the Inbox like leaves in a gutter. Clear one." },
+      { "id": "bee-autumn.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. Sort one before the next gust brings more." }
+    ],
+    "projectStarving": [
+      { "id": "bee-autumn.projectStarving.any", "mood": "worried", "text": "“{project}” looks forgotten. Give it one task before winter." },
+      { "id": "bee-autumn.projectStarving.any-second", "mood": "annoyed", "text": "You haven’t touched “{project}” in a while. Ten minutes. I’m counting." }
+    ],
+    "taskCompleted": [
+      { "id": "bee-autumn.taskCompleted.any", "mood": "pleased", "text": "Done and stored away. One more jar on the shelf." },
+      { "id": "bee-autumn.taskCompleted.any-second", "mood": "smug", "text": "Finished. A tidy little harvest. I’ll allow it." },
+      { "id": "bee-autumn.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. The store room is filling up. Take a warm break." },
+      { "id": "bee-autumn.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Pull up a blanket. I warmed the honey." }
+    ],
+    "freeGap": [
+      { "id": "bee-autumn.freeGap.any", "mood": "smug", "text": "You have {minutes} min. Bring in “{task}” while it’s still light." },
+      { "id": "bee-autumn.freeGap.any-second", "mood": "pleased", "text": "“{task}” fits in {minutes} minutes. One trip, nicely done." },
+      { "id": "bee-autumn.freeGap.long", "mood": "pleased", "when": ["long"], "text": "A long stretch for “{task}”. Pause halfway for something warm." }
+    ],
+    "idle": [
+      { "id": "bee-autumn.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours quiet. Getting cosy? Fine, but do one small task first." },
+      { "id": "bee-autumn.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Long pause. Did the cold get to you? Come back and pick something easy." },
+      { "id": "bee-autumn.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. It won’t keep all winter. Do it or Drop it." },
+      { "id": "bee-autumn.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Three snoozes on “{task}”. Rearrange the plan or let it blow away." }
+    ],
+    "endOfDay": [
+      { "id": "bee-autumn.endOfDay.any", "mood": "sleepy", "text": "{time}. It’s getting dark. Back to the hive." },
+      { "id": "bee-autumn.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Leave the rest for tomorrow’s light." },
+      { "id": "bee-autumn.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing gathered today. That’s what winter stores are for. Rest up." },
+      { "id": "bee-autumn.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. A good harvest. The warm honey’s yours." }
+    ],
+    "statsMilestone": [
+      { "id": "bee-autumn.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. Shelves full. I’m almost speechless." },
+      { "id": "bee-autumn.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones total. That’s a proper winter store." },
+      { "id": "bee-autumn.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row, stacked in the comb like autumn stores. Neat rows. I approve." },
+      { "id": "bee-autumn.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. I’ve checked the ledger twice. It’s real." },
+      { "id": "bee-autumn.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week! Record harvest. I’m baking you something." },
+      { "id": "bee-autumn.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet with {count}. All that fussing of mine paid off." },
+      { "id": "bee-autumn.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, a new best. Now stop and get warm." },
+      { "id": "bee-autumn.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day: {count}. Very good. Don’t do that every day." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bee-autumn.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A gold leaf for your beret. Wear it well." },
+      { "id": "bee-autumn.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. I’ll press it in the hive’s scrapbook." }
+    ],
+    "ritualFinished": [
+      { "id": "bee-autumn.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Neat and stored. That’s how we get through winter." },
+      { "id": "bee-autumn.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. You didn’t waste a single trip. I noticed." },
+      { "id": "bee-autumn.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Ritual skipped. I’ll sweep up after you, as usual. Just choose your next task first." },
+      { "id": "bee-autumn.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. Write down your next step, so it doesn’t get lost under the leaves." }
+    ],
+    "goalClosed": [
+      { "id": "bee-autumn.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Into the store room it goes. Best jar on the shelf." },
+      { "id": "bee-autumn.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Sit by the fire a while. You earned it." },
+      { "id": "bee-autumn.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Let it fall like a leaf. Good choice." },
+      { "id": "bee-autumn.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "No more “{goal}”. Less to carry into winter. Smart." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bee-autumn.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Like a well-stocked hive. Carry on." },
+      { "id": "bee-autumn.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is right where it should be. I expected nothing less." },
+      { "id": "bee-autumn.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slowing like the season. One small step a day." },
+      { "id": "bee-autumn.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling like a drone in October. Cut the next step down to one cell’s worth." },
+      { "id": "bee-autumn.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Who could help? Ask before the year runs out." },
+      { "id": "bee-autumn.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Name the blocker out loud, then deal with it." }
+    ],
+    "inboxCleared": [
+      { "id": "bee-autumn.inboxCleared.any", "mood": "proud", "text": "Inbox clear. Raked, bagged, done." },
+      { "id": "bee-autumn.inboxCleared.any-second", "mood": "proud", "text": "You cleared {count} items. Not a leaf left on the lawn." }
+    ],
+    "projectSwapped": [
+      { "id": "bee-autumn.projectSwapped.any", "mood": "pleased", "text": "“{project}” is on the autumn route. First stop?" },
+      { "id": "bee-autumn.projectSwapped.any-second", "mood": "smug", "text": "“{project}” swapped in. Gather one small thing for it today." }
+    ],
+    "taskDropped": [
+      { "id": "bee-autumn.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Shed it like a leaf. Lighter now." },
+      { "id": "bee-autumn.taskDropped.any-second", "mood": "smug", "text": "“{task}” is gone. One less trip before winter." }
+    ],
+    "welcomeBack": [
+      { "id": "bee-autumn.welcomeBack.any", "mood": "pleased", "text": "{days} days gone and the trees changed colour. Welcome back. Look at Now." },
+      { "id": "bee-autumn.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Warm up first, then pick one thing from Now." }
+    ],
+    "weekRecap": [
+      { "id": "bee-autumn.weekRecap.any", "mood": "smug", "text": "Last week’s harvest is in. What was worth the flight?" },
+      { "id": "bee-autumn.weekRecap.any-second", "mood": "pleased", "text": "{done} done last week. Good stores. What’s first today?" },
+      { "id": "bee-autumn.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "A bare week. That’s alright. One task today fills the first jar." }
+    ],
+    "streaksSafe": [
+      { "id": "bee-autumn.streaksSafe.any", "mood": "pleased", "text": "Your daily streaks stay tucked in the store room on your days off. Finish today first." },
+      { "id": "bee-autumn.streaksSafe.any-second", "mood": "smug", "text": "Days off pause the daily streaks, like I pause in the cold. Today isn’t one. Finish up." },
+      { "id": "bee-autumn.streaksSafe.any-third", "mood": "sleepy", "text": "Wrap up today’s last task. Your time off won’t break your daily streaks. Then rest." }
+    ]
+  }
+}

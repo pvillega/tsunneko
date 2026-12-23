@@ -1,0 +1,152 @@
+{
+  "id": "tsunneko-slate-lunarnewyear",
+  "name": "Sumi · Lunar New Year",
+  "theme": "seasonal",
+  "tone": "Blunt and drowsy as ever, though the lantern clip has her unusually content: a night owl who likes the glow of red lanterns and the custom of staying up late, and who still sends you to bed once the dumplings are gone.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-slate-lunarnewyear.overdue.deadline-sweep", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been late since {when}. Everyone’s sweeping the house for a fresh start. Sweep this one too. Open it." },
+      { "id": "tsunneko-slate-lunarnewyear.overdue.deadline-lantern", "mood": "smug", "when": ["deadline"], "text": "I can see “{task}” from here by lantern light. Due {when}. Still there. Five minutes on it." },
+      { "id": "tsunneko-slate-lunarnewyear.overdue.deadline-oldyear", "mood": "sleepy", "when": ["deadline"], "text": "Don’t carry “{task}” into the new year. It went past {when}. Decide: do, Drop, or Someday." },
+      { "id": "tsunneko-slate-lunarnewyear.overdue.missed-dinner", "mood": "worried", "when": ["missed"], "text": "Between the shopping and the cleaning, “{appointment}” from {day} landed in Missed. Settle it: Done or Drop." },
+      { "id": "tsunneko-slate-lunarnewyear.overdue.missed-couplets", "mood": "sleepy", "when": ["missed"], "text": "While you hung decorations, {day}’s “{appointment}” went to Missed. One tap. Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-slate-lunarnewyear.headsUp.commit-red", "mood": "sleepy", "when": ["commitment"], "text": "“{event}” in {minutes} min. Wear something red if you like. I’m wearing a clip. That’s my limit." },
+      { "id": "tsunneko-slate-lunarnewyear.headsUp.commit-firecracker", "mood": "smug", "when": ["commitment"], "text": "{minutes} min until “{event}”. Move before the firecrackers do it for you." },
+      { "id": "tsunneko-slate-lunarnewyear.headsUp.commit-travel", "mood": "worried", "when": ["commitment"], "text": "Everyone’s travelling. {travel} min to get to “{event}”, which starts in {minutes} min. Go now." },
+      { "id": "tsunneko-slate-lunarnewyear.headsUp.cue-mandarin", "mood": "sleepy", "when": ["cue"], "text": "“{task}”, as you asked. I’ll be over here guarding the mandarins." },
+      { "id": "tsunneko-slate-lunarnewyear.headsUp.cue-lantern", "mood": "smug", "when": ["cue"], "text": "Your time for “{task}” has come. The lantern’s lit. So’s the reminder." },
+      { "id": "tsunneko-slate-lunarnewyear.headsUp.follow-envelope", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” still hasn’t arrived. Unlike red envelopes, it won’t turn up by itself. Ask." },
+      { "id": "tsunneko-slate-lunarnewyear.headsUp.follow-tidy", "mood": "sleepy", "when": ["followUp"], "text": "Tie up “{waiting}” before the holiday. A short message asking. That’s all." },
+      { "id": "tsunneko-slate-lunarnewyear.headsUp.follow-person", "mood": "smug", "when": ["followUp"], "text": "{person} still owes you “{waiting}”. Send a friendly nudge, and good wishes while you’re at it." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-slate-lunarnewyear.ritualDue.plan-preparations", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. Lots to prepare. Pick three things. The rest can wait for the lanterns." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualDue.shutdown-reunion", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown. Family, food, the table’s waiting. Close the laptop." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualDue.weekly-clean", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Clean the lists before the new year, like the house. Out with the dust." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualDue.annual-newyear", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Fitting timing. Look back over the year, then let it go." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualDue.any-lantern", "mood": "sleepy", "text": "The ritual is due. I’ll hold the lantern. You do the looking." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.projects-dumplings", "mood": "annoyed", "when": ["projects"], "text": "You’re steaming {projects} {kind} projects in a basket built for {limit}. Some split open. Move one to Someday." },
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.projects-table", "mood": "sleepy", "when": ["projects"], "text": "{kind} projects: {projects}. The table seats {limit}. Someone eats in the kitchen. Choose who." },
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.goals-envelopes", "mood": "smug", "when": ["goals"], "text": "{goals} goals, the limit is {limit}. You can’t hand an envelope to every one. Drop one." },
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.goals-luck", "mood": "sleepy", "when": ["goals"], "text": "Luck doesn’t stretch to {goals} goals. The limit’s {limit}. Keep the ones you’ll really feed." },
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.plan-preparation", "mood": "annoyed", "when": ["plan"], "text": "{tasks} tasks planned, the limit is {limit}. The holiday prep counts too. Cut some." },
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.plan-dishes", "mood": "sleepy", "when": ["plan"], "text": "{tasks} on the plan and a limit of {limit}. Even reunion dinner has a last dish. Trim." },
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.hours-busy", "mood": "worried", "when": ["hours"], "text": "The week is packed, and the holiday needs time too. Move one block out." },
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.hours-percent", "mood": "annoyed", "when": ["hours"], "text": "{percent} booked. During festival week. No. Leave room for family. Move something." },
+      { "id": "tsunneko-slate-lunarnewyear.overLimit.hours-late", "mood": "sleepy", "when": ["hours"], "text": "Too many hours this week. Staying up late is for the new year’s eve, not for work. Trim one day." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-slate-lunarnewyear.inboxGrowing.inbox-dust", "mood": "sleepy", "text": "{count} in the inbox. Sweep before the new year comes. Start with one item." },
+      { "id": "tsunneko-slate-lunarnewyear.inboxGrowing.inbox-pile", "mood": "smug", "text": "The inbox is at {count}, piled like gifts by the door. Unwrap one. Clarify it." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-slate-lunarnewyear.projectStarving.starve-reunion", "mood": "worried", "text": "“{project}” hasn’t been visited in ages. Even distant cousins get a visit this time of year. One task." },
+      { "id": "tsunneko-slate-lunarnewyear.projectStarving.starve-dusty", "mood": "sleepy", "text": "“{project}” is gathering dust in the corner. Spring clean it. One small task." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-firecracker", "mood": "pleased", "text": "Done. A small pop. Not a firecracker. I approve of the volume." },
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-tidy", "mood": "smug", "text": "Finished. One less loose end going into the new year. Tidy." },
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-sleepy", "mood": "sleepy", "text": "Done. Good. I’ll be under the lantern, resting my eyes." },
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. A good omen. Don’t let it make you greedy." },
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-milestone-dumpling", "mood": "smug", "when": ["milestone"], "text": "That’s {done}. You’re folding tasks faster than dumplings." },
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-clear", "mood": "sleepy", "when": ["clear"], "text": "Now is empty. Go join the table. Or lie under it. Your choice." },
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-clear-swept", "mood": "pleased", "when": ["clear"], "text": "Nothing on Now. Swept clean. Lovely. Go rest before the guests come." },
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-first", "mood": "pleased", "when": ["firstOfDay"], "text": "First one today. A good start to a good year. I’ll go back to sleep now." },
+      { "id": "tsunneko-slate-lunarnewyear.taskCompleted.done-weekday", "mood": "smug", "text": "Old business since {weekday}. Not coming into the new year with you. Good." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-slate-lunarnewyear.freeGap.gap-tea", "mood": "sleepy", "text": "{minutes} min before the next thing. “{task}” fits. Then a cup of tea and an orange." },
+      { "id": "tsunneko-slate-lunarnewyear.freeGap.gap-plain", "mood": "smug", "text": "“{task}” wants {minutes} minutes and you happen to have them. Funny how that works." },
+      { "id": "tsunneko-slate-lunarnewyear.freeGap.gap-long", "mood": "pleased", "when": ["long"], "text": "Hours before the festivities. Get properly into “{task}”. Then go fold dumplings." }
+    ],
+    "idle": [
+      { "id": "tsunneko-slate-lunarnewyear.idle.idle-family", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours without ticks. Busy with family? Good. If not, one small task." },
+      { "id": "tsunneko-slate-lunarnewyear.idle.idle-prep", "mood": "worried", "when": ["idle"], "text": "Quiet for {hours} hours. All the preparations count as work, too. When you’re back, one small thing." },
+      { "id": "tsunneko-slate-lunarnewyear.idle.snooze-envelope", "mood": "smug", "when": ["snoozed"], "text": "“{task}” won’t earn a red envelope by hiding in the snooze pile. Do it, or let it go." },
+      { "id": "tsunneko-slate-lunarnewyear.idle.snooze-again", "mood": "sleepy", "when": ["snoozed"], "text": "“{task}” got snoozed again. I sleep through firecrackers; it’s a skill. Dodging this isn’t. Decide." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-slate-lunarnewyear.endOfDay.eod-lanterns", "mood": "sleepy", "text": "It’s {time}. The lanterns are on. That means you’re off." },
+      { "id": "tsunneko-slate-lunarnewyear.endOfDay.eod-table", "mood": "pleased", "text": "{time}. Food’s waiting somewhere. Close the laptop and go find it." },
+      { "id": "tsunneko-slate-lunarnewyear.endOfDay.eod-nothing", "mood": "sleepy", "when": ["nothingDone"], "text": "No ticks today. Getting ready for a celebration is work too. Rest." },
+      { "id": "tsunneko-slate-lunarnewyear.endOfDay.eod-nothing-gentle", "mood": "pleased", "when": ["nothingDone"], "text": "Nothing checked off. Doesn’t matter. Go be with people. Or a pillow." },
+      { "id": "tsunneko-slate-lunarnewyear.endOfDay.eod-good", "mood": "proud", "when": ["goodDay"], "text": "{done} done today. A lucky number, if you ask me. Bed. Well, eventually." },
+      { "id": "tsunneko-slate-lunarnewyear.endOfDay.eod-good-feast", "mood": "proud", "when": ["goodDay"], "text": "{done} things today. You’ve earned the second helping. Then sleep." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-slate-lunarnewyear.statsMilestone.total-envelopes", "mood": "proud", "when": ["total"], "text": "{count} tasks done in all. If each were a red envelope, you’d be rich." },
+      { "id": "tsunneko-slate-lunarnewyear.statsMilestone.total-flat", "mood": "smug", "when": ["total"], "text": "All time: {count}. I’d hand you an envelope for each, but I spent them on naps." },
+      { "id": "tsunneko-slate-lunarnewyear.statsMilestone.streak-lanterns", "mood": "sleepy", "when": ["streak"], "text": "I stay up every night; you show up every workday. {days} of them now. We’re both stubborn. Keep it." },
+      { "id": "tsunneko-slate-lunarnewyear.statsMilestone.streak-steady", "mood": "pleased", "when": ["streak"], "text": "A {days}-workday run. Steady. A good habit for a new year." },
+      { "id": "tsunneko-slate-lunarnewyear.statsMilestone.week-record", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. Your best. Bring that luck along." },
+      { "id": "tsunneko-slate-lunarnewyear.statsMilestone.week-record-smug", "mood": "smug", "when": ["weekRecord"], "text": "Best week ever: {count}. Your relatives will hear about it. Not from me." },
+      { "id": "tsunneko-slate-lunarnewyear.statsMilestone.day-record", "mood": "proud", "when": ["dayRecord"], "text": "A record {count} today. The reunion dinner is waiting. Go eat and stop." },
+      { "id": "tsunneko-slate-lunarnewyear.statsMilestone.day-record-stop", "mood": "sleepy", "when": ["dayRecord"], "text": "New best day: {count}. Stop while the luck holds." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-slate-lunarnewyear.achievementUnlocked.ach-envelope", "mood": "pleased", "text": "“{achievement}”. Here, a red envelope. Empty. It’s the thought that counts." },
+      { "id": "tsunneko-slate-lunarnewyear.achievementUnlocked.ach-clip", "mood": "proud", "text": "“{achievement}”, unlocked. My lantern clip glows a bit brighter. Or I imagined it." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.fin-any", "mood": "pleased", "when": ["finished"], "text": "Ritual’s done. Good luck for the rest of the day, then." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.skip-any", "mood": "sleepy", "when": ["skipped"], "text": "Skipped. Okay. Glance at Now so nothing gets left behind." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.fin-plan", "mood": "sleepy", "when": ["dailyPlanning", "finished"], "text": "Day planned. Tidy as a swept doorstep. I’ll nap on it." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.fin-shutdown", "mood": "pleased", "when": ["shutdown", "finished"], "text": "Shut down. Go eat with people you like. Then sleep long." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.fin-weekly", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Weekly Review finished. Not a speck of dust left for the new year to trip on." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.fin-annual", "mood": "proud", "when": ["annualReview", "finished"], "text": "Year reviewed. Let the old one go with the firecrackers. Rest." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.skip-plan", "mood": "smug", "when": ["dailyPlanning", "skipped"], "text": "No plan. The kitchen’s chaos anyway. Take the first thing on Now and go." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.skip-shutdown", "mood": "sleepy", "when": ["shutdown", "skipped"], "text": "Skipped shutdown. Just stop. Write one line on where you were. Then go to the table." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.skip-weekly", "mood": "smug", "when": ["weeklyReview", "skipped"], "text": "Review skipped. Look at the days ahead on the calendar. Enough for a festival week." },
+      { "id": "tsunneko-slate-lunarnewyear.ritualFinished.skip-annual", "mood": "sleepy", "when": ["annualReview", "skipped"], "text": "Annual Review skipped. Fold one hope for next year into a red envelope. In your head. Done." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-slate-lunarnewyear.goalClosed.achieved-luck", "mood": "proud", "when": ["achieved"], "text": "“{goal}”, achieved. Not luck. You. I’ll deny saying that." },
+      { "id": "tsunneko-slate-lunarnewyear.goalClosed.achieved-feast", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. Have an extra dumpling. Mine, if you must." },
+      { "id": "tsunneko-slate-lunarnewyear.goalClosed.dropped-swept", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” goes out with the dust before the new year. Correct. Clear doorways let good things in." },
+      { "id": "tsunneko-slate-lunarnewyear.goalClosed.dropped-light", "mood": "sleepy", "when": ["dropped"], "text": "Dropped “{goal}”. Lighter steps into the new year. Good." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-slate-lunarnewyear.goalCheckedIn.ontrack-lantern", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is on track. Good fortune, or good habits. I suspect habits. Don’t touch it." },
+      { "id": "tsunneko-slate-lunarnewyear.goalCheckedIn.ontrack-shrug", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is going well. A good omen. Don’t jinx it." },
+      { "id": "tsunneko-slate-lunarnewyear.goalCheckedIn.slow-crowd", "mood": "sleepy", "when": ["slow"], "text": "“{goal}” is moving slowly, like the crowd at the market. One step this week." },
+      { "id": "tsunneko-slate-lunarnewyear.goalCheckedIn.slow-holiday", "mood": "worried", "when": ["slow"], "text": "“{goal}” got stuck in festival traffic. Once the dishes are done, one small task for it." },
+      { "id": "tsunneko-slate-lunarnewyear.goalCheckedIn.stuck-knot", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck, knotted like a lantern string. Find the next small action." },
+      { "id": "tsunneko-slate-lunarnewyear.goalCheckedIn.stuck-sleep", "mood": "sleepy", "when": ["stuck"], "text": "“{goal}” is wedged. Let it sit through the festivities. Afterwards, name the next small thing on paper." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-slate-lunarnewyear.inboxCleared.cleared-swept", "mood": "proud", "text": "{count} items, swept away before the new year. Clean. Lucky." },
+      { "id": "tsunneko-slate-lunarnewyear.inboxCleared.cleared-quiet", "mood": "pleased", "text": "Inbox from {count} to zero. Quiet house. Lit lantern. Perfect." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-slate-lunarnewyear.projectSwapped.swap-seat", "mood": "sleepy", "text": "“{project}” gets the seat of honour now. Give it your best hours." },
+      { "id": "tsunneko-slate-lunarnewyear.projectSwapped.swap-flat", "mood": "smug", "text": "Fine. “{project}” goes first this year. Start it well." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-slate-lunarnewyear.taskDropped.drop-oldyear", "mood": "pleased", "text": "Out the door with the sweepings: “{task}”, {days} days of clutter. Good fortune gets more room." },
+      { "id": "tsunneko-slate-lunarnewyear.taskDropped.drop-sleep", "mood": "sleepy", "text": "Dropped “{task}” after {days} days. A cleaner house to rest in." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-slate-lunarnewyear.welcomeBack.back-visits", "mood": "sleepy", "text": "{days} days away, eating at every relative’s table, I hope. Settle in, then glance at Now." },
+      { "id": "tsunneko-slate-lunarnewyear.welcomeBack.back-easy", "mood": "pleased", "text": "Happy new year, a bit late. You were gone {days} days. Take one thing from Now, the lightest you see." },
+      { "id": "tsunneko-slate-lunarnewyear.welcomeBack.back-long", "mood": "smug", "when": ["long"], "text": "A whole {days} days. Long enough to forget your passwords. Start with the inbox. Leave Now till after." },
+      { "id": "tsunneko-slate-lunarnewyear.welcomeBack.back-backlog", "mood": "worried", "when": ["backlog"], "text": "A few overdue things stacked up at the door while you were away. Let them in one by one. Missed first." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-slate-lunarnewyear.weekRecap.recap-plain", "mood": "sleepy", "text": "Your count last week was {done}. Fine. This week, leave space for the feasting. I’ll leave space for napping." },
+      { "id": "tsunneko-slate-lunarnewyear.weekRecap.recap-oranges", "mood": "smug", "text": "{done} last week. Like oranges in a bowl: nice to have, don’t eat them all on day one." },
+      { "id": "tsunneko-slate-lunarnewyear.weekRecap.recap-better", "mood": "smug", "when": ["better"], "text": "From {before} to {done}. The year turned and so did your numbers. Hm. Carry on." },
+      { "id": "tsunneko-slate-lunarnewyear.weekRecap.recap-record", "mood": "proud", "when": ["record"], "text": "{done} last week, a record. Red envelopes for everyone. Except me. I’ll take a nap." },
+      { "id": "tsunneko-slate-lunarnewyear.weekRecap.recap-quiet", "mood": "sleepy", "when": ["quiet"], "text": "Your list rested last week while the family gathered. Correct order. Choose one small thing today." },
+      { "id": "tsunneko-slate-lunarnewyear.weekRecap.recap-quiet-soft", "mood": "pleased", "when": ["quiet"], "text": "No ticks last week. You were with your people. That’s the right priority. Start with something light today." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-slate-lunarnewyear.streaksSafe.streak-lantern", "mood": "sleepy", "text": "Hang your daily streaks in a red lantern for the days off; it glows, paused, till you’re home. Today’s dumplings still need folding. Tasks, I mean." },
+      { "id": "tsunneko-slate-lunarnewyear.streaksSafe.streak-pause", "mood": "smug", "text": "The days off pause your daily streak. Today isn’t off. Do it, then rest properly." }
+    ]
+  }
+}

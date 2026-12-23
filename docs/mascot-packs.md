@@ -11,6 +11,7 @@ Sources/TaskPriorityGuide/Packs/
 design/mascot/
   siblings/<id>.png             full-body art (Tsunneko's is reference/cat.png)
   expressions/<id>-<mood>.png   six full-body expressions (cat-<mood> for Tsunneko)
+  outfits/placements/<base>.json  an animal's or colour cat's 16 outfits, dressed by outfits/dress.py
 App/TaskPriority/Assets.xcassets/
   <id>-idle.imageset            full body, shown when there is no mood
   <id>-<mood>.imageset          one per mood
@@ -20,7 +21,9 @@ A mascot is a folder; the folder name is its id. Adding one needs its folder, it
 
 ## Shared occasions
 
-Use `<guide>-<suffix>` (for example, `fox-lunarnewyear`) and theme `seasonal`. Name animal variants after the guide and occasion (Kitsu · Lunar New Year). Earlier seasonal cats keep their own names, such as Noel. The owner can choose any occasion year-round.
+Every animal and every colour cat wears all 16 occasions. Use `<guide>-<suffix>` (for example, `fox-lunarnewyear` or `tsunneko-red-christmas`) and theme `seasonal`. Name the variants after the guide and occasion (Kitsu · Lunar New Year, Hinoko · Christmas). Tsunneko's own seasonal cats keep their names, such as Noel. The owner can choose any occasion year-round.
+
+Outfits are dressed from compact sources rather than painted per pose: `design/mascot/outfits/dress.py` puts the shared accessories on the guide's current seven poses and recolours its collar, so redrawing a base pose redraws its outfits too. `design/mascot/README.md` (Outfits) has the steps.
 
 Keep the guide's voice, markings and frosted checkmark tag. Fit the accessory to the animal: Usami already has long ears, so give her an egg clip for Easter.
 
@@ -134,8 +137,9 @@ A placeholder-free, tag-free line is eligible in every case of its event, so it 
 
 `swift test` fails when any of these break:
 
-- Every mascot has at least one own line, and `generic.json` at least one line, for every event.
-- In every situation the engine can produce, each mascot has an eligible own line and the generic pool has an eligible line.
+- Every mascot has its own lines, and `generic.json` at least one line, for every event.
+- In every situation the engine can produce, each mascot has at least two distinct eligible own lines, and the generic pool has an eligible line.
+- `streaksSafe` lines say "daily streak" and "days off" or "time off".
 - Line ids are unique across all packs and carry the right prefix; braces close; placeholders and tags are ones the event fills.
 - The app's asset catalog has `<id>-idle` and all six `<id>-<mood>` image sets for every mascot.
 

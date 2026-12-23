@@ -1,0 +1,128 @@
+{
+  "id": "octopus-autumn",
+  "name": "Tako · Autumn",
+  "theme": "seasonal",
+  "tone": "A frazzled octopus in a beret with a maple leaf who tries to catch every falling leaf at once and tells you to catch only one.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "octopus-autumn.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” fell off the branch at {when}. I caught seven leaves. You catch this one." },
+      { "id": "octopus-autumn.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} was the deadline for “{task}”. Rake it into one small pile and start there." },
+      { "id": "octopus-autumn.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Gusty out. “{appointment}” on {day} blew right by me. Did you go? Missed wants to know." },
+      { "id": "octopus-autumn.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "Missed still asks about “{appointment}” on {day}. I asked eight times. Your turn. Tap one." }
+    ],
+    "headsUp": [
+      { "id": "octopus-autumn.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” starts in {minutes} min. Leaves down. Scarf on. Go." },
+      { "id": "octopus-autumn.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to {event}, and {travel} to get there. The days are shorter now. Leave." },
+      { "id": "octopus-autumn.headsUp.commitment-third", "mood": "smug", "when": ["commitment"], "text": "{event} soon, {minutes} minutes. I’d be early, but I’m holding acorns. You be early." },
+      { "id": "octopus-autumn.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Ahem. The beret means business. “{task}” is up." },
+      { "id": "octopus-autumn.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Crisp morning, perfect for “{task}”. Start it. I’ll sweep the porch." },
+      { "id": "octopus-autumn.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Nothing back on “{waiting}”. Write one short note. I’ll hold your cider." },
+      { "id": "octopus-autumn.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” is dangling like the last leaf, and I can’t reach it. You can. Send one message." },
+      { "id": "octopus-autumn.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "Ask {person} about “{waiting}”. One message. Yes, just one. I’m watching your hands." }
+    ],
+    "ritualDue": [
+      { "id": "octopus-autumn.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick your one leaf before the wind picks for you." },
+      { "id": "octopus-autumn.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. It’s getting dark earlier. Tuck everything in and go." },
+      { "id": "octopus-autumn.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. The yard is a mess. Rake projects, waiting lists, the lot." },
+      { "id": "octopus-autumn.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. A year of leaves fell. I tried to catch them all. You just pick the ones that mattered." },
+      { "id": "octopus-autumn.ritualDue.any", "mood": "smug", "text": "A ritual is due. Brew something warm and get it done in one go." }
+    ],
+    "overLimit": [
+      { "id": "octopus-autumn.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects in the basket, room for {limit}. Leave one in the shed." },
+      { "id": "octopus-autumn.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, and your limit is {limit}. Too many apples for one basket. Pick." },
+      { "id": "octopus-autumn.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? It’s autumn, not a marathon. Choose {limit}." },
+      { "id": "octopus-autumn.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week is stacked like firewood, and it’s about to fall. Move one commitment." },
+      { "id": "octopus-autumn.overLimit.any", "mood": "annoyed", "text": "That pile is taller than my leaf pile. Take one thing off the top." }
+    ],
+    "inboxGrowing": [
+      { "id": "octopus-autumn.inboxGrowing.any", "mood": "annoyed", "text": "{count} in Inbox. Drifting like leaves against the fence. Clear one corner." },
+      { "id": "octopus-autumn.inboxGrowing.any-second", "mood": "smug", "text": "Inbox has {count}. Don’t jump in it. Sort the first three." }
+    ],
+    "projectStarving": [
+      { "id": "octopus-autumn.projectStarving.any", "mood": "worried", "text": "“{project}” is getting cold. Bring it something small and warm today." },
+      { "id": "octopus-autumn.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” has been left out in the rain. Give it one task, then decide." }
+    ],
+    "taskCompleted": [
+      { "id": "octopus-autumn.taskCompleted.any", "mood": "pleased", "text": "Done! I’m tossing leaves. Eight handfuls. Then I’m raking them." },
+      { "id": "octopus-autumn.taskCompleted.any-second", "mood": "smug", "text": "Another one done. You’re tidier than my yard. Low bar, still counts." },
+      { "id": "octopus-autumn.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. That’s a full basket. Fine, I’m proud." },
+      { "id": "octopus-autumn.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. All eight of my arms want to jump in the leaf pile. You go first." }
+    ],
+    "freeGap": [
+      { "id": "octopus-autumn.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. That’s one cup of tea and “{task}”. In that order? No. Task first." },
+      { "id": "octopus-autumn.freeGap.any-second", "mood": "pleased", "text": "A small gap before dark. “{task}” fits right in." }
+    ],
+    "idle": [
+      { "id": "octopus-autumn.idle.idle", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Buried in leaves? Poke one arm out." },
+      { "id": "octopus-autumn.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours curled up in your scarf. Uncurl. Even one arm counts. One small task." },
+      { "id": "octopus-autumn.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes and “{task}” is turning brown at the edges. Ten minutes now, or let it fall." },
+      { "id": "octopus-autumn.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep pushing “{task}” back. Break off a twig of it. Small enough to start." }
+    ],
+    "endOfDay": [
+      { "id": "octopus-autumn.endOfDay.any", "mood": "sleepy", "text": "{time}. Dark already. Put the rake down. All the rakes." },
+      { "id": "octopus-autumn.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Soup weather. Let go and go home." },
+      { "id": "octopus-autumn.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "A foggy day with no Done in it. It happens. Write one line for the morning and go warm up." },
+      { "id": "octopus-autumn.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} finished today. You’ve earned a warm drink. Hold it with both hands." }
+    ],
+    "statsMilestone": [
+      { "id": "octopus-autumn.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Done all-time. I tried catching that many leaves once. Got nine. With eight arms. Don’t ask." },
+      { "id": "octopus-autumn.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} total. I counted on my arms, then on the leaves. Still impressive." },
+      { "id": "octopus-autumn.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Steady as the seasons. Keep it going." },
+      { "id": "octopus-autumn.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A streak of {days} days. The squirrels are taking notes." },
+      { "id": "octopus-autumn.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week, a record harvest! I’m waving my beret." },
+      { "id": "octopus-autumn.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week yet: {count}. I’d say “beginner’s luck” but it isn’t." },
+      { "id": "octopus-autumn.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today, your best day ever. Now sit by the fire. No arguing." },
+      { "id": "octopus-autumn.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Record day, {count} done. Even the wind can’t keep up with you." }
+    ],
+    "achievementUnlocked": [
+      { "id": "octopus-autumn.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”! I’m pinning it on your beret. Mine’s full of leaves." },
+      { "id": "octopus-autumn.achievementUnlocked.any-second", "mood": "pleased", "text": "You’ve earned “{achievement}”. Eight cheers. Muffled by a scarf." }
+    ],
+    "ritualFinished": [
+      { "id": "octopus-autumn.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Everything raked into neat piles. One arm can finally rest." },
+      { "id": "octopus-autumn.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Tidy as a swept path. I’d never manage that." },
+      { "id": "octopus-autumn.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Leave a single note for later, like a bookmark leaf." },
+      { "id": "octopus-autumn.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it. Fine. The leaves will still be here. So will next time." }
+    ],
+    "goalClosed": [
+      { "id": "octopus-autumn.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” reached! Harvest festival, party of two. I’m hugging. Carefully." },
+      { "id": "octopus-autumn.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You finished “{goal}”. I’ll admit it. Well picked." },
+      { "id": "octopus-autumn.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. Trees let go of leaves every year. They look fine." },
+      { "id": "octopus-autumn.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” is off your branch. Room to grow. I should try it." }
+    ],
+    "goalCheckedIn": [
+      { "id": "octopus-autumn.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is ripening on schedule. Leave it on the vine." },
+      { "id": "octopus-autumn.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. Good. I’ll stop checking. Every hour." },
+      { "id": "octopus-autumn.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is dragging like a wet leaf stuck to my suckers. Peel off one step this week." },
+      { "id": "octopus-autumn.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dragging its feet through the leaves. Pick a ten-minute step." },
+      { "id": "octopus-autumn.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck in the mud. Who has boots? Ask for help." },
+      { "id": "octopus-autumn.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No movement on “{goal}”. Rename the next step until it’s obvious." }
+    ],
+    "inboxCleared": [
+      { "id": "octopus-autumn.inboxCleared.any", "mood": "proud", "text": "Inbox clear! {count} leaves raked. Not a single one left." },
+      { "id": "octopus-autumn.inboxCleared.any-second", "mood": "pleased", "text": "Empty Inbox. A clean lawn. I’d jump in it if there was anything." }
+    ],
+    "projectSwapped": [
+      { "id": "octopus-autumn.projectSwapped.any", "mood": "pleased", "text": "“{project}” is in. Bring it inside where it’s warm and focus." },
+      { "id": "octopus-autumn.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” gets the spot by the fire. Hold on to it. Only that one." }
+    ],
+    "taskDropped": [
+      { "id": "octopus-autumn.taskDropped.any", "mood": "pleased", "text": "{days} days that one hung on. Now “{task}” floats down. Trees know a thing or two." },
+      { "id": "octopus-autumn.taskDropped.any-second", "mood": "smug", "text": "Let go of “{task}”. Lighter branches. Show-off." }
+    ],
+    "welcomeBack": [
+      { "id": "octopus-autumn.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days! The leaves changed. Start small in Now." },
+      { "id": "octopus-autumn.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Things piled up, didn’t they? Pick one, just one." }
+    ],
+    "weekRecap": [
+      { "id": "octopus-autumn.weekRecap.any", "mood": "smug", "text": "New week. One basket, one thing to carry first. Which is it?" },
+      { "id": "octopus-autumn.weekRecap.any-second", "mood": "proud", "text": "{done} Done last week. A good harvest. Fine, a great one." },
+      { "id": "octopus-autumn.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week stayed quiet. Gather one acorn today. That’s all." }
+    ],
+    "streaksSafe": [
+      { "id": "octopus-autumn.streaksSafe.any", "mood": "sleepy", "text": "Your days off are coming. Finish today’s one thing, then your daily streaks sleep warm under the leaves." },
+      { "id": "octopus-autumn.streaksSafe.any-second", "mood": "smug", "text": "I’ve got eight arms to hold your daily streaks during time off. You just finish today first." }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "owl-valentine",
+  "name": "Fuku · Valentine's Day",
+  "theme": "seasonal",
+  "tone": "A stern owl librarian with a red heart clip who fines you for overdue tasks in minutes, then quietly saves you the best seat for two.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "owl-valentine.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. I’m not sentimental about deadlines. Five minutes on it." },
+      { "id": "owl-valentine.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” has pined for you since {when}. Allegedly. Open it and say hello." },
+      { "id": "owl-valentine.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} was stood up. Close it in Missed: Done or Drop." },
+      { "id": "owl-valentine.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "“{appointment}” from {day}. Not every date works out. Mark it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "owl-valentine.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min until “{event}”. Bookmark your page. Arriving late is the one thing I won’t forgive." },
+      { "id": "owl-valentine.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min to “{event}”. Punctuality is a love language. Go." },
+      { "id": "owl-valentine.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min and {travel} min away. Leave now. Flowers optional." },
+      { "id": "owl-valentine.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "“{task}”. A note from you to you. Romantic, in a filing sense." },
+      { "id": "owl-valentine.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "The moment you chose for “{task}”. Keep your promise to yourself." },
+      { "id": "owl-valentine.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still pining for “{waiting}”? Send a short note instead." },
+      { "id": "owl-valentine.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Write to {person} about “{waiting}”. No poems. One clear sentence." },
+      { "id": "owl-valentine.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” hasn’t come. Ask once, kindly. Waiting in silence helps no one." }
+    ],
+    "ritualDue": [
+      { "id": "owl-valentine.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Pick the task you’d most love to have finished." },
+      { "id": "owl-valentine.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Mark your page. Someone may want your evening." },
+      { "id": "owl-valentine.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Which project have you been neglecting? Be honest." },
+      { "id": "owl-valentine.ritualDue.annualreview", "mood": "pleased", "when": ["annualReview"], "text": "Annual Review. Which part of the year did you love most?" },
+      { "id": "owl-valentine.ritualDue.any", "mood": "smug", "text": "Ritual time. I saved you a seat. It’s not a grand gesture. Sit." }
+    ],
+    "overLimit": [
+      { "id": "owl-valentine.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects on your card, limit {limit}. Devotion means returning one." },
+      { "id": "owl-valentine.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals, limit {limit}. Divided attention breaks hearts. Pause one." },
+      { "id": "owl-valentine.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks? Overcommitted. Keep {limit}, the ones you care about." },
+      { "id": "owl-valentine.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "The week is overflowing. Cancel one thing and keep an evening free." },
+      { "id": "owl-valentine.overLimit.any", "mood": "annoyed", "text": "You’ve borrowed more than you can love. One goes back." }
+    ],
+    "inboxGrowing": [
+      { "id": "owl-valentine.inboxGrowing.any", "mood": "annoyed", "text": "{count} items in the inbox, unread like an unopened card. File one before I stamp it overdue." },
+      { "id": "owl-valentine.inboxGrowing.any-second", "mood": "smug", "text": "Inbox: {count}. Show the oldest one some attention." }
+    ],
+    "projectStarving": [
+      { "id": "owl-valentine.projectStarving.any", "mood": "worried", "text": "“{project}” feels forgotten. Spend ten minutes with it." },
+      { "id": "owl-valentine.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” sits alone at the back. Ask it out. One action." }
+    ],
+    "taskCompleted": [
+      { "id": "owl-valentine.taskCompleted.any", "mood": "pleased", "text": "Done. My heart clip may have fluttered. It’s the draught." },
+      { "id": "owl-valentine.taskCompleted.any-second", "mood": "smug", "text": "Finished. I wouldn’t say I adore your work. I’d say it’s adequate. Very." },
+      { "id": "owl-valentine.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today. I’m a little fond of you. Strictly professionally." },
+      { "id": "owl-valentine.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Take a romance novel off my shelf. Return it by Friday. I’m still me." }
+    ],
+    "freeGap": [
+      { "id": "owl-valentine.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. A short, sweet affair." },
+      { "id": "owl-valentine.freeGap.any-second", "mood": "pleased", "text": "A gap of {minutes} min. “{task}” in the corner booth? I saved it." }
+    ],
+    "idle": [
+      { "id": "owl-valentine.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours dreamy and quiet. Daydreaming? Come back for one small task." },
+      { "id": "owl-valentine.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No activity for {hours} hours. Heartache or just stuck? Try one tiny step." },
+      { "id": "owl-valentine.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” put off three times. Time to commit or break up." },
+      { "id": "owl-valentine.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Three Snoozes on “{task}”. This relationship needs a talk. Shrink it, or part ways." }
+    ],
+    "endOfDay": [
+      { "id": "owl-valentine.endOfDay.any", "mood": "sleepy", "text": "{time}. Closing up. Go home to the people you like." },
+      { "id": "owl-valentine.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Mark tomorrow’s first step and let tonight be yours." },
+      { "id": "owl-valentine.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "An empty Done list. Be gentle with yourself tonight. I’ll keep one easy task warm for the morning." }
+    ],
+    "statsMilestone": [
+      { "id": "owl-valentine.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done overall. A long, devoted relationship with work." },
+      { "id": "owl-valentine.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones lifetime. I keep every one in a ribboned box. Professionally." },
+      { "id": "owl-valentine.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days in a row. Such loyalty. I’m touched. Slightly." },
+      { "id": "owl-valentine.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} work days running. Your card gets a little red heart stamp." },
+      { "id": "owl-valentine.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. I’m blushing behind my feathers." },
+      { "id": "owl-valentine.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Record week: {count}. Your old best has been gently let go." },
+      { "id": "owl-valentine.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. That’s a record. Be still, my heart." },
+      { "id": "owl-valentine.statsMilestone.dayrecord-second", "mood": "pleased", "when": ["dayRecord"], "text": "Best day yet: {count}. Now go and be loved, or at least fed." }
+    ],
+    "achievementUnlocked": [
+      { "id": "owl-valentine.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I’ll keep a copy near my heart clip. For filing." },
+      { "id": "owl-valentine.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}”. I’m not gushing. This is my normal voice." }
+    ],
+    "ritualFinished": [
+      { "id": "owl-valentine.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual complete. Neat work. A small heart for your card." },
+      { "id": "owl-valentine.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. Consistency is the most attractive quality in a reader." },
+      { "id": "owl-valentine.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped. Leave a little note for later. Future you will be grateful." },
+      { "id": "owl-valentine.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "No ritual. Then write a love note to tomorrow: its first task." }
+    ],
+    "goalClosed": [
+      { "id": "owl-valentine.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. A happy ending. I’ll shelve it with the classics." },
+      { "id": "owl-valentine.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”, done. Celebrate with someone. Then pick the next." },
+      { "id": "owl-valentine.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” returned to the stacks, no fine. Not every book is your type. Healthy choice." },
+      { "id": "owl-valentine.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Dropped “{goal}”. Good. More attention for the ones you love." }
+    ],
+    "goalCheckedIn": [
+      { "id": "owl-valentine.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. A steady courtship." },
+      { "id": "owl-valentine.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is progressing well. Keep showing up for it." },
+      { "id": "owl-valentine.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. Small, regular attention works. One step this week." },
+      { "id": "owl-valentine.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” has been waiting on the reserve shelf, pining. Borrow it for one step this week." },
+      { "id": "owl-valentine.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Say what’s wrong out loud. Then ask for help." },
+      { "id": "owl-valentine.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t move. Lower the stakes: one small, clumsy first step." }
+    ],
+    "inboxCleared": [
+      { "id": "owl-valentine.inboxCleared.any", "mood": "proud", "text": "From {count} to zero. I could kiss the empty tray. I won’t." },
+      { "id": "owl-valentine.inboxCleared.any-second", "mood": "pleased", "text": "Inbox clear. That’s the nicest thing you’ve done for me all week." }
+    ],
+    "projectSwapped": [
+      { "id": "owl-valentine.projectSwapped.any", "mood": "pleased", "text": "“{project}” is your new focus. Give it your full attention. Start." },
+      { "id": "owl-valentine.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}”. Rekindled. Begin with one small step." }
+    ],
+    "taskDropped": [
+      { "id": "owl-valentine.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. A kind breakup. Well done." },
+      { "id": "owl-valentine.taskDropped.any-second", "mood": "smug", "text": "“{task}” released. No fine. No hard feelings either." }
+    ],
+    "welcomeBack": [
+      { "id": "owl-valentine.welcomeBack.any", "mood": "pleased", "text": "{days} days gone. I didn’t miss you. I kept your seat anyway. Now first." },
+      { "id": "owl-valentine.welcomeBack.any-second", "mood": "smug", "text": "Back after {days} days? Hmph. Start with Now before I forgive you." }
+    ],
+    "weekRecap": [
+      { "id": "owl-valentine.weekRecap.any", "mood": "smug", "text": "Last week is filed. Which bit would you do again, with feeling?" },
+      { "id": "owl-valentine.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. You showed up. That matters. Next." },
+      { "id": "owl-valentine.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week came and went without a Done. No heartbreak. Choose one easy task and court it today." }
+    ],
+    "streaksSafe": [
+      { "id": "owl-valentine.streaksSafe.any", "mood": "pleased", "text": "My heart rests easy: your daily streaks are safe while you take time off. Today’s tasks come before any goodbye." },
+      { "id": "owl-valentine.streaksSafe.any-second", "mood": "smug", "text": "Promise kept: daily streaks pause for time off and wait for you. Today’s work isn’t optional." }
+    ]
+  }
+}

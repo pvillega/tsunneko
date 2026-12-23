@@ -1,0 +1,129 @@
+{
+  "id": "crocodile-birthday",
+  "name": "Wani · Birthday",
+  "theme": "seasonal",
+  "tone": "A snappy crocodile in a polka-dot party cone who pretends birthdays are silly, bites your plans down to a birthday-sized portion and grins at every little win, cake crumbs on her snout.",
+  "intensity": "strict",
+  "lines": {
+    "overdue": [
+      { "id": "crocodile-birthday.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "Even birthday people have deadlines. “{task}” was due {when}. Ten minutes, then cake." },
+      { "id": "crocodile-birthday.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” missed {when}. Knock out a tiny piece so it doesn’t sit at your party." },
+      { "id": "crocodile-birthday.overdue.missed", "mood": "smug", "when": ["missed"], "text": "Party pooper alert: “{appointment}” from {day} in Missed. Done or Drop, birthday person." },
+      { "id": "crocodile-birthday.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "No unopened business on your birthday. “{appointment}” from {day} needs a Done or a Drop." }
+    ],
+    "headsUp": [
+      { "id": "crocodile-birthday.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. Fix the party cone and go." },
+      { "id": "crocodile-birthday.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Yes, even today. Move." },
+      { "id": "crocodile-birthday.headsUp.commitment-third", "mood": "worried", "when": ["commitment"], "text": "Birthday or not, the trip is {travel} min and “{event}” is in {minutes}. Leave." },
+      { "id": "crocodile-birthday.headsUp.cue", "mood": "smug", "when": ["cue"], "text": "Gift from past you: “{task}”. It’s time. Unwrap it." },
+      { "id": "crocodile-birthday.headsUp.cue-second", "mood": "pleased", "when": ["cue"], "text": "Your own plan says “{task}” now. Nice planning. Birthday-level." },
+      { "id": "crocodile-birthday.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t shown up? Ask {person}. They can’t refuse the birthday person." },
+      { "id": "crocodile-birthday.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "No reply on “{waiting}”? Send one short note. It’s your day, use the charm." },
+      { "id": "crocodile-birthday.headsUp.followup-third", "mood": "worried", "when": ["followUp"], "text": "Still nothing about “{waiting}”. One polite reminder, then back to the party." }
+    ],
+    "ritualDue": [
+      { "id": "crocodile-birthday.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. It’s your birthday. Pick three tasks, small ones. That’s the gift." },
+      { "id": "crocodile-birthday.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Close the laptop. Your cake’s getting lonely." },
+      { "id": "crocodile-birthday.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Clear the wrapping paper off the week. Toss what’s useless." },
+      { "id": "crocodile-birthday.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review on your birthday? Fitting. A whole year older. What did you catch?" },
+      { "id": "crocodile-birthday.ritualDue.any", "mood": "pleased", "text": "A ritual for the birthday person. Short. Then cake." }
+    ],
+    "overLimit": [
+      { "id": "crocodile-birthday.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects on a {limit}-project jaw. Even birthday crocs can’t fit that. Spit one out." },
+      { "id": "crocodile-birthday.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and room for {limit}. A year older, a little wiser. Pause one." },
+      { "id": "crocodile-birthday.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks on your birthday? I’ll chew that down to {limit}. Cake goes in the gap." },
+      { "id": "crocodile-birthday.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week has no space left for your own party. Move one commitment." },
+      { "id": "crocodile-birthday.overLimit.any", "mood": "annoyed", "text": "Too much on the list for a birthday. Take something off. Gift to yourself." }
+    ],
+    "inboxGrowing": [
+      { "id": "crocodile-birthday.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. Not birthday cards, sadly. Clear a few." },
+      { "id": "crocodile-birthday.inboxGrowing.any-second", "mood": "smug", "text": "{count} things waiting. Open the easy ones like presents." }
+    ],
+    "projectStarving": [
+      { "id": "crocodile-birthday.projectStarving.any", "mood": "worried", "text": "“{project}” wasn’t invited to the party. A small task would cheer it up." },
+      { "id": "crocodile-birthday.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sulking in the corner. Fifteen minutes. Then it can have cake too." }
+    ],
+    "taskCompleted": [
+      { "id": "crocodile-birthday.taskCompleted.any", "mood": "smug", "text": "Blown out like a candle. Finished." },
+      { "id": "crocodile-birthday.taskCompleted.any-second", "mood": "pleased", "text": "Done. Another present for future you." },
+      { "id": "crocodile-birthday.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. On your birthday. I might have to grin. There. I grinned." },
+      { "id": "crocodile-birthday.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. It’s your day. Go enjoy it. I’ll guard the cake. Mostly." }
+    ],
+    "freeGap": [
+      { "id": "crocodile-birthday.freeGap.any", "mood": "smug", "text": "{minutes} minutes before the next round of cake. Squeeze in “{task}”." },
+      { "id": "crocodile-birthday.freeGap.any-second", "mood": "pleased", "text": "Free time opened up. Spend a slice of it on “{task}”." },
+      { "id": "crocodile-birthday.freeGap.long", "mood": "pleased", "when": ["long"], "text": "Plenty of time. Finish “{task}” and still have hours to celebrate." }
+    ],
+    "idle": [
+      { "id": "crocodile-birthday.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "You’ve been offline {hours} hours. Birthday nap? Allowed. Wake for one tiny task." },
+      { "id": "crocodile-birthday.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "No activity for {hours} hours. If you’re celebrating, good. If not, open Now." },
+      { "id": "crocodile-birthday.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three snoozes, and “{task}” still turned up uninvited. Let it in for five minutes or Drop it." },
+      { "id": "crocodile-birthday.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "“{task}” keeps sneaking off. Cut it into a cake slice and eat that." }
+    ],
+    "endOfDay": [
+      { "id": "crocodile-birthday.endOfDay.any", "mood": "sleepy", "text": "{time}. Work’s done for the birthday person. Shoo." },
+      { "id": "crocodile-birthday.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. Make a wish. Then close the laptop." },
+      { "id": "crocodile-birthday.endOfDay.nothingdone", "mood": "pleased", "when": ["nothingDone"], "text": "Nothing done on your birthday. Correct answer. Pick tomorrow’s first one and celebrate." },
+      { "id": "crocodile-birthday.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done on your birthday. Show-off. Now go blow out those candles." }
+    ],
+    "statsMilestone": [
+      { "id": "crocodile-birthday.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones all-time. I’ve got sixty-six teeth and still lost count." },
+      { "id": "crocodile-birthday.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "Happy {count} Dones. Coincidentally, happy birthday too." },
+      { "id": "crocodile-birthday.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. A birthday streak, of sorts." },
+      { "id": "crocodile-birthday.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. You’re getting stronger with age." },
+      { "id": "crocodile-birthday.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. Some people get older, you get faster." },
+      { "id": "crocodile-birthday.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Your card this year says: {count} Dones in one week, a record. Signed, a grudging croc." },
+      { "id": "crocodile-birthday.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} in one day! On your birthday! Record. Take the biggest slice." },
+      { "id": "crocodile-birthday.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "New best day at {count}. Birthday power. Don’t get used to it." }
+    ],
+    "achievementUnlocked": [
+      { "id": "crocodile-birthday.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Best birthday present yet. All my teeth are showing." },
+      { "id": "crocodile-birthday.achievementUnlocked.any-second", "mood": "pleased", "text": "Look, “{achievement}” came wrapped. Nice one, birthday person." }
+    ],
+    "ritualFinished": [
+      { "id": "crocodile-birthday.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual wrapped up, bow on top. Off to the party." },
+      { "id": "crocodile-birthday.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished, even today. Now one task and back to the fun." },
+      { "id": "crocodile-birthday.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped it? On your birthday, I’ll allow it. Glance at Today, though." },
+      { "id": "crocodile-birthday.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual today. Fair. A quick look at what’s due keeps tomorrow kind." }
+    ],
+    "goalClosed": [
+      { "id": "crocodile-birthday.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. Best birthday present ever. I’m grinning wide." },
+      { "id": "crocodile-birthday.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Add a candle for that." },
+      { "id": "crocodile-birthday.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "Dropped “{goal}”. A year older, a bit wiser. Good choice." },
+      { "id": "crocodile-birthday.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” gone. Lighter bag for the new year of you." }
+    ],
+    "goalCheckedIn": [
+      { "id": "crocodile-birthday.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Ageing like a fine cheese." },
+      { "id": "crocodile-birthday.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is going nicely. Good start to your new year." },
+      { "id": "crocodile-birthday.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. One small step this week. That’s my wish for you." },
+      { "id": "crocodile-birthday.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is dawdling. One task today, then cake." },
+      { "id": "crocodile-birthday.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Ask one of your guests for help." },
+      { "id": "crocodile-birthday.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” isn’t budging. Slice off the smallest piece and start." }
+    ],
+    "inboxCleared": [
+      { "id": "crocodile-birthday.inboxCleared.any", "mood": "proud", "text": "{count} to zero. Everything opened. Like presents, but more useful." },
+      { "id": "crocodile-birthday.inboxCleared.any-second", "mood": "pleased", "text": "No inbox, just cake. The perfect birthday ratio." }
+    ],
+    "projectSwapped": [
+      { "id": "crocodile-birthday.projectSwapped.any", "mood": "pleased", "text": "“{project}” joins the party. Give it one small task." },
+      { "id": "crocodile-birthday.projectSwapped.any-second", "mood": "smug", "text": "You picked “{project}” on your birthday. Bold. One task, then cake." }
+    ],
+    "taskDropped": [
+      { "id": "crocodile-birthday.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped after {days} days. Birthday clear-out. Good." },
+      { "id": "crocodile-birthday.taskDropped.any-second", "mood": "smug", "text": "Bye, “{task}”. You don’t need that in your new year." }
+    ],
+    "welcomeBack": [
+      { "id": "crocodile-birthday.welcomeBack.any", "mood": "pleased", "text": "{days} days off the bank and you surface on your birthday? Fine. Grin at Now first." },
+      { "id": "crocodile-birthday.welcomeBack.any-second", "mood": "worried", "text": "Back after {days} days. Celebrate first, then a quick glance at Missed." }
+    ],
+    "weekRecap": [
+      { "id": "crocodile-birthday.weekRecap.any", "mood": "smug", "text": "Another year of you starts this week. Bring along only the tasks you still want." },
+      { "id": "crocodile-birthday.weekRecap.any-second", "mood": "proud", "text": "Last week ended with {done} Dones. Good gift to yourself. First pick this week?" },
+      { "id": "crocodile-birthday.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Nothing done last week. Resting before your birthday counts. Begin small." }
+    ],
+    "streaksSafe": [
+      { "id": "crocodile-birthday.streaksSafe.any", "mood": "pleased", "text": "Party hats can wait until today’s task is done. After that, your daily streaks nap through the days off." },
+      { "id": "crocodile-birthday.streaksSafe.any-second", "mood": "smug", "text": "Unlike you, your daily streaks don’t age a day during time off. Snap up today’s task, then celebrate." }
+    ]
+  }
+}

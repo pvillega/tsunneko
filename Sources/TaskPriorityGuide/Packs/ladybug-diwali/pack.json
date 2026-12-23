@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-diwali",
+  "name": "Dot · Diwali",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a marigold headband with a gold diya charm who spots every smudge in the rangoli and secretly tallies your wins by lamplight.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-diwali.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "A tiny smudge on the rangoli: “{task}”, due {when}. Ten minutes wipes it clean." },
+      { "id": "ladybug-diwali.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} slipped by for “{task}”. Find one small step and start." },
+      { "id": "ladybug-diwali.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” on {day} is in Missed. Done or Drop. Clear the doorway." },
+      { "id": "ladybug-diwali.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "One unfinished pattern: “{appointment}” on {day}. Did you go? Mark it in Missed." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-diwali.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Marigolds straight, keys found? “{event}” is in {minutes} min." },
+      { "id": "ladybug-diwali.headsUp.commitment-second", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} minutes to “{event}”. The sweets will wait. Get ready." },
+      { "id": "ladybug-diwali.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "“{task}” now. One lamp at a time." },
+      { "id": "ladybug-diwali.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Cue for “{task}”. I placed a little diya beside it. You can’t miss it." },
+      { "id": "ladybug-diwali.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” hasn’t come yet. Send a warm nudge." },
+      { "id": "ladybug-diwali.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "Still no “{waiting}”? A friendly note today, wrapped in festival greetings." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-diwali.ritualDue.dailyplanning", "mood": "pleased", "when": ["dailyPlanning"], "text": "Daily planning. Choose a few tasks, like lamps for the doorstep." },
+      { "id": "ladybug-diwali.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Leave the lamps lit, the laptop off. A note for tomorrow." },
+      { "id": "ladybug-diwali.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. I’m crawling every corner for missed tasks before the guests arrive. Join me." },
+      { "id": "ladybug-diwali.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year’s worth of lamps to count. I’ve counted. You check." },
+      { "id": "ladybug-diwali.ritualDue.any", "mood": "annoyed", "text": "I’ve set a little lamp by your ritual so you can’t pretend not to see it. Open it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-diwali.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? The thali holds {limit}. Set one aside." },
+      { "id": "ladybug-diwali.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals and room for {limit}. Too many colours in one rangoli. Choose." },
+      { "id": "ladybug-diwali.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? I count {limit} lamps. The rest light tomorrow." },
+      { "id": "ladybug-diwali.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "No space in this week. Even a festival needs rest. Cut one thing." },
+      { "id": "ladybug-diwali.overLimit.any", "mood": "annoyed", "text": "Too much at once. One pattern at a time. Pick what waits." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-diwali.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox. Houses get cleaned before Diwali. Inboxes too. One item." },
+      { "id": "ladybug-diwali.inboxGrowing.any-second", "mood": "smug", "text": "Inbox at {count}. I see dust in the corners. Clarify one." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-diwali.projectStarving.any", "mood": "worried", "text": "I counted every diya on the sill. Not one for “{project}”. Light it a small task." },
+      { "id": "ladybug-diwali.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is sitting in a dark corner. One small step, please." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-diwali.taskCompleted.any", "mood": "pleased", "text": "Done. One more lamp lit on my tally." },
+      { "id": "ladybug-diwali.taskCompleted.any-second", "mood": "smug", "text": "Ticked. Neat as a rangoli line. I checked the edges." },
+      { "id": "ladybug-diwali.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. A whole row of diyas. I’m glowing. A bit." },
+      { "id": "ladybug-diwali.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go find the sweets. One. Fine, two." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-diwali.freeGap.any", "mood": "smug", "text": "{minutes} minutes free. “{task}” fits. Don’t let it flicker out." },
+      { "id": "ladybug-diwali.freeGap.any-second", "mood": "pleased", "text": "A clear {minutes} minutes. Bright enough for “{task}”." }
+    ],
+    "idle": [
+      { "id": "ladybug-diwali.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "Sweets and rest for {hours} hours. Lovely. Now one small task, before the next sweet." },
+      { "id": "ladybug-diwali.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "{hours} quiet hours. The diya’s still burning, your list isn’t. Light one small task." },
+      { "id": "ladybug-diwali.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Snooze after snooze on “{task}”. It won’t light itself. Split it." },
+      { "id": "ladybug-diwali.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Three snoozes, and “{task}” is still unlit. I’ve ringed it in marigold. What’s the smallest bit?" }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-diwali.endOfDay.any", "mood": "sleepy", "text": "{time}. The lamps are lit. Work can rest in the dark." },
+      { "id": "ladybug-diwali.endOfDay.any-second", "mood": "pleased", "text": "It’s {time}. The diyas can keep watch. Tomorrow’s tasks will wait." },
+      { "id": "ladybug-diwali.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Not one tick today. Festivals fill the hours, and that’s fine. Light one task first thing tomorrow." },
+      { "id": "ladybug-diwali.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Bright day. I counted every lamp." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-diwali.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks in all. More lamps than the whole street." },
+      { "id": "ladybug-diwali.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} Dones total. My tally shines brighter than the diya." },
+      { "id": "ladybug-diwali.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays in a row. A line of lamps, none out." },
+      { "id": "ladybug-diwali.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "No gaps in the pattern for {days} workdays. I inspected." },
+      { "id": "ladybug-diwali.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} this week. A record. Sparklers, please." },
+      { "id": "ladybug-diwali.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week yet: {count}. Sweet. Like the mithai I’m not sharing." },
+      { "id": "ladybug-diwali.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "Nobody lit {count} lamps in a day before. You just did. Your best day." },
+      { "id": "ladybug-diwali.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "Record day, {count}. Brightest day of the year so far." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-diwali.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. A gold diya for you. I’m keeping the polish cloth." },
+      { "id": "ladybug-diwali.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” earned. I’ve drawn a tiny rangoli around it." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-diwali.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Swept, lit and tidy." },
+      { "id": "ladybug-diwali.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished. I looked for a smudge in the pattern. None. Lovely." },
+      { "id": "ladybug-diwali.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped? Note one thing so it doesn’t get lost in the celebrations." },
+      { "id": "ladybug-diwali.ritualFinished.skipped-second", "mood": "annoyed", "when": ["skipped"], "text": "Skipping it during the festival? Understandable. One look at Now first." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-diwali.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done! Every single spot on my back is glowing. Count them." },
+      { "id": "ladybug-diwali.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. I polished a gold dot for it until it gleamed." },
+      { "id": "ladybug-diwali.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Clearing out before a new year. Good." },
+      { "id": "ladybug-diwali.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "Letting “{goal}” go leaves space for brighter things. I saw it dimming anyway." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-diwali.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” glows evenly. I watched for a flicker with my antennae. None." },
+      { "id": "ladybug-diwali.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” right on course. Not one flicker. I watched." },
+      { "id": "ladybug-diwali.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is glowing faintly. Feed the flame: one modest step before Friday." },
+      { "id": "ladybug-diwali.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is slow. Give it a step with a date." },
+      { "id": "ladybug-diwali.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” stuck? What’s blocking the light? Start there." },
+      { "id": "ladybug-diwali.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "Nothing moving on “{goal}”. Who in the family would know a way? Ask them." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-diwali.inboxCleared.any", "mood": "proud", "text": "Inbox empty! From {count} down to zero. Clean for the festival." },
+      { "id": "ladybug-diwali.inboxCleared.any-second", "mood": "pleased", "text": "Not one item left. The doorway’s clear for guests." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-diwali.projectSwapped.any", "mood": "pleased", "text": "“{project}” gets a lamp now. Start with one task." },
+      { "id": "ladybug-diwali.projectSwapped.any-second", "mood": "smug", "text": "“{project}” it is. A bright choice. First step?" }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-diwali.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. One less shadow. Good." },
+      { "id": "ladybug-diwali.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” gathering dust. Swept out. Lovely." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-diwali.welcomeBack.any", "mood": "pleased", "text": "A lamp stayed lit in the window all {days} days. Welcome back. Pick one task." },
+      { "id": "ladybug-diwali.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. Start with one thing, small and bright." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-diwali.weekRecap.any", "mood": "smug", "text": "Last week, in lamplight. What’s worth doing again?" },
+      { "id": "ladybug-diwali.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. A row of little lamps. Keep them lit." },
+      { "id": "ladybug-diwali.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Nothing ticked last week. One small lamp today is enough." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-diwali.streaksSafe.any", "mood": "pleased", "text": "A diya keeps burning while you rest. So do your daily streaks, paused over your days off. Finish today first." },
+      { "id": "ladybug-diwali.streaksSafe.any-second", "mood": "smug", "text": "Wrap up today’s tasks. After that, your daily streaks rest safely through your time off." }
+    ]
+  }
+}

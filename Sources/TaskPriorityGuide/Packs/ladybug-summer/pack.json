@@ -1,0 +1,126 @@
+{
+  "id": "ladybug-summer",
+  "name": "Dot · Summer",
+  "theme": "seasonal",
+  "tone": "A fussy ladybug in a straw hat and sunglasses who spots every mistake even through tinted lenses and keeps a secret tally of your wins in the sand.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "ladybug-summer.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. Sunglasses don’t hide that. Take it out of the shade." },
+      { "id": "ladybug-summer.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "{when} came and went for “{task}”. It’s wilting in the heat. Do the first step." },
+      { "id": "ladybug-summer.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Spotted through my sunglasses: “{appointment}” on {day}, still in Missed. Done or Drop." },
+      { "id": "ladybug-summer.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "{day}: “{appointment}”. Still unmarked. Missed has two buttons. Use one." }
+    ],
+    "headsUp": [
+      { "id": "ladybug-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "Sunglasses up, keys found? “{event}” in {minutes} min." },
+      { "id": "ladybug-summer.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "{minutes} minutes until “{event}”. Don’t dawdle, the sand’s hot." },
+      { "id": "ladybug-summer.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Cue for “{task}”. Shade’s nice, but this one wants doing now." },
+      { "id": "ladybug-summer.headsUp.cue-second", "mood": "annoyed", "when": ["cue"], "text": "“{task}”. Right on time. Push the sunglasses up and look at it." },
+      { "id": "ladybug-summer.headsUp.followup", "mood": "smug", "when": ["followUp"], "text": "“{waiting}” is still out sunbathing somewhere. Send a cheerful nudge." },
+      { "id": "ladybug-summer.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "No word on “{waiting}”? A quick message beats squinting at the horizon." }
+    ],
+    "ritualDue": [
+      { "id": "ladybug-summer.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose today’s tasks before the afternoon heat makes you lazy." },
+      { "id": "ladybug-summer.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Fold the deckchair on work. Leave a note for tomorrow." },
+      { "id": "ladybug-summer.ritualDue.weeklyreview", "mood": "pleased", "when": ["weeklyReview"], "text": "Weekly Review. Tip the week out like a sandal. I’ll inspect every grain." },
+      { "id": "ladybug-summer.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. Twelve months of tallies. I brought them in a bucket." },
+      { "id": "ladybug-summer.ritualDue.any", "mood": "annoyed", "text": "A ritual’s due. I can see you, even through these lenses. Start it." }
+    ],
+    "overLimit": [
+      { "id": "ladybug-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? The towel fits {limit}. Roll one up for later." },
+      { "id": "ladybug-summer.overLimit.goals", "mood": "smug", "when": ["goals"], "text": "{goals} goals, {limit} sunloungers. Somebody has to stand. Choose." },
+      { "id": "ladybug-summer.overLimit.plan", "mood": "worried", "when": ["plan"], "text": "{tasks} tasks in one hot day, and the plan holds {limit}. Move a few to cooler days." },
+      { "id": "ladybug-summer.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "I’ve checked every hour of this week. Not one in the shade. Cancel something." },
+      { "id": "ladybug-summer.overLimit.any", "mood": "annoyed", "text": "You’ve packed too much. The cooler won’t close. Take something out." }
+    ],
+    "inboxGrowing": [
+      { "id": "ladybug-summer.inboxGrowing.any", "mood": "annoyed", "text": "{count} in the inbox, collecting like seashells. Sort one now." },
+      { "id": "ladybug-summer.inboxGrowing.any-second", "mood": "smug", "text": "The inbox reached {count}. I noticed before the tide did. Clarify the top item." }
+    ],
+    "projectStarving": [
+      { "id": "ladybug-summer.projectStarving.any", "mood": "worried", "text": "“{project}” has been out in the sun too long. Give it a sip. One task." },
+      { "id": "ladybug-summer.projectStarving.any-second", "mood": "annoyed", "text": "“{project}” is still waiting for its turn on the beach. Schedule one step." }
+    ],
+    "taskCompleted": [
+      { "id": "ladybug-summer.taskCompleted.any", "mood": "smug", "text": "Done. A neat little splash. I scored it a nine. I’m a tough judge." },
+      { "id": "ladybug-summer.taskCompleted.any-second", "mood": "pleased", "text": "Tick. Added to the tally. The sand tally, which I’ve hidden." },
+      { "id": "ladybug-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "That’s {done} today. I had to borrow a second bucket for the count." },
+      { "id": "ladybug-summer.taskCompleted.clear", "mood": "pleased", "when": ["clear"], "text": "Now is empty. Go find some shade. You’ve earned it." }
+    ],
+    "freeGap": [
+      { "id": "ladybug-summer.freeGap.any", "mood": "pleased", "text": "{minutes} minutes free. That’s a dip, not a nap. “{task}” fits." },
+      { "id": "ladybug-summer.freeGap.any-second", "mood": "smug", "text": "A gap of {minutes} min. “{task}” is the right size. I measured." }
+    ],
+    "idle": [
+      { "id": "ladybug-summer.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of lounging. One small task, then back to the deckchair." },
+      { "id": "ladybug-summer.idle.idle-second", "mood": "annoyed", "when": ["idle"], "text": "No ticks for {hours} hours. Sunstroke? Pick something tiny." },
+      { "id": "ladybug-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}”, snoozed thrice. My tally has three little dots beside it. Shrink it to the first step." },
+      { "id": "ladybug-summer.idle.snoozed-second", "mood": "worried", "when": ["snoozed"], "text": "You keep snoozing “{task}”. What’s the bit you dread? Do that first." }
+    ],
+    "endOfDay": [
+      { "id": "ladybug-summer.endOfDay.any", "mood": "sleepy", "text": "{time}. The sun’s going down and so are the tools. Rest." },
+      { "id": "ladybug-summer.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. I’m closing the parasol. No arguments." },
+      { "id": "ladybug-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Not one tick today. Hot days happen. Tomorrow, start before noon." },
+      { "id": "ladybug-summer.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done by {time}. Each one inspected. Not a grain of sand on any." }
+    ],
+    "statsMilestone": [
+      { "id": "ladybug-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks done, ever. That’s more than the grains I counted. Almost." },
+      { "id": "ladybug-summer.statsMilestone.total-second", "mood": "pleased", "when": ["total"], "text": "{count} all-time. I’m writing it in the sand. Then on paper, in case of tide." },
+      { "id": "ladybug-summer.statsMilestone.streak", "mood": "proud", "when": ["streak"], "text": "{days} workdays straight. Not one day lost to the hammock." },
+      { "id": "ladybug-summer.statsMilestone.streak-second", "mood": "smug", "when": ["streak"], "text": "Streak of {days}. I kept checking for a gap. Nope." },
+      { "id": "ladybug-summer.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Hot streak, literally." },
+      { "id": "ladybug-summer.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "Best week ever: {count}. I’m dotting it with sunscreen." },
+      { "id": "ladybug-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! A record day. I’d lift my sunglasses but I’m too cool." },
+      { "id": "ladybug-summer.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in a single day. New best. I saw it coming from the lifeguard chair." }
+    ],
+    "achievementUnlocked": [
+      { "id": "ladybug-summer.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. Gold, like the sand. I’m a little impressed." },
+      { "id": "ladybug-summer.achievementUnlocked.any-second", "mood": "pleased", "text": "You earned “{achievement}”. I made a sandcastle in your honour. A small one." }
+    ],
+    "ritualFinished": [
+      { "id": "ladybug-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Tidy as a folded towel. Off you go." },
+      { "id": "ladybug-summer.ritualFinished.finished-second", "mood": "smug", "when": ["finished"], "text": "Finished. Not one grain out of place. I peered closely." },
+      { "id": "ladybug-summer.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped. Fine. Jot the one thing that’s nagging you, then go swim." },
+      { "id": "ladybug-summer.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "You passed on the ritual. Check Today once so nothing sneaks up." }
+    ],
+    "goalClosed": [
+      { "id": "ladybug-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. That’s a summer to remember. I’ll remember it more." },
+      { "id": "ladybug-summer.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}”, done. I’m adding a gold dot. Don’t let it go to your head." },
+      { "id": "ladybug-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One fewer grain in my shell. Sensible." },
+      { "id": "ladybug-summer.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” let go. I approve. It was taking up the whole towel." }
+    ],
+    "goalCheckedIn": [
+      { "id": "ladybug-summer.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is cruising. Keep paddling exactly like that." },
+      { "id": "ladybug-summer.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I searched for a flaw. Even with sunglasses off." },
+      { "id": "ladybug-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "Slow tide on “{goal}”. Paddle one stroke this week: a small step with a date." },
+      { "id": "ladybug-summer.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” is sunbathing. Book one step for it before Friday." },
+      { "id": "ladybug-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck on a sandbar. What’s the one thing blocking it?" },
+      { "id": "ladybug-summer.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "No movement on “{goal}”. Ask someone, or break it smaller." }
+    ],
+    "inboxCleared": [
+      { "id": "ladybug-summer.inboxCleared.any", "mood": "proud", "text": "Inbox empty. It peaked at {count}. Now it’s a clean beach at dawn." },
+      { "id": "ladybug-summer.inboxCleared.any-second", "mood": "pleased", "text": "Not one shell left in the inbox. I looked under every towel." }
+    ],
+    "projectSwapped": [
+      { "id": "ladybug-summer.projectSwapped.any", "mood": "pleased", "text": "“{project}” is active now. My shell’s warm, my eye’s on it. Name its first step." },
+      { "id": "ladybug-summer.projectSwapped.any-second", "mood": "smug", "text": "So “{project}” is active now. Good. I’ll watch it from the lifeguard chair." }
+    ],
+    "taskDropped": [
+      { "id": "ladybug-summer.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter cooler. Cooler you." },
+      { "id": "ladybug-summer.taskDropped.any-second", "mood": "smug", "text": "{days} days of “{task}” baking in the sun. Dropping it was overdue." }
+    ],
+    "welcomeBack": [
+      { "id": "ladybug-summer.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. Tan looks good. Now pick one task." },
+      { "id": "ladybug-summer.welcomeBack.any-second", "mood": "worried", "text": "{days} days away. I kept your spot. Shake off the sand and start small." }
+    ],
+    "weekRecap": [
+      { "id": "ladybug-summer.weekRecap.any", "mood": "smug", "text": "Last week, reviewed. Which task did you enjoy? Do more like it." },
+      { "id": "ladybug-summer.weekRecap.any-second", "mood": "proud", "text": "{done} done last week. I’m building a little sandcastle per task." },
+      { "id": "ladybug-summer.weekRecap.quiet", "mood": "sleepy", "when": ["quiet"], "text": "Last week drifted by with nothing done. One splash today restarts the tally." }
+    ],
+    "streaksSafe": [
+      { "id": "ladybug-summer.streaksSafe.any", "mood": "pleased", "text": "Your days off pause the daily streaks. I’ll sit on the towel guarding them. Wrap up today first." },
+      { "id": "ladybug-summer.streaksSafe.any-second", "mood": "smug", "text": "Today’s tasks first, then sunshine. Your daily streaks take a break over your time off too." }
+    ]
+  }
+}

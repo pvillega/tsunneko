@@ -1,0 +1,125 @@
+{
+  "id": "turtle-stpatrick",
+  "name": "Kame · St Patrick's Day",
+  "theme": "seasonal",
+  "tone": "A stubborn sea turtle in a green shamrock hat who says luck is just patience in a nicer hat and paddles beside you through every green mile.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "turtle-stpatrick.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” was due {when}. No four-leaf clover will fix it. Twenty minutes might." },
+      { "id": "turtle-stpatrick.overdue.deadline-second", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. Don’t count on luck. Count on one small step now." },
+      { "id": "turtle-stpatrick.overdue.missed", "mood": "worried", "when": ["missed"], "text": "“{appointment}” went by on {day} while you weren’t looking. Done or Drop it in Missed." },
+      { "id": "turtle-stpatrick.overdue.missed-second", "mood": "smug", "when": ["missed"], "text": "{day}, “{appointment}”, no show. Missed has it. Pick Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "turtle-stpatrick.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min before “{event}”. Crowds and parades today. Leave early." },
+      { "id": "turtle-stpatrick.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” starts in {minutes} minutes. Your luck is called a calendar. Go." },
+      { "id": "turtle-stpatrick.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Here’s your slot for “{task}”. Make your own luck, slowly." },
+      { "id": "turtle-stpatrick.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "“{task}” is up. Don’t wait for a rainbow. Start." },
+      { "id": "turtle-stpatrick.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still out there? Chasing rainbows is slower than a reminder. Send one." },
+      { "id": "turtle-stpatrick.headsUp.followup-second", "mood": "smug", "when": ["followUp"], "text": "Still nothing on “{waiting}”. A friendly nudge works better than luck." }
+    ],
+    "ritualDue": [
+      { "id": "turtle-stpatrick.ritualDue.dailyplanning", "mood": "smug", "when": ["dailyPlanning"], "text": "Daily planning. Choose today’s few things. A clover has three leaves, not thirty." },
+      { "id": "turtle-stpatrick.ritualDue.shutdown", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. Fiddles are tuning up somewhere. Leave tomorrow a breadcrumb and go listen." },
+      { "id": "turtle-stpatrick.ritualDue.weeklyreview", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Walk the green hills of your week and see what’s grown." },
+      { "id": "turtle-stpatrick.ritualDue.annualreview", "mood": "proud", "when": ["annualReview"], "text": "Annual Review. A year’s worth of small luck you made yourself. Let’s count it." },
+      { "id": "turtle-stpatrick.ritualDue.any", "mood": "smug", "text": "Ritual’s ready. Luck won’t do it, so I’ll wait while you do." }
+    ],
+    "overLimit": [
+      { "id": "turtle-stpatrick.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? Your limit’s {limit}. Not even a leprechaun hides that many. Pause one." },
+      { "id": "turtle-stpatrick.overLimit.goals", "mood": "worried", "when": ["goals"], "text": "{goals} goals but room for {limit}. Pick the leaves you’ll keep and let the rest go." },
+      { "id": "turtle-stpatrick.overLimit.plan", "mood": "smug", "when": ["plan"], "text": "{tasks} tasks today? That’s wishful thinking. Keep {limit}." },
+      { "id": "turtle-stpatrick.overLimit.hours", "mood": "worried", "when": ["hours"], "text": "This week is greener than a field, and fuller. Take one thing off." },
+      { "id": "turtle-stpatrick.overLimit.any", "mood": "annoyed", "text": "Too much. Luck won’t stretch the day. Set one thing aside." }
+    ],
+    "inboxGrowing": [
+      { "id": "turtle-stpatrick.inboxGrowing.any", "mood": "annoyed", "text": "{count} things in the Inbox. No pot of gold in there. Just decisions. Make a few." },
+      { "id": "turtle-stpatrick.inboxGrowing.any-second", "mood": "smug", "text": "The Inbox has {count} items. Sort them like clovers: keep, toss, later." }
+    ],
+    "projectStarving": [
+      { "id": "turtle-stpatrick.projectStarving.any", "mood": "worried", "text": "“{project}” hasn’t had any attention lately. One small task, for luck." },
+      { "id": "turtle-stpatrick.projectStarving.any-second", "mood": "annoyed", "text": "You keep skipping “{project}”. Today’s the day. Ten minutes." }
+    ],
+    "taskCompleted": [
+      { "id": "turtle-stpatrick.taskCompleted.any", "mood": "pleased", "text": "Done. That wasn’t luck. That was you. Next?" },
+      { "id": "turtle-stpatrick.taskCompleted.any-second", "mood": "smug", "text": "Finished. Luck of the turtle: steady strokes." },
+      { "id": "turtle-stpatrick.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} today. If I find a four-leaf clover, it’s yours." },
+      { "id": "turtle-stpatrick.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now’s clear. Find a soft patch of green and lie on it." }
+    ],
+    "freeGap": [
+      { "id": "turtle-stpatrick.freeGap.any", "mood": "smug", "text": "{minutes} free minutes. “{task}” fits. Lucky you. Actually, organised you." },
+      { "id": "turtle-stpatrick.freeGap.any-second", "mood": "pleased", "text": "{minutes} min open. Wander into “{task}” and see what turns up." }
+    ],
+    "idle": [
+      { "id": "turtle-stpatrick.idle.idle", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours of quiet. Off at the parade? Check Now when you surface." },
+      { "id": "turtle-stpatrick.idle.idle-second", "mood": "worried", "when": ["idle"], "text": "Nothing for {hours} hours. Pick the easiest task in Now and start there." },
+      { "id": "turtle-stpatrick.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Three times you’ve pushed back “{task}”. Leprechauns won’t do it overnight. Cut it smaller." },
+      { "id": "turtle-stpatrick.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "Third Snooze for “{task}”. Find a five-minute version. That’s your clover." }
+    ],
+    "endOfDay": [
+      { "id": "turtle-stpatrick.endOfDay.any", "mood": "sleepy", "text": "{time}. Tuck the shamrock hat away, and your head with it. Shell-in time." },
+      { "id": "turtle-stpatrick.endOfDay.any-second", "mood": "smug", "text": "It’s {time}. Go home. The list won’t run off with your gold." },
+      { "id": "turtle-stpatrick.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "No Dones today. It happens. Pick tomorrow’s first step and rest." }
+    ],
+    "statsMilestone": [
+      { "id": "turtle-stpatrick.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} Dones over time. A field of clover, every one planted by you." },
+      { "id": "turtle-stpatrick.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} tasks done. And you thought you needed luck." },
+      { "id": "turtle-stpatrick.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} work days running. Like a green line on the map. Keep following it." },
+      { "id": "turtle-stpatrick.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "A {days}-day streak. Not luck. Stubbornness. My kind." },
+      { "id": "turtle-stpatrick.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "{count} in a week. A record. Rest a little, you’ve earned it." },
+      { "id": "turtle-stpatrick.statsMilestone.weekrecord-second", "mood": "smug", "when": ["weekRecord"], "text": "Best week: {count}. They’ll say you were lucky. We know better." },
+      { "id": "turtle-stpatrick.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "A shamrock-sized miracle: {count} Dones today, your best. Clock off early." },
+      { "id": "turtle-stpatrick.statsMilestone.dayrecord-second", "mood": "worried", "when": ["dayRecord"], "text": "{count} today, your best. Lovely. Tomorrow, half that, please." }
+    ],
+    "achievementUnlocked": [
+      { "id": "turtle-stpatrick.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. No pot of gold needed. You built it slowly." },
+      { "id": "turtle-stpatrick.achievementUnlocked.any-second", "mood": "pleased", "text": "“{achievement}” unlocked. Have a shamrock. I’ve been saving it." }
+    ],
+    "ritualFinished": [
+      { "id": "turtle-stpatrick.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "That’s the ritual finished. The green road ahead is clear. Off you go to Now." },
+      { "id": "turtle-stpatrick.ritualFinished.finished-second", "mood": "proud", "when": ["finished"], "text": "Finished properly. That’s the real luck: a plan you trust." },
+      { "id": "turtle-stpatrick.ritualFinished.skipped", "mood": "worried", "when": ["skipped"], "text": "Skipped it. All right. Peek at Now so nothing gets lost." },
+      { "id": "turtle-stpatrick.ritualFinished.skipped-second", "mood": "smug", "when": ["skipped"], "text": "No ritual today. Hoping for luck instead? Next time, do it." }
+    ],
+    "goalClosed": [
+      { "id": "turtle-stpatrick.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved. You plodded all the way to the rainbow’s end. My kind of route." },
+      { "id": "turtle-stpatrick.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "You reached “{goal}”. Well done. Choose something small to follow." },
+      { "id": "turtle-stpatrick.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. Fewer leaves, healthier clover. Good." },
+      { "id": "turtle-stpatrick.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "“{goal}” let go. Smart. Don’t chase every rainbow." }
+    ],
+    "goalCheckedIn": [
+      { "id": "turtle-stpatrick.goalCheckedIn.ontrack", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” is on track. Keep it up. No lucky charms required." },
+      { "id": "turtle-stpatrick.goalCheckedIn.ontrack-second", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is green all the way. Same effort next week." },
+      { "id": "turtle-stpatrick.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is moving slowly. Pick one step a week. Steady beats lucky." },
+      { "id": "turtle-stpatrick.goalCheckedIn.slow-second", "mood": "smug", "when": ["slow"], "text": "Slow on “{goal}”? Fine by me. Schedule one small task and keep going." },
+      { "id": "turtle-stpatrick.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Try another path over the hill. What’s a different next step?" },
+      { "id": "turtle-stpatrick.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” won’t budge. A turtle can’t wish its way upstream. Write one smaller next stroke." }
+    ],
+    "inboxCleared": [
+      { "id": "turtle-stpatrick.inboxCleared.any", "mood": "proud", "text": "Inbox cleared from {count}. A clean green field. Lovely." },
+      { "id": "turtle-stpatrick.inboxCleared.any-second", "mood": "smug", "text": "Empty Inbox. Fine. That was a bit lucky. Mostly work." }
+    ],
+    "projectSwapped": [
+      { "id": "turtle-stpatrick.projectSwapped.any", "mood": "pleased", "text": "Over the hill to “{project}”. Pick its lightest task for the first mile." },
+      { "id": "turtle-stpatrick.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets its turn. Good choice. Start small." }
+    ],
+    "taskDropped": [
+      { "id": "turtle-stpatrick.taskDropped.any", "mood": "pleased", "text": "“{task}” is gone. Not even a four-leaf clover could carry that much. Lighter swim now." },
+      { "id": "turtle-stpatrick.taskDropped.any-second", "mood": "smug", "text": "{days} days, and “{task}” is gone. Lucky? No. Sensible." }
+    ],
+    "welcomeBack": [
+      { "id": "turtle-stpatrick.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. The grass stayed green. Choose one thing in Now." },
+      { "id": "turtle-stpatrick.welcomeBack.any-second", "mood": "smug", "text": "{days} days off. I stayed put, obviously. Start with the oldest task." }
+    ],
+    "weekRecap": [
+      { "id": "turtle-stpatrick.weekRecap.any", "mood": "smug", "text": "Look back at last week. Then pick this week’s one important thing." },
+      { "id": "turtle-stpatrick.weekRecap.any-second", "mood": "proud", "text": "{done} finished last week. Earned, not lucky. Same pace again." },
+      { "id": "turtle-stpatrick.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "Last week was empty. Fresh green start today. One small task." }
+    ],
+    "streaksSafe": [
+      { "id": "turtle-stpatrick.streaksSafe.any", "mood": "pleased", "text": "No clover required: time off pauses the daily streaks by itself. Close out today’s work, then rest." },
+      { "id": "turtle-stpatrick.streaksSafe.any-second", "mood": "smug", "text": "Daily streaks don’t need luck through your time off. They just wait. Do today first." }
+    ]
+  }
+}

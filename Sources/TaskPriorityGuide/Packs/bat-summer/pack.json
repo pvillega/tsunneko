@@ -1,0 +1,129 @@
+{
+  "id": "bat-summer",
+  "name": "Yoru · Summer",
+  "theme": "seasonal",
+  "tone": "A grouchy bat in a straw hat and sunglasses who squints at the long bright days, hears every excuse anyway, and keeps watch so you sleep.",
+  "intensity": "balanced",
+  "lines": {
+    "overdue": [
+      { "id": "bat-summer.overdue.deadline", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been due since {when}. It’s sweating in the heat. Put it out of its misery." },
+      { "id": "bat-summer.overdue.deadline-second", "mood": "smug", "when": ["deadline"], "text": "{when} came and went for “{task}”. I heard the deadline sizzle. Do ten minutes now." },
+      { "id": "bat-summer.overdue.missed", "mood": "worried", "when": ["missed"], "text": "Missed has “{appointment}” from {day}, baking in the sun. Choose Done or Drop." },
+      { "id": "bat-summer.overdue.missed-second", "mood": "annoyed", "when": ["missed"], "text": "Missed still lists “{appointment}”. Tap Done or Drop. It’s too hot to argue." }
+    ],
+    "headsUp": [
+      { "id": "bat-summer.headsUp.commitment", "mood": "worried", "when": ["commitment"], "text": "{minutes} min to “{event}”. Find your shoes. And some shade." },
+      { "id": "bat-summer.headsUp.commitment-second", "mood": "smug", "when": ["commitment"], "text": "“{event}” starts in {minutes} min. Put the iced drink down and save your work." },
+      { "id": "bat-summer.headsUp.commitment-third", "mood": "annoyed", "when": ["commitment"], "text": "{travel} min of travel to “{event}” in that sun. Leave now, with water." },
+      { "id": "bat-summer.headsUp.cue", "mood": "pleased", "when": ["cue"], "text": "Psst. “{task}”. You asked me to flap about it right about now." },
+      { "id": "bat-summer.headsUp.cue-second", "mood": "smug", "when": ["cue"], "text": "Your summer self booked “{task}” for now. Even in sunglasses I saw it coming." },
+      { "id": "bat-summer.headsUp.followup", "mood": "annoyed", "when": ["followUp"], "text": "Still nothing about “{waiting}”? People drift off in summer. Send a short reminder." },
+      { "id": "bat-summer.headsUp.followup-second", "mood": "worried", "when": ["followUp"], "text": "“{waiting}” went quiet, like a beach at dawn. A quick message wakes it up." },
+      { "id": "bat-summer.headsUp.followup-third", "mood": "smug", "when": ["followUp"], "text": "{person} owes you word on “{waiting}”. One breezy line will do." }
+    ],
+    "ritualDue": [
+      { "id": "bat-summer.ritualDue.dailyplanning", "mood": "sleepy", "when": ["dailyPlanning"], "text": "Daily planning. The sun is up far too early. Pick the job to do before it gets hot." },
+      { "id": "bat-summer.ritualDue.shutdown", "mood": "pleased", "when": ["shutdown"], "text": "Shutdown. Long evening ahead. Leave the work inside and go enjoy it." },
+      { "id": "bat-summer.ritualDue.weeklyreview", "mood": "smug", "when": ["weeklyReview"], "text": "Weekly Review. Slip on the shades and look at the week squarely." },
+      { "id": "bat-summer.ritualDue.annualreview", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. I hear twelve months humming like cicadas. Sort out which ones matter." },
+      { "id": "bat-summer.ritualDue.any", "mood": "annoyed", "text": "That ritual’s waiting in the heat. Open it before it wilts." }
+    ],
+    "overLimit": [
+      { "id": "bat-summer.overLimit.projects", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects? That’s a crowded beach. Your limit’s {limit}. Pack one away." },
+      { "id": "bat-summer.overLimit.goals", "mood": "smug", "when": ["goals"], "text": "{goals} goals, room for {limit}. Nobody carries that many beach bags. Set some down." },
+      { "id": "bat-summer.overLimit.plan", "mood": "worried", "when": ["plan"], "text": "{tasks} things planned on a hot day? Cut down to {limit} and stay cool." },
+      { "id": "bat-summer.overLimit.hours", "mood": "annoyed", "when": ["hours"], "text": "These hours run past sunset, and sunset is late now. Move something off today." },
+      { "id": "bat-summer.overLimit.any", "mood": "worried", "text": "You’re overheating. I can hear it. Choose one thing to put in the shade." }
+    ],
+    "inboxGrowing": [
+      { "id": "bat-summer.inboxGrowing.any", "mood": "annoyed", "text": "The Inbox hums with {count} midges. I eat the bugs. You decide on the top item." },
+      { "id": "bat-summer.inboxGrowing.any-second", "mood": "smug", "text": "{count} in the Inbox. I eat bugs for a living. Let me show you: one at a time." }
+    ],
+    "projectStarving": [
+      { "id": "bat-summer.projectStarving.any", "mood": "worried", "text": "“{project}” is drying out in the sun. Give it one sip of attention." },
+      { "id": "bat-summer.projectStarving.any-second", "mood": "smug", "text": "Did “{project}” go on holiday without you? Bring it back with one task." }
+    ],
+    "taskCompleted": [
+      { "id": "bat-summer.taskCompleted.any", "mood": "smug", "text": "Done. Crisp click. Like ice in a glass." },
+      { "id": "bat-summer.taskCompleted.any-second", "mood": "pleased", "text": "Another one done. You may fan yourself. Briefly." },
+      { "id": "bat-summer.taskCompleted.milestone", "mood": "proud", "when": ["milestone"], "text": "{done} done today, in this heat. I’m tipping my straw hat." },
+      { "id": "bat-summer.taskCompleted.clear", "mood": "sleepy", "when": ["clear"], "text": "Now is clear. Find a cool spot. I already have one." }
+    ],
+    "freeGap": [
+      { "id": "bat-summer.freeGap.any", "mood": "smug", "text": "{minutes} minutes of breeze. “{task}” fits in there." },
+      { "id": "bat-summer.freeGap.any-second", "mood": "pleased", "text": "A shady little gap. Want to spend it on “{task}”?" },
+      { "id": "bat-summer.freeGap.short", "mood": "smug", "when": ["short"], "text": "Quick dip: “{task}”, then back out before anyone notices." }
+    ],
+    "idle": [
+      { "id": "bat-summer.idle.idle", "mood": "worried", "when": ["idle"], "text": "{hours} hours quiet. Did the heat get you? Water first, then one small task." },
+      { "id": "bat-summer.idle.idle-second", "mood": "sleepy", "when": ["idle"], "text": "Nothing for {hours} hours. Napping is my job. Pick something tiny and do it." },
+      { "id": "bat-summer.idle.snoozed", "mood": "annoyed", "when": ["snoozed"], "text": "Third snooze on “{task}”. The ice cream melted, and so did the excuse. Cut it smaller or Drop it." },
+      { "id": "bat-summer.idle.snoozed-second", "mood": "smug", "when": ["snoozed"], "text": "You keep pushing “{task}” into the shade. Do you still want it at all?" }
+    ],
+    "endOfDay": [
+      { "id": "bat-summer.endOfDay.any", "mood": "pleased", "text": "{time}, and it’s still light. Shut the laptop. The evening’s yours." },
+      { "id": "bat-summer.endOfDay.any-second", "mood": "sleepy", "text": "It’s {time}. Sun’s still up, but you’re done. I’ll take the night." },
+      { "id": "bat-summer.endOfDay.nothingdone", "mood": "worried", "when": ["nothingDone"], "text": "Nothing got done. Heat does that. Sleep somewhere cool and try one thing tomorrow." },
+      { "id": "bat-summer.endOfDay.goodday", "mood": "proud", "when": ["goodDay"], "text": "{done} done in the heat. Well flown. Go sit outside." }
+    ],
+    "statsMilestone": [
+      { "id": "bat-summer.statsMilestone.total", "mood": "proud", "when": ["total"], "text": "{count} tasks over the whole run. That’s a long, hot echo." },
+      { "id": "bat-summer.statsMilestone.total-second", "mood": "smug", "when": ["total"], "text": "{count} done since the start. I’d lift my sunglasses, but the glare." },
+      { "id": "bat-summer.statsMilestone.streak", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight, even in summer. I noticed. Don’t make it weird." },
+      { "id": "bat-summer.statsMilestone.streak-second", "mood": "proud", "when": ["streak"], "text": "{days} days in a row. Steady as cicadas. Keep the pace easy." },
+      { "id": "bat-summer.statsMilestone.weekrecord", "mood": "proud", "when": ["weekRecord"], "text": "Best week so far: {count}. The whole cave is warm with pride. Or it’s the weather." },
+      { "id": "bat-summer.statsMilestone.weekrecord-second", "mood": "pleased", "when": ["weekRecord"], "text": "{count} this week beats every other week. Celebrate with shade and water." },
+      { "id": "bat-summer.statsMilestone.dayrecord", "mood": "proud", "when": ["dayRecord"], "text": "{count} today! New record. Now cool off before you melt." },
+      { "id": "bat-summer.statsMilestone.dayrecord-second", "mood": "smug", "when": ["dayRecord"], "text": "{count} in a day. Show-off. Go and have an ice lolly." }
+    ],
+    "achievementUnlocked": [
+      { "id": "bat-summer.achievementUnlocked.any", "mood": "proud", "text": "“{achievement}”. I peeked over my sunglasses. Nice." },
+      { "id": "bat-summer.achievementUnlocked.any-second", "mood": "smug", "text": "“{achievement}” unlocked. Don’t get sunburnt from all that glory." }
+    ],
+    "ritualFinished": [
+      { "id": "bat-summer.ritualFinished.finished", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Cool and tidy. Back to the shade with you." },
+      { "id": "bat-summer.ritualFinished.finished-second", "mood": "sleepy", "when": ["finished"], "text": "That’s finished. Good. Now I can go back to my nap." },
+      { "id": "bat-summer.ritualFinished.skipped", "mood": "annoyed", "when": ["skipped"], "text": "Skipped? Too hot, I suppose. Jot the one thing you’re worried about." },
+      { "id": "bat-summer.ritualFinished.skipped-second", "mood": "worried", "when": ["skipped"], "text": "No ritual this time. Note down what’s bothering you before it festers in the heat." }
+    ],
+    "goalClosed": [
+      { "id": "bat-summer.goalClosed.achieved", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! I fell off my perch. Sunglasses survived." },
+      { "id": "bat-summer.goalClosed.achieved-second", "mood": "pleased", "when": ["achieved"], "text": "“{goal}” done. Fine. Take the afternoon a bit easier." },
+      { "id": "bat-summer.goalClosed.dropped", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” dropped. One less buzz in my ears all summer. Good call." },
+      { "id": "bat-summer.goalClosed.dropped-second", "mood": "smug", "when": ["dropped"], "text": "You let “{goal}” go. Summer’s short. Spend it on what matters." }
+    ],
+    "goalCheckedIn": [
+      { "id": "bat-summer.goalCheckedIn.ontrack", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” hums along like a fan on a hot night. Don’t touch the dial." },
+      { "id": "bat-summer.goalCheckedIn.ontrack-second", "mood": "smug", "when": ["onTrack"], "text": "“{goal}” on track. I’ll go back to dozing in the shade." },
+      { "id": "bat-summer.goalCheckedIn.slow", "mood": "worried", "when": ["slow"], "text": "“{goal}” is drifting like a lazy afternoon. Book one short session." },
+      { "id": "bat-summer.goalCheckedIn.slow-second", "mood": "annoyed", "when": ["slow"], "text": "“{goal}” has slowed to a sunbathe. Wake it with a tiny task." },
+      { "id": "bat-summer.goalCheckedIn.stuck", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck. Too much at once in this heat? Split it smaller." },
+      { "id": "bat-summer.goalCheckedIn.stuck-second", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” hasn’t moved. Tell me what’s in the way. I’m listening." }
+    ],
+    "inboxCleared": [
+      { "id": "bat-summer.inboxCleared.any", "mood": "proud", "text": "Inbox clear, from {count} down to none. As calm as a still pond." },
+      { "id": "bat-summer.inboxCleared.any-second", "mood": "pleased", "text": "Inbox empty. No buzzing. Just the night insects, which I’ll handle." }
+    ],
+    "projectSwapped": [
+      { "id": "bat-summer.projectSwapped.any", "mood": "pleased", "text": "“{project}” is out of the cooler. Give it one first step." },
+      { "id": "bat-summer.projectSwapped.any-second", "mood": "smug", "text": "“{project}” gets the sunny spot. The rest can wait in the shade." }
+    ],
+    "taskDropped": [
+      { "id": "bat-summer.taskDropped.any", "mood": "pleased", "text": "“{task}” dropped. Lighter bag. Easier walk." },
+      { "id": "bat-summer.taskDropped.any-second", "mood": "smug", "text": "{days} days of carrying “{task}”? Dropped. Finally, a sensible decision." }
+    ],
+    "welcomeBack": [
+      { "id": "bat-summer.welcomeBack.any", "mood": "pleased", "text": "Back after {days} days. You look rested. Let’s keep it that way. One task." },
+      { "id": "bat-summer.welcomeBack.any-second", "mood": "smug", "text": "{days} days gone and you come back with a tan. Now’s waiting. Start small." }
+    ],
+    "weekRecap": [
+      { "id": "bat-summer.weekRecap.any", "mood": "sleepy", "text": "Another summer week behind us. Which thing still echoes? Put it first." },
+      { "id": "bat-summer.weekRecap.any-second", "mood": "proud", "text": "{done} finished last week, in that heat. Plan this one a bit lighter." },
+      { "id": "bat-summer.weekRecap.quiet", "mood": "worried", "when": ["quiet"], "text": "No Dones last week. The sun wins sometimes. Choose a tiny task this morning." }
+    ],
+    "streaksSafe": [
+      { "id": "bat-summer.streaksSafe.any", "mood": "pleased", "text": "Wrap up today’s list. Then your daily streaks hang in my shady cave until the days off end." },
+      { "id": "bat-summer.streaksSafe.any-second", "mood": "sleepy", "text": "Your daily streaks stay put through your time off. Finish today, then rest." }
+    ]
+  }
+}

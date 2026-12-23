@@ -1,0 +1,159 @@
+{
+  "id": "tsunneko-cocoa-hanukkah",
+  "name": "Cacao · Hanukkah",
+  "theme": "seasonal",
+  "tone": "With a blue and silver dreidel clip on her ear, Cacao grumbles through eight nights of latke grease on her counter and sufganiyot jam on every menu, yet each evening the warmest mug and a bit of gelt sit waiting at your seat.",
+  "intensity": "gentle",
+  "lines": {
+    "overdue": [
+      { "id": "tsunneko-cocoa-hanukkah.overdue.deadline-latke-oil", "mood": "annoyed", "when": ["deadline"], "text": "“{task}” has been sizzling past its deadline since {when}. Hmph. Flip it over: one small step." },
+      { "id": "tsunneko-cocoa-hanukkah.overdue.deadline-one-candle", "mood": "worried", "when": ["deadline"], "text": "“{task}” is overdue. You only need one candle to start. Light the first step." },
+      { "id": "tsunneko-cocoa-hanukkah.overdue.deadline-jam", "mood": "annoyed", "when": ["deadline"], "text": "I’ve wiped jam off every table but “{task}” is still sticky and late. Due {when}. Five minutes on it." },
+      { "id": "tsunneko-cocoa-hanukkah.overdue.missed-dreidel", "mood": "worried", "when": ["missed"], "text": "I was sweeping up latke crumbs and swept out “{appointment}”, {day}. It’s in Missed. Done or Drop?" },
+      { "id": "tsunneko-cocoa-hanukkah.overdue.missed-gelt-wrapper", "mood": "smug", "when": ["missed"], "text": "Which night was “{appointment}”? {day}, apparently. Still in Missed. Tell me: Done or Drop." }
+    ],
+    "headsUp": [
+      { "id": "tsunneko-cocoa-hanukkah.headsUp.commitment-candles", "mood": "worried", "when": ["commitment"], "text": "“{event}” in {minutes} min. I’ll watch the candles. You get your coat." },
+      { "id": "tsunneko-cocoa-hanukkah.headsUp.commitment-latkes", "mood": "annoyed", "when": ["commitment"], "text": "{minutes} min until “{event}”. Put the latke down. It’ll still be crispy. I’ll make sure." },
+      { "id": "tsunneko-cocoa-hanukkah.headsUp.commitment-travel", "mood": "worried", "when": ["commitment"], "text": "{travel} min of travel, “{event}” in {minutes}. Leave the latkes on the rack. I won’t eat yours. Much." },
+      { "id": "tsunneko-cocoa-hanukkah.headsUp.cue-spin", "mood": "smug", "when": ["cue"], "text": "The dreidel landed on “{task}”. Fine, it was your reminder. Same result." },
+      { "id": "tsunneko-cocoa-hanukkah.headsUp.cue-night", "mood": "pleased", "when": ["cue"], "text": "Another night, another candle, and the time you set for “{task}”. Here it is." },
+      { "id": "tsunneko-cocoa-hanukkah.headsUp.followUp-gelt", "mood": "annoyed", "when": ["followUp"], "text": "“{waiting}” still hasn’t shown up. A short message. Maybe sweeten it with gelt." },
+      { "id": "tsunneko-cocoa-hanukkah.headsUp.followUp-gentle", "mood": "worried", "when": ["followUp"], "text": "Eight nights is a long wait for “{waiting}”. Ask after it kindly." },
+      { "id": "tsunneko-cocoa-hanukkah.headsUp.followUp-person", "mood": "smug", "when": ["followUp"], "text": "{person} still has “{waiting}”. Ask nicely, between the doughnuts." }
+    ],
+    "ritualDue": [
+      { "id": "tsunneko-cocoa-hanukkah.ritualDue.dailyPlanning-first-candle", "mood": "pleased", "when": ["dailyPlanning"], "text": "Morning. Plan the day like the shamash: one light to start the rest." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualDue.shutdown-menorah", "mood": "sleepy", "when": ["shutdown"], "text": "Shutdown. The candles get the window, you get the sofa. One note for tomorrow first." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualDue.weeklyReview-eight", "mood": "annoyed", "when": ["weeklyReview"], "text": "Weekly Review. Go through the week like counting candles. Count every one." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualDue.annualReview-light", "mood": "worried", "when": ["annualReview"], "text": "Annual Review. What brought light this year? Start with that." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualDue.ritual-candle", "mood": "smug", "text": "Your ritual’s lit and waiting. It won’t burn eight nights, so open it now." }
+    ],
+    "overLimit": [
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.projects-menorah", "mood": "annoyed", "when": ["projects"], "text": "{projects} {kind} projects. A menorah has its limit and so do you: {limit}. One goes to Someday." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.projects-fryer", "mood": "worried", "when": ["projects"], "text": "{projects} {kind} projects in the pan at once? Limit’s {limit}. Something will burn. Pause one." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.goals-gelt", "mood": "annoyed", "when": ["goals"], "text": "{goals} goals, like a fist full of gelt. Some will melt. Keep {limit}." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.goals-plate", "mood": "worried", "when": ["goals"], "text": "{goals} goals stacked on one plate like latkes. {limit} stay crispy. The rest go soggy." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.goals-area", "mood": "annoyed", "when": ["goals"], "text": "“{area}” is juggling {goals} goals. It manages {limit}. Hmph. Set some down." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.plan-doughnuts", "mood": "annoyed", "when": ["plan"], "text": "{tasks} things today? I fry {limit} batches of sufganiyot before I give up. You do the same." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.plan-spin", "mood": "worried", "when": ["plan"], "text": "{tasks} tasks won’t fit one spin of the dreidel. Keep {limit}. Move the rest." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.hours-nights", "mood": "worried", "when": ["hours"], "text": "Candles every night this week, and not one evening left to sit and watch them. Take something out." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.hours-oil", "mood": "annoyed", "when": ["hours"], "text": "You’ve booked the whole week. Hmph. Even the oil needed a miracle to last." },
+      { "id": "tsunneko-cocoa-hanukkah.overLimit.hours-percent", "mood": "worried", "when": ["hours"], "text": "{percent} of the week, booked. You aren’t the oil; you won’t stretch eight days. Move one thing." }
+    ],
+    "inboxGrowing": [
+      { "id": "tsunneko-cocoa-hanukkah.inboxGrowing.count-gelt", "mood": "annoyed", "text": "You’ve won {count} things in the inbox and none of them are chocolate. Hmph. Decide one." },
+      { "id": "tsunneko-cocoa-hanukkah.inboxGrowing.count-wrappers", "mood": "smug", "text": "I count {count} slips in your inbox and zero chocolate coins among them. Pick one up and decide." },
+      { "id": "tsunneko-cocoa-hanukkah.inboxGrowing.days-oldest", "mood": "worried", "text": "The oldest inbox item has outlasted the candles: {days} days. Read it." }
+    ],
+    "projectStarving": [
+      { "id": "tsunneko-cocoa-hanukkah.projectStarving.project-unlit", "mood": "worried", "text": "“{project}” hasn’t had a single candle. Five minutes on it." },
+      { "id": "tsunneko-cocoa-hanukkah.projectStarving.project-cold-latke", "mood": "annoyed", "text": "“{project}” is going cold like a forgotten latke. One small job for it." },
+      { "id": "tsunneko-cocoa-hanukkah.projectStarving.project-days", "mood": "worried", "text": "{days} days since you looked at “{project}”. Its candle’s gone out. Relight it with one small job." },
+      { "id": "tsunneko-cocoa-hanukkah.projectStarving.project-share", "mood": "annoyed", "text": "The candles get more of your evening than “{project}”, which is on {share}. Swap to this project tonight." }
+    ],
+    "taskCompleted": [
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.done-gelt", "mood": "pleased", "text": "Done. Here, a gold coin. Chocolate. Don’t get excited." },
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.done-crispy", "mood": "smug", "text": "That one’s finished. Crispy at the edges, exactly right. Hmph." },
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.milestone-candles", "mood": "proud", "when": ["milestone"], "text": "{done} done today. More than one night’s candles. Sit." },
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.milestone-sufganiyah", "mood": "proud", "when": ["milestone"], "text": "{done} today. Have a jam doughnut. Mind the sugar on your keyboard." },
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.clear-window", "mood": "pleased", "when": ["clear"], "text": "Not one thing left on Now. Off you go to watch the flames. I’ll wipe the jam off the counter." },
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.clear-game", "mood": "smug", "when": ["clear"], "text": "Now’s empty. Go and play for gelt. You’ll lose. Everyone loses to grandmothers." },
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.first-shamash", "mood": "pleased", "when": ["firstOfDay"], "text": "You lit the first one this morning. Hmph. Good. The others catch easier now." },
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.weekday-since", "mood": "smug", "text": "That one waited since {weekday}. Like the last candle. Finally lit." },
+      { "id": "tsunneko-cocoa-hanukkah.taskCompleted.minutes-quick", "mood": "pleased", "text": "{minutes} min. Faster than a latke browns on one side." }
+    ],
+    "freeGap": [
+      { "id": "tsunneko-cocoa-hanukkah.freeGap.gap-fits", "mood": "smug", "text": "{minutes} min before the next thing. “{task}” fits, with time left for a latke." },
+      { "id": "tsunneko-cocoa-hanukkah.freeGap.gap-candles", "mood": "pleased", "text": "While the candles burn down you have {minutes} min. Give them to “{task}”." },
+      { "id": "tsunneko-cocoa-hanukkah.freeGap.short-quick", "mood": "worried", "when": ["short"], "text": "Short gap. One latke’s worth of time. Flip “{task}” once and stop." },
+      { "id": "tsunneko-cocoa-hanukkah.freeGap.long-slow", "mood": "pleased", "when": ["long"], "text": "A long quiet evening. Blanket, candles, “{task}”. Slowly." },
+      { "id": "tsunneko-cocoa-hanukkah.freeGap.event-before", "mood": "smug", "text": "I spun the dreidel to decide: “{task}”, in the {minutes} min before “{event}”. It landed on hey. That means go." }
+    ],
+    "idle": [
+      { "id": "tsunneko-cocoa-hanukkah.idle.idle-hours", "mood": "sleepy", "when": ["idle"], "text": "{hours} hours and the board hasn’t budged. Lighting candles with family? Good. Later, one small task." },
+      { "id": "tsunneko-cocoa-hanukkah.idle.idle-busy", "mood": "worried", "when": ["idle"], "text": "Silent for {hours} hours. Busy away from here is fine. When you can, five minutes on anything." },
+      { "id": "tsunneko-cocoa-hanukkah.idle.idle-task", "mood": "smug", "when": ["idle"], "text": "“{task}” has sat in the menorah’s shadow for {hours} hours. Strike one match for it." },
+      { "id": "tsunneko-cocoa-hanukkah.idle.snoozed-again", "mood": "annoyed", "when": ["snoozed"], "text": "“{task}” snoozed again. It keeps spinning and never landing. Smaller step, or Drop." },
+      { "id": "tsunneko-cocoa-hanukkah.idle.snoozed-someday", "mood": "worried", "when": ["snoozed"], "text": "You keep putting off “{task}”. Someday is a nice quiet shelf. Next to the spare candles." }
+    ],
+    "endOfDay": [
+      { "id": "tsunneko-cocoa-hanukkah.endOfDay.nothing-light", "mood": "worried", "when": ["nothingDone"], "text": "No ticks today. A small light still counts. So does today. Close up." },
+      { "id": "tsunneko-cocoa-hanukkah.endOfDay.nothing-family", "mood": "pleased", "when": ["nothingDone"], "text": "Nothing on the board. Evenings with family don’t tick. Go." },
+      { "id": "tsunneko-cocoa-hanukkah.endOfDay.time-close", "mood": "sleepy", "text": "{time}. Café’s closed. The candles can finish on their own." },
+      { "id": "tsunneko-cocoa-hanukkah.endOfDay.done-close", "mood": "pleased", "text": "{done} done and it’s {time}. I left gelt on your saucer. Don’t count it." },
+      { "id": "tsunneko-cocoa-hanukkah.endOfDay.good-day", "mood": "proud", "when": ["goodDay"], "text": "{done} today! You win the whole pot of gelt. I didn’t even spin." },
+      { "id": "tsunneko-cocoa-hanukkah.endOfDay.good-day-doughnut", "mood": "proud", "when": ["goodDay"], "text": "{done} done. The last sufganiyah is yours. Jam side up." }
+    ],
+    "statsMilestone": [
+      { "id": "tsunneko-cocoa-hanukkah.statsMilestone.total-coins", "mood": "proud", "when": ["total"], "text": "{count} done in all. More gold coins than I could ever lose at dreidel." },
+      { "id": "tsunneko-cocoa-hanukkah.statsMilestone.total-latkes", "mood": "proud", "when": ["total"], "text": "{count} tasks. I’ve fried fewer latkes. Just about." },
+      { "id": "tsunneko-cocoa-hanukkah.statsMilestone.streak-regular", "mood": "pleased", "when": ["streak"], "text": "{days} workdays in a row. Your apple sauce is out before you sit. Sour cream if you insist." },
+      { "id": "tsunneko-cocoa-hanukkah.statsMilestone.streak-lights", "mood": "pleased", "when": ["streak"], "text": "{days} workdays straight. A new light every day, like the menorah." },
+      { "id": "tsunneko-cocoa-hanukkah.statsMilestone.weekRecord-best", "mood": "proud", "when": ["weekRecord"], "text": "You beat every week before with {count}. Hmph. Put your feet up and let the candles do the work." },
+      { "id": "tsunneko-cocoa-hanukkah.statsMilestone.weekRecord-miracle", "mood": "proud", "when": ["weekRecord"], "text": "Best week ever, {count} tasks, and nobody needed a miracle. You did that. Sit." },
+      { "id": "tsunneko-cocoa-hanukkah.statsMilestone.dayRecord-best", "mood": "proud", "when": ["dayRecord"], "text": "{count} today. A best-ever day. I’m wrapping you in a blanket by the menorah. No arguing." },
+      { "id": "tsunneko-cocoa-hanukkah.statsMilestone.dayRecord-fryer", "mood": "proud", "when": ["dayRecord"], "text": "{count} done today, a record. I’d fry you a latke for each, but the oil wouldn’t last." }
+    ],
+    "achievementUnlocked": [
+      { "id": "tsunneko-cocoa-hanukkah.achievementUnlocked.badge-gelt", "mood": "proud", "text": "“{achievement}”. I wrapped it in gold foil like gelt. Don’t unwrap it." },
+      { "id": "tsunneko-cocoa-hanukkah.achievementUnlocked.badge-doughnut", "mood": "pleased", "text": "“{achievement}”! A jam doughnut. Extra jam. One time only." }
+    ],
+    "ritualFinished": [
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.dailyPlanning-finished", "mood": "pleased", "when": ["dailyPlanning", "finished"], "text": "Plan’s lit. Start with the first candle." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.dailyPlanning-skipped", "mood": "worried", "when": ["dailyPlanning", "skipped"], "text": "No planning tonight? Hmph. Light one thing: the top of Now." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.shutdown-finished", "mood": "sleepy", "when": ["shutdown", "finished"], "text": "Proper shutdown. Go and watch the candles burn down." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.shutdown-skipped", "mood": "worried", "when": ["shutdown", "skipped"], "text": "No shutdown tonight. Hmph. Leave tomorrow’s first task by the candles, where you’ll trip over it." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.weeklyReview-finished", "mood": "proud", "when": ["weeklyReview", "finished"], "text": "Week reviewed. Every candle counted. Good." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.weeklyReview-skipped", "mood": "annoyed", "when": ["weeklyReview", "skipped"], "text": "The week went unreviewed. Fine. Look at one Waiting For item while the oil heats." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.annualReview-finished", "mood": "proud", "when": ["annualReview", "finished"], "text": "A whole year reviewed. I’m bringing out the good gelt. The dark chocolate one." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.annualReview-skipped", "mood": "worried", "when": ["annualReview", "skipped"], "text": "No Annual Review tonight. Fine. Say one good thing from the year out loud while the candles burn." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.finished-general", "mood": "pleased", "when": ["finished"], "text": "Ritual done. Sit. The latkes are hot." },
+      { "id": "tsunneko-cocoa-hanukkah.ritualFinished.skipped-general", "mood": "smug", "when": ["skipped"], "text": "You skipped it. Fine. The dreidel says: next task on Now." }
+    ],
+    "goalClosed": [
+      { "id": "tsunneko-cocoa-hanukkah.goalClosed.achieved-gimel", "mood": "proud", "when": ["achieved"], "text": "“{goal}” achieved! Gimel. You take the whole pot." },
+      { "id": "tsunneko-cocoa-hanukkah.goalClosed.achieved-light", "mood": "proud", "when": ["achieved"], "text": "“{goal}” done. That lasted longer than anyone expected. Well done." },
+      { "id": "tsunneko-cocoa-hanukkah.goalClosed.dropped-shin", "mood": "pleased", "when": ["dropped"], "text": "“{goal}” put back in the pot. Sometimes that’s the right move. Good." },
+      { "id": "tsunneko-cocoa-hanukkah.goalClosed.dropped-lighter", "mood": "smug", "when": ["dropped"], "text": "“{goal}” let go. Fewer candles to watch. Sensible." }
+    ],
+    "goalCheckedIn": [
+      { "id": "tsunneko-cocoa-hanukkah.goalCheckedIn.onTrack-steady", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” is holding steady, like the middle candle. I’m not touching it. Neither are you." },
+      { "id": "tsunneko-cocoa-hanukkah.goalCheckedIn.onTrack-good", "mood": "pleased", "when": ["onTrack"], "text": "“{goal}” going well. Night after night. Good." },
+      { "id": "tsunneko-cocoa-hanukkah.goalCheckedIn.slow-candles", "mood": "worried", "when": ["slow"], "text": "“{goal}” is slow. One candle a night is still progress. Plan one step." },
+      { "id": "tsunneko-cocoa-hanukkah.goalCheckedIn.slow-smaller", "mood": "worried", "when": ["slow"], "text": "Slow going on “{goal}”? A smaller latke cooks faster. Shrink the step." },
+      { "id": "tsunneko-cocoa-hanukkah.goalCheckedIn.stuck-wick", "mood": "annoyed", "when": ["stuck"], "text": "“{goal}” stuck? The wick’s blocked. What’s the one thing in the way?" },
+      { "id": "tsunneko-cocoa-hanukkah.goalCheckedIn.stuck-game", "mood": "worried", "when": ["stuck"], "text": "“{goal}” is stuck like wax on a menorah. Somebody at the family table knows the trick. Ask over latkes." }
+    ],
+    "inboxCleared": [
+      { "id": "tsunneko-cocoa-hanukkah.inboxCleared.cleared-count", "mood": "proud", "text": "{count} things, all sorted. The inbox is as clean as my counter isn’t this week." },
+      { "id": "tsunneko-cocoa-hanukkah.inboxCleared.cleared-pot", "mood": "proud", "text": "Inbox empty after {count}. You took the whole pot." }
+    ],
+    "projectSwapped": [
+      { "id": "tsunneko-cocoa-hanukkah.projectSwapped.swapped-shamash", "mood": "pleased", "text": "“{project}” gets to be the helper candle now. Good. Light the rest from it." },
+      { "id": "tsunneko-cocoa-hanukkah.projectSwapped.swapped-plate", "mood": "smug", "text": "“{project}” first. I’ll give it the crispiest latke." }
+    ],
+    "taskDropped": [
+      { "id": "tsunneko-cocoa-hanukkah.taskDropped.dropped-pot", "mood": "pleased", "text": "“{task}” back in the pot after {days} days. Smart play." },
+      { "id": "tsunneko-cocoa-hanukkah.taskDropped.dropped-light", "mood": "smug", "text": "{days} days you kept “{task}” burning. Snuffed now. Lighter." }
+    ],
+    "welcomeBack": [
+      { "id": "tsunneko-cocoa-hanukkah.welcomeBack.back-days", "mood": "pleased", "text": "{days} days away. A few candles burned without you. Your mug didn’t." },
+      { "id": "tsunneko-cocoa-hanukkah.welcomeBack.back-latke", "mood": "pleased", "text": "A few candles burned without you these {days} days. Hmph. Your seat’s by the window. One small job when you’re ready." },
+      { "id": "tsunneko-cocoa-hanukkah.welcomeBack.long-nights", "mood": "worried", "when": ["long"], "text": "A week or more away. Most of the candles burned down without you. Pick one thing from Now." },
+      { "id": "tsunneko-cocoa-hanukkah.welcomeBack.backlog-wax", "mood": "worried", "when": ["backlog"], "text": "Some late things dripped onto the counter while you were out. Missed first." }
+    ],
+    "weekRecap": [
+      { "id": "tsunneko-cocoa-hanukkah.weekRecap.recap-done", "mood": "smug", "text": "You did {done} last week. Which one would you light the shamash with?" },
+      { "id": "tsunneko-cocoa-hanukkah.weekRecap.recap-done-light", "mood": "pleased", "text": "{done} orders out last week, all while frying. This week, give your evenings back to the candles." },
+      { "id": "tsunneko-cocoa-hanukkah.weekRecap.quiet-week", "mood": "worried", "when": ["quiet"], "text": "Last week went by without a tick. Candles still got lit. Start small today." },
+      { "id": "tsunneko-cocoa-hanukkah.weekRecap.quiet-rest", "mood": "pleased", "when": ["quiet"], "text": "A week of candles and no ticks. Hmph. I’m not counting. One small task to light today." },
+      { "id": "tsunneko-cocoa-hanukkah.weekRecap.better-up", "mood": "pleased", "when": ["better"], "text": "You climbed from {before} to {done}, like adding a candle each night. Hmph. Nicely done." },
+      { "id": "tsunneko-cocoa-hanukkah.weekRecap.record-best", "mood": "proud", "when": ["record"], "text": "{done} last week, a record. A sufganiyah before any list this morning. I’m serious." }
+    ],
+    "streaksSafe": [
+      { "id": "tsunneko-cocoa-hanukkah.streaksSafe.streaks-pause", "mood": "pleased", "text": "Today counts, so serve it out. The days off after it pause the daily streaks, so put the to-do list somewhere you can’t see it." },
+      { "id": "tsunneko-cocoa-hanukkah.streaksSafe.streaks-window", "mood": "sleepy", "text": "One more shift today; it counts. Through your time off, your daily streak waits in the menorah unlit, like a candle you haven’t added yet. Paused." }
+    ]
+  }
+}
