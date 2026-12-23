@@ -25,6 +25,15 @@ final class LaunchWindowTests: XCTestCase {
     XCTAssertEqual(window.title, "Projects board")
   }
 
+  /// The Achievements tab lists the visible badges and none of the surprises not yet earned.
+  @MainActor func testOpensTheAchievementsTab() {
+    let window = open("main:achievements", window: "main")
+    XCTAssertEqual(window.title, "Achievements")
+    XCTAssertTrue(window.buttons["First Light"].waitForExistence(timeout: 5))
+    XCTAssertFalse(window.buttons["Black Cat"].exists)
+    XCTAssertFalse(window.staticTexts["Surprises"].exists)
+  }
+
   @MainActor func testOpensSettingsAtATab() {
     let window = open("settings:lists", window: "com_apple_SwiftUI_Settings_window")
     XCTAssertEqual(window.title, "Lists")

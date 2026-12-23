@@ -156,6 +156,14 @@ struct GeneralSettings: View {
         )
         .font(.caption).foregroundStyle(.secondary)
       }
+      Section("Achievements") {
+        Toggle(isOn: $model.settings.achievements) {
+          Text("Earn achievements")
+          Text(
+            "Badges for rituals, tasks, projects and goals, in the main window's Achievements tab, each with the date you earned it. The guide may mention a new one. Turning this off hides them and stops earning new ones; the ones you have stay, and turning it back on adds what you earned meanwhile, without announcing it."
+          )
+        }
+      }
       Section("Ritual reminders") {
         Text(
           "Reminders sends the ritual notifications; the app has none of its own. This creates a \"Rituals\" list with one repeating reminder per weekly or daily ritual at the times above. The Annual Review gets no reminder yet; its banner stays for two weeks."

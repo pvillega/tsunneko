@@ -309,6 +309,54 @@ import Testing
     #expect(try store.achievementAwards().count == 3)
   }
 
+  /// An award as the ledger stores it.
+  func award(
+    _ badge: String, tier: Int = 1, evidence: String, backfill: Bool = false,
+    announced: Bool = false
+  ) -> AchievementAward {
+    let at = Self.date("2026-11-13T12:00:00Z")
+    return AchievementAward(
+      row: Row([
+        "badgeId": badge, "tier": tier, "threshold": 1, "earnedAt": at, "utcOffset": 3600,
+        "evidence": evidence, "rule": "\(badge)@1", "discoveredAt": at, "backfill": backfill,
+        "announced": announced,
+      ]))
+  }
+
+  @Test func oneActionsUnlocksAnnounceOnceAndNameTheActionOnlyWhenShared() {
+    let done = UUID()
+    let other = UUID()
+    let ritual = "ritualLog:\(UUID().uuidString)"
+    // A Done that crosses two badges: both speak, and the bubble belongs to that Done.
+    let fromDone = AchievementAward.announcement([
+      award("getting-things-done", evidence: "history:\(done.uuidString)"),
+      award("plot-twist", evidence: "history:\(done.uuidString)"),
+    ])
+    #expect(fromDone.awards.map(\.tierID) == ["getting-things-done-t1", "plot-twist-t1"])
+    #expect(fromDone.earnedBy == done)
+    // Awards from two actions, or one without a history row, name no action.
+    #expect(
+      AchievementAward.announcement([
+        award("getting-things-done", evidence: "history:\(done.uuidString)"),
+        award("second-wind", evidence: "history:\(other.uuidString)"),
+      ]).earnedBy == nil)
+    #expect(
+      AchievementAward.announcement([award("north-star", evidence: "goal:x")]).earnedBy == nil)
+
+    // The ritual's own reaction speaks for an ordinary tier; a surprise speaks, first, and a
+    // top tier speaks too. Backfill and spoken awards stay silent.
+    let shutdown = AchievementAward.announcement([
+      award("lights-out", evidence: ritual),
+      award("lights-out", tier: 4, evidence: ritual),
+      award("black-cat", evidence: ritual),
+      award("first-light", evidence: ritual, backfill: true),
+      award("change-of-plan", evidence: "history:\(other.uuidString)", announced: true),
+    ])
+    #expect(shutdown.awards.map(\.tierID) == ["black-cat-t1", "lights-out-t4"])
+    #expect(shutdown.awards.map(\.isTopTier) == [false, true])
+    #expect(shutdown.earnedBy == nil)
+  }
+
   // MARK: Observation
 
   final class Box<Value>: @unchecked Sendable {

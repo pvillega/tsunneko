@@ -33,6 +33,21 @@ import XCTest
   }
   func testMainStats() { assertWindow(mainPage(StatsPane(model: model)), size: Self.pageSize) }
 
+  /// The gallery once the sample's history is evaluated, so earned badges are in.
+  func testMainAchievements() {
+    model.achievementMonitor?.waitUntilIdle()
+    model.announceAchievements()
+    assertWindow(mainPage(AchievementsPane(model: model)), size: Self.pageSize)
+  }
+
+  /// A tiered badge's details: each milestone, earned or still ahead. Getting Things Done counts
+  /// from the start of the log, so no date here depends on when the test runs.
+  func testAchievementDetail() {
+    model.achievementMonitor?.waitUntilIdle()
+    let status = model.achievementStatuses.first { $0.badge.id == "getting-things-done" }!
+    assertWindow(AchievementDetail(status: status), size: CGSize(width: 520, height: 780))
+  }
+
   // Each Settings tab's page, without the window's tab bar.
   func testSettingsGeneral() {
     assertWindow(GeneralSettings(model: model), size: Self.settingsSize)

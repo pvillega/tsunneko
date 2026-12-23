@@ -37,6 +37,15 @@ struct AppSettings: Codable, Equatable {
     set { unusedListCheck = newValue }
   }
 
+  /// Whether achievements are earned and shown. Optional so older settings still decode; on
+  /// unless turned off.
+  var achievementsEnabled: Bool?
+
+  var achievements: Bool {
+    get { achievementsEnabled ?? true }
+    set { achievementsEnabled = newValue }
+  }
+
   /// The guide's pack id, or "" when the guide is off. Optional so older settings still decode;
   /// nil means the first bundled pack (Tsunneko).
   var guidePackID: String?

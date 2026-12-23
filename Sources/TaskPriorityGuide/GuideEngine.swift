@@ -52,6 +52,11 @@ public struct GuideMemory: Codable, Equatable, Sendable {
     achievements.append(Queued(achievement: achievement, at: date))
   }
 
+  /// Achievements turned off: unlocks waiting to be remarked on are dropped.
+  public mutating func dropQueuedAchievements() {
+    achievements = []
+  }
+
   mutating func queue(_ events: [GuideEvent], at date: Date) {
     for case .achievementUnlocked(let id, let name, let adoration) in events {
       queue(GuideAchievement(id: id, name: name, adoration: adoration), at: date)

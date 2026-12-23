@@ -61,7 +61,7 @@ extension AppModel {
   }
 
   /// The achievements engine calls this with everything one evaluation unlocked, so a burst
-  /// gives one bubble. Nothing calls it yet. The unlocks wait in the guide's saved memory, so
+  /// gives one bubble (`announceAchievements`). The unlocks wait in the guide's saved memory, so
   /// they survive a closed menu and a relaunch; with the guide off nothing is kept.
   ///
   /// `earnedBy` is the history row of the action that earned them, as in an award's
@@ -79,6 +79,13 @@ extension AppModel {
       for unlock in unlocks { memory.queue(unlock, at: AppClock.now) }
       guideMemory = memory
     }
+  }
+
+  /// Achievements turned off: unlocks still waiting for the guide are never said.
+  func guideDropAchievements() {
+    var memory = guideMemory
+    memory.dropQueuedAchievements()
+    guideMemory = memory
   }
 
   static let guideLastOpenedKey = "guide.lastOpened"

@@ -21,7 +21,10 @@ final class AppModel {
   let service: TaskService
   let dataDirectory: URL
   var settings = AppSettings.load() {
-    didSet { settings.save() }
+    didSet {
+      settings.save()
+      achievementSettingsChanged(from: oldValue)
+    }
   }
   /// The current minute, for views that cannot host a `TimelineView`, such as the menu-bar label.
   var clock = AppClock.now
@@ -54,6 +57,8 @@ final class AppModel {
   var inboxPaneOpen = false
   /// The last wake from sleep, so idle time doesn't count the time the Mac slept.
   var lastWake: Date?
+  /// Earns achievements after each commit while they are on (`AppModel+Achievements`).
+  @ObservationIgnored var achievementMonitor: AchievementMonitor?
   private var timer: Timer?
   private var started = false
 
@@ -101,6 +106,7 @@ final class AppModel {
         }
       }
     }
+    if settings.achievements { startAchievements() }
     // Sync runs from launch, not only once the menu has been opened.
     Task {
       await self.start()

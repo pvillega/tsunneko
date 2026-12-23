@@ -210,6 +210,78 @@ final class FlowTests: XCTestCase {
     XCTAssertFalse(panel.staticTexts[task].waitForExistence(timeout: 2))
   }
 
+  /// The Done that reaches 10 tasks earns Getting Things Done: the guide's one bubble for that
+  /// Done names the badge instead of adding a second, and the badge shows earned in the
+  /// Achievements tab after a relaunch.
+  @MainActor func testTheDoneThatEarnsABadgeSpeaksOnceForIt() {
+    // The sample has too few tasks Now picks during work hours, so add ten to its Work list.
+    let app = PanelSmokeTests.launch(["TP_OPEN": "onboarding:lists"])
+    XCTAssertTrue(app.windows["onboarding"].waitForExistence(timeout: 10))
+    app.terminate()
+    let file = URL(fileURLWithPath: app.launchEnvironment["TP_DATA_DIR"]!)
+      .appendingPathComponent("fake-data.json")
+    var data = (try? JSONSerialization.jsonObject(with: Data(contentsOf: file))) as! [String: Any]
+    let extra: [Any] = (1...10).map { n -> [String: Any] in
+      [
+        "id": "rem-extra-\(n)", "listID": "list-work", "title": "Extra task \(n)", "notes": "",
+        "isCompleted": false,
+      ]
+    }
+    data["reminders"] = (data["reminders"] as! [Any]) + extra
+    try! JSONSerialization.data(withJSONObject: data).write(to: file)
+    app.launch()
+    let window = app.windows["onboarding"]
+    XCTAssertTrue(window.waitForExistence(timeout: 10))
+    Flow.choose("Area: Work", for: "Work", in: window)
+    Flow.choose("Area: Personal", for: "Home", in: window)
+    window.buttons["Next"].click()
+    window.buttons["Next"].click()
+    window.buttons["Apply"].click()
+    let done = window.buttons["Done"]
+    XCTAssertTrue(done.waitForExistence(timeout: 10), window.debugDescription)
+    done.click()
+    XCTAssertTrue(window.waitForNonExistence(timeout: 5))
+
+    let panel = Flow.openPanel(app)
+    var unlock: String?
+    for _ in 0..<12 {
+      guard panel.buttons["Done"].waitForExistence(timeout: 5) else { break }
+      panel.buttons["Done"].click()
+      // The unlock follows the Done's commit within a moment.
+      let deadline = Date().addingTimeInterval(3)
+      while unlock == nil, Date() < deadline {
+        if let text = Flow.bubble(panel, timeout: 0.5), text.contains("Getting Things Done") {
+          unlock = text
+        }
+      }
+      if unlock != nil { break }
+    }
+    XCTAssertNotNil(unlock, "the guide names the badge the Done earned")
+    let bubbles = panel.buttons.matching(NSPredicate(format: "label ENDSWITH ', Not today'"))
+    XCTAssertEqual(bubbles.count, 1, "one bubble for the Done and its badge")
+    let bubbleShot = XCTAttachment(screenshot: panel.screenshot())
+    bubbleShot.name = "The unlock's bubble"
+    bubbleShot.lifetime = .keepAlways
+    add(bubbleShot)
+
+    Flow.relaunch(app)
+    Flow.openPanel(app).buttons["Open the main window"].click()
+    let main = app.windows["main"]
+    XCTAssertTrue(main.waitForExistence(timeout: 5))
+    main.outlines.staticTexts["Achievements"].click()
+    let tile = main.buttons["Getting Things Done"]
+    XCTAssertTrue(tile.waitForExistence(timeout: 5), main.debugDescription)
+    XCTAssertTrue((tile.value as? String)?.hasPrefix("Tier 1 of 8") == true, "\(tile.value ?? "")")
+    tile.click()
+    let sheet = main.sheets.firstMatch
+    XCTAssertTrue(sheet.staticTexts["Getting Things Done"].waitForExistence(timeout: 5))
+    let attachment = XCTAttachment(screenshot: sheet.screenshot())
+    attachment.name = "Getting Things Done after the 10th Done"
+    attachment.lifetime = .keepAlways
+    add(attachment)
+    sheet.buttons["Done"].click()
+  }
+
   /// Drop, from the Now card's Change status menu, removes the task for good.
   @MainActor func testDropRemovesTheTask() {
     let app = Flow.launchSetUp()

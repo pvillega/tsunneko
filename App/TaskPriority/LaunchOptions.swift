@@ -8,8 +8,8 @@ import TaskPriorityCore
 /// - `TP_APPEARANCE=dark` or `light` sets the whole app's appearance, the menu-bar panel included.
 /// - `TP_PANE=now`, `today` or `inbox` is the pane the panel shows when it first opens.
 /// - `TP_OPEN` opens one window at launch, optionally at a given tab or step: `main` or
-///   `main:<tab>` (`goals`, `board`, `someday`, `rituals`, `stats`), `settings` or
-///   `settings:<tab>` (`general`, `areas`, `lists`, `limits`, `guide`, `snapshots`, `data`),
+///   `main:<tab>` (`goals`, `board`, `someday`, `rituals`, `stats`, `achievements`), `settings`
+///   or `settings:<tab>` (`general`, `areas`, `lists`, `limits`, `guide`, `snapshots`, `data`),
 ///   `onboarding` or `onboarding:<step>` (`areas`, `goals`, `lists`, `links`, `calendar`, `apply`),
 ///   `ritual:<kind>` (`dailyPlanning`, `shutdown`, `weeklyReview`, `annualReview`), and `help` or
 ///   `help:<topic>` (a `HelpTopic.ID`, such as `glossary`).

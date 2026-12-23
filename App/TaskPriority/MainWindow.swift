@@ -18,16 +18,22 @@ struct MainWindow: View {
         Label("Someday", systemImage: "moon.zzz").tag(MainTab.someday)
         Label("Rituals", systemImage: "arrow.trianglehead.2.clockwise").tag(MainTab.rituals)
         Label("Stats", systemImage: "chart.bar.xaxis").tag(MainTab.stats)
+        if model.settings.achievements {
+          Label("Achievements", systemImage: "medal").tag(MainTab.achievements)
+        }
       }
       .navigationSplitViewColumnWidth(min: 180, ideal: 200)
     } detail: {
       Group {
-        switch tab {
+        // With achievements off their tab isn't there, so the window shows Goals instead.
+        switch tab == .achievements && !model.settings.achievements ? .goals : tab {
         case .goals: page { GoalsPane(model: model) }.navigationTitle("Goals")
         case .board: BoardView(model: model).navigationTitle("Projects board")
         case .someday: page { SomedayLists(model: model) }.navigationTitle("Someday")
         case .rituals: page { RitualsList(model: model) }.navigationTitle("Rituals")
         case .stats: page { StatsPane(model: model) }.navigationTitle("Stats")
+        case .achievements:
+          page { AchievementsPane(model: model) }.navigationTitle("Achievements")
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -49,7 +55,7 @@ struct MainWindow: View {
 }
 
 enum MainTab: String, CaseIterable {
-  case goals, board, someday, rituals, stats
+  case goals, board, someday, rituals, stats, achievements
 }
 
 /// Someday projects and Someday / Maybe items, with the actions that bring them back. Shown in the

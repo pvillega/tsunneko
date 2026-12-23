@@ -10,7 +10,7 @@ import SwiftUI
 struct HelpTopic: Identifiable {
   enum ID: String, CaseIterable {
     case tutorial, whyReminders, menu, now, inbox, today, mainWindow, goals, rituals, board
-    case stats, guide, settings, data, intelligence, mcp
+    case stats, achievements, guide, settings, data, intelligence, mcp
     case glossary
   }
 
@@ -31,8 +31,8 @@ struct HelpTopic: Identifiable {
 
   static let tutorialTopics: [HelpTopic] = [tutorial, whyReminders]
   static let guideTopics: [HelpTopic] = [
-    menu, now, inbox, today, mainWindow, goals, rituals, board, stats, guide, settings, data,
-    intelligence, mcp,
+    menu, now, inbox, today, mainWindow, goals, rituals, board, stats, achievements, guide,
+    settings, data, intelligence, mcp,
   ]
   static let referenceTopics: [HelpTopic] = [glossary]
   static let all = tutorialTopics + guideTopics + referenceTopics
@@ -275,7 +275,7 @@ extension HelpTopic {
     id: .mainWindow, title: "The main window", symbol: "macwindow",
     blocks: [
       .text(
-        "The window button at the bottom of the menu (**Open the main window**) opens a normal window you can move, resize and keep open beside your work. The sidebar has five tabs, and the window reopens on the last one you used:"
+        "The window button at the bottom of the menu (**Open the main window**) opens a normal window you can move, resize and keep open beside your work. The sidebar has six tabs, and the window reopens on the last one you used:"
       ),
       .bullets([
         "**Goals**: your goals by horizon, and where you add and edit them. See *Goals*.",
@@ -283,6 +283,7 @@ extension HelpTopic {
         "**Someday**: Someday projects, with **Activate**, and Someday / Maybe items, with **Make it a next action**. The Weekly Review's Get creative step shows the same lists.",
         "**Rituals**: **Start** for Daily planning, Shutdown, Weekly Review and Annual Review at any time, and **Open** for **Set up (onboarding)**.",
         "**Stats**: what you got done, by week, month or year. See *Stats*.",
+        "**Achievements**: the badges you have earned and the ones still ahead. It is there only while **Earn achievements** is on. See *Achievements*.",
       ]),
       .text(
         "Now, Today, Inbox and capture stay in the menu-bar window, where they are one click away."
@@ -436,6 +437,33 @@ extension HelpTopic {
       ]),
     ])
 
+  static let achievements = HelpTopic(
+    id: .achievements, title: "Achievements", symbol: "medal",
+    blocks: [
+      .text(
+        "The **Achievements** tab of the main window shows badges for what you have done: rituals, tasks, projects and goals. Each badge is a coin with one guide on it, the same on every tier. Achievements are on unless you turn off **Earn achievements** in Settings › General."
+      ),
+      .bullets([
+        "Most badges have milestones, such as 1, 10, 50 and 150 days of Daily planning. They count everything you have ever done, never days in a row, so a break costs nothing. The coin's rim fills in with each milestone and turns gold at the last one.",
+        "A badge you haven't earned yet shows greyed with a lock and how far along you are. Click any coin to see what earns it, each milestone and the date you reached it.",
+        "Some badges are surprises. They don't show at all, not even as a locked coin, until you earn one.",
+        "Each date is when you actually did the thing that earned it, from Tsunneko's history, never when the app noticed. A badge needs a dated record: history from before the app kept what a badge needs doesn't count, and the badge's details say from when it counts.",
+        "Undoing a Done can lower a count, but a badge already earned stays, with its date.",
+      ]),
+      .heading("What the guide says"),
+      .text(
+        "When you earn a badge, your guide may mention it the next time you open the menu, in one bubble however many you earned at once. A badge earned by a Done replaces that Done's reaction instead of adding a second bubble. Finishing a ritual, checking in on a goal or closing a goal keeps its own reaction; a new top tier or a surprise is still mentioned. A last milestone gets a warmer remark."
+      ),
+      .bullets([
+        "On **Quiet** the guide keeps new badges to itself; they wait for a chattier setting, for up to 7 days (60 for a last milestone). It mentions at most 3 a day.",
+        "With the guide **Off**, badges are earned in silence and only show in the tab.",
+        "Badges earned before you first opened this version, or while achievements were off, are added with their real dates but never announced.",
+      ]),
+      .text(
+        "Turning **Earn achievements** off hides the tab and stops earning; what you have earned stays. Stats are not affected."
+      ),
+    ])
+
   static let guide = HelpTopic(
     id: .guide, title: "The guide", symbol: "cat",
     blocks: [
@@ -477,6 +505,7 @@ extension HelpTopic {
         "You clarify the last item of an inbox that held 5 or more: once a day.",
         "You click **Swap to this project**: once per project a day.",
         "You drop a task that is 14 days old or more: at most once an hour. Younger tasks drop in silence.",
+        "You earn a badge, wherever you did it: it waits for your next opening, and comes before everything but a heads-up. See *Achievements*.",
       ]),
       .heading("When it stays quiet"),
       .bullets([
@@ -495,7 +524,7 @@ extension HelpTopic {
     id: .settings, title: "Settings", symbol: "gearshape",
     blocks: [
       .bullets([
-        "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, and **Show the Now task in the menu bar**, on by default); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates; **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
+        "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, and **Show the Now task in the menu bar**, on by default); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates; **Earn achievements** (on by default; see *Achievements*); **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
         "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent), the goal it serves (**No goal** or one active goal) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
         "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**. Below it, **Check for unused lists every 15 days** (on by default) flags your lists with nothing left to do; see *Reminders and Calendar*.",
         "**Guide**: which guide speaks, grouped by theme, or **Off**, with the chosen guide's picture and how it talks; **How much it talks** (Quiet, Normal or Chatty; Normal unless you change it), and when the inbox counts as too full (10 items, or an oldest item older than 3 days, unless you change them).",
@@ -598,6 +627,10 @@ extension HelpTopic {
       .term(
         "Goal",
         "An outcome you have committed to, with a Done when, a reason, an area and a horizon. Projects serve it. Active, Achieved or Dropped; no someday state. Kept only in Tsunneko."
+      ),
+      .term(
+        "Achievement",
+        "A badge for something you did, shown in the main window's Achievements tab with the date you earned it. Many have milestones (tiers); some are surprises that stay hidden until earned. Earned badges never expire."
       ),
       .term(
         "Guide",

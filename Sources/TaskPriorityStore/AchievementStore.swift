@@ -44,6 +44,54 @@ public struct AchievementAward: Hashable, Sendable {
   }
 }
 
+extension AchievementAward {
+  /// The stable ID of this tier, the badge's ID and its tier as in the art (`first-light-t2`),
+  /// so each tier is announced once and a later tier isn't taken for an earlier one.
+  public var tierID: String { "\(badgeID)-t\(tier)" }
+
+  /// The top tier of a badge with several: the gold rim. Rare enough for the guide's adoration.
+  public var isTopTier: Bool {
+    guard let thresholds = badge?.thresholds, thresholds.count > 1 else { return false }
+    return tier == thresholds.count
+  }
+
+  /// The history row of the action that earned it, from `history:<id>` evidence: for a Done,
+  /// its completion ID. Nil for a ritual, a check-in or a goal's creation.
+  public var actionID: UUID? {
+    let prefix = "history:"
+    guard evidence.hasPrefix(prefix) else { return nil }
+    return UUID(uuidString: String(evidence.dropFirst(prefix.count)))
+  }
+
+  /// Earned by finishing a ritual, checking in on a goal or closing one: actions the guide
+  /// already reacts to, so that reaction is the action's one chance to speak.
+  var actionHasItsOwnReaction: Bool {
+    evidence.hasPrefix("ritualLog:") || evidence.hasPrefix("goalCheckIn:")
+      || badgeID == "graceful-exit" || badgeID == "achieved"
+  }
+
+  /// What the guide announces of the awards one evaluation found, hidden surprises first, and
+  /// the action they all came from. Backfilled and already announced awards stay silent, and so
+  /// does a visible badge's ordinary tier earned by an action with its own reaction; a top tier
+  /// or a surprise is announced anyway. The action is named only when every announced award
+  /// shares the same `history:<id>`, so a Done and the unlock it earned count as one bubble.
+  public static func announcement(_ awards: [AchievementAward]) -> (
+    awards: [AchievementAward], earnedBy: UUID?
+  ) {
+    let spoken = awards.filter {
+      !$0.backfill && !$0.announced
+        && ($0.isTopTier || $0.badge?.isHidden == true || !$0.actionHasItsOwnReaction)
+    }
+    let ordered =
+      spoken.filter { $0.badge?.isHidden == true }
+      + spoken.filter {
+        $0.badge?.isHidden != true
+      }
+    let actions = Set(spoken.map(\.actionID))
+    return (ordered, actions.count == 1 ? actions.first! : nil)
+  }
+}
+
 /// A badge as the gallery shows it: earned tiers with their dates, the count now and the next
 /// threshold. Hidden badges appear only once earned.
 public struct AchievementStatus: Hashable, Sendable {
