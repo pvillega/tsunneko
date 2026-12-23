@@ -38,6 +38,51 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
   }
 }
 
+/// Starts a sync pass on another thread whenever a reminder is created, as the app's change
+/// observer does, and gives it a moment to run before the create returns.
+final class SyncingReminders: ReminderWriter, @unchecked Sendable {
+  let base: FakeReminders
+  let sync: @Sendable (String, String, String) throws -> Void
+  private let done = DispatchSemaphore(value: 0)
+  private let lock = NSLock()
+  private var pending = 0
+  private var failure: (any Error)?
+
+  init(_ base: FakeReminders, sync: @escaping @Sendable (String, String, String) throws -> Void) {
+    self.base = base
+    self.sync = sync
+  }
+
+  func createReminder(title: String, notes: String, listID: String) throws -> String {
+    let id = try base.createReminder(title: title, notes: notes, listID: listID)
+    lock.withLock { pending += 1 }
+    let (sync, done, lock) = (sync, done, lock)
+    Thread {
+      do { try sync(id, title, listID) } catch { lock.withLock { self.failure = error } }
+      done.signal()
+    }.start()
+    // Long enough for an unblocked pass to finish before the caller saves.
+    if done.wait(timeout: .now() + 0.5) == .success { lock.withLock { pending -= 1 } }
+    return id
+  }
+  /// Waits for passes still running and rethrows the first failure.
+  func finish() throws {
+    while lock.withLock({ pending }) > 0 {
+      done.wait()
+      lock.withLock { pending -= 1 }
+    }
+    if let failure = lock.withLock({ failure }) { throw failure }
+  }
+  func updateReminder(id: String, title: String?, notes: String?, listID: String?) throws {
+    try base.updateReminder(id: id, title: title, notes: notes, listID: listID)
+  }
+  func setCompleted(id: String, _ completed: Bool) throws {
+    try base.setCompleted(id: id, completed)
+  }
+  func stopRepeating(id: String) throws {}
+  func createList(title: String) throws -> String { try base.createList(title: title) }
+}
+
 @Suite struct TaskServiceTests {
   let now = Date(timeIntervalSince1970: 1_797_000_000)
   let calendar: Calendar = {
@@ -97,6 +142,43 @@ final class FakeReminders: ReminderWriter, @unchecked Sendable {
     #expect(reminders.lists[reminder.listID] == "Waiting For · Tsunneko")
     #expect(reminder.notes == "Project: Alpha")
     #expect(clarified.waitingFor == "Bob")
+  }
+
+  @Test func waitingInAProjectKeepsTheOwnersNotes() throws {
+    var item = try service.capture("contract from Ana", calendar: calendar, now: now)[0]
+    item.notes = "Door code 4821"
+    try service.store.save(item, at: now)
+    let answer = Clarification(
+      title: "Contract from Ana", outcome: .waiting(who: "Ana", followUp: nil),
+      projectID: alpha.id)
+    let clarified = try service.clarify(item.id, answer, now: now)
+    #expect(clarified.notes == "Door code 4821\nProject: Alpha")
+    #expect(try service.store.task(id: item.id)?.notes == "Door code 4821\nProject: Alpha")
+    #expect(reminders.items[clarified.reminderID!]!.notes == "Door code 4821\nProject: Alpha")
+    // Clarifying again does not add the line twice.
+    let again = try service.clarify(item.id, answer, now: now)
+    #expect(again.notes == "Door code 4821\nProject: Alpha")
+  }
+
+  /// A sync pass that starts while clarify writes the new reminder waits for clarify's save,
+  /// so it sees the reminder as known instead of importing it as a second task.
+  @Test func syncDuringClarifyDoesNotImportTheNewReminder() throws {
+    let store = service.store
+    let syncing = SyncingReminders(reminders) { id, title, listID in
+      let roles = Dictionary(
+        uniqueKeysWithValues: try store.appLists().map { ($0.listID, $0.role) })
+      let result = try store.reconcile(
+        reminders: [ReminderEntry(id: id, listID: listID, title: title)], roles: roles,
+        projectAreas: [alpha.id: work.id], now: now)
+      try store.apply(result, at: now)
+    }
+    let racing = TaskService(store: store, reminders: syncing)
+    let item = try racing.capture("Draft spec", calendar: calendar, now: now)[0]
+    let clarified = try racing.clarify(
+      item.id, Clarification(title: "Draft spec", outcome: .next, projectID: alpha.id), now: now)
+    try syncing.finish()
+    #expect(try store.tasks().map(\.id) == [item.id])
+    #expect(try store.task(id: item.id)?.reminderID == clarified.reminderID)
   }
 
   @Test func aReminderInTheOwnersListIsNotWrittenWhenOnlyTheStatusChanges() throws {

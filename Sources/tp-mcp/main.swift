@@ -200,8 +200,8 @@ func request(_ name: String, _ arguments: [String: Value]?) throws -> IPCRequest
   case "snooze": return .snooze(try decode(SnoozeRequest.self, arguments))
   case "status":
     let args = try decode(StatusArgs.self, arguments)
-    guard let status = TaskItem.Status(rawValue: args.status), status != .inbox, status != .done
-    else {
+    // The app refuses inbox and done with the same message (`IPCHandler`).
+    guard let status = TaskItem.Status(rawValue: args.status) else {
       throw IPCError.badMessage("status must be next, waiting, someday or dropped.")
     }
     return .status(id: args.id, status: status)

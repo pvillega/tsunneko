@@ -19,7 +19,7 @@ public struct IPCHandler: Sendable {
 
   public init(
     service: TaskService, engineContext: @escaping @Sendable (Date) throws -> EngineContext,
-    changed: @escaping @Sendable () -> Void = {}, calendar: Calendar = .current,
+    changed: @escaping @Sendable () -> Void = {}, calendar: Calendar = .autoupdatingCurrent,
     clock: @escaping @Sendable () -> Date = { Date() },
     statsConfig: (@Sendable () -> StatsConfig)? = nil,
     streaks: (@Sendable (Date) throws -> [Streak])? = nil
@@ -71,6 +71,10 @@ public struct IPCHandler: Sendable {
         changed()
         return .task(try summary(record))
       case .status(let id, let status):
+        // Done goes through `complete`, which logs the work; back to the inbox is not an action.
+        guard status != .inbox, status != .done else {
+          throw IPCError.badMessage("status must be next, waiting, someday or dropped.")
+        }
         let record = try service.setStatus(id, status, now: now)
         changed()
         return .task(try summary(record))
@@ -208,18 +212,27 @@ public struct IPCHandler: Sendable {
       guard value.min >= 0, value.min <= value.likely, value.likely <= value.max else {
         throw IPCError.badMessage("The estimate needs 0 ≤ min ≤ likely ≤ max minutes.")
       }
+      // Minutes worked are summed, so an unbounded estimate could overflow every refresh.
+      guard value.max <= Self.maxEstimate else {
+        throw IPCError.badMessage(
+          "The estimate's max can be at most \(Self.maxEstimate) minutes (a week).")
+      }
       estimate = EstimateRange(min: value.min, likely: value.likely, max: value.max)
     }
     let answer = Clarification(
       title: request.title ?? record.title, outcome: outcome,
       areaID: try request.area.map { try resolveArea($0).id } ?? record.areaId,
-      projectID: try request.project.map { try resolveProject($0).id } ?? record.projectId,
+      // An area without a project means the area's single actions, not the old project.
+      projectID: try request.project.map { try resolveProject($0).id }
+        ?? (request.area == nil ? record.projectId : nil),
       deferUntil: request.deferUntil ?? record.deferUntil,
       deadline: request.deadline ?? record.deadline, time: request.time ?? record.time,
       timedKind: request.timedKind ?? record.timedKind,
       estimate: estimate ?? record.item?.estimate)
     return try service.clarify(request.id, answer, now: now)
   }
+
+  static let maxEstimate = 7 * 24 * 60
 
   private func resolveProject(_ name: String) throws -> ProjectRecord {
     let projects = try service.store.projects()

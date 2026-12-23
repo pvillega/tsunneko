@@ -133,42 +133,53 @@ public struct TaskService: Sendable {
   /// Applies a clarification and puts the entry in Reminders, in the list its outcome calls for.
   @discardableResult
   public func clarify(_ id: UUID, _ answer: Clarification, now: Date) throws -> TaskRecord {
-    var record = try task(id)
-    let wasInbox = record.status == .inbox
-    let project = try answer.projectID.flatMap { id in try store.projects().first { $0.id == id } }
-    record.title = answer.title
-    record.projectId = project?.id
-    record.areaId = project?.areaId ?? answer.areaID ?? record.areaId
-    record.deferUntil = answer.deferUntil
-    record.deadline = answer.deadline
-    record.time = answer.time
-    record.timedKind = answer.timedKind
-    record.estimateMin = answer.estimate?.min
-    record.estimateLikely = answer.estimate?.likely
-    record.estimateMax = answer.estimate?.max
+    // Held until the save, so a sync pass cannot import the new reminder as a second task.
+    // Released before the trailing complete or setStatus, which take it themselves.
+    let record = try store.completionLock.withLock {
+      var record = try task(id)
+      let wasInbox = record.status == .inbox
+      let project = try answer.projectID.flatMap { id in try store.projects().first { $0.id == id }
+      }
+      record.title = answer.title
+      record.projectId = project?.id
+      record.areaId = project?.areaId ?? answer.areaID ?? record.areaId
+      record.deferUntil = answer.deferUntil
+      record.deadline = answer.deadline
+      record.time = answer.time
+      record.timedKind = answer.timedKind
+      record.estimateMin = answer.estimate?.min
+      record.estimateLikely = answer.estimate?.likely
+      record.estimateMax = answer.estimate?.max
 
-    switch answer.outcome {
-    case .next, .done, .drop:
-      guard record.areaId != nil else { throw TaskServiceError.needsArea }
-      record.status = .next
-    case .waiting(let who, let followUp):
-      record.status = .waiting
-      record.waitingFor = who
-      record.followUp = followUp
-      // The project name goes in the notes so it shows in Reminders (C35).
-      if let project { record.notes = "Project: \(project.name)" }
-    case .someday:
-      record.status = .someday
+      switch answer.outcome {
+      case .next, .done, .drop:
+        guard record.areaId != nil else { throw TaskServiceError.needsArea }
+        record.status = .next
+      case .waiting(let who, let followUp):
+        record.status = .waiting
+        record.waitingFor = who
+        record.followUp = followUp
+        // The project name goes in the notes so it shows in Reminders (C35), after the owner's.
+        if let project {
+          let line = "Project: \(project.name)"
+          if !record.notes.components(separatedBy: "\n").contains(line) {
+            record.notes = record.notes.isEmpty ? line : "\(record.notes)\n\(line)"
+          }
+        }
+      case .someday:
+        record.status = .someday
+      }
+      try placeReminder(&record, title: record.title, notes: record.notes, now: now)
+      try store.save(
+        record, at: now,
+        logging: wasInbox
+          ? [
+            HistoryRecord(
+              taskId: id, projectId: record.projectId, kind: .clarified, at: now,
+              detail: record.status.rawValue)
+          ] : [])
+      return record
     }
-    try placeReminder(&record, title: record.title, notes: record.notes, now: now)
-    try store.save(
-      record, at: now,
-      logging: wasInbox
-        ? [
-          HistoryRecord(
-            taskId: id, projectId: record.projectId, kind: .clarified, at: now,
-            detail: record.status.rawValue)
-        ] : [])
     switch answer.outcome {
     case .done: return try complete(id, now: now)
     case .drop: return try setStatus(id, .dropped, now: now)
@@ -280,6 +291,8 @@ public struct TaskService: Sendable {
   public func snooze(_ id: UUID, until: Date, resumeNote: String? = nil, now: Date) throws
     -> TaskRecord
   {
+    store.completionLock.lock()
+    defer { store.completionLock.unlock() }
     var record = try task(id)
     record.snoozedUntil = until
     if let resumeNote, !resumeNote.isEmpty { record.resumeNote = resumeNote }
@@ -364,15 +377,18 @@ public struct TaskService: Sendable {
   /// never reached Reminders, soft-deleted. Nothing is hard-deleted (Q4).
   @discardableResult
   public func merge(_ duplicateID: UUID, into keepID: UUID, now: Date) throws -> TaskRecord {
-    let duplicate = try task(duplicateID)
-    var keep = try task(keepID)
-    let line = "Merged: \(duplicate.title)"
-    keep.notes = keep.notes.isEmpty ? line : "\(keep.notes)\n\(line)"
-    if keep.possibleDuplicateOf == duplicateID { keep.possibleDuplicateOf = nil }
-    if let reminderID = keep.reminderID {
-      try reminders.updateReminder(id: reminderID, title: nil, notes: keep.notes, listID: nil)
+    let (duplicate, keep) = try store.completionLock.withLock {
+      let duplicate = try task(duplicateID)
+      var keep = try task(keepID)
+      let line = "Merged: \(duplicate.title)"
+      keep.notes = keep.notes.isEmpty ? line : "\(keep.notes)\n\(line)"
+      if keep.possibleDuplicateOf == duplicateID { keep.possibleDuplicateOf = nil }
+      if let reminderID = keep.reminderID {
+        try reminders.updateReminder(id: reminderID, title: nil, notes: keep.notes, listID: nil)
+      }
+      try store.save(keep, at: now)
+      return (duplicate, keep)
     }
-    try store.save(keep, at: now)
     // The drop and its merge marker are saved together.
     let marker = HistoryRecord(
       taskId: duplicateID, projectId: duplicate.projectId, kind: .dropped, at: now,
@@ -387,6 +403,8 @@ public struct TaskService: Sendable {
 
   /// Records the possible-duplicate flag, or clears it when the owner says it isn't one.
   public func flagDuplicate(_ id: UUID, of other: UUID?, now: Date) throws {
+    store.completionLock.lock()
+    defer { store.completionLock.unlock() }
     var record = try task(id)
     record.possibleDuplicateOf = other
     try store.save(record, at: now)

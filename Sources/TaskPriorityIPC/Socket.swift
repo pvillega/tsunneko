@@ -170,6 +170,8 @@ public final class IPCServer: @unchecked Sendable {
   public let handler: IPCHandler
   private let lock = NSLock()
   private var listener: Int32 = -1
+  /// `accept` on the listener; tests replace it to make it fail. Set before `start`.
+  var acceptConnection: @Sendable (Int32) -> Int32 = { accept($0, nil, nil) }
 
   public init(path: String, handler: IPCHandler) {
     self.path = path
@@ -204,10 +206,18 @@ public final class IPCServer: @unchecked Sendable {
 
   private func acceptLoop(_ fd: Int32) {
     while true {
-      let connection = accept(fd, nil, nil)
+      let connection = acceptConnection(fd)
       if connection < 0 {
-        if errno == EINTR { continue }
-        return
+        let code = errno
+        // Only `stop` ends the loop; a failed accept leaves the listener open.
+        guard lock.withLock({ listener == fd }) else { return }
+        switch code {
+        case EINTR, ECONNABORTED: continue
+        default:
+          // Out of descriptors (EMFILE, ENFILE) or another passing failure: wait, then retry.
+          usleep(100_000)
+          continue
+        }
       }
       serve(connection)
     }

@@ -200,6 +200,97 @@ final class Counter: @unchecked Sendable {
     #expect(reminders.items.isEmpty)
   }
 
+  @Test func estimatesOverAWeekAreRefused() throws {
+    defer { cleanUp() }
+    guard case .tasks(let items) = try client.send(.capture(text: "Draft spec #alpha")) else {
+      Issue.record("capture")
+      return
+    }
+    let week = 7 * 24 * 60
+    let huge = ClarifyRequest(
+      id: items[0].id, outcome: .next, estimate: Estimate(min: 0, likely: 60, max: week + 1))
+    guard case .failure(let message) = try client.send(.clarify(huge)) else {
+      Issue.record("expected a failure")
+      return
+    }
+    #expect(message.contains("at most \(week) minutes"))
+    #expect(try store.task(id: items[0].id)?.status == .inbox)
+    let longest = ClarifyRequest(
+      id: items[0].id, outcome: .next, estimate: Estimate(min: 0, likely: 60, max: week))
+    guard case .task = try client.send(.clarify(longest)) else {
+      Issue.record("a week is allowed")
+      return
+    }
+  }
+
+  @Test func statusOverTheSocketRefusesDoneAndInbox() throws {
+    defer { cleanUp() }
+    guard case .tasks(let items) = try client.send(.capture(text: "Draft spec #alpha")),
+      case .task = try client.send(.clarify(ClarifyRequest(id: items[0].id, outcome: .next)))
+    else {
+      Issue.record("capture and clarify")
+      return
+    }
+    let refusal = IPCResponse.failure(
+      "\(IPCError.badMessage("status must be next, waiting, someday or dropped."))")
+    #expect(try client.send(.status(id: items[0].id, status: .done)) == refusal)
+    #expect(try client.send(.status(id: items[0].id, status: .inbox)) == refusal)
+    #expect(try store.task(id: items[0].id)?.status == .next)
+    #expect(try store.history(since: .distantPast).filter { $0.kind == .done }.isEmpty)
+  }
+
+  @Test func clarifyWithAnAreaAndNoProjectLeavesTheProject() throws {
+    defer { cleanUp() }
+    guard case .tasks(let items) = try client.send(.capture(text: "Draft spec #alpha")) else {
+      Issue.record("capture")
+      return
+    }
+    #expect(items[0].project == "Alpha")
+    guard
+      case .task(let clarified) = try client.send(
+        .clarify(ClarifyRequest(id: items[0].id, outcome: .next, area: "Work")))
+    else {
+      Issue.record("clarify")
+      return
+    }
+    #expect(clarified.project == nil && clarified.area == "Work")
+    #expect(try store.task(id: items[0].id)?.projectId == nil)
+  }
+
+  @Test func handlerFollowsTheSystemCalendarByDefault() throws {
+    defer { cleanUp() }
+    let handler = IPCHandler(
+      service: TaskService(store: store, reminders: reminders),
+      engineContext: { _ in throw CancellationError() })
+    #expect(handler.calendar == Calendar.autoupdatingCurrent)
+  }
+
+  @Test func serverKeepsAcceptingAfterAFailedAccept() throws {
+    defer { cleanUp() }
+    let path = directory.appendingPathComponent("retry.sock").path
+    let retrying = IPCServer(path: path, handler: server.handler)
+    let failures = Counter()
+    retrying.acceptConnection = { fd in
+      failures.bump()
+      switch failures.value {
+      case 1:
+        errno = EMFILE
+        return -1
+      case 2:
+        errno = ECONNABORTED
+        return -1
+      default: return accept(fd, nil, nil)
+      }
+    }
+    try retrying.start()
+    defer { retrying.stop() }
+    guard case .now = try IPCClient(path: path, timeoutSeconds: 5).send(.now) else {
+      Issue.record("now")
+      return
+    }
+    #expect(failures.value >= 3)
+  }
+
   @Test func socketIsPrivateAndClientSeesWhenTheAppIsNotRunning() throws {
     defer { cleanUp() }
     let attributes = try FileManager.default.attributesOfItem(atPath: server.path)
