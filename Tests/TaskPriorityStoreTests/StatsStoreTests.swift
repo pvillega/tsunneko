@@ -794,6 +794,15 @@ import Testing
     #expect(Store.csvNumber(1e20) == "1e+20")
   }
 
+  @Test func csvTurnsFormulasIntoTextButKeepsNumbers() {
+    #expect(Store.csvField("=HYPERLINK(\"x\")") == "\"'=HYPERLINK(\"\"x\"\")\"")
+    #expect(Store.csvField("@SUM(A1)") == "'@SUM(A1)")
+    #expect(Store.csvField("+1 call") == "'+1 call")
+    #expect(Store.csvField("-3") == "-3")
+    #expect(Store.csvField("-2.5") == "-2.5")
+    #expect(Store.csvField("Plan = done") == "Plan = done")
+  }
+
   @Test func csvQuotesEveryLineBreak() {
     #expect(Store.csvField("A\r\nB") == "\"A\r\nB\"")
     #expect(Store.csvField("Plain") == "Plain")

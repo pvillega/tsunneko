@@ -424,6 +424,14 @@ extension Store {
   }
 
   static func csvField(_ text: String) -> String {
+    var text = text
+    // A name from a shared Reminders list such as "=HYPERLINK(…)" would run as a spreadsheet
+    // formula; a leading ' makes it text. Numbers, negative ones included, stay as they are.
+    if let first = text.unicodeScalars.first, "=+-@\t\r".unicodeScalars.contains(first),
+      Double(text) == nil
+    {
+      text = "'" + text
+    }
     // Scalars, not Characters: Swift reads \r\n as one Character, equal to neither.
     guard text.unicodeScalars.contains(where: { ",\"\n\r".unicodeScalars.contains($0) }) else {
       return text

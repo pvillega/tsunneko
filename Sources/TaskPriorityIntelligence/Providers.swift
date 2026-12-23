@@ -75,7 +75,8 @@ enum ModelJSON {
     var result: [String: EstimateRange] = [:]
     for item in estimates.estimates where known.contains(item.id) {
       let values = [item.min, item.likely, item.max].map { Swift.max(0, $0) }.sorted()
-      guard values[2] > 0 else { continue }
+      // Over a week is no estimate for one action, and huge values overflow the load sums.
+      guard values[2] > 0, values[2] <= 7 * 24 * 60 else { continue }
       result[item.id] = EstimateRange(min: values[0], likely: values[1], max: values[2])
     }
     return result
@@ -220,7 +221,12 @@ public struct CodexProvider: EstimateProvider, DuplicateFinder {
   func arguments(prompt: String, schema: URL, output: URL) -> [String] {
     [
       "exec", "--skip-git-repo-check", "--ephemeral", "-m", model.id,
-      "-c", "model_reasoning_effort=\(model.effort)", "--output-schema", schema.path,
+      "-c", "model_reasoning_effort=\(model.effort)",
+      // Task titles can come from shared lists or MCP clients, so a prompt injection must not
+      // reach the owner's Codex config (MCP servers, sandbox, approvals), the web or the disk.
+      "--ignore-user-config", "--ignore-rules", "--sandbox", "read-only",
+      "-c", #"web_search="disabled""#, "-C", schema.deletingLastPathComponent().path,
+      "--output-schema", schema.path,
       "-o", output.path, prompt,
     ]
   }

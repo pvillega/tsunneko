@@ -58,6 +58,13 @@ targets:
         NSLocationWhenInUseUsageDescription: Tsunneko estimates travel time to events that have a location, with Apple Maps.
         NSLocationUsageDescription: Tsunneko estimates travel time to events that have a location, with Apple Maps.
         NSCalendarsFullAccessUsageDescription: Tsunneko reads your calendar to work around fixed commitments. It never changes events.
+    # The hardened runtime (Release) asks for these before macOS shows the Reminders, Calendar
+    # and location prompts; Reminders access goes through the calendars entitlement.
+    entitlements:
+      path: TaskPriority/TaskPriority.entitlements
+      properties:
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.personal-information.location: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority
@@ -74,6 +81,10 @@ targets:
       configs:
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority.debug
+        # Without it another process of yours could load code into the app (DYLD_INSERT_LIBRARIES)
+        # and use its Reminders and Calendar permission. Debug stays off so tests can host in it.
+        Release:
+          ENABLE_HARDENED_RUNTIME: YES
   tp-mcp:
     type: tool
     platform: macOS

@@ -223,6 +223,35 @@ final class Counter: @unchecked Sendable {
     }
   }
 
+  @Test func captureAndTitlesAreBounded() throws {
+    defer { cleanUp() }
+    let flood = Array(repeating: "a", count: 51).joined(separator: "\n")
+    guard case .failure(let message) = try client.send(.capture(text: flood)) else {
+      Issue.record("51 lines were captured")
+      return
+    }
+    #expect(message.contains("at most 50 lines"))
+    let long = String(repeating: "b", count: 16 * 1024 + 1)
+    guard case .failure = try client.send(.capture(text: long)) else {
+      Issue.record("more than 16 KB was captured")
+      return
+    }
+    #expect(try store.tasks(statuses: [.inbox]).isEmpty)
+    let fifty = Array(repeating: "c", count: 50).joined(separator: "\n")
+    guard case .tasks(let items) = try client.send(.capture(text: fifty)) else {
+      Issue.record("50 lines are allowed")
+      return
+    }
+    #expect(items.count == 50)
+    let renamed = ClarifyRequest(
+      id: items[0].id, title: String(repeating: "d", count: 501), outcome: .next)
+    guard case .failure = try client.send(.clarify(renamed)) else {
+      Issue.record("a 501-character title was saved")
+      return
+    }
+    #expect(try store.task(id: items[0].id)?.title == "c")
+  }
+
   @Test func statusOverTheSocketRefusesDoneAndInbox() throws {
     defer { cleanUp() }
     guard case .tasks(let items) = try client.send(.capture(text: "Draft spec #alpha")),

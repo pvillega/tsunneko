@@ -54,6 +54,32 @@ struct FakeCodex: CommandRunner {
     #expect(args.last?.contains("c: Pay invoice for Acme") == true)
   }
 
+  @Test func codexRunsWithoutTheOwnersConfigWebOrWriteAccess() async throws {
+    let fake = FakeCodex(answer: #"{"estimates":[]}"#)
+    let provider = CodexProvider(executable: URL(fileURLWithPath: "/bin/codex"), runner: fake)
+    _ = try await provider.estimate(tasks)
+    let args = fake.seen.arguments
+    func value(after flag: String) -> String? {
+      args.firstIndex(of: flag).flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil }
+    }
+    #expect(args.contains("--ignore-user-config") && args.contains("--ignore-rules"))
+    #expect(value(after: "--sandbox") == "read-only")
+    #expect(args.contains(#"web_search="disabled""#))
+    // The working directory is the call's own empty folder, not the app's (often "/").
+    let schema = try #require(value(after: "--output-schema"))
+    #expect(value(after: "-C") == URL(fileURLWithPath: schema).deletingLastPathComponent().path)
+  }
+
+  @Test func estimatesOverAWeekAreDropped() async throws {
+    let fake = FakeCodex(
+      answer:
+        #"{"estimates":[{"id":"a","min":10,"likely":20,"max":10081},{"id":"b","min":60,"likely":600,"max":10080}]}"#
+    )
+    let provider = CodexProvider(executable: URL(fileURLWithPath: "/bin/codex"), runner: fake)
+    #expect(
+      try await provider.estimate(tasks) == ["b": EstimateRange(min: 60, likely: 600, max: 10080)])
+  }
+
   @Test func duplicateGroupsKeepOnlyRealGroups() async throws {
     let fake = FakeCodex(
       answer: #"{"duplicate_groups":[["a","b","a"],["c"],["b","c"],["x","y"]]}"#)

@@ -43,6 +43,14 @@ public struct IPCHandler: Sendable {
     do {
       switch request {
       case .capture(let text):
+        // One call is one capture, not a bulk import that could flood the inbox.
+        guard text.utf8.count <= Self.maxCaptureBytes,
+          text.split(whereSeparator: \.isNewline).count <= Self.maxCaptureLines
+        else {
+          throw IPCError.badMessage(
+            "Capture at most \(Self.maxCaptureLines) lines and \(Self.maxCaptureBytes) bytes at once."
+          )
+        }
         let created = try service.capture(text, calendar: calendar, now: now)
         guard !created.isEmpty else { return .failure("Nothing to capture.") }
         changed()
@@ -207,6 +215,9 @@ public struct IPCHandler: Sendable {
       }
       outcome = .waiting(who: who, followUp: request.followUp)
     }
+    if let title = request.title, title.count > Self.maxTitleLength {
+      throw IPCError.badMessage("A title can be at most \(Self.maxTitleLength) characters.")
+    }
     var estimate: EstimateRange?
     if let value = request.estimate {
       guard value.min >= 0, value.min <= value.likely, value.likely <= value.max else {
@@ -233,6 +244,9 @@ public struct IPCHandler: Sendable {
   }
 
   static let maxEstimate = 7 * 24 * 60
+  static let maxCaptureLines = 50
+  static let maxCaptureBytes = 16 * 1024
+  static let maxTitleLength = 500
 
   private func resolveProject(_ name: String) throws -> ProjectRecord {
     let projects = try service.store.projects()
