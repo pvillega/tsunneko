@@ -356,7 +356,8 @@ def check_commit(commit, parent):
                     f"Changed values outside the tests in `{path}`, such as fixtures and helpers: "
                     f"{values_change(lost, Counter(new_outside) - Counter(old_outside))}", [path, base]))
             edits.append((path, old, new))
-        if path.startswith((".github/", "Tests/TaskPriorityInvariants")) or path in (".agents/setup", ".agents/resume", ".swift-version") \
+        # App/SnapshotSupport holds the snapshot comparison limits; loosening them weakens every snapshot.
+        if path.startswith((".github/", "Tests/TaskPriorityInvariants", "App/SnapshotSupport/")) or path in (".agents/setup", ".agents/resume", ".swift-version") \
                 or base == "xcmutate.accepted.json" or "/__Snapshots__/" in f"/{path}":
             verb = {"A": "Added", "D": "Deleted"}.get(status, "Changed")
             findings.append(Finding(f"{verb} protected file `{path}`", [path, base]))

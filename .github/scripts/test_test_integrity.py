@@ -420,6 +420,18 @@ class TestIntegrityTests(unittest.TestCase):
         report = self.assertFails(self.repo.commit("No hook", {".agents/resume": "#!/usr/bin/env bash\n"}))
         self.assertIn("Added protected file `.agents/resume`", report)
 
+    def test_loosening_the_snapshot_limit_fails_unless_declared(self):
+        path = "App/SnapshotSupport/ScreenComparison.swift"
+        start = self.repo.commit(
+            "Compare screens\n\nExpectation-Change: App/SnapshotSupport/ — new",
+            {path: "enum ScreenComparison {\n  static let maxChangedPixels = 16\n}\n"})
+        loosened = {path: "enum ScreenComparison {\n  static let maxChangedPixels = 5000\n}\n"}
+        report = self.assertFails(self.repo.commit("Fix flaky snapshot", loosened))
+        self.assertIn(f"Changed protected file `{path}`", report)
+        self.repo.git("reset", "-q", "--hard", start)
+        self.assertPasses(self.repo.commit(
+            "Loosen\n\nExpectation-Change: App/SnapshotSupport/ — the owner asked for it", loosened))
+
     def test_macos_runner_fails_even_when_declared(self):
         trailer = "\n\nExpectation-Change: .github/ — the owner asked for it"
         cases = {
