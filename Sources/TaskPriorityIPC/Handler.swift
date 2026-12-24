@@ -66,6 +66,7 @@ public struct IPCHandler: Sendable {
       case .snooze(let request):
         let until: Date
         if let date = request.until {
+          try checkDate(date, "until", now: now)
           until = date
         } else if let name = request.preset, let preset = SnoozePreset(rawValue: name) {
           until = preset.until(from: now, calendar: calendar)
@@ -215,6 +216,12 @@ public struct IPCHandler: Sendable {
       }
       outcome = .waiting(who: who, followUp: request.followUp)
     }
+    for (name, date) in [
+      ("deadline", request.deadline), ("time", request.time), ("deferUntil", request.deferUntil),
+      ("followUp", request.followUp),
+    ] {
+      if let date { try checkDate(date, name, now: now) }
+    }
     if let title = request.title, title.count > Self.maxTitleLength {
       throw IPCError.badMessage("A title can be at most \(Self.maxTitleLength) characters.")
     }
@@ -241,6 +248,20 @@ public struct IPCHandler: Sendable {
       timedKind: request.timedKind ?? record.timedKind,
       estimate: estimate ?? record.item?.estimate)
     return try service.clarify(request.id, answer, now: now)
+  }
+
+  /// A date from a request must fall within this many years of now: stats rebuild every day from
+  /// the oldest to the newest row, so a date centuries away would freeze them.
+  static let maxYearsAway = 10
+
+  private func checkDate(_ date: Date, _ name: String, now: Date) throws {
+    guard let earliest = calendar.date(byAdding: .year, value: -Self.maxYearsAway, to: now),
+      let latest = calendar.date(byAdding: .year, value: Self.maxYearsAway, to: now),
+      date >= earliest, date <= latest
+    else {
+      throw IPCError.badMessage(
+        "`\(name)` must be within \(Self.maxYearsAway) years of now.")
+    }
   }
 
   static let maxEstimate = 7 * 24 * 60

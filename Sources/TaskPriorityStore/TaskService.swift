@@ -330,6 +330,12 @@ public struct TaskService: Sendable {
       return record
     }
     record.status = status
+    let closed: Set<TaskItem.Status> = [.done, .dropped]
+    // Reopening un-completes the reminder whatever the new status, or the next sync would see
+    // it completed and close the task again.
+    if closed.contains(previous), !closed.contains(status), let reminderID = record.reminderID {
+      try reminders.setCompleted(id: reminderID, false)
+    }
     switch status {
     case .waiting, .someday:
       if record.reminderID != nil {
@@ -338,16 +344,12 @@ public struct TaskService: Sendable {
     case .dropped, .done:
       if let reminderID = record.reminderID { try reminders.setCompleted(id: reminderID, true) }
     case .next:
-      if let reminderID = record.reminderID, record.areaId != nil {
-        if previous == .done || previous == .dropped {
-          try reminders.setCompleted(id: reminderID, false)
-        }
+      if record.reminderID != nil, record.areaId != nil {
         try placeReminder(&record, title: nil, notes: nil, now: now)
       }
     case .inbox:
       break
     }
-    let closed: Set<TaskItem.Status> = [.done, .dropped]
     let kind: HistoryRecord.Kind =
       status == .dropped
       ? .dropped

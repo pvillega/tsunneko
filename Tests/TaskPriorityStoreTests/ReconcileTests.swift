@@ -430,6 +430,65 @@ extension ReconcileTests {
     #expect(result.history.filter { $0.kind == .done }.map(\.at) == [doneAt])
   }
 
+  @Test func anOldOneOffWithNoDueDateIsNotTakenForTheRoutinesCopy() throws {
+    var water = record("Water", "W1")
+    water.reminderDue = now
+    let store = try seeded([water])
+    let doneAt = now.addingTimeInterval(1_800)
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(
+          id: "W1", listID: "L-alpha", title: "Water", due: .time(now.addingTimeInterval(86_400))),
+        // A one-off with the same title, completed long before the routine existed.
+        ReminderEntry(
+          id: "W0", listID: "L-alpha", title: "Water", isCompleted: true,
+          completionDate: now.addingTimeInterval(-86_400 * 300)),
+        ReminderEntry(
+          id: "W2", listID: "L-alpha", title: "Water", isCompleted: true, completionDate: doneAt,
+          due: .time(now)),
+      ])
+    #expect(result.history.filter { $0.kind == .done }.map(\.at) == [doneAt])
+
+    // With no copy due on that date, the old one-off still does not count.
+    var bins = record("Bins", "B1")
+    bins.reminderDue = now
+    let other = try seeded([bins])
+    let none = try sync(
+      other,
+      [
+        ReminderEntry(
+          id: "B1", listID: "L-alpha", title: "Bins", due: .time(now.addingTimeInterval(86_400))),
+        ReminderEntry(
+          id: "B0", listID: "L-alpha", title: "Bins", isCompleted: true,
+          completionDate: now.addingTimeInterval(-86_400 * 300)),
+      ])
+    #expect(none.history.filter { $0.kind == .done }.isEmpty)
+  }
+
+  @Test func completionDatesOutsideTheTasksLifeTakeTheSyncsTime() throws {
+    var water = record("Water", "W1")
+    water.reminderDue = now
+    let store = try seeded([record("Write report", "R1"), water])
+    let ancient = Date(timeIntervalSince1970: -2_208_988_800)  // 1 January 1900
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(
+          id: "R1", listID: "L-alpha", title: "Write report", isCompleted: true,
+          completionDate: ancient),
+        ReminderEntry(
+          id: "W1", listID: "L-alpha", title: "Water", due: .time(now.addingTimeInterval(86_400))),
+        ReminderEntry(
+          id: "W2", listID: "L-alpha", title: "Water", isCompleted: true,
+          completionDate: now.addingTimeInterval(86_400 * 365 * 50), due: .time(now)),
+      ])
+    let done = try store.history(since: .distantPast).filter { $0.kind == .done }
+    #expect(done.count == 2)
+    #expect(done.allSatisfy { $0.at == now && $0.timeUnknown == true })
+    #expect(try store.lastWorked()[alpha.id] == now)
+  }
+
   @Test func aResultWithAnyChangeIsNotEmpty() {
     #expect(ReconcileResult().isEmpty)
     var updated = ReconcileResult()

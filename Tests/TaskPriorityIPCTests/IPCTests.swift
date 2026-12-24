@@ -223,6 +223,47 @@ final class Counter: @unchecked Sendable {
     }
   }
 
+  @Test func datesMoreThanTenYearsAwayAreRefused() throws {
+    defer { cleanUp() }
+    guard case .tasks(let items) = try client.send(.capture(text: "Draft spec #alpha")) else {
+      Issue.record("capture")
+      return
+    }
+    let id = items[0].id
+    let ancient = calendar.date(from: DateComponents(year: 1900, month: 1, day: 1))!
+    let farOff = calendar.date(
+      byAdding: .day, value: 1, to: calendar.date(byAdding: .year, value: 10, to: now)!)!
+    let requests: [(String, IPCRequest)] = [
+      ("deadline", .clarify(ClarifyRequest(id: id, outcome: .next, deadline: ancient))),
+      ("time", .clarify(ClarifyRequest(id: id, outcome: .next, time: farOff))),
+      ("deferUntil", .clarify(ClarifyRequest(id: id, outcome: .next, deferUntil: ancient))),
+      (
+        "followUp",
+        .clarify(ClarifyRequest(id: id, outcome: .waiting, waitingFor: "Ana", followUp: ancient))
+      ),
+      ("until", .snooze(SnoozeRequest(id: id, until: farOff))),
+    ]
+    for (field, request) in requests {
+      guard case .failure(let message) = try client.send(request) else {
+        Issue.record("\(field) should be refused")
+        continue
+      }
+      #expect(message.contains(field) && message.contains("10 years"))
+    }
+    let task = try #require(try store.task(id: id))
+    #expect(task.status == .inbox && task.deadline == nil && task.snoozedUntil == nil)
+    // Nine years ahead is still a date someone might plan for.
+    let nineYears = calendar.date(byAdding: .year, value: 9, to: now)!
+    guard
+      case .task(let clarified) = try client.send(
+        .clarify(ClarifyRequest(id: id, outcome: .next, deadline: nineYears)))
+    else {
+      Issue.record("nine years is allowed")
+      return
+    }
+    #expect(clarified.deadline == nineYears)
+  }
+
   @Test func captureAndTitlesAreBounded() throws {
     defer { cleanUp() }
     let flood = Array(repeating: "a", count: 51).joined(separator: "\n")

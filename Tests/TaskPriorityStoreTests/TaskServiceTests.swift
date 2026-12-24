@@ -282,6 +282,36 @@ final class SyncingReminders: ReminderWriter, @unchecked Sendable {
     }
   }
 
+  @Test func reopeningToSomedayOrWaitingSurvivesTheNextSync() throws {
+    for (closed, open) in [(TaskItem.Status.done, TaskItem.Status.someday), (.dropped, .waiting)] {
+      let item = try service.capture("Reopen me", calendar: calendar, now: now)[0]
+      _ = try service.clarify(
+        item.id, Clarification(title: "Reopen me", outcome: .next, areaID: work.id), now: now)
+      try service.setStatus(item.id, closed, now: now)
+      let reopened = try service.setStatus(item.id, open, now: now.addingTimeInterval(60))
+      let reminderID = try #require(reopened.reminderID)
+      let reminder = try #require(reminders.items[reminderID])
+      #expect(!reminder.completed)
+      // Reminders as the next sync reads them.
+      let store = service.store
+      let later = now.addingTimeInterval(120)
+      let doneBefore = try store.history(since: now).filter {
+        $0.taskId == item.id && $0.kind == .done
+      }.count
+      let result = try store.reconcile(
+        reminders: [
+          ReminderEntry(
+            id: reminderID, listID: reminder.listID, title: reminder.title,
+            isCompleted: reminder.completed, completionDate: reminder.completed ? later : nil)
+        ], roles: [:], projectAreas: [:], now: later)
+      try store.apply(result, at: later)
+      #expect(try store.task(id: item.id)?.status == open)
+      #expect(
+        try store.history(since: now).filter { $0.taskId == item.id && $0.kind == .done }.count
+          == doneBefore)
+    }
+  }
+
   @Test func settingTheStatusATaskAlreadyHasChangesNothing() throws {
     for status in [TaskItem.Status.next, .waiting, .someday, .inbox] {
       let item = try service.capture("Keep me", calendar: calendar, now: now)[0]

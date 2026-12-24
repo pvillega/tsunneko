@@ -123,15 +123,13 @@ extension Store {
         && !Self.isSameDue(task.reminderDue, reminder.due)
       Self.applyDue(reminder.due, to: &next)
       if advanced && task.status != .done && task.status != .dropped,
-        let index = copies.firstIndex(where: {
-          Self.isCompletedCopy($0, of: reminder, previousDue: task.reminderDue!)
-        })
+        let index = Self.completedCopy(in: copies, of: reminder, task: task)
       {
         // Completed in Reminders, not in the app: record the work the app would have recorded.
         let copy = copies.remove(at: index)
-        var done = HistoryRecord(
-          done: task, at: copy.completionDate ?? now, detail: "completed in Reminders")
-        done.timeUnknown = copy.completionDate == nil
+        let at = Self.completionTime(copy.completionDate, of: task, now: now)
+        var done = HistoryRecord(done: task, at: at ?? now, detail: "completed in Reminders")
+        done.timeUnknown = at == nil
         result.history.append(done)
       }
       // The list's role applies only when the reminder arrives in a list, so a project or status
@@ -156,9 +154,9 @@ extension Store {
         next.status = .done
         result.completed.append(next)
         // Counts its likely estimate, as a Done in the app does.
-        var done = HistoryRecord(
-          done: next, at: reminder.completionDate ?? now, detail: "completed in Reminders")
-        done.timeUnknown = reminder.completionDate == nil
+        let at = Self.completionTime(reminder.completionDate, of: task, now: now)
+        var done = HistoryRecord(done: next, at: at ?? now, detail: "completed in Reminders")
+        done.timeUnknown = at == nil
         result.history.append(done)
       } else if !reminder.isCompleted && (next.status == .done || next.status == .dropped) {
         // Un-completed in Reminders, or a routine dropped as "skip this time" that Reminders
@@ -248,14 +246,40 @@ extension Store {
     [82_799, 86_399, 89_999].contains(stored.timeIntervalSince(day))
   }
 
-  /// Whether `copy` is the completed occurrence Reminders left when `series` moved on from
-  /// `previousDue`: same title and list, and due on that date (or with no due date).
-  static func isCompletedCopy(_ copy: ReminderEntry, of series: ReminderEntry, previousDue: Date)
-    -> Bool
+  /// How far a Reminders completion date may fall outside the task's life, for clocks or time
+  /// zones that differ between devices.
+  static let completionSkew: TimeInterval = 2 * 86_400
+
+  /// A completion date Reminders gave, when it falls in the task's life (from its creation to
+  /// now, give or take `completionSkew`); nil when there is none or it is out of range, so the
+  /// done row takes the sync's time instead. A date years off would stretch every stats rebuild.
+  static func completionTime(_ date: Date?, of task: TaskRecord, now: Date) -> Date? {
+    guard let date, date >= task.createdAt - completionSkew, date <= now + completionSkew
+    else { return nil }
+    return date
+  }
+
+  /// The completed occurrence Reminders left when `series` moved on from the task's last due
+  /// date: same title and list, due on that date. Failing that, a copy with no due date counts
+  /// only when it was completed after the app last saved the task, so an old one-off with the
+  /// same title is not taken for it.
+  static func completedCopy(in copies: [ReminderEntry], of series: ReminderEntry, task: TaskRecord)
+    -> Int?
   {
-    guard copy.title == series.title, copy.listID == series.listID else { return false }
-    guard let due = copy.due?.date else { return true }
-    return due == previousDue || isLegacyEndOfDay(previousDue, of: due)
+    guard let previousDue = task.reminderDue else { return nil }
+    let candidates = copies.indices.filter {
+      copies[$0].title == series.title && copies[$0].listID == series.listID
+    }
+    if let exact = candidates.first(where: { index in
+      copies[index].due.map { $0.date == previousDue || isLegacyEndOfDay(previousDue, of: $0.date) }
+        == true
+    }) {
+      return exact
+    }
+    return candidates.first { index in
+      copies[index].due == nil
+        && copies[index].completionDate.map { $0 >= task.updatedAt } == true
+    }
   }
 
   /// Points rows at recreated reminders after a snapshot restore (M0 spike 6: restored reminders
