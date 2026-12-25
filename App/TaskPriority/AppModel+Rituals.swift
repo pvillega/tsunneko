@@ -37,7 +37,9 @@ extension AppModel {
       let title = Self.ritualTitles[kind]!
       Task {
         let open = await bridge.reminderEntries(listIDs: [listID])
-          .filter { $0.title == title && !$0.isCompleted }
+          // Only occurrences already due: one checked off in Reminders has moved on to the next
+          // date, and completing that would skip its notification.
+          .filter { $0.title == title && !$0.isCompleted && ($0.due?.date ?? .distantPast) <= now }
         for entry in open { try? bridge.setCompleted(id: entry.id, true) }
       }
     }

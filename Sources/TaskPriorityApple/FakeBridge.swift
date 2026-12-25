@@ -469,7 +469,8 @@ extension RecurrenceRule {
     let firstDay = calendar.startOfDay(for: first)
     let time = calendar.dateComponents([.hour, .minute], from: first)
     var day = calendar.startOfDay(for: date)
-    for _ in 0..<(400 * interval) {
+    // Capped, so a huge INTERVAL from copied or hand-edited data neither traps nor spins.
+    for _ in 0..<(400 * min(interval, 10)) {
       let candidate = calendar.date(
         bySettingHour: time.hour ?? 0, minute: time.minute ?? 0, second: 0, of: day)!
       if candidate > date, matches(day, first: firstDay, calendar: calendar) { return candidate }

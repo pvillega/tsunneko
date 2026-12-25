@@ -25,10 +25,11 @@ public struct CalendarSeries: Identifiable, Hashable, Sendable {
     self.days = days
   }
 
-  /// Groups the recurring and all-day events among `events` into series, all-day first.
-  public static func group(_ events: [CalendarEvent], now: Date, calendar: Calendar)
-    -> [CalendarSeries]
-  {
+  /// Groups the recurring and all-day events among `events` into series, all-day first. An
+  /// all-day event's days are counted only inside `window`, the span the events were read for.
+  public static func group(
+    _ events: [CalendarEvent], now: Date, calendar: Calendar, window: DateInterval? = nil
+  ) -> [CalendarSeries] {
     let relevant = events.filter { $0.isAllDay || $0.isRecurring }
     return Dictionary(grouping: relevant, by: \.key.seriesID).compactMap { id, group in
       guard let first = group.min(by: { $0.start < $1.start }) else { return nil }
@@ -36,12 +37,14 @@ public struct CalendarSeries: Identifiable, Hashable, Sendable {
       var days = Set<Date>()
       if first.isAllDay {
         for event in group {
-          var day = calendar.startOfDay(for: event.start)
+          // An invite spanning centuries would otherwise add every one of its days.
+          var day = calendar.startOfDay(for: max(event.start, window?.start ?? event.start))
+          let end = min(event.end, window?.end ?? event.end)
           repeat {
             days.insert(day)
             // Back to midnight each step, as a day after a midnight DST change starts at 01:00.
             day = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: day)!)
-          } while day < event.end
+          } while day < end
         }
       }
       return CalendarSeries(

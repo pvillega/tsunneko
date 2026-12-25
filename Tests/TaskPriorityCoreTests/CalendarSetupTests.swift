@@ -66,6 +66,20 @@ import Testing
       days == Set((5...7).map { santiago.startOfDay(for: clock(santiago, 2026, 9, $0, 12)) }))
   }
 
+  /// An all-day invite spanning centuries counts only the days inside the window read.
+  @Test func allDayDaysStayInsideTheWindow() {
+    let utc = calendar(in: "UTC")
+    let away = CalendarEvent(
+      key: OccurrenceKey(externalIdentifier: "away", occurrenceDate: clock(utc, 1000, 1, 1, 0)),
+      title: "Away", calendarID: "a", start: clock(utc, 1000, 1, 1, 0),
+      end: clock(utc, 2027, 1, 1, 0), isAllDay: true)
+    let window = DateInterval(start: clock(utc, 2026, 12, 1, 0), end: clock(utc, 2026, 12, 4, 0))
+    let days =
+      CalendarSeries.group([away], now: window.start, calendar: utc, window: window).first?.days
+      ?? []
+    #expect(days == Set((1...3).map { clock(utc, 2026, 12, $0, 0) }))
+  }
+
   @Test func onlyAllDaySeriesAreSameDayCandidates() {
     let day = Week.at(2, 0)
     func series(_ id: String, _ calendarID: String, allDay: Bool) -> CalendarSeries {

@@ -75,9 +75,9 @@ extension AppModel {
   func calendarSeries(now: Date = AppClock.now) -> [CalendarSeries] {
     let start = Calendar.current.date(byAdding: .day, value: -30, to: now)!
     let end = Calendar.current.date(byAdding: .day, value: 90, to: now)!
+    let window = DateInterval(start: start, end: end)
     return CalendarSeries.group(
-      bridge.events(in: DateInterval(start: start, end: end)), now: now,
-      calendar: .current)
+      bridge.events(in: window), now: now, calendar: .current, window: window)
   }
 
   var classifications: [String: EventClassification] {

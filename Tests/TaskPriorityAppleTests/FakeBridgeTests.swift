@@ -170,6 +170,39 @@ private final class Counter: @unchecked Sendable { var value = 0 }
     #expect(tasks.filter { $0.status == .next }.count == 7)
   }
 
+  /// An all-day busy invite from the year 1000 counts only the days since the stats start, so
+  /// reading days off stays quick.
+  @Test func aDayOffSpanningCenturiesCountsOnlyFromTheStart() throws {
+    let bridge = try open()
+    defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+    var data = bridge.current
+    data.events = [
+      .init(
+        id: "forever", calendarID: "work", title: "Away", start: at(1000, 1, 1),
+        end: at(2026, 12, 3), isAllDay: true)
+    ]
+    try bridge.replace(with: data)
+    let days = CalendarDaysOff(bridge: bridge)
+      .days(since: at(2026, 12, 1), context: EngineContext(now: now, calendar: calendar))
+    #expect(days.map(\.day) == [at(2026, 12, 1), at(2026, 12, 2)])
+  }
+
+  /// A huge INTERVAL, as copied or hand-edited data can hold, neither traps nor spins on Done.
+  @Test func aHugeRepeatIntervalCompletesQuickly() throws {
+    let bridge = try open()
+    defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+    var data = bridge.current
+    data.reminders.append(
+      .init(
+        id: "rem-rare", listID: "list-home", title: "Rare",
+        due: ["year": 2026, "month": 12, "day": 7],
+        recurrence: "FREQ=YEARLY;INTERVAL=9223372036854775807"))
+    try bridge.replace(with: data)
+    let started = Date()
+    try bridge.setCompleted(id: "rem-rare", true)
+    #expect(Date().timeIntervalSince(started) < 5)
+  }
+
   @Test func doneRoutineHidesUntilItsNextDateThenComesBack() async throws {
     let bridge = try open()
     defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }

@@ -20,7 +20,7 @@ extension AppModel {
   func copyRealDataIntoFake() async -> String {
     guard let fakeData else { return "Not on fake data." }
     do {
-      let copy = try await EventKitBridge.copyOfRealData()
+      let copy = try await EventKitBridge.copyOfRealData(now: AppClock.now)
       try fakeData.replace(with: copy)
       func count(_ n: Int, _ noun: String) -> String { "\(n) \(noun)\(n == 1 ? "" : "s")" }
       return

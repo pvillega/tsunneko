@@ -56,7 +56,9 @@ public final class CalendarDaysOff: @unchecked Sendable {
       let upper = min(end, calendar.date(byAdding: .year, value: 3, to: lower)!)
       for event in bridge.events(in: DateInterval(start: lower, end: upper))
       where context.isDayOff(event) && !key.skipped.contains(event.key) {
-        var day = calendar.startOfDay(for: event.start)
+        // From the query's start, not the event's: an invite spanning centuries would otherwise
+        // add every day back to its start, on the main thread, after each change.
+        var day = calendar.startOfDay(for: max(event.start, lower))
         while day < event.end && day < end {
           days.insert(day)
           day = calendar.date(byAdding: .day, value: 1, to: day)!
