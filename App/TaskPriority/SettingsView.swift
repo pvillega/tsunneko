@@ -45,10 +45,8 @@ enum SettingsTab: CaseIterable {
 private func minuteBinding(_ binding: Binding<Int>) -> Binding<Date> {
   Binding(
     get: {
-      Calendar.current.date(
-        byAdding: .minute, value: binding.wrappedValue,
-        to: Calendar.current.startOfDay(for: AppClock.now)
-      )!
+      // By the clock, so a daylight-saving day still shows 9:00 for 540.
+      Calendar.current.date(atMinute: binding.wrappedValue, of: AppClock.now)!
     },
     set: {
       let parts = Calendar.current.dateComponents([.hour, .minute], from: $0)
@@ -308,7 +306,11 @@ struct ListsSettings: View {
     applying = true
     Task {
       result = await model.applyOnboarding([listID: choice], asNext: asNext)
-      choices = model.savedListChoices
+      // Keep other lists' unfinished "New project…" choices, which wait for Create project.
+      let pending = choices.filter {
+        if case .newProject = $0.value { $0.key != listID } else { false }
+      }
+      choices = model.savedListChoices.merging(pending) { $1 }
       applying = false
     }
   }

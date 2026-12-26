@@ -422,6 +422,49 @@ class TestIntegrityTests(unittest.TestCase):
             "Drop tests", {"Package.swift": "let package = Package(targets: [])\n"}))
         self.assertIn("Removed test target `TaskPriorityCoreTests` from Package.swift", report)
 
+    def test_excluding_files_from_a_package_test_target_fails(self):
+        # Excluding a file stops its tests from compiling while the target and file stay.
+        excluded = 'let package = Package(targets: [.testTarget(name: "TaskPriorityCoreTests", exclude: ["EngineTests.swift"])])\n'
+        report = self.assertFails(self.repo.commit("Faster tests", {"Package.swift": excluded}))
+        self.assertIn("Changed test target `TaskPriorityCoreTests` in Package.swift", report)
+        self.repo.git("reset", "-q", "--hard", self.base)
+        self.assertPasses(self.repo.commit("Add a fixture file", {
+            "Package.swift": 'let package = Package(targets: [\n  .testTarget(\n    name: "TaskPriorityCoreTests",'
+                             ' resources: [.copy("Shipped.csv")]),\n])\n'}))
+
+    def test_switching_a_test_off_from_inside_its_file_fails(self):
+        path = "App/TaskPriorityUITests/PanelSmokeTests.swift"
+        start = self.repo.commit("Add panel smoke tests", {path: PANEL_SMOKE_TESTS})
+        cases = {
+            "early return": ("    let app = openPanel()\n    app.textFields",
+                             "    let app = openPanel()\n    return\n    app.textFields",
+                             "New skip marker in `PanelSmokeTests.testCaptureLandsInInbox`"),
+            "if false": ('    XCTAssertTrue(app.windows["main"].waitForExistence(timeout: 5))\n',
+                         '    if false { XCTAssertTrue(app.windows["main"].waitForExistence(timeout: 5)) }\n',
+                         "New skip marker in `PanelSmokeTests.testMainWindowButtonOpensIt`"),
+            "invokeTest": ("final class PanelSmokeTests: XCTestCase {\n",
+                           "final class PanelSmokeTests: XCTestCase {\n  override func invokeTest() {}\n",
+                           f"New skip or known-issue marker in `{path}`"),
+            "superclass": (": XCTestCase {", ": NSObject {",
+                           "`PanelSmokeTests.testCaptureLandsInInbox`'s class inherits `NSObject` instead of `XCTestCase`"),
+            "parameter": ("func testCaptureLandsInInbox() {", "func testCaptureLandsInInbox(_ off: Int = 0) {",
+                          "Changed the parameters of `PanelSmokeTests.testCaptureLandsInInbox`"),
+        }
+        for name, (old, new, finding) in cases.items():
+            with self.subTest(name):
+                self.repo.git("reset", "-q", "--hard", start)
+                self.assertIn(old, PANEL_SMOKE_TESTS)
+                report = self.assertFails(self.repo.commit(name, {path: PANEL_SMOKE_TESTS.replace(old, new)}))
+                self.assertIn(finding, report)
+
+    def test_loosening_the_window_snapshot_strategy_fails(self):
+        path = "App/TaskPriorityTests/WindowSnapshot.swift"
+        self.repo.commit(f"Snapshots\n\nExpectation-Change: {path} — new",
+                         {path: "func strategy() { s.diffing = .screen }\n"})
+        report = self.assertFails(self.repo.commit(
+            "Fix flaky snapshot", {path: "func strategy() { s.diffing = .image(precision: 0.9) }\n"}))
+        self.assertIn(f"Changed protected file `{path}`", report)
+
     def test_new_disabled_trait_fails(self):
         disabled = ENGINE_TESTS.replace('@Test(arguments:', '@Test(.disabled("flaky"), arguments:')
         report = self.assertFails(self.repo.commit(

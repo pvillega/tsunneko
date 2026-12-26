@@ -86,9 +86,12 @@ struct BoardView: View {
   func hours(_ minutes: Double) -> String {
     minutes < 600 ? String(format: "%.1f", minutes / 60) : "\(Int(minutes / 60))"
   }
+}
 
-  func lastWorked(_ date: Date?) -> String {
-    guard let date else { return "Not worked on yet" }
-    return "Last worked \(date.formatted(.relative(presentation: .named)))"
-  }
+/// When a project was last worked on, relative to the app's clock rather than the wall clock.
+func lastWorked(_ date: Date?) -> String {
+  guard let date else { return "Not worked on yet" }
+  let formatter = RelativeDateTimeFormatter()
+  formatter.dateTimeStyle = .named
+  return "Last worked \(formatter.localizedString(for: date, relativeTo: AppClock.now))"
 }

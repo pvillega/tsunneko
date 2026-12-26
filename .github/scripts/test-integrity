@@ -18,13 +18,17 @@ expectations, or changing or removing a number, string, true, false or nil liter
 body or elsewhere in a test file (fixtures, helpers), is a finding. So is removing or
 rewriting an expectation outside the tests, such as an assertion in a helper. Adding a
 skip or known-issue marker (XCTSkip, XCTExpectFailure, withKnownIssue, .disabled) is one
-too. Reformatting is not, and neither is moving code that keeps every expectation and
+too, and so are changes that stop a test from running: overriding invokeTest, `if false` or
+`guard false`, a new bare `return` in an existing test, new parameters, or an XCTest class
+that no longer inherits what it did. Package.swift may not change which files a test target
+compiles (path, sources, exclude). Reformatting is not, and neither is moving code that keeps every expectation and
 literal value within its file.
 
 Protected paths, where any change is a finding: .github/, .agents/setup, .agents/resume,
 .swift-version, Tests/TaskPriorityInvariants*, App/SnapshotSupport/ (the snapshot comparison
 limits), App/TaskPriorityUITests/AccessibilityAuditTests.swift (the audit findings it
-accepts), any xcmutate.accepted.json and anything under __Snapshots__.
+accepts), App/TaskPriorityTests/WindowSnapshot.swift and ScreenDiffing.swift (how window
+snapshots are compared), any xcmutate.accepted.json and anything under __Snapshots__.
 
 Declared findings still appear in the report. The report goes to stdout and, in GitHub Actions,
 to the job summary. With TEST_INTEGRITY_DECLARED set, declared findings are also
@@ -50,6 +54,8 @@ PROTECTED_PREFIXES = (".github/", "Tests/TaskPriorityInvariants", "App/SnapshotS
 PROTECTED_FILES = {
     ".agents/setup", ".agents/resume", ".swift-version",
     "App/TaskPriorityUITests/AccessibilityAuditTests.swift",
+    # How window snapshots are compared: loosening the strategy bypasses App/SnapshotSupport's limits.
+    "App/TaskPriorityTests/WindowSnapshot.swift", "App/TaskPriorityTests/ScreenDiffing.swift",
 }
 # Also protected: any xcmutate.accepted.json and anything under a __Snapshots__ folder.
 EVENTKIT_ALLOWLIST = {
@@ -66,8 +72,11 @@ EXPECTATION = re.compile(
 )
 SKIP_MARKERS = re.compile(
     r"\.disabled\b|\.enabled\s*\(\s*if\s*:|\bwithKnownIssue\b|#expect\s*\(\s*true\s*\)|\bXCTSkip\w*\b"
-    r"|\bXCTExpectFailure\b"
+    r"|\bXCTExpectFailure\b|\binvokeTest\b|\b(?:if|guard)\s+false\b"
 )
+# A bare `return` ends a test before the expectations after it.
+BARE_RETURN = re.compile(r"\breturn\b(?=[ \t]*(?:$|;|\}))", re.M)
+SUPERCLASS = re.compile(r"\bclass\s+([A-Za-z_]\w*)\s*:\s*([A-Za-z_][\w.]*)")
 RECORD_MODE = re.compile(
     r"SNAPSHOT_TESTING_RECORD(?!\s*[=:]\s*[\"']?never)|\brecord\s*:\s*(?:true|\.all|\.missing|\.failed)\b"
     r"|\bisRecording\s*=\s*true\b"
@@ -286,11 +295,13 @@ def scan(path, src):
         for fn in re.finditer(r"\bfunc\s+(test\w*)(?=\s*\()", clean):
             starts.append((fn, "", fn.start()))
 
+    superclasses = dict(SUPERCLASS.findall(clean))
     tests, spans = {}, []
     for fn, arguments, start in starts:
         name = fn.group(1)
         params_start = clean.find("(", fn.end())
-        body_start = clean.find("{", matching(clean, params_start, "(", ")"))
+        params_end = matching(clean, params_start, "(", ")")
+        body_start = clean.find("{", params_end)
         if params_start < 0 or body_start < 0:
             continue
         body_end = matching(clean, body_start, "{", "}")
@@ -300,7 +311,10 @@ def scan(path, src):
         tests[test_id] = {
             "id": test_id, "name": name, "suite": suite, "path": path,
             "arguments": arguments, "calls": calls, "values": values(body_start, body_end),
-            "skips": len(SKIP_MARKERS.findall(clean[fn.start():body_end])),
+            "skips": len(SKIP_MARKERS.findall(clean[fn.start():body_end]))
+            + len(BARE_RETURN.findall(clean, body_start, body_end)),
+            "parameters": squash(src[params_start:params_end]),
+            "inherits": superclasses.get(suite) if xctest else None,
         }
         spans.append((start, body_end))
     outside, outside_calls, pos = [], [], 0
@@ -313,7 +327,19 @@ def scan(path, src):
 
 
 def test_targets(src):
-    return set(re.findall(r"\.testTarget\s*\(\s*name\s*:\s*\"([^\"]+)\"", src or ""))
+    """{name: the path, sources and exclude arguments of its .testTarget(...)} in Package.swift.
+
+    Those decide which test files compile; dependencies and resources do not drop tests."""
+    src = src or ""
+    clean = blank_strings_and_comments(src)
+    targets = {}
+    for m in re.finditer(r"\.testTarget\s*\(", clean):
+        end = matching(clean, m.end() - 1, "(", ")")
+        name = re.match(r"\s*name\s*:\s*\"([^\"]+)\"", src[m.end():end])
+        if name:
+            files = re.findall(r"\b(path|sources|exclude)\s*:\s*(\[[^\]]*\]|\"[^\"]*\")", src[m.start():end])
+            targets[name.group(1)] = sorted((key, squash_call(value)) for key, value in files)
+    return targets
 
 
 # ---------------------------------------------------------------- per-commit check
@@ -411,8 +437,12 @@ def check_commit(commit, parent, only=None):
                     f"macOS runner in `{path}`: `{line}`. GitHub's macOS runners are not allowed; "
                     "run macOS checks on an Amp Mac satellite", [], blocking=True))
         if path == "Package.swift":
-            for target in sorted(test_targets(blob(parent, path)) - test_targets(blob(commit, path))):
-                findings.append(Finding(f"Removed test target `{target}` from Package.swift", [target, path]))
+            old_targets, new_targets = test_targets(blob(parent, path)), test_targets(blob(commit, path))
+            for target, call in sorted(old_targets.items()):
+                if target not in new_targets:
+                    findings.append(Finding(f"Removed test target `{target}` from Package.swift", [target, path]))
+                elif new_targets[target] != call:
+                    findings.append(Finding(f"Changed test target `{target}` in Package.swift", [target, path]))
         if path == "App/project.yml":
             text = git("diff", "-U0", parent or EMPTY_TREE_SHA256, commit, "--", path).stdout
             lines = [l for l in text.splitlines() if l[:1] in "+-" and l[:3] not in ("+++", "---")]
@@ -439,6 +469,11 @@ def check_commit(commit, parent, only=None):
         lost = Counter(before["values"]) - Counter(after["values"])
         if before["arguments"] != after["arguments"] and "arguments" in before["arguments"] + after["arguments"]:
             findings.append(Finding(f"Changed the argument list of `{test_id}`", keys))
+        if before["parameters"] != after["parameters"]:
+            findings.append(Finding(f"Changed the parameters of `{test_id}`", keys))
+        if before["inherits"] != after["inherits"]:
+            findings.append(Finding(
+                f"`{test_id}`'s class inherits `{after['inherits']}` instead of `{before['inherits']}`", keys))
         if len(after["calls"]) < len(before["calls"]):
             findings.append(Finding(
                 f"`{test_id}` has fewer expectations: {len(before['calls'])} → {len(after['calls'])}",

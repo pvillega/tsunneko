@@ -89,10 +89,7 @@ struct WeeklyGoalsStep: View {
     } else {
       RitualRow(
         title: Text(activeProjects.map(\.name).joined(separator: ", ")),
-        detail: Text(
-          model.lastWorked(goal.id).map {
-            "Last worked \($0.formatted(.relative(presentation: .named)))"
-          } ?? "Not worked on yet")
+        detail: Text(lastWorked(model.lastWorked(goal.id)))
       ) {
         TaskIcon(systemName: "folder", color: .secondary)
       } trailing: {

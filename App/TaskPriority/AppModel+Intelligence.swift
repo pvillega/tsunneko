@@ -98,7 +98,10 @@ extension AppModel {
       }
     }
     if case .found(let groups) = duplicateSearch {
-      duplicateSearch = .found(groups.filter { $0 != ids })
+      // Drop the merged tasks from every group, and groups with nothing left to merge.
+      let merged = Set(records.dropFirst().map(\.id))
+      duplicateSearch = .found(
+        groups.map { $0.filter { !merged.contains($0) } }.filter { $0.count > 1 })
     }
   }
 
