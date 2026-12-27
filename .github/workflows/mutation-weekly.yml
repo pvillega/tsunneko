@@ -49,7 +49,7 @@ jobs:
       # Superseded and empty runs can push the newest state past the first page of runs.
       - name: Find the audit
         id: find
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const repo = context.repo;
@@ -269,7 +269,7 @@ jobs:
           EOF
       - name: Start the next slot
         if: always() && steps.slot.outputs.outcome != 'finished' && steps.plan.outputs.action != 'none'
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PROGRESS: ${{ steps.slot.outputs.progress }}
           RETRY: ${{ inputs.retry }}
