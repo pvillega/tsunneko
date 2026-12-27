@@ -1,64 +1,300 @@
-name: Mutation testing (weekly)
+name: Mutation testing
 
 # Changes the engine and store code in small ways (xcmutate) and runs the tests against each
-# change. Fails when a change survives every test: the report lists those gaps to close that week.
-# A full run took about 35 minutes in the trial. Equivalent mutants go in xcmutate.accepted.json
-# with a reason.
+# change. The audit fails while a change survives every test: the report lists those gaps.
+# Equivalent mutants go in xcmutate.accepted.json with a reason.
+#
+# A full audit (about 1,900 mutants at one 24-second test run each, about 13 hours) is longer
+# than a job may run, so it runs on the organisation's fleet-ci runner in slots of about 5
+# hours (.github/mutation.sh). Each slot keeps xcmutate's journal as an artifact
+# (mutation-state-*); the next slot finds the newest one and resumes it on the same commit. A
+# slot that saved results starts the next one itself, because GitHub starts scheduled runs
+# hours late; the weekend schedules are a fallback. The last slot keeps the reports as
+# mutation-report and fails while any mutant is open. A new audit starts on Friday when the
+# last one started 13 or more days earlier (every other week), or by hand with `restart`.
 on:
   schedule:
     # Fridays 18:00 UTC: 19:00 in Madrid in winter, 20:00 in summer.
     - cron: "0 18 * * 5"
+    # Resume an audit whose relay was lost.
+    - cron: "0 6 * * 6,0"
   workflow_dispatch:
+    inputs:
+      restart:
+        description: Start a new audit on this commit instead of resuming the last one
+        type: boolean
+        default: false
+      retry:
+        description: Set by a slot that saved nothing; this slot relays only if it saves results
+        type: boolean
+        default: false
 
+# One slot at a time. GitHub keeps one more run waiting and replaces it with a newer one.
 concurrency:
   group: mutation-weekly
   cancel-in-progress: false
 
 jobs:
-  mutate:
-    runs-on: ubuntu-24.04
-    # Hosted jobs stop at 6 hours; let the run take what it needs below that.
+  slot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, fleet-ci]
+    # The runner's check service stops a recipe after 6 hours; xcmutate takes no new mutant
+    # after 5 hours and finishes the ones under way.
     timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: write
+      checks: write
     steps:
+      # Superseded and empty runs can push the newest state past the first page of runs.
+      - name: Find the audit
+        id: find
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const repo = context.repo;
+            const pages = github.paginate.iterator(github.rest.actions.listWorkflowRuns, {
+              ...repo, workflow_id: 'mutation-weekly.yml', branch: 'main', per_page: 100,
+            });
+            for await (const {data} of pages) {
+              for (const run of data.sort((a, b) => b.run_number - a.run_number)) {
+                if (run.id === context.runId) continue;
+                const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+                  ...repo, run_id: run.id, per_page: 100,
+                });
+                const live = artifacts.filter(a => !a.expired);
+                const report = live.find(a => a.name === 'mutation-report');
+                const state = live.filter(a => /^mutation-state-[0-9]+-[0-9]+$/.test(a.name))
+                  .sort((a, b) => b.id - a.id)[0];
+                const found = state || report;
+                if (!found) continue;
+                core.setOutput('run', run.id);
+                core.setOutput('name', found.name);
+                return;
+              }
+            }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: steps.find.outputs.name != ''
+        with:
+          name: ${{ steps.find.outputs.name }}
+          run-id: ${{ steps.find.outputs.run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous
+      - name: Plan the slot
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          RESTART: ${{ inputs.restart }}
+          FOUND: ${{ steps.find.outputs.name }}
+          PREVIOUS: ${{ runner.temp }}/previous
+        run: |
+          set -euo pipefail
+          python3 -I - <<'EOF'
+          import json, os, time
+          from pathlib import Path
+
+          previous = Path(os.environ["PREVIOUS"])
+          found = os.environ["FOUND"]
+          record = previous / "audit.json"
+          audit = json.loads(record.read_text()) if record.is_file() else None
+          now = int(time.time())
+          if os.environ["RESTART"] == "true":
+              action = "new"
+          elif found.startswith("mutation-state-") and audit:
+              action = "resume"
+          elif os.environ["EVENT"] == "workflow_dispatch":
+              action = "new" if not found else "none"
+          elif os.environ["SCHEDULE"] == "0 18 * * 5":
+              action = "new" if not audit or now - audit["started"] >= 13 * 86400 else "none"
+          else:
+              action = "none"
+          if action == "new":
+              audit = {"sha": os.environ["GITHUB_SHA"], "started": now, "run": int(os.environ["GITHUB_RUN_ID"])}
+          journal = previous / "journal"
+          judged = sum(len(p.read_bytes().splitlines()) for p in journal.rglob("*") if p.is_file()) if action == "resume" else 0
+          notes = {
+              "new": f"Starting a new audit on `{audit['sha'] if audit else ''}`.",
+              "resume": f"Resuming the audit started on {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(audit['started']))} on `{audit['sha']}`." if audit else "",
+              "none": "No audit to resume, and no new one is due (every other Friday, or start one by hand with restart).",
+          }
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(notes[action], file=summary)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"action={action}", file=out)
+              print(f"journal-lines={judged}", file=out)
+              if audit:
+                  print(f"sha={audit['sha']}", file=out)
+                  Path(os.environ["RUNNER_TEMP"], "audit.json").write_text(json.dumps(audit))
+          EOF
       # Same checkout as swift-linux.yml: the repository uses SHA-256 object IDs.
-      - name: Check out
+      - name: Check out the audit's commit
+        if: steps.plan.outputs.action != 'none'
         env:
           TOKEN: ${{ github.token }}
+          SHA: ${{ steps.plan.outputs.sha }}
         run: |
           git init -q --object-format=sha256 .
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
-            fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+            fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$SHA"
           git checkout -q FETCH_HEAD
-      - name: Mutate the engine and store
+      # fleet-deploy takes SHA-1 commits only. It gets the same files as a SHA-1 commit with a
+      # fixed author, date and message, so every slot of an audit sends the same commit, and
+      # the previous slot's journal as a second commit that it passes on as the check's base.
+      - name: Run one slot on the fleet-ci runner
+        id: slot
+        if: steps.plan.outputs.action != 'none'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ACTION: ${{ steps.plan.outputs.action }}
+          SHA: ${{ steps.plan.outputs.sha }}
+          PREVIOUS: ${{ runner.temp }}/previous
         run: |
-          docker run --rm -v "$PWD:/repo" -w /repo \
-            "swift:$(tr -d '[:space:]' < .swift-version)" \
-            bash -c 'apt-get update -qq && apt-get install -y -qq libsqlite3-dev >/dev/null && bash .github/mutation.sh'
-      - name: Report
-        if: always()
-        run: |
-          if [ ! -f mutation-report/report.json ]; then
-            echo "No report was written." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+          set -euo pipefail
+          source=$RUNNER_TEMP/source
+          mkdir "$source"
+          git archive HEAD | tar -x -C "$source"
+          export GIT_AUTHOR_NAME=mutation GIT_AUTHOR_EMAIL=mutation@invalid \
+            GIT_COMMITTER_NAME=mutation GIT_COMMITTER_EMAIL=mutation@invalid \
+            GIT_AUTHOR_DATE=2026-01-01T00:00:00Z GIT_COMMITTER_DATE=2026-01-01T00:00:00Z
+          git -C "$source" init -q --object-format=sha1
+          git -C "$source" add -A -f
+          git -C "$source" commit -q -m "task-priority $SHA"
+          base=origin/main
+          if [[ $ACTION == resume ]]; then
+            state=$RUNNER_TEMP/state-tree
+            mkdir -p "$state/mutation-state"
+            cp -R "$PREVIOUS/journal" "$PREVIOUS/xcmutate-workdir.json" "$state/mutation-state/"
+            export GIT_INDEX_FILE=$RUNNER_TEMP/state.index
+            git -C "$source" --work-tree="$state" add -A -f
+            tree=$(git -C "$source" write-tree)
+            unset GIT_INDEX_FILE
+            base=$(git -C "$source" commit-tree "$tree" -p HEAD -m "mutation state")
           fi
-          cat mutation-report/report.md >> "$GITHUB_STEP_SUMMARY"
-          # The Markdown report lists at most 100 open mutants; list all of them from the JSON.
+          status=0
+          (cd "$source" && FLEET_CHECK_GATE=mutation FLEET_CHECK_BASE=$base fleet-deploy check) \
+            > "$RUNNER_TEMP/slot.out" || status=$?
+          python3 -I - "$RUNNER_TEMP/slot.out" "$RUNNER_TEMP/slot.tgz" <<'EOF'
+          import base64, sys
+          lines = open(sys.argv[1], errors="replace").read().splitlines()
+          begin = next((i for i, l in enumerate(lines) if l.startswith("MUTATION-SLOT-BEGIN")), None)
+          end = next((i for i, l in enumerate(lines) if l == "MUTATION-SLOT-END"), None)
+          for i, line in enumerate(lines):
+              if begin is None or end is None or not begin < i < end:
+                  print(line)
+          if begin is not None and end is not None:
+              open(sys.argv[2], "wb").write(base64.b64decode("".join(lines[begin + 1:end])))
+          EOF
+          out=$RUNNER_TEMP/out
+          mkdir -p "$out"
+          if [[ -s $RUNNER_TEMP/slot.tgz ]]; then
+            tar -x -z -C "$out" -f "$RUNNER_TEMP/slot.tgz"
+          fi
+          cp "$RUNNER_TEMP/audit.json" "$out/"
+          mkdir -p "$out/mutation-report"
+          cp "$RUNNER_TEMP/audit.json" "$out/mutation-report/"
+          # The runner's job environment has no findutils.
+          judged=$(python3 -I -c 'import sys; from pathlib import Path
+          print(sum(len(p.read_bytes().splitlines()) for p in Path(sys.argv[1]).rglob("*") if p.is_file()))' \
+            "$out/journal")
+          if [[ -f $out/mutation-report/paused ]]; then
+            outcome=paused
+          elif [[ -f $out/mutation-report/report.json ]]; then
+            outcome=finished
+          else
+            outcome=broken
+          fi
           {
-            echo
-            echo "### Every open mutant"
-            echo
-            echo "| Location | Result | Operator | Change | Key |"
-            echo "|---|---|---|---|---|"
-            jq -r '.results[]
-              | select(.status | IN("Survived", "NotReached", "RunnerError", "NotActivated"))
-              | .mutant as $m
-              | "| `\($m.file):\($m.regionLines.start)` | \(.status) | \($m.operator) | `\($m.original | gsub("[\n|`]"; " ") | .[0:60])` → `\($m.replacement | gsub("[\n|`]"; " ") | .[0:40])` | `\($m.key)` |"' \
-              mutation-report/report.json
-          } >> "$GITHUB_STEP_SUMMARY"
+            echo "outcome=$outcome"
+            echo "status=$status"
+            echo "progress=$(( judged > ${{ steps.plan.outputs.journal-lines }} ))"
+          } >> "$GITHUB_OUTPUT"
+      - name: Keep the audit's state
+        if: always() && steps.slot.outputs.outcome == 'paused'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mutation-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/out/journal/
+            ${{ runner.temp }}/out/xcmutate-workdir.json
+            ${{ runner.temp }}/out/audit.json
+          retention-days: 90
+          if-no-files-found: error
       - name: Keep the reports
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: always() && steps.slot.outputs.outcome == 'finished'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: mutation-report
-          path: mutation-report/
-          if-no-files-found: ignore
+          path: ${{ runner.temp }}/out/mutation-report/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Report
+        if: always() && steps.slot.outputs.outcome != ''
+        env:
+          OUTCOME: ${{ steps.slot.outputs.outcome }}
+          REPORT: ${{ runner.temp }}/out/mutation-report
+        run: |
+          python3 -I - <<'EOF'
+          import json, os
+          from pathlib import Path
+
+          report_dir = Path(os.environ["REPORT"])
+          outcome = os.environ["OUTCOME"]
+          lines = []
+          if outcome == "broken":
+              lines.append("The slot wrote no report; see the job log. The next slot resumes the last saved state.")
+          else:
+              report = json.loads((report_dir / "report.json").read_text())
+              counts = report.get("counts") or {}
+              if outcome == "paused":
+                  lines.append(
+                      f"Paused, not passed: {sum(v for k, v in counts.items() if k != 'Ignored')} mutants judged so far, "
+                      f"{len(report.get('pendingKeys') or [])} still to run. The next slot resumes the audit."
+                  )
+              lines.append((report_dir / "report.md").read_text())
+              # The Markdown report lists at most 100 open mutants; list all of them from the JSON.
+              if outcome == "finished":
+                  lines += ["", "### Every open mutant", "",
+                            "| Location | Result | Operator | Change | Key |", "|---|---|---|---|---|"]
+                  clean = lambda text, n: " ".join(text.replace("|", " ").replace("`", " ").split())[:n]
+                  for result in report["results"]:
+                      if result["status"] in ("Survived", "NotReached", "RunnerError", "NotActivated"):
+                          m = result["mutant"]
+                          lines.append(
+                              f"| `{m['file']}:{m['regionLines']['start']}` | {result['status']} | {m['operator']} "
+                              f"| `{clean(m['original'], 60)}` → `{clean(m['replacement'], 40)}` | `{m['key']}` |"
+                          )
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("\n".join(lines), file=summary)
+          EOF
+      - name: Start the next slot
+        if: always() && steps.slot.outputs.outcome != 'finished' && steps.plan.outputs.action != 'none'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          PROGRESS: ${{ steps.slot.outputs.progress }}
+          RETRY: ${{ inputs.retry }}
+        with:
+          script: |
+            const progress = process.env.PROGRESS === '1';
+            if (!progress && process.env.RETRY === 'true') {
+              await core.summary.addRaw('This retry saved nothing either. No relay; the weekend schedule tries again.').write();
+              return;
+            }
+            await github.rest.actions.createWorkflowDispatch({
+              ...context.repo, workflow_id: 'mutation-weekly.yml', ref: 'main',
+              inputs: {retry: String(!progress)},
+            });
+            await core.summary.addRaw(progress
+              ? 'Queued the next slot to resume the audit.'
+              : 'This slot saved nothing. Queued one retry.').write();
+      - name: Fail while mutants are open
+        if: steps.slot.outputs.outcome == 'finished' || steps.slot.outputs.outcome == 'broken'
+        env:
+          STATUS: ${{ steps.slot.outputs.status }}
+          OUTCOME: ${{ steps.slot.outputs.outcome }}
+        run: |
+          if [[ $OUTCOME == broken ]]; then
+            echo "::error::The slot wrote no report (exit $STATUS)."
+            exit 1
+          fi
+          exit "$STATUS"

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Check recipe for the Miren-fleet `fleet-ci` runner. `fleet-deploy check` sends the job's
+# commit to the runner's check service, which runs this recipe from it as a separate build
+# account that has rootless Docker (miren-fleet: deploy/ci/fleet-check). Only the recipe's
+# output comes back to the job.
+#
+#   .miren/check select [PREVIOUS]  prints no gate: the usual CI runs on GitHub (swift-linux.yml)
+#   .miren/check run mutation BASE  one slot of the mutation audit (mutation-weekly.yml)
+#
+# For the mutation gate, BASE is origin/main at the start of an audit, or a commit whose
+# mutation-state/ holds the previous slot's xcmutate journal. The slot runs .github/mutation.sh
+# in the Swift image with that journal as its work directory, then prints the new journal and
+# the reports between MUTATION-SLOT-BEGIN and MUTATION-SLOT-END (a gzip tar in base64) for the
+# workflow to keep. Everything else it prints goes to standard error.
+set -euo pipefail
+
+case "${1:-}" in
+  select)
+    exit 0
+    ;;
+  run)
+    if [ "${2:-}" != mutation ]; then
+      echo "Unknown gate: ${2:-}" >&2
+      exit 2
+    fi
+    base=${3:-origin/main}
+    ;;
+  *)
+    echo "Usage: .miren/check select [PREVIOUS] | .miren/check run mutation BASE" >&2
+    exit 2
+    ;;
+esac
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mkdir "$work/state"
+if [ "$base" != origin/main ]; then
+  git archive "$base" mutation-state | tar -x -C "$work/state" --strip-components=1
+fi
+
+status=0
+docker run --rm -v "$PWD:/repo" -v "$work/state:/tmp/xcmutate-work" -w /repo \
+  "swift:$(tr -d '[:space:]' < .swift-version)" \
+  bash -c 'apt-get update -qq &&
+    apt-get install -y -qq libsqlite3-dev python3-minimal >/dev/null &&
+    bash .github/mutation.sh' >&2 || status=$?
+
+# The journal and the run's record are all a later slot needs: xcmutate clears the rest.
+mkdir "$work/out"
+for kept in "$work/state/journal" "$work/state/xcmutate-workdir.json" mutation-report; do
+  if [ -e "$kept" ]; then cp -R "$kept" "$work/out/"; fi
+done
+echo "MUTATION-SLOT-BEGIN status=$status"
+tar -c -z -C "$work/out" . | base64
+echo "MUTATION-SLOT-END"
+exit "$status"
