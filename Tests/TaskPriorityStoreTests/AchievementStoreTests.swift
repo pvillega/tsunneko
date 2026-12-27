@@ -278,6 +278,35 @@ import Testing
     #expect(try store.achievementAwards().map(\.earnedAt) == [base.addingTimeInterval(8 * 3600)])
   }
 
+  @Test func localTimeCountingStartsNoLaterThanTheFirstRowItCounted() throws {
+    let store = try Store.inMemory()
+    // A new database stamps newEventsSince with the real date; a frozen clock can log earlier.
+    let stamp = Self.date("2026-12-23T08:00:00Z")
+    let ritual = Self.date("2026-12-08T08:10:00Z")
+    try store.writer.write {
+      try $0.execute(
+        sql: "UPDATE statMeta SET value = ? WHERE key = 'newEventsSince'", arguments: [stamp])
+    }
+    func start() throws -> Date? {
+      try store.achievementStatuses(calendar: calendar).first { $0.badge.id == "first-light" }?
+        .coverageStart
+    }
+    #expect(try start() == stamp)
+    try store.logRitual(
+      .dailyPlanning, trigger: ritual.addingTimeInterval(-600), outcome: .done, at: ritual)
+    #expect(try start() == ritual)
+    // With the stamp first, counting starts where the log does, as before.
+    let later = try Store.inMemory()
+    try later.writer.write {
+      try $0.execute(
+        sql: "UPDATE statMeta SET value = ? WHERE key = 'newEventsSince'", arguments: [ritual])
+    }
+    try later.logRitual(.dailyPlanning, trigger: stamp, outcome: .done, at: stamp)
+    #expect(
+      try later.achievementStatuses(calendar: calendar).first { $0.badge.id == "first-light" }?
+        .coverageStart == stamp)
+  }
+
   @Test func hiddenBadgesStayInvisibleUntilEarnedAndOffSilencesPendingSpeech() throws {
     let store = try Store.inMemory()
     let base = Self.date("2026-11-13T12:00:00Z")

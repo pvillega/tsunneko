@@ -40,11 +40,12 @@ import XCTest
     assertWindow(mainPage(AchievementsPane(model: model)), size: Self.pageSize)
   }
 
-  /// A tiered badge's details: each milestone, earned or still ahead. Getting Things Done counts
-  /// from the start of the log, so no date here depends on when the test runs.
+  /// A tiered badge's details: each milestone, earned or still ahead. The sample's Daily planning
+  /// on the last working day before `Fixture.now` earns First Light's first tier, so its date is
+  /// fixed too.
   func testAchievementDetail() {
     model.achievementMonitor?.waitUntilIdle()
-    let status = model.achievementStatuses.first { $0.badge.id == "getting-things-done" }!
+    let status = model.achievementStatuses.first { $0.badge.id == "first-light" }!
     assertWindow(AchievementDetail(status: status), size: CGSize(width: 520, height: 780))
   }
 

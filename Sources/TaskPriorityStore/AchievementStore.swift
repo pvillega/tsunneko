@@ -221,9 +221,23 @@ extension Store {
       func meta(_ key: String) throws -> Date? {
         try Date.fetchOne(db, sql: "SELECT value FROM statMeta WHERE key = ?", arguments: [key])
       }
+      // A row with an offset is what a local-time badge counts, so counting cannot start after
+      // the first one. Only data recorded at a frozen earlier clock (the sample) has such rows
+      // before `newEventsSince`, which a new database stamps with the real date.
+      let firstOffset = try Date.fetchOne(
+        db,
+        sql: """
+          SELECT MIN(at) FROM (
+            SELECT MIN(at) AS at FROM history WHERE utcOffset IS NOT NULL UNION ALL
+            SELECT MIN(at) FROM ritualLog WHERE utcOffset IS NOT NULL UNION ALL
+            SELECT MIN(at) FROM goalCheckIn WHERE utcOffset IS NOT NULL)
+          """)
       let starts: [AchievementCoverage: Date?] = [
         .log: logStart,
-        .localTime: try meta("newEventsSince").map { max($0, logStart ?? $0) },
+        .localTime: try meta("newEventsSince").map {
+          let start = max($0, logStart ?? $0)
+          return firstOffset.map { min(start, $0) } ?? start
+        },
         .evidence: try meta("evidenceSince"),
       ]
       return AchievementCatalog.all.compactMap { badge in
