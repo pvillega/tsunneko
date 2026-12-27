@@ -81,6 +81,28 @@ import Testing
     #expect(try history(store, .inboxCleared).count == 1)
   }
 
+  @Test func goalSavesWithoutAStatusChangeLogNoTransition() throws {
+    let store = try Store.inMemory()
+    let created = Self.date("2026-11-02T09:00:00Z")
+    try store.save(AreaRecord(work, at: created), at: created)
+    var goal = GoalRecord(Goal(name: "Run", areaID: work.id, horizon: .thisYear), at: created)
+    try store.save(goal, at: created)
+    goal.name = "Run a 10k"
+    try store.save(goal, at: created.addingTimeInterval(60))
+    #expect(try history(store, .goalStatus).isEmpty)
+  }
+
+  @Test func aClarifiedRowWithTheInboxAlreadyEmptyClearsNothing() throws {
+    let store = try Store.inMemory()
+    let now = Self.date("2026-11-02T09:00:00Z")
+    var task = TaskRecord(inbox: "Filed", at: now)
+    task.status = .next
+    try store.save(
+      task, at: now,
+      logging: [HistoryRecord(taskId: task.id, projectId: nil, kind: .clarified, at: now)])
+    #expect(try history(store, .inboxCleared).isEmpty)
+  }
+
   @Test func projectAndGoalSavesRecordTheirTransitionsAndGoalCreation() throws {
     let store = try Store.inMemory()
     let created = Self.date("2026-11-02T09:00:00Z")
@@ -144,6 +166,94 @@ import Testing
     #expect(done[known.id]?.occurrence == "")
     let statuses = try store.achievementStatuses(calendar: calendar)
     #expect(statuses.first { $0.badge.id == "getting-things-done" }?.count == 1)
+  }
+
+  /// The cause is the first work at or after the starvation, and only the work from it on is
+  /// undone: its minutes this week, its completions, and nothing closed before it.
+  @Test func recoveryCauseUndoesExactlyTheWorkFromTheCauseOn() throws {
+    let home = Area(name: "Home", kind: .personal, weeklyHours: 10)
+    let week = gregorian.dateInterval(of: .weekOfYear, for: Self.date("2026-11-04T12:00:00Z"))!
+    func at(_ days: Double, _ hours: Double = 0) -> Date {
+      week.start.addingTimeInterval(days * 86400 + hours * 3600)
+    }
+    final class Setup {
+      let store: Store
+      let project: Project
+      var tasks: [TaskRecord] = []
+      init(_ store: Store, _ project: Project) {
+        self.store = store
+        self.project = project
+      }
+      @discardableResult func log(
+        _ kind: HistoryRecord.Kind, _ at: Date, task: Int? = nil, minutes: Int = 0
+      ) throws -> UUID {
+        let row = HistoryRecord(
+          taskId: task.map { tasks[$0].id }, projectId: project.id, kind: kind, at: at,
+          minutes: minutes)
+        try store.record(row)
+        return row.id
+      }
+    }
+    // A share of 0 starves only by days unseen; a share of 1 also by minutes this week.
+    func setup(share: Double, _ statuses: [TaskItem.Status]) throws -> Setup {
+      let store = try Store.inMemory()
+      try store.save(AreaRecord(home, at: at(-30)), at: at(-30))
+      let project = Project(name: "P", areaID: home.id, share: share)
+      try store.save(ProjectRecord(project, at: at(-30)), at: at(-30))
+      let setup = Setup(store, project)
+      for (index, status) in statuses.enumerated() {
+        var task = TaskRecord(inbox: "T\(index)", at: at(-30))
+        task.status = status
+        task.areaId = home.id
+        task.projectId = project.id
+        try store.save(task, at: at(-30))
+        setup.tasks.append(task)
+      }
+      return setup
+    }
+    func cause(_ setup: Setup, now: Date) throws -> UUID? {
+      let context = try setup.store.engineContext(
+        now: now, calendar: gregorian, workHours: [], events: [])
+      return try setup.store.writer.read {
+        try Store.recoveryCause($0, project: setup.project.id, context: context)
+      }
+    }
+
+    // Completing the last next action at the very moment starvation was logged is the cause.
+    let instant = try setup(share: 0, [.done])
+    try instant.log(.worked, at(-10), minutes: 30)
+    try instant.log(.projectStarving, at(1))
+    let done = try instant.log(.done, at(1), task: 0)
+    #expect(try cause(instant, now: at(4, 17)) == done)
+
+    // A task closed before the cause stays closed, so with nothing left to do there's no cause.
+    let earlier = try setup(share: 0, [.done, .dropped])
+    try earlier.log(.worked, at(-10), minutes: 30)
+    try earlier.log(.done, at(-9), task: 0)
+    try earlier.log(.projectStarving, at(1))
+    try earlier.log(.worked, at(1, 1), task: 1, minutes: 20)
+    #expect(try cause(earlier, now: at(4, 17)) == nil)
+
+    // A task completed after the cause but dropped since isn't put back either.
+    let redropped = try setup(share: 0, [.dropped])
+    try redropped.log(.worked, at(-10), minutes: 30)
+    try redropped.log(.projectStarving, at(1))
+    try redropped.log(.done, at(1, 1), task: 0)
+    #expect(try cause(redropped, now: at(4, 17)) == nil)
+
+    // Work at the very start of the week counts in this week's minutes it undoes.
+    let weekStart = try setup(share: 1, [.next])
+    try weekStart.log(.projectStarving, at(0, -1))
+    let first = try weekStart.log(.worked, at(0), task: 0, minutes: 400)
+    #expect(try cause(weekStart, now: at(4, 17)) == first)
+
+    // Undoing 100 of 400 minutes leaves 300, above half the share by Wednesday evening, so the
+    // project wasn't starving without it.
+    let enough = try setup(share: 1, [.next])
+    try enough.log(.worked, at(0, 8), task: 0, minutes: 300)
+    try enough.log(.projectStarving, at(1, 9))
+    try enough.log(.worked, at(1, 10), task: 0, minutes: 100)
+    #expect(try cause(enough, now: at(2, 17)) == nil)
   }
 
   @Test func onlyWorkThatEndsStarvationIsItsRecoveryCause() throws {
@@ -473,6 +583,52 @@ import Testing
     var value: Value
     init(_ value: Value) { self.value = value }
     func with<T>(_ body: (inout Value) -> T) -> T { lock.withLock { body(&value) } }
+  }
+
+  @Test func commitsDuringAnEvaluationCoalesceAndStopCancelsTheQueuedOne() throws {
+    let store = try Store(path: path())
+    let base = Self.date("2026-11-02T09:00:00Z")
+    let evaluations = Box(0)
+    // The evaluation whose clock read holds the monitor's queue until the test releases it.
+    let holdAt = Box(1)
+    let entered = DispatchSemaphore(value: 0)
+    let release = DispatchSemaphore(value: 0)
+    let monitor = AchievementMonitor(
+      store: store, calendar: { [calendar] in calendar },
+      clock: {
+        let count = evaluations.with {
+          $0 += 1
+          return $0
+        }
+        if count == holdAt.with({ $0 }) {
+          entered.signal()
+          release.wait()
+        }
+        return base
+      },
+      onUnlock: { _ in })
+    func skippedShutdown(_ minutes: Double) throws {
+      let at = base.addingTimeInterval(minutes * 60)
+      try store.logRitual(.shutdown, trigger: at, outcome: .skipped, at: at)
+    }
+    monitor.start()
+    #expect(entered.wait(timeout: .now() + 10) == .success)
+    // Two commits while the first evaluation runs queue one more evaluation, not two.
+    try skippedShutdown(1)
+    try skippedShutdown(2)
+    release.signal()
+    monitor.waitUntilIdle()
+    #expect(evaluations.with { $0 } == 2)
+    // A refresh evaluates again; stopping while it runs drops the one a commit queued meanwhile.
+    holdAt.with { $0 = 3 }
+    monitor.refresh()
+    let refreshed = entered.wait(timeout: .now() + 10) == .success
+    #expect(refreshed)
+    try skippedShutdown(3)
+    monitor.stop()
+    if refreshed { release.signal() }
+    monitor.waitUntilIdle()
+    #expect(evaluations.with { $0 } == 3)
   }
 
   @Test func commitsWakeTheEvaluatorAndAwardWritesDont() throws {

@@ -46,11 +46,12 @@ extension EngineContext {
       minutes += hours * 60
     }
     // Marks affect outcomes, not scheduled load (as in `calendarLoad`); overlaps count once.
+    // isCommitment already leaves out free, declined and all-day events.
     var unmarked = self
     unmarked.marks = [:]
     let busy =
       Self.union(
-        events.filter { unmarked.isCommitment($0) && $0.availability != .free }
+        events.filter { unmarked.isCommitment($0) }
           .compactMap {
             DateInterval(start: $0.start, end: max($0.start, $0.end)).intersection(with: week)
           }

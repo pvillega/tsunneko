@@ -271,6 +271,16 @@ import Testing
         ]) == nil)
   }
 
+  @Test func aTaskMergedIntoItselfStartsNoChain() {
+    // A log row that merged B into itself is no third task merged into B.
+    let (b, c) = (UUID(), UUID())
+    let events = [
+      Self.event(.merged(into: b), Self.nov(5), task: b),
+      Self.event(.merged(into: c), Self.nov(6), task: b),
+    ]
+    #expect(earnedOnce("russian-dolls", events) == nil)
+  }
+
   @Test func followThroughAndPlotTwistNeedTheMoveStrictlyBeforeTheCompletion() {
     let waited = UUID()
     let revived = UUID()

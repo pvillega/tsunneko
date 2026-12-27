@@ -124,6 +124,14 @@ import Testing
     }
   }
 
+  @Test func digitsFromOtherScriptsAreNotATime() {
+    // Arabic-Indic and full-width digits are numbers to Character but not to Int.
+    for text in ["Call 9:٣٠", "Call 10:３０", "Call ９am"] {
+      let parse = parser.parse(text, now: now)
+      #expect(parse.title == text && parse.time == nil, "\(text)")
+    }
+  }
+
   /// On the day the clocks go forward, 9am is 9:00 by the clock.
   @Test func aTimeOnADaylightSavingDayIsItsClockTime() {
     let berlin = calendar(in: "Europe/Berlin")

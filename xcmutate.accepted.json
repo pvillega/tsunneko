@@ -1,6 +1,18 @@
 {
   "accepted" : [
     {
+      "acceptedAt" : "2026-12-27T19:30:00Z",
+      "key" : "Sources/TaskPriorityCore/Achievements.swift::AchievementCatalog.leading(_:)::boundary::431c821352be7a95",
+      "location" : "Sources/TaskPriorityCore/Achievements.swift:117:43 > -> >=",
+      "reason" : "The comparison runs only after a.tier != b.tier, so the tiers are never equal there and > and >= give the same answer."
+    },
+    {
+      "acceptedAt" : "2026-12-27T19:30:00Z",
+      "key" : "Sources/TaskPriorityCore/Achievements.swift::AchievementEvaluator.evaluate(_:)::boundary::1781c5c5aabb6b23",
+      "location" : "Sources/TaskPriorityCore/Achievements.swift:227:34 < -> <=",
+      "reason" : "Sorts by (date, offset); offsets from enumerated() are unique, so two keys are never equal and < and <= order them the same."
+    },
+    {
       "acceptedAt" : "2026-12-22T02:25:39Z",
       "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:)::boundary::65f7bf8668a2785e",
       "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:34:50 < -> <=",
@@ -23,6 +35,12 @@
       "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.sameDayCandidates(in:)::operand-removal::69b9a16091c11dca",
       "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:58:22 $0.id != id -> true",
       "reason" : "A series is always in its own calendar, so the calendarID check already leaves it out of its own candidates."
+    },
+    {
+      "acceptedAt" : "2026-12-27T19:30:00Z",
+      "key" : "Sources/TaskPriorityCore/DayTimeline.swift::DayTimeline.next::boundary::bd22fd87b717f054",
+      "location" : "Sources/TaskPriorityCore/DayTimeline.swift:32:30 < -> <=",
+      "reason" : "min(by:) with <= picks the last of commitments with the same leave-by and start instead of the first; their order is the calendar's, unspecified, and the countdown is the same."
     },
     {
       "acceptedAt" : "2026-12-21T19:40:11Z",
@@ -211,6 +229,12 @@
       "reason" : "Done events are always logged with their task (TaskService.complete and Reconcile), so this guard never skips one."
     },
     {
+      "acceptedAt" : "2026-12-27T19:30:00Z",
+      "key" : "Sources/TaskPriorityStore/AchievementStore.swift::AchievementMonitor.start()::guard-removal::c1c8410318618553",
+      "location" : "Sources/TaskPriorityStore/AchievementStore.swift:407:13 cancellable == nil -> true",
+      "reason" : "A second start() then starts a second observation that stop() never cancels, but schedule() does nothing while cancellable is nil and coalesces while it isn't, so no extra evaluation can be observed; leaked only, not wrong."
+    },
+    {
       "acceptedAt" : "2026-12-22T02:25:41Z",
       "key" : "Sources/TaskPriorityStore/CalendarStats.swift::extension Store.calendarOutcomes(_:range:samples:daysOff:)::loop-control::78ec4963bed6082d",
       "location" : "Sources/TaskPriorityStore/CalendarStats.swift:52:56 continue -> break",
@@ -233,6 +257,12 @@
       "key" : "Sources/TaskPriorityStore/RecurrenceRule.swift::RecurrenceRule.init?(_:timeZone:)::operand-removal::5c769907ece15433",
       "location" : "Sources/TaskPriorityStore/RecurrenceRule.swift:69:48 $0 == \" \" -> false",
       "reason" : "Not dropping spaces after RRULE changes nothing: the fields are trimmed of whitespace before they are split."
+    },
+    {
+      "acceptedAt" : "2026-12-27T19:30:00Z",
+      "key" : "Sources/TaskPriorityStore/Schema.swift::Schema.migrator::boolean-literal::3a2e2201958934fc",
+      "location" : "Sources/TaskPriorityStore/Schema.swift:338:64 false -> true",
+      "reason" : "The default of achievementAward.announced applies only to inserts that leave the column out; the only insert (AchievementStore) always writes it. A shipped migration can't change anyway."
     },
     {
       "acceptedAt" : "2026-12-21T19:40:13Z",

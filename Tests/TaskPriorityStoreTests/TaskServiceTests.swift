@@ -225,6 +225,18 @@ final class SyncingReminders: ReminderWriter, @unchecked Sendable {
     #expect(reminders.items.isEmpty)
   }
 
+  @Test func anImportedReminderStillNeedsAnAreaToBecomeANextAction() throws {
+    // It already has a reminder, so no list has to be chosen for it: only the area check refuses.
+    var record = TaskRecord(inbox: "Imported", at: now)
+    record.reminderID = try reminders.createReminder(title: "Imported", notes: "", listID: "Mine")
+    try service.store.save(record, at: now)
+    #expect(throws: TaskServiceError.needsArea) {
+      try service.clarify(record.id, Clarification(title: "Renamed", outcome: .done), now: now)
+    }
+    let after = try #require(try service.store.task(id: record.id))
+    #expect(after.status == .inbox && after.title == "Imported")
+  }
+
   @Test func dropCompletesTheReminderAndKeepsTheRow() throws {
     let item = try service.capture("old idea", calendar: calendar, now: now)[0]
     let dropped = try service.clarify(
@@ -399,6 +411,22 @@ extension TaskServiceTests {
     // One list per destination, created once.
     #expect(reminders.lists.count == 2)
     #expect(try service.store.appLists().count == 2)
+  }
+
+  @Test func mergingAnAlreadyDroppedTaskStillLogsWhereItWent() throws {
+    var ids: [UUID] = []
+    for title in ["Call the dentist", "Dentist call"] {
+      let item = try service.capture(title, calendar: calendar, now: now)[0]
+      _ = try service.clarify(
+        item.id, Clarification(title: title, outcome: .next, areaID: work.id), now: now)
+      ids.append(item.id)
+    }
+    _ = try service.setStatus(ids[1], .dropped, now: now)
+    _ = try service.merge(ids[1], into: ids[0], now: now.addingTimeInterval(60))
+    let drops = try service.store.history(since: now).filter {
+      $0.taskId == ids[1] && $0.kind == .dropped
+    }
+    #expect(drops.map(\.detail) == ["next → dropped", "merged into \(ids[0])"])
   }
 
   @Test func mergeKeepsTheOlderTaskAndDropsTheDuplicate() throws {
