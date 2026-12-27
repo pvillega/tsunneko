@@ -25,7 +25,7 @@ let package = Package(
   dependencies: [
     .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0"),
     // Official MCP Swift SDK (D4). Pre-1.0, so pinned exactly.
-    .package(url: "https://github.com/modelcontextprotocol/swift-sdk", exact: "0.12.1"),
+    .package(url: "https://github.com/modelcontextprotocol/swift-sdk", exact: "1.0.0"),
     // Generated-input tests for the invariants target only. Pinned exactly so a seed keeps replaying.
     .package(url: "https://github.com/x-sheep/swift-property-based", exact: "2.1.0"),
   ],
