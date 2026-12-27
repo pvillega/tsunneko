@@ -67,6 +67,16 @@ resolve_swift_packages() {
   fi
 }
 
+# Compiles the package and its tests once, so the snapshot holds the build and the first
+# `swift build` or `swift test` in a new orb only compiles what changed since.
+prebuild_swift_package() {
+  if [[ -f Package.swift ]]; then
+    "$swiftly_bin" run swift build --build-tests
+  else
+    echo "no Package.swift yet"
+  fi
+}
+
 # The pre-push test integrity hook is installed by .agents/resume, which Amp runs after this.
 
 # apt must finish first: `swiftly install` exits 1 when these packages are missing.
@@ -74,3 +84,4 @@ step "apt packages" install_apt_packages
 step "swiftly" install_swiftly
 step "swift toolchain $swift_version" install_swift_toolchain
 step "swift package resolve" resolve_swift_packages
+step "swift build --build-tests" prebuild_swift_package
