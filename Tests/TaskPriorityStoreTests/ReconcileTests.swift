@@ -601,7 +601,7 @@ extension ReconcileTests {
     water.reminderDue = now
     let store = try seeded([record("Write report", "R1"), water])
     let ancient = Date(timeIntervalSince1970: -2_208_988_800)  // 1 January 1900
-    let result = try sync(
+    _ = try sync(
       store,
       [
         ReminderEntry(

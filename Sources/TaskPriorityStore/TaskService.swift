@@ -396,7 +396,7 @@ public struct TaskService: Sendable {
       taskId: duplicateID, projectId: duplicate.projectId, kind: .dropped, at: now,
       detail: "merged into \(keepID)")
     if duplicate.reminderID != nil {
-      try setStatus(duplicateID, .dropped, now: now, log: false, instead: marker)
+      _ = try setStatus(duplicateID, .dropped, now: now, log: false, instead: marker)
     } else {
       try store.softDelete("task", id: duplicateID, at: now, logging: [marker])
     }
