@@ -52,6 +52,9 @@ public struct CaptureParser: Sendable {
     var minute: Int?
     var due = false
     var keep = [Bool](repeating: true, count: words.count)
+    func previous(_ index: Int) -> String {
+      index > 0 ? words[index - 1].lowercased().trimmingCharacters(in: .punctuationCharacters) : ""
+    }
 
     var index = 0
     while index < words.count {
@@ -80,10 +83,17 @@ public struct CaptureParser: Sendable {
       {
         due = true
         keep[index] = false
-      } else if let parsed = Self.day(lower, now: now, calendar: calendar) {
+      } else if let parsed = Self.day(lower, now: now, calendar: calendar),
+        !Self.everydayWords.contains(lower) || ["due", "on"].contains(previous(index))
+      {
         day = parsed
-        result.recognized.append(word)
         keep[index] = false
+        if previous(index) == "on" {
+          keep[index - 1] = false
+          result.recognized.append("\(words[index - 1]) \(word)")
+        } else {
+          result.recognized.append(word)
+        }
       } else if lower == "at", index + 1 < words.count, let parsed = Self.time(words[index + 1]) {
         minute = parsed
         result.recognized.append("at \(words[index + 1])")
@@ -128,6 +138,10 @@ public struct CaptureParser: Sendable {
     let prefixed = candidates.filter { normalize($0.1).hasPrefix(wanted) }
     return prefixed.count == 1 ? prefixed[0].0 : nil
   }
+
+  /// Short weekday forms that are also everyday words ("sun cream", "sat nav", "wed"): a day only
+  /// after "due" or "on".
+  static let everydayWords: Set<String> = ["sun", "sat", "wed"]
 
   static let weekdays = [
     "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",

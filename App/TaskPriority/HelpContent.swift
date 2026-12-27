@@ -230,7 +230,7 @@ extension HelpTopic {
         "Everything you type in the capture field goes to the inbox, kept only in Tsunneko until you clarify it. Pasting several lines adds one item per line; list bullets are removed. The line under the field shows what was understood:"
       ),
       .bullets([
-        "**Days**: `today`, `tomorrow` (or `tmr`), a weekday such as `friday` or `fri` (the next one, today included), or a date such as `2026-12-18`. A day alone hides the item until that day.",
+        "**Days**: `today`, `tomorrow` (or `tmr`), a weekday such as `friday` or `fri` (the next one, today included), or a date such as `2026-12-18`. `sun`, `sat` and `wed` are read as days only after `due` or `on`, so \"sun cream\" stays in the title; `on` before a day is part of it. A day alone hides the item until that day.",
         "**Times**: `10am`, `9:30pm`, `21:00` or `at 9am`. A time alone that has already passed today means tomorrow. A timed item is a cue unless you clarify it as an appointment.",
         "**Deadlines**: `due` followed by a day (and optionally a time).",
         "**Project and area**: `#name` for a project and `@name` for an area. Write spaces as `-` or `_`; the start of a name is enough when it matches only one. A `#tag` that matches nothing stays in the title.",

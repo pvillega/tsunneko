@@ -25,6 +25,22 @@ import Testing
     #expect(parse.recognized == ["thursday", "9am", "@home"])
   }
 
+  @Test func everydayShortDaysNeedDueOrOn() {
+    // Now is Tuesday 8 Dec 2026: Sunday is the 13th, Saturday the 12th, Wednesday the 9th.
+    let cream = parser.parse("Buy sun cream", now: now)
+    #expect(cream.title == "Buy sun cream" && cream.deferUntil == nil && cream.recognized.isEmpty)
+    #expect(parser.parse("Fix the sat nav", now: now).title == "Fix the sat nav")
+    #expect(parser.parse("Wed anniversary gift", now: now).deferUntil == nil)
+    let on = parser.parse("Buy sun cream on sat", now: now)
+    #expect(on.title == "Buy sun cream" && on.deferUntil == Week.at(5, 0))
+    #expect(on.recognized == ["on sat"])
+    let due = parser.parse("Card due wed", now: now)
+    #expect(due.title == "Card" && due.deadline == Week.at(3, 0).addingTimeInterval(-1))
+    // Other short forms and full names still count on their own.
+    #expect(parser.parse("Call fri", now: now).deferUntil == Week.at(4, 0))
+    #expect(parser.parse("Call sunday", now: now).deferUntil == Week.at(6, 0))
+  }
+
   @Test func dateAloneDefersAndDueMakesADeadline() {
     #expect(parser.parse("Plan trip tomorrow", now: now).deferUntil == Week.at(2, 0))
     let due = parser.parse("File taxes due 2026-12-11", now: now)
