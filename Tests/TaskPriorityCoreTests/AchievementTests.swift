@@ -130,6 +130,10 @@ import Testing
     ]
     #expect(AchievementCatalog.leading(burst)?.badgeID == "make-a-wish")
     #expect(AchievementCatalog.leading(Array(burst.prefix(2)))?.badgeID == "sunday-best")
+    // A higher tier leads a badge listed earlier in the catalogue.
+    #expect(
+      AchievementCatalog.leading([crossing("first-light", 1), crossing("honest-paws", 2)])?
+        .badgeID == "honest-paws")
   }
 
   // MARK: Getting Things Done
@@ -191,7 +195,81 @@ import Testing
     #expect(earned("getting-things-done", evaluate(events.reversed()))[1] == Self.at(Self.nov(9)))
   }
 
+  @Test func onlyACountedCloseOfTheSameOccurrenceMakesARetry() {
+    let (routine, twin, legacy) = (UUID(), UUID(), UUID())
+    let events = [
+      // A sync time first, then the real completion of the same occurrence: that one counts.
+      Self.event(.done(occurrence: "a", timeKnown: false), Self.nov(1), task: routine),
+      Self.done(routine, Self.nov(2), occurrence: "a"),
+      // Two occurrences closed at the same instant are two completions.
+      Self.done(twin, Self.nov(3), occurrence: "b"),
+      Self.done(twin, Self.nov(3), occurrence: "c"),
+      // Legacy rows on two days, with nothing between them, are two completions.
+      Self.done(legacy, Self.nov(4), occurrence: nil),
+      Self.done(legacy, Self.nov(5), occurrence: nil),
+    ]
+    #expect(evaluate(events).progress["getting-things-done"] == 5)
+  }
+
+  @Test func aReopenUndoesTheLastCloseEvenWhenItWasADropOrAMerge() {
+    let (dropped, merged) = (UUID(), UUID())
+    let events = [
+      Self.done(dropped, Self.nov(1)),
+      Self.event(.dropped, Self.nov(2), task: dropped),
+      Self.event(.reopened, Self.nov(3), task: dropped),
+      Self.done(merged, Self.nov(4)),
+      Self.event(.merged(into: UUID()), Self.nov(5), task: merged),
+      Self.event(.reopened, Self.nov(6), task: merged),
+    ]
+    #expect(evaluate(events).progress["getting-things-done"] == 2)
+  }
+
   // MARK: Tasks
+
+  @Test func onlyMovesFromSomedayOrWaitingToNextCountAsBringingBack() {
+    let task = UUID()
+    func moved(_ from: TaskItem.Status, _ to: TaskItem.Status, _ time: String) -> AchievementEvent {
+      Self.event(.statusChanged(from: from, to: to), time, task: task)
+    }
+    let notBack = evaluate([
+      moved(.inbox, .next, Self.nov(1)), moved(.someday, .waiting, "2026-10-26T12:00:00+01:00"),
+    ])
+    #expect(notBack.progress["second-wind"] == 0 && notBack.progress["got-it"] == 0)
+    #expect(earned("hexs-necromancy", notBack).isEmpty)
+    // Out of Waiting is Got It, not a Someday revival.
+    #expect(
+      earnedOnce("hexs-necromancy", [moved(.waiting, .next, "2026-10-27T12:00:00+01:00")]) == nil)
+    // Only a move from Next starts a Time Capsule's year.
+    let year = "2026-11-02T09:00:00+01:00"
+    for parked in [moved(.waiting, .someday, Self.nov(1)), moved(.next, .waiting, Self.nov(1))] {
+      let early = AchievementEvent(
+        parked.kind, evidence: "parked", at: Self.at("2025-11-01T09:00:00+01:00"),
+        utcOffset: Self.madrid, taskID: task)
+      #expect(earnedOnce("time-capsule", [early, moved(.someday, .next, year)]) == nil)
+    }
+    // A move or a merge at the same instant as the completion it should precede earns nothing.
+    let keep = UUID()
+    #expect(
+      earnedOnce(
+        "follow-through", [moved(.waiting, .next, Self.nov(3)), Self.done(task, Self.nov(3))])
+        == nil)
+    #expect(
+      earnedOnce(
+        "rascals-keep-pile",
+        [
+          Self.event(.statusChanged(from: .someday, to: .next), Self.nov(4), task: keep),
+          Self.event(.merged(into: keep), Self.nov(4), task: UUID()),
+        ]) == nil)
+    // A into B and B into C at one instant isn't a chain.
+    let (a, b, c) = (UUID(), UUID(), UUID())
+    #expect(
+      earnedOnce(
+        "russian-dolls",
+        [
+          Self.event(.merged(into: b), Self.nov(5), task: a),
+          Self.event(.merged(into: c), Self.nov(5), task: b),
+        ]) == nil)
+  }
 
   @Test func followThroughAndPlotTwistNeedTheMoveStrictlyBeforeTheCompletion() {
     let waited = UUID()
@@ -470,6 +548,44 @@ import Testing
     #expect(earned("yorus-night-shift", result) == [1: Self.at(Self.nov(12, 19))])
     #expect(earned("kitsus-plan-b", result) == [1: Self.at(Self.nov(15, 10))])
     #expect(earned("closing-the-loop", result) == [1: Self.at(Self.nov(17, 11))])
+  }
+
+  @Test func ritualsAtTheSameInstantAreNotInOrder() {
+    let goal = UUID()
+    var bookends: [AchievementEvent] = []
+    for day in 2...4 {
+      bookends += [
+        Self.ritual(.dailyPlanning, Self.nov(day, 8)), Self.ritual(.shutdown, Self.nov(day, 8)),
+      ]
+    }
+    #expect(evaluate(bookends).progress["bookends"] == 0)
+    let sameInstant = [
+      Self.ritual(.weeklyReview, Self.nov(6, 18)), Self.ritual(.shutdown, Self.nov(6, 18)),
+      Self.ritual(.dailyPlanning, Self.nov(9, 8)), Self.event(.swapped, Self.nov(9, 8)),
+      Self.event(.checkIn(hasNote: false), Self.nov(10, 9), goal: goal),
+      Self.ritual(.weeklyReview, Self.nov(10, 9)),
+    ]
+    let result = evaluate(sameInstant)
+    #expect(earned("yorus-night-shift", result).isEmpty)
+    #expect(earned("kitsus-plan-b", result).isEmpty)
+    #expect(earned("closing-the-loop", result).isEmpty)
+    // An Annual Review at the same instant as either check-in isn't between them.
+    let first = Self.event(.checkIn(hasNote: false), Self.nov(11), goal: goal)
+    let second = Self.event(.checkIn(hasNote: false), Self.nov(12), goal: goal)
+    #expect(
+      earnedOnce("passing-the-torch", [first, Self.ritual(.annualReview, Self.nov(11)), second])
+        == nil)
+    #expect(
+      earnedOnce("passing-the-torch", [first, Self.ritual(.annualReview, Self.nov(12)), second])
+        == nil)
+  }
+
+  @Test func leapCatNeedsTheTwentyNinthOfFebruary() {
+    for time in ["2027-02-28T12:00:00+01:00", "2027-03-29T12:00:00+01:00"] {
+      #expect(earnedOnce("leap-cat", [Self.ritual(.dailyPlanning, time)]) == nil, "\(time)")
+    }
+    #expect(
+      earnedOnce("leap-cat", [Self.ritual(.dailyPlanning, "2028-02-29T12:00:00+01:00")]) != nil)
   }
 
   @Test func sundayBestAndYearInReviewUseTheStatsPeriods() {

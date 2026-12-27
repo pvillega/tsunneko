@@ -466,6 +466,136 @@ extension ReconcileTests {
     #expect(none.history.filter { $0.kind == .done }.isEmpty)
   }
 
+  @Test func aCopyDueOnTheOldDateCountsOnlyWhenItsReminderMovedOnUncompleted() throws {
+    let monday = now
+    let tuesday = now.addingTimeInterval(86_400)
+    func task(_ title: String, _ id: String) -> TaskRecord {
+      var task = record(title, id)
+      task.reminderDue = monday
+      return task
+    }
+    let store = try seeded([
+      task("Same date", "R1"), task("Date cleared", "R2"), task("One-off", "R3"),
+    ])
+    // Each has a completed reminder of its name due on Monday that SQLite does not know, as the
+    // completed copy of a routine would be; none of these reminders moved on as a routine does.
+    let copies = ["Same date", "Date cleared", "One-off"].enumerated().map { index, title in
+      ReminderEntry(
+        id: "C\(index)", listID: "L-alpha", title: title, isCompleted: true,
+        completionDate: monday, due: .time(monday))
+    }
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Same date", due: .time(monday)),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Date cleared"),
+        // Moved, then completed in Reminders: done once, by its own completion.
+        ReminderEntry(
+          id: "R3", listID: "L-alpha", title: "One-off", isCompleted: true,
+          completionDate: tuesday, due: .time(tuesday)),
+      ] + copies)
+    let oneOff = try #require(try store.task(reminderID: "R3"))
+    #expect(result.history.filter { $0.kind == .done }.map(\.taskId) == [oneOff.id])
+  }
+
+  @Test func onlyACompletedReminderSQLiteDoesNotKnowIsARoutinesCopy() throws {
+    let monday = now
+    var water = record("Water", "W1")
+    water.reminderDue = monday
+    // An earlier task of the same name, done in the app and completed in Reminders.
+    var earlier = record("Water", "K1", status: .done)
+    earlier.reminderDue = monday
+    let store = try seeded([water, earlier])
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(
+          id: "W1", listID: "L-alpha", title: "Water",
+          due: .time(monday.addingTimeInterval(86_400))),
+        // Due on the routine's old date, yet not its completed copy: open, known, another title,
+        // another list, or due on a third date.
+        ReminderEntry(id: "N1", listID: "L-alpha", title: "Water", due: .time(monday)),
+        ReminderEntry(
+          id: "K1", listID: "L-alpha", title: "Water", isCompleted: true, completionDate: monday,
+          due: .time(monday)),
+        ReminderEntry(
+          id: "C1", listID: "L-alpha", title: "Water the garden", isCompleted: true,
+          completionDate: monday, due: .time(monday)),
+        ReminderEntry(
+          id: "C2", listID: "L-home", title: "Water", isCompleted: true, completionDate: monday,
+          due: .time(monday)),
+        ReminderEntry(
+          id: "C3", listID: "L-alpha", title: "Water", isCompleted: true, completionDate: monday,
+          due: .time(monday.addingTimeInterval(-86_400))),
+      ])
+    #expect(!result.history.contains { $0.kind == .done })
+  }
+
+  @Test func aCopyWithNoDueDateCompletedAsTheAppSavedTheTaskCounts() throws {
+    var water = record("Water", "W1")
+    water.reminderDue = now
+    let store = try seeded([water])
+    #expect(try store.task(reminderID: "W1")?.updatedAt == now)
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(
+          id: "W1", listID: "L-alpha", title: "Water", due: .time(now.addingTimeInterval(86_400))),
+        ReminderEntry(
+          id: "W2", listID: "L-alpha", title: "Water", isCompleted: true, completionDate: now),
+      ])
+    #expect(result.history.filter { $0.kind == .done }.map(\.at) == [now])
+  }
+
+  /// Un-completing a reminder in Reminders is a reopen that cancels its done, whether or not its
+  /// date changed; only a dropped routine that Reminders moved to its next date is no reopen.
+  @Test func unCompletingAReminderIsAReopenUnlessARoutineMovedOn() throws {
+    let monday = now
+    let tuesday = now.addingTimeInterval(86_400)
+    func task(_ title: String, _ id: String, due: Date?, status: TaskItem.Status) -> TaskRecord {
+      var task = record(title, id, status: status)
+      task.reminderDue = due
+      return task
+    }
+    let store = try seeded([
+      task("Date added", "R1", due: nil, status: .done),
+      task("Same date", "R2", due: monday, status: .done),
+      task("Date cleared", "R3", due: monday, status: .done),
+      task("Skipped routine", "R4", due: monday, status: .dropped),
+    ])
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(id: "R1", listID: "L-alpha", title: "Date added", due: .time(tuesday)),
+        ReminderEntry(id: "R2", listID: "L-alpha", title: "Same date", due: .time(monday)),
+        ReminderEntry(id: "R3", listID: "L-alpha", title: "Date cleared"),
+        ReminderEntry(id: "R4", listID: "L-alpha", title: "Skipped routine", due: .time(tuesday)),
+      ])
+    #expect(Set(result.reopened.map(\.reminderID)) == ["R1", "R2", "R3", "R4"])
+    let reopenedIDs = try ["R1", "R2", "R3"].map { try #require(try store.task(reminderID: $0)).id }
+    #expect(
+      Set(result.history.filter { $0.kind == .reopened }.map(\.taskId)) == Set(reopenedIDs))
+    #expect(result.history.filter { $0.kind == .reopened }.count == 3)
+  }
+
+  @Test func completionDatesAtTheEdgeOfTheTasksLifeAreKept() throws {
+    // The task was created at `now`; Reminders may be up to two days off either way.
+    let store = try seeded([record("Early", "R1"), record("Late", "R2")])
+    let early = now - Store.completionSkew
+    let late = now + Store.completionSkew
+    let result = try sync(
+      store,
+      [
+        ReminderEntry(
+          id: "R1", listID: "L-alpha", title: "Early", isCompleted: true, completionDate: early),
+        ReminderEntry(
+          id: "R2", listID: "L-alpha", title: "Late", isCompleted: true, completionDate: late),
+      ])
+    let done = result.history.filter { $0.kind == .done }
+    #expect(Set(done.map(\.at)) == [early, late])
+    #expect(done.allSatisfy { $0.timeUnknown != true })
+  }
+
   @Test func completionDatesOutsideTheTasksLifeTakeTheSyncsTime() throws {
     var water = record("Water", "W1")
     water.reminderDue = now

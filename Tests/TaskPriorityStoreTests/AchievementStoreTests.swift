@@ -307,6 +307,64 @@ import Testing
         .coverageStart == stamp)
   }
 
+  @Test func anEarnedDateNeverMovesLater() throws {
+    let store = try Store.inMemory()
+    let base = Self.date("2026-11-02T09:00:00Z")
+    func done(_ hours: Double) throws -> UUID {
+      let id = try task(store, at: base)
+      try store.record(
+        HistoryRecord(
+          taskId: id, projectId: nil, kind: .done, at: base.addingTimeInterval(hours * 3600)))
+      return id
+    }
+    _ = try store.evaluateAchievements(calendar: calendar, now: base)
+    var tasks: [UUID] = []
+    for hour in 1...10 { tasks.append(try done(Double(hour))) }
+    let now = base.addingTimeInterval(20 * 3600)
+    #expect(try store.evaluateAchievements(calendar: calendar, now: now).count == 1)
+    // A reopen of the first, recorded late with its own earlier time, and another Done: the tenth
+    // completion now falls at hour 12, yet the earned date stays at hour 10.
+    try store.record(
+      HistoryRecord(
+        taskId: tasks[0], projectId: nil, kind: .reopened, at: base.addingTimeInterval(1.5 * 3600)))
+    _ = try done(12)
+    #expect(try store.evaluateAchievements(calendar: calendar, now: now).isEmpty)
+    #expect(try store.achievementAwards().map(\.earnedAt) == [base.addingTimeInterval(10 * 3600)])
+  }
+
+  @Test func oneEvaluationMovesADateEarlierAndStillAwardsWhatFollows() throws {
+    let store = try Store.inMemory()
+    let base = Self.date("2026-11-02T09:00:00Z")
+    func done(_ hours: Double) throws {
+      let id = try task(store, at: base)
+      try store.record(
+        HistoryRecord(
+          taskId: id, projectId: nil, kind: .done, at: base.addingTimeInterval(hours * 3600)))
+    }
+    _ = try store.evaluateAchievements(calendar: calendar, now: base)
+    for hour in 1...10 { try done(Double(hour)) }
+    let now = base.addingTimeInterval(20 * 3600)
+    _ = try store.evaluateAchievements(calendar: calendar, now: now)
+    // Two late completions from before them, and a Daily Planning later on, found together.
+    try done(0)
+    try done(0.5)
+    let planned = base.addingTimeInterval(15 * 3600)
+    try store.logRitual(.dailyPlanning, trigger: planned, outcome: .done, at: planned)
+    let added = try store.evaluateAchievements(calendar: calendar, now: now)
+    #expect(added.map(\.badgeID) == ["first-light"])
+    #expect(
+      try store.achievementAwards().map(\.earnedAt) == [base.addingTimeInterval(8 * 3600), planned])
+  }
+
+  @Test func anAwardEarnedTheMomentAchievementsTurnOnIsNotBackfill() throws {
+    let store = try Store.inMemory()
+    let on = Self.date("2026-11-02T09:00:00Z")
+    try store.logRitual(.dailyPlanning, trigger: on, outcome: .done, at: on)
+    let added = try store.evaluateAchievements(calendar: calendar, now: on)
+    #expect(added.map(\.badgeID) == ["first-light"])
+    #expect(added.map(\.backfill) == [false])
+  }
+
   @Test func hiddenBadgesStayInvisibleUntilEarnedAndOffSilencesPendingSpeech() throws {
     let store = try Store.inMemory()
     let base = Self.date("2026-11-13T12:00:00Z")
@@ -384,6 +442,28 @@ import Testing
     #expect(shutdown.awards.map(\.tierID) == ["black-cat-t1", "lights-out-t4"])
     #expect(shutdown.awards.map(\.isTopTier) == [false, true])
     #expect(shutdown.earnedBy == nil)
+  }
+
+  @Test func aGoalsOwnReactionsSpeakForItsOrdinaryTiersAndBackfillStaysSilent() {
+    let goal = "goal:\(UUID().uuidString)"
+    // A check-in, dropping a goal and achieving one already get the guide's reaction, so their
+    // ordinary tiers stay silent; achieving the third goal is the top tier and speaks.
+    let goals = AchievementAward.announcement([
+      award("honest-paws", evidence: "goalCheckIn:\(UUID().uuidString)"),
+      award("graceful-exit", evidence: goal),
+      award("achieved", evidence: goal),
+      award("achieved", tier: 3, evidence: goal),
+    ])
+    #expect(goals.awards.map(\.tierID) == ["achieved-t3"])
+    // A Done's award found again by backfill stays silent too.
+    let done = UUID()
+    #expect(
+      AchievementAward.announcement([
+        award("second-wind", evidence: "history:\(done.uuidString)", backfill: true)
+      ]).awards.isEmpty)
+    // Only a history row is an action; other evidence that ends in an ID names none.
+    #expect(award("ship-it", evidence: "history:\(done.uuidString)").actionID == done)
+    #expect(award("ship-it", evidence: "project:\(done.uuidString)").actionID == nil)
   }
 
   // MARK: Observation
