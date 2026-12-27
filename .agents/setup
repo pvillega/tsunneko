@@ -15,8 +15,10 @@ step() {
   echo "<== $name ($((SECONDS - start))s)"
 }
 
-# System libraries the Swift toolchain needs on Debian (from `swiftly install`).
-apt_packages=(binutils-gold libedit-dev libpython3-dev libsqlite3-dev pkg-config zip)
+# System libraries the Swift toolchain needs on Debian (from `swiftly install`). swiftly asks for
+# binutils-gold, a virtual package that binutils provides on Debian 12; dpkg-query never reports a
+# virtual package as installed, so listing it would rerun apt-get on every setup.
+apt_packages=(binutils libedit-dev libpython3-dev libsqlite3-dev pkg-config zip)
 install_apt_packages() {
   local missing=()
   for pkg in "${apt_packages[@]}"; do
