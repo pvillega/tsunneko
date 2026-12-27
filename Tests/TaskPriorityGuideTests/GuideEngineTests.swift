@@ -665,6 +665,29 @@ private func plain(_ chattiness: GuideChattiness = .normal) -> GuideEngine {
     #expect(speak(engine(), at(0, 11), memory: &memory) == nil)
   }
 
+  /// The app shows the badge a bubble names and keeps adoration up longer, so the bubble says
+  /// which achievement its line is about and whether the line is an adoration.
+  @Test func anAchievementBubbleNamesItsBadgeAndSaysWhetherItAdores() {
+    var memory = GuideMemory()
+    let adoring = engine().decide(
+      snapshot(at(0, 10)), events: [unlock("a"), unlock("year", adoration: true)],
+      memory: &memory, now: at(0, 10))
+    #expect(adoring?.achievement == "year")
+    #expect(adoring?.adoration == true)
+    var praiseMemory = GuideMemory()
+    let praise = engine().decide(
+      snapshot(at(0, 10)), events: [unlock("b"), unlock("c")], memory: &praiseMemory,
+      now: at(0, 10))
+    #expect(praise?.achievement == "b")
+    #expect(praise?.adoration == false)
+    var doneMemory = GuideMemory()
+    let done = engine().decide(
+      snapshot(at(0, 10)) { $0.doneToday = 1 }, events: [done()], memory: &doneMemory,
+      now: at(0, 10))
+    #expect(done?.trigger == .taskCompleted)
+    #expect(done?.achievement == nil)
+  }
+
   @Test func threeAdorationsSpeakOneAMenuOpeningOldestFirst() {
     var memory = GuideMemory()
     for (minute, id) in ["first", "second", "third"].enumerated() {

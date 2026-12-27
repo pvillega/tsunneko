@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import TaskPriorityCore
 import TaskPriorityGuide
 
 struct GuidePortrait: View {
@@ -14,12 +15,14 @@ struct GuidePortrait: View {
   }
 }
 
-/// The guide's speech bubble, at the top of the menu. It goes away after 8 seconds, when closed,
-/// or with Not today, which keeps that kind of remark quiet until tomorrow. Achievement bubbles
-/// are meant to get a third button, See achievements, once the Achievements tab exists.
+/// The guide's speech bubble, at the top of the menu. It goes away after 8 seconds (15 for an
+/// adoration line), when closed, or with Not today, which keeps that kind of remark quiet until
+/// tomorrow. A bubble about an achievement shows the badge and its title under the line, and,
+/// while achievements are on, See achievements, which opens their tab.
 struct GuideBubbleRow: View {
   let model: AppModel
   let bubble: GuideBubble
+  let seeAchievements: () -> Void
 
   var body: some View {
     HStack(alignment: .top, spacing: 6) {
@@ -30,8 +33,26 @@ struct GuideBubbleRow: View {
         Text(verbatim: bubble.text)
           .font(.callout)
           .fixedSize(horizontal: false, vertical: true)
-        Button("Not today") { model.guideMuteToday() }
-          .capsuleButton().controlSize(.small)
+        if let earned = earnedBadge {
+          HStack(spacing: 8) {
+            Image("badge-\(earned.badge.id)-t\(earned.tier)")
+              .resizable().interpolation(.high).scaledToFit()
+              .frame(width: 48, height: 48)
+              .accessibilityHidden(true)
+            Text(LocalizedStringKey(earned.badge.title)).font(.callout.weight(.semibold))
+              .fixedSize(horizontal: false, vertical: true)
+          }
+        }
+        HStack(spacing: 6) {
+          // Not today comes first: the bubble is one accessibility element, named after its
+          // first button, and the flow tests find it by that name. Step 10 of the panel plan
+          // splits it into separate elements.
+          Button("Not today") { model.guideMuteToday() }
+          if earnedBadge != nil, model.settings.achievements {
+            Button("See achievements", action: seeAchievements)
+          }
+        }
+        .capsuleButton().controlSize(.small)
       }
       .frame(minHeight: 88)
       Spacer(minLength: 0)
@@ -44,14 +65,29 @@ struct GuideBubbleRow: View {
       .buttonStyle(.borderless)
       .help("Close")
     }
+    // The menu's stack would squeeze an achievement bubble's badge and buttons into the
+    // portrait's height.
+    .fixedSize(horizontal: false, vertical: true)
     .padding(10)
     .group()
     .accessibilityElement(children: .combine)
     .task(id: bubble) {
       AccessibilityNotification.Announcement(bubble.text).post()
-      try? await Task.sleep(for: .seconds(8))
+      try? await Task.sleep(for: .seconds(bubble.adoration ? 15 : 8))
       if model.guideBubble == bubble { model.guideBubble = nil }
     }
+  }
+}
+
+extension GuideBubbleRow {
+  /// The badge and tier an achievement bubble names, from its tier id (`<badge>-t<tier>`).
+  var earnedBadge: (badge: AchievementBadge, tier: Int)? {
+    guard bubble.trigger == .achievementUnlocked, let id = bubble.achievement,
+      let split = id.range(of: "-t", options: .backwards),
+      let tier = Int(id[split.upperBound...]),
+      let badge = AchievementCatalog.badge(String(id[..<split.lowerBound]))
+    else { return nil }
+    return (badge, tier)
   }
 }
 

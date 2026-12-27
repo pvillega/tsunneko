@@ -389,4 +389,9 @@ public struct GuideBubble: Hashable, Sendable {
   public var mood: GuideMood
   /// The owner's action this bubble answers, as passed to `GuideEngine.decide`.
   public var action: String?
+  /// For an `achievementUnlocked` bubble, the `GuideAchievement` id its line names: the
+  /// adoration, or the first of a burst.
+  public var achievement: String? = nil
+  /// Whether the line is an adoration line, which the app keeps on screen longer.
+  public var adoration = false
 }

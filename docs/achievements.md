@@ -10,7 +10,7 @@ Between 11 and 23 December 2026 the "Achievements" work added badges the owner e
 | --- | --- | --- |
 | Engine: 38 badges (23 visible, 15 hidden) and 76 milestones, earned from dated evidence, with a permanent ledger and a v13 migration | `Sources/TaskPriorityCore/Achievements.swift`, `Sources/TaskPriorityStore/AchievementStore.swift` and their tests | `18f162b` |
 | Badge art: a frozen coin frame, one painted art per badge, checks, contact sheet and asset export | `design/badges/` (catalogue in `badges.json`, rules in its README) | `847c821`, `6b65405` |
-| Guide reactions: a saved unlock queue, one bubble per burst, adoration lines held for later openings | `Sources/TaskPriorityGuide`, `docs/mascot-packs.md` | `2650cf9`, `8afb0c37` |
+| Guide reactions: a saved unlock queue, one bubble per burst, adoration lines held for later openings; in the menu's bubble, the badge and its title under the line, **See achievements**, and adoration lines that stay 15 seconds instead of 8 | `Sources/TaskPriorityGuide`, `docs/mascot-packs.md`, `App/TaskPriority/GuideViews.swift` | `2650cf9`, `8afb0c37` |
 | App: the Achievements tab, badge detail, the Earn achievements setting, Help pages, and unlocks fed to the guide | `App/TaskPriority/AchievementsPane.swift`, `AppModel+Achievements.swift`, the `Badges` asset folder, `HelpContent.swift` | `a13d182`, `21c85ed` |
 
 ## Decisions
@@ -24,7 +24,6 @@ Between 11 and 23 December 2026 the "Achievements" work added badges the owner e
 
 ## Still open on 27 December 2026
 
-- The floating guide balloon's achievement items: a **See achievements** button, the badge thumbnail and title under the line, and adoration bubbles that stay up 15 seconds instead of 8. They belong to step 10 of the v1 plan's section 7, built by [Build Margin/Meridian natively in the menu panel](https://ampcode.com/threads/T-01a294ac-b377-76ec-906e-70fdd4200063). Until then unlocks show in today's in-menu bubble.
 - A badge earned by a Done replaces that Done's reaction only while its bubble is still on screen (8 seconds).
 - Not built: an optional link from Stats Highlights to the Achievements tab.
 

@@ -119,7 +119,10 @@ struct MenuContent: View {
         .group()
       }
       if let bubble = model.guideBubble {
-        GuideBubbleRow(model: model, bubble: bubble)
+        GuideBubbleRow(model: model, bubble: bubble) {
+          UserDefaults.app.set(MainTab.achievements.rawValue, forKey: MainWindow.tabKey)
+          show("main")
+        }
       }
       if let prompt = model.estimatePrompt {
         EstimatePromptRow(model: model, prompt: prompt)

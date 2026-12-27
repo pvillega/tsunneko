@@ -457,7 +457,7 @@ extension HelpTopic {
       ]),
       .heading("What the guide says"),
       .text(
-        "When you earn a badge, your guide may mention it the next time you open the menu, in one bubble however many you earned at once. A badge earned by a Done replaces that Done's reaction instead of adding a second bubble. Finishing a ritual, checking in on a goal or closing a goal keeps its own reaction; a new top tier or a surprise is still mentioned. A last milestone gets a warmer remark."
+        "When you earn a badge, your guide may mention it the next time you open the menu, in one bubble however many you earned at once. A badge earned by a Done replaces that Done's reaction instead of adding a second bubble. Finishing a ritual, checking in on a goal or closing a goal keeps its own reaction; a new top tier or a surprise is still mentioned. A last milestone gets a warmer remark, which stays on screen for 15 seconds instead of 8. The bubble shows the badge and its title under the remark, and **See achievements** opens the Achievements tab."
       ),
       .bullets([
         "On **Quiet** the guide keeps new badges to itself; they wait for a chattier setting, for up to 7 days (60 for a last milestone). It mentions at most 3 a day.",
@@ -519,7 +519,7 @@ extension HelpTopic {
         "After it has spoken: each kind of remark waits before it comes back (once a day for a missed deadline or a limit, 4 hours and 5 more items for the inbox, and so on).",
         "Above 6 remarks an hour or 15 a day on **Normal** (twice that on **Chatty**). **Quiet** only reacts to **Done**, including its milestones.",
         "On the screen that already deals with it: no inbox remarks on the Inbox pane, none about a ritual while its window is open.",
-        "**Not today** on a bubble keeps that kind of remark quiet until tomorrow. The bubble goes away by itself after 8 seconds.",
+        "**Not today** on a bubble keeps that kind of remark quiet until tomorrow. The bubble goes away by itself after 8 seconds, or 15 for a warmer remark about a last milestone. A bubble about a badge also has **See achievements**, which opens the Achievements tab.",
         "It does not repeat a line within a week while it has others that fit. Each remark is picked at random from the guide's own lines and the lines every guide shares.",
       ]),
       .text("Turn it off in Settings › Guide."),

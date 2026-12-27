@@ -182,7 +182,8 @@ public struct GuideEngine: Sendable {
       if candidate.trigger == .achievementUnlocked { memory.achievementBubbles.append(now) }
       return GuideBubble(
         trigger: candidate.trigger, lineID: line.id, text: line.filled(with: candidate.values),
-        mood: line.mood, action: action)
+        mood: line.mood, action: action, achievement: candidate.achievements.first,
+        adoration: line.tags.contains("adoration"))
     }
     return nil
   }
