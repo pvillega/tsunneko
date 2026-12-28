@@ -511,13 +511,14 @@ struct MenuBarLabel: View {
   @AppStorage(MenuBarCountdown.leadKey, store: .app) private var lead = 60
   @AppStorage(MenuBarTitle.enabledKey, store: .app) private var showsTitle = true
   @State private var page = 0
+  private let room = MenuBarRoom.shared
 
   var body: some View {
     let timeline = model.timeline(at: model.clock)
     let minutes = timeline?.minutesUntilLeave
     let countdownText = countdown ? minutes.flatMap { $0 <= lead ? compactDuration($0) : nil } : nil
-    let pages = showsTitle ? MenuBarTitle.pages(of: nowTitle) : []
     let symbol = headsUpSymbol(timeline)
+    let pages = fittingPages(symbol: symbol, countdown: countdownText)
     Group {
       if countdownText == nil && pages.isEmpty && symbol == nil {
         Image("MenuBarIcon")
@@ -538,6 +539,18 @@ struct MenuBarLabel: View {
         page += 1
       }
     }
+  }
+
+  /// The title's pages, or none when the title is off or, with Settings' room check, the menu
+  /// bar has no room for the item with its title.
+  func fittingPages(symbol: String?, countdown: String?) -> [String] {
+    let pages = showsTitle ? MenuBarTitle.pages(of: nowTitle) : []
+    guard !pages.isEmpty, room.gap != nil else { return pages }
+    let full = Self.render(
+      symbol: symbol, countdown: countdown, title: pages[0],
+      titleWidth: MenuBarTitle.width(of: pages))
+    // The status item adds about 8 points of padding on each side.
+    return room.titleFits(width: full.size.width + 16) ? pages : []
   }
 
   /// In place of the icon: a clock during the Now pane's heads-up, or a car when it is

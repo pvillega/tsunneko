@@ -29,6 +29,7 @@ struct TaskPriorityApp: App {
     if let name = LaunchOptions.appearance {
       NSApplication.shared.appearance = NSAppearance(named: name)
     }
+    MenuBarRoom.shared.start()
   }
 
   var body: some Scene {

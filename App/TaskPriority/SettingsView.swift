@@ -61,6 +61,8 @@ struct GeneralSettings: View {
   @AppStorage(MenuBarCountdown.enabledKey, store: .app) private var countdown = false
   @AppStorage(MenuBarCountdown.leadKey, store: .app) private var countdownLead = 60
   @AppStorage(MenuBarTitle.enabledKey, store: .app) private var nowTitle = true
+  @AppStorage(MenuBarRoom.enabledKey, store: .app) private var fitTitle = false
+  private let room = MenuBarRoom.shared
   @AppStorage(AppModel.estimateTapKey, store: .app) private var estimateTap = false
 
   var body: some View {
@@ -81,6 +83,33 @@ struct GeneralSettings: View {
           Text(
             "Next to the icon: the task Now shows, or the commitment that takes over. A long title rotates through its parts."
           )
+        }
+        Toggle(isOn: $fitTitle) {
+          Text("Hide the title when the menu bar is full")
+          Text(
+            "Shows the icon alone while the front app's menus leave no room, instead of letting macOS hide Tsunneko behind «. Needs Accessibility permission to see how much room there is."
+          )
+        }
+        .disabled(!nowTitle)
+        .onChange(of: fitTitle) { _, on in
+          if on, !room.trusted { room.requestPermission() }
+          room.measure()
+        }
+        if fitTitle, !room.trusted {
+          HStack {
+            Text(
+              "Allow Tsunneko in Privacy & Security › Accessibility. Until then the title shows as before."
+            )
+            .font(.callout).foregroundStyle(.secondary)
+            Spacer()
+            Button("Open Accessibility Settings") {
+              NSWorkspace.shared.open(
+                URL(
+                  string:
+                    "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!
+              )
+            }
+          }
         }
       }
       Section("Work hours") {
