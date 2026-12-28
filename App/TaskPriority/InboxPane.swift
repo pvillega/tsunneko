@@ -241,20 +241,27 @@ struct CaptureReceipt: View {
   }
 }
 
-/// The notice after a filing from the menu, with **Undo** while the write is held back.
+/// The notice after a filing from the menu, with **Undo** while the write is held back, or after
+/// a capture, with **Undo** for the same time.
 struct FilingNotice: View {
   let model: AppModel
 
   var body: some View {
     if let filing = model.pendingFiling {
-      HStack(spacing: 8) {
-        Text(filing.summary).font(.callout).foregroundStyle(.secondaryText).lineLimit(1)
-        Spacer(minLength: 0)
-        Button("Undo") { model.undoFiling() }.capsuleButton().controlSize(.small)
-      }
-      .padding(.horizontal, 12).padding(.vertical, 6)
-      .group()
+      notice(Text(filing.summary)) { model.undoFiling() }
+    } else if model.undoableCapture != nil {
+      notice(Text("Saved to Inbox")) { model.undoCapture() }
     }
+  }
+
+  func notice(_ text: Text, undo: @escaping () -> Void) -> some View {
+    HStack(spacing: 8) {
+      text.font(.callout).foregroundStyle(.secondaryText).lineLimit(1)
+      Spacer(minLength: 0)
+      Button("Undo", action: undo).capsuleButton().controlSize(.small)
+    }
+    .padding(.horizontal, 12).padding(.vertical, 6)
+    .group()
   }
 }
 

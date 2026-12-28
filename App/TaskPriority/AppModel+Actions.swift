@@ -62,7 +62,26 @@ extension AppModel {
     var created: [TaskRecord] = []
     perform { created = try service.capture(text, calendar: .current, now: AppClock.now) }
     justCaptured = created.map(\.id)
+    if !created.isEmpty {
+      let capture = UndoableCapture(tasks: created.map(\.id))
+      undoableCapture = capture
+      Task { [weak self] in
+        try? await Task.sleep(for: .seconds(Self.undoSeconds))
+        if self?.undoableCapture?.id == capture.id { self?.undoableCapture = nil }
+      }
+    }
     checkDuplicates(created)
+  }
+
+  /// Takes back the last capture: its inbox items are soft-deleted, like every delete in the
+  /// app. Its "captured" history stays, so the stats still count it (owner, 28 Dec 2026).
+  func undoCapture() {
+    guard let capture = undoableCapture else { return }
+    undoableCapture = nil
+    justCaptured.removeAll { capture.tasks.contains($0) }
+    perform {
+      for id in capture.tasks { try store.softDelete("task", id: id, at: AppClock.now) }
+    }
   }
 
   /// How long Undo can take back a filing made with the menu's inline buttons.
@@ -73,6 +92,7 @@ extension AppModel {
   /// it: nothing reaches Reminders, the history or the stats before then.
   func file(_ answers: [(task: UUID, answer: Clarification)], summary: String) {
     commitFiling()
+    undoableCapture = nil
     let filed = Set(answers.map(\.task))
     justCaptured.removeAll { filed.contains($0) }
     let filing = PendingFiling(answers: answers, summary: summary)
@@ -246,4 +266,10 @@ struct PendingFiling: Identifiable {
   let answers: [(task: UUID, answer: Clarification)]
   /// What the notice says, such as "Someday · Someday / Maybe".
   let summary: String
+}
+
+/// A capture that Undo can still take back.
+struct UndoableCapture: Identifiable {
+  let id = UUID()
+  let tasks: [UUID]
 }

@@ -249,6 +249,7 @@ struct MenuContent: View {
           // Undo and the receipt belong to this opening.
           model.commitFiling()
           model.justCaptured = []
+          model.undoableCapture = nil
         })
     )
     .onChange(of: pane) { model.inboxPaneOpen = pane == .inbox }
