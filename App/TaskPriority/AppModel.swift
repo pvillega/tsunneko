@@ -46,6 +46,8 @@ final class AppModel {
   var pendingFiling: PendingFiling?
   /// Inbox items captured since the menu opened, for the receipt under the capture field.
   var justCaptured: [UUID] = []
+  /// The last capture, while its Undo is offered (`AppModel.capture`).
+  var undoableCapture: UndoableCapture?
   /// The streaks last worked out, by revision and day; see `streaks(at:)`.
   @ObservationIgnored var streakCache: (key: String, value: [Streak])?
   /// Holidays and calendar time off, by revision and day; see `daysOff(at:)`.

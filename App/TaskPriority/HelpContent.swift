@@ -105,7 +105,7 @@ extension HelpTopic {
       ),
       .heading("2. Capture everything"),
       .text(
-        "Type anything on your mind into the capture field under the pane and press Return or click **Add**. It goes to the **Inbox**, not to Reminders yet. On **Now**, a **Just captured** note under the field shows it, with **Someday**, **Clarify** (opens the Inbox) and **Leave in Inbox**. The line under the field shows what was understood, for example:"
+        "Type anything on your mind into the capture field under the pane and press Return or click **Add**. It goes to the **Inbox**, not to Reminders yet. A **Saved to Inbox** notice under the field offers **Undo** for 8 seconds; the item is removed, though it still counts as captured in Stats. On **Now**, a **Just captured** note under the field shows it, with **Someday**, **Clarify** (opens the Inbox) and **Leave in Inbox**. The line under the field shows what was understood, for example:"
       ),
       .bullets([
         "`Call Ana friday 10am` sets a time on Friday.",
