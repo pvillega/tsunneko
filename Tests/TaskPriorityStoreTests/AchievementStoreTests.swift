@@ -442,6 +442,29 @@ import Testing
     #expect(try store.achievementAwards().map(\.earnedAt) == [base.addingTimeInterval(10 * 3600)])
   }
 
+  @Test func anAwardFoundAgainOnTheSameDateKeepsItsRecordedRule() throws {
+    let store = try Store.inMemory()
+    let base = Self.date("2026-11-02T09:00:00Z")
+    _ = try store.evaluateAchievements(calendar: calendar, now: base)
+    for hour in 1...10 {
+      let id = try task(store, at: base)
+      try store.record(
+        HistoryRecord(
+          taskId: id, projectId: nil, kind: .done, at: base.addingTimeInterval(Double(hour) * 3600))
+      )
+    }
+    let now = base.addingTimeInterval(20 * 3600)
+    #expect(try store.evaluateAchievements(calendar: calendar, now: now).count == 1)
+    // As if an earlier build had awarded it under an older version of the rule.
+    try store.writer.write {
+      try $0.execute(sql: "UPDATE achievementAward SET rule = 'getting-things-done@0'")
+    }
+    #expect(try store.evaluateAchievements(calendar: calendar, now: now).isEmpty)
+    let award = try #require(try store.achievementAwards().first)
+    #expect(award.rule == "getting-things-done@0")
+    #expect(award.earnedAt == base.addingTimeInterval(10 * 3600))
+  }
+
   @Test func oneEvaluationMovesADateEarlierAndStillAwardsWhatFollows() throws {
     let store = try Store.inMemory()
     let base = Self.date("2026-11-02T09:00:00Z")

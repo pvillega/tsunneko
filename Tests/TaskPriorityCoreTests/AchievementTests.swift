@@ -136,6 +136,28 @@ import Testing
         .badgeID == "honest-paws")
   }
 
+  @Test func equalAwardsLeadByCatalogueOrderAndUnlistedBadgesComeLast() {
+    let at = Date()
+    func crossing(_ id: String, _ tier: Int = 1) -> AchievementCrossing {
+      AchievementCrossing(
+        badgeID: id, tier: tier, threshold: 1, at: at, utcOffset: nil, evidence: id)
+    }
+    // Same tier, neither hidden: the badge listed first in the catalogue leads.
+    #expect(
+      AchievementCatalog.leading([crossing("honest-paws"), crossing("first-light")])?.badgeID
+        == "first-light")
+    // A badge this build no longer lists is no surprise and comes after every listed one,
+    // in either order.
+    let listed = crossing("honest-paws")
+    let retired = crossing("retired-badge")
+    #expect(AchievementCatalog.leading([listed, retired])?.badgeID == "honest-paws")
+    #expect(AchievementCatalog.leading([retired, listed])?.badgeID == "honest-paws")
+    // Awards that rank the same keep the burst's order: the first one leads.
+    #expect(
+      AchievementCatalog.leading([crossing("retired-one"), crossing("retired-two")])?.badgeID
+        == "retired-one")
+  }
+
   // MARK: Getting Things Done
 
   @Test func aTierIsEarnedOnTheCompletionThatCrossesItAndKeptAfterAReopen() {
