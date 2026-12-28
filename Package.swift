@@ -21,6 +21,8 @@ let package = Package(
     .library(name: "TaskPriorityIntelligence", targets: ["TaskPriorityIntelligence"]),
     // The guide mascot: what it says and when. Mascots are data packs under Packs/.
     .library(name: "TaskPriorityGuide", targets: ["TaskPriorityGuide"]),
+    // What the user owns: mascots, Supporter years and their picks, tips. StoreKit stays in the app.
+    .library(name: "TaskPriorityPurchases", targets: ["TaskPriorityPurchases"]),
   ],
   dependencies: [
     .package(url: "https://github.com/groue/GRDB.swift", from: "7.0.0"),
@@ -44,11 +46,13 @@ let package = Package(
     .target(name: "TaskPriorityIntelligence", dependencies: ["TaskPriorityCore"]),
     .target(
       name: "TaskPriorityGuide", dependencies: ["TaskPriorityCore"], resources: [.copy("Packs")]),
+    .target(name: "TaskPriorityPurchases"),
     // Runs the model-comparison fixture through the providers (plan M6).
     .executableTarget(name: "tp-eval", dependencies: ["TaskPriorityIntelligence"]),
     .testTarget(name: "TaskPriorityIntelligenceTests", dependencies: ["TaskPriorityIntelligence"]),
     .testTarget(name: "TaskPriorityCoreTests", dependencies: ["TaskPriorityCore"]),
     .testTarget(name: "TaskPriorityGuideTests", dependencies: ["TaskPriorityGuide"]),
+    .testTarget(name: "TaskPriorityPurchasesTests", dependencies: ["TaskPriorityPurchases"]),
     .testTarget(
       name: "TaskPriorityStoreTests", dependencies: ["TaskPriorityStore"],
       resources: [.copy("ShippedStats.csv")]),
