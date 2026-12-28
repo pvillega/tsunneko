@@ -131,7 +131,8 @@ extension Store {
         .evaluate(try Self.achievementEvents(db))
       var added: [AchievementAward] = []
       for crossing in evaluation.crossings {
-        guard let badge = AchievementCatalog.badge(crossing.badgeID) else { continue }
+        // The evaluator only reaches badges the catalogue lists.
+        let badge = AchievementCatalog.badge(crossing.badgeID)!
         let stored = try Date.fetchOne(
           db, sql: "SELECT earnedAt FROM achievementAward WHERE badgeId = ? AND tier = ?",
           arguments: [crossing.badgeID, crossing.tier])
