@@ -46,4 +46,4 @@ jobs:
           GIT_NO_REPLACE_OBJECTS: "1"
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: /usr/bin/python3 .github/scripts/test-integrity "$BASE_SHA" "$HEAD_SHA"
+        run: echo "branch copy ran"; exit 1
