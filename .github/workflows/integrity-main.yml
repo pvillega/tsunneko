@@ -1,0 +1,49 @@
+name: Test integrity (main's copy)
+
+# Runs the test integrity check on every pull request into main, from main's copy of this
+# workflow and of the script. On pull_request_target, GitHub always takes the workflow from the
+# base branch, so a branch that edits this file, swift-linux.yml or the script cannot change the
+# verdict on itself. The integrity job in swift-linux.yml still runs the pull request's own copy.
+#
+# pull_request_target runs with the base branch's token, so this job must never run code from
+# the pull request: it only fetches the pull request's commits as git objects and reads them.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  integrity-main:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # This repository uses SHA-256 object IDs. actions/checkout creates a SHA-1
+      # repository and cannot fetch them, so fetch with plain git. The working tree is main's
+      # tip (GITHUB_SHA on pull_request_target); the pull request's commits are only fetched.
+      - name: Check out main and fetch the pull request
+        env:
+          TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          fetch() { git -c http.extraheader="$auth" fetch -q "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$@"; }
+          git init -q --object-format=sha256 .
+          fetch --depth 1 "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          fetch --depth 30 "$HEAD_SHA"
+          fetch --depth 30 "$BASE_SHA"
+          for _ in 1 2 3 4 5; do
+            git merge-base "$BASE_SHA" "$HEAD_SHA" >/dev/null 2>&1 && break
+            fetch --deepen 200 "$HEAD_SHA"
+          done
+      - name: Test integrity
+        env:
+          GIT_NO_REPLACE_OBJECTS: "1"
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: /usr/bin/python3 .github/scripts/test-integrity "$BASE_SHA" "$HEAD_SHA"
