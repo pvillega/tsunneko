@@ -9,6 +9,7 @@ Between 11 and 23 December 2026 the "Stabilise app" work added checks that stop 
 | Protection | Where it lives | Main commits |
 | --- | --- | --- |
 | Test integrity check on every commit of each push, with `Expectation-Change:` trailers and the "Expectation changes to review" issue | `.github/scripts/test-integrity`, its tests in `.github/scripts/test_test_integrity.py`, the pre-push hook installed by `.agents/resume`, the rules in AGENTS.md | `513b2a0`, `aff7111`, `df0ad12`, `06677b4`, `e5fbf16`, `3f96b57` |
+| `main` accepts changes only through pull requests: the GitHub ruleset "Protect main" requires the `integrity` and `test` checks with the branch up to date, and blocks force pushes and deleting `main`, with no bypass. The `integrity-main` job runs the integrity check from `main`'s copy of its workflow and script | GitHub repository settings (Rules); `.github/workflows/integrity-main.yml` | ruleset on 28 Dec 2026 |
 | Daily watch that fails when a push to `main` has no passing integrity step | `.github/workflows/test-integrity-daily.yml` (07:00 UTC) | `efe0492` |
 | Requirement invariants: 18 rules on generated inputs, each named after its requirement ID | `Tests/TaskPriorityInvariants` and its README | `e297510`, `2bb878b` |
 | Weekly mutation run with xcmutate over the engine and store. It fails while any mutant survives | `.github/workflows/mutation-weekly.yml` (Fridays 18:00 UTC), `.github/mutation.sh`, `xcmutate.accepted.json` (78 accepted mutants with reasons) | `7fc3c56`, `e0a84a9`, `eaf1218` |
@@ -19,7 +20,7 @@ Between 11 and 23 December 2026 the "Stabilise app" work added checks that stop 
 
 ## Decisions
 
-- **Agents keep pushing straight to `main`, guarded by the integrity check.** The owner chose this over pull requests under a second account (test integrity proposal, options A and B).
+- **Agents deliver through pull requests under the owner's GitHub credentials (28 Dec 2026).** Before that they pushed straight to `main`, guarded by the integrity check, since the owner chose not to add a second account (test integrity proposal, options A and B). A ruleset now requires the checks instead of an approval, because GitHub never lets a change's author approve it. On a pull request, GitHub runs the branch's copy of `swift-linux.yml`; `integrity-main.yml` runs on `pull_request_target`, which always takes the workflow from `main`, so a branch cannot change that check's verdict on itself.
 - **macOS builds and tests run only on Amp Mac satellites, never on GitHub Actions.** A GitHub macOS job shipped in `22c779b` and was removed in `c7fd87f` because its runners cost too much. Since `e5fbf16` the integrity check fails on any workflow with a macOS runner.
 - **The menu-bar panel has no image comparisons.** Its Liquid Glass renders blank in the app's process, and real screenshots differ by 80,000 to 100,000 pixels between satellites. The comparisons were dropped in `e74376f`, and flow and audit tests cover the panel instead.
 - **Only the owner commits snapshot baselines**, and the comparison limits in `App/SnapshotSupport` are a protected path (`3f96b57`).
@@ -30,7 +31,7 @@ Between 11 and 23 December 2026 the "Stabilise app" work added checks that stop 
 
 ## Deferred or dropped
 
-- Deferred: the rule that flags a commit undoing most of a recent commit from another thread, a coverage ratchet, and moving to pull requests (test integrity proposal, options C and D).
+- Deferred: the rule that flags a commit undoing most of a recent commit from another thread, and a coverage ratchet (test integrity proposal, options C and D).
 - Dropped: the GitHub macOS CI job, panel image baselines, and in-process snapshots of glass surfaces.
 - Not adopted: Bombadil (it tests web and terminal UIs only), Muter, Sentry Snapshots and Antithesis.
 
