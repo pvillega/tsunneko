@@ -179,7 +179,7 @@ extension HelpTopic {
         "With **Show countdown in the menu bar** on (Settings › General › Menu bar), the menu-bar icon shows the minutes until your next commitment starts, such as “45m”, or until it is time to leave when the event has a travel time, from the time you choose in **Start counting down**."
       ),
       .text(
-        "With **Show the Now task in the menu bar** on (on by default, in the same place), the title of what Now shows sits next to the icon: the task, or the commitment that takes over. A title too long for the menu bar shows in parts that change every 3 seconds. With **Hide the title when the menu bar is full** on, the icon shows alone while the front app's menus leave no room for the title, and the title comes back once there is room; macOS asks you to allow Tsunneko in Privacy & Security › Accessibility first, and until you do the title shows as before."
+        "With **Show the Now task in the menu bar** on (on by default, in the same place), the title of what Now shows sits next to the icon: the task, or the commitment that takes over. A title too long for the menu bar shows in parts that change every 3 seconds. With **Hide the title when the menu bar is full** on, the icon shows alone while the front app's menus leave no room for the title, or while macOS hides any menu-bar item behind «, and the title comes back once there is room; macOS asks you to allow Tsunneko in Privacy & Security › Accessibility first, and until you do the title shows as before."
       ),
     ])
 

@@ -545,7 +545,7 @@ struct MenuBarLabel: View {
   /// bar has no room for the item with its title.
   func fittingPages(symbol: String?, countdown: String?) -> [String] {
     let pages = showsTitle ? MenuBarTitle.pages(of: nowTitle) : []
-    guard !pages.isEmpty, room.gap != nil else { return pages }
+    guard !pages.isEmpty, room.free != nil else { return pages }
     let full = Self.render(
       symbol: symbol, countdown: countdown, title: pages[0],
       titleWidth: MenuBarTitle.width(of: pages))
