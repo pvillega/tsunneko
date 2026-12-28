@@ -22,6 +22,11 @@ A macOS app (and possibly an iOS app) for GTD-style load management, synced to C
 - When a change to tests or protected files is intended, add one trailer per item to the commit message, naming the test, suite, file or path and why: `Expectation-Change: RecurrenceRuleTests.swift — <requirement ID or reason>`. Use it only when the owner asked for the change or the requirements document changed. The check still reports declared changes for the owner to review.
 - A trailer that gives the owner as its reason quotes the owner's own message word for word and links the Amp thread where they wrote it: `Expectation-Change: <path> — owner: "<their exact words>" (https://ampcode.com/threads/T-…)`. Quote a message the owner typed, not another agent's summary of it. Never write "owner reviewed" or "owner approved" without that quote, and say "reviewed" only when the owner saw the change itself, such as the baseline images. When no such message exists, ask the owner before committing.
 
+## Mutation testing
+
+- The mutation audit (`.github/workflows/mutation-weekly.yml`) fails while any mutant in `Sources/TaskPriorityCore` or `Sources/TaskPriorityStore` survives or is never reached. A fallback that no input can reach leaves a mutant no test can kill, such as `?? false` on a value that is never nil, or `else { continue }` after a lookup that always succeeds. State such an invariant with `!` or `precondition` and a comment saying why it holds, as `Store.recoveryCause` does for the week interval.
+- Add an entry to `xcmutate.accepted.json` (`xcmutate accept <key> --reason …`) only for a mutant that no input can tell apart from the original, such as `<` to `<=` in a sort on keys that are never equal, and only when the owner asked for it (see the trailer rule above). Renaming a declaration or changing its parameters changes the keys of its mutants: accept them again under the new keys and remove the old entries.
+
 ## Database migrations
 
 - Migrations live in `Sources/TaskPriorityStore/Schema.swift`. Only append a new migration; never rename, reorder, edit or remove one that has been pushed, and add its name to `MigrationTests.shipped`.

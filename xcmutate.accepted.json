@@ -235,6 +235,12 @@
       "reason" : "A second start() then starts a second observation that stop() never cancels, but schedule() does nothing while cancellable is nil and coalesces while it isn't, so no extra evaluation can be observed; leaked only, not wrong."
     },
     {
+      "acceptedAt" : "2026-12-28T18:23:16Z",
+      "key" : "Sources/TaskPriorityStore/AchievementStore.swift::extension Store.evaluateAchievements(calendar:now:)::boundary::42df4d66f88ee199",
+      "location" : "Sources/TaskPriorityStore/AchievementStore.swift:168:44 < -> <=",
+      "reason" : "Sorts the new awards by (earnedAt, badgeID, tier). One evaluation inserts each (badgeID, tier) at most once, so two keys are never equal and < and <= order them the same."
+    },
+    {
       "acceptedAt" : "2026-12-22T02:25:41Z",
       "key" : "Sources/TaskPriorityStore/CalendarStats.swift::extension Store.calendarOutcomes(_:range:samples:daysOff:)::loop-control::78ec4963bed6082d",
       "location" : "Sources/TaskPriorityStore/CalendarStats.swift:52:56 continue -> break",

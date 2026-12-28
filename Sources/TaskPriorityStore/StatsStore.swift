@@ -911,8 +911,9 @@ extension Store {
     let undoneWork = work.filter { ($0["at"] as Date) >= causeAt }
     var before = context
     before.lastWorked[project] = work.map { $0["at"] as Date }.filter { $0 < causeAt }.max()
-    let weekStart = context.calendar.dateInterval(of: .weekOfYear, for: context.now)?.start
-    let minutes = undoneWork.filter { row in weekStart.map { (row["at"] as Date) >= $0 } ?? false }
+    // Every calendar the app uses has weeks.
+    let weekStart = context.calendar.dateInterval(of: .weekOfYear, for: context.now)!.start
+    let minutes = undoneWork.filter { ($0["at"] as Date) >= weekStart }
       .reduce(0) { $0 + ($1["minutes"] as Int) }
     before.minutesWorkedThisWeek[project] = max(
       0, (context.minutesWorkedThisWeek[project] ?? 0) - minutes)
