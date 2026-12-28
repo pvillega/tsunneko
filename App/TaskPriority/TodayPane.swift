@@ -12,6 +12,9 @@ struct TodayPane: View {
         let timeline = model.timeline(at: context.now)
         ScrollView {
           VStack(alignment: .leading, spacing: 8) {
+            Text(context.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+              .font(Meridian.title(26)).tracking(-0.5)
+              .padding(.bottom, 4)
             if let timeline {
               TodayStats(timeline: timeline, planned: planned(today))
               DayStrip(timeline: timeline, showsHours: false)

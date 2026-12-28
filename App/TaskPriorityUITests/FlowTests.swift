@@ -108,12 +108,11 @@ enum Flow {
     return String(button.label.dropLast(", Not today".count))
   }
 
-  /// The title on the Now card: the text right after "Do this next".
+  /// The title of the task in the Now pane, or nil when Now shows no task.
   @MainActor static func nowTitle(_ panel: XCUIElement) -> String? {
-    let texts = panel.staticTexts.allElementsBoundByIndex.map { $0.value as? String ?? $0.label }
-    guard let index = texts.firstIndex(of: "Do this next") else { return nil }
-    // Skips the minutes-free number and its caption when the card shows them.
-    return texts[(index + 1)...].first { Int($0) == nil && $0 != "min free" }
+    let title = panel.staticTexts.matching(identifier: "nowTitle").firstMatch
+    guard title.exists else { return nil }
+    return title.value as? String ?? title.label
   }
 }
 
@@ -370,10 +369,12 @@ final class FlowTests: XCTestCase {
     }
   }
 
-  /// The panel's Settings button opens Settings at its first tab.
+  /// Settings…, in the panel's More… menu, opens Settings at its first tab.
   @MainActor func testSettingsButtonOpensSettings() {
     let app = PanelSmokeTests.launch()
-    Flow.openPanel(app).buttons["Settings"].click()
+    let more = Flow.openPanel(app).menuButtons["More…"]
+    more.click()
+    more.menuItems["Settings…"].click()
     let window = app.windows["com_apple_SwiftUI_Settings_window"]
     XCTAssertTrue(window.waitForExistence(timeout: 5))
     XCTAssertEqual(window.title, "General")
@@ -432,5 +433,112 @@ final class FlowTests: XCTestCase {
     let dones = window.buttons.matching(identifier: "Done")
     dones.element(boundBy: dones.count - 1).click()
     XCTAssertTrue(window.waitForNonExistence(timeout: 5))
+  }
+
+  /// An achieved goal's row is a button, so the keyboard and VoiceOver can open it. Closing the
+  /// goal unlinks its projects, so Settings shows No goal rather than a blank picker, and making
+  /// it active again doesn't link them back.
+  @MainActor func testAchievedGoalStaysReachableAndUnlinksItsProjects() {
+    let app = PanelSmokeTests.launch(["TP_SETUP": "sample", "TP_OPEN": "main:goals"])
+    let goal = "Keep the house running"
+    func goalButton(_ window: XCUIElement) -> XCUIElement {
+      window.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", goal)).firstMatch
+    }
+    var window = app.windows["main"]
+    XCTAssertTrue(goalButton(window).waitForExistence(timeout: 10), window.debugDescription)
+    goalButton(window).click()
+    window.buttons["Achieved"].click()
+
+    app.terminate()
+    app.launchEnvironment["TP_SETUP"] = nil
+    app.launchEnvironment["TP_OPEN"] = "settings:areas"
+    app.launch()
+    let settings = app.windows["com_apple_SwiftUI_Settings_window"]
+    XCTAssertTrue(settings.waitForExistence(timeout: 10))
+    let pickers = settings.popUpButtons
+    XCTAssertTrue(pickers.firstMatch.waitForExistence(timeout: 5))
+    XCTAssertEqual(pickers.matching(NSPredicate(format: "value == ''")).count, 0, "a blank picker")
+    XCTAssertEqual(pickers.matching(NSPredicate(format: "value == %@", goal)).count, 0)
+    // Errands served the goal; Lisbon trip never did.
+    XCTAssertGreaterThanOrEqual(
+      pickers.matching(NSPredicate(format: "value == 'No goal'")).count, 2,
+      settings.debugDescription)
+
+    app.terminate()
+    app.launchEnvironment["TP_OPEN"] = "main:goals"
+    app.launch()
+    window = app.windows["main"]
+    let closed = window.disclosureTriangles["Achieved and dropped (1)"]
+    XCTAssertTrue(closed.waitForExistence(timeout: 10), window.debugDescription)
+    closed.coordinate(withNormalizedOffset: CGVector(dx: 0.14, dy: 0.5)).click()
+    XCTAssertTrue(goalButton(window).waitForExistence(timeout: 5), window.debugDescription)
+    goalButton(window).click()
+    window.buttons["Make active again"].click()
+    XCTAssertTrue(goalButton(window).waitForExistence(timeout: 5))
+    goalButton(window).click()
+    let errands = window.checkBoxes["Errands"]
+    XCTAssertTrue(errands.waitForExistence(timeout: 5))
+    XCTAssertEqual(errands.value as? Int, 0, "reopening the goal doesn't link Errands back")
+  }
+
+  /// In the Annual Review an answer is saved at once and can still change, so the goal keeps its
+  /// projects until Finish review: closing the review without it leaves Errands linked to the
+  /// dropped goal, and finishing unlinks it.
+  @MainActor func testAnnualReviewUnlinksProjectsOnlyWhenItFinishes() {
+    let app = PanelSmokeTests.launch(["TP_SETUP": "sample", "TP_OPEN": "ritual:annualReview"])
+    var window = app.windows["ritual"]
+    XCTAssertTrue(window.waitForExistence(timeout: 10))
+    let drop = window.radioButtons["Drop"]
+    XCTAssertTrue(drop.waitForExistence(timeout: 5), window.debugDescription)
+    drop.click()
+    XCTAssertEqual(linkedProjects(app), 1, "Errands keeps the goal when the review isn't finished")
+
+    app.terminate()
+    app.launchEnvironment["TP_OPEN"] = "ritual:annualReview"
+    app.launch()
+    window = app.windows["ritual"]
+    XCTAssertTrue(window.waitForExistence(timeout: 10))
+    finishAnnualReview(window)
+    XCTAssertEqual(linkedProjects(app), 0, "Finish review unlinks Errands")
+  }
+
+  /// Drop, then Keep before Finish review, leaves the goal's projects linked.
+  @MainActor func testAnnualReviewKeepAfterDropKeepsTheProjects() {
+    let goal = "Keep the house running"
+    let app = PanelSmokeTests.launch(["TP_SETUP": "sample", "TP_OPEN": "ritual:annualReview"])
+    let window = app.windows["ritual"]
+    XCTAssertTrue(window.waitForExistence(timeout: 10))
+    let drop = window.radioButtons["Drop"]
+    XCTAssertTrue(drop.waitForExistence(timeout: 5), window.debugDescription)
+    drop.click()
+    window.radioButtons["Keep"].click()
+    finishAnnualReview(window)
+    let settings = app.windows["com_apple_SwiftUI_Settings_window"]
+    XCTAssertEqual(linkedProjects(app), 1, "Errands still serves the kept goal")
+    XCTAssertTrue(
+      settings.popUpButtons.matching(NSPredicate(format: "value == %@", goal)).firstMatch.exists)
+  }
+
+  /// Clicks Next through the Annual Review's steps, then Finish review.
+  @MainActor func finishAnnualReview(_ window: XCUIElement) {
+    while window.buttons["Next"].exists { window.buttons["Next"].click() }
+    let finish = window.buttons["Finish review"]
+    XCTAssertTrue(finish.waitForExistence(timeout: 5), window.debugDescription)
+    finish.click()
+  }
+
+  /// Relaunches `app` on Settings › Areas & projects and counts the projects linked to a goal:
+  /// pickers that don't read No goal. One linked to a closed goal reads blank, since the picker
+  /// offers only active goals.
+  @MainActor func linkedProjects(_ app: XCUIApplication) -> Int {
+    app.terminate()
+    app.launchEnvironment["TP_SETUP"] = nil
+    app.launchEnvironment["TP_OPEN"] = "settings:areas"
+    app.launch()
+    let settings = app.windows["com_apple_SwiftUI_Settings_window"]
+    XCTAssertTrue(settings.waitForExistence(timeout: 10))
+    let pickers = settings.popUpButtons.matching(identifier: "goalPicker")
+    XCTAssertTrue(pickers.firstMatch.waitForExistence(timeout: 5), settings.debugDescription)
+    return pickers.matching(NSPredicate(format: "value != 'No goal'")).count
   }
 }

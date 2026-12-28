@@ -29,6 +29,7 @@ struct TaskPriorityApp: App {
     if let name = LaunchOptions.appearance {
       NSApplication.shared.appearance = NSAppearance(named: name)
     }
+    MenuBarRoom.shared.start()
   }
 
   var body: some Scene {
@@ -75,7 +76,7 @@ struct MenuContent: View {
   @Environment(\.openWindow) private var openWindow
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 10) {
+    VStack(alignment: .leading, spacing: 14) {
       if model.fakeData != nil {
         FakeDataBadge()
       }
@@ -128,24 +129,34 @@ struct MenuContent: View {
         EstimatePromptRow(model: model, prompt: prompt)
       }
       RitualBanners(model: model)
-      CaptureField(model: model)
-      Picker("", selection: $pane) {
-        ForEach(Pane.allCases) { pane in
+      HStack(spacing: 8) {
+        TimelineView(.everyMinute) { context in
           Text(
-            pane == .inbox && !model.inbox.isEmpty ? "Inbox (\(model.inbox.count))" : pane.rawValue
+            "\(context.now.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))) · \(context.now.formatted(date: .omitted, time: .shortened))"
           )
-          .tag(pane)
+          .font(.callout).foregroundStyle(.secondaryText).lineLimit(1)
         }
-      }
-      .pickerStyle(.segmented)
-      .labelsHidden()
-      .frame(maxWidth: .infinity)
-      .background {
-        // ⌘1 to ⌘3 switch panes.
-        ForEach(Array(Pane.allCases.enumerated()), id: \.offset) { index, item in
-          Button("") { pane = item }
-            .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
-            .opacity(0)
+        Spacer(minLength: 0)
+        Picker("", selection: $pane) {
+          ForEach(Pane.allCases) { pane in
+            Text(
+              pane == .inbox && !model.inbox.isEmpty
+                ? "Inbox (\(model.inbox.count))" : pane.rawValue
+            )
+            .tag(pane)
+          }
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .fixedSize()
+        .tint(Meridian.accent)
+        .background {
+          // ⌘1 to ⌘3 switch panes.
+          ForEach(Array(Pane.allCases.enumerated()), id: \.offset) { index, item in
+            Button("") { pane = item }
+              .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
+              .opacity(0)
+          }
         }
       }
       Group {
@@ -156,29 +167,33 @@ struct MenuContent: View {
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
+      CaptureField(model: model)
       if let error = model.lastError {
-        Text(error).font(.caption).foregroundStyle(.red).lineLimit(3)
+        Text(error).font(.caption).foregroundStyle(Meridian.red).lineLimit(3)
       }
-      HStack(spacing: 4) {
-        Text(model.lastSyncSummary).font(.caption2).foregroundStyle(.secondaryText).lineLimit(1)
-        Spacer()
+      Rectangle().fill(Meridian.line).frame(height: 1)
+      HStack(spacing: 6) {
+        Text(model.lastSyncSummary).font(.caption).foregroundStyle(.secondaryText).lineLimit(1)
+          .help(model.lastSyncSummary)
+        Spacer(minLength: 0)
         // The panel's controls share one glass capsule, like a toolbar group.
-        HStack(spacing: 2) {
-          Button {
-            model.syncNow()
-          } label: {
-            Label("Sync now", systemImage: "arrow.clockwise").labelStyle(.iconOnly)
-              .frame(width: 26, height: 26).contentShape(.circle)
+        HStack(spacing: 0) {
+          Button("Weekly Review") {
+            model.startRitual(.weeklyReview)
+            show("ritual")
           }
-          .buttonStyle(.borderless)
-          .help("Sync now")
+          .padding(.horizontal, 7)
+          Button("Goals") {
+            UserDefaults.app.set(MainTab.goals.rawValue, forKey: MainWindow.tabKey)
+            show("main")
+          }
+          .padding(.horizontal, 7)
           Button {
             show("main")
           } label: {
             Label("Open the main window", systemImage: "macwindow").labelStyle(.iconOnly)
               .frame(width: 26, height: 26).contentShape(.circle)
           }
-          .buttonStyle(.borderless)
           .help("Open the main window")
           Menu {
             Button("Tutorial for newcomers") { showHelp(.tutorial) }
@@ -189,36 +204,37 @@ struct MenuContent: View {
               .frame(width: 26, height: 26)
           }
           .menuStyle(.borderlessButton)
+          .menuIndicator(.hidden)
           .fixedSize()
           .help("Help")
-          Button {
-            NSApplication.shared.activate()
-            openSettings()
-            dismiss()
+          Menu {
+            Button("Sync now") { model.syncNow() }
+            Button("Settings…") {
+              NSApplication.shared.activate()
+              openSettings()
+              dismiss()
+            }
+            Divider()
+            Button("Quit Tsunneko") { NSApplication.shared.terminate(nil) }
           } label: {
-            Label("Settings", systemImage: "gearshape").labelStyle(.iconOnly)
-              .frame(width: 26, height: 26).contentShape(.circle)
+            Text("More…")
           }
-          .buttonStyle(.borderless)
-          .help("Settings")
-          Button {
-            NSApplication.shared.terminate(nil)
-          } label: {
-            Label("Quit", systemImage: "power").labelStyle(.iconOnly)
-              .frame(width: 26, height: 26).contentShape(.circle)
-          }
-          .buttonStyle(.borderless)
-          .help("Quit")
+          .menuStyle(.borderlessButton)
+          .menuIndicator(.hidden)
+          .fixedSize()
+          .padding(.horizontal, 7)
         }
-        .padding(.horizontal, 4).padding(.vertical, 2)
+        .buttonStyle(.borderless)
+        .font(.callout.weight(.semibold))
+        .foregroundStyle(Meridian.ink)
+        .padding(.horizontal, 6).padding(.vertical, 3)
         .glassEffect(.regular.interactive(), in: .capsule)
+        .fixedSize()
       }
-      .foregroundStyle(.secondaryText)
-      .padding(.leading, 6)
     }
-    .padding(12)
+    .padding(16)
     .frame(width: 480)
-    .glassPanel()
+    .meridianPanel()
     .animation(.easeInOut(duration: 0.2), value: model.guideBubble)
     .background(
       WindowOpenObserver(

@@ -10,7 +10,7 @@ struct NowPane: View {
     TimelineView(.everyMinute) { context in
       if let view = model.nowView(at: context.now) {
         let timeline = model.timeline(at: context.now)
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 14) {
           if let timeline {
             DayStrip(timeline: timeline, pickMinutes: pickMinutes(view.decision))
           }
@@ -18,11 +18,7 @@ struct NowPane: View {
           if !view.missed.isEmpty { MissedList(model: model, tasks: view.missed) }
           DecisionCard(model: model, decision: view.decision, timeline: timeline, now: context.now)
           if case .task = view.decision, let timeline, let next = timeline.next {
-            if timeline.isHeadsUp {
-              HeadsUpCard(block: next, timeline: timeline)
-            } else {
-              NextCommitmentRow(block: next, now: context.now)
-            }
+            DepartureRow(block: next, timeline: timeline)
           }
           if let waiting = view.waiting.first { WaitingLine(model: model, project: waiting) }
         }
@@ -55,14 +51,13 @@ struct DecisionCard: View {
           model.recordPickShown(at: now)
         }
     case .nothing:
-      VStack(alignment: .leading, spacing: 4) {
-        Label("Nothing to do right now", systemImage: "cup.and.saucer.fill")
-          .font(.title3.weight(.semibold))
+      Focus(rule: Meridian.accent) {
+        Text("Nothing to do right now").font(Meridian.title(28))
+          .fixedSize(horizontal: false, vertical: true)
         Text("No next action is available. Clarify the inbox or enjoy the break.")
           .font(.callout).foregroundStyle(.secondaryText)
           .fixedSize(horizontal: false, vertical: true)
       }
-      .card()
     }
   }
 }
@@ -76,38 +71,17 @@ struct TaskCard: View {
 
   var body: some View {
     let record = model.record(pick.task.id)
-    // The same number as the menu-bar countdown and the next-commitment row.
-    let free = timeline?.minutesUntilLeave
-    VStack(alignment: .leading, spacing: 10) {
-      HStack {
-        // Accent text is hard to read on mid-tone glass, so only the icon carries the accent.
-        Label {
-          Text("Do this next")
-        } icon: {
-          Image(systemName: "scope").foregroundStyle(Color.accentColor)
-        }
-        .font(.caption.weight(.semibold))
-        Spacer()
-        if let free {
-          HStack(alignment: .firstTextBaseline, spacing: 3) {
-            Text("\(free)").font(.number(15))
-            Text("min free").font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
-          }
-        }
-      }
+    Focus(rule: Meridian.accent) {
+      Eyebrow(text: place.map { String(localized: "\($0) · \(why)") } ?? why)
       Text(pick.task.title)
-        .font(.title2.weight(.semibold))
+        .accessibilityIdentifier("nowTitle")
+        .font(Meridian.title(30)).tracking(-0.6)
         .fixedSize(horizontal: false, vertical: true)
-      HStack(spacing: 6) {
-        if let place { Chip(text: place.name, systemImage: place.symbol, tint: place.tint) }
-        Chip(text: why, systemImage: nil, tint: .secondary)
-      }
+      fit
       if let resume = record?.resumeNote {
-        Label(resume, systemImage: "bookmark.fill").font(.caption).foregroundStyle(.secondaryText)
-      }
-      if let estimate = pick.task.estimate {
-        FitBar(
-          estimate: estimate, minutesFree: free, wallLabel: wallLabel)
+        Label(resume, systemImage: "bookmark.fill")
+          .font(Meridian.title(15)).foregroundStyle(.secondaryText)
+          .fixedSize(horizontal: false, vertical: true)
       }
       HStack(spacing: 8) {
         Button {
@@ -116,11 +90,9 @@ struct TaskCard: View {
           Label("Done", systemImage: "checkmark").fontWeight(.semibold)
         }
         .capsuleButton(prominent: true)
-        .buttonBorderShape(.capsule)
         .keyboardShortcut(.return, modifiers: .command)
         Button("Snooze…") { showingSnooze = true }
           .capsuleButton()
-          .buttonBorderShape(.capsule)
           .popover(isPresented: $showingSnooze, arrowEdge: .bottom) {
             SnoozePopover(note: $note) { preset in
               model.snooze(pick.task.id, preset, note: note)
@@ -135,44 +107,55 @@ struct TaskCard: View {
           Divider()
           Button("Drop", role: .destructive) { model.drop(pick.task.id) }
         } label: {
-          Label("Change status", systemImage: "ellipsis").labelStyle(.iconOnly)
-            .frame(width: 34, height: 34).contentShape(.circle)
+          Text("Change status…")
         }
+        .accessibilityLabel("Change status")
         .menuStyle(.button)
-        .buttonStyle(.borderless)
         .menuIndicator(.hidden)
+        .capsuleButton()
         .fixedSize()
-        .glassEffect(.regular.interactive(), in: .circle)
         .help("Change status")
       }
+      .buttonBorderShape(.capsule)
       .controlSize(.large)
+      .padding(.top, 2)
     }
-    .card()
   }
 
-  var wallLabel: String? {
-    guard let next = timeline?.next else { return nil }
-    let time = next.leaveBy.formatted(date: .omitted, time: .shortened)
-    return next.leaveBy < next.start
-      ? "leave \(time) · \(next.commitment.title)" : "\(time) \(next.commitment.title)"
+  /// The likely estimate against the time until you need to leave for the next commitment (the
+  /// same number as the menu-bar countdown), amber when it does not fit.
+  @ViewBuilder var fit: some View {
+    let free = timeline?.minutesUntilLeave
+    Group {
+      if let likely = pick.task.estimate?.likely {
+        if let free, likely > free {
+          Text("\(likely) min likely · \(likely - free) min over").foregroundStyle(Meridian.warn)
+        } else if let free {
+          Text("\(likely) min likely · \(free - likely) min spare")
+        } else {
+          Text("\(likely) min likely")
+        }
+      } else {
+        Text("No estimate")
+      }
+    }
+    .font(.body).foregroundStyle(.secondaryText)
   }
 
   /// The project, or the area for single actions.
-  var place: (name: String, symbol: String, tint: Color)? {
-    let area = model.areas.first { $0.id == pick.task.areaID }
-    let kind = area?.area.kind ?? .personal
-    if let project = model.projects.first(where: { $0.id == pick.task.projectID }) {
-      return (project.name, kind.symbol, kind.tint)
-    }
-    return area.map { ($0.name, kind.symbol, kind.tint) }
+  var place: String? {
+    model.projects.first { $0.id == pick.task.projectID }?.name
+      ?? model.areas.first { $0.id == pick.task.areaID }?.name
   }
 
   var why: String {
     switch pick.reason {
-    case .cueDue: "Its time has come"
-    case .starving(_, let days?): "Untouched \(days) working days"
-    case .starving(_, nil): "Behind its share"
-    case .planOrder(let workHours): workHours ? "First in your work plan" : "First in your plan"
+    case .cueDue: String(localized: "Its time has come")
+    case .starving(_, let days?): String(localized: "Untouched \(days) working days")
+    case .starving(_, nil): String(localized: "Behind its share")
+    case .planOrder(let workHours):
+      workHours
+        ? String(localized: "First in your work plan") : String(localized: "First in your plan")
     }
   }
 }
@@ -223,6 +206,21 @@ struct SnoozePopover: View {
   }
 }
 
+/// Margin's focus block: a thin coloured rule down the left of the content.
+struct Focus<Content: View>: View {
+  let rule: Color
+  @ViewBuilder var content: Content
+
+  var body: some View {
+    HStack(alignment: .top, spacing: 18) {
+      Rectangle().fill(rule).frame(width: 2)
+      VStack(alignment: .leading, spacing: 12) { content }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .fixedSize(horizontal: false, vertical: true)
+  }
+}
+
 /// The commitment that has taken over the Now view.
 struct CommitmentCard: View {
   let model: AppModel
@@ -230,25 +228,12 @@ struct CommitmentCard: View {
   let now: Date
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 10) {
-      HStack {
-        Label(label, systemImage: start > now ? "car.fill" : "calendar")
-          .font(.caption.weight(.semibold))
-          .foregroundStyle(.readable(tint))
-        Spacer()
-        if start > now {
-          BigNumber(
-            minutes: Int((start.timeIntervalSince(now) / 60).rounded(.up)), color: tint, size: 20)
-        }
-      }
-      Text(commitment.title).font(.title2.weight(.semibold))
+    Focus(rule: tint) {
+      Eyebrow(text: label, color: tint)
+      Text(commitment.title).font(Meridian.title(30)).tracking(-0.6)
         .fixedSize(horizontal: false, vertical: true)
-      Text(detail).font(.callout).foregroundStyle(.secondaryText)
-      if case .event(let event) = commitment, let travel = event.travelMinutes, start > now {
-        LeaveSteps(
-          leaveBy: start.addingTimeInterval(-Double(travel) * 60), travelMinutes: travel,
-          start: start, tint: tint)
-      }
+      Text(detail).foregroundStyle(.secondaryText)
+        .fixedSize(horizontal: false, vertical: true)
       HStack(spacing: 8) {
         switch commitment {
         case .event(let event):
@@ -260,12 +245,15 @@ struct CommitmentCard: View {
       }
       .buttonBorderShape(.capsule)
       .controlSize(.large)
+      if case .event = commitment {
+        Text("Only your log changes. Calendar stays untouched.")
+          .font(.callout).foregroundStyle(.secondaryText)
+      }
     }
-    .card(tint: tint)
   }
 
   /// Red while you should be on your way: it takes over at leave-by, before the start.
-  var tint: Color { start > now ? .red : .orange }
+  var tint: Color { start > now ? Meridian.red : Meridian.accent }
 
   var start: Date {
     switch commitment {
@@ -274,119 +262,89 @@ struct CommitmentCard: View {
     }
   }
 
-  var label: LocalizedStringKey { start > now ? "Time to go" : "Happening now" }
+  var label: String {
+    guard start > now else { return String(localized: "Happening now") }
+    if case .event(let event) = commitment, let travel = event.travelMinutes {
+      let leave = start.addingTimeInterval(-Double(travel) * 60)
+      return String(
+        localized: "Time to go · Leave by \(leave.formatted(date: .omitted, time: .shortened))")
+    }
+    return String(localized: "Time to go")
+  }
 
   var detail: String {
     let time = start.formatted(date: .omitted, time: .shortened)
-    if case .event(let event) = commitment, let travel = event.travelMinutes, start > now {
-      let leave = start.addingTimeInterval(-Double(travel) * 60)
-      return
-        "Starts \(time). Leave by \(leave.formatted(date: .omitted, time: .shortened)) (\(travel) min travel)."
+    guard start > now else { return String(localized: "Started \(time).") }
+    // Counts down to the start, as the menu-bar countdown does once you are on your way.
+    let left = countdown(Int((start.timeIntervalSince(now) / 60).rounded(.up)))
+    if case .event(let event) = commitment, let travel = event.travelMinutes {
+      return String(localized: "Starts \(time), in \(left). \(travel) min travel.")
     }
-    return start > now ? "Starts \(time)." : "Started \(time)."
+    return String(localized: "Starts \(time), in \(left).")
   }
 }
 
-/// The next commitment under the pick, with a big countdown.
-struct NextCommitmentRow: View {
-  let block: DayTimeline.Block
-  let now: Date
-
-  var body: some View {
-    HStack(spacing: 10) {
-      SymbolTile(systemName: "calendar", color: .orange)
-      VStack(alignment: .leading, spacing: 1) {
-        Text(block.commitment.title).fontWeight(.semibold).lineLimit(1)
-        Text(
-          "\(block.start.formatted(date: .omitted, time: .shortened))–\(block.end.formatted(date: .omitted, time: .shortened))"
-        )
-        .font(.number(11, weight: .semibold)).foregroundStyle(.secondaryText)
-      }
-      Spacer()
-      // Counts to when to leave, as the menu-bar countdown does.
-      BigNumber(minutes: max(0, Int((block.leaveBy.timeIntervalSince(now) / 60).rounded(.up))))
-    }
-    .padding(10)
-    .group()
-  }
-}
-
-/// The next commitment in the last minutes before its leave-by time: an amber card under the
-/// task, with a ring that empties as the time runs out.
-struct HeadsUpCard: View {
+/// The next commitment under the pick: its details on the left, the countdown to leave-by (its
+/// start, or its start minus travel time) on the right. Amber in the heads-up minutes before it.
+struct DepartureRow: View {
   let block: DayTimeline.Block
   let timeline: DayTimeline
 
   var body: some View {
     let minutes = timeline.minutes(until: block.leaveBy)
-    let window = Double(timeline.headsUpMinutes) * 60
-    let left = min(max(block.leaveBy.timeIntervalSince(timeline.now) / window, 0), 1)
-    VStack(alignment: .leading, spacing: 10) {
-      HStack(spacing: 12) {
-        ZStack {
-          Circle().stroke(.orange.opacity(0.2), lineWidth: 5)
-          Circle().trim(from: 0, to: left)
-            .stroke(.orange, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-            .rotationEffect(.degrees(-90))
-          VStack(spacing: -2) {
-            Text("\(minutes)").font(.number(20))
-            Text("min").font(.caption2.weight(.semibold)).foregroundStyle(.secondaryText)
+    let headsUp = timeline.isHeadsUp
+    let leave = block.leaveBy.formatted(date: .omitted, time: .shortened)
+    HStack(alignment: .center, spacing: 12) {
+      VStack(alignment: .leading, spacing: 2) {
+        Text(block.commitment.title).font(.system(size: 16, weight: .semibold))
+          .fixedSize(horizontal: false, vertical: true)
+        Group {
+          if travel > 0 {
+            Text("\(times) · \(travel) min travel")
+          } else {
+            Text(times)
           }
         }
-        .frame(width: 54, height: 54)
-        VStack(alignment: .leading, spacing: 2) {
-          Group {
-            if travel > 0 {
-              Text("Leave in \(minutes) min")
-            } else {
-              Text("Next in \(minutes) min")
-            }
+        .font(.callout).foregroundStyle(.secondaryText)
+      }
+      Spacer(minLength: 8)
+      VStack(alignment: .trailing, spacing: 2) {
+        Group {
+          if travel > 0 {
+            Text("Leave in \(countdown(minutes))")
+          } else {
+            Text("Next in \(countdown(minutes))")
           }
-          .font(.headline).foregroundStyle(.readable(.orange))
-          Text(block.commitment.title).fontWeight(.semibold).lineLimit(1)
-          Text(
-            "\(block.start.formatted(date: .omitted, time: .shortened))–\(block.end.formatted(date: .omitted, time: .shortened))"
-          )
-          .font(.number(11, weight: .semibold)).foregroundStyle(.secondaryText)
         }
-        Spacer(minLength: 0)
+        .font(.system(size: 20, weight: .semibold)).monospacedDigit()
+        .foregroundStyle(headsUp ? Meridian.warn : Meridian.accent)
+        Group {
+          if travel > 0 {
+            Text("Leave by \(Text(leave).fontWeight(.semibold))")
+          } else {
+            Text("Starts \(Text(leave).fontWeight(.semibold))")
+          }
+        }
+        .font(.callout).foregroundStyle(.secondaryText)
       }
-      if travel > 0 {
-        LeaveSteps(leaveBy: block.leaveBy, travelMinutes: travel, start: block.start, tint: .orange)
-      }
+      .multilineTextAlignment(.trailing)
     }
-    .card(tint: .orange)
+    .padding(.top, 14)
+    .overlay(alignment: .top) { Rectangle().fill(Meridian.line).frame(height: 1) }
     .accessibilityElement(children: .combine)
+  }
+
+  var times: String {
+    (block.start..<block.end).formatted(.interval.hour().minute())
   }
 
   var travel: Int { Int(block.start.timeIntervalSince(block.leaveBy) / 60) }
 }
 
-/// Leave, travel and start as three tiles; the leave tile is highlighted.
-struct LeaveSteps: View {
-  let leaveBy: Date
-  let travelMinutes: Int
-  let start: Date
-  let tint: Color
-
-  var body: some View {
-    HStack(spacing: 6) {
-      tile(Text(leaveBy.formatted(date: .omitted, time: .shortened)), "leave", highlighted: true)
-      tile(Text("\(travelMinutes) min"), "travel", highlighted: false)
-      tile(Text(start.formatted(date: .omitted, time: .shortened)), "starts", highlighted: false)
-    }
-  }
-
-  func tile(_ value: Text, _ caption: LocalizedStringKey, highlighted: Bool) -> some View {
-    VStack(spacing: 1) {
-      value.font(.number(13))
-      Text(caption).font(.caption2.weight(.semibold)).foregroundStyle(.secondaryText)
-    }
-    .frame(maxWidth: .infinity).padding(.vertical, 6)
-    .background(
-      highlighted ? tint.opacity(0.16) : Color.primary.opacity(0.05),
-      in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-  }
+/// Minutes as the locale writes a short duration, such as "35 min" or "1 hr, 20 min".
+func countdown(_ minutes: Int) -> String {
+  Duration.seconds(minutes * 60).formatted(
+    .units(allowed: [.hours, .minutes], width: .abbreviated))
 }
 
 struct AllDayStrip: View {
@@ -454,17 +412,16 @@ struct WaitingLine: View {
 
   var body: some View {
     HStack(spacing: 10) {
-      SymbolTile(systemName: "hourglass", color: .green)
-      VStack(alignment: .leading, spacing: 1) {
-        Text(project.name).fontWeight(.semibold).lineLimit(2)
-          .fixedSize(horizontal: false, vertical: true)
-        Text("Behind its share this week").font(.caption).foregroundStyle(.secondaryText)
-      }
-      Spacer()
+      Text("\(project.name) · Behind its share this week")
+        .font(.callout).foregroundStyle(.secondaryText)
+        .fixedSize(horizontal: false, vertical: true)
+      Spacer(minLength: 4)
       Button("Swap to this project") { model.swap(to: project.id) }
-        .capsuleButton().buttonBorderShape(.capsule).controlSize(.small)
+        .buttonStyle(.borderless)
+        .fontWeight(.semibold)
+        .foregroundStyle(Meridian.accent)
     }
-    .padding(10)
-    .group()
+    .padding(.top, 14)
+    .overlay(alignment: .top) { Rectangle().fill(Meridian.line).frame(height: 1) }
   }
 }

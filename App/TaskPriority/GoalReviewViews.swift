@@ -156,7 +156,12 @@ struct AnnualReviewView: View {
     }
   }
 
-  func finish() { model.finishRitual(.annualReview, outcome: .done) }
+  /// Answers here keep the goal's projects linked, since they can still change; finishing the
+  /// review unlinks the projects of every goal that is closed now.
+  func finish() {
+    model.unlinkClosedGoals()
+    model.finishRitual(.annualReview, outcome: .done)
+  }
 
   var goals: [Goal] { model.goals.map(\.goal) }
 
@@ -198,7 +203,7 @@ struct AnnualReviewView: View {
             selection: decided[goal.id]
           ) { choice in
             decided[goal.id] = choice
-            if goal.status != choice { model.setGoalStatus(goal, choice) }
+            if goal.status != choice { model.setGoalStatus(goal, choice, keepingLinks: true) }
           }
         }
       }

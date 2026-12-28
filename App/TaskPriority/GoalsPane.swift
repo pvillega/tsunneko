@@ -8,11 +8,18 @@ struct GoalsPane: View {
   let model: AppModel
   @State private var editing: Goal?
   @State private var showsClosed = false
+  /// The goal whose card or row has keyboard focus. After the editor closes, focus returns to
+  /// the goal it edited, not to the window's first control.
+  @FocusState private var focused: UUID?
 
   var body: some View {
     Group {
       if let goal = editing {
-        GoalEditor(model: model, goal: goal) { editing = nil }
+        GoalEditor(model: model, goal: goal) {
+          editing = nil
+          // The card exists only once the list is back on screen.
+          DispatchQueue.main.async { focused = goal.id }
+        }
       } else {
         list
       }
@@ -36,9 +43,17 @@ struct GoalsPane: View {
     return VStack(alignment: .leading, spacing: 10) {
       Text("What your projects are for").helperText()
       if active.isEmpty {
-        Text(
-          "No goals yet. A goal is an outcome you have committed to, with a horizon. Ideas you are not committed to belong in Someday."
-        )
+        Group {
+          if closed.isEmpty {
+            Text(
+              "No goals yet. A goal is an outcome you have committed to, with a horizon. Ideas you are not committed to belong in Someday."
+            )
+          } else {
+            Text(
+              "No active goals. Add one, or open an achieved or dropped goal below and make it active again."
+            )
+          }
+        }
         .font(.callout).foregroundStyle(.secondary)
         .padding(12).frame(maxWidth: .infinity, alignment: .leading).group()
       }
@@ -54,6 +69,7 @@ struct GoalsPane: View {
               GoalCard(model: model, goal: goal)
             }
             .buttonStyle(.plain)
+            .focused($focused, equals: goal.id)
           }
         }
       }
@@ -61,25 +77,13 @@ struct GoalsPane: View {
         DisclosureGroup("Achieved and dropped (\(closed.count))", isExpanded: $showsClosed) {
           VStack(spacing: 0) {
             ForEach(closed) { goal in
-              // A button, so VoiceOver and the keyboard reach Make active again too.
-              Button { editing = goal } label: {
-                HStack {
-                  Image(
-                    systemName: goal.status == .achieved
-                      ? "checkmark.seal.fill" : "xmark.circle"
-                  )
-                  .foregroundStyle(goal.status == .achieved ? .green : .secondary)
-                  Text(goal.name).lineLimit(1)
-                  Spacer()
-                  if let closedAt = goal.closedAt {
-                    Text(closedAt.formatted(date: .abbreviated, time: .omitted))
-                      .font(.caption).foregroundStyle(.secondary)
-                  }
-                }
-                .padding(.vertical, 6).padding(.horizontal, 10)
-                .contentShape(.rect)
+              Button {
+                editing = goal
+              } label: {
+                closedRow(goal)
               }
               .buttonStyle(.plain)
+              .focused($focused, equals: goal.id)
             }
           }
           .group()
@@ -88,6 +92,25 @@ struct GoalsPane: View {
         .padding(.top, 14)
       }
     }
+  }
+
+  /// An achieved or dropped goal: its mark, name and the day it closed.
+  func closedRow(_ goal: Goal) -> some View {
+    HStack {
+      Image(
+        systemName: goal.status == .achieved
+          ? "checkmark.seal.fill" : "xmark.circle"
+      )
+      .foregroundStyle(goal.status == .achieved ? .green : .secondary)
+      Text(goal.name).lineLimit(1)
+      Spacer()
+      if let closedAt = goal.closedAt {
+        Text(closedAt.formatted(date: .abbreviated, time: .omitted))
+          .font(.caption).foregroundStyle(.secondary)
+      }
+    }
+    .padding(.vertical, 6).padding(.horizontal, 10)
+    .contentShape(.rect)
   }
 
   func newGoal() -> Goal {
@@ -174,7 +197,10 @@ struct GoalEditor: View {
   @State private var goal: Goal
   @State private var serving: Set<UUID>
   @State private var hasTarget: Bool
+  @FocusState private var focus: Field?
   private let isNew: Bool
+
+  enum Field { case name, actions }
 
   init(model: AppModel, goal: Goal, onClose: @escaping () -> Void) {
     self.model = model
@@ -187,10 +213,24 @@ struct GoalEditor: View {
 
   var body: some View {
     let year = Calendar.current.component(.year, from: AppClock.now)
+    // The page scrolls, but macOS doesn't scroll a focused button into view: at the window's
+    // smallest height the action row starts below the edge, so Tab brings it up here.
+    ScrollViewReader { proxy in
+      form(year: year)
+        .onChange(of: focus) { _, field in
+          if field == .actions { withAnimation { proxy.scrollTo(Field.actions, anchor: .bottom) } }
+        }
+    }
+    // The form takes focus for its first control after onAppear, so the Goal field asks a turn later.
+    .onAppear { DispatchQueue.main.async { focus = .name } }
+  }
+
+  func form(year: Int) -> some View {
     VStack(alignment: .leading, spacing: 10) {
       Text(isNew ? "New goal" : "Edit goal").font(.headline)
       Form {
         TextField("Goal", text: $goal.name, prompt: Text("Run a half marathon"))
+          .focused($focus, equals: .name)
         TextField("Done when", text: $goal.doneWhen, prompt: Text("I finish one under 2 hours"))
         TextField(
           "Why does this matter to you?", text: $goal.why, prompt: Text("Your own reason"),
@@ -260,19 +300,23 @@ struct GoalEditor: View {
               model.setGoalStatus(goal, .achieved)
               onClose()
             }
+            .focused($focus, equals: .actions)
             Button("Drop") {
               model.setGoalStatus(goal, .dropped)
               onClose()
             }
+            .focused($focus, equals: .actions)
           } else {
             Button("Make active again") {
               model.setGoalStatus(goal, .active)
               onClose()
             }
+            .focused($focus, equals: .actions)
           }
         }
         Spacer()
         Button("Cancel", action: onClose).keyboardShortcut(.cancelAction)
+          .focused($focus, equals: .actions)
         Button("Save") {
           goal.name = goal.name.trimmingCharacters(in: .whitespaces)
           model.saveGoal(goal, serving: serving)
@@ -280,10 +324,14 @@ struct GoalEditor: View {
         }
         .buttonStyle(.borderedProminent)
         .keyboardShortcut(.return, modifiers: .command)
+        .focused($focus, equals: .actions)
         .disabled(goal.name.trimmingCharacters(in: .whitespaces).isEmpty)
       }
       .buttonBorderShape(.capsule)
       .controlSize(.small)
+      // Room under the capsules, so scrolling to the row clears the window's rounded corner.
+      .padding(.bottom, 12)
+      .id(Field.actions)
     }
   }
 
@@ -316,6 +364,7 @@ struct GoalPicker: View {
     }
     .labelsHidden()
     .fixedSize()
+    .accessibilityIdentifier("goalPicker")
   }
 }
 

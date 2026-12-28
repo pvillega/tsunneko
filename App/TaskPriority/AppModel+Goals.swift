@@ -60,14 +60,28 @@ extension AppModel {
   }
 
   /// Marks a goal achieved or dropped, or active again.
-  func setGoalStatus(_ goal: Goal, _ status: Goal.Status) {
+  /// Closing a goal unlinks its projects, unless `keepingLinks`: the Annual Review keeps them
+  /// while its answers can still change and unlinks them when it finishes.
+  func setGoalStatus(_ goal: Goal, _ status: Goal.Status, keepingLinks: Bool = false) {
     var copy = goal
     copy.status = status
     copy.closedAt = status == .active ? nil : AppClock.now
-    saveGoal(copy, serving: Set(projects(serving: goal.id).map(\.id)))
+    // A closed goal lets go of its projects, so they show as serving no goal and can be linked
+    // to another. Making it active again doesn't link them back.
+    let serving =
+      status == .active || keepingLinks ? Set(projects(serving: goal.id).map(\.id)) : []
+    saveGoal(copy, serving: serving)
     if status != .active, lastError == nil {
       guideReact(
         .goalClosed(id: goal.id.uuidString, name: goal.name, achieved: status == .achieved))
+    }
+  }
+
+  /// Unlinks the projects of every achieved or dropped goal, as Finish review does.
+  func unlinkClosedGoals() {
+    for goal in goals.map(\.goal)
+    where goal.status != .active && !projects(serving: goal.id).isEmpty {
+      saveGoal(goal, serving: [])
     }
   }
 
