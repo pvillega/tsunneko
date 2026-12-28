@@ -189,6 +189,36 @@ final class FlowTests: XCTestCase {
     XCTAssertFalse(panel.staticTexts["Buy stamps"].waitForExistence(timeout: 2))
   }
 
+  /// Capturing on Now shows a Just captured note, and the Inbox files its first item inline.
+  /// Undo takes a filing back before anything is written; left alone, the filing is written
+  /// after its 8 seconds and stays filed after a relaunch.
+  @MainActor func testInlineFilingUndoesThenCommits() {
+    let app = PanelSmokeTests.launch()
+    var panel = Flow.openPanel(app)
+    let field = panel.textFields.firstMatch
+    field.click()
+    field.typeText("Buy stamps\n")
+    XCTAssertTrue(
+      panel.staticTexts["Just captured"].waitForExistence(timeout: 5), panel.debugDescription)
+    panel.radioButtons["Inbox (1)"].click()
+    XCTAssertTrue(panel.staticTexts["Buy stamps"].waitForExistence(timeout: 5))
+    panel.buttons["Someday"].click()
+    let undo = panel.buttons["Undo"]
+    XCTAssertTrue(undo.waitForExistence(timeout: 5), panel.debugDescription)
+    XCTAssertTrue(panel.radioButtons["Inbox"].exists, "the item leaves the inbox at once")
+    undo.click()
+    XCTAssertTrue(
+      panel.radioButtons["Inbox (1)"].waitForExistence(timeout: 5), "Undo puts it back")
+    panel.buttons["Someday"].click()
+    XCTAssertTrue(undo.waitForExistence(timeout: 5))
+    XCTAssertTrue(undo.waitForNonExistence(timeout: 15), "the filing is written after 8 seconds")
+
+    Flow.relaunch(app)
+    panel = Flow.openPanel(app)
+    panel.radioButtons["Inbox"].click()
+    XCTAssertTrue(panel.staticTexts["Inbox zero."].waitForExistence(timeout: 5))
+  }
+
   /// Done on the Now card completes the task: Now moves on, the guide reacts, and the task stays
   /// done after a relaunch.
   @MainActor func testDoneCompletesTheTask() {

@@ -77,7 +77,7 @@ extension HelpTopic {
       ),
       .heading("2. Capture everything"),
       .text(
-        "Type anything on your mind into the capture field under the pane and press Return or click **Add**. It goes to the **Inbox**, not to Reminders yet. The line under the field shows what was understood, for example:"
+        "Type anything on your mind into the capture field under the pane and press Return or click **Add**. It goes to the **Inbox**, not to Reminders yet. On **Now**, a **Just captured** note under the field shows it, with **Someday**, **Clarify** (opens the Inbox) and **Leave in Inbox**. The line under the field shows what was understood, for example:"
       ),
       .bullets([
         "`Call Ana friday 10am` sets a time on Friday.",
@@ -88,7 +88,7 @@ extension HelpTopic {
       ]),
       .heading("3. Clarify the inbox"),
       .text(
-        "Open the **Inbox** pane (⌘3) and click **Clarify**. Write the next action starting with a verb (“Email Ana the draft”), say whether it is actionable, and choose its area and project. Add a time, a “not before” date, a real deadline or an estimate only when they matter. **Save** creates the reminder in Tsunneko's own list for the project or area, such as “Errands · Tsunneko”."
+        "Open the **Inbox** pane (⌘3). The first item is ready to file: reword it as a next action starting with a verb (“Email Ana the draft”), choose where it belongs, and click **Next action**, **Someday** or **Waiting for**. For a time, a “not before” date, a real deadline or an estimate, click **Clarify…** instead. Either way the reminder goes into Tsunneko's own list for the project or area, such as “Errands · Tsunneko”."
       ),
       .heading("4. Work from Now"),
       .text(
@@ -248,7 +248,10 @@ extension HelpTopic {
       ]),
       .heading("Clarify"),
       .text(
-        "Click **Clarify** on an item, or **Clarify first item**. Write the next action starting with a verb, then answer *Is it actionable?*:"
+        "The first item shows at the top of the pane, ready to file. Reword it as a next action starting with a verb, choose where it belongs under **Belongs to** (an area's single actions or one of its projects), then click **Next action**, **Someday** or **Waiting for**. A notice under the capture field names where it went, with **Undo** for 8 seconds; nothing is written to Reminders until then, or until you file or capture something else or close the menu. The **Someday** button on the **Just captured** note works the same way."
+      ),
+      .text(
+        "For more, click **Clarify…** on the first item, or **Clarify** on any other. Write the next action starting with a verb, then answer *Is it actionable?*:"
       ),
       .bullets([
         "**Next action**: choose an area and, if it belongs to one, a project (or *Single action*). Optional: **Not before** (hidden until that day; when the item's reminder has a date, it starts on that date), **At a time of day** as a *cue* or an *appointment*, an estimate in minutes written as min-likely-max, such as `15-30-60`, and, below it, **Real deadline (rare)**. A task can have both a Not before date and a deadline.",

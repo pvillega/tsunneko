@@ -41,6 +41,11 @@ final class AppModel {
   var guideBubble: GuideBubble?
   /// The estimate question after a Done, when that setting is on, until answered or dismissed.
   var estimatePrompt: EstimatePrompt?
+  /// A filing from the menu's inline buttons, held until Undo can no longer take it back
+  /// (`AppModel.file`). Nothing is written to Reminders or the store until then.
+  var pendingFiling: PendingFiling?
+  /// Inbox items captured since the menu opened, for the receipt under the capture field.
+  var justCaptured: [UUID] = []
   /// The streaks last worked out, by revision and day; see `streaks(at:)`.
   @ObservationIgnored var streakCache: (key: String, value: [Streak])?
   /// Holidays and calendar time off, by revision and day; see `daysOff(at:)`.
@@ -145,6 +150,12 @@ final class AppModel {
     sync.observeChanges()
     timer = Timer.scheduledTimer(withTimeInterval: 300, repeats: true) { [weak self] _ in
       Task { @MainActor in self?.syncNow() }
+    }
+    // A filing still waiting for its Undo to expire is written before the app quits.
+    NotificationCenter.default.addObserver(
+      forName: NSApplication.willTerminateNotification, object: nil, queue: .main
+    ) { [weak self] _ in
+      MainActor.assumeIsolated { self?.commitFiling() }
     }
     NSWorkspace.shared.notificationCenter.addObserver(
       forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
