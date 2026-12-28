@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import SwiftUI
 import TaskPriorityApple
 import TaskPriorityCore
 import TaskPriorityGuide
@@ -36,8 +37,12 @@ extension AppModel {
 
   var inbox: [TaskRecord] {
     _ = revision
-    // Orphans (deleted or moved away in Reminders) wait for the Weekly Review instead.
-    return ((try? store.tasks(statuses: [.inbox])) ?? []).filter { $0.orphanedAt == nil }
+    // Orphans (deleted or moved away in Reminders) wait for the Weekly Review instead, and an
+    // item filed from the menu leaves at once, while its Undo still holds the write back.
+    let filing = Set(pendingFiling?.answers.map(\.task) ?? [])
+    return ((try? store.tasks(statuses: [.inbox])) ?? []).filter {
+      $0.orphanedAt == nil && !filing.contains($0.id)
+    }
   }
 
   /// In the order they were created, so the areas editor and every area picker list them the
@@ -53,9 +58,59 @@ extension AppModel {
   }
 
   func capture(_ text: String) {
+    commitFiling()
     var created: [TaskRecord] = []
     perform { created = try service.capture(text, calendar: .current, now: AppClock.now) }
+    justCaptured = created.map(\.id)
     checkDuplicates(created)
+  }
+
+  /// How long Undo can take back a filing made with the menu's inline buttons.
+  static let undoSeconds: Double = 8
+
+  /// Files inbox items from the menu's inline buttons. The write waits `undoSeconds`, or until
+  /// the next filing or capture, the menu closing or the app quitting, so Undo only has to drop
+  /// it: nothing reaches Reminders, the history or the stats before then.
+  func file(_ answers: [(task: UUID, answer: Clarification)], summary: String) {
+    commitFiling()
+    let filed = Set(answers.map(\.task))
+    justCaptured.removeAll { filed.contains($0) }
+    let filing = PendingFiling(answers: answers, summary: summary)
+    pendingFiling = filing
+    AccessibilityNotification.Announcement(summary).post()
+    Task { [weak self] in
+      try? await Task.sleep(for: .seconds(Self.undoSeconds))
+      if self?.pendingFiling?.id == filing.id { self?.commitFiling() }
+    }
+  }
+
+  /// Takes back the filing Undo offers; its items stay in the inbox as they were.
+  func undoFiling() { pendingFiling = nil }
+
+  /// Writes the filing Undo was holding, if any. A failure leaves the item in the inbox and
+  /// shows the error, as Save in the Clarify form does.
+  func commitFiling() {
+    guard let filing = pendingFiling else { return }
+    pendingFiling = nil
+    for (id, answer) in filing.answers { clarify(id, answer) }
+  }
+
+  /// The inline answer for an inbox item: `outcome` and where it belongs, keeping the dates and
+  /// estimate it already has from capture or Reminders.
+  static func answer(
+    for record: TaskRecord, title: String? = nil, outcome: Clarification.Outcome,
+    areaID: UUID? = nil, projectID: UUID? = nil
+  ) -> Clarification {
+    let estimate = record.estimateMin.flatMap { min in
+      record.estimateLikely.flatMap { likely in
+        record.estimateMax.map { EstimateRange(min: min, likely: likely, max: $0) }
+      }
+    }
+    return Clarification(
+      title: title ?? record.title, outcome: outcome, areaID: areaID ?? record.areaId,
+      projectID: projectID ?? record.projectId, deferUntil: record.deferUntil,
+      deadline: record.deadline, time: record.time, timedKind: record.timedKind,
+      estimate: estimate)
   }
 
   /// `completionID` names the Done, so an estimate answered later goes to this one only.
@@ -183,4 +238,12 @@ extension AppModel {
     }
     return summary
   }
+}
+
+/// A filing from the menu's inline buttons that Undo can still take back.
+struct PendingFiling: Identifiable {
+  let id = UUID()
+  let answers: [(task: UUID, answer: Clarification)]
+  /// What the notice says, such as "Someday · Someday / Maybe".
+  let summary: String
 }

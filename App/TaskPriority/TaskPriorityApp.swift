@@ -168,6 +168,8 @@ struct MenuContent: View {
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       CaptureField(model: model)
+      if pane == .now { CaptureReceipt(model: model) { pane = .inbox } }
+      FilingNotice(model: model)
       if let error = model.lastError {
         Text(error).font(.caption).foregroundStyle(Meridian.red).lineLimit(3)
       }
@@ -242,7 +244,12 @@ struct MenuContent: View {
           model.guideBubble = nil
           model.guideMenuOpened(inboxOpen: pane == .inbox)
         },
-        closed: { model.guideMenuClosed() })
+        closed: {
+          model.guideMenuClosed()
+          // Undo and the receipt belong to this opening.
+          model.commitFiling()
+          model.justCaptured = []
+        })
     )
     .onChange(of: pane) { model.inboxPaneOpen = pane == .inbox }
   }
