@@ -257,7 +257,7 @@ func launchApp() throws {
 }
 
 func result(_ text: String, isError: Bool = false) -> CallTool.Result {
-  .init(content: [.text(text: text, annotations: nil, _meta: nil)], isError: isError)
+  .init(content: [.text(text)], isError: isError)
 }
 
 func render(_ response: IPCResponse) -> CallTool.Result {
@@ -291,8 +291,8 @@ let instructions = """
 let server = Server(
   name: "Tsunneko", version: "0.1.0", instructions: instructions,
   capabilities: .init(tools: .init(listChanged: false)))
-await server.withMethodHandler(ListTools.self) { _ in .init(tools: tools) }
-await server.withMethodHandler(CallTool.self) { params in
+await server.setHandler(for: ListTools.self) { _, _ in .init(tools: tools) }
+await server.setHandler(for: CallTool.self) { params, _ in
   do {
     return render(try forward(try request(params.name, params.arguments)))
   } catch {
@@ -300,4 +300,5 @@ await server.withMethodHandler(CallTool.self) { params in
   }
 }
 try await server.start(transport: StdioTransport())
-await server.waitUntilCompleted()
+// Before swift-sdk 1.0 a failed connection ended the loop without an error; keep exiting cleanly.
+try? await server.waitUntilFinished()

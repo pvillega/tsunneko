@@ -7,7 +7,7 @@ import PackageDescription
 // On Linux, GRDB needs the system SQLite headers (libsqlite3-dev).
 let package = Package(
   name: "TaskPriority",
-  platforms: [.macOS(.v14), .iOS(.v17)],
+  platforms: [.macOS(.v15), .iOS(.v18)],
   products: [
     .library(name: "TaskPriorityCore", targets: ["TaskPriorityCore"]),
     .library(name: "TaskPriorityStore", targets: ["TaskPriorityStore"]),
