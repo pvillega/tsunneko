@@ -82,6 +82,11 @@ import Testing
     #expect(parser.parse("Call Ana 9PM.", now: now).time == Week.at(1, 21))
     let due = parser.parse("Pay rent due Friday", now: now)
     #expect(due.deadline == Week.at(5, 0).addingTimeInterval(-1) && due.deferUntil == nil)
+    // So do the "on" and "due" that let a short everyday day count.
+    let on = parser.parse("Buy sun cream On sat", now: now)
+    #expect(on.title == "Buy sun cream" && on.deferUntil == Week.at(5, 0))
+    let card = parser.parse("Card due: wed", now: now)
+    #expect(card.title == "Card" && card.deadline == Week.at(3, 0).addingTimeInterval(-1))
     // A lone # or @ is not a tag, even when only one area could match.
     let hash = parser.parse("Ring # 5", now: now)
     #expect(hash.title == "Ring # 5" && hash.unmatched.isEmpty && hash.projectID == nil)

@@ -13,22 +13,22 @@
       "reason" : "Sorts by (date, offset); offsets from enumerated() are unique, so two keys are never equal and < and <= order them the same."
     },
     {
-      "acceptedAt" : "2026-12-22T02:25:39Z",
-      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:)::boundary::65f7bf8668a2785e",
-      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:34:50 < -> <=",
-      "reason" : "min(by:) with <= picks the last of occurrences that start at the same moment; one series never has two occurrences with the same start, so the same one is picked."
+      "acceptedAt" : "2026-12-28T17:44:58Z",
+      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:window:)::boundary::5712cf11377fbb02",
+      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:36:67 < -> <=",
+      "reason" : "Only the start of the next occurrence is used, and occurrences that tie under <= have the same start, so next is the same date either way."
     },
     {
-      "acceptedAt" : "2026-12-21T19:40:11Z",
-      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:)::boundary::ae7a152ffff5f51b",
-      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:50:47 < -> <=",
+      "acceptedAt" : "2026-12-28T17:44:58Z",
+      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:window:)::boundary::914924911e5541e0",
+      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:35:50 < -> <=",
+      "reason" : "min(by:) with <= picks the last of occurrences that start at the same moment instead of the first. Two occurrences of one series start together only when one is moved onto another, and both are still the same series in the same calendar, so the series shows the same kind and calendar either way."
+    },
+    {
+      "acceptedAt" : "2026-12-28T17:44:58Z",
+      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:window:)::boundary::9aeeb26db70ecf81",
+      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:54:47 < -> <=",
       "reason" : "Series sort: < to <= only changes the order of two series with the same kind and title, which Dictionary grouping already leaves unspecified."
-    },
-    {
-      "acceptedAt" : "2026-12-22T02:25:40Z",
-      "key" : "Sources/TaskPriorityCore/CalendarSetup.swift::CalendarSeries.group(_:now:calendar:)::boundary::dd7f6a53155ee998",
-      "location" : "Sources/TaskPriorityCore/CalendarSetup.swift:35:67 < -> <=",
-      "reason" : "min(by:) with <= picks the last of occurrences that start at the same moment; one series never has two occurrences with the same start, so the same one is picked."
     },
     {
       "acceptedAt" : "2026-12-21T19:40:11Z",
