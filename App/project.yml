@@ -134,3 +134,47 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "6.0"
+  # Hosts the StoreKit tests: a bare menu-bar app, because StoreKit's test environment needs a
+  # host that shows a scene, and Tsunneko shows none while it hosts tests (AppEntry).
+  StoreKitTestHost:
+    type: application
+    platform: macOS
+    sources: [StoreKitTestHost]
+    info:
+      path: StoreKitTestHost/Info.plist
+      properties:
+        LSUIElement: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority.storekit-test-host
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: NO
+        SWIFT_VERSION: "6.0"
+  # What the purchase design relies on StoreKit to do, against Xcode's local store
+  # (Tsunneko.storekit). Needs no Apple account. Tsunneko itself sells nothing yet.
+  TaskPriorityStoreKitTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - TaskPriorityStoreKitTests
+      - path: Tsunneko.storekit
+        buildPhase: resources
+    dependencies:
+      - target: StoreKitTestHost
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/StoreKitTestHost.app/Contents/MacOS/StoreKitTestHost"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  # xcodebuild -project App/TaskPriority.xcodeproj -scheme StoreKitTests CODE_SIGN_IDENTITY=- test
+  StoreKitTests:
+    build:
+      targets:
+        StoreKitTestHost: all
+        TaskPriorityStoreKitTests: [test]
+    test:
+      config: Debug
+      targets: [TaskPriorityStoreKitTests]
