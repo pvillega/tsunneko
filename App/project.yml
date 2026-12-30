@@ -1,7 +1,7 @@
 # XcodeGen spec for the macOS menu-bar app. Regenerate with `xcodegen` in App/.
-# Not sandboxed (plan decision D2). Signing: set DEVELOPMENT_TEAM to your
-# Personal Team in Xcode, so Calendar/Reminders permission survives rebuilds;
-# ad-hoc signed builds lose it on every rebuild (M0 spike).
+# The personal build is not sandboxed (plan decision D2); TaskPriorityAppStore is.
+# Signing: set DEVELOPMENT_TEAM to your Personal Team in Xcode, so Calendar/Reminders
+# permission survives rebuilds; ad-hoc signed builds lose it on every rebuild (M0 spike).
 name: TaskPriority
 options:
   bundleIdPrefix: dev.pvillega
@@ -101,6 +101,117 @@ targets:
         PRODUCT_NAME: tp-mcp
         CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: NO
+        SWIFT_VERSION: "6.0"
+  # The Mac App Store build: the same sources compiled with APP_STORE, sandboxed, without
+  # Codex or the private Calendar travel-time read, with a privacy policy in Help. Same bundle
+  # id as the personal Release build; the file is Tsunneko.app so both can be built side by
+  # side. The rules behind each difference are in the "Mac App Store compliance" Amp document.
+  # Archive: xcodebuild -project App/TaskPriority.xcodeproj -scheme TaskPriorityAppStore archive
+  TaskPriorityAppStore:
+    type: application
+    platform: macOS
+    sources: [TaskPriority]
+    scheme: {}
+    dependencies:
+      - package: TaskPriority
+        product: TaskPriorityCore
+      - package: TaskPriority
+        product: TaskPriorityStore
+      - package: TaskPriority
+        product: TaskPriorityApple
+      - package: TaskPriority
+        product: TaskPriorityIPC
+      - package: TaskPriority
+        product: TaskPriorityIntelligence
+      - package: TaskPriority
+        product: TaskPriorityGuide
+      - target: tp-mcp-appstore
+        embed: true
+        copy:
+          destination: executables
+    # Gives the embedded tool the name the Help and MCP clients use. Its signature names it by
+    # its identifier, not its file name, so the rename keeps the signature valid.
+    postBuildScripts:
+      - name: Rename tp-mcp-appstore to tp-mcp
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(EXECUTABLE_FOLDER_PATH)/tp-mcp-appstore
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(EXECUTABLE_FOLDER_PATH)/tp-mcp
+        script: |
+          folder="${TARGET_BUILD_DIR}/${EXECUTABLE_FOLDER_PATH}"
+          if [ -e "$folder/tp-mcp-appstore" ]; then mv -f "$folder/tp-mcp-appstore" "$folder/tp-mcp"; fi
+    info:
+      path: AppStore/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleName: Tsunneko
+        CFBundleDisplayName: Tsunneko
+        LSApplicationCategoryType: public.app-category.productivity
+        ITSAppUsesNonExemptEncryption: false
+        # The app group whose container holds the MCP socket (IPCSocket.socketDirectory).
+        TPAppGroup: $(TP_APP_GROUP)
+        NSRemindersFullAccessUsageDescription: Tsunneko keeps your tasks in Reminders and picks the next one.
+        NSLocationWhenInUseUsageDescription: Tsunneko estimates travel time to events that have a location, with Apple Maps.
+        NSLocationUsageDescription: Tsunneko estimates travel time to events that have a location, with Apple Maps.
+        NSCalendarsFullAccessUsageDescription: Tsunneko reads your calendar to work around fixed commitments. It never changes events.
+    entitlements:
+      path: AppStore/Tsunneko.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.personal-information.calendars: true
+        com.apple.security.personal-information.location: true
+        com.apple.security.application-groups: [$(TP_APP_GROUP)]
+    settings:
+      base:
+        PRODUCT_NAME: Tsunneko
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority
+        TP_APP_GROUP: $(TeamIdentifierPrefix)dev.pvillega.taskpriority
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APP_STORE
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_VERSION: "6.0"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+  # tp-mcp for the Mac App Store build. An MCP client, not the app, starts it, so it can't
+  # inherit the app's sandbox: it has its own, shares the app group to reach the socket, and
+  # needs an Info.plist inside its binary for the sandbox to start (spike, 28 Dec 2026). It is
+  # built as tp-mcp-appstore, so it never overwrites the personal build's tp-mcp, and renamed to
+  # tp-mcp inside Tsunneko.app.
+  tp-mcp-appstore:
+    type: tool
+    platform: macOS
+    sources: [../Sources/tp-mcp]
+    dependencies:
+      - package: TaskPriority
+        product: TaskPriorityCore
+      - package: TaskPriority
+        product: TaskPriorityIPC
+      - package: MCP
+        product: MCP
+    info:
+      path: AppStore/tp-mcp-Info.plist
+      properties:
+        CFBundleIdentifier: dev.pvillega.taskpriority.tp-mcp
+        CFBundleName: tp-mcp
+        TPAppGroup: $(TP_APP_GROUP)
+    entitlements:
+      path: AppStore/tp-mcp.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [$(TP_APP_GROUP)]
+    settings:
+      base:
+        PRODUCT_NAME: tp-mcp-appstore
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority.tp-mcp
+        TP_APP_GROUP: $(TeamIdentifierPrefix)dev.pvillega.taskpriority
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        SKIP_INSTALL: YES
+        OTHER_CODE_SIGN_FLAGS: $(inherited) -i $(PRODUCT_BUNDLE_IDENTIFIER)
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APP_STORE
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
         SWIFT_VERSION: "6.0"
   # Snapshots of the window pages (main window, Settings, onboarding, rituals, Help), rendered in
   # the app's process on fake data at a fixed time. The app shows nothing while it hosts them.

@@ -11,6 +11,11 @@
   public final class EventKitBridge: @unchecked Sendable {
     let store = EKEventStore()
 
+    /// Calendar's own Travel Time for an event, or nil. Reads nothing until
+    /// `TravelTime.install()` runs, so the Mac App Store build, which never calls it, ships
+    /// without the private property read.
+    nonisolated(unsafe) static var calendarTravelMinutes: (EKEvent) -> Int? = { _ in nil }
+
     public init() {}
 
     public var hasRemindersAccess: Bool {
@@ -90,7 +95,7 @@
     public func travelDestinations(in interval: DateInterval) -> [TravelDestination] {
       ekEvents(in: interval).compactMap { event in
         guard !event.isAllDay, event.startDate > interval.start, event.startDate < interval.end,
-          TravelTime.calendarTravelMinutes(event) == nil,
+          Self.calendarTravelMinutes(event) == nil,
           let coordinate = event.structuredLocation?.geoLocation?.coordinate
         else { return nil }
         return TravelDestination(
@@ -124,7 +129,7 @@
         title: event.title ?? "", calendarID: event.calendar.calendarIdentifier,
         start: event.startDate, end: event.endDate, isAllDay: event.isAllDay,
         availability: availability, isCancelled: event.status == .canceled,
-        isDeclined: declined, travelMinutes: TravelTime.calendarTravelMinutes(event),
+        isDeclined: declined, travelMinutes: calendarTravelMinutes(event),
         isRecurring: event.hasRecurrenceRules)
     }
 

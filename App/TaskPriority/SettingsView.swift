@@ -173,15 +173,22 @@ struct GeneralSettings: View {
             "After you mark a task with an estimate Done, answer Shorter, About right or Longer, or ignore it. Stats show how your estimates compare."
           )
         }
-        Picker("Codex model", selection: $model.settings.estimateModel) {
-          Text("Sol, low effort").tag(CodexProvider.Model.solLow)
-          Text("Terra, low effort").tag(CodexProvider.Model.terraLow)
-        }
-        Text(
-          model.codexStatus
-            + " Task titles are sent to OpenAI under your plan. Duplicates are also flagged on this Mac by Apple's on-device model when it is available."
-        )
-        .font(.caption).foregroundStyle(.secondary)
+        #if APP_STORE
+          Text(
+            "Duplicates are flagged on this Mac by Apple's on-device model when it is available. Nothing is sent anywhere."
+          )
+          .font(.caption).foregroundStyle(.secondary)
+        #else
+          Picker("Codex model", selection: $model.settings.estimateModel) {
+            Text("Sol, low effort").tag(CodexProvider.Model.solLow)
+            Text("Terra, low effort").tag(CodexProvider.Model.terraLow)
+          }
+          Text(
+            model.codexStatus
+              + " Task titles are sent to OpenAI under your plan. Duplicates are also flagged on this Mac by Apple's on-device model when it is available."
+          )
+          .font(.caption).foregroundStyle(.secondary)
+        #endif
       }
       Section("Achievements") {
         Toggle(isOn: $model.settings.achievements) {
