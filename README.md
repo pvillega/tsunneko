@@ -9,9 +9,10 @@
 
 Tool to help manage load on a GTD style but synced to calendar and reminders.
 
-Tsunneko was called task-priority until December 2026. The repository, Xcode project, bundle id
-(`dev.pvillega.taskpriority`), app file (`TaskPriority.app`) and data folders keep that name, so
-Calendar and Reminders permission and existing data carry over.
+Tsunneko was called task-priority until December 2026. The app file is now `Tsunneko.app`; the
+repository, Xcode project, bundle id (`dev.pvillega.taskpriority`) and data folders keep the old
+name, so Calendar and Reminders permission and existing data carry over. A Codex registration made
+for `TaskPriority.app` needs the new path (below).
 
 Requirements and research: the Amp document linked from [docs/requirements.md](docs/requirements.md) (v2 items in section 8).
 
@@ -21,6 +22,33 @@ what shipped, the decisions behind it and links to the original proposals are in
 
 Achievements (the badge engine, art and guide reactions): what shipped, the decisions behind it and
 links to the research and launch catalogue are in [docs/achievements.md](docs/achievements.md).
+
+## Build and run from source
+
+Tsunneko runs on your own Mac only; it isn't distributed on the App Store. You need macOS 27 and
+Xcode 27 (checked with Xcode 27.3), plus [Homebrew](https://brew.sh) for XcodeGen, which
+generates the Xcode project:
+
+```sh
+git clone https://github.com/Miren-fleet/task-priority.git
+cd task-priority
+brew install xcodegen
+cd App && xcodegen
+xcodebuild -project TaskPriority.xcodeproj -scheme TaskPriority -configuration Release \
+  -derivedDataPath build CODE_SIGN_IDENTITY=- build
+cp -R build/Build/Products/Release/Tsunneko.app /Applications/
+open /Applications/Tsunneko.app
+```
+
+Tsunneko lives in the menu bar. On first launch it asks for Reminders and Calendar access, then
+offers Setup. That build is signed ad hoc, so macOS asks for those permissions again after every
+rebuild. To keep them, open `App/TaskPriority.xcodeproj` in Xcode, pick your Apple ID's
+Personal Team under Signing & Capabilities for the TaskPriority target, and build there.
+
+To try it without touching your Reminders and Calendar, build the Debug configuration (drop
+`-configuration Release`, or run from Xcode): it uses the fake data set described below. The
+platform-independent packages also build and test on Linux with `swift test` at the repository
+root, using the Swift version in `.swift-version`.
 
 ## MCP server (Codex and ChatGPT desktop)
 
@@ -35,14 +63,14 @@ this file), using the path where the app is installed:
 
 ```toml
 [mcp_servers.tsunneko]
-command = "/Applications/TaskPriority.app/Contents/MacOS/tp-mcp"
+command = "/Applications/Tsunneko.app/Contents/MacOS/tp-mcp"
 # Fail loudly at startup if the server can't start, instead of leaving Codex to improvise.
 required = true
 # Read-only tools (now, today, list) run without asking; the others ask first.
 default_tools_approval_mode = "writes"
 ```
 
-Or run `codex mcp add tsunneko -- /Applications/TaskPriority.app/Contents/MacOS/tp-mcp`.
+Or run `codex mcp add tsunneko -- /Applications/Tsunneko.app/Contents/MacOS/tp-mcp`.
 Then start a new Codex session (or select Restart in ChatGPT desktop's MCP settings), check that
 `/mcp` lists tsunneko with its tools, and ask, for example, "capture 'renew passport' in
 Tsunneko" or "what should I do now in Tsunneko?". The second should be a single `now`
