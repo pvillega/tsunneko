@@ -1,4 +1,12 @@
 # Tsunneko
+
+> **About this repository.** Tsunneko started as a test of Claude Opus 5.5 working in
+> [Amp](https://ampcode.com): the agent wrote almost every commit here while I directed and
+> reviewed the work. It will not ship to the App Store and is not maintained. I'm releasing it as
+> is, for personal and other noncommercial use, under the PolyForm Noncommercial License (see
+> [License](#license)). If you want to use it commercially, it can be licensed on other terms:
+> write to [pvillega+tsunneko@aracon.com](mailto:pvillega+tsunneko@aracon.com) to ask.
+
 Tool to help manage load on a GTD style but synced to calendar and reminders.
 
 Tsunneko was called task-priority until December 2026. The app file is now `Tsunneko.app`; the
@@ -95,3 +103,17 @@ Fake-data runs keep their preferences (list roles, settings) apart from real-dat
 - Release builds always use the real data; `TP_FAKE_DATA=1` puts any build on fake data.
 - To talk to a Debug build over MCP, run `tp-mcp` with
   `TP_DATA_DIR="$HOME/Library/Application Support/TaskPriority-Fake"`.
+
+## License
+
+Copyright (C) 2026 Pere Villega. Tsunneko is dual licensed.
+
+- **PolyForm Noncommercial 1.0.0**: you may use, study, change and share it for any
+  noncommercial purpose, provided every copy keeps the license terms and the "Required Notice"
+  line in [NOTICE](NOTICE) that credits Pere Villega as the original author. The full text is in
+  [LICENSE](LICENSE).
+- **Commercial license**: any commercial use needs one. Write to
+  [pvillega+tsunneko@aracon.com](mailto:pvillega+tsunneko@aracon.com) for terms.
+
+Because of the dual license, pull requests are accepted only with the contributor's written
+agreement that their work may be released under both licenses.
