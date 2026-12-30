@@ -667,7 +667,7 @@ extension HelpTopic {
       .text(
         byBuild(
           personal:
-            "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in Tsunneko?”.",
+            "Register it in `~/.codex/config.toml` as described in the project's README, with the path `/Applications/Tsunneko.app/Contents/MacOS/tp-mcp` (a registration made for `TaskPriority.app` needs this new path), then start a new session and ask, for example, “what should I do now in Tsunneko?”.",
           store:
             "Add `/Applications/Tsunneko.app/Contents/MacOS/tp-mcp` as a stdio MCP server in your MCP client, such as Codex or the ChatGPT desktop app, then start a new session and ask, for example, “what should I do now in Tsunneko?”. The client and the AI service behind it receive what the tools return; see *Privacy policy*."
         )
