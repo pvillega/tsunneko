@@ -1,0 +1,70 @@
+name: macOS app
+
+# Builds the menu-bar app (the personal and the Mac App Store targets) and runs its unit, window
+# snapshot and UI tests on GitHub's standard Xcode 27 runner, which is free for public
+# repositories. Runs only for changes that can affect the app, and a newer push cancels the run
+# it supersedes. Snapshot baselines are recorded on Amp Mac satellites by the owner, never here.
+on:
+  push:
+    branches: [main]
+    paths: [App/**, Sources/**, Package.swift, Package.resolved, .github/workflows/macos-app.yml]
+  pull_request:
+    paths: [App/**, Sources/**, Package.swift, Package.resolved, .github/workflows/macos-app.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT: App/TaskPriority.xcodeproj
+  FLAGS: -destination platform=macOS -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=-
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      # Same checkout as swift-linux.yml: the repository uses SHA-256 object IDs, which
+      # actions/checkout cannot fetch. macOS base64 has no -w0, so strip newlines instead.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git init -q --object-format=sha256 .
+          git -c http.extraheader="$auth" fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Generate the Xcode project
+        run: |
+          sw_vers
+          xcodebuild -version
+          command -v xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
+          cd App && xcodegen
+      # Ad-hoc signing has no team prefix, so the app group is passed explicitly (AGENTS.md).
+      - name: Build the Mac App Store target
+        run: |
+          xcodebuild -project "$PROJECT" -scheme TaskPriorityAppStore -configuration Release $FLAGS \
+            TP_APP_GROUP=ABCDE12345.dev.pvillega.taskpriority build
+      - name: Build for testing
+        run: xcodebuild -project "$PROJECT" -scheme TaskPriority $FLAGS build-for-testing
+      - name: Unit tests and window snapshots
+        env:
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
+        run: |
+          xcodebuild -project "$PROJECT" -scheme TaskPriority $FLAGS \
+            -resultBundlePath build/UnitResults.xcresult -only-testing:TaskPriorityTests test-without-building
+      - name: UI smoke, flow and accessibility tests
+        if: ${{ !cancelled() }}
+        run: |
+          xcodebuild -project "$PROJECT" -scheme TaskPriority $FLAGS \
+            -resultBundlePath build/UIResults.xcresult -only-testing:TaskPriorityUITests test-without-building
+      - name: Keep the test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: build/*.xcresult
+          if-no-files-found: ignore
