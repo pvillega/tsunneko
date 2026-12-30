@@ -128,16 +128,45 @@ enum DataImport {
     }
   }
 
+  /// The `TP_*` launch settings `relaunch` hands to the new instance, in Application Support
+  /// (the container, in the sandboxed build), which doesn't depend on those settings.
+  static var launchSettingsFile: URL {
+    FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+      .appendingPathComponent("Tsunneko-relaunch.plist")
+  }
+
   /// Opens a new instance of the app, which waits for this one to quit and then applies the
   /// staged copy. It doesn't wait for the launch to finish, since the new instance waits for this
-  /// one; if the launch fails, the copy applies the next time the owner opens the app. The new
-  /// instance starts without the launch environment, so on fake data (`TP_FAKE_DATA`) it opens on
-  /// real data and the copy applies when the app is next opened with the same settings.
+  /// one; if the launch fails, the copy applies the next time the owner opens the app.
+  ///
+  /// macOS drops the environment a sandboxed app passes to an app it opens, so the `TP_*`
+  /// settings, such as `TP_FAKE_DATA` and `TP_DATA_DIR`, go in `launchSettingsFile` instead, and
+  /// `restoreLaunchSettings` puts them back so the new instance opens the same data folder.
   @MainActor static func relaunch() {
+    let settings = ProcessInfo.processInfo.environment.filter { $0.key.hasPrefix("TP_") }
+    if !settings.isEmpty {
+      try? FileManager.default.createDirectory(
+        at: launchSettingsFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+      (settings as NSDictionary).write(to: launchSettingsFile, atomically: true)
+    }
     let configuration = NSWorkspace.OpenConfiguration()
     configuration.createsNewApplicationInstance = true
     NSWorkspace.shared.openApplication(
       at: Bundle.main.bundleURL, configuration: configuration, completionHandler: nil)
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { NSApp.terminate(nil) }
+  }
+
+  /// Sets the `TP_*` settings `relaunch` saved, if they are less than a minute old, and removes the
+  /// file. Call it at launch, before anything reads the environment.
+  static func restoreLaunchSettings() {
+    let file = launchSettingsFile
+    defer { try? FileManager.default.removeItem(at: file) }
+    guard
+      let saved = try? FileManager.default.attributesOfItem(atPath: file.path)[.modificationDate]
+        as? Date,
+      Date().timeIntervalSince(saved) < 60,
+      let settings = NSDictionary(contentsOf: file) as? [String: String]
+    else { return }
+    for (key, value) in settings where key.hasPrefix("TP_") { setenv(key, value, 1) }
   }
 }

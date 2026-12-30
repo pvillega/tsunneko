@@ -9,6 +9,8 @@ enum AppEntry {
     if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
       TestHostApp.main()
     } else {
+      // Before DataSource reads TP_FAKE_DATA and TP_DATA_DIR.
+      DataImport.restoreLaunchSettings()
       let data = DataSource.current.dataDirectory
       DataImport.applyStaged(in: data)
       #if !APP_STORE
