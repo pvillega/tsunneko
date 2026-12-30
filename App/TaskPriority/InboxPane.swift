@@ -1,8 +1,10 @@
+import AppKit
 import SwiftUI
 import TaskPriorityCore
 import TaskPriorityStore
 
-/// The inbox (Q2) and the clarify flow (flow 2).
+/// The inbox (Q2) and the clarify flow (flow 2). The first item is filed in place
+/// (`InboxFiling`); the rest wait below it, each with the full Clarify form.
 struct InboxPane: View {
   let model: AppModel
   @State private var clarifying: UUID?
@@ -11,55 +13,260 @@ struct InboxPane: View {
     let items = model.inbox
     if let id = clarifying, let record = items.first(where: { $0.id == id }) {
       ClarifyForm(model: model, record: record) { clarifying = nil }
-    } else if items.isEmpty {
-      Text("Inbox zero.").foregroundStyle(.secondaryText)
-    } else {
+    } else if let first = items.first {
       VStack(alignment: .leading, spacing: 8) {
         Eyebrow(text: String(localized: "Inbox · \(items.count) left"))
-        VStack(alignment: .leading, spacing: 0) {
-          ForEach(items, id: \.id) { item in
-            VStack(alignment: .leading, spacing: 2) {
-              HStack {
-                Text(item.title).lineLimit(1)
-                Spacer()
-                Button("Clarify") { clarifying = item.id }.capsuleButton().controlSize(.small)
-              }
-              if let other = item.possibleDuplicateOf.flatMap(model.record) {
-                HStack(spacing: 6) {
-                  Text("Possible duplicate of “\(other.title)”")
-                    .font(.caption).foregroundStyle(.readable(.orange)).lineLimit(1)
+        InboxFiling(model: model, record: first) { clarifying = first.id }
+          .id(first.id)
+        let rest = items.dropFirst()
+        if !rest.isEmpty {
+          VStack(alignment: .leading, spacing: 0) {
+            ForEach(rest, id: \.id) { item in
+              VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                  Text(item.title).lineLimit(1)
                   Spacer()
-                  Button("Merge") { model.merge([other.id, item.id]) }.capsuleButton()
-                    .controlSize(.mini)
-                  Button("Keep both") { model.notDuplicate(item.id) }.capsuleButton()
-                    .controlSize(.mini)
+                  Button("Clarify") { clarifying = item.id }.capsuleButton().controlSize(.small)
                 }
+                DuplicateHint(model: model, item: item)
               }
+              .padding(.horizontal, 12).padding(.vertical, 6)
             }
-            .padding(.horizontal, 12).padding(.vertical, 6)
           }
+          .group()
         }
-        .group()
         DuplicateGroups(model: model)
-        HStack {
-          Button("Clarify first item") { clarifying = items.first?.id }
-            .capsuleButton(prominent: true)
-          // The Codex batch; the Mac App Store build has no Codex (AppModel+Intelligence).
-          #if !APP_STORE
-            Button(
-              model.duplicateSearch == .running ? "Looking for duplicates…" : "Find duplicates"
-            ) {
-              model.findDuplicates()
-            }
-            .capsuleButton()
-            .disabled(model.duplicateSearch == .running)
-            .help(model.codexStatus)
-          #endif
+        // The Codex batch; the Mac App Store build has no Codex (AppModel+Intelligence).
+        #if !APP_STORE
+          Button(
+            model.duplicateSearch == .running ? "Looking for duplicates…" : "Find duplicates"
+          ) {
+            model.findDuplicates()
+          }
+          .capsuleButton()
+          .disabled(model.duplicateSearch == .running)
+          .help(model.codexStatus)
+          .padding(.top, 4)
+        #endif
+      }
+    } else {
+      Text("Inbox zero.").foregroundStyle(.secondaryText)
+    }
+  }
+}
+
+/// The first inbox item, filed in place as in the Margin design: reword it, choose where it
+/// belongs, then **Next action**, **Someday** or **Waiting for**, each with Undo for a few
+/// seconds. **Clarify…** opens the full form, for dates, an estimate, Done or Drop.
+struct InboxFiling: View {
+  /// An area's single actions, or one of its projects.
+  struct Place: Hashable {
+    var area: UUID
+    var project: UUID?
+  }
+
+  let model: AppModel
+  let record: TaskRecord
+  let clarify: () -> Void
+  @State private var title = ""
+  @State private var place: Place?
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(record.title).font(Meridian.title(22))
+        .fixedSize(horizontal: false, vertical: true)
+      DuplicateHint(model: model, item: record)
+      TextField("Next action, verb first", text: $title)
+        .textFieldStyle(.roundedBorder)
+        .onSubmit { if canFileNext { file(.next) } }
+      PlacePopUp(options: placeOptions, selection: $place).fixedSize()
+      HStack(spacing: 6) {
+        Button("Next action") { file(.next) }
+          .capsuleButton(prominent: true)
+          .disabled(!canFileNext)
+          .help(place == nil ? "Choose where it belongs first." : "")
+        Group {
+          Button("Someday") { file(.someday) }
+          Button("Waiting for") { file(.waiting(who: "", followUp: nil)) }
         }
-        .buttonBorderShape(.capsule)
-        .padding(.top, 4)
+        .capsuleButton()
+        .disabled(trimmed.isEmpty)
+        Spacer(minLength: 0)
+        Button("Clarify…", action: clarify).capsuleButton()
+      }
+      .controlSize(.small)
+    }
+    .onAppear {
+      title = record.title
+      if let area = record.areaId {
+        let project = projects(in: area).first { $0.id == record.projectId }?.id
+        place = Place(area: area, project: project)
       }
     }
+  }
+
+  var trimmed: String { title.trimmingCharacters(in: .whitespaces) }
+  var canFileNext: Bool { !trimmed.isEmpty && place != nil }
+
+  /// "Belongs to…", then each area as a heading with its single actions and active projects.
+  var placeOptions: [PlacePopUp.Option] {
+    [.init(title: String(localized: "Belongs to…"), place: nil)]
+      + model.areas.flatMap { area -> [PlacePopUp.Option] in
+        [
+          .init(title: area.name, place: nil, header: true),
+          .init(
+            title: String(localized: "\(area.name): single actions"), place: Place(area: area.id)),
+        ]
+          + projects(in: area.id).map {
+            .init(title: $0.name, place: Place(area: area.id, project: $0.id))
+          }
+      }
+  }
+
+  func projects(in area: UUID) -> [ProjectRecord] {
+    model.projects.filter { $0.areaId == area && $0.status == .active }
+  }
+
+  func file(_ outcome: Clarification.Outcome) {
+    let answer = AppModel.answer(
+      for: record, title: trimmed, outcome: outcome, areaID: place?.area,
+      projectID: place == nil ? record.projectId : place?.project)
+    model.file([(record.id, answer)], summary: Self.summary(outcome, place: place, model: model))
+  }
+
+  /// What the notice says after a filing: the choice and the list it goes to.
+  static func summary(_ outcome: Clarification.Outcome, place: Place?, model: AppModel) -> String
+  {
+    switch outcome {
+    case .someday: return String(localized: "Someday · Someday / Maybe")
+    case .waiting: return String(localized: "Waiting for · Waiting For")
+    default:
+      let project = model.projects.first { $0.id == place?.project }?.name
+      let area = model.areas.first { $0.id == place?.area }?.name
+      return String(localized: "Next action · \(project ?? area ?? "")")
+    }
+  }
+}
+
+/// Where an inbox item belongs, as AppKit's pop-up button: a SwiftUI picker offers VoiceOver
+/// only Show Menu, not Press, which the panel's accessibility audit flags.
+struct PlacePopUp: NSViewRepresentable {
+  struct Option {
+    var title: String
+    var place: InboxFiling.Place?
+    var header = false
+  }
+
+  let options: [Option]
+  @Binding var selection: InboxFiling.Place?
+
+  func makeCoordinator() -> Coordinator { Coordinator() }
+
+  func makeNSView(context: Context) -> NSPopUpButton {
+    let button = NSPopUpButton(frame: .zero, pullsDown: false)
+    button.target = context.coordinator
+    button.action = #selector(Coordinator.changed(_:))
+    button.setAccessibilityLabel(String(localized: "Belongs to"))
+    return button
+  }
+
+  func updateNSView(_ button: NSPopUpButton, context: Context) {
+    context.coordinator.parent = self
+    let menu = NSMenu()
+    for option in options {
+      menu.addItem(
+        option.header
+          ? .sectionHeader(title: option.title)
+          : NSMenuItem(title: option.title, action: nil, keyEquivalent: ""))
+    }
+    button.menu = menu
+    let index = options.firstIndex { !$0.header && $0.place == selection } ?? 0
+    button.selectItem(at: index)
+  }
+
+  final class Coordinator: NSObject {
+    var parent: PlacePopUp?
+
+    @MainActor @objc func changed(_ sender: NSPopUpButton) {
+      guard let parent, parent.options.indices.contains(sender.indexOfSelectedItem) else { return }
+      parent.selection = parent.options[sender.indexOfSelectedItem].place
+    }
+  }
+}
+
+/// A likely duplicate flagged at capture, with **Merge** and **Keep both**.
+struct DuplicateHint: View {
+  let model: AppModel
+  let item: TaskRecord
+
+  var body: some View {
+    if let other = item.possibleDuplicateOf.flatMap(model.record) {
+      HStack(spacing: 6) {
+        Text("Possible duplicate of “\(other.title)”")
+          .font(.caption).foregroundStyle(.readable(.orange)).lineLimit(1)
+        Spacer()
+        Button("Merge") { model.merge([other.id, item.id]) }.capsuleButton()
+          .controlSize(.mini)
+        Button("Keep both") { model.notDuplicate(item.id) }.capsuleButton()
+          .controlSize(.mini)
+      }
+    }
+  }
+}
+
+/// Under the capture field on Now: what was just captured, with **Someday**, **Clarify** (the
+/// Inbox pane) and **Leave in Inbox**, as in the Margin design.
+struct CaptureReceipt: View {
+  let model: AppModel
+  let clarify: () -> Void
+
+  var body: some View {
+    let items = model.inbox.filter { model.justCaptured.contains($0.id) }
+    if !items.isEmpty {
+      VStack(alignment: .leading, spacing: 6) {
+        Eyebrow(text: String(localized: "Just captured"))
+        ForEach(items, id: \.id) { item in
+          Text(item.title).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+        }
+        HStack(spacing: 6) {
+          Button("Someday") {
+            model.file(
+              items.map { ($0.id, AppModel.answer(for: $0, outcome: .someday)) },
+              summary: InboxFiling.summary(.someday, place: nil, model: model))
+          }
+          Button("Clarify", action: clarify)
+          Button("Leave in Inbox") { model.justCaptured = [] }
+        }
+        .capsuleButton()
+        .controlSize(.small)
+      }
+      .padding(.leading, 14)
+      .overlay(alignment: .leading) { Rectangle().fill(Meridian.accent).frame(width: 2) }
+    }
+  }
+}
+
+/// The notice after a filing from the menu, with **Undo** while the write is held back, or after
+/// a capture, with **Undo** for the same time.
+struct FilingNotice: View {
+  let model: AppModel
+
+  var body: some View {
+    if let filing = model.pendingFiling {
+      notice(Text(filing.summary)) { model.undoFiling() }
+    } else if model.undoableCapture != nil {
+      notice(Text("Saved to Inbox")) { model.undoCapture() }
+    }
+  }
+
+  func notice(_ text: Text, undo: @escaping () -> Void) -> some View {
+    HStack(spacing: 8) {
+      text.font(.callout).foregroundStyle(.secondaryText).lineLimit(1)
+      Spacer(minLength: 0)
+      Button("Undo", action: undo).capsuleButton().controlSize(.small)
+    }
+    .padding(.horizontal, 12).padding(.vertical, 6)
+    .group()
   }
 }
 

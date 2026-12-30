@@ -230,7 +230,7 @@ func forward(_ request: IPCRequest) throws -> IPCResponse {
   }
 }
 
-/// Opens the app that contains this binary (TaskPriority.app/Contents/MacOS/tp-mcp), or the
+/// Opens the app that contains this binary (Tsunneko.app/Contents/MacOS/tp-mcp), or the
 /// installed app by bundle id. TP_DATA_DIR is passed on so a test instance uses its own data.
 func launchApp() throws {
   #if os(macOS)

@@ -35,6 +35,9 @@ final class AccessibilityAuditTests: XCTestCase {
     "Contrast: No next action is available. Clarify the inbox or enjoy the break.",
     "Contrast: Started 3:00…",
     "Contrast: Only your log changes. Calendar stays untouched.",
+    // The Inbox eyebrow, flagged while the capture's Undo notice shows, though the audit's
+    // recording shows indigo on near-white (about 6.5:1).
+    "Contrast: Inbox · …",
   ]
 
   /// The finding's kind, with both contrast levels as one, and the element's label, title or

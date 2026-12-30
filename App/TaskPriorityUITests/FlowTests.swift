@@ -98,14 +98,14 @@ enum Flow {
     return texts
   }()
 
-  /// The guide's bubble in the panel: one element whose label is its text, then "Not today".
-  /// Where a bubble must show, pass a longer `timeout`: the guide can take a few seconds after the
-  /// panel opens. The short default keeps checks that may find no bubble fast.
+  /// The guide's bubble in the panel: the text of its line, which is its own element beside
+  /// Not today and Close. Where a bubble must show, pass a longer `timeout`: the guide can take a
+  /// few seconds after the panel opens. The short default keeps checks that may find no bubble
+  /// fast.
   @MainActor static func bubble(_ panel: XCUIElement, timeout: TimeInterval = 2) -> String? {
-    let button = panel.buttons.matching(NSPredicate(format: "label ENDSWITH ', Not today'"))
-      .firstMatch
-    guard button.waitForExistence(timeout: timeout) else { return nil }
-    return String(button.label.dropLast(", Not today".count))
+    let line = panel.staticTexts.matching(identifier: "guideLine").firstMatch
+    guard line.waitForExistence(timeout: timeout) else { return nil }
+    return line.value as? String ?? line.label
   }
 
   /// The title of the task in the Now pane, or nil when Now shows no task.
@@ -189,6 +189,45 @@ final class FlowTests: XCTestCase {
     XCTAssertFalse(panel.staticTexts["Buy stamps"].waitForExistence(timeout: 2))
   }
 
+  /// Undo takes a capture back. Capturing on Now shows a Just captured note, and the Inbox
+  /// files its first item inline. Undo takes a filing back before anything is written; left alone, the filing is written
+  /// after its 8 seconds and stays filed after a relaunch.
+  @MainActor func testInlineFilingUndoesThenCommits() {
+    let app = PanelSmokeTests.launch()
+    var panel = Flow.openPanel(app)
+    let field = panel.textFields.firstMatch
+    field.click()
+    field.typeText("Post the parcel\n")
+    XCTAssertTrue(panel.staticTexts["Saved to Inbox"].waitForExistence(timeout: 5))
+    XCTAssertTrue(panel.radioButtons["Inbox (1)"].exists)
+    panel.buttons["Undo"].click()
+    XCTAssertTrue(
+      panel.radioButtons["Inbox"].waitForExistence(timeout: 5), "Undo takes the capture back")
+    XCTAssertFalse(panel.staticTexts["Post the parcel"].exists, "and its receipt")
+
+    field.click()
+    field.typeText("Buy stamps\n")
+    XCTAssertTrue(
+      panel.staticTexts["Just captured"].waitForExistence(timeout: 5), panel.debugDescription)
+    panel.radioButtons["Inbox (1)"].click()
+    XCTAssertTrue(panel.staticTexts["Buy stamps"].waitForExistence(timeout: 5))
+    panel.buttons["Someday"].click()
+    let undo = panel.buttons["Undo"]
+    XCTAssertTrue(undo.waitForExistence(timeout: 5), panel.debugDescription)
+    XCTAssertTrue(panel.radioButtons["Inbox"].exists, "the item leaves the inbox at once")
+    undo.click()
+    XCTAssertTrue(
+      panel.radioButtons["Inbox (1)"].waitForExistence(timeout: 5), "Undo puts it back")
+    panel.buttons["Someday"].click()
+    XCTAssertTrue(undo.waitForExistence(timeout: 5))
+    XCTAssertTrue(undo.waitForNonExistence(timeout: 15), "the filing is written after 8 seconds")
+
+    Flow.relaunch(app)
+    panel = Flow.openPanel(app)
+    panel.radioButtons["Inbox"].click()
+    XCTAssertTrue(panel.staticTexts["Inbox zero."].waitForExistence(timeout: 5))
+  }
+
   /// Done on the Now card completes the task: Now moves on, the guide reacts, and the task stays
   /// done after a relaunch.
   @MainActor func testDoneCompletesTheTask() {
@@ -256,7 +295,7 @@ final class FlowTests: XCTestCase {
       if unlock != nil { break }
     }
     XCTAssertNotNil(unlock, "the guide names the badge the Done earned")
-    let bubbles = panel.buttons.matching(NSPredicate(format: "label ENDSWITH ', Not today'"))
+    let bubbles = panel.staticTexts.matching(identifier: "guideLine")
     XCTAssertEqual(bubbles.count, 1, "one bubble for the Done and its badge")
     let bubbleShot = XCTAttachment(screenshot: panel.screenshot())
     bubbleShot.name = "The unlock's bubble"
@@ -309,8 +348,7 @@ final class FlowTests: XCTestCase {
     XCTAssertEqual(Flow.nowTitle(panel), task)
     // The guide's bubble goes after 8 seconds and the panel shrinks; clicking the popover while
     // that happened lost the click on a satellite, so wait for it and for the panel to settle.
-    let bubble = panel.buttons.matching(NSPredicate(format: "label ENDSWITH ', Not today'"))
-      .firstMatch
+    let bubble = panel.staticTexts.matching(identifier: "guideLine").firstMatch
     XCTAssertTrue(bubble.waitForNonExistence(timeout: 10))
     Thread.sleep(forTimeInterval: 1)
     panel.buttons["Snooze…"].click()

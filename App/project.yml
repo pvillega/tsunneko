@@ -53,8 +53,9 @@ targets:
       path: TaskPriority/Info.plist
       properties:
         LSUIElement: true
-        # The app is called Tsunneko; target, bundle id and data folders keep the old
-        # TaskPriority name so Calendar/Reminders permission and existing data survive.
+        # The app and its file are called Tsunneko (Tsunneko.app); the target, bundle id and data
+        # folders keep the old TaskPriority name so Calendar/Reminders permission and existing
+        # data survive.
         CFBundleName: Tsunneko
         CFBundleDisplayName: Tsunneko
         NSRemindersFullAccessUsageDescription: Tsunneko keeps your tasks in Reminders and picks the next one.
@@ -71,6 +72,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority
+        PRODUCT_NAME: Tsunneko
+        # The Swift module keeps its name, so the tests' imports don't change.
+        PRODUCT_MODULE_NAME: TaskPriority
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: NO
@@ -106,9 +110,10 @@ targets:
         ENABLE_HARDENED_RUNTIME: NO
         SWIFT_VERSION: "6.0"
   # The Mac App Store build: the same sources compiled with APP_STORE, sandboxed, without
-  # Codex (it doesn't link TaskPriorityCodex) or the private Calendar travel-time read, with a privacy policy in Help. Same bundle
-  # id as the personal Release build; the file is Tsunneko.app so both can be built side by
-  # side. The rules behind each difference are in the "Mac App Store compliance" Amp document.
+  # Codex (it doesn't link TaskPriorityCodex) or the private Calendar travel-time read, with a
+  # privacy policy in Help. Same bundle id as the personal Release build, and the same file name,
+  # Tsunneko.app: build the two into different derived-data folders, or one overwrites the other.
+  # The rules behind each difference are in the "Mac App Store compliance" Amp document.
   # Archive: xcodebuild -project App/TaskPriority.xcodeproj -scheme TaskPriorityAppStore archive
   TaskPriorityAppStore:
     type: application
@@ -232,6 +237,8 @@ targets:
         product: SnapshotTesting
     settings:
       base:
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Tsunneko.app/Contents/MacOS/Tsunneko"
+        BUNDLE_LOADER: "$(TEST_HOST)"
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "6.0"
