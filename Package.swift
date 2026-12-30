@@ -17,8 +17,11 @@ let package = Package(
     .library(name: "TaskPriorityIPC", targets: ["TaskPriorityIPC"]),
     // Stdio MCP server bundled in the app; forwards every tool call to the app (R2-Q10).
     .executable(name: "tp-mcp", targets: ["tp-mcp"]),
-    // Estimates and duplicate detection: Codex everywhere, Apple's on-device model on macOS.
+    // Estimates and duplicate detection with Apple's on-device model on macOS.
     .library(name: "TaskPriorityIntelligence", targets: ["TaskPriorityIntelligence"]),
+    // Estimates and duplicate batches through Codex. The personal build links it; the Mac App
+    // Store build does not.
+    .library(name: "TaskPriorityCodex", targets: ["TaskPriorityCodex"]),
     // The guide mascot: what it says and when. Mascots are data packs under Packs/.
     .library(name: "TaskPriorityGuide", targets: ["TaskPriorityGuide"]),
     // What the user owns: mascots, Supporter years and their picks, tips. StoreKit stays in the app.
@@ -36,7 +39,11 @@ let package = Package(
     .target(
       name: "TaskPriorityStore",
       dependencies: ["TaskPriorityCore", .product(name: "GRDB", package: "GRDB.swift")]),
-    .target(name: "TaskPriorityApple", dependencies: ["TaskPriorityCore", "TaskPriorityStore"]),
+    // TravelTime.swift reads a private Calendar property, so only the personal app compiles it
+    // (App/project.yml); the Mac App Store build never contains it.
+    .target(
+      name: "TaskPriorityApple", dependencies: ["TaskPriorityCore", "TaskPriorityStore"],
+      exclude: ["TravelTime.swift"]),
     .target(name: "TaskPriorityIPC", dependencies: ["TaskPriorityCore", "TaskPriorityStore"]),
     .executableTarget(
       name: "tp-mcp",
@@ -45,11 +52,16 @@ let package = Package(
       ]),
     .target(name: "TaskPriorityIntelligence", dependencies: ["TaskPriorityCore"]),
     .target(
+      name: "TaskPriorityCodex", dependencies: ["TaskPriorityCore", "TaskPriorityIntelligence"]),
+    .target(
       name: "TaskPriorityGuide", dependencies: ["TaskPriorityCore"], resources: [.copy("Packs")]),
     .target(name: "TaskPriorityPurchases"),
     // Runs the model-comparison fixture through the providers (plan M6).
-    .executableTarget(name: "tp-eval", dependencies: ["TaskPriorityIntelligence"]),
-    .testTarget(name: "TaskPriorityIntelligenceTests", dependencies: ["TaskPriorityIntelligence"]),
+    .executableTarget(
+      name: "tp-eval", dependencies: ["TaskPriorityIntelligence", "TaskPriorityCodex"]),
+    .testTarget(
+      name: "TaskPriorityIntelligenceTests",
+      dependencies: ["TaskPriorityIntelligence", "TaskPriorityCodex"]),
     .testTarget(name: "TaskPriorityCoreTests", dependencies: ["TaskPriorityCore"]),
     .testTarget(name: "TaskPriorityGuideTests", dependencies: ["TaskPriorityGuide"]),
     .testTarget(name: "TaskPriorityPurchasesTests", dependencies: ["TaskPriorityPurchases"]),

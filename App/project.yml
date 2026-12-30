@@ -25,7 +25,8 @@ targets:
   TaskPriority:
     type: application
     platform: macOS
-    sources: [TaskPriority]
+    # TravelTime.swift reads Calendar's private travel time, so only this target compiles it.
+    sources: [TaskPriority, ../Sources/TaskPriorityApple/TravelTime.swift]
     scheme:
       testTargets: [TaskPriorityTests, TaskPriorityUITests]
     dependencies:
@@ -39,6 +40,8 @@ targets:
         product: TaskPriorityIPC
       - package: TaskPriority
         product: TaskPriorityIntelligence
+      - package: TaskPriority
+        product: TaskPriorityCodex
       - package: TaskPriority
         product: TaskPriorityGuide
       # The MCP server ships inside the app, in Contents/MacOS/tp-mcp.
@@ -103,7 +106,7 @@ targets:
         ENABLE_HARDENED_RUNTIME: NO
         SWIFT_VERSION: "6.0"
   # The Mac App Store build: the same sources compiled with APP_STORE, sandboxed, without
-  # Codex or the private Calendar travel-time read, with a privacy policy in Help. Same bundle
+  # Codex (it doesn't link TaskPriorityCodex) or the private Calendar travel-time read, with a privacy policy in Help. Same bundle
   # id as the personal Release build; the file is Tsunneko.app so both can be built side by
   # side. The rules behind each difference are in the "Mac App Store compliance" Amp document.
   # Archive: xcodebuild -project App/TaskPriority.xcodeproj -scheme TaskPriorityAppStore archive
@@ -111,7 +114,9 @@ targets:
     type: application
     platform: macOS
     sources: [TaskPriority]
-    scheme: {}
+    # Running this scheme from Xcode buys from Xcode's local store, with no Apple account.
+    scheme:
+      storeKitConfiguration: Tsunneko.storekit
     dependencies:
       - package: TaskPriority
         product: TaskPriorityCore
@@ -161,6 +166,8 @@ targets:
         com.apple.security.personal-information.calendars: true
         com.apple.security.personal-information.location: true
         com.apple.security.application-groups: [$(TP_APP_GROUP)]
+        # Settings › Data › Import from an earlier version… reads the folder the owner picks.
+        com.apple.security.files.user-selected.read-only: true
     settings:
       base:
         PRODUCT_NAME: Tsunneko

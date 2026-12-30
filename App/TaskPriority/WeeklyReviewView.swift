@@ -69,13 +69,15 @@ struct WeeklyReviewView: View {
       ) {
         SymbolTile(systemName: "tray.and.arrow.down.fill", color: .blue, size: 24)
       }
-      if model.duplicateSearch == .running {
-        HStack(spacing: 6) {
-          ProgressView().controlSize(.small)
-          Text("Checking the inbox and next actions for duplicates with Codex…")
-            .foregroundStyle(.secondary)
+      #if !APP_STORE
+        if model.duplicateSearch == .running {
+          HStack(spacing: 6) {
+            ProgressView().controlSize(.small)
+            Text("Checking the inbox and next actions for duplicates with Codex…")
+              .foregroundStyle(.secondary)
+          }
         }
-      }
+      #endif
     }
     DuplicateGroups(model: model)
     RitualSection("Changed in Reminders", systemImage: "arrow.triangle.2.circlepath") {

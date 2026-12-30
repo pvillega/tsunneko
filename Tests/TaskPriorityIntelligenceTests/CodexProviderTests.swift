@@ -2,6 +2,7 @@ import Foundation
 import TaskPriorityCore
 import Testing
 
+@testable import TaskPriorityCodex
 @testable import TaskPriorityIntelligence
 
 /// Plays `codex exec`: checks the arguments and writes a canned answer to the `-o` file.

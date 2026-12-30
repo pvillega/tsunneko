@@ -574,7 +574,12 @@ extension HelpTopic {
         "**Guide**: which guide speaks, grouped by theme, or **Off**, with the chosen guide's picture and how it talks; **How much it talks** (Quiet, Normal or Chatty; Normal unless you change it), and when the inbox counts as too full (10 items, or an oldest item older than 3 days, unless you change them).",
         "**Limits**: how many goals per area (This year and Next two years only), active work and personal projects, and tasks in today's plan you aim for, each with its reason and source. Going over shows a warning; nothing is blocked.",
         "**Snapshots**: reminder snapshots and **Restore missing…**. See *Reminders and Calendar*.",
-        "**Data**: why your tasks are reminders, where the data lives, **Export Stats as CSV…**, **Rebuild stats** and the fake data tools in development builds.",
+        byBuild(
+          personal:
+            "**Data**: why your tasks are reminders, where the data lives, **Export Stats as CSV…**, **Rebuild stats** and the fake data tools in development builds.",
+          store:
+            "**Data**: why your tasks are reminders, where the data lives, **Export Stats as CSV…**, **Rebuild stats**, the fake data tools in development builds, and **Import from an earlier version…**, which copies the areas, projects, goals, history, snapshots and settings of the Tsunneko built outside the Mac App Store. Quit that copy first, then choose its data folder (Application Support › TaskPriority). It keeps its own copy, Reminders and Calendar are not changed, and Tsunneko restarts with the imported data. A first setup offers the same import above the areas."
+        ),
       ]),
       .text(
         "Not editable in the app yet: project availability windows and the number of tasks per project in Today (3)."

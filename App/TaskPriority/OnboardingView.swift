@@ -186,9 +186,17 @@ struct OnboardingView: View {
     .foregroundStyle(.secondary)
     .fixedSize(horizontal: false, vertical: true)
     // The page shows through; macOS draws the form's groups slightly darker than the page.
-    Form { AreasEditor(model: model) }
-      .formStyle(.grouped)
-      .scrollContentBackground(.hidden)
+    Form {
+      // A first setup in the Mac App Store build can start from the personal build's data.
+      #if APP_STORE
+        if model.needsOnboarding {
+          Section("Earlier version") { ImportEarlierVersion(model: model) }
+        }
+      #endif
+      AreasEditor(model: model)
+    }
+    .formStyle(.grouped)
+    .scrollContentBackground(.hidden)
   }
 
   // MARK: Goals (optional)

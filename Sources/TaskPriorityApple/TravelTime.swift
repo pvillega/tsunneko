@@ -1,14 +1,15 @@
 #if canImport(EventKit)
   import EventKit
   import Foundation
+  import TaskPriorityApple
 
-  /// Travel time for an event (C3, Q6).
-  public enum TravelTime {
-    /// Lets `EventKitBridge` read Calendar's own Travel Time. The personal build calls it at
-    /// launch. The Mac App Store build never does, so this file is left out of its binary:
-    /// the property it reads is not public API (guideline 2.5.1), and events there get travel
-    /// time from Apple Maps estimates only.
-    public static func install() {
+  /// Travel time for an event (C3, Q6). Only the personal app compiles this file (Package.swift
+  /// excludes it, App/project.yml adds it to the personal target): the property it reads is not
+  /// public API (guideline 2.5.1), so the Mac App Store build gets travel time from Apple Maps
+  /// estimates only.
+  enum TravelTime {
+    /// Lets `EventKitBridge` read Calendar's own Travel Time. The personal build calls it at launch.
+    static func install() {
       EventKitBridge.calendarTravelMinutes = calendarTravelMinutes
     }
 
