@@ -34,9 +34,12 @@ public enum IPCError: Error, Equatable, CustomStringConvertible {
 }
 
 /// Where the app listens (D3): `mcp.sock` in its data folder,
-/// `~/Library/Application Support/TaskPriority/` unless `TP_DATA_DIR` overrides it.
+/// `~/Library/Application Support/TaskPriority/` unless `TP_DATA_DIR` overrides it. In the
+/// Mac App Store build it is in the app group's container instead (`socketDirectory`).
 public enum IPCSocket {
   public static let fileName = "mcp.sock"
+  /// The Info.plist key naming the app group, set only in the Mac App Store build.
+  public static let appGroupKey = "TPAppGroup"
 
   public static func dataDirectory(environment: [String: String]) -> URL {
     environment["TP_DATA_DIR"].map { URL(fileURLWithPath: $0) }
@@ -44,10 +47,33 @@ public enum IPCSocket {
       .appendingPathComponent("TaskPriority")
   }
 
+  /// The folder holding the socket. In the sandboxed Mac App Store build, the app and tp-mcp
+  /// each have their own container, and the app's container path is too long for a socket
+  /// path, so both use the app group's container, which the bundle's Info.plist names. Without
+  /// that key (the personal build), or with `TP_DATA_DIR` set, it is the data folder.
+  public static func socketDirectory(
+    dataDirectory: URL, environment: [String: String] = ProcessInfo.processInfo.environment
+  ) -> URL {
+    #if canImport(Darwin)
+      if environment["TP_DATA_DIR"] == nil,
+        let group = Bundle.main.object(forInfoDictionaryKey: appGroupKey) as? String,
+        !group.isEmpty,
+        let container = FileManager.default.containerURL(
+          forSecurityApplicationGroupIdentifier: group)
+      {
+        return container
+      }
+    #endif
+    return dataDirectory
+  }
+
   public static func defaultPath(
     environment: [String: String] = ProcessInfo.processInfo.environment
   ) -> String {
-    dataDirectory(environment: environment).appendingPathComponent(fileName).path
+    socketDirectory(
+      dataDirectory: dataDirectory(environment: environment), environment: environment
+    )
+    .appendingPathComponent(fileName).path
   }
 }
 

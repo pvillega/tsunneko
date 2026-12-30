@@ -44,13 +44,17 @@ struct InboxPane: View {
         HStack {
           Button("Clarify first item") { clarifying = items.first?.id }
             .capsuleButton(prominent: true)
-          Button(model.duplicateSearch == .running ? "Looking for duplicates…" : "Find duplicates")
-          {
-            model.findDuplicates()
-          }
-          .capsuleButton()
-          .disabled(model.duplicateSearch == .running)
-          .help(model.codexStatus)
+          // The Codex batch; the Mac App Store build has no Codex (AppModel+Intelligence).
+          #if !APP_STORE
+            Button(
+              model.duplicateSearch == .running ? "Looking for duplicates…" : "Find duplicates"
+            ) {
+              model.findDuplicates()
+            }
+            .capsuleButton()
+            .disabled(model.duplicateSearch == .running)
+            .help(model.codexStatus)
+          #endif
         }
         .buttonBorderShape(.capsule)
         .padding(.top, 4)
@@ -202,17 +206,20 @@ struct ClarifyForm: View {
   }
 
   /// Asks Codex for an estimate in the background (R4-Q2); fills the field only if it is still empty.
+  /// The Mac App Store build has no Codex, so it suggests nothing.
   func suggestEstimate() async {
-    guard estimate.isEmpty else { return }
-    let model = model.settings.estimateModel
-    estimateNote = "Asking Codex (\(model.rawValue)) for an estimate…"
-    switch await self.model.suggestEstimate(for: record.title, model: model) {
-    case .success(let range):
-      if estimate.isEmpty { estimate = "\(range.min)-\(range.likely)-\(range.max)" }
-      estimateNote = "Suggested by Codex \(model.rawValue). Edit it if you know better."
-    case .failure(let error):
-      estimateNote = "No estimate: \(error)"
-    }
+    #if !APP_STORE
+      guard estimate.isEmpty else { return }
+      let model = model.settings.estimateModel
+      estimateNote = "Asking Codex (\(model.rawValue)) for an estimate…"
+      switch await self.model.suggestEstimate(for: record.title, model: model) {
+      case .success(let range):
+        if estimate.isEmpty { estimate = "\(range.min)-\(range.likely)-\(range.max)" }
+        estimateNote = "Suggested by Codex \(model.rawValue). Edit it if you know better."
+      case .failure(let error):
+        estimateNote = "No estimate: \(error)"
+      }
+    #endif
   }
 
   func load() {

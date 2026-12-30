@@ -12,6 +12,9 @@ struct HelpTopic: Identifiable {
     case tutorial, whyReminders, menu, now, inbox, today, mainWindow, goals, rituals, board
     case stats, achievements, guide, settings, data, intelligence, mcp
     case glossary
+    #if APP_STORE
+      case privacy
+    #endif
   }
 
   enum Block {
@@ -34,10 +37,35 @@ struct HelpTopic: Identifiable {
     menu, now, inbox, today, mainWindow, goals, rituals, board, stats, achievements, guide,
     settings, data, intelligence, mcp,
   ]
-  static let referenceTopics: [HelpTopic] = [glossary]
+  #if APP_STORE
+    static let referenceTopics: [HelpTopic] = [glossary, privacy]
+  #else
+    static let referenceTopics: [HelpTopic] = [glossary]
+  #endif
   static let all = tutorialTopics + guideTopics + referenceTopics
 
   static func topic(_ id: ID) -> HelpTopic { all.first { $0.id == id }! }
+
+  /// Text that differs in the Mac App Store build, which has no Codex and doesn't read
+  /// Calendar's own travel time (`APP_STORE`, project.yml).
+  static func byBuild(personal: LocalizedStringKey, store: LocalizedStringKey)
+    -> LocalizedStringKey
+  {
+    #if APP_STORE
+      store
+    #else
+      personal
+    #endif
+  }
+
+  /// Lines only the personal build shows.
+  static func personalOnly(_ items: [LocalizedStringKey]) -> [LocalizedStringKey] {
+    #if APP_STORE
+      []
+    #else
+      items
+    #endif
+  }
 }
 
 // MARK: Tutorial
@@ -241,11 +269,16 @@ extension HelpTopic {
         "Reminders you add directly in Reminders, to a list that has a role, also arrive in the inbox at the next sync (or straight into Someday or Waiting For when added to those lists)."
       ),
       .heading("Duplicates"),
-      .bullets([
-        "When Apple's on-device model is available, it checks new captures and marks a likely duplicate. Choose **Merge** or **Keep both**.",
-        "**Find duplicates** asks Codex to check the inbox and next actions together.",
-        "Merging keeps one task and adds the other's title to its notes. The other one is dropped, never deleted. Nothing merges without your click.",
-      ]),
+      .bullets(
+        [
+          "When Apple's on-device model is available, it checks new captures and marks a likely duplicate. Choose **Merge** or **Keep both**."
+        ]
+          + personalOnly([
+            "**Find duplicates** asks Codex to check the inbox and next actions together."
+          ])
+          + [
+            "Merging keeps one task and adds the other's title to its notes. The other one is dropped, never deleted. Nothing merges without your click.",
+          ]),
       .heading("Clarify"),
       .text(
         "Click **Clarify** on an item, or **Clarify first item**. Write the next action starting with a verb, then answer *Is it actionable?*:"
@@ -530,7 +563,12 @@ extension HelpTopic {
     id: .settings, title: "Settings", symbol: "gearshape",
     blocks: [
       .bullets([
-        "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, **Show the Now task in the menu bar**, on by default, and **Hide the title when the menu bar is full**, off by default, which needs Accessibility permission); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates and **Ask how long a task took after Done**; **Earn achievements** (on by default; see *Achievements*); **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
+        byBuild(
+          personal:
+            "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, **Show the Now task in the menu bar**, on by default, and **Hide the title when the menu bar is full**, off by default, which needs Accessibility permission); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); the Codex model for estimates and duplicates and **Ask how long a task took after Done**; **Earn achievements** (on by default; see *Achievements*); **Create ritual reminders**; and which calendars can take over the Now view (none selected means all).",
+          store:
+            "**General**: **Menu bar** (**Show countdown in the menu bar**, off by default, and **Start counting down** 15, 30, 60 or 120 min before a commitment, **Show the Now task in the menu bar**, on by default, and **Hide the title when the menu bar is full**, off by default, which needs Accessibility permission); work days (in the order your Mac starts the week) and hours; ritual times, the Weekly Review day and the **Annual Review** date (month and day; goals' This year ends there); **Ask how long a task took after Done**; **Earn achievements** (on by default; see *Achievements*); **Create ritual reminders**; and which calendars can take over the Now view (none selected means all)."
+        ),
         "**Areas & projects**: the same areas editor as in setup, plus each project's share of its area's hours (in percent), the goal it serves (**No goal** or one active goal; closing a goal sets its projects to **No goal**) and its status (Active, Someday, Done), adding a project, and the share new projects start with (10% unless you change it; onboarding uses it too).",
         "**Lists**: the same list-role editor as in setup. Each change applies at once: a snapshot is saved, the list's role is stored, and a sync runs. A new project waits for its area and **Create project**. Below it, **Check for unused lists every 15 days** (on by default) flags your lists with nothing left to do; see *Reminders and Calendar*.",
         "**Guide**: which guide speaks, grouped by theme, or **Off**, with the chosen guide's picture and how it talks; **How much it talks** (Quiet, Normal or Chatty; Normal unless you change it), and when the inbox counts as too full (10 items, or an oldest item older than 3 days, unless you change them).",
@@ -596,22 +634,40 @@ extension HelpTopic {
   static let intelligence = HelpTopic(
     id: .intelligence, title: "Estimates and duplicates", symbol: "sparkles",
     blocks: [
-      .bullets([
-        "**Estimates** are ranges in minutes: min, likely and max. When you clarify a task with no estimate, Codex suggests one in the background. Only the likely value is used, for time worked and capacity.",
-        "**Duplicates**: Apple's on-device model flags likely duplicates when you capture, if it is available on this Mac. Codex checks the whole inbox and next actions when you click **Find duplicates** and when the Weekly Review opens.",
-        "Codex runs as `codex exec` with your own ChatGPT sign-in, using the model chosen in Settings › General (Sol or Terra, low effort). Task titles are sent to OpenAI under your plan.",
-        "Without Codex installed or signed in, the app says so and carries on without estimates or the duplicate batch.",
-      ])
+      .bullets(
+        [
+          byBuild(
+            personal:
+              "**Estimates** are ranges in minutes: min, likely and max. When you clarify a task with no estimate, Codex suggests one in the background. Only the likely value is used, for time worked and capacity.",
+            store:
+              "**Estimates** are ranges in minutes: min, likely and max, which you enter when you clarify a task. Only the likely value is used, for time worked and capacity."
+          ),
+          byBuild(
+            personal:
+              "**Duplicates**: Apple's on-device model flags likely duplicates when you capture, if it is available on this Mac. Codex checks the whole inbox and next actions when you click **Find duplicates** and when the Weekly Review opens.",
+            store:
+              "**Duplicates**: Apple's on-device model flags likely duplicates when you capture, if it is available on this Mac. Nothing leaves your Mac."
+          ),
+        ]
+          + personalOnly([
+            "Codex runs as `codex exec` with your own ChatGPT sign-in, using the model chosen in Settings › General (Sol or Terra, low effort). Task titles are sent to OpenAI under your plan.",
+            "Without Codex installed or signed in, the app says so and carries on without estimates or the duplicate batch.",
+          ]))
     ])
 
   static let mcp = HelpTopic(
-    id: .mcp, title: "Codex and MCP", symbol: "terminal",
+    id: .mcp, title: byBuild(personal: "Codex and MCP", store: "MCP"), symbol: "terminal",
     blocks: [
       .text(
         "The app includes `tp-mcp`, an MCP server for Codex and the ChatGPT desktop app, with the tools capture, now, today, complete, snooze, status, list, clarify, goals and stats. **goals** is read-only: it gives each goal with its horizon, why it matters, the projects serving it, this week's hours and the latest check-in. **stats** is read-only too: the Stats tab's numbers for a week, month or year, with the same comparison, and no task titles. It has no bulk or destructive tools. It talks to the running app, and starts it if needed."
       ),
       .text(
-        "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in Tsunneko?”."
+        byBuild(
+          personal:
+            "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in Tsunneko?”.",
+          store:
+            "Add `/Applications/Tsunneko.app/Contents/MacOS/tp-mcp` as a stdio MCP server in your MCP client, such as Codex or the ChatGPT desktop app, then start a new session and ask, for example, “what should I do now in Tsunneko?”. The client and the AI service behind it receive what the tools return; see *Privacy policy*."
+        )
       ),
     ])
 }
@@ -754,7 +810,12 @@ extension HelpTopic {
       ),
       .term(
         "Travel time",
-        "How long it takes to get to an event: Calendar's own travel time when set, or an Apple Maps estimate for events with a location in the next 6 hours."
+        byBuild(
+          personal:
+            "How long it takes to get to an event: Calendar's own travel time when set, or an Apple Maps estimate for events with a location in the next 6 hours.",
+          store:
+            "How long it takes to get to an event: an Apple Maps estimate for events with a location in the next 6 hours."
+        )
       ),
       .term(
         "Event classification",
@@ -832,3 +893,41 @@ extension HelpTopic {
       ),
     ])
 }
+
+// MARK: Privacy policy (Mac App Store build)
+
+#if APP_STORE
+  extension HelpTopic {
+    /// The privacy policy that guideline 5.1.1(i) asks for inside the app. The same text goes
+    /// on the web page linked from App Store Connect. Keep both in step with what the app does.
+    static let privacy = HelpTopic(
+      id: .privacy, title: "Privacy policy", symbol: "hand.raised",
+      blocks: [
+        .text(
+          "Tsunneko is made by Aracon Software SLU. This policy covers the Mac App Store version of the app."
+        ),
+        .heading("What Tsunneko reads"),
+        .bullets([
+          "**Reminders and Calendar**, with your permission, to keep your tasks in Reminders and plan around your commitments. Tsunneko creates and completes reminders in its own lists and never changes calendar events.",
+          "**Your location**, if you allow it, only to estimate travel time to upcoming events that have a location.",
+        ]),
+        .heading("Where your data stays"),
+        .bullets([
+          "Everything Tsunneko keeps (areas, projects, goals, estimates, snoozes, history and snapshots of your reminders) is stored on this Mac, in the app's own folders. Tsunneko has no account, no server, no analytics and no advertising, and it does not track you.",
+          "Travel estimates ask Apple Maps for a route from your location to the event's location. Apple handles that request under its own privacy policy.",
+          "Duplicate checks use Apple's on-device model, which runs on this Mac.",
+          "If you connect an MCP client, such as Codex or the ChatGPT desktop app, Tsunneko answers its tool calls with the tasks, events and goals they ask for. That client, and the AI service behind it, then handle that data under their own terms. Tsunneko never connects to one by itself.",
+        ]),
+        .heading("How long it is kept, and how to delete it"),
+        .bullets([
+          "Data stays until you delete it. Tsunneko keeps the last 10 snapshots of your reminders and removes older ones.",
+          "To delete everything Tsunneko stored, quit it, delete the app, and delete the folders in ~/Library/Containers and ~/Library/Group Containers whose names contain dev.pvillega.taskpriority. Your reminders and events stay in Reminders and Calendar.",
+          "To withdraw a permission, turn off Tsunneko under Reminders, Calendars or Location Services in System Settings › Privacy & Security.",
+        ]),
+        .heading("Questions"),
+        .text(
+          "Contact Aracon Software SLU through the support link on Tsunneko's App Store page."
+        ),
+      ])
+  }
+#endif

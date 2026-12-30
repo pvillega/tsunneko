@@ -42,6 +42,10 @@ enum DataSource {
   }
 
   func makeBridge(dataDirectory: URL) -> any RemindersBridge {
+    // Calendar's own Travel Time is a private property, so only the personal build reads it.
+    #if !APP_STORE
+      TravelTime.install()
+    #endif
     switch self {
     case .real: return EventKitBridge()
     case .fake:

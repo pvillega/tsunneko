@@ -36,11 +36,22 @@ struct WeeklyReviewView: View {
     }
     // The duplicate check runs by itself each time the review opens (7b); merges still need a click.
     .onAppear {
-      if model.duplicateSearch != .running && model.codex != nil { model.findDuplicates() }
+      #if !APP_STORE
+        if model.duplicateSearch != .running && model.codex != nil { model.findDuplicates() }
+      #endif
     }
   }
 
   func finish() { model.finishRitual(.weeklyReview, outcome: .done) }
+
+  /// Why the duplicate batch didn't run. The Mac App Store build has no Codex and no batch.
+  var codexDetail: Text? {
+    #if APP_STORE
+      nil
+    #else
+      model.duplicateSearch != .running && model.codex == nil ? Text(model.codexStatus) : nil
+    #endif
+  }
 
   // MARK: Steps
 
@@ -54,8 +65,7 @@ struct WeeklyReviewView: View {
             ? "Inbox zero."
             : "\(count) \(count == 1 ? "item" : "items") to clarify. Process them from the menu's Inbox pane."
         ),
-        detail: model.duplicateSearch != .running && model.codex == nil
-          ? Text(model.codexStatus) : nil
+        detail: codexDetail
       ) {
         SymbolTile(systemName: "tray.and.arrow.down.fill", color: .blue, size: 24)
       }

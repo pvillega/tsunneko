@@ -21,8 +21,11 @@ enum MCPEndpoint {
       clock: { AppClock.now },
       statsConfig: { AppModel.statsConfig(AppSettings.load()) },
       streaks: { now in try model.mcpStreaks(at: now) })
+    let directory = IPCSocket.socketDirectory(dataDirectory: model.dataDirectory)
+    // The app group's container may not exist yet in the Mac App Store build.
+    try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     let server = IPCServer(
-      path: model.dataDirectory.appendingPathComponent(IPCSocket.fileName).path, handler: handler)
+      path: directory.appendingPathComponent(IPCSocket.fileName).path, handler: handler)
     do {
       try server.start()
       self.server = server
