@@ -186,6 +186,12 @@ targets:
         SWIFT_EMIT_LOC_STRINGS: YES
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
+      # The personal app's tests are hosted in Debug Tsunneko.app, and Xcode builds whichever
+      # targets make a file of that name, so a Debug store build with the same name lands in the
+      # same folder and fails the personal build. Release keeps Tsunneko.app.
+      configs:
+        Debug:
+          PRODUCT_NAME: TsunnekoAppStore
   # tp-mcp for the Mac App Store build. An MCP client, not the app, starts it, so it can't
   # inherit the app's sandbox: it has its own, shares the app group to reach the socket, and
   # needs an Info.plist inside its binary for the sandbox to start (spike, 28 Dec 2026). It is
