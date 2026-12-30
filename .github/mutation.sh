@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One slot of the mutation audit (.github/workflows/mutation-weekly.yml, through .miren/check),
+# One slot of the mutation audit (.github/workflows/mutation-weekly.yml),
 # inside the swift image. Mutates the engine and store with xcmutate and runs the package tests
 # against each mutant. Reports go to mutation-report/. Pass Swift files to mutate fewer than all
 # of them, for a quick local try.

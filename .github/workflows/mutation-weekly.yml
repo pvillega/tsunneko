@@ -5,8 +5,8 @@ name: Mutation testing
 # Equivalent mutants go in xcmutate.accepted.json with a reason.
 #
 # A full audit (about 1,900 mutants at one 24-second test run each, about 13 hours) is longer
-# than a job may run, so it runs on the organisation's fleet-ci runner in slots of about 5
-# hours (.github/mutation.sh). Each slot keeps xcmutate's journal as an artifact
+# than a job may run, so it runs on a GitHub-hosted Linux runner in slots of about 5 hours
+# (.github/mutation.sh). Each slot keeps xcmutate's journal as an artifact
 # (mutation-state-*); the next slot finds the newest one and resumes it on the same commit. A
 # slot that saved results starts the next one itself, because GitHub starts scheduled runs
 # hours late; the weekend schedules are a fallback. The last slot keeps the reports as
@@ -37,9 +37,9 @@ concurrency:
 jobs:
   slot:
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, fleet-ci]
-    # The runner's check service stops a recipe after 6 hours; xcmutate takes no new mutant
-    # after 5 hours and finishes the ones under way.
+    runs-on: ubuntu-24.04
+    # GitHub stops a hosted job after 6 hours; xcmutate takes no new mutant after 5 hours and
+    # finishes the ones under way.
     timeout-minutes: 350
     permissions:
       contents: read
@@ -138,62 +138,37 @@ jobs:
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
             fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$SHA"
           git checkout -q FETCH_HEAD
-      # fleet-deploy takes SHA-1 commits only. It gets the same files as a SHA-1 commit with a
-      # fixed author, date and message, so every slot of an audit sends the same commit, and
-      # the previous slot's journal as a second commit that it passes on as the check's base.
-      - name: Run one slot on the fleet-ci runner
+      # The slot runs .github/mutation.sh in the Swift image, with the previous slot's journal
+      # as xcmutate's work directory.
+      - name: Run one slot
         id: slot
         if: steps.plan.outputs.action != 'none'
         env:
-          GITHUB_TOKEN: ${{ github.token }}
           ACTION: ${{ steps.plan.outputs.action }}
-          SHA: ${{ steps.plan.outputs.sha }}
           PREVIOUS: ${{ runner.temp }}/previous
         run: |
           set -euo pipefail
-          source=$RUNNER_TEMP/source
-          mkdir "$source"
-          git archive HEAD | tar -x -C "$source"
-          export GIT_AUTHOR_NAME=mutation GIT_AUTHOR_EMAIL=mutation@invalid \
-            GIT_COMMITTER_NAME=mutation GIT_COMMITTER_EMAIL=mutation@invalid \
-            GIT_AUTHOR_DATE=2026-01-01T00:00:00Z GIT_COMMITTER_DATE=2026-01-01T00:00:00Z
-          git -C "$source" init -q --object-format=sha1
-          git -C "$source" add -A -f
-          git -C "$source" commit -q -m "task-priority $SHA"
-          base=origin/main
+          state=$RUNNER_TEMP/state
+          mkdir -p "$state"
           if [[ $ACTION == resume ]]; then
-            state=$RUNNER_TEMP/state-tree
-            mkdir -p "$state/mutation-state"
-            cp -R "$PREVIOUS/journal" "$PREVIOUS/xcmutate-workdir.json" "$state/mutation-state/"
-            export GIT_INDEX_FILE=$RUNNER_TEMP/state.index
-            git -C "$source" --work-tree="$state" add -A -f
-            tree=$(git -C "$source" write-tree)
-            unset GIT_INDEX_FILE
-            base=$(git -C "$source" commit-tree "$tree" -p HEAD -m "mutation state")
+            cp -R "$PREVIOUS/journal" "$PREVIOUS/xcmutate-workdir.json" "$state/"
           fi
           status=0
-          (cd "$source" && FLEET_CHECK_GATE=mutation FLEET_CHECK_BASE=$base fleet-deploy check) \
-            > "$RUNNER_TEMP/slot.out" || status=$?
-          python3 -I - "$RUNNER_TEMP/slot.out" "$RUNNER_TEMP/slot.tgz" <<'EOF'
-          import base64, sys
-          lines = open(sys.argv[1], errors="replace").read().splitlines()
-          begin = next((i for i, l in enumerate(lines) if l.startswith("MUTATION-SLOT-BEGIN")), None)
-          end = next((i for i, l in enumerate(lines) if l == "MUTATION-SLOT-END"), None)
-          for i, line in enumerate(lines):
-              if begin is None or end is None or not begin < i < end:
-                  print(line)
-          if begin is not None and end is not None:
-              open(sys.argv[2], "wb").write(base64.b64decode("".join(lines[begin + 1:end])))
-          EOF
+          docker run --rm -v "$PWD:/repo" -v "$state:/tmp/xcmutate-work" -w /repo \
+            "swift:$(tr -d '[:space:]' < .swift-version)" \
+            bash -c 'apt-get update -qq &&
+              apt-get install -y -qq libsqlite3-dev python3-minimal >/dev/null &&
+              bash .github/mutation.sh' || status=$?
+          # The journal and the run's record are all a later slot needs: xcmutate clears the rest.
           out=$RUNNER_TEMP/out
           mkdir -p "$out"
-          if [[ -s $RUNNER_TEMP/slot.tgz ]]; then
-            tar -x -z -C "$out" -f "$RUNNER_TEMP/slot.tgz"
-          fi
+          for kept in "$state/journal" "$state/xcmutate-workdir.json" mutation-report; do
+            if [[ -e $kept ]]; then sudo cp -R "$kept" "$out/"; fi
+          done
+          sudo chown -R "$(id -u):$(id -g)" "$out"
           cp "$RUNNER_TEMP/audit.json" "$out/"
           mkdir -p "$out/mutation-report"
           cp "$RUNNER_TEMP/audit.json" "$out/mutation-report/"
-          # The runner's job environment has no findutils.
           judged=$(python3 -I -c 'import sys; from pathlib import Path
           print(sum(len(p.read_bytes().splitlines()) for p in Path(sys.argv[1]).rglob("*") if p.is_file()))' \
             "$out/journal")
