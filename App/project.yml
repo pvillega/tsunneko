@@ -255,6 +255,8 @@ targets:
       path: StoreKitTestHost/Info.plist
       properties:
         LSUIElement: true
+        # Keeps finished tips in Transaction.all, as Tsunneko will for the support history.
+        SKIncludeConsumableInAppPurchaseHistory: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.pvillega.taskpriority.storekit-test-host
@@ -272,6 +274,8 @@ targets:
         buildPhase: resources
     dependencies:
       - target: StoreKitTestHost
+      - package: TaskPriority
+        product: TaskPriorityPurchases
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
