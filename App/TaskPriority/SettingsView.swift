@@ -4,6 +4,9 @@ import TaskPriorityCore
 import TaskPriorityGuide
 import TaskPriorityIntelligence
 import TaskPriorityStore
+#if !APP_STORE
+  import TaskPriorityCodex
+#endif
 
 struct SettingsView: View {
   @Bindable var model: AppModel

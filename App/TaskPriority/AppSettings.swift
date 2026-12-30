@@ -2,6 +2,9 @@ import Foundation
 import TaskPriorityCore
 import TaskPriorityGuide
 import TaskPriorityIntelligence
+#if !APP_STORE
+  import TaskPriorityCodex
+#endif
 
 /// Plain preferences (section 2): work hours, ritual times, calendars for the exception, limits.
 /// Stored in UserDefaults; everything about tasks and projects lives in SQLite.
@@ -17,8 +20,11 @@ struct AppSettings: Codable, Equatable {
   var weeklyReviewWeekday = 6
   var weeklyReviewMinute = 15 * 60
   var tasksPerProjectInToday = 3
-  /// Codex model for estimates and the duplicate batch (R4-Q2).
-  var estimateModel = CodexProvider.Model.solLow
+  #if !APP_STORE
+    /// Codex model for estimates and the duplicate batch (R4-Q2). The Mac App Store build has no
+    /// Codex; a saved value it finds is ignored.
+    var estimateModel = CodexProvider.Model.solLow
+  #endif
   var limits = LimitSettingsCodable()
   /// Share of its area's hours a new project starts with, from onboarding or Settings. Optional so
   /// settings saved before it existed still decode.

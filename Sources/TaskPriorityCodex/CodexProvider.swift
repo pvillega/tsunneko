@@ -1,0 +1,173 @@
+import Foundation
+import TaskPriorityCore
+import TaskPriorityIntelligence
+
+// Its own library so only the personal build links it: the Mac App Store build leaves Codex
+// out, because it sends task titles to OpenAI (compliance blocker B3).
+
+// MARK: Codex (R4-Q2, R4-Q3)
+
+/// Runs a command and returns its exit status and output. Abstracted so tests need no `codex`.
+public protocol CommandRunner: Sendable {
+  func run(_ executable: URL, arguments: [String]) async throws -> (status: Int32, output: String)
+}
+
+public struct ProcessRunner: CommandRunner {
+  public init() {}
+
+  public func run(_ executable: URL, arguments: [String]) async throws -> (
+    status: Int32, output: String
+  ) {
+    try await withCheckedThrowingContinuation { continuation in
+      let process = Process()
+      process.executableURL = executable
+      process.arguments = arguments
+      let pipe = Pipe()
+      process.standardOutput = pipe
+      process.standardError = pipe
+      process.standardInput = FileHandle.nullDevice
+      // Read the output while the process runs: a full pipe would block it from exiting.
+      let output = Output()
+      let done = DispatchGroup()
+      done.enter()
+      process.terminationHandler = { _ in done.leave() }
+      do { try process.run() } catch {
+        continuation.resume(throwing: error)
+        return
+      }
+      done.enter()
+      DispatchQueue.global().async {
+        output.data = pipe.fileHandleForReading.readDataToEndOfFile()
+        done.leave()
+      }
+      done.notify(queue: .global()) {
+        continuation.resume(
+          returning: (process.terminationStatus, String(decoding: output.data, as: UTF8.self)))
+      }
+    }
+  }
+
+  /// Written once by the reader before `done` is left, and read only after it is.
+  private final class Output: @unchecked Sendable {
+    var data = Data()
+  }
+}
+
+/// Estimates and duplicate batches through `codex exec`, using the owner's ChatGPT sign-in.
+/// Task text goes to OpenAI under the owner's plan (section 4).
+public struct CodexProvider: EstimateProvider, DuplicateFinder {
+  public enum Model: String, CaseIterable, Sendable, Codable {
+    case solLow = "gpt-6.2-sol/low"
+    case terraLow = "gpt-6.1-terra/low"
+
+    var id: String { String(rawValue.split(separator: "/")[0]) }
+    var effort: String { String(rawValue.split(separator: "/")[1]) }
+  }
+
+  public var model: Model
+  public var executable: URL
+  public var runner: any CommandRunner
+  public var name: String { "Codex \(model.rawValue)" }
+
+  public init(model: Model = .solLow, executable: URL, runner: any CommandRunner = ProcessRunner())
+  {
+    self.model = model
+    self.executable = executable
+    self.runner = runner
+  }
+
+  /// Finds the `codex` binary in the usual install locations, or nil when Codex isn't installed.
+  public static func locate(environment: [String: String] = ProcessInfo.processInfo.environment)
+    -> URL?
+  {
+    let home = environment["HOME"] ?? NSHomeDirectory()
+    var candidates = (environment["PATH"] ?? "").split(separator: ":").map {
+      "\($0)/codex"
+    }
+    candidates += [
+      "/opt/homebrew/bin/codex", "/usr/local/bin/codex", "\(home)/.local/bin/codex",
+      "\(home)/.npm-global/bin/codex", "\(home)/.bun/bin/codex",
+    ]
+    return candidates.first { FileManager.default.isExecutableFile(atPath: $0) }
+      .map { URL(fileURLWithPath: $0) }
+  }
+
+  static let estimateSchema = """
+    {"type":"object","additionalProperties":false,"required":["estimates"],"properties":{"estimates":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","min","likely","max"],"properties":{"id":{"type":"string"},"min":{"type":"integer"},"likely":{"type":"integer"},"max":{"type":"integer"}}}}}}
+    """
+  static let duplicateSchema = """
+    {"type":"object","additionalProperties":false,"required":["duplicate_groups"],"properties":{"duplicate_groups":{"type":"array","items":{"type":"array","items":{"type":"string"}}}}}
+    """
+
+  static func list(_ tasks: [TaskText]) -> String {
+    tasks.map { "\($0.id): \($0.title.replacingOccurrences(of: "\n", with: " "))" }
+      .joined(separator: "\n")
+  }
+
+  static func estimatePrompt(_ tasks: [TaskText]) -> String {
+    """
+    For each task below, estimate the minutes one person needs as min, likely and max. \
+    Reply with JSON only: {"estimates":[{"id":"t01","min":0,"likely":0,"max":0}]}
+
+    \(list(tasks))
+    """
+  }
+
+  static func duplicatePrompt(_ tasks: [TaskText]) -> String {
+    """
+    List groups of ids below that are duplicates of the same real-world action. Different \
+    people, clients or documents are NOT duplicates. Reply with JSON only: \
+    {"duplicate_groups":[["t01","t13"]]}
+
+    \(list(tasks))
+    """
+  }
+
+  func arguments(prompt: String, schema: URL, output: URL) -> [String] {
+    [
+      "exec", "--skip-git-repo-check", "--ephemeral", "-m", model.id,
+      "-c", "model_reasoning_effort=\(model.effort)",
+      // Task titles can come from shared lists or MCP clients, so a prompt injection must not
+      // reach the owner's Codex config (MCP servers, sandbox, approvals), the web or the disk.
+      "--ignore-user-config", "--ignore-rules", "--sandbox", "read-only",
+      "-c", #"web_search="disabled""#, "-C", schema.deletingLastPathComponent().path,
+      "--output-schema", schema.path,
+      "-o", output.path, prompt,
+    ]
+  }
+
+  func ask(_ prompt: String, schema: String) async throws -> String {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(
+      "task-priority-\(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let schemaURL = dir.appendingPathComponent("schema.json")
+    let outputURL = dir.appendingPathComponent("answer.json")
+    try schema.write(to: schemaURL, atomically: true, encoding: .utf8)
+    let result = try await runner.run(
+      executable, arguments: arguments(prompt: prompt, schema: schemaURL, output: outputURL))
+    guard result.status == 0, let answer = try? String(contentsOf: outputURL, encoding: .utf8)
+    else {
+      let hint =
+        result.output.localizedCaseInsensitiveContains("login")
+        ? " Run `codex login` in Terminal." : ""
+      throw IntelligenceError.failed(
+        "codex exec failed (status \(result.status)).\(hint) \(result.output.suffix(300))")
+    }
+    return answer
+  }
+
+  public func estimate(_ tasks: [TaskText]) async throws -> [String: EstimateRange] {
+    guard !tasks.isEmpty else { return [:] }
+    let answer = try await ask(Self.estimatePrompt(tasks), schema: Self.estimateSchema)
+    return ModelJSON.ranges(
+      try ModelJSON.decode(ModelJSON.Estimates.self, from: answer), known: Set(tasks.map(\.id)))
+  }
+
+  public func duplicateGroups(_ tasks: [TaskText]) async throws -> [[String]] {
+    guard tasks.count >= 2 else { return [] }
+    let answer = try await ask(Self.duplicatePrompt(tasks), schema: Self.duplicateSchema)
+    return ModelJSON.groups(
+      try ModelJSON.decode(ModelJSON.Duplicates.self, from: answer), known: Set(tasks.map(\.id)))
+  }
+}

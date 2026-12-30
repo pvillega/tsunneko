@@ -11,10 +11,9 @@
   public final class EventKitBridge: @unchecked Sendable {
     let store = EKEventStore()
 
-    /// Calendar's own Travel Time for an event, or nil. Reads nothing until
-    /// `TravelTime.install()` runs, so the Mac App Store build, which never calls it, ships
-    /// without the private property read.
-    nonisolated(unsafe) static var calendarTravelMinutes: (EKEvent) -> Int? = { _ in nil }
+    /// Calendar's own Travel Time for an event, or nil. Reads nothing until the personal app's
+    /// `TravelTime.install()` sets it; the Mac App Store build doesn't contain that file.
+    nonisolated(unsafe) public static var calendarTravelMinutes: (EKEvent) -> Int? = { _ in nil }
 
     public init() {}
 

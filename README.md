@@ -50,6 +50,47 @@ To try it without touching your Reminders and Calendar, build the Debug configur
 platform-independent packages also build and test on Linux with `swift test` at the repository
 root, using the Swift version in `.swift-version`.
 
+### The Mac App Store build
+
+`TaskPriorityAppStore` builds the same sources as a sandboxed app, as a Mac App Store version
+would be. It is never published; it shows what that version would change.
+
+| | `TaskPriority` (personal build) | `TaskPriorityAppStore` (store build) |
+| --- | --- | --- |
+| Sandbox | No | Yes, with Reminders and Calendar, location, an app group and read-only access to a folder you pick |
+| Data folder | `~/Library/Application Support/TaskPriority/` | The app's container, `~/Library/Containers/dev.pvillega.taskpriority/` |
+| MCP socket | In the data folder | In the app group's container, `~/Library/Group Containers/<team id>.dev.pvillega.taskpriority/` |
+| Codex estimates and duplicates | Yes, if `codex` is installed | No; only Apple's on-device model |
+| Calendar's own travel time | Read through a private API | Not read; Apple Maps estimates only |
+| Privacy policy in Help | No | Yes |
+
+Both build `Tsunneko.app`, so build the store version into its own derived-data folder. Its app
+group's name starts with the team id; with a team set in Xcode that is automatic, and in an ad-hoc
+build you pass it yourself:
+
+```sh
+xcodebuild -project TaskPriority.xcodeproj -scheme TaskPriorityAppStore -configuration Release \
+  -derivedDataPath build/appstore CODE_SIGN_IDENTITY=- \
+  TP_APP_GROUP=ABCDE12345.dev.pvillega.taskpriority build
+```
+
+The store build can't see the personal build's data folder. To carry your areas, projects, goals,
+history, snapshots and settings over, quit the personal build, then use Settings › Data ›
+**Import from an earlier version…** (also offered on the first setup screen) and pick
+`~/Library/Application Support/TaskPriority`. The personal build keeps its copy; Reminders and
+Calendar are shared and not copied.
+
+**Purchases.** Nothing is sold through Apple. `App/Tsunneko.storekit` defines the products
+(mascots, yearly Supporter items and tips) in Xcode's local store, and the `TaskPriorityAppStore`
+scheme uses it when run from Xcode, so purchases and restores go to that local store, with no Apple
+account or App Store Connect setup (Debug › StoreKit › Manage Transactions shows and refunds
+them). Builds started outside Xcode don't load it. The `StoreKitTests` scheme checks the products
+against the same file:
+
+```sh
+xcodebuild -project TaskPriority.xcodeproj -scheme StoreKitTests CODE_SIGN_IDENTITY=- test
+```
+
 ## MCP server (Codex and ChatGPT desktop)
 
 The app bundle contains `tp-mcp`, a stdio MCP server with the tools `capture`, `now`, `today`,

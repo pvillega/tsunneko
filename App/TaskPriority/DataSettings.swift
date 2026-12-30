@@ -99,6 +99,9 @@ struct DataSettings: View {
           }
         }
       }
+      #if APP_STORE
+        Section("Earlier version") { ImportEarlierVersion(model: model) }
+      #endif
       Section("Stats") {
         Text(
           "The CSV includes every day, week, month and Annual Review year, one row per number. It holds totals only, never task titles."
@@ -147,6 +150,63 @@ struct DataSettings: View {
       Text(
         "Reminders and Calendar are read once and never changed. macOS asks for access the first time. Tasks linked to the sample reminders become orphaned."
       )
+    }
+  }
+}
+
+/// Brings in the areas, projects, goals, history, snapshots and settings of the version of
+/// Tsunneko built outside the Mac App Store (`DataImport`). One view for Settings › Data and
+/// onboarding, so the action reads and works the same in both.
+struct ImportEarlierVersion: View {
+  @Bindable var model: AppModel
+  @State private var confirm = false
+  @State private var message: String?
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(
+        "Used Tsunneko before this version? Import its areas, projects, goals, history, snapshots and settings. The earlier version keeps its copy. Your reminders and calendars are already shared, so they are not copied."
+      )
+      .fixedSize(horizontal: false, vertical: true)
+      .foregroundStyle(.secondary)
+      HStack {
+        Button("Import from an earlier version…") { confirm = true }
+        if let message {
+          Text(message).font(.callout).foregroundStyle(.secondary)
+        }
+      }
+    }
+    .confirmationDialog(
+      "Replace Tsunneko's data with the earlier version's?", isPresented: $confirm
+    ) {
+      Button("Choose Folder…") { choose() }
+    } message: {
+      Text(
+        "Areas, projects, goals, history, snapshots and settings in this version are replaced. Reminders and Calendar are not changed. Tsunneko restarts when the copy is ready."
+      )
+    }
+  }
+
+  func choose() {
+    guard !DataImport.otherCopyRunning else {
+      message =
+        "Quit the other copy of Tsunneko first, so its data doesn't change while it is copied."
+      return
+    }
+    let panel = NSOpenPanel()
+    panel.canChooseDirectories = true
+    panel.canChooseFiles = false
+    panel.directoryURL = DataImport.earlierFolder
+    panel.message =
+      "Choose the earlier version's data folder, usually Application Support › TaskPriority."
+    panel.prompt = "Import"
+    guard panel.runModal() == .OK, let folder = panel.url else { return }
+    do {
+      try DataImport.stage(
+        from: folder, into: model.dataDirectory, includeFakeData: model.fakeData != nil)
+      DataImport.relaunch()
+    } catch {
+      message = "Import failed: \(error)"
     }
   }
 }

@@ -118,14 +118,19 @@ extension UserDefaults {
   nonisolated(unsafe) static let app: UserDefaults = {
     switch DataSource.current {
     case .real: return .standard
-    case .fake:
-      let bundle = Bundle.main.bundleIdentifier ?? "dev.pvillega.taskpriority"
-      var suite = "\(bundle).fake"
-      if let path = ProcessInfo.processInfo.environment["TP_DATA_DIR"] {
-        let digest = SHA256.hash(data: Data(path.utf8))
-        suite += "." + digest.prefix(8).map { String(format: "%02x", $0) }.joined()
-      }
-      return UserDefaults(suiteName: suite) ?? .standard
+    case .fake: return UserDefaults(suiteName: appDomain) ?? .standard
     }
+  }()
+
+  /// The preferences domain behind `app`: the bundle id, or the fake-data suite.
+  static let appDomain: String = {
+    let bundle = Bundle.main.bundleIdentifier ?? "dev.pvillega.taskpriority"
+    guard DataSource.current == .fake else { return bundle }
+    var suite = "\(bundle).fake"
+    if let path = ProcessInfo.processInfo.environment["TP_DATA_DIR"] {
+      let digest = SHA256.hash(data: Data(path.utf8))
+      suite += "." + digest.prefix(8).map { String(format: "%02x", $0) }.joined()
+    }
+    return suite
   }()
 }

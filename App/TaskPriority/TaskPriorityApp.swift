@@ -9,6 +9,15 @@ enum AppEntry {
     if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
       TestHostApp.main()
     } else {
+      let data = DataSource.current.dataDirectory
+      DataImport.applyStaged(in: data)
+      #if !APP_STORE
+        // Keeps a copy of the preferences next to the data, for the Mac App Store build's import.
+        DataImport.exportPreferences(to: data)
+        NotificationCenter.default.addObserver(
+          forName: NSApplication.willTerminateNotification, object: nil, queue: .main
+        ) { _ in DataImport.exportPreferences(to: data) }
+      #endif
       TaskPriorityApp.main()
     }
   }

@@ -2,6 +2,9 @@ import Foundation
 import TaskPriorityCore
 import TaskPriorityIntelligence
 import TaskPriorityStore
+#if !APP_STORE
+  import TaskPriorityCodex
+#endif
 
 /// Estimates (C17) and duplicate detection (C18): Apple's on-device model flags duplicates at
 /// capture; Codex suggests estimates on clarify and runs the duplicate batch in the inbox.
