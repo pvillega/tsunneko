@@ -74,6 +74,7 @@ struct MenuContent: View {
   @Environment(\.openSettings) private var openSettings
   @Environment(\.dismiss) private var dismiss
   @Environment(\.openWindow) private var openWindow
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
@@ -168,6 +169,8 @@ struct MenuContent: View {
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       CaptureField(model: model)
+      if pane == .now { CaptureReceipt(model: model) { pane = .inbox } }
+      FilingNotice(model: model)
       if let error = model.lastError {
         Text(error).font(.caption).foregroundStyle(Meridian.red).lineLimit(3)
       }
@@ -235,14 +238,20 @@ struct MenuContent: View {
     .padding(16)
     .frame(width: 480)
     .meridianPanel()
-    .animation(.easeInOut(duration: 0.2), value: model.guideBubble)
+    .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: model.guideBubble)
     .background(
       WindowOpenObserver(
         opened: {
           model.guideBubble = nil
           model.guideMenuOpened(inboxOpen: pane == .inbox)
         },
-        closed: { model.guideMenuClosed() })
+        closed: {
+          model.guideMenuClosed()
+          // Undo and the receipt belong to this opening.
+          model.commitFiling()
+          model.justCaptured = []
+          model.undoableCapture = nil
+        })
     )
     .onChange(of: pane) { model.inboxPaneOpen = pane == .inbox }
   }

@@ -3,14 +3,25 @@ import SwiftUI
 import TaskPriorityCore
 import TaskPriorityGuide
 
+/// The guide's still picture. Beside a bubble it bobs gently (3 points, every 3 seconds), the
+/// still-picture motion of the floating-guide plan; Reduce Motion keeps it still.
 struct GuidePortrait: View {
   let pack: GuidePack
   var mood: GuideMood?
+  var bobs = false
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @State private var up = false
 
   var body: some View {
     Image(pack.image(mood))
       .resizable().scaledToFit()
       .frame(width: 88, height: 88)
+      .offset(y: bobs && !reduceMotion && up ? -3 : 0)
+      .animation(
+        bobs && !reduceMotion ? .easeInOut(duration: 1.5).repeatForever(autoreverses: true) : nil,
+        value: up
+      )
+      .onAppear { up = true }
       .accessibilityHidden(true)
   }
 }
@@ -27,12 +38,13 @@ struct GuideBubbleRow: View {
   var body: some View {
     HStack(alignment: .top, spacing: 6) {
       if let pack = model.guidePack {
-        GuidePortrait(pack: pack, mood: bubble.mood)
+        GuidePortrait(pack: pack, mood: bubble.mood, bobs: true)
       }
       VStack(alignment: .leading, spacing: 6) {
         Text(verbatim: bubble.text)
           .font(.callout)
           .fixedSize(horizontal: false, vertical: true)
+          .accessibilityIdentifier("guideLine")
         if let earned = earnedBadge {
           HStack(spacing: 8) {
             Image("badge-\(earned.badge.id)-t\(earned.tier)")
@@ -44,9 +56,6 @@ struct GuideBubbleRow: View {
           }
         }
         HStack(spacing: 6) {
-          // Not today comes first: the bubble is one accessibility element, named after its
-          // first button, and the flow tests find it by that name. Step 10 of the panel plan
-          // splits it into separate elements.
           Button("Not today") { model.guideMuteToday() }
           if earnedBadge != nil, model.settings.achievements {
             Button("See achievements", action: seeAchievements)
@@ -70,7 +79,10 @@ struct GuideBubbleRow: View {
     .fixedSize(horizontal: false, vertical: true)
     .padding(10)
     .group()
-    .accessibilityElement(children: .combine)
+    // The line, Not today, See achievements and Close are separate elements, so VoiceOver
+    // reads the line and Space presses only the button it is on.
+    .accessibilityElement(children: .contain)
+    .accessibilityLabel(Text("Tsunneko says"))
     .task(id: bubble) {
       AccessibilityNotification.Announcement(bubble.text).post()
       try? await Task.sleep(for: .seconds(bubble.adoration ? 15 : 8))

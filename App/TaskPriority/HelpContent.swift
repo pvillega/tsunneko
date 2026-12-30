@@ -105,7 +105,7 @@ extension HelpTopic {
       ),
       .heading("2. Capture everything"),
       .text(
-        "Type anything on your mind into the capture field under the pane and press Return or click **Add**. It goes to the **Inbox**, not to Reminders yet. The line under the field shows what was understood, for example:"
+        "Type anything on your mind into the capture field under the pane and press Return or click **Add**. It goes to the **Inbox**, not to Reminders yet. A **Saved to Inbox** notice under the field offers **Undo** for 8 seconds; the item is removed, though it still counts as captured in Stats. On **Now**, a **Just captured** note under the field shows it, with **Someday**, **Clarify** (opens the Inbox) and **Leave in Inbox**. The line under the field shows what was understood, for example:"
       ),
       .bullets([
         "`Call Ana friday 10am` sets a time on Friday.",
@@ -116,7 +116,7 @@ extension HelpTopic {
       ]),
       .heading("3. Clarify the inbox"),
       .text(
-        "Open the **Inbox** pane (⌘3) and click **Clarify**. Write the next action starting with a verb (“Email Ana the draft”), say whether it is actionable, and choose its area and project. Add a time, a “not before” date, a real deadline or an estimate only when they matter. **Save** creates the reminder in Tsunneko's own list for the project or area, such as “Errands · Tsunneko”."
+        "Open the **Inbox** pane (⌘3). The first item is ready to file: reword it as a next action starting with a verb (“Email Ana the draft”), choose where it belongs, and click **Next action**, **Someday** or **Waiting for**. For a time, a “not before” date, a real deadline or an estimate, click **Clarify…** instead. Either way the reminder goes into Tsunneko's own list for the project or area, such as “Errands · Tsunneko”."
       ),
       .heading("4. Work from Now"),
       .text(
@@ -281,7 +281,10 @@ extension HelpTopic {
           ]),
       .heading("Clarify"),
       .text(
-        "Click **Clarify** on an item, or **Clarify first item**. Write the next action starting with a verb, then answer *Is it actionable?*:"
+        "The first item shows at the top of the pane, ready to file. Reword it as a next action starting with a verb, choose where it belongs under **Belongs to** (an area's single actions or one of its projects), then click **Next action**, **Someday** or **Waiting for**. A notice under the capture field names where it went, with **Undo** for 8 seconds; nothing is written to Reminders until then, or until you file or capture something else or close the menu. The **Someday** button on the **Just captured** note works the same way."
+      ),
+      .text(
+        "For more, click **Clarify…** on the first item, or **Clarify** on any other. Write the next action starting with a verb, then answer *Is it actionable?*:"
       ),
       .bullets([
         "**Next action**: choose an area and, if it belongs to one, a project (or *Single action*). Optional: **Not before** (hidden until that day; when the item's reminder has a date, it starts on that date), **At a time of day** as a *cue* or an *appointment*, an estimate in minutes written as min-likely-max, such as `15-30-60`, and, below it, **Real deadline (rare)**. A task can have both a Not before date and a deadline.",
@@ -553,7 +556,7 @@ extension HelpTopic {
         "After it has spoken: each kind of remark waits before it comes back (once a day for a missed deadline or a limit, 4 hours and 5 more items for the inbox, and so on).",
         "Above 6 remarks an hour or 15 a day on **Normal** (twice that on **Chatty**). **Quiet** only reacts to **Done**, including its milestones.",
         "On the screen that already deals with it: no inbox remarks on the Inbox pane, none about a ritual while its window is open.",
-        "**Not today** on a bubble keeps that kind of remark quiet until tomorrow. The bubble goes away by itself after 8 seconds, or 15 for a warmer remark about a last milestone. A bubble about a badge also has **See achievements**, which opens the Achievements tab.",
+        "While it speaks, the guide's picture bobs gently; with Reduce Motion on in System Settings › Accessibility › Display, it stays still. **Not today** on a bubble keeps that kind of remark quiet until tomorrow. The bubble goes away by itself after 8 seconds, or 15 for a warmer remark about a last milestone. A bubble about a badge also has **See achievements**, which opens the Achievements tab.",
         "It does not repeat a line within a week while it has others that fit. Each remark is picked at random from the guide's own lines and the lines every guide shares.",
       ]),
       .text("Turn it off in Settings › Guide."),
@@ -664,7 +667,7 @@ extension HelpTopic {
       .text(
         byBuild(
           personal:
-            "Register it in `~/.codex/config.toml` as described in the project's README, then start a new session and ask, for example, “what should I do now in Tsunneko?”.",
+            "Register it in `~/.codex/config.toml` as described in the project's README, with the path `/Applications/Tsunneko.app/Contents/MacOS/tp-mcp` (a registration made for `TaskPriority.app` needs this new path), then start a new session and ask, for example, “what should I do now in Tsunneko?”.",
           store:
             "Add `/Applications/Tsunneko.app/Contents/MacOS/tp-mcp` as a stdio MCP server in your MCP client, such as Codex or the ChatGPT desktop app, then start a new session and ask, for example, “what should I do now in Tsunneko?”. The client and the AI service behind it receive what the tools return; see *Privacy policy*."
         )
