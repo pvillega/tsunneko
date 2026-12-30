@@ -74,6 +74,7 @@ struct MenuContent: View {
   @Environment(\.openSettings) private var openSettings
   @Environment(\.dismiss) private var dismiss
   @Environment(\.openWindow) private var openWindow
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
     VStack(alignment: .leading, spacing: 14) {
@@ -237,7 +238,7 @@ struct MenuContent: View {
     .padding(16)
     .frame(width: 480)
     .meridianPanel()
-    .animation(.easeInOut(duration: 0.2), value: model.guideBubble)
+    .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: model.guideBubble)
     .background(
       WindowOpenObserver(
         opened: {

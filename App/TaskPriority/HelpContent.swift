@@ -556,7 +556,7 @@ extension HelpTopic {
         "After it has spoken: each kind of remark waits before it comes back (once a day for a missed deadline or a limit, 4 hours and 5 more items for the inbox, and so on).",
         "Above 6 remarks an hour or 15 a day on **Normal** (twice that on **Chatty**). **Quiet** only reacts to **Done**, including its milestones.",
         "On the screen that already deals with it: no inbox remarks on the Inbox pane, none about a ritual while its window is open.",
-        "**Not today** on a bubble keeps that kind of remark quiet until tomorrow. The bubble goes away by itself after 8 seconds, or 15 for a warmer remark about a last milestone. A bubble about a badge also has **See achievements**, which opens the Achievements tab.",
+        "While it speaks, the guide's picture bobs gently; with Reduce Motion on in System Settings › Accessibility › Display, it stays still. **Not today** on a bubble keeps that kind of remark quiet until tomorrow. The bubble goes away by itself after 8 seconds, or 15 for a warmer remark about a last milestone. A bubble about a badge also has **See achievements**, which opens the Achievements tab.",
         "It does not repeat a line within a week while it has others that fit. Each remark is picked at random from the guide's own lines and the lines every guide shares.",
       ]),
       .text("Turn it off in Settings › Guide."),
