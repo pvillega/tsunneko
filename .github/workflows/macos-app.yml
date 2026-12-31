@@ -1,9 +1,13 @@
 name: macOS app
 
-# Builds the menu-bar app (the personal and the Mac App Store targets) and runs its unit, window
-# snapshot and UI tests on GitHub's standard Xcode 27 runner, which is free for public
-# repositories. Runs only for changes that can affect the app, and a newer push cancels the run
-# it supersedes. Snapshot baselines are recorded on Amp Mac satellites by the owner, never here.
+# Builds the menu-bar app (the personal and the Mac App Store targets) and runs its unit, smoke
+# and flow tests on GitHub's standard Xcode 27 runner, which is free for public repositories.
+# Runs only for changes that can affect the app, and a newer push cancels the run it supersedes.
+#
+# Two classes depend on the machine they run on, so they run on Amp Mac satellites only:
+# WindowSnapshotTests compares against baselines recorded on the satellite image, which GitHub's
+# image renders differently, and AccessibilityAuditTests lists findings per machine, while
+# GitHub's image adds its own (an "emoji & symbols" menu-bar item, contrast on glass).
 on:
   push:
     branches: [main]
@@ -50,17 +54,19 @@ jobs:
             TP_APP_GROUP=ABCDE12345.dev.pvillega.taskpriority build
       - name: Build for testing
         run: xcodebuild -project "$PROJECT" -scheme TaskPriority $FLAGS build-for-testing
-      - name: Unit tests and window snapshots
+      - name: Unit tests
         env:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD: never
         run: |
           xcodebuild -project "$PROJECT" -scheme TaskPriority $FLAGS \
-            -resultBundlePath build/UnitResults.xcresult -only-testing:TaskPriorityTests test-without-building
-      - name: UI smoke, flow and accessibility tests
+            -resultBundlePath build/UnitResults.xcresult -only-testing:TaskPriorityTests \
+            -skip-testing:TaskPriorityTests/WindowSnapshotTests test-without-building
+      - name: UI smoke and flow tests
         if: ${{ !cancelled() }}
         run: |
           xcodebuild -project "$PROJECT" -scheme TaskPriority $FLAGS \
-            -resultBundlePath build/UIResults.xcresult -only-testing:TaskPriorityUITests test-without-building
+            -resultBundlePath build/UIResults.xcresult -only-testing:TaskPriorityUITests \
+            -skip-testing:TaskPriorityUITests/AccessibilityAuditTests test-without-building
       - name: Keep the test results
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
