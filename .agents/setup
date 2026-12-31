@@ -16,9 +16,14 @@ step() {
 }
 
 # System libraries the Swift toolchain needs on Debian (from `swiftly install`). swiftly asks for
-# binutils-gold, a virtual package that binutils provides on Debian 12; dpkg-query never reports a
-# virtual package as installed, so listing it would rerun apt-get on every setup.
+# binutils-gold. On Debian 12 that is a virtual package binutils provides, and dpkg-query never
+# reports a virtual package as installed, so listing it there would rerun apt-get on every setup.
+# Debian 13 split it into a real package that binutils no longer pulls in.
 apt_packages=(binutils libedit-dev libpython3-dev libsqlite3-dev pkg-config zip)
+debian_major="$(. /etc/os-release && echo "${VERSION_ID%%.*}")"
+if [[ "$debian_major" =~ ^[0-9]+$ ]] && ((debian_major >= 13)); then
+  apt_packages+=(binutils-gold)
+fi
 install_apt_packages() {
   local missing=()
   for pkg in "${apt_packages[@]}"; do
