@@ -25,9 +25,11 @@ env:
   FLAGS: -destination platform=macOS -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=-
 
 jobs:
-  test:
+  # Not named test: the main ruleset requires Swift (Linux)'s test check by name, and a check of
+  # the same name here would make a missed or cancelled macOS run block every merge.
+  macos:
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
