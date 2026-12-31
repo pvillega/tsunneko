@@ -562,16 +562,17 @@ class TestIntegrityTests(unittest.TestCase):
         self.assertNotIn("A.swift", report)
         self.assertFails("HEAD")
 
-    def test_macos_runner_fails_even_when_declared(self):
+    def test_blocked_runner_fails_even_when_declared(self):
         trailer = "\n\nExpectation-Change: .github/ — the owner asked for it"
         cases = {
-            "runs-on: macos-latest": "runs-on: macos-latest",
-            "runs-on: xcode-27": "runs-on: xcode-27",
             "runs-on: [self-hosted, macOS]": "runs-on: [self-hosted, macOS]",
-            "runs-on:\n      - self-hosted\n      - macOS": "- macOS",
-            "runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-24.04, macos-15]":
-                "os: [ubuntu-24.04, macos-15]",
+            "runs-on:\n      - self-hosted\n      - macOS": "- self-hosted",
+            "runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-24.04, macos-15-xlarge]":
+                "os: [ubuntu-24.04, macos-15-xlarge]",
+            "runs-on: macos-15-large": "runs-on: macos-15-large",
+            "runs-on: ubuntu-latest-4-cores": "runs-on: ubuntu-latest-4-cores",
             "runs-on:\n      group: mac-runners": "group: mac-runners",
+            "runs-on: {group: mac-runners}": "runs-on: {group: mac-runners}",
         }
         for runs_on, line in cases.items():
             with self.subTest(runs_on=runs_on):
@@ -580,7 +581,19 @@ class TestIntegrityTests(unittest.TestCase):
                 report = self.assertFails(self.repo.commit(
                     "Mac CI" + trailer, {".github/workflows/mac.yml": workflow}))
                 self.assertIn("**Not allowed, even with a trailer:**", report)
-                self.assertIn(f"macOS runner in `.github/workflows/mac.yml`: `{line}`", report)
+                self.assertIn(f"Self-hosted, grouped or larger runner in `.github/workflows/mac.yml`: `{line}`", report)
+
+    def test_standard_hosted_runner_passes_when_declared(self):
+        trailer = "\n\nExpectation-Change: .github/workflows/mac.yml — the owner asked for it"
+        for runs_on in ["runs-on: macos-latest", "runs-on: xcode-27", "runs-on: macos-15",
+                        "runs-on: ${{ matrix.os }}\n    strategy:\n      matrix:\n        os: [ubuntu-24.04, macos-26]"]:
+            with self.subTest(runs_on=runs_on):
+                self.repo.git("reset", "-q", "--hard", self.base)
+                workflow = (f"name: macOS app  # not self-hosted\non: push\njobs:\n  test:\n    {runs_on}\n"
+                            "    steps:\n      - run: echo build\n")
+                report = self.assertPasses(self.repo.commit(
+                    "Mac CI" + trailer, {".github/workflows/mac.yml": workflow}))
+                self.assertNotIn("larger runner", report)
 
     def test_linux_workflow_naming_macos_passes_when_declared(self):
         workflow = (
@@ -590,7 +603,7 @@ class TestIntegrityTests(unittest.TestCase):
         report = self.assertPasses(self.repo.commit(
             "Linux CI\n\nExpectation-Change: .github/workflows/linux.yml — the owner asked for it",
             {".github/workflows/linux.yml": workflow}))
-        self.assertNotIn("macOS runner", report)
+        self.assertNotIn("larger runner", report)
 
     def test_new_invariants_file_fails_unless_declared(self):
         path = "Tests/TaskPriorityInvariants/NowPickInvariants.swift"

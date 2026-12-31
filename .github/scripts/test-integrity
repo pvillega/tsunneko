@@ -34,8 +34,10 @@ Declared findings still appear in the report. The report goes to stdout and, in 
 to the job summary. With TEST_INTEGRITY_DECLARED set, declared findings are also
 written to that file as a Markdown checklist.
 
-A workflow that runs a job on a macOS runner fails whatever the trailers say: GitHub's
-macOS runners cost too much, so macOS checks run on Amp Mac satellites. Exit status: 0 pass, 1 undeclared findings, 2 usage or git error.
+A workflow that runs a job on a self-hosted runner, a runner group or a larger runner (a
+`-large`, `-xlarge` or `-N-cores` label) fails whatever the trailers say. The repository is public: fork pull
+requests must never reach the owner's machines, and larger runners are billed even on public
+repositories. Standard GitHub-hosted runners, macOS included, are free here. Exit status: 0 pass, 1 undeclared findings, 2 usage or git error.
 
 This is a tripwire, not an enforcement: whoever writes the commit can add the trailer.
 """
@@ -85,10 +87,13 @@ RECORD_MODE = re.compile(
 LITERAL = re.compile(r"(?<![\w.])(?:0x[\da-fA-F_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?)(?!\w)|\b(?:true|false|nil)\b")
 EVENTKIT_IMPORT = re.compile(r"^\s*(?:@\w+\s+)*import\s+(?:\w+\s+)?EventKit\b", re.M)
 TYPE_OR_BRACE = re.compile(r"\b(?:struct|class|enum|actor|extension)\s+([A-Za-z_][\w.]*)[^{};]*\{|\{|\}")
-# GitHub's macOS runners cost too much; macOS checks run on Amp Mac satellites instead.
-# A macOS label anywhere outside a comment (matrix entries too), or a Mac-like word in runs-on.
-MACOS_LABEL = re.compile(r"(?<![\w/.-])(?:macos|xcode)-[\w-]+(?:\.\d+)*(?![\w./-])", re.I)
-MACOS_RUNS_ON_WORD = re.compile(r"\b(?:mac|macos|osx|xcode|apple)\b", re.I)
+# Runners a public repository must not use: self-hosted ones run code from fork pull requests on
+# the owner's machines, and larger runners are billed even on public repositories. Standard
+# GitHub-hosted runners (ubuntu-*, macos-*, xcode-*) are free. Checked anywhere outside a
+# comment (matrix entries too), plus a runner group under runs-on.
+BLOCKED_RUNNER = re.compile(
+    r"(?<![\w/.-])(?:self-hosted|[\w.]+-[\w.-]*?-(?:x?large|\d+-cores))(?![\w./-])", re.I)
+RUNNER_GROUP = re.compile(r"^\s*-?\s*group\s*:", re.I)
 TRAILER = re.compile(r"^Expectation-Change:\s*(.+?)\s*$", re.M | re.I)
 REASON_SEPARATOR = re.compile(r"\s+(?:—|–|--|-)\s+")
 
@@ -354,8 +359,8 @@ class Finding:
         self.reason = None
 
 
-def macos_runner_lines(src):
-    """Lines of a workflow that would run a job on a macOS runner."""
+def blocked_runner_lines(src):
+    """Lines of a workflow that would run a job on a self-hosted, grouped or larger runner."""
     found, runs_on_indent = [], None
     for line in src.splitlines():
         code = re.sub(r"(^|\s)#.*", "", line).rstrip()
@@ -366,7 +371,8 @@ def macos_runner_lines(src):
             runs_on_indent = None
         if re.match(r"\s*-?\s*runs-on\s*:", code):
             runs_on_indent = indent
-        if MACOS_LABEL.search(code) or (runs_on_indent is not None and MACOS_RUNS_ON_WORD.search(code)):
+        if BLOCKED_RUNNER.search(code) or (runs_on_indent is not None and RUNNER_GROUP.search(code)) \
+                or re.match(r"\s*-?\s*runs-on\s*:\s*\{?\s*group\s*:", code):
             found.append(code.strip())
     return found
 
@@ -432,10 +438,10 @@ def check_commit(commit, parent, only=None):
             verb = {"A": "Added", "D": "Deleted"}.get(status, "Changed")
             findings.append(Finding(f"{verb} protected file `{path}`", [path, base]))
         if re.match(r"\.github/workflows/.+\.ya?ml$", path) and status != "D":
-            for line in macos_runner_lines(blob(commit, path) or ""):
+            for line in blocked_runner_lines(blob(commit, path) or ""):
                 findings.append(Finding(
-                    f"macOS runner in `{path}`: `{line}`. GitHub's macOS runners are not allowed; "
-                    "run macOS checks on an Amp Mac satellite", [], blocking=True))
+                    f"Self-hosted, grouped or larger runner in `{path}`: `{line}`. Use a standard "
+                    "GitHub-hosted runner such as ubuntu-24.04 or macos-15", [], blocking=True))
         if path == "Package.swift":
             old_targets, new_targets = test_targets(blob(parent, path)), test_targets(blob(commit, path))
             for target, call in sorted(old_targets.items()):
